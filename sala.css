@@ -51,6 +51,7 @@
 .tabla.dos{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}.dos .tf{grid-template-columns:1.400em 2em minmax(0,1fr) minmax(0,.8fr) 1.800em;font-size:min(1.100em,3.200vh);gap:.4em}
 .muchos .fi{flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr) auto;padding:.4em .35em;gap:.25em}.muchos .fi .cara{display:none}.muchos .fi span{font-size:.8em}.muchos .fi b{font-size:1.200em}.muchos .fi span svg{display:none}
 #llena{position:fixed;z-index:40;right:6px;top:3px;min-height:44px;padding:0 16px;font:400 16px var(--tit);background:var(--ink);color:var(--cr);border:2px solid var(--cr);cursor:pointer}#llena[hidden]{display:none}
+#musd{width:min(92vw,620px);max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:26px;font-size:18px}#musd::backdrop{background:#1a120bcc}#musd p{margin:.5em 0 1em}#musd ul{list-style:none;padding:0;margin:18px 0}#musd li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid;padding:8px 0}#musd li div{min-width:0;flex:1}#musd li b{display:block;font:400 19px var(--tit)}#musd li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#musd label{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}#musd input{position:absolute;inset:0;opacity:0;font-size:80px;cursor:pointer}#musd label:focus-within{outline:3px solid var(--red);outline-offset:2px}#musd .row{justify-content:space-between}
 /* móvil */
 .mov{max-width:560px;width:calc(100% - 16px);margin:8px auto;padding:22px 20px 32px;display:grid;gap:14px;align-content:start;min-height:calc(100dvh - 16px)}
 .mov h1{font-size:min(10.500vw,54px);text-align:center;padding:.3em 0}.mov p{margin:0}.mov .btn.big{width:100%}.mov label{font-size:17px}
@@ -68,5 +69,6 @@
 .premio{text-align:center;padding:9vh 0 3vh}.premio b{font-size:38px}.premio.cero b{font:400 32px var(--tit)}.premio~p{text-align:center}
 .puesto{text-align:center;padding:7vh 0 0}.puesto b{font:400 110px/1 var(--tit);color:var(--red)}
 .mandom{border-top:var(--bd);padding-top:12px;margin-top:10px;display:grid;gap:8px}.mandom span{font-style:italic;color:var(--mut)}.dm{width:46%;margin:3vh auto -8vh}
+.pie [data-mus]{flex:none}
 @media (max-width:860px){.recortes .clip:nth-child(n){grid-column:span 3}.entele{height:auto;overflow:auto}.salag,.rul,.cartel,.revt{grid-template-columns:minmax(0,1fr)}.entra{flex-wrap:wrap}.rul .wheelbox{width:84vw}#fichas{flex-wrap:wrap}}
 @media (max-width:700px){.recortes .clip:nth-child(n){grid-column:auto}}
