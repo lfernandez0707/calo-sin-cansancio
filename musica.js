@@ -34,3 +34,10 @@ function panelMusica(){
  if(!d.open)d.showModal();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-mus]'))panelMusica()});
+/* canciones incluidas: van cifradas y solo se abren con la clave del enlace privado */
+async function abrirIncluidas(clave){
+ toast('Preparando la música…');
+ try{const b=Uint8Array.from(atob(clave.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+  await Promise.all(Object.keys(PISTAS).map(async n=>{const r=await fetch('musica/'+n+'.bin');if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());await ponerPista(n,new File([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))],n+'.mp3',{type:'audio/mpeg'}));AU[n].ya=0}));
+  toast('Música lista en este aparato')}catch(e){toast('No se ha podido cargar la música. Abre otra vez el enlace')}
+}
