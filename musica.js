@@ -16,10 +16,13 @@ music=function(id,otra){
  if(S.muted)return;o.a.volume=0;tocar(id);fundir(id,PISTAS[id].v,600);
 };
 /* los navegadores no dejan sonar nada hasta el primer toque */
-addEventListener('pointerdown',()=>{for(const k in AU){const o=AU[k];if(o.ya)continue;o.ya=1;if(k===sonando){if(!S.muted&&o.a.paused)tocar(k)}else{o.a.muted=true;const p=o.a.play();if(p)p.then(()=>{if(sonando!==k)o.a.pause();o.a.muted=false}).catch(()=>{o.a.muted=false;o.ya=0})}}},true);
+function desbloquear(){for(const k in AU){const o=AU[k];if(o.ya)continue;
+ if(k===sonando){if(S.muted)continue;if(!o.a.paused){o.ya=1;continue}const p=o.a.play();if(p)p.then(()=>{o.ya=1}).catch(()=>{});continue}
+ o.a.muted=true;const p=o.a.play();if(p)p.then(()=>{o.ya=1;if(sonando!==k)o.a.pause();o.a.muted=false}).catch(()=>{o.a.muted=false})}}
+['touchend','pointerup','click','keydown'].forEach(e=>addEventListener(e,desbloquear,true));
 function silencio(v){S.muted=v;if(sonando&&AU[sonando]){clearInterval(AU[sonando].iv);if(v)AU[sonando].a.pause();else{AU[sonando].a.volume=PISTAS[sonando].v;tocar(sonando)}}}
-async function cargarMusica(){for(const k in PISTAS){try{const f=await bdOp('readonly',s=>s.get(k));if(f)montar(k,f)}catch(e){}}}
-async function ponerPista(k,file){const f={n:file.name,b:file};const era=MUS.cur===k;montar(k,f);AU[k].ya=1;if(era){MUS.cur=null;music(k)}try{await bdOp('readwrite',s=>s.put(f,k))}catch(e){toast('Suena ahora, pero no se ha podido guardar en este aparato')}}
+async function cargarMusica(){for(const k in PISTAS){if(AU[k])continue;try{const f=await bdOp('readonly',s=>s.get(k));if(f&&!AU[k]){const era=MUS.cur===k;montar(k,f);if(era){MUS.cur=null;music(k)}}}catch(e){}}}
+async function ponerPista(k,file){const f={n:file.name,b:file};const era=MUS.cur===k;montar(k,f);if(era){MUS.cur=null;music(k)}try{await bdOp('readwrite',s=>s.put(f,k))}catch(e){toast('Suena ahora, pero no se ha podido guardar en este aparato')}}
 async function repartirPistas(fs,k){
  fs=[...fs].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name));if(!fs.length){toast('Elige archivos de audio');return}
  if(k)await ponerPista(k,fs[0]);
@@ -38,6 +41,6 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-mus]'))panelMus
 async function abrirIncluidas(clave){
  toast('Preparando la música…');
  try{const b=Uint8Array.from(atob(clave.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
-  await Promise.all(Object.keys(PISTAS).map(async n=>{const r=await fetch('musica/'+n+'.bin');if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());await ponerPista(n,new File([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))],n+'.mp3',{type:'audio/mpeg'}));AU[n].ya=0}));
+  await Promise.all(Object.keys(PISTAS).map(async n=>{const r=await fetch('musica/'+n+'.bin');if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());await ponerPista(n,new File([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))],n+'.mp3',{type:'audio/mpeg'}))}));
   toast('Música lista en este aparato')}catch(e){toast('No se ha podido cargar la música. Abre otra vez el enlace')}
 }

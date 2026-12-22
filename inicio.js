@@ -11,6 +11,6 @@ const esLlena=()=>!!(document.fullscreenElement||document.webkitFullscreenElemen
 function llenar(){if(!pideLlena||esLlena())return;try{const r=pideLlena.call(raiz,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function verLlena(){$('llena').hidden=!pideLlena||esLlena()||!!M}
 $('llena').onclick=llenar;['fullscreenchange','webkitfullscreenchange','resize'].forEach(e=>document.addEventListener(e,verLlena));addEventListener('resize',verLlena);
-function entrar(){let h=location.hash.slice(1);if(h.startsWith('musica=')){abrirIncluidas(h.slice(7));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4)abrirMovil(codigoDe(h));else portada();verLlena()}
+function entrar(){let h=location.hash.slice(1);if(h.startsWith('musica=')){abrirIncluidas(h.slice(7));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4)abrirMovil(codigoDe(h));else{portada();cargarMusica()}verLlena()}
 addEventListener('hashchange',()=>{if(location.hash!=='#tele'||!G)location.reload()});
 entrar();
