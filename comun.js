@@ -127,17 +127,3 @@ function wheelSVG(list){
 }
 function spinTicks(n){const w=$('wheel'),pt=document.querySelector('.pointer'),seg=360/n;let last=null;(function f(){if(!spinning||!w||!w.isConnected)return;const m=getComputedStyle(w).transform;if(m&&m!=='none'){const v=m.slice(m.indexOf('(')+1,-1).split(',').map(Number);const ang=((Math.atan2(v[1],v[0])*180/Math.PI)+360)%360,idx=Math.floor(ang/seg);if(last!==null&&idx!==last){tick();if(pt){pt.classList.remove('flick');void pt.getBoundingClientRect();pt.classList.add('flick')}}last=idx}requestAnimationFrame(f)})()}
 const num=s=>{s=String(s??'').trim().replace(/\s/g,'');if(!s)return null;s=s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');const v=parseFloat(s);return isNaN(v)?null:v};
-/* pianola sintetizada: notas MIDI por pulso, 0 = silencio */
-const TRACKS={
- intro:{name:'Intro',loop:false,ms:135,m:[74,75,76,84,0,76,84,0,76,84,0,0,84,86,87,88,84,86,88,0,83,86,0,84],b:[0,0,0,0,48,0,55,0,48,0,55,0,48,0,55,0,48,0,43,0,55,0,48,0],v:.13},
- tension:{name:'Tensión',loop:true,ms:210,m:[0,0,69,0,0,0,68,0,0,0,69,0,0,72,71,0],b:[45,0,45,0,44,0,44,0,45,0,45,0,41,0,40,0],v:.06},
- ambiente:{name:'Ambiente',loop:true,ms:190,m:[76,0,79,81,0,79,76,0,74,0,77,79,0,77,74,0,72,0,76,79,0,76,72,0,71,74,0,79,77,0,74,0],b:[48,0,55,0,52,0,55,0,50,0,57,0,53,0,57,0,48,0,55,0,52,0,55,0,43,0,55,0,47,0,50,0],v:.05}};
-const MUS={cur:null,iv:0,n:0};
-function music(id,restart){
- if(id&&!TRACKS[id])return;
- if(id&&id===MUS.cur&&!restart)return;
- clearInterval(MUS.iv);MUS.cur=id||null;MUS.n=0;
- if(id){const t=TRACKS[id],hz=n=>440*Math.pow(2,(n-69)/12);
-  MUS.iv=setInterval(()=>{const i=MUS.n++;if(!t.loop&&i>=t.m.length){clearInterval(MUS.iv);MUS.cur=null;music('ambiente');return}
-   const m=t.m[i%t.m.length],b=t.b[i%t.b.length];if(m)tone(hz(m),.28,'triangle',t.v);if(b)tone(hz(b),.32,'sine',t.v*1.6)},t.ms)}
-}

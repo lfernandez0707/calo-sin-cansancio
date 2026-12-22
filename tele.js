@@ -24,7 +24,7 @@ const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array
 async function abrirTele(){
  let g=null;try{g=JSON.parse(sessionStorage.getItem(CLAVE))}catch(e){}
  G=g&&g.codigo?g:nuevaPartida();if(G.fase==='gira')G.fase='ruleta';lista().forEach(p=>p.visto=Date.now());
- document.body.classList.add('entele');despierta();cargarMusica().then(()=>{if(!MUS.cur)music(G.fase==='jugar'?'tension':'ambiente')});document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()});
+ document.body.classList.add('entele');despierta();Preguntas.preparar();cargarMusica().then(()=>{if(!MUS.cur)music(G.fase==='jugar'?'tension':'ambiente')});document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()});
  try{red=await conectar(G.codigo,true,oir,()=>{pintarRed();emitir()})}catch(e){$('app').innerHTML='<section class="hoja"><h2>No se puede conectar</h2><p>Abre la web con https y revisa internet.</p></section>';return}
  pintar();setInterval(latido,1000);
  addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();A();seguir()}});
@@ -59,6 +59,7 @@ function oir(m){
  if(!p)return;p.visto=Date.now();
  if(m.t==='adios'&&G.fase==='sala'){delete G.j[m.id];G.orden=G.orden.filter(x=>x!==m.id);pintar();emitir();return}
  if(m.t==='r'&&m.k===G.k&&(G.fase==='jugar'||G.fase==='votar'))responder(p,m.v);
+ if(m.t==='otra'&&m.id===capitan()&&m.k===G.k)otra();
  if(m.t==='sig'&&m.id===capitan()&&m.k===G.k&&m.fase===G.fase){A();seguir()}
  if(m.t==='listo'&&G.fase==='juicio'&&m.id===G.d.juez&&m.k===G.k)seguir();
  if(m.t==='juez'&&G.fase==='juicio'&&m.id===G.d.juez&&m.k===G.k){const a=G.d.op.find(o=>o.id===m.a);if(a&&(m.i===undefined||a.items&&a.items[m.i])){if(m.i===undefined)a.si=!!m.si;else a.items[m.i].no=!!m.no;juicioTele();emitir()}}
@@ -97,15 +98,15 @@ function girar(){
  giro+=2160+(((360-(i*a+a/2)+(Math.random()-.5)*a*.7)-giro%360)%360+360)%360;spinning=true;$('wheel').style.transform=`rotate(${giro}deg)`;spinTicks(n);
  setTimeout(()=>{girando=spinning=false;G.juego=l[i].id;G.hechos.push(l[i].id);G.ronda=0;G.d={};G.resp={};G.k=azar(4);fanfare();confetti(120);fase('cartel')},5700);
 }
-function sacar(b,arr){if(!G.ord[b]||G.ord[b].length!==arr.length){G.ord[b]=arr.map((_,i)=>i);for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.ord[b][i],G.ord[b][j]]=[G.ord[b][j],G.ord[b][i]]}G.pos[b]=0}return arr[G.ord[b][G.pos[b]++%arr.length]]}
+function otra(){if(G.fase!=='jugar')return;clearTimeout(cierre);cierre=0;G.ronda--;if(G.juego==='amigo')G.prota--;ronda()}
 function ronda(){
  const g=G.juego;G.ronda++;G.k=azar(4);G.resp={};G.d={};G.it=null;const js=dentro().length?dentro():lista();
- if(g==='time'){G.it=sacar('time',TG);G.d={img:G.it.img}}
- if(g==='cerca'){G.it=sacar('cerca',BANK.cerca);G.d={q:G.it.q}}
- if(g==='amigo'){const p=js[G.prota++%js.length];G.d={q:sacar('amigo',BANK.amigo).replace(/@/g,p.n),prota:p.id}}
- if(g==='reto')G.d={q:sacar('reto',BANK.reto)};
- if(g==='quien')G.d={q:sacar('quien',CATS)};
- if(g==='bicho'){const c=js.filter(p=>p.id!==G.bichoAnt),b=(c.length?c:js)[Math.floor(Math.random()*(c.length||js.length))];G.bichoAnt=b.id;G.d={pal:sacar('bicho',PALABRAS),bicho:b.id,empieza:js[Math.floor(Math.random()*js.length)].n}}
+ if(g==='time'){G.it=Preguntas.foto();G.d={img:G.it.img}}
+ if(g==='cerca'){G.it=Preguntas.cerca();G.d={q:G.it.q}}
+ if(g==='amigo'){const p=js[G.prota++%js.length];G.d={q:Preguntas.amigo().replace(/@/g,p.n),prota:p.id}}
+ if(g==='reto')G.d={q:Preguntas.reto()};
+ if(g==='quien')G.d={q:Preguntas.quien()};
+ if(g==='bicho'){const c=js.filter(p=>p.id!==G.bichoAnt),b=(c.length?c:js)[Math.floor(Math.random()*(c.length||js.length))];G.bichoAnt=b.id;G.d={pal:Preguntas.bicho(),bicho:b.id,empieza:js[Math.floor(Math.random()*js.length)].n}}
  G.hasta=Date.now()+juego(g).seg*1000;music('tension');fase('jugar');
 }
 const da=(pts,id,n)=>{if(n){pts[id]=(pts[id]||0)+n}};
@@ -153,17 +154,17 @@ function pintar(){
  if(f==='cartel')h=`<section class="hoja cartel"><div class="ill">${DIB[g.id]()}</div><div><div class="titj">${cut(g.name)}</div><ol class="pasos">${g.pasos.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${pie('')}</div></section>`;
  if(f==='jugar'){
   let c='';
-  if(g.id==='time')c=`<div class="tgw"><img src="img/${esc(d.img)}" alt="Foto: ¿dónde y cuándo se hizo?"></div>`;
+  if(g.id==='time')c=`<div class="tgw"><img src="${esc(d.img)}" alt="Foto: ¿dónde y cuándo se hizo?"></div>`;
   if(g.id==='cerca'||g.id==='quien')c=`<div class="card"><div class="q">${esc(d.q)}</div><p class="note">${g.id==='cerca'?'Escribid vuestra cifra en el móvil':'Votad en secreto desde el móvil'}</p></div>`;
   if(g.id==='amigo'){const p=G.j[d.prota];c=`<div class="card"><div class="prota">${caraSVG(p.f,p.c)}<span>Protagonista de la ronda<b>${esc(p.n)}</b></span></div><div class="q">${esc(d.q)}</div><p class="note">${esc(p.n)} contesta la verdad. El resto, lo que creéis que dirá.</p></div>`}
   if(g.id==='reto')c=`<div class="card"><p class="note">Escribid 5…</p><div class="ans">${esc(d.q)}</div><p class="note">Lo que repita otro no cuenta</p></div>`;
   if(g.id==='bicho')c=`<div class="card"><div class="q">Mirad vuestra palabra en el móvil. ¡Que nadie la vea!</div><p class="q2">Empieza <b>${esc(d.empieza)}</b> y seguís hacia la derecha: una pista cada uno, en voz alta.</p></div>`;
-  h=`<section class="hoja juego">${cab(g.name)}<div class="centro">${c}</div>${reloj()}</section>`}
+  h=`<section class="hoja juego">${cab(g.name)}<div class="centro">${c}</div>${reloj()}<button class="btn sm ghost otra" data-t="otra">Cambiar pregunta</button></section>`}
  if(f==='votar')h=`<section class="hoja juego">${cab(g.name)}<div class="centro"><div class="card"><div class="q">¿Quién es el bicho raro?</div><p class="note">Votad en secreto desde el móvil</p></div></div></section>`;
  if(f==='juicio')h=`<section class="hoja juego">${cab(g.name)}<div class="centro"><div class="card"><div class="q2">${esc(d.q)}</div>${g.id==='amigo'?`<div class="ans">${esc(d.verdad||'Que lo diga en voz alta')}</div>`:''}<div id="jui"></div><p class="note">${n(d.juez)} ${g.id==='amigo'?'marca en su móvil quién ha acertado':'puede tachar en su móvil lo que no valga'}</p></div></div></section>`;
  if(f==='reveal'){
   let c='';const pts=d.pts||{};
-  if(g.id==='time')c=`<div class="revt"><div><div class="tgw"><img src="img/${esc(d.img)}" alt=""></div><div class="ans" id="cuenta">${G.it.a}</div><p class="q2">${esc(G.it.q)}</p><p class="cred">Foto: ${esc(G.it.c)} · Wikimedia Commons</p></div><div>${revealMap(G.it,d.res)}<div class="filas">${Object.entries(d.res).sort((a,b)=>b[1].x-a[1].x).slice(0,6).map(([i,r])=>fila(i,`${r.y} · a ${fmt(r.km)}\u00a0km`)).join('')}</div></div></div>`;
+  if(g.id==='time')c=`<div class="revt"><div><div class="tgw"><img src="${esc(d.img)}" alt=""></div><div class="ans" id="cuenta">${G.it.a}</div><p class="q2">${esc(G.it.q)}</p><p class="cred">Foto: ${esc(G.it.c)} · Wikimedia Commons</p></div><div>${revealMap(G.it,d.res)}<div class="filas">${Object.entries(d.res).sort((a,b)=>b[1].x-a[1].x).slice(0,6).map(([i,r])=>fila(i,`${r.y} · a ${fmt(r.km)}\u00a0km`)).join('')}</div></div></div>`;
   if(g.id==='cerca')c=`<div class="card"><div class="q2">${esc(d.q)}</div><div class="ans" id="cuenta">${d.sol}</div>${G.it.n?`<p class="note">${esc(G.it.n)}</p>`:''}<div class="filas">${Object.entries(d.res).sort((a,b)=>Math.abs(a[1]-G.it.a)-Math.abs(b[1]-G.it.a)).slice(0,8).map(([i,v])=>fila(i,fmt(v))).join('')}</div></div>`;
   if(g.id==='quien'||g.id==='bicho')c=`<div class="card"><div class="q2">${g.id==='quien'?esc(d.q):'La palabra era «'+esc(d.pal)+'»'}</div><div class="ans m">${esc(d.sol)}</div><div class="filas">${Object.entries(d.votos).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([i,v])=>fila(i,v===1?'1 voto':v+' votos',1)).join('')}</div></div>`;
   if(g.id==='amigo')c=`<div class="card"><div class="q2">${esc(d.q)}</div><div class="ans m">${esc(d.verdad||'')}</div><div class="filas">${(d.op||[]).map(o=>fila(o.id,o.tx)).join('')}</div></div>`;
@@ -176,4 +177,4 @@ function pintar(){
 }
 function fila(i,tx,plano){const p=G.j[i],n=!plano&&G.d.pts&&G.d.pts[i];return p?`<div class="fl" style="--c:${p.c}"><b>${esc(p.n)}</b><span>${esc(tx)}</span>${n?`<i>+${n}</i>`:''}</div>`:''}
 function juicioTele(){const e=$('jui');if(!e)return;e.innerHTML=`<div class="filas">${G.d.op.map(o=>{const p=G.j[o.id];return `<div class="fl ${o.si?'si':''}" style="--c:${p.c}"><b>${esc(p.n)}</b><span>${o.items?(o.items.map(x=>x.rep||x.no?`<s>${esc(x.tx)}</s>`:esc(x.tx)).join(', ')||'En blanco'):esc(o.tx)}</span>${o.items?`<i>${validas(o)}</i>`:o.si?'<i>✓</i>':''}</div>`}).join('')}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!G)return;A();if(b.dataset.t==='sig')seguir();if(b.dataset.t==='fin')podio()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!G)return;A();if(b.dataset.t==='sig')seguir();if(b.dataset.t==='otra')otra();if(b.dataset.t==='fin')podio()});

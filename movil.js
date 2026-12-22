@@ -25,7 +25,7 @@ function oirM(m){
 }
 function manda(v){pend={t:'r',id:M.id,k:E.k,v};redM.decir(pend);vibra(30);const b=$('envia');if(b){b.disabled=true;b.textContent='Enviando…'}}
 const cabM=p=>`<header class="mc" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b><span>${p.s} ${p.s===1?'calada':'caladas'}</span></header>`;
-const mando=()=>E.cap===M.id&&E.sig&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span><button class="btn big red" data-m="sig">${esc(E.sig)}</button></div>`:'';
+const mando=()=>E.cap===M.id&&E.sig&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span><button class="btn big red" data-m="sig">${esc(E.sig)}</button>${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}</div>`:'';
 const espera=(t,x)=>`<div class="espera"><h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" id="mt">${E.seg}</span>`:'';
 const pregunta=t=>`<div class="pm"><h2>${esc(t)}</h2>${tiempo()}</div>`;
@@ -42,7 +42,7 @@ function pintarM(){
  if(f==='jugar'){
   if(g==='bicho')h=d.bicho===M.id?`<div class="secreto b"><span>Tú eres</span><b>el bicho raro</b></div><p>No sabes la palabra. Escucha las pistas, disimula y que no te pillen.</p>`:`<div class="secreto"><span>La palabra es</span><b>${esc(d.pal)}</b></div><p>Da una pista en voz alta, sin decir la palabra. Hay alguien que no la conoce.</p>`;
   else if(p.ok)h=espera('¡Respuesta enviada!','Ahora mira la tele.');
-  else if(g==='time'){h=`<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><img class="fm" src="img/${esc(d.img)}" alt="La foto de la tele">${mapHTML('pmap')}<label for="ano">¿En qué año?</label><div class="yr"><button class="btn sm ghost" data-m="ano" data-d="-10">−10</button><button class="btn sm ghost" data-m="ano" data-d="-1">−1</button><input id="ano" inputmode="numeric" maxlength="4" value="${bor.y||1975}"><button class="btn sm ghost" data-m="ano" data-d="1">+1</button><button class="btn sm ghost" data-m="ano" data-d="10">+10</button></div><button class="btn big red" id="envia" data-m="time">Enviar</button>`}
+  else if(g==='time'){h=`<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><img class="fm" src="${esc(d.img)}" alt="La foto de la tele">${mapHTML('pmap')}<label for="ano">¿En qué año?</label><div class="yr"><button class="btn sm ghost" data-m="ano" data-d="-10">−10</button><button class="btn sm ghost" data-m="ano" data-d="-1">−1</button><input id="ano" inputmode="numeric" maxlength="4" value="${bor.y||1975}"><button class="btn sm ghost" data-m="ano" data-d="1">+1</button><button class="btn sm ghost" data-m="ano" data-d="10">+10</button></div><button class="btn big red" id="envia" data-m="time">Enviar</button>`}
   else if(g==='cerca')h=pregunta(d.q)+`<input id="cif" class="tin" inputmode="decimal" autocomplete="off" aria-label="Tu cifra" placeholder="Tu cifra" value="${esc(bor.v||'')}"><button class="btn big red" id="envia" data-m="cerca">Enviar</button>`;
   else if(g==='amigo')h=pregunta(d.prota===M.id?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" aria-label="Tu respuesta" placeholder="${d.prota===M.id?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}"><button class="btn big red" id="envia" data-m="amigo">Enviar</button>`;
   else if(g==='reto')h=pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" aria-label="Respuesta ${i+1}" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div><button class="btn big red" id="envia" data-m="reto">Enviar</button>`;
@@ -61,6 +61,7 @@ const ACM={
  entra(){const n=$('nom').value.trim();if(!n){toast('Escribe tu nombre');return}A();M.n=n;M.dentro=true;memo('nombre',n);memo('id-'+M.codigo,M.id);despierta();hola(1);pintarM()},
  sal(){try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}location.hash='';location.reload()},
  sig(b){b.disabled=true;setTimeout(()=>b.disabled=false,2500);redM.decir({t:'sig',id:M.id,k:E.k,fase:E.fase});vibra(30)},
+ otra(b){b.disabled=true;setTimeout(()=>b.disabled=false,2500);redM.decir({t:'otra',id:M.id,k:E.k})},
  ano(b){const i=$('ano');i.value=(parseInt(i.value,10)||1975)+ +b.dataset.d;bor.y=+i.value},
  time(){const y=parseInt($('ano').value,10);if(!bor.p){toast('Toca el mapa para marcar el sitio');return}if(!(y>=1800&&y<=2030)){toast('Pon un año válido');return}manda({lat:bor.p.lat,lon:bor.p.lon,y})},
  cerca(){const v=num($('cif').value);if(v===null){toast('Tiene que ser un número');return}manda(v)},
