@@ -7,11 +7,11 @@ async function abrirMovil(codigo){
  document.body.classList.add('enmovil');mvVentana();mvOlvida(codigo);let id=memo('id-'+codigo);
  M={codigo,id,n:memo('nombre')||'',dentro:!!id,red:false,ini:Date.now(),redT:0,renueva:0,cada:12000};if(!id)M.id=azar(8);
  pintarM();
- try{redM=await conectar(codigo,false,oirM,v=>{if(v&&!M.red)M.redT=Date.now();M.red=v;if(v&&M.dentro){hola(1);reenvia()}marca()})}catch(e){$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Este navegador no deja cifrar los mensajes. Abre el enlace con https o en Chrome o Safari.</p></section>';return}
- setInterval(()=>{if(M.dentro)hola();reenvia();
+ try{redM=await conectar(codigo,false,oirM,v=>{if(v&&!M.red)M.redT=Date.now();M.red=v;if(v&&M.dentro){hola(1);mvReenvia()}marca()})}catch(e){$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Este navegador no deja cifrar los mensajes. Abre el enlace con https o en Chrome o Safari.</p></section>';return}
+ setInterval(()=>{if(M.dentro)hola();mvReenvia();
   const t=Date.now();if(ultT&&t-ultT>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);redM.renovar(8000)}},2500);
  setInterval(()=>{mvReloj();marca()},300);
- const vuelve=()=>{if(document.hidden)return;if(Date.now()-ultT>5000)M.vuelta=Date.now();redM.renovar(6000);if(M.dentro)hola(1);reenvia();despierta();marca()};
+ const vuelve=()=>{if(document.hidden)return;if(Date.now()-ultT>5000)M.vuelta=Date.now();redM.renovar(6000);if(M.dentro)hola(1);mvReenvia();despierta();marca()};
  document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});
  addEventListener('online',vuelve);addEventListener('offline',marca);
 }
@@ -65,8 +65,8 @@ function oirM(m){
  else if(!pend&&env&&env.ok&&!p.ok)pend={k:env.k,f:env.f,v:env.v,n:0,t:0};
  mvGuarda();pintarM();marca();
 }
-function reenvia(){if(!pend||!E||!redM||pend.k!==E.k||pend.f!==E.fase||!redM.vivo()||Date.now()-pend.t<1500)return;pend.n++;pend.t=Date.now();redM.decir({t:'r',id:M.id,k:pend.k,v:pend.v})}
-function manda(v){const p=yo();env={k:E.k,f:E.fase,v,ok:false};pend={k:E.k,f:E.fase,v,n:0,t:0,corr:!!(p&&p.ok)};edita=false;vibra(30);reenvia();mvGuarda();pintarM()}
+function mvReenvia(){if(!pend||!E||!redM||pend.k!==E.k||pend.f!==E.fase||!redM.vivo()||Date.now()-pend.t<1500)return;pend.n++;pend.t=Date.now();redM.decir({t:'r',id:M.id,k:pend.k,v:pend.v})}
+function manda(v){const p=yo();env={k:E.k,f:E.fase,v,ok:false};pend={k:E.k,f:E.fase,v,n:0,t:0,corr:!!(p&&p.ok)};edita=false;vibra(30);mvReenvia();mvGuarda();pintarM()}
 const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return false}redM.decir(o);return true};
 
 /* ---- piezas ---- */
@@ -75,30 +75,30 @@ const mando=()=>{const juega=E.fase==='jugar'||E.fase==='votar';return E.cap===M
 const espera=(t,x)=>`<div class="espera"><h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
 const pregunta=t=>`<div class="pm"><h2>${esc(t)}</h2>${tiempo()}</div>`;
-const nombreDe=id=>(E.js.find(x=>x.id===id)||{}).n||'';
+const mvNombreDe=id=>(E.js.find(x=>x.id===id)||{}).n||'';
 const gente=yoTambien=>`<div class="names">${E.js.filter(p=>yoTambien||p.id!==M.id).map(p=>`<button data-m="vota" data-id="${esc(p.id)}" ${env?`aria-pressed="${env.v===p.id}"`:''} class="${env&&env.v===p.id?'el':''}">${caraSVG(p.f,p.c)}${esc(p.n)}</button>`).join('')}</div>`;
-const enviar=a=>`<p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="${a}">${edita?'Enviar corrección':'Enviar'}</button>${edita?dejar():''}</div>`;
-const dejar=()=>'<button class="btn ghost" data-m="deja">Dejar la que envié</button>';
+const mvEnviar=a=>`<p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="${a}">${edita?'Enviar corrección':'Enviar'}</button>${edita?mvDejar():''}</div>`;
+const mvDejar=()=>'<button class="btn ghost" data-m="deja">Dejar la que envié</button>';
 function mvFalla(t,el){const e=$('mverr');if(e)e.textContent=t;else toast(t);if(el)el.focus()}
-function resumen(v){
- if(E.fase==='votar'||E.juego==='quien')return nombreDe(v);
+function mvResumen(v){
+ if(E.fase==='votar'||E.juego==='quien')return mvNombreDe(v);
  if(E.juego==='time')return v.y+', '+mvCerca(v).replace(/^./,c=>c.toLowerCase());
  if(E.juego==='cerca')return fmt(v);
  return Array.isArray(v)?v.join(' · '):String(v);
 }
-function enviada(){
+function mvEnviada(){
  const voto=E.fase==='votar'||E.juego==='quien',ya=!pend;
- return `<div class="espera enviada"><h2>${voto?(ya?'Voto guardado':'Enviando tu voto…'):ya?'¡Respuesta enviada!':'Enviando…'}</h2>${env?`<p class="tuya"><span>${voto?'Has votado a':'Tu respuesta'}</span><b>${esc(resumen(env.v))}</b></p>`:''}<p class="${ya?'llego':'yendo'}">${ya?(voto?'✓ La tele ya lo tiene.':'✓ La tele ya la tiene.'):'Se reintenta solo. No cierres esta página.'}</p>${tiempo()}<button class="btn ghost" data-m="corrige">${voto?'Cambiar el voto':'Corregir'}</button><p class="note">Puedes cambiar${voto?'lo':'la'} hasta que se cierre la ronda.</p></div>`;
+ return `<div class="espera enviada"><h2>${voto?(ya?'Voto guardado':'Enviando tu voto…'):ya?'¡Respuesta enviada!':'Enviando…'}</h2>${env?`<p class="tuya"><span>${voto?'Has votado a':'Tu respuesta'}</span><b>${esc(mvResumen(env.v))}</b></p>`:''}<p class="${ya?'llego':'yendo'}">${ya?(voto?'✓ La tele ya lo tiene.':'✓ La tele ya la tiene.'):'Se reintenta solo. No cierres esta página.'}</p>${tiempo()}<button class="btn ghost" data-m="corrige">${voto?'Cambiar el voto':'Corregir'}</button><p class="note">Puedes cambiar${voto?'lo':'la'} hasta que se cierre la ronda.</p></div>`;
 }
 const mvHASTA=new Date().getFullYear(),mvANO=1975;
-function formulario(){
+function mvFormulario(){
  const g=E.juego,d=E.d;
- if(E.fase==='votar')return pregunta('¿Quién es el bicho raro?')+gente(false)+(edita?dejar():'');
- if(g==='time')return `<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><div class="tg"><button class="fotob" data-m="foto" aria-label="Ampliar la foto"><img class="fm" src="${esc(d.img)}" alt="La foto de la tele"><span aria-hidden="true">Ampliar</span></button><div id="mvmapa"></div><div class="anos"><label for="ano">¿En qué año?</label><div class="yr"><button class="btn ghost" data-m="ano" data-d="-1" aria-label="Un año menos">−</button><input id="ano" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${bor.y||mvANO}"><button class="btn ghost" data-m="ano" data-d="1" aria-label="Un año más">+</button></div><input type="range" id="anor" min="1850" max="${mvHASTA}" value="${bor.y||mvANO}" aria-label="Año, deslizador"><div class="siglos" aria-hidden="true">${[1850,1900,1950,2000].map(a=>`<span style="left:${(a-1850)/(mvHASTA-1850)*100}%">${a}</span>`).join('')}</div></div></div>${enviar('time')}`;
- if(g==='cerca')return pregunta(d.q)+`<div class="uno"><input id="cif" class="tin" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="Tu cifra" aria-describedby="cifv" placeholder="Tu cifra" value="${esc(bor.v||'')}"><p class="note" id="cifv">${mvCifra(bor.v)}</p></div>${enviar('cerca')}`;
- if(g==='amigo'){const pr=d.prota===M.id;return pregunta(pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${enviar('amigo')}`}
- if(g==='reto')return pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="${i<4?'next':'send'}" aria-label="Respuesta ${i+1} de 5" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div>${enviar('reto')}`;
- if(g==='quien')return pregunta(d.q)+gente(true)+(edita?dejar():'');
+ if(E.fase==='votar')return pregunta('¿Quién es el bicho raro?')+gente(false)+(edita?mvDejar():'');
+ if(g==='time')return `<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><div class="tg"><button class="fotob" data-m="foto" aria-label="Ampliar la foto"><img class="fm" src="${esc(d.img)}" alt="La foto de la tele"><span aria-hidden="true">Ampliar</span></button><div id="mvmapa"></div><div class="anos"><label for="ano">¿En qué año?</label><div class="yr"><button class="btn ghost" data-m="ano" data-d="-1" aria-label="Un año menos">−</button><input id="ano" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${bor.y||mvANO}"><button class="btn ghost" data-m="ano" data-d="1" aria-label="Un año más">+</button></div><input type="range" id="anor" min="1850" max="${mvHASTA}" value="${bor.y||mvANO}" aria-label="Año, deslizador"><div class="siglos" aria-hidden="true">${[1850,1900,1950,2000].map(a=>`<span style="left:${(a-1850)/(mvHASTA-1850)*100}%">${a}</span>`).join('')}</div></div></div>${mvEnviar('time')}`;
+ if(g==='cerca')return pregunta(d.q)+`<div class="uno"><input id="cif" class="tin" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="Tu cifra" aria-describedby="cifv" placeholder="Tu cifra" value="${esc(bor.v||'')}"><p class="note" id="cifv">${mvCifra(bor.v)}</p></div>${mvEnviar('cerca')}`;
+ if(g==='amigo'){const pr=d.prota===M.id;return pregunta(pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${mvEnviar('amigo')}`}
+ if(g==='reto')return pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="${i<4?'next':'send'}" aria-label="Respuesta ${i+1} de 5" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div>${mvEnviar('reto')}`;
+ if(g==='quien')return pregunta(d.q)+gente(true)+(edita?mvDejar():'');
  return '';
 }
 const mvCifra=v=>{const n=num(v);return n!==null&&Math.abs(n)>=10000?'Son '+fmt(n):''};
@@ -123,8 +123,8 @@ function pintarM(){
  if(f==='cartel')h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.');
  if(f==='jugar'&&g==='bicho')h=(d.bicho===M.id?`<div class="secreto b" data-foco tabindex="-1"><span>Tú eres</span><b>el bicho raro</b></div><p>No sabes la palabra. Escucha las pistas, disimula y que no te pillen.</p>`:`<div class="secreto" data-foco tabindex="-1"><span>La palabra es</span><b>${esc(d.pal)}</b></div><p>Da una pista en voz alta, sin decir la palabra. Hay alguien que no la conoce.</p>`);
  else if(f==='jugar'||f==='votar'){
-  if((env||p.ok)&&!edita){h=enviada();clave='enviada'+!!pend+JSON.stringify(env&&env.v)}
-  else{h=formulario();clave='form'+edita+(f==='votar'||g==='quien'?E.js.map(x=>x.id):'')}
+  if((env||p.ok)&&!edita){h=mvEnviada();clave='enviada'+!!pend+JSON.stringify(env&&env.v)}
+  else{h=mvFormulario();clave='form'+edita+(f==='votar'||g==='quien'?E.js.map(x=>x.id):'')}
   clave+=E.k+f}
  if(f==='juicio'){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.');
