@@ -24,7 +24,7 @@ const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array
 async function abrirTele(){
  let g=null;try{g=JSON.parse(sessionStorage.getItem(CLAVE))}catch(e){}
  G=g&&g.codigo?g:nuevaPartida();if(G.fase==='gira')G.fase='ruleta';lista().forEach(p=>p.visto=Date.now());
- document.body.classList.add('entele');
+ document.body.classList.add('entele');despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()});
  try{red=await conectar(G.codigo,true,oir,()=>{pintarRed();emitir()})}catch(e){$('app').innerHTML='<section class="hoja"><h2>No se puede conectar</h2><p>Abre la web con https y revisa internet.</p></section>';return}
  pintar();setInterval(latido,1000);
  addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if([' ','Enter','ArrowRight'].includes(e.key)){e.preventDefault();A();seguir()}});

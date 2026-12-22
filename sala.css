@@ -50,6 +50,7 @@
 .entele .timer .tnum{font-size:min(5vw,9vh)}
 .tabla.dos{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}.dos .tf{grid-template-columns:1.400em 2em minmax(0,1fr) minmax(0,.8fr) 1.800em;font-size:min(1.100em,3.200vh);gap:.4em}
 .muchos .fi{flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr) auto;padding:.4em .35em;gap:.25em}.muchos .fi .cara{display:none}.muchos .fi span{font-size:.8em}.muchos .fi b{font-size:1.200em}.muchos .fi span svg{display:none}
+#llena{position:fixed;z-index:40;right:6px;top:3px;min-height:44px;padding:0 16px;font:400 16px var(--tit);background:var(--ink);color:var(--cr);border:2px solid var(--cr);cursor:pointer}#llena[hidden]{display:none}
 /* móvil */
 .mov{max-width:560px;width:calc(100% - 16px);margin:8px auto;padding:22px 20px 32px;display:grid;gap:14px;align-content:start;min-height:calc(100dvh - 16px)}
 .mov h1{font-size:min(10.500vw,54px);text-align:center;padding:.3em 0}.mov p{margin:0}.mov .btn.big{width:100%}.mov label{font-size:17px}
