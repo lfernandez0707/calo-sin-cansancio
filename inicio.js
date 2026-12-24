@@ -17,6 +17,9 @@ const esLlena=()=>!!(document.fullscreenElement||document.webkitFullscreenElemen
 function llenar(){if(!pideLlena||esLlena())return;try{const r=pideLlena.call(raiz,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function verLlena(){$('llena').hidden=!pideLlena||esLlena()||!!M}
 $('llena').onclick=llenar;['fullscreenchange','webkitfullscreenchange','resize'].forEach(e=>document.addEventListener(e,verLlena));addEventListener('resize',verLlena);
-function entrar(){let h=location.hash.slice(1);if(h.startsWith('musica=')){abrirIncluidas(h.slice(7));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4)abrirMovil(codigoDe(h));else{portada(h&&h!=='tele'?'Ese enlace no lleva un código válido. Escríbelo aquí.':'');cargarMusica()}verLlena()}
+function entrar(){let h=location.hash.slice(1);if(h.startsWith('musica=')){abrirIncluidas(h.slice(7));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4){abrirMovil(codigoDe(h));miMision()}else{portada(h&&h!=='tele'?'Ese enlace no lleva un código válido. Escríbelo aquí.':'');cargarMusica()}verLlena()}
+/* si en este móvil hay una misión secreta guardada, un botón al pie la abre en otra pestaña: la partida sigue donde estaba */
+function miMision(){try{const y=JSON.parse(localStorage.getItem('calo-mision-yo'));if(!y||!Array.isArray(y.m)||!/^[A-Z]{4}$/.test(y.c))return;
+ $('app').insertAdjacentHTML('afterend',`<p id="mimision" style="margin:0;padding:0 0 18px;text-align:center"><a class="btn sm ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="mision.html#${y.c}">Mi misión</a></p>`)}catch(e){}}
 addEventListener('hashchange',()=>{if(location.hash!=='#tele'||!G)location.reload()});
 entrar();

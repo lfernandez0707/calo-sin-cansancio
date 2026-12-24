@@ -137,10 +137,11 @@ function oir(m){
  if(m.t!=='hola'||typeof m.d!=='string'||!/^[0-9a-f]{16}$/.test(m.d))return;let p=deMovil(m.d),cambia=false;
  if(m.trae&&!p&&IDS.includes(m.p)&&nombre(m.p)&&valeM(m.m)&&(!est.gente[m.p]||est.gente[m.p].lib)){/* la tele ha perdido su memoria o es otra: el móvil trae su misión */
   p=m.p;est.gente[p]={d:m.d,niv:m.niv==='f'?'f':'n',m:m.m};pasa(est.gente[p],{...m,s:+m.s||0});cambia=true}
- /* una cara con misión es de su móvil aunque esté apagado: solo la suelta la tele */
- else if(m.coge&&!p&&m.j===est.j&&IDS.includes(m.coge)&&nombre(m.coge)&&est.fase==='cena'){const g=est.gente[m.coge];
-  if(!g){p=m.coge;est.gente[p]={d:m.d,niv:m.niv==='f'?'f':'n',m:reparte(m.niv),cam:0,est:'',por:'',s:0};cambia=true}
-  else if(g.lib){p=m.coge;g.d=m.d;delete g.lib;cambia=true}}
+ /* una cara con misión es de su móvil aunque esté apagado: si la toca otro, la tele pregunta antes de enseñársela */
+ else if(m.coge&&!p&&m.j===est.j&&IDS.includes(m.coge)&&nombre(m.coge)){const g=est.gente[m.coge];
+  if(!g){if(est.fase!=='cena')return;p=m.coge;est.gente[p]={d:m.d,niv:m.niv==='f'?'f':'n',m:reparte(m.niv),cam:0,est:'',por:'',s:0};cambia=true}
+  else if(g.lib){p=m.coge;g.d=m.d;delete g.lib;cambia=true}
+  else if(negado.has(m.d+m.n))red.decir({t:'no',v:subeV(),d:m.d,n:m.n});else if(!editando&&!document.querySelector('dialog[open]'))pideCara(m.coge,m.d,m.n)}
  if(p){const g=est.gente[p],era=presente(p);visto[p]=Date.now();
   if(m.m&&!cambia&&(m.j===est.j||m.trae)&&m.p===p&&Number.isFinite(m.s)&&m.s>g.s){pasa(g,m);cambia=true}
   if(cambia)apunta(); /* se guarda antes de mandarla */
@@ -163,6 +164,10 @@ function pSala(){const u=enlaceSala();
  new QRCode($('qr'),{text:u,width:420,height:420,colorDark:'#221c15',colorLight:'#ffffff'});
  $('dentro').onclick=e=>{const b=e.target.closest('[data-p]');if(b)ficha(b.dataset.p)};
  $('recuento').onclick=()=>{A();const f=agentes().filter(p=>!presente(p)).length;pregunta('¿Empezamos el recuento?',(f?`${f===1?'Falta un móvil por volver':`Faltan ${f} móviles por volver`}: abrid en ellos esta misma página. Se puede seguir sin ellos, y decide la familia. `:'')+'Se descubrirán todas las misiones, una a una.','¡Al recuento!',()=>{Object.assign(est,{fase:'reve',orden:baraja(agentes()),i:0,paso:0,ver:{}});apunta();pinta()})};refresca()}
+const negado=new Set();
+function pideCara(p,d,n){const g=est.gente[p],q=esc(nombre(p)),w=$('seguro');let si=false;
+ pregunta(`¿${q} cambia de móvil?`,`Han tocado su cara en otro móvil. Si de verdad es ${q}, verá allí la misma misión y el otro la soltará.`,`Sí, es ${q}`,()=>{si=true;if(est.gente[p]!==g)return;g.d=d;delete g.lib;visto[p]=Date.now();apunta();manda1(p);refresca()});
+ w.addEventListener('close',()=>{if(!si){negado.add(d+n);red.decir({t:'no',v:subeV(),d,n})}},{once:true})}
 /* tocar una cara en la tele: cambiar de móvil o quitar a alguien */
 function ficha(p){const g=est.gente[p],d=$('seguro');if(!g)return;
  d.innerHTML=`<h2>${esc(nombre(p))}</h2><p>${g.lib?'Su cara está suelta: que la toque en el móvil nuevo y recibirá la misma misión.':'¿Se ha quedado sin móvil o ha tocado una cara que no era?'}</p><div class="row"><button class="btn ghost" id="segno" autofocus>Cerrar</button>${g.lib?'<button class="btn teal" id="queda">Dejarla en el mismo móvil</button>':'<button class="btn teal" id="suelta">Pasar a otro móvil</button>'}<button class="btn red" id="quita">Quitar del juego</button></div>`;
@@ -244,6 +249,7 @@ function hola(ya){if(!red)return;ultH=Date.now();red.decir(yo?{t:'hola',d:D,ya:y
 /* cada cambio lleva un número mayor: la tele se queda con el último y se repite hasta que lo devuelve */
 function apuntaYo(o){Object.assign(yo,o);yo.s=Math.max(Date.now(),yo.s+1);guardaYo();hola(1);pintaM()}
 function oirM(m){
+ if(m.t==='no'){if(m.d===D&&coge&&m.n===coge.n){coge=null;elige='';toast('En la tele han dicho que no');pintaM()}return}
  if(m.t==='mis'){if(m.d!==D||!valeM(m.m)||yo&&!yo.trae&&yo.j===m.j&&yo.v>=m.v)return;ultT=Date.now();
   if(yo&&!yo.trae&&yo.j===m.j)return;const nueva=!yo,mejor=yo&&yo.s>m.s?yo:m; /* si ya se había tocado algo aquí, manda lo de aquí */
   yo={c:C,j:m.j,v:m.v,p:m.p,niv:m.niv,m:m.m,cam:mejor.cam,est:mejor.est,por:mejor.por,s:mejor.s,nom:E?E.nom:yo&&yo.nom||{}};coge=null;elige='';guardaYo();if(nueva){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}scrollTo(0,0)}pintaM();return}
@@ -252,13 +258,12 @@ function oirM(m){
   if(E.j!==yo.j){olvida();toast('Empieza otra partida: toca tu cara')}
   else if(!s||s[0]!==D){olvida();toast(s?'Has seguido desde otro móvil':'La tele te ha quitado del juego')}
   else if(JSON.stringify(yo.nom)!==JSON.stringify(E.nom)){yo.nom=E.nom;guardaYo()}}
- if(coge&&E.sit[coge.coge]&&E.sit[coge.coge][0]!==D&&!E.sit[coge.coge][1]){toast(E.nom[coge.coge]+' ya está en otro móvil');coge=null;elige=''}
  if(era&&yo&&E.ver[yo.p]&&!era.ver[yo.p]&&E.ver[yo.p].r==='si'&&!quieto())confetti(90);
  if(!yo&&E.sit&&Object.values(E.sit).some(s=>s[0]===D&&!s[1]))hola();pintaM()}
 function tocaM(e){const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.trae){if(d.trae==='1'){yo.c=C;yo.trae=1;guardaYo()}else olvida();sigueMovil()}
  else if(d.soy){elige=d.soy;pintaM();scrollTo(0,0)}
- else if(d.niv){coge={coge:elige,niv:d.niv};hola(1);pintaM()}
+ else if(d.niv){coge={coge:elige,niv:d.niv,n:Date.now()};hola(1);pintaM()}
  else if(d.no){elige='';coge=null;pintaM()}
  else if(d.si)apuntaYo({est:'si',por:''});
  else if(d.pilla){pilla=d.pilla==='1';pintaM();scrollTo(0,0)}
@@ -275,10 +280,10 @@ const secreto=()=>`<div class="papel" id="papel" aria-live="polite">Alto secreto
 function pintaM(){if(viendo)return;let h;
  if(!yo){
   if(!E)h=`<section class="hoja mov"><h2>Conectando…</h2><p>${Date.now()-nace>12000?'La tele no responde. Comprueba que tiene abierta la página de «Misión secreta».':'La tele tiene que estar encendida, con «Misión secreta» abierta.'}</p></section>`;
-  else if(coge)h=`<section class="hoja mov"><h2>Preparando tu misión…</h2><div class="solo">${busto(coge.coge)}</div><p>Un momento, ${nom(coge.coge)}.</p><button class="btn ghost" data-no="1">Cancelar</button></section>`;
-  else if(elige){const s=E.sit[elige];h=`<section class="hoja mov nivel"><header class="mc">${busto(elige)}<b>¿Eres ${nom(elige)}?</b></header><p>${s?'Recibirás aquí la misma misión que tenías.':'Elige cómo quieres tu misión. Vale los mismos turrones.'}</p>${s?'<button class="btn big red" data-niv="n">Seguir aquí</button>':'<button class="btn big red" data-niv="n">Normal</button><button class="btn big teal" data-niv="f">Fácil</button><p class="note">Fácil: la mejor para los peques.</p>'}<button class="btn ghost" data-no="1">No soy yo</button></section>`}
-  else if(E.fase!=='cena')h='<section class="hoja mov"><h2>Ya es el recuento</h2><p>No se reparten más misiones. Mira la tele.</p></section>';
-  else h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>Toca tu cara para recibir tu misión.</p><div class="caras">${Object.keys(E.nom).map(q=>{const s=E.sit[q],o=s&&!s[1];return `<button data-soy="${q}"${o?' disabled':''}>${busto(q)}<span>${nom(q)}</span>${s?`<small>${o?'ya tiene misión':'seguir aquí'}</small>`:''}</button>`}).join('')}</div>${Object.keys(E.sit).length?'<p class="note">¿Has cambiado de móvil? Toca tu cara en la tele.</p>':''}</section>`}
+  else if(coge)h=`<section class="hoja mov"><h2>Preparando tu misión…</h2><div class="solo">${busto(coge.coge)}</div><p>${E.sit[coge.coge]&&E.sit[coge.coge][0]!==D&&!E.sit[coge.coge][1]?`Esa cara ya tenía misión. Decid en la tele que sí eres ${nom(coge.coge)}.`:`Un momento, ${nom(coge.coge)}.`}</p><button class="btn ghost" data-no="1">Cancelar</button></section>`;
+  else if(elige){const s=E.sit[elige];h=`<section class="hoja mov nivel"><header class="mc">${busto(elige)}<b>¿Eres ${nom(elige)}?</b></header><p>${s?'Esa cara ya tiene misión. Si eres tú, recibirás aquí la misma: la tele lo preguntará.':'Elige cómo quieres tu misión. Vale los mismos turrones.'}</p>${s?'<button class="btn big red" data-niv="n">Recuperarla</button>':'<button class="btn big red" data-niv="n">Normal</button><button class="btn big teal" data-niv="f">Fácil</button><p class="note">Fácil: la mejor para los peques.</p>'}<button class="btn ghost" data-no="1">No soy yo</button></section>`}
+  else if(E.fase!=='cena'&&!Object.keys(E.sit).length)h='<section class="hoja mov"><h2>Ya es el recuento</h2><p>No se reparten más misiones. Mira la tele.</p></section>';
+  else h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>${E.fase==='cena'?'Toca tu cara para recibir tu misión.':'Ya es el recuento: toca tu cara si tenías misión.'}</p><div class="caras">${Object.keys(E.nom).filter(q=>E.fase==='cena'||E.sit[q]).map(q=>{const s=E.sit[q];return `<button data-soy="${q}">${busto(q)}<span>${nom(q)}</span>${s?`<small>ya tiene misión</small>`:''}</button>`}).join('')}</div></section>`}
  else{const v=E&&oyendo()&&E.ver[yo.p],f=E&&oyendo()?E.fase:'cena',llego=E&&E.sit[yo.p]&&E.sit[yo.p][2]>=yo.s;let c;
   if(pilla)c=`<h2>¿Quién te ha pillado?</h2><p>Los ${VALE} turrones serán para esa persona.</p><div class="caras">${Object.keys(yo.nom).filter(q=>q!==yo.p).map(q=>`<button data-por="${q}">${busto(q)}<span>${nom(q)}</span></button>`).join('')}</div><button class="btn ghost" data-pilla="0">Volver</button>`;
   else if(f==='fin'&&E.pt){const s=E.pt[yo.p]||0,n=1+Object.values(E.pt).filter(x=>x>s).length;c=`<h2>${!s?'Sin turrones':n===1?'¡Entre los mejores agentes!':`Puesto ${n}`}</h2><div class="solo">${busto(yo.p)}</div><p class="q2">${s?`Te llevas ${turrones(s)}.`:'El año que viene, más disimulo.'}</p>`}
