@@ -17,7 +17,7 @@
 .amg ol li{display:flex;align-items:center;gap:.35em;font-weight:800;line-height:1.1;white-space:nowrap}
 .amg ol b{flex:none;display:grid;place-items:center;width:1.65em;height:1.65em;font:400 .8em var(--tit);color:var(--cr);background:var(--red);border:2px solid var(--ink);border-radius:50%}
 .amg ol li:nth-child(even) b{background:var(--teal)}
-.busto{flex:none;height:2.25em;width:auto;aspect-ratio:184/244;object-fit:contain;object-position:50% 100%}
+.busto{flex:none;height:2.25em;width:auto;aspect-ratio:184/244;object-fit:cover;object-position:50% 100%}
 .lado ol li:last-child span{color:var(--red)}
 .mandos{margin:1vh 0 0;gap:.3em .4em!important}.amg .mandos .btn{min-height:40px;padding-block:.2em .3em}.mandos .btn{font-family:var(--txt);font-weight:800;font-size:.78em;padding-inline:.65em}.amg .mandos .btn{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
 .final{width:min(1500px,100%);margin:auto;text-align:center}

@@ -35,10 +35,11 @@ const Corto=(()=>{
 })();
 /* ilustraciones nuevas en el sitio de los dibujos anteriores */
 ['time','cerca','amigo','reto','bicho','quien'].forEach(k=>DIB[k]=()=>`<img class="cj" src="img/corto/${k}.webp" alt="" width="400" height="400">`);
-/* la familia: cada retrato ya hecho tiene su busto; los inventados en el taller siguen con su caricatura */
-(()=>{const n=Object.fromEntries(Retrato.HECHOS.map((h,i)=>[h,i+1])),antes=Retrato.svg,busto=r=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="img/corto/${r}.webp" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax meet"/></svg>`;
+/* las caras llevan ?c=2 para que ningún móvil enseñe las antiguas que tenga guardadas: súbelo aquí, en amigo.js y en clave.js si cambian.
+   la familia: cada retrato ya hecho tiene su busto; los inventados en el taller siguen con su caricatura */
+(()=>{const n=Object.fromEntries(Retrato.HECHOS.map((h,i)=>[h,i+1])),antes=Retrato.svg,CARA='.webp?c=2',busto=r=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="img/corto/${r}${r[0]==='g'?CARA:'.webp'}" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax ${r[0]==='g'?'slice':'meet'}"/></svg>`;
  Retrato.svg=(f,c)=>n[f]?busto('g'+n[f]):antes(f,c);
- Personajes.LISTA.forEach((p,i)=>p.img='img/corto/g'+(i+1)+'.webp');window.bustoDe=busto})();
+ Personajes.LISTA.forEach((p,i)=>p.img='img/corto/g'+(i+1)+CARA);window.bustoDe=busto})();
 /* los dibujos se bajan de antemano, poco a poco, para que ninguno falte a mitad de la partida; si uno falla, se reintenta */
 addEventListener('load',()=>setTimeout(()=>{const l=[7,8,2,1,4,6,3,5].map(n=>'pose'+n).concat(['time','cerca','amigo','reto','bicho','quien'],[1,2,3,4,5,6,7,8].map(n=>'p'+n),Array.from({length:16},(_,i)=>'g'+(i+1)));let fallos=0;
- const baja=()=>{const n=l.shift();if(!n)return;const i=new Image();i.onload=baja;i.onerror=()=>{if(++fallos<20){l.push(n);setTimeout(baja,2500)}};i.src='img/corto/'+n+'.webp'};baja();baja()},1500));
+ const baja=()=>{const n=l.shift();if(!n)return;const i=new Image();i.onload=baja;i.onerror=()=>{if(++fallos<20){l.push(n);setTimeout(baja,2500)}};i.src='img/corto/'+n+(/^g/.test(n)?'.webp?c=2':'.webp')};baja();baja()},1500));

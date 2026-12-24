@@ -6,6 +6,6 @@
 const Personajes=(()=>{
  const LISTA=Retrato.HECHOS.map((f,i)=>({id:'@'+(i+1),f}));
  const de=id=>LISTA.find(p=>p.id===id),vale=id=>typeof id==='string'&&!!de(id);
- const svg=(id,c)=>{const p=de(id)||LISTA[0];return p.img?`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="${p.img}" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax meet"/></svg>`:Retrato.svg(p.f,c)};
+ const svg=(id,c)=>{const p=de(id)||LISTA[0];return p.img?`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="${p.img}" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax slice"/></svg>`:Retrato.svg(p.f,c)};
  return{LISTA,vale,svg};
 })();
