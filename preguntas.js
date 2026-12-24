@@ -45,7 +45,10 @@ const Preguntas=(()=>{
  const cruce=(id,p,a,b,f,g=id)=>({id,g,p,n:a.length*b.length,q:i=>f(a[Math.floor(i/b.length)],b[i%b.length])});
 
  /* el banco escrito a mano sale primero; las plantillas y listas de antes quedan de reserva */
- const temas=(k,peso)=>Object.entries(BANK.nuevo[k]).map(([t,l])=>fam('*'+t,(peso&&peso[t])||(t==='Navidad'?2:1),l)),deReserva=l=>l.map(f=>({...f,res:1}));
+ /* del 15 de diciembre al 6 de enero mandan las de Navidad y salen algo más los temas nuevos */
+ const FIESTAS=(d=>d.getMonth()===11?d.getDate()>14:!d.getMonth()&&d.getDate()<7)(new Date());
+ const PESOS=FIESTAS?{Navidad:5,'¿en serio?':2,'a pensar':2,'a debate':1.5,'si pasara':1.5,'dos veces buenas':2,'con guasa':1.5}:{Navidad:2};
+ const temas=k=>Object.entries(BANK.nuevo[k]).map(([t,l])=>fam('*'+t,PESOS[t]||1,l)),deReserva=l=>l.map(f=>({...f,res:1}));
  const conReserva=(k,l)=>temas(k).concat(deReserva(l));
 
  /* ---- El que más se acerque ---- */
