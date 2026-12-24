@@ -7,6 +7,7 @@
    node pruebas/ejecutar.mjs turnos          ¿Verdad o trola?: rondas, turnos, equipos y sorteo, sin móviles
    node pruebas/ejecutar.mjs encuestas       La encuesta: banco, agrupar, bandos, robo y secretos, sin móviles
    node pruebas/ejecutar.mjs cuelas          Cuela la trola: banco, votos, turrones y equipos, sin móviles
+   node pruebas/ejecutar.mjs pruebas         botón «Probar»: todos los juegos, sin móviles; la partida queda como estaba
    node pruebas/ejecutar.mjs memoria         memoria de la tele en 120 rondas
    node pruebas/ejecutar.mjs fallos          fallos conocidos del juego: ¿siguen ahí? */
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import zlib from 'node:zlib';
@@ -167,10 +168,11 @@ async function turnos(b,s,f='trola-turnos.js'){
 const encuestas=(b,s)=>turnos(b,s,'encuesta-reglas.js');
 
 const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
-const SIM=['doce','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
+const pruebas=(b,s)=>turnos(b,s,'probar.js');
+const SIM=['doce','probar','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
- if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas})[arg[0]](b,s)}finally{await b.cerrar()}}
+ if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','pruebas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,pruebas})[arg[0]](b,s)}finally{await b.cerrar()}}
  else await casos(s,arg[0]==='real'?['completa','caido-real']:arg.length?arg:SIM);
 }catch(e){nota(false,e.stack)}
 s.cerrar();
