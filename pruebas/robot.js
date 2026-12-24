@@ -50,13 +50,16 @@ class Robot{
   color();traza([[.42,.42]]);traza([[.58,.42]]);traza(Array.from({length:20},(_,i)=>[.38+i*.0125,.6+.07*Math.sin(i/19*3.14)]));
   color();for(let k=0;k<3;k++)traza(Array.from({length:12},()=>[.2+R()*.6,R()*.25]));return true}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
+  if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
   if(g==='cerca')return Math.floor(Math.random()*300);if(g==='amigo')return uno(['Pizza','pizzas','El mar']);return['Pera','uvas','Plátano '+this.nombre,'melón']}
  contesta(E,M){
   const v=this.valor(E,M),g=E.juego;((this.dicho=this.dicho||{})[E.k]=this.dicho[E.k]||[]).push(v);
-  if(E.fase==='votar'||g==='quien')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
+  if(g==='maletin'&&M.id===E.d.mira)return this.toca('[data-m=mlmira]');
+  if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
+  if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='cerca')return this.pon('#cif',v)&&envia();
   if(g==='amigo')return this.pon('#txt',v)&&envia();

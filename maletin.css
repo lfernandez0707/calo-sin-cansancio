@@ -1,0 +1,17 @@
+/* El maletín: los dos maletines de la tele y las pantallas del móvil. Se carga antes de corto.css */
+.mlm{display:block;height:100%;width:100%;overflow:visible}
+/* tele */
+.mlz{display:grid;justify-items:center;gap:.3em;width:100%}.mlz p{margin:0;text-align:center}.mlz .lema{font:400 1.7em/1.1 var(--tit);color:var(--red)}.entele .centro .mlz .q2{font-size:1.2em;line-height:1.12}
+.mlp{display:grid;grid-template-columns:31vw 17vw 31vw;justify-content:center;align-items:center;margin-top:.3em}
+.mll{display:grid;justify-items:center;gap:.25em;min-width:0}
+.mlq{display:flex;align-items:center;gap:.5em;max-width:100%}.mlq .cara{height:calc(var(--z)*11.5vh);width:auto;flex:none}.mlq div{min-width:0}
+.mlq b{display:block;font:400 1.5em/1.1 var(--tit);color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlq span{display:block;line-height:1.15}
+.entele .mlb{height:calc(var(--z)*25vh);aspect-ratio:240/232}
+.mlv{display:grid;justify-items:center;text-align:center;line-height:1.15}.mlv b{font:400 4.4em/1 var(--tit);color:var(--yel);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}.mlv small{margin-top:.5em;font-size:.85em}
+.mla{font-size:.95em;line-height:1.15;max-width:100%}.mla i,.gana .mlq span{font:400 1em var(--tit);color:var(--red)}
+/* cartel */
+.mlm2{display:grid;place-items:center}.dm .mlm2{width:min(58vw,260px)}
+/* móvil */
+.mlu{display:grid;justify-items:center;gap:10px;text-align:center}.mlu p{margin:0}.mlu .names{width:100%}.enmovil .mlu .mlb{height:min(28vh,230px);aspect-ratio:240/232}
+.mlu .btn{width:100%}.mls{font:400 30px/1.1 var(--tit);color:var(--ink)}.mls.si{color:var(--red)}
+.mld .mlm{height:min(14vh,100px)}.mov .mld button:disabled:not(.el){opacity:.45}.mov .mld button.el{opacity:1}
