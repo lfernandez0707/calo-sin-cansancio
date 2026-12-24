@@ -8,7 +8,7 @@ const PORTADA=[
  ['mini','Minijuegos','Uno suelto','Aquí están todos los juegos. Elegid uno y a jugar.','time'],
  ['amigo.html','El regalo del amigo invisible','Para los regalos','El orden de los regalos y quién ha hecho cada uno.',regalo]];
 /* abre la sala tal como se ha pedido en la portada; en la sala se puede cambiar */
-function abrirSala(modo){A();llenar();MODO=modo;try{sessionStorage.removeItem(CLAVE)}catch(e){}history.replaceState(null,'','#tele');abrirTele()}
+function abrirSala(modo){A();llenar();MODO=modo;try{/* si vienen de «Modos», la sala y su gente siguen; si no, partida nueva */VUELVE=!!sessionStorage.getItem('calo-modos');sessionStorage.removeItem('calo-modos');if(!VUELVE)sessionStorage.removeItem(CLAVE)}catch(e){}history.replaceState(null,'','#tele');abrirTele()}
 const miCodigo=()=>{try{const y=JSON.parse(localStorage.getItem('calo-mision-yo'));return y&&Array.isArray(y.m)&&/^[A-Z]{4}$/.test(y.c)?y.c:''}catch(e){return ''}};
 function portada(aviso){
  const mia=miCodigo(),dib=d=>typeof d==='function'?d():`<img src="img/corto/${d}.webp" alt="">`;

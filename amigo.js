@@ -17,6 +17,9 @@ function leeEstado(){const g=lee('calo-amigo')||{},ob=x=>x&&typeof x==='object'?
  est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],mejor:ob(g.mejor),fin:g.fin?1:0,pant:g.pant||''}}
 leeEstado();
 const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+/* el regalo de esta persona es un extra: sale siempre la primera, lo da a quien quiera y quien lo recibe sigue en la ruleta.
+   Tampoco se descarta como autora en las votaciones, porque no gasta el turno de nadie */
+const EXTRA='@14',faltaExtra=()=>!!nombre(EXTRA)&&vivos().length>2&&!est.sal.includes(EXTRA)&&!est.fin;
 const vivos=()=>IDS.filter(nombre),quedan=()=>vivos().filter(id=>!est.sal.includes(id));
 /* el último no se guarda: sale solo cuando no queda nadie más */
 const orden=()=>{const o=est.sal.filter(nombre),q=quedan();return q.length===1&&o.length?[...o,q[0]]:o};
@@ -52,7 +55,11 @@ function pinta(){
  pon('atras',deshacer);pon('nuevo',()=>pregunta('¿Empezar de nuevo?','Todos vuelven a la ruleta y se borra '+(est.hechas.length?'el orden, los votos y la clasificación.':'el orden que ha salido.'),'Empezar de nuevo',()=>{Object.assign(est,{sal:[],va:null,voto:null,hechas:[],mejor:null,fin:0,pant:''});apunta();pinta()}));
  pon('nombres',escribe);pon('movs',abreSala);pon('fallos',corregir);
  const p=document.querySelector('[data-prin]');if(p)p.focus({preventScroll:true});emite()}
+function pExtra(){const n=esc(nombre(EXTRA));
+ $('app').innerHTML=`<section class="hoja revela"><div class="quien">${busto(EXTRA)}</div><div><p class="q2">Para abrir la noche…</p><h1 class="gran" style="--l:${nombre(EXTRA).length+11}">¡Empieza ${n}!</h1><p class="q2">Da su regalo a quien quiera. Es un extra: quien lo reciba sigue en la ruleta y abrirá también el suyo.</p><p class="row"><button class="btn big red" id="yaextra" data-prin>¡A la ruleta!</button></p><p class="row mandos">${conMoviles()&&!est.sal.length?boton('abreextra',`${n} también abre un regalo`):''}${resto()}</p></div></section>`;
+ $('yaextra').onclick=()=>{A();est.sal.unshift(EXTRA);est.pant='';apunta();pinta()};pon('abreextra',()=>{A();sale(EXTRA)})}
 function pRuleta(){
+ if(faltaExtra())return pExtra();
  const o=orden(),q=quedan(),fin=q.length<2;lista=q;
  if(!fin){const a=360/q.length;giro=(Math.round(giro/a)-.5)*a} /* parada, la flecha nunca señala una raya */
  $('app').innerHTML=fin?`<section class="hoja final"><h1>¡Ya está el orden!</h1><ol>${o.map(fila).join('')}</ol>${acabado()?'':'<p class="row"><button class="btn big red" id="falta1" data-prin>El último regalo</button></p>'}${mandos()}</section>`:
@@ -116,11 +123,11 @@ const WEB='https://lfernandez0707.github.io/calo-sin-cansancio/amigo.html',LETRA
 const enlaceSala=()=>(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?WEB:location.href.split(/[?#]/)[0])+'#'+est.codigo;
 let red=null,visto={},tEmite=0;
 const sentados=()=>vivos().filter(p=>est.sit[p]),conMoviles=()=>!!est.codigo&&sentados().length>0,presente=p=>Date.now()-(visto[p]||0)<14000,sitioDe=d=>IDS.find(p=>est.sit[p]===d);
-const ultima=()=>est.hechas[est.hechas.length-1],gastados=()=>est.hechas.filter(r=>r.real).map(r=>r.real);
+const ultima=()=>est.hechas[est.hechas.length-1],gastados=()=>est.hechas.filter(r=>r.real&&r.real!==EXTRA).map(r=>r.real);
 /* a quién puede votar p: ni a sí mismo, ni a quien abre, ni a quien ya se ha descubierto */
 const opciones=(p,x,g)=>vivos().filter(q=>q!==p&&q!==x&&!g.includes(q));
 /* el mejor regalo se elige por quien lo recibió; nadie puede votar el suyo ni el que ha hecho */
-const autor=x=>(est.hechas.find(r=>r.x===x)||{}).real||'',regalos=()=>est.fin?est.sal.filter(nombre):orden(),sinAutor=()=>regalos().filter(x=>!nombre(autor(x)));
+const autor=x=>(est.hechas.find(r=>r.x===x)||{}).real||'',regalos=()=>(est.fin?est.sal.filter(nombre):orden()).filter(x=>x!==EXTRA||est.hechas.some(r=>r.x===x)),sinAutor=()=>regalos().filter(x=>!nombre(autor(x)));
 /* se acaba al salir todos (sin votación, el último sale solo) o cuando lo dice el administrador */
 const acabado=()=>{const q=quedan().length,u=est.sal[est.sal.length-1];return !!est.fin||!q||q===1&&!(conMoviles()&&est.hechas.some(r=>r.x===u))};
 const puedeMejor=(p,x)=>x!==p&&autor(x)!==p&&regalos().includes(x);
@@ -179,7 +186,7 @@ function pVota(){const x=est.voto.x;
 const caras=(x,g)=>`<div class="caras">${vivos().map(p=>`<button data-p="${p}" class="${g.includes(p)?'gris':''}"${p===x?' disabled':''}>${busto(p)}<span>${esc(nombre(p))}</span></button>`).join('')}</div>`;
 function pQuien(){const v=est.voto,g=gastados();
  $('app').innerHTML=`<section class="hoja elige"><h1>¿Quién era de verdad?</h1><p class="q2">¿Quién le ha hecho el regalo a ${esc(nombre(v.x))}? Tocad su cara: queda apuntado.</p>${caras(v.x,g)}${admin('Seguir sin apuntarlo',autores())}</section>`;
- document.querySelectorAll('.caras button').forEach(b=>b.onclick=()=>{const p=b.dataset.p,ya=est.hechas.find(r=>r.real===p);if(ya){toast(`${nombre(p)} ya salió con el regalo de ${nombre(ya.x)}. Si no era así, corregid ese primero.`);return}
+ document.querySelectorAll('.caras button').forEach(b=>b.onclick=()=>{const p=b.dataset.p,ya=p!==EXTRA&&est.hechas.find(r=>r.real===p);if(ya){toast(`${nombre(p)} ya salió con el regalo de ${nombre(ya.x)}. Si no era así, corregid ese primero.`);return}
   guardaRonda(p);est.pant='rev';apunta();pinta();fanfare();if(!quieto())confetti(200)})}
 /* sin autor también se guardan los votos: si se apunta después, los aciertos cuentan */
 function guardaRonda(p){const v=est.voto;est.hechas=est.hechas.filter(r=>r.x!==v.x);est.hechas.push({x:v.x,k:v.k,real:p,votos:Object.fromEntries(Object.entries(v.votos).filter(([,o])=>o.a!=='-').map(([q,o])=>[q,o.a]))});est.voto=null}
@@ -229,11 +236,11 @@ function pFin(){const a=recuento(),b=clasifica(),tar=(t,l,u,m,nada,bajo)=>{const
 function pPodio(){const l=clasifica();
  $('app').innerHTML=`<section class="mesa finalm"><div class="podioa">${podio(l,'acierto','aciertos',()=>true)||'<p class="nada">Nadie ha acertado ni uno. ¡Qué bien guardáis los secretos!</p>'}</div><div class="hoja lado"><h1>El que mejor adivina</h1><ol>${l.map(filaP).join('')}</ol>${admin('',autores())}</div></section>`}
 /* quién ha hecho cada regalo ya abierto: apuntarlo, corregirlo o quitarlo. Los puntos se recuentan solos */
-function corregir(){const d=$('seguro'),l=orden().filter(x=>!est.voto||x!==est.voto.x).filter(x=>!est.fin||est.sal.includes(x));
+function corregir(){const d=$('seguro'),l=orden().filter(x=>x!==EXTRA||regalos().includes(x)).filter(x=>!est.voto||x!==est.voto.x).filter(x=>!est.fin||est.sal.includes(x));
  d.innerHTML=`<h2>¿Quién ha hecho cada regalo?</h2><p>${l.length?'Toca uno para apuntarlo o corregirlo.':'Aún no se ha abierto ninguno.'}</p><div class="rondas">${l.map((x,i)=>`<button class="btn sm ghost${nombre(autor(x))?'':' sin'}" data-i="${i}">${esc(nombre(x))}: ${nombre(autor(x))?'se lo hizo '+esc(nombre(autor(x))):'sin apuntar'}</button>`).join('')}</div><p class="row"><button class="btn sm" id="segno">Cerrar</button></p>`;
  $('segno').onclick=()=>d.close();d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=l[b.dataset.i],era=autor(x);
   d.innerHTML=`<h2>¿Quién le hizo el regalo a ${esc(nombre(x))}?</h2>${caras(x,gastados().filter(p=>p!==era))}<p class="fallo" id="choca" role="alert"></p><p class="row"><button class="btn sm" id="segno">Cancelar</button>${era?boton('quita','No lo sabemos: quitarlo'):''}</p>`;$('segno').onclick=()=>d.close();
-  const pone=p=>{let r=est.hechas.find(q=>q.x===x);const otra=p&&est.hechas.find(q=>q.x!==x&&q.real===p);
+  const pone=p=>{let r=est.hechas.find(q=>q.x===x);const otra=p&&p!==EXTRA&&est.hechas.find(q=>q.x!==x&&q.real===p);
    /* nadie hace dos regalos ni el suyo: si ya tenía otro, se intercambian */
    if(otra&&otra.x===era){$('choca').textContent=`${nombre(p)} ya sale con el regalo de ${nombre(otra.x)}. Corregid ese primero.`;return}
    if(!r)est.hechas.unshift(r={x,k:++est.nr,votos:{}});if(otra)otra.real=era||undefined;r.real=p||undefined;
