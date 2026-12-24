@@ -4,8 +4,9 @@
 .card.crnc{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;text-align:center}.crnc .crnd{width:auto;height:calc(var(--z)*40vh);flex:none}.crnc p{margin:0}
 .entele .crnc .ans{font-size:calc(var(--z)*17vh);line-height:1.05;font-variant-numeric:tabular-nums}
 .crnf .densas .fl em{margin-left:.45em}
-/* mientras se cuenta, nada se mueve en la tele: cualquier vaivén serviría de metrónomo */
-body.entele:has(.crnt) :is(*,*::before,*::after){animation:none!important}body.entele:has(.crnt) #actor{display:none}
+/* mientras se cuenta, nada se mueve, ni en la tele ni en los móviles, tampoco en los que ya han parado: cualquier vaivén serviría de metrónomo.
+   Los ::before van sueltos: dentro de :is() el navegador no los admite */
+body.entele:has(.crnt),body.entele:has(.crnt)::before,body.entele:has(.crnt)::after,body.entele:has(.crnt) *,body.entele:has(.crnt) *::before,body.entele:has(.crnt) *::after,body.enmovil:has(.crnm,.crnz),body.enmovil:has(.crnm,.crnz)::before,body.enmovil:has(.crnm,.crnz)::after,body.enmovil:has(.crnm,.crnz) *,body.enmovil:has(.crnm,.crnz) *::before,body.enmovil:has(.crnm,.crnz) *::after{animation:none!important}body.entele:has(.crnt) #actor{display:none}
 /* suspense: de uno en uno */
 .crns .fl{animation:crnsale .3s steps(4,jump-none) both!important;animation-delay:calc(.5s + var(--i)*var(--cada))!important}.crns .crnq{animation-delay:0s!important}
 @keyframes crnsale{from{opacity:0;transform:translateY(40%) scale(.9)}to{opacity:1;transform:none}}

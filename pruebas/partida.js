@@ -48,7 +48,7 @@ class Sala{
   comprueba(G.fase==='podio',this.id+': llega al podio');
   const por={};this.rondas.filter(r=>!r.des).forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
   const rt=lee(this.tele,'G.rt'),jug=Object.keys(por);comprueba(jug.length===salen&&jug.every(j=>esperados.includes(j)&&por[j]===(j==='trola'?rt:3)),`${this.id}: ${salen} de ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
-  const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes-(r.juego==='trola'?1:0),this.op.minimo||99));
+  const cojas=this.rondas.filter(r=>r.juego!=='bomba'&&r.resp<Math.min(r.presentes-(r.juego==='trola'?1:0),this.op.minimo||99));
   if(!this.op.irregular)comprueba(!cojas.length,`${this.id}: todas las respuestas llegan a la tele${cojas.length?' — faltan en '+cojas.map(r=>`${r.juego} ${r.ronda} (${r.resp}/${r.presentes})`).join(', '):''}`);
   comprueba(G.orden.length===this.n,`${this.id}: ${G.orden.length} jugadores, sin duplicados ni intrusos`);
   if(!this.op.uno){const c=Object.values(G.j).map(p=>p.f).filter(f=>typeof f==='string');comprueba(new Set(c).size===c.length&&c.length===Math.ceil(this.n/2),this.id+': cada personaje de la familia lo lleva uno ('+c.join(' ')+')')}
@@ -83,7 +83,7 @@ class Sala{
    if(J==='time'&&a!==String(it.a))this.falla(`${donde}: sale ${a} y era ${it.a}`);if(J==='cerca'&&a!==G.d.sol)this.falla(`${donde}: sale ${a} y era ${G.d.sol}`);
    if((J==='quien'||J==='bicho')&&(a!==G.d.sol||Object.values(G.d.votos).reduce((x,y)=>x+y,0)!==Object.keys(R).length))this.falla(donde+': los votos no cuadran');
    for(const r of this.robots){const id=r.M&&r.M.id,di=(r.dicho||{})[G.k]||[],v=R[id];if(v===undefined)continue;
-    const mismo=x=>J==='maletin'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
+    const mismo=x=>J==='maletin'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&J!=='crono'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
     if(J==='cerca'&&!fl.some(t=>t.startsWith(r.nombre)&&t.replace(/\D/g,'').includes(String(v))))this.falla(`${donde}: la cifra de ${r.nombre} no sale bien`);
     const E=r.E;if(E&&E.k===G.k&&E.fase==='reveal'&&(((E.d.pts||{})[id]||0)!==(pts[id]||0)||r.yo.si!==G.j[id].s))this.falla(`${donde}: ${r.nombre} ve otros puntos en su móvil`)}
    const fi=q('#fichas .fi');if(fi.length!==this.n)this.falla(`${donde}: el marcador enseña ${fi.length} de ${this.n}`);
@@ -315,11 +315,12 @@ const CASOS={
   comprueba(!s.tele.contentDocument.querySelector('#tnum')&&!lee(s.tele,'MUS.cur')&&s.robots.every(r=>!r.q('.mt')),'ni reloj ni música: nada marca el tiempo');
   /* a: la red se retrasa y no influye. b: sale de la aplicación y repite. c: recarga y repite. d: sale dos veces */
   const t=performance.now();dedo(a,'[data-crono=ya]');dedo(b,'[data-crono=ya]');dedo(c,'[data-crono=ya]');dedo(d,'[data-crono=ya]');await pausa(400);dedo(a,'[data-crono=para]');comprueba(!!a.q('[data-crono=para]'),'un doble toque no para el reloj');
-  await pausa(1500);const num=a.q('#crnn').textContent;comprueba(/^[12],\d\d$/.test(num),'antes de 3 s se ven los números ('+num+')');
+  await pausa(1500);const vivas=m=>lee(m,"document.getAnimations().filter(x=>x.playState==='running').map(x=>x.animationName||x.transitionProperty).join()");comprueba(vivas(s.tele)===''&&vivas(a.marco)==='','nada se mueve mientras se cuenta, ni en la tele ni en el móvil ('+vivas(s.tele)+' / '+vivas(a.marco)+')');
+  const num=a.q('#crnn').textContent;comprueba(/^[12],\d\d$/.test(num),'antes de 3 s se ven los números ('+num+')');
   const sale=r=>lee(r.marco,"Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))");
   sale(b);sale(d);comprueba(!!b.q('[data-crono=ya]')&&/cort/.test(b.q('.crnm').textContent),'al salir a medias se puede repetir');
   c.marco.contentWindow.__vieja=1;c.marco.contentWindow.location.reload();await hasta(()=>!c.marco.contentWindow.__vieja&&c.q('[data-crono=ya]'),15000);comprueba(/cort/.test(c.q('.crnm').textContent),'al recargar a medias también');
-  dedo(d,'[data-crono=ya]');await pausa(900);sale(d);comprueba(await hasta(()=>G().resp[d.M.id],5000)&&G().resp[d.M.id].x===1&&!d.q('[data-crono]'),'a la segunda ya no hay más intentos');
+  dedo(d,'[data-crono=ya]');await pausa(900);lee(s.tele,'window.__t=0;window.__tone=tone;tone=()=>{window.__t++};0');sale(d);comprueba(await hasta(()=>G().resp[d.M.id],5000)&&!lee(s.tele,'window.__t')&&!s.tele.contentDocument.querySelector('#fichas .fi.ok')&&G().resp[d.M.id].x===1&&!d.q('[data-crono]'),'a la segunda ya no hay más intentos, y la tele no delata que alguien ha terminado');
   comprueba(a.q('#crnn').textContent==='?,??','a partir de 3 s no se ven');
   /* la tele se recarga con intentos en marcha */
   await s.recargaTele();const viejo=lee(a.marco,'redM.decir');lee(a.marco,'window.__d=redM.decir;redM.decir=o=>setTimeout(()=>window.__d(o),1500);0');

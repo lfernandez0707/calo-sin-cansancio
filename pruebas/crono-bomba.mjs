@@ -31,6 +31,7 @@ const T=[/* nombre, móvil, qué se prepara, espera */
  ['bomba-sinred',0,`mesa(8);juega('bomba',1);G.d.paso='arde';G.j[G.d.lleva].visto=0;pintar()`],
  ['bomba-quien',0,`mesa(5);juega('bomba',1);G.d.paso='boom';pintar()`],['bomba-quien16',0,`mesa(16);juega('bomba',1);G.d.paso='boom';pintar()`],
  ['bomba-final',0,`mesa(16);juega('bomba',1);Bomba.explota();Bomba.cobra('j4')`,2500],['bomba-equipos',0,`mesa(3,1,3);juega('bomba',1);Bomba.explota();Bomba.cobra('@5')`,2500],
+ ['bomba-dosequipos',0,`mesa(6,2);juega('bomba',1);Bomba.explota();Bomba.cobra('j0');if(JSON.stringify(G.d.pts)!=='{"j1":3,"j3":3,"j5":3}')throw Error('reparto por equipos: '+JSON.stringify(G.d.pts))`,2500],
  ['bomba-m-lista',1,`mesa(5);juega('bomba',1);comoMovil(G.d.lleva)`],['bomba-m-arde',1,`Mecha.dura=()=>9e5;ACM.bbarde()`],['bomba-m-parar',1,`ACM.bbpara()`],
  ['bomba-m-quien',1,`mesa(8);juega('bomba',1);G.d.paso='boom';comoMovil(G.d.lleva)`],['bomba-m-quien16',1,`mesa(16);juega('bomba',1);G.d.paso='boom';comoMovil(G.d.lleva)`],
  ['bomba-m-otro',1,`mesa(5);juega('bomba',1);G.d.paso='arde';comoMovil('j'+[0,1].find(i=>'j'+i!==G.d.lleva))`]

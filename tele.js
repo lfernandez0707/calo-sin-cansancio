@@ -264,7 +264,7 @@ function responder(p,v){
  else if(g==='crono'){r=Crono.recibe(p,v);if(!r)return}
  else if(g==='subasta'){r=Subasta.recibe(p,v);if(r===undefined)return}
  else return;
- const nuevo=G.resp[p.id]===undefined;G.resp[p.id]=r;if(nuevo)tick();emitir();fichas();comprobar();
+ const nuevo=G.resp[p.id]===undefined;G.resp[p.id]=r;if(nuevo&&!Crono.callada())tick();/* oír que otro ha parado daría una pista */emitir();fichas();comprobar();
 }
 let cierre=0;
 function comprobar(){
@@ -493,7 +493,7 @@ function pasoPodio(n){
 
 function fichas(){
  const f=$('fichas'),q=['ruleta','gira','cartel','elegir','jugar','votar','juicio','suspense','reveal'].includes(G.fase),ot=document.querySelector('.otra');if(ot)ot.disabled=!puedeCambiar();f.hidden=!q;if(!q)return;
- const resp=G.fase==='votar'||(G.fase==='jugar'&&(G.juego!=='bicho'||Impostor.espera())),l=lista(),mx=Math.max(1,...l.map(p=>p.s)),oculto=G.final||G.desem;if(porEquipos())l.sort((a,b)=>a.e-b.e);
+ const resp=G.fase==='votar'||(G.fase==='jugar'&&!Crono.callada()&&(G.juego!=='bicho'||Impostor.espera())),l=lista(),mx=Math.max(1,...l.map(p=>p.s)),oculto=G.final||G.desem;if(porEquipos())l.sort((a,b)=>a.e-b.e);
  f.classList.toggle('muchos',l.length>4);f.classList.toggle('caras',l.length<13);f.style.setProperty('--col',l.length>6?Math.ceil(l.length/2):l.length);
  const h=l.map(p=>`<div class="fi ${vivo(p)?'':'off'} ${resp&&G.resp[p.id]!==undefined||G.fase==='elegir'&&G.d.rep[p.id]?'ok':''} ${porEquipos()?'eq':''}" data-t="gente" style="--c:${p.c};--e:${(EQUIPOS[p.e]||{}).c}">${caraDe(p)}<span>${p.s===mx&&!oculto?CORONA:''}${esc(p.n)}</span><b>${oculto?'?':p.s}</b>${G.fase==='reveal'&&G.d.pts&&G.d.pts[p.id]?`<i>+${G.d.pts[p.id]}</i>`:''}</div>`).join('');
  if(f.dataset.k!==G.k+G.fase||f.h!==h){f.dataset.k=G.k+G.fase;f.h=h;f.innerHTML=h}/* sin repintar en balde: el «+3» solo salta una vez */
