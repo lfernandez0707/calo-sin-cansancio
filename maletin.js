@@ -77,15 +77,19 @@ const Maletin=(()=>{
    return[pregunta('¿Cambias de maletín?')+`<div class="mlu"><p>${esc(a.n)} sabe lo que lleva y puede mentir. Pregunta y decide.</p><div class="names mld">${bo('mio','Me quedo el mío','decide')}${bo('cambio','Cambio','mira')}</div>${fin?'<p class="mls si">¡Trato hecho!</p>':`<button class="btn big red" data-m="mltrato" ${o?'':'disabled'}>Cerrar el trato</button><p class="note">${o?'Puedes cambiar de idea hasta cerrar el trato.':'Si se acaba el tiempo sin elegir, no hay cambio.'}</p>`}</div>`,'mltD'+fir]}
   if(p.ok&&!env)return[pregunta(d.q)+`<div class="mlu"><p class="llego">✓ La tele ya tiene tu apuesta. Puedes cambiarla.</p>${apuestas(a,b)}</div>`,'mltA'+fir];
   return[pregunta(d.q)+`<div class="mlu"><p>Uno acabará con el premio y otro con carbón. Si aciertas, <b>+${d.ap}</b>.</p>${apuestas(a,b)}${envio}<p class="note">Escúchalos bien: puedes cambiar hasta que se cierre el trato.</p></div>`,'mltA'+fir]}
+ /* a quien está en la pareja no le sale el botón del mando: lo tocaría creyendo que abre el suyo */
+ const sale=id=>E.juego==='maletin'&&(id===E.d.mira||id===E.d.decide);
  const apuestas=(a,b)=>`<div class="names">${[['mira',a,'Sabe lo que lleva'],['decide',b,'Tiene que decidir']].map(([r,x,t])=>`<button data-m="vota" data-id="${r}" aria-pressed="${!!env&&env.v===r}" class="${env&&env.v===r?'el':''}">${caraSVG(x.f,x.c)}${esc(x.n)}<small>${t}</small></button>`).join('')}</div>`;
  ACM.mlmira=()=>{M.mlve=E.k;manda({t:azar(4),m:crypto.getRandomValues(new Uint8Array(1))[0]&1})};
  ACM.mlver=()=>{M.mlve=E.k;pintarM()};
  ACM.mltapa=()=>{M.mlve='';pintarM()};
- ACM.mlo=b=>{if(!E.d.trato)manda({o:b.dataset.v,ya:0})};
- ACM.mltrato=()=>{if(env&&env.v.o&&!env.v.ya)manda({o:env.v.o,ya:1})};
+ /* dos toques seguidos: se repite siempre una vez, para que el visto bueno del primero no dé por llegado el segundo */
+ const dice=v=>{manda(v);if(pend)pend.corr=true};
+ ACM.mlo=b=>{if(!E.d.trato)dice({o:b.dataset.v,ya:0})};
+ ACM.mltrato=()=>{if(env&&env.v.o&&!env.v.ya)dice({o:env.v.o,ya:1})};
 
  JUEGOS.push({id:'maletin',min:3,seg:60,name:'El maletín',wl:['El','maletín'],color:'#7a4a1c',pasos:['Salen dos con un maletín cada uno: en uno hay premio y en el otro, carbón.','Uno mira el suyo en el móvil y puede mentir. El otro decide si los cambian.','El premio son 5 turrones. En la segunda ronda, el maletín de oro da 10.','Los demás apuestan quién gana: +3.']});
  CON_SUSPENSE.push('maletin');
  DIB.maletin=()=>`<div class="dib mlm2">${maleta('#c8281c','premio')}</div>`;
- return{PREMIO,APUESTA,ganador,puntos,pareja,maleta,plantea,devuelve,recibe,trato,cierra,intriga,tele,movil};
+ return{PREMIO,APUESTA,ganador,puntos,pareja,maleta,plantea,devuelve,recibe,trato,cierra,intriga,tele,movil,sale};
 })();
