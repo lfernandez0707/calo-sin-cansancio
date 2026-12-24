@@ -75,6 +75,7 @@ class Robot{
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
   if(g==='pesa')return uno([0,1]);
+  if(g==='porc')return Math.floor(Math.random()*101);
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
@@ -90,6 +91,7 @@ class Robot{
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');
   if(g==='cerca')return this.pon('#cif',v)&&envia();
+  if(g==='porc')return this.pon('#por',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
