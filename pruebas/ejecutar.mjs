@@ -5,6 +5,7 @@
    node pruebas/ejecutar.mjs version         sin conexión y cambio de versión (sw.js)
    node pruebas/ejecutar.mjs consumo         carga inicial y fluidez (a solas: mide tiempos)
    node pruebas/ejecutar.mjs turnos          ¿Verdad o trola?: rondas, turnos, equipos y sorteo, sin móviles
+   node pruebas/ejecutar.mjs cuelas          Cuela la trola: banco, votos, turrones y equipos, sin móviles
    node pruebas/ejecutar.mjs memoria         memoria de la tele en 120 rondas
    node pruebas/ejecutar.mjs fallos          fallos conocidos del juego: ¿siguen ahí? */
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import zlib from 'node:zlib';
@@ -158,14 +159,15 @@ async function fallos(b,s){
  const c=await pg.js('G.codigo');await pg.cerrar();const p2=await b.pagina();await p2.ve(s.url+'#tele');await p2.hasta('typeof G!=="undefined"&&G&&red');di(await p2.js('G.codigo')!==c,'cerrar la pestaña de la tele y abrir otra pierde la partida');await p2.cerrar();
 }
 
-async function turnos(b,s){
+async function turnos(b,s,f='trola-turnos.js'){
  const pg=await b.pagina();await pg.ve(s.url+'#tele');await pg.hasta('typeof G!=="undefined"&&G&&red');
- (await pg.js(fs.readFileSync(path.join(RAIZ,'pruebas/trola-turnos.js'),'utf8'))).forEach(([ok,t])=>nota(ok,t));nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
+ (await pg.js(fs.readFileSync(path.join(RAIZ,'pruebas/'+f),'utf8'))).forEach(([ok,t])=>nota(ok,t));nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
 
-const SIM=['doce','dibujo','trola','busca','buscaeq','maletin','subasta','subastaeq','impostor','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
+const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
+const SIM=['doce','dibujo','trola','cuela','cuelaeq','busca','buscaeq','maletin','subasta','subastaeq','impostor','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
- if(['version','consumo','memoria','fallos','turnos'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos})[arg[0]](b,s)}finally{await b.cerrar()}}
+ if(['version','consumo','memoria','fallos','turnos','cuelas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,cuelas})[arg[0]](b,s)}finally{await b.cerrar()}}
  else await casos(s,arg[0]==='real'?['completa','caido-real']:arg.length?arg:SIM);
 }catch(e){nota(false,e.stack)}
 s.cerrar();

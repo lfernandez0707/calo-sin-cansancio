@@ -33,6 +33,7 @@ class Robot{
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
+  if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
@@ -74,6 +75,7 @@ class Robot{
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
+  if(g==='cuela'){if(E.fase==='jugar')return{t:uno(['un pato','dos','una tele','el vecino','siete'])+' '+uno(['con botas','de goma','azul','que canta'])+' '+this.nombre,i:'r'+this.nombre+this.intentos};const l=this.marco.contentDocument.querySelectorAll('.cuv [data-m=vota]:not(:disabled)');return l.length?uno([...l]).dataset.id:uno(E.d.ops)[0]}
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
@@ -89,6 +91,7 @@ class Robot{
   if(g==='cerca')return this.pon('#cif',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
+  if(g==='cuela')return this.pon('#txt',v.t)&&envia();
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
    const o={bubbles:true,pointerId:7,clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.3+Math.random()*.4)};
    s.dispatchEvent(new w.PointerEvent('pointerdown',o));s.dispatchEvent(new w.PointerEvent('pointerup',o));

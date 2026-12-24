@@ -8,7 +8,7 @@ const loQueSigue=()=>(EN_RONDA.includes(G.fase)&&(Cara.va()?Cara.seguir():G.jueg
 /* sin esperar a nadie. En el dibujo se dan 5 segundos, para que los móviles manden lo que haya; al volver a tocar, ya */
 function pasarYa(){
  const f=G.fase;
- if(f==='jugar'&&G.juego==='dibujo'&&!(G.hasta&&quedan()<=5))cerrarPronto();
+ if(f==='jugar'&&['dibujo','cuela'].includes(G.juego)&&!(G.hasta&&quedan()<=5))cerrarPronto();
  else if(f==='jugar'||f==='votar')cerrar();
  else if(f!=='sala'&&f!=='gira')seguir()}
 function dejarRonda(){clearTimeout(cierre);cierre=0;clearTimeout(tPaso);devolver();G.hasta=0;music('ambiente')}
