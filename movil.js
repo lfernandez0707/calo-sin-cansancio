@@ -5,18 +5,18 @@ const yo=()=>E&&E.js.find(p=>p.id===M.id);
 const vibra=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(p)}catch(e){}};
 async function abrirMovil(codigo){
  document.body.classList.add('enmovil');mvVentana();mvOlvida(codigo);let id=memo('id-'+codigo);
- M={codigo,id,n:memo('nombre')||'',quien:Personajes.vale(memo('cara'))?memo('cara'):'',dentro:!!id,red:false,ini:Date.now(),redT:0,renueva:0,cada:12000};if(!id)M.id=azar(8);
+ M={codigo,id,n:memo('nombre')||'',quien:Personajes.vale(memo('cara'))?memo('cara'):'',dentro:!!id,ses:azar(4),red:false,ini:Date.now(),redT:0,renueva:0,cada:12000};if(!id)M.id=azar(8);
  pintarM();
- try{redM=await conectar(codigo,false,oirM,v=>{if(v&&!M.red)M.redT=Date.now();M.red=v;if(v&&M.dentro){hola(1);mvReenvia()}marca()})}catch(e){$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Este navegador no deja cifrar los mensajes. Abre el enlace con https o en Chrome o Safari.</p></section>';return}
- setInterval(()=>{if(M.dentro)hola();mvReenvia();mvSinc();mvRepManda();
+ try{redM=await conectar(codigo,false,oirM,v=>{if(v&&!M.red)M.redT=Date.now();M.red=v;if(v&&M.dentro&&!M.echado){hola(1);mvReenvia()}marca()})}catch(e){$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Este navegador no deja cifrar los mensajes. Abre el enlace con https o en Chrome o Safari.</p></section>';return}
+ setInterval(()=>{if(M.echado)return;if(M.dentro)hola();mvReenvia();mvSinc();mvRepManda();
   const t=Date.now();if(ultT&&t-ultT>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);redM.renovar(8000)}},2500);
  setInterval(()=>{mvReloj();marca()},300);
- const vuelve=()=>{if(document.hidden)return;if(Date.now()-ultT>5000)M.vuelta=Date.now();redM.renovar(6000);if(M.dentro)hola(1);mvReenvia();despierta();marca()};
+ const vuelve=()=>{if(document.hidden)return;if(Date.now()-ultT>5000)M.vuelta=Date.now();redM.renovar(6000);if(M.dentro&&!M.echado)hola(1);mvReenvia();despierta();marca()};
  document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});
  addEventListener('online',vuelve);addEventListener('offline',marca);
 }
 let wl=null;async function despierta(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-const hola=ya=>redM&&redM.decir({t:'hola',id:M.id,n:M.n,f:(M.f===undefined?memo('cara'):M.f)||undefined,ya:ya||!E?1:0});
+const hola=ya=>redM&&redM.decir({t:'hola',id:M.id,n:M.n,f:(M.f===undefined?memo('cara'):M.f)||undefined,ses:M.ses,toma:M.mio?0:1,ya:ya||!E?1:0});
 /* lo escrito y lo enviado se guardan en el móvil: sobreviven a una recarga */
 const mvGuarda=()=>{if(M&&E)memo('est-'+M.codigo,JSON.stringify({k:E.k,f:E.fase,bor,env,pend}))};
 function mvOlvida(codigo){try{Object.keys(localStorage).filter(k=>k.startsWith('calo-est-')&&k!=='calo-est-'+codigo).forEach(k=>localStorage.removeItem(k))}catch(e){}}
@@ -48,8 +48,13 @@ function oirM(m){
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
  const f=m.seg?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
- const p=yo();if(!p){M.llena=m.js.length>=16;if(!M.llena)hola(1);pintarM();marca();return}
- if(M.nuevo){M.nuevo=false;if(p.n.toLowerCase()!==M.n.toLowerCase())toast('Ese nombre ya estaba: aquí eres '+p.n);if(!m.uno&&Personajes.vale(M.f)&&p.f!==M.f){M.f='';memo('cara','');toast('Ese personaje lo acaba de coger otra persona. Elige otro.')}}
+ const p=yo();
+ /* mi sitio lo ha cogido otra página (otro móvil, otra pestaña): esta se para */
+ if(p&&p.ses){if(p.ses===M.ses){M.mio=true;M.echado=false}else if(M.mio){M.mio=false;M.echado=true}else if(!M.echado)hola(1)}
+ if(M.echado){pintarM();marca();return}
+ if(!p){M.llena=m.js.length>=16;if(!M.llena)hola(1);pintarM();marca();return}
+ if(M.nuevo){M.nuevo=false;if(p.n.toLowerCase()!==M.n.toLowerCase())toast('Ese nombre ya estaba: aquí eres '+p.n);if(!m.uno&&Personajes.vale(M.f)&&p.f!==M.f){M.f='';memo('cara','');toast('Ese personaje lo acaba de coger otra persona. Elige otro.');
+  if(m.fase==='sala'){redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}M.id=azar(8);M.dentro=M.mio=false;M.quien='';pintarM();marca();return}}}
  M.n=p.n;mvEquipoDe(p);const paso=m.k+m.fase,cambia=M.paso!==paso,primera=!M.paso;
  if(cambia){
   if(primera){let g=null;try{g=JSON.parse(memo('est-'+M.codigo))}catch(e){}if(g&&g.k===m.k){pend=g.pend;env=g.env;bor=g.bor||{};M.pk=g.k}}
@@ -117,6 +122,7 @@ function mvPon(id,html,clave){
 }
 function pintarM(){
  if(!M.dentro){if(mvMarco('puerta',`<section class="hoja mov puerta"><h1>${cut('El cuñado sabelotodo')}</h1><div class="salac"><span>Sala</span><div class="codigo" role="text" aria-label="${esc([...M.codigo].join(' '))}">${[...M.codigo].map(c=>`<b>${esc(c)}</b>`).join('')}</div></div><p class="estado" id="mvsala" role="status"></p><div id="mvfam"></div><form id="pnom" novalidate hidden><label for="nom">¿Cómo te llamas?</label><input id="nom" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nomerr" value="${esc(M.n)}"><div class="fallo" id="nomerr" role="alert"></div><button class="btn big red">Entrar en la partida</button></form><button class="btn ghost" data-m="sal">Usar otro código</button></section>`))$('pnom').onsubmit=e=>{e.preventDefault();ACM.entra()};mvPuerta();return}
+ if(M.echado){mvMarco('echado','<section class="hoja mov">'+espera('Has entrado desde otro sitio','Tu partida sigue en la otra pestaña o en el otro móvil.')+'<button class="btn big red" data-m="aqui">Seguir aquí</button></section>');return}
  const p=yo();if(!p){mvMarco('espera'+!!M.llena,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
  const f=E.fase,g=E.juego,d=E.d;let h='',clave='';const arma=mvArmando(p);if(f!=='sala'&&!arma)Taller.cierra();
  mvMarco('juego','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div><div id="mvmando"></div></section>');
@@ -156,11 +162,11 @@ const mvLleva=i=>E&&i?E.js.find(p=>p.f===i):null,mvSabe=i=>((mvLleva(i)||{}).n||
 function mvFamilia(){
  const f=$('pnom');if(!f||!E)return;let h='';
  if(!E.uno){const x=mvLleva(M.quien);
-  if(x&&x.on&&!M.quiere){M.quien='';M.dup='';mvNombre('');toast(x.n+' ya lleva ese personaje. Elige otro.')}
   h=M.quien?`<div class="soytu">${M.quien==='otro'?'':Personajes.svg(M.quien)}<button type="button" class="btn ghost" data-m="quien" data-id="">${M.quien==='otro'?'Volver a la familia':'No soy yo'}</button></div>`
-   :`<h2>¿Quién eres?</h2><div class="names gal">${Personajes.LISTA.map(({id})=>{const x=mvLleva(id),n=mvSabe(id);return `<button type="button" data-m="quien" data-id="${id}" ${x&&x.on?'disabled':''} aria-label="${esc(n||'Personaje '+id.slice(1))}${x?x.on?', ya está dentro':', sin conexión':''}">${Personajes.svg(id)}<span>${esc(n)}</span>${x?`<small>${x.on?'Ya está dentro':'Sin conexión'}</small>`:''}</button>`}).join('')}<button type="button" data-m="quien" data-id="otro" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div>`;
+   :`<h2>¿Quién eres?</h2><div class="names gal">${Personajes.LISTA.map(({id})=>{const x=mvLleva(id),n=mvSabe(id);return `<button type="button" data-m="quien" data-id="${id}" class="${x&&x.on?'puesto':''}" aria-label="${esc(n||'Personaje '+id.slice(1))}${x?x.on?', ya está dentro':', sin conexión':''}">${Personajes.svg(id)}<span>${esc(n)}</span>${x?`<small>${x.on?'Ya está dentro':'Sin conexión'}</small>`:''}</button>`}).join('')}<button type="button" data-m="quien" data-id="otro" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div>`;
  }
- f.hidden=!E.uno&&!M.quien;mvPon('mvfam',h);
+ const sabe=!E.uno&&(E.fam||{}).fijo&&Personajes.vale(M.quien)&&E.fam[M.quien],b=f.querySelector('.btn.red'),t=sabe?'¡Soy '+sabe+'!':'Entrar en la partida';if(sabe&&$('nom').value!==sabe)$('nom').value=sabe;
+ f.hidden=!E.uno&&!M.quien;f.classList.toggle('sabido',!!sabe);if(b.textContent!==t)b.textContent=t;mvPon('mvfam',h);
 }
 function mvPuerta(){
  const e=$('mvsala');if(!e)return;mvModo();mvFamilia();const t=Date.now(),n=E?E.js.length:0,hay=E&&t-ultT<15000;let c='',x;
@@ -178,7 +184,7 @@ function mvNombre(h){const e=$('nomerr');if(!e||e.dataset.h===h)return;e.dataset
 /* nombre repetido: si quien lo lleva está desconectado, puede ser la misma persona con otro navegador */
 function mvRepe(n){
  const x=E.js.find(p=>p.n.toLowerCase()===n.toLowerCase());if(!x){M.dup='';mvNombre('');return false}
- M.dup=n;mvNombre(x.on?`${E.uno?'Ya hay un equipo':'Ya hay alguien'} que se llama ${esc(x.n)}. Pon otro nombre. Si ${E.uno?'es el tuyo':'eres tú'}, espera unos segundos.`:`${esc(x.n)} ya está en la partida, pero sin conexión. <button type="button" class="btn" data-m="recupera" data-id="${esc(x.id)}">${E.uno?'Es mi equipo, seguir desde aquí':'Soy yo, volver a mi sitio'}</button> Si no ${E.uno?'es el tuyo':'eres tú'}, ${mvLleva(M.quien)===x?'elige otro personaje':'pon otro nombre'}.`);return true;
+ M.dup=n;mvNombre(`${esc(x.n)} ya está en la partida${x.on?'':', pero sin conexión'}. <button type="button" class="btn" data-m="recupera" data-id="${esc(x.id)}">${E.uno?'Es mi equipo, seguir desde aquí':'Soy yo, volver a mi sitio'}</button> Si no ${E.uno?'es el tuyo':'eres tú'}, ${mvLleva(M.quien)===x?'elige otro personaje':'pon otro nombre'}.`);return true;
 }
 function mvEntra(){A();M.quiere=false;M.dup='';M.dentro=true;if(E&&!E.uno&&M.f!==undefined)memo('cara',M.f);memo(E&&E.uno?'equipo':'nombre',M.n);memo('id-'+M.codigo,M.id);despierta();hola(1);pintarM();marca()}
 
@@ -251,7 +257,8 @@ const ACM={
   if(!E||Date.now()-ultT>15000){if($('mvsala').classList.contains('mal')){mvNombre('Todavía no podemos entrar: mira el aviso de arriba.');return}M.quiere=true;mvNombre('Entrarás en cuanto encontremos la sala…');return}
   if(E.js.length>=16){mvNombre('La sala está llena: caben 16 jugadores.');return}
   const x=!E.uno&&mvLleva(M.quien);if(mvRepe(x?x.n:n)){$('nom').focus();return}M.f=E.uno?undefined:Personajes.vale(M.quien)?M.quien:Retrato.vale(memo('cara'))?memo('cara'):'';M.nuevo=true;mvEntra()},
- recupera(b){const x=E.js.find(p=>p.id===b.dataset.id);if(!x||x.on)return;M.id=x.id;M.n=x.n;if(!E.uno)M.f=typeof x.f==='string'?x.f:'';mvEntra()},
+ aqui(){M.echado=false;M.mio=false;hola(1);pintarM()},
+ recupera(b){const x=E.js.find(p=>p.id===b.dataset.id);if(!x)return;M.id=x.id;M.mio=false;M.n=x.n;if(!E.uno)M.f=typeof x.f==='string'?x.f:'';mvEntra()},
  sal(){const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
  cara(){const p=E.js.find(x=>x.id===M.id);if(p)Taller.abre(p.f,p.c,c=>{if(c===p.f)return;M.f=c;memo('cara',c);mvDice({t:'cara',id:M.id,f:c})},E.js.filter(x=>x.id!==M.id).map(x=>x.f))},
  sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
