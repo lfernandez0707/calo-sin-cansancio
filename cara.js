@@ -160,11 +160,11 @@ function pJuego(){
  ${bandos(r,estatica)}</div>
  <div class="der"><p class="fmt">${esc(T[i][0])}</p><div id="reloj" class="reloj"><b>${s}</b><small>${s===1?'segundo':'segundos'}</small></div>
  ${!s?ult?prin('gana','¿Quién ha ganado?'):prin('sigue',j.turnos?`Turno: ${esc(equipo(r,T[i+1][2]))}`:T[i+1][0]):prin('va',r.corre?'Parar':ent?'¡Empezar!':'Seguir')}</div></div>
- <div class="row pie">${s?ult?boton('gana','Acabar ya: ¿quién ha ganado?'):boton('sigue',j.turnos?`Pasar ${r.f==='1c1'?'a ':'al '}${esc(elEquipo(r,T[i+1][2]).replace(/^el /,''))}`:'Pasar a: '+T[i+1][0].toLowerCase()):''}${!ent?boton('repon','Reiniciar el reloj'):''}${i?boton('antes',j.turnos?'Volver al turno anterior':'Volver al paso anterior'):''}${j.mazo?boton('otrat','Otra tarjeta'):''}${boton('reglas','Reglas')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}${mudo()}</div></section>`;
+ <div class="row pie">${s?ult?boton('gana','Acabar ya: ¿quién ha ganado?'):boton('sigue',j.turnos?`Pasar ${r.f==='1c1'?'a ':'al '}${esc(elEquipo(r,T[i+1][2]).replace(/^el /,''))}`:'Pasar a: '+T[i+1][0].toLowerCase()):''}${!ent?boton('repon','Reiniciar el reloj'):''}${i?boton('antes',j.turnos?'Volver al turno anterior':'Volver al paso anterior'):''}${j.mazo?boton('otrat','Cambiar por otra'):''}${boton('reglas','Reglas')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}${mudo()}</div></section>`;
  verReloj();if(j.turnos&&r.eq.length>1)document.querySelectorAll('.bando').forEach((b,x)=>b.classList.toggle('espera',!j.papeles&&x!==de));
  pon('va',()=>corre(!r.corre));pon('repon',()=>ponPaso(i));pon('sigue',()=>ponPaso(i+1));pon('antes',()=>ponPaso(i-1));
  pon('gana',()=>{r.corre=false;r.fase='gana';marcados=[];apunta();pinta()});
- pon('otrat',()=>{const x=Math.min(r.turno,r.tarj.length-1);r.tarj[x]=carta(j,r.tarj[x]);visto=0;apunta();pinta()});
+ pon('otrat',()=>{const x=Math.min(r.turno,r.tarj.length-1);r.tarj[x]=carta(j,r.tarj[x]);visto=0;ponPaso(i)});
  pon('reglas',()=>{r.corre=false;r.fase='reglas';apunta();pinta()});pon('pasa',()=>{est.pasados.push(j.id);nueva()});
  pon('ensena',()=>{visto=1;clearTimeout(tVisto);if(j.tapada!=='queda')tVisto=setTimeout(()=>{visto=0;if(est.pant==='ronda'&&est.ronda.fase==='juego')pinta()},8000);pinta()})}
 const da=(l,n)=>Object.fromEntries(l.map(x=>[x,n]));

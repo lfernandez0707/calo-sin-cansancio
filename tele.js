@@ -388,12 +388,10 @@ function girar(){
  giro+=2160+(((360-(i*a+a/2)+(Math.random()-.5)*a*.7)-giro%360)%360+360)%360;spinning=true;$('wheel').style.transform=`rotate(${giro}deg)`;spinTicks(n);
  setTimeout(()=>{girando=spinning=false;G.juego=l[i].id;G.hechos.push(l[i].id);G.ronda=0;G.cambios=0;G.d={};G.resp={};G.k=azar(4);fanfare();papelillos(120);fase('cartel')},quieto()?900:5700);
 }
-/* como mucho dos cambios por juego, y nunca con media mesa ya contestada. El papel gastado se devuelve */
+/* cambiar por otra lo lleva pasar.js. Forzada (se ha ido quien jugaba) es la ronda entera otra vez, y el papel gastado se devuelve */
 function otra(forzada){
- if(G.fase!=='jugar')return;if(forzada!==true){if(!puedeCambiar()){toast(G.juego==='subasta'?'Ya no se puede cambiar el reto':G.cambios>1?'Ya habéis cambiado dos preguntas en este juego':'Ya ha contestado media mesa: no se cambia');return}G.cambios++}
- clearTimeout(cierre);cierre=0;if(Cara.va()&&forzada!==true){Cara.otra();return}
- if((G.d.rep||G.juego==='busca')&&forzada!==true){if(G.juego==='bicho')devolver();G.k=azar(4);G.resp={};plantear();return}/* otra pregunta, mismos representantes */
- devolver();G.ronda--;ronda()}
+ if(forzada!==true){cambiar();return}if(G.fase!=='jugar')return;
+ clearTimeout(cierre);cierre=0;devolver();G.ronda--;ronda()}
 function ronda(){
  if(faltan()){toast('Para «'+juego(G.juego).name+'» hacen falta '+minDe(juego(G.juego))+'.');irTabla();return}/* p. ej. se quita al bicho y quedan 2 */
  const g=G.juego;G.ronda++;G.final=false;G.final=ultima(G.ronda);G.nota='';G.k=azar(4);G.resp={};G.d={};G.it=null;G.turno=null;const js=dentro().length?dentro():lista();G.n=js.length;
