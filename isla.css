@@ -2,15 +2,18 @@
 .isla{display:grid!important;grid-template-columns:minmax(0,1fr) min(27vw,25em);gap:.6em;padding:14px!important;height:100%;box-sizing:border-box;align-items:stretch}
 body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px);max-width:none;box-sizing:border-box}body[data-fase=isla] :is(#actor,#fichas){display:none}
 .ismar{position:relative;min-width:0;border:5px solid var(--ink);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#5fb7b5,#2b8791 75%)}
-.ismapa{position:absolute;inset:0;width:100%;height:100%}.isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.sua{fill:#8a6d3f}.isnp{font-size:17px;fill:var(--cr)}
-.isola{animation:isola 4s ease-in-out infinite alternate}@keyframes isola{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
-.isbar{animation:isbar 9s ease-in-out infinite alternate}@keyframes isbar{from{transform:translate(0,0)}50%{transform:translate(20px,-5px)}to{transform:translate(38px,3px)}}
-.iscan{animation:iscan 7s steps(14) infinite alternate}@keyframes iscan{from{transform:translateX(-46px)}to{transform:translateX(34px)}}
-.isnub{animation:isnub 50s linear infinite alternate}@keyframes isnub{from{transform:translateX(-60px)}to{transform:translateX(120px)}}
-.iscop{animation:iscop 5s linear infinite}@keyframes iscop{0%{transform:translate(0,-8px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(14px,120px);opacity:0}}
+.iscen,.iscam,.isfon,.ismapa{position:absolute;inset:0;width:100%;height:100%}.isfon{object-fit:cover}.iscen.cruza{animation:iscruza .8s ease-out}@keyframes iscruza{from{opacity:0;transform:scale(1.06)}}
+.isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.sua{fill:#7a5a2a}.isnp{font-size:16px;fill:var(--cr);paint-order:stroke;stroke:#1b120c!important;stroke-width:3px!important}
+.ispe *{stroke:#1b120c;stroke-width:7.5px}.isf.fuera{display:none}
+#ispro{fill:#fff3a8;stroke:#f0b428;stroke-width:5;animation:ispro 1s ease-in-out infinite alternate}@keyframes ispro{from{opacity:.35}to{opacity:.95}}
+.isbri{animation:isbri 5s ease-in-out infinite;opacity:0}@keyframes isbri{0%,55%,100%{opacity:0;transform:translateX(-8px)}75%{opacity:.75;transform:translateX(8px)}}
+.isdes path{animation:isdes 3.4s ease-in-out infinite}@keyframes isdes{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}78%{opacity:.9;transform:scale(1.15) rotate(35deg)}}
+.iscop{animation:iscop 5s linear infinite}@keyframes iscop{0%{transform:translate(0,-12px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(20px,170px);opacity:0}}
 .isest{animation:isest 1.4s steps(6) infinite alternate}@keyframes isest{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.1)}}
+.isbal{animation:isbal 2.6s calc(var(--i)*-.7s) ease-in-out infinite alternate}@keyframes isbal{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}.toca .isbal{animation:isbote .62s ease-in-out infinite alternate}@keyframes isbote{from{transform:scale(1.04,.96)}to{transform:translateY(-9px) scale(.98,1.03)}}
+.isfle{display:none}.toca .isfle{display:block;animation:isfle .5s ease-in-out infinite alternate}@keyframes isfle{to{transform:translateY(-9px)}}
+#isvia{position:absolute;right:10px;bottom:10px;z-index:1}#isvia:empty{display:none}.isvia{list-style:none;margin:0;padding:.35em;display:flex;gap:.35em;border:4px solid var(--ink);border-radius:16px;background:var(--papel),var(--card);box-shadow:0 5px 0 var(--ink);font-size:min(1.05vw,1.9vh)}.isvia li{position:relative;width:7.6em;height:5.7em;border:3px solid var(--ink);border-radius:9px;overflow:hidden}.isvia li:not(.aqui) img{filter:saturate(.45)}.isvia .aqui{outline:4px solid var(--yel)}.isvia img{width:100%;height:100%;object-fit:cover;display:block}.isvia li>span{position:absolute;inset:auto 0 2px;display:flex;justify-content:center;gap:1px}.isvia .isro{width:1.75em;height:1.75em;border-width:2px;outline-width:2px}
 .isf{transition:transform .3s ease-in-out}.isf .cara{height:auto}.salta .isca{animation:isbota .3s ease-out}@keyframes isbota{0%{transform:none}45%{transform:translateY(-17px) scale(.95,1.06)}85%{transform:scale(1.07,.92)}}
-.isf.toca{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff)}
 #islad{display:flex;flex-direction:column;gap:.5em;min-height:0;font-size:min(1.55vw,2.75vh)}#islad h2{margin:0;padding-right:min(100px,8vw);min-height:42px;font-size:1.75em;line-height:42px;white-space:nowrap}
 .isro{display:block;flex:none;width:2.1em;height:2.1em;border-radius:50%;overflow:hidden;border:.13em solid var(--ink);outline:.14em solid var(--c);background:var(--cr)}.isro .cara{display:block;width:108%;height:auto;margin:-2% 0 0 -4%}.isro.gr{width:6em;height:6em;border-width:.28em;outline:.32em solid var(--cr);margin:.4em .4em .25em}
 .ispu{list-style:none;margin:0;padding:0;display:grid;gap:.3em}.ispu li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6em;padding:.1em .6em .1em .4em;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(#ffffff2e,#0000 45%),var(--c);color:var(--cr);box-shadow:0 4px 0 var(--ink);font:800 1.1em/1.05 var(--txt)}.ispu .isro{width:1.75em;height:1.75em;margin:.1em;outline-color:var(--cr);outline-width:.1em}
@@ -32,9 +35,7 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .isre{height:.7em;border:3px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--cr);margin-top:.4em}.isre i{display:block;height:100%;background:var(--red);transform-origin:0 50%;animation:isre linear both}@keyframes isre{to{transform:scaleX(0)}}
 #isadm{border:5px solid var(--ink);border-radius:24px;background:var(--card);padding:1em 1.3em;max-width:min(92vw,44em)}#isadm ul{list-style:none;margin:0 0 .8em;padding:0;display:grid;gap:.4em}#isadm li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:.6em;border-left:12px solid var(--c);padding-left:.5em}#isadm .cs .cara{height:2em}
 .isga{display:inline-block;padding:.3em .8em 0;border:4px solid var(--ink);border-radius:20px;background:linear-gradient(#ffffff2e,#0000 45%),var(--c)}.isga .cs .cara{height:4.6em}
-/* luces, humo y papel */
-.isluz{animation:isluz 1.7s steps(2) infinite alternate}@keyframes isluz{to{opacity:.55}}.ishum{animation:ishum 3.6s linear infinite}@keyframes ishum{0%{transform:translate(-3px,8px);opacity:0}30%{opacity:.9}100%{transform:translate(9px,-16px);opacity:0}}
-.ismar::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--papel);opacity:.55}#iscar{z-index:1}
+.ismar::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px #1b120c66;border-radius:16px}#iscar{z-index:1}
 /* sala: con un ajuste más, la fila se parte en dos si no cabe */
 .ajus{flex-wrap:wrap;row-gap:.35em}
 /* móvil */

@@ -190,22 +190,24 @@ const Isla=(()=>{
  const pasoM=()=>va()&&G.fase==='isla'?''+G.isla.num:'';
 
  /* ================= EL DIBUJO DE LA ISLA ================= */
- /* Tablero plano: un camino ancho de casillas pegadas que sube en eses por cuatro zonas, de la playa a la cima nevada */
- const W=1000,H=770,XI=190,XD=810;
- let PT=[],TR=[],R=20,FI=[],AN=80;
- const r1=n=>+n.toFixed(1),d=l=>'M'+l.map(p=>r1(p.x)+' '+r1(p.y)).join('L');
- const filas=n=>n>50?{r:5,g:121,an:64,y0:652}:{r:4,g:158,an:80,y0:652};
- function camino(n){
-  const{r,g,an,y0}=filas(n),l=[];AN=an;FI=Array.from({length:r},(_,i)=>y0-i*g);
-  const mete=(x,y)=>l.push({x,y}),onda=(x,i)=>7*Math.sin((x-XI)/(XD-XI)*2*Math.PI+i*Math.PI);
-  for(let i=0;i<r;i++){const der=(r-i)%2===0,y=FI[i];let a=der?XI:XD,b=der?XD:XI;if(!i)a+=der?62:-62;if(i===r-1)b=XI+150;
-   for(let q=0;q<=80;q++){const x=a+(b-a)*q/80;mete(x,y+onda(x,i))}
-   if(i<r-1)for(let q=1;q<40;q++){const t=q/40*Math.PI;mete(b+(der?1:-1)*Math.sin(t)*g/2,y-g/2+Math.cos(t)*g/2)}}
-  const s=[0];for(let i=1;i<l.length;i++)s.push(s[i-1]+Math.hypot(l[i].x-l[i-1].x,l[i].y-l[i-1].y));
-  const T=s.at(-1),N=n-1,en=q=>{let j=1;while(j<l.length-1&&s[j]<q)j++;const a=l[j-1],b=l[j],f=(q-s[j-1])/(s[j]-s[j-1]||1),w=Math.hypot(b.x-a.x,b.y-a.y)||1;return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,nx:-(b.y-a.y)/w,ny:(b.x-a.x)/w}};
-  /* cada casilla es un trozo del camino, con sus dos bordes */
-  TR=[null];for(let k=0;k<N;k++){const v=[];for(let q=0;q<=8;q++)v.push(en(T*(k+q/8)/N));const h=an/2;TR.push([...v.map(p=>({x:p.x+p.nx*h,y:p.y+p.ny*h})),...v.reverse().map(p=>({x:p.x-p.nx*h,y:p.y-p.ny*h}))])}
-  const der=r%2===0;R=Math.min(T/N,an)/2;return[{x:der?XI-32:XD+32,y:y0-4},...Array.from({length:N},(_,k)=>en(T*(k+.5)/N)),{x:XI+48,y:FI[r-1]+2}]}
+ /* El viaje: una sola línea de casillas repartida en islas de POR casillas. Cada isla es un fondo 4:3 y la línea central de su camino, en % del fondo,
+    del muelle de salida al final. La montaña es siempre la última y tiene la meta. Para añadir otra, una línea aquí */
+ const ISLAS=[
+  {id:'a',n:'El puerto',cam:[[23.5,82.3],[26.6,80.4],[31.1,78.3],[36.5,77.1],[42.6,76.1],[49.5,75.2],[56.5,74.3],[62.5,72.9],[68.0,71.2],[73.0,69.0],[77.2,66.6],[80.2,63.7],[81.8,60.7],[81.7,57.5],[80.2,54.5],[77.6,52.6],[73.7,51.2],[68.4,50.1],[62.2,49.3],[56.0,49.0],[49.5,48.7],[43.0,47.9],[36.9,46.5],[31.7,44.5],[27.6,41.9],[24.8,39.0],[23.5,36.1],[24.4,33.2],[27.0,30.8],[30.8,29.3],[35.7,28.4],[41.3,28.2],[47.2,28.4],[53.2,28.7],[58.8,28.7],[63.4,27.5],[67.5,25.9],[71.8,24.3],[74.9,23.1]]},
+  {id:'b',n:'La feria',cam:[[24.6,82.0],[28.3,79.3],[33.4,76.4],[39.0,74.9],[44.9,74.0],[50.7,73.3],[56.5,72.7],[62.4,71.7],[68.0,70.3],[72.7,68.3],[76.5,66.0],[79.3,63.0],[80.9,59.8],[81.1,56.7],[80.0,53.9],[77.5,52.0],[73.7,50.5],[68.4,49.6],[62.2,49.0],[56.0,48.7],[49.5,48.4],[43.0,47.7],[36.9,46.5],[31.7,44.5],[27.6,41.9],[24.8,39.0],[23.5,36.1],[24.4,33.2],[27.0,30.8],[30.8,29.1],[35.7,28.0],[41.3,27.8],[47.2,28.0],[53.2,28.5],[58.8,28.7],[63.4,27.6],[67.5,26.2],[71.8,24.6],[74.9,23.4]]},
+  {id:'m',n:'La montaña',meta:1,cam:[[25.6,80.0],[28.1,77.6],[31.7,75.0],[36.1,73.9],[40.9,73.3],[45.9,73.3],[50.9,73.2],[55.8,72.4],[60.8,71.3],[65.9,69.7],[70.7,67.7],[75.0,65.2],[78.5,62.4],[80.7,59.3],[81.7,56.1],[81.7,53.0],[80.6,50.5],[78.6,49.1],[76.1,48.8],[73.1,49.8],[70.0,51.6],[66.9,53.7],[63.6,55.8],[59.6,57.4],[55.1,58.6],[50.2,59.1],[45.2,59.0],[40.1,58.0],[35.3,56.5],[30.8,54.7],[26.8,52.4],[23.4,49.3],[20.8,45.9],[19.5,42.7],[19.4,39.7],[20.6,37.1],[22.8,35.2],[25.9,34.4],[29.6,34.6],[33.7,36.0],[38.1,37.8],[43.0,39.3],[48.0,40.3],[53.1,40.1],[57.9,38.9],[62.0,36.8],[65.0,34.0],[66.5,30.9],[66.7,27.8],[65.7,24.9],[63.9,22.3],[61.6,20.2],[59.1,18.5],[56.6,17.4],[53.7,16.8],[49.0,17.0],[44.5,17.8],[41.6,19.3],[39.8,21.4],[39.2,23.6],[39.7,25.9],[41.3,28.0],[43.8,29.3],[47.2,28.4],[50.1,27.0]]}];
+ const W=1600,H=1200,ESC=y=>.62+.38*Math.min(1,Math.max(0,(y/H-.15)/.62)),r1=n=>+n.toFixed(1);
+ const cuantas=n=>Math.min(ISLAS.length,Math.max(1,Math.round(n/40))),deN=n=>Math.ceil(n/cuantas(n)),islaDe=(p,n)=>Math.min(cuantas(n)-1,Math.floor(p/deN(n)));
+ const viaje=n=>ISLAS.slice(-cuantas(n));
+ let PT=[],R=40,VE=-1;
+ /* las casillas de una isla, a la misma distancia contando la perspectiva: arriba, más pequeñas y más juntas. Devuelve {x,y,e} por posición */
+ function camino(isla,n){
+  const P=isla.cam.map(([x,y])=>[x*W/100,y*H/100]),Q=[],cr=(a,b,c,d,t)=>[0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t**3));
+  for(let i=0;i<P.length-1;i++)for(let t=0;t<8;t++)Q.push(cr(P[Math.max(0,i-1)],P[i],P[i+1],P[Math.min(P.length-1,i+2)],t/8));Q.push(P.at(-1));
+  /* detrás del árbol de la montaña no se para nadie: ese trozo casi no cuenta */
+  const L=[0];for(let i=1;i<Q.length;i++){const[a,b]=[Q[i-1],Q[i]];L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1])/ESC((a[1]+b[1])/2)*(isla.meta&&a[0]/W>.445&&a[0]/W<.565&&a[1]/H<.19?.03:1))}
+  const u=isla.meta?n:n-1,T=L.at(-1);R=Math.min(43,T/u*.47);let j=0;
+  return Array.from({length:u+1},(_,k)=>{const q=T*k/u;while(j<L.length-2&&L[j+1]<q)j++;const f=(q-L[j])/(L[j+1]-L[j]||1),x=Q[j][0]+(Q[j+1][0]-Q[j][0])*f,y=Q[j][1]+(Q[j+1][1]-Q[j][1])*f;return{x,y,e:ESC(y)}})}
  const ico={
   avanza:'<path d="M0 9V-8M-8-1 0-9l8 8" fill="none"/>',retrocede:'<path d="M0-9V8M-8 1 0 9l8-8" fill="none"/>',
   duelo:'<path d="M-8 9 8-8M8 9-8-8" fill="none"/><path d="M-9 3l6 6M9 3l-6 6" fill="none"/>',otra:'<rect x="-8" y="-8" width="16" height="16" rx="4" fill="#fff6dc" stroke="none"/><g fill="#1b120c" stroke="none"><circle cx="-3.800" cy="-3.800" r="2"/><circle cx="3.800" cy="3.800" r="2"/><circle r="2"/></g>',
@@ -213,70 +215,51 @@ const Isla=(()=>{
  const COL={normal:'#fdf4da',avanza:'#2f8a3e',retrocede:'#2b5fa8',duelo:'#c8281c',otra:'#e09a1c',cambio:'#7a3b6b',reto:'#1f6f78',sorpresa:'#f0b428',contra:'#3b3b3b'};
  const icono=(t,x=0,y=0,k=1)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})" stroke="#fff6dc" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round">${ico[t]||''}</g>`;
  const insignia=t=>`<svg class="isi" viewBox="-17 -17 34 34" aria-hidden="true"><circle r="14.500" fill="${COL[t]}" stroke="#1b120c" stroke-width="3"/>${icono(t)}</svg>`;
- const cosa=(x,y,k,h)=>`<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(k*100)/100})" stroke="#1b120c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${h}</g>`;
- const COSAS={
-  palmera:'<path d="M-7 0q10-34 2-66l11-2q10 36 7 68Z" fill="#a9692f"/><path d="M2-66q-34-26-54 6 28-12 54-6ZM2-66q34-26 56 4-28-10-56-4ZM2-66q-20-40-48-28 30 4 48 28ZM2-66q18-42 46-30-28 6-46 30Z" fill="#2f8a3e"/><circle cx="-24" cy="-57" r="7" fill="#c8281c"/><circle cx="28" cy="-57" r="7" fill="#f0b428"/>',
-  abeto:'<path d="M-6 0v-12H6V0Z" fill="#8a5a2b"/><path d="M0-78 20-48H12L30-12H-30L-12-48h-8Z" fill="#2f6b3a"/><path d="M0-78 13-58Q6-52 0-57-6-52-13-58Z" fill="#fff"/>',
-  arbol:'<path d="M-6 0v-12H6V0Z" fill="#8a5a2b"/><path d="M0-84 22-52H13L33-12H-33L-13-52h-9Z" fill="#2f8a3e"/><path d="M-15-44q15 10 28-2M-24-24q24 12 46-3" fill="none" stroke="#f0b428"/><g class="isluz" stroke-width="2.500"><circle cx="-8" cy="-34" r="5" fill="#c8281c"/><circle cx="14" cy="-20" r="5" fill="#f0b428"/><circle cx="-16" cy="-17" r="5" fill="#8fd0c8"/><circle cx="6" cy="-52" r="5" fill="#ff5a3c"/></g><path d="M0-98 4-88 14-88 6-81 9-71 0-77-9-71-6-81-14-88-4-88Z" fill="#f0b428" stroke-width="3"/>',
-  casa:'<path d="M17-46v-18h12v28" fill="#a33b2a"/><path d="M-30 0v-34h60V0Z" fill="var(--k,#d98b4a)"/><path d="M-39-31 0-66l39 35q-7 7-13 0-7 7-13 0-7 7-13 0-7 7-13 0-7 7-13 0-7 7-13 0Z" fill="#fff"/><path d="M-7 0v-20q7-8 14 0V0Z" fill="#5b3216"/><g class="isluz"><path d="M13-23h11v11H13ZM-24-23h11v11h-11Z" fill="#ffd65a" stroke-width="3"/></g><g class="ishum" fill="#fffdf4" stroke-width="3"><circle cx="23" cy="-74" r="6"/><circle cx="30" cy="-86" r="8"/></g>',
-  iglesia:'<path d="M-34 0v-32h44V0Z" fill="#f4e1b5"/><path d="M-40-30-12-50l28 20Z" fill="#fff"/><path d="M8 0v-56h26V0Z" fill="#f4e1b5"/><path d="M3-54 21-84 39-54Z" fill="#c8281c"/><path d="M21-84v-12M16-91h10" fill="none"/><circle cx="21" cy="-40" r="6" fill="#ffd65a" stroke-width="3"/><path d="M-18 0v-15q6-7 12 0V0Z" fill="#5b3216"/>',
-  farola:'<path d="M0 0v-52" stroke-width="6"/><g class="isluz"><circle cy="-58" r="9" fill="#ffd65a"/></g>',
-  sombrilla:'<path d="M0 0v-52" stroke-width="5"/><path d="M-36-44Q0-86 36-44Q24-52 12-44 0-52-12-44-24-52-36-44Z" fill="#c8281c"/><path d="M-12-44Q-10-62 0-65 10-62 12-44 0-52-12-44Z" fill="#fff6dc"/><path d="M14 0h34l8-7H22Z" fill="#1f6f78"/>',
-  castillo:'<path d="M-30 0v-24h10v-8h8v8h7v-22h10v-8h8v8h8v22h9V0Z" fill="#e0b25c"/><path d="M9-54v-16l16 6-16 6" fill="#c8281c"/><path d="M-6 0v-12q6-7 12 0V0Z" fill="#8a5a2b"/>',
-  pelota:'<circle cy="-15" r="15" fill="#fff6dc"/><path d="M-15-15Q0-30 15-15M0-30Q-9-15 0 0" fill="none" stroke="#c8281c" stroke-width="5"/><circle cy="-15" r="15" fill="none"/>',
-  tronco:'<path d="M-26 0v-16h46V0Z" fill="#a9692f"/><circle cx="20" cy="-8" r="8" fill="#efd59b"/><path d="M-14-16q0-12 8-12t8 12M-6-28v-6" fill="#c8281c"/>',
-  reno:'<path d="M-20 0v-22M-12 0v-20M10 0v-20M18 0v-22" stroke-width="6"/><path d="M-24-20q0-16 18-16h14l8-14 16 2q8 8-2 13l-9 3q-2 14-14 14h-20q-11 0-11-2Z" fill="#b9793a"/><path d="M18-50q-8-6-6-18M12-60l-9-2M26-49q4-8 2-18M29-60l9-3" fill="none"/><circle cx="35" cy="-42" r="5" fill="#e4572e"/><circle cx="25" cy="-43" r="1.500"/>',
-  muneco:'<circle cy="-17" r="18" fill="#fff"/><circle cy="-45" r="13" fill="#fff"/><path d="M-11-55h22v-15h-22ZM-17-55h34" fill="#1b120c"/><path d="M1-45l15 4-15 2Z" fill="#e4572e" stroke-width="2"/><path d="M-12-33q12 7 24 0" fill="none" stroke="#c8281c" stroke-width="7"/><circle cx="-5" cy="-48" r="1"/><circle cx="6" cy="-48" r="1"/>',
-  iglu:'<path d="M-40 0Q-38-46 0-46T40 0Z" fill="#dff0f2"/><path d="M-36-16h72M-26-32h52M-14-32v16M12-32v16M0-46v14M-24-16V0M25-16V0" fill="none" stroke="#7fb0b8" stroke-width="3"/><path d="M-14 0q0-24 14-24T14 0Z" fill="#1b120c"/>'};
- /* lo que mide de alto cada adorno, para que quepa entero entre dos filas del camino */
- const ALTOS={palmera:92,abeto:78,arbol:99,casa:68,iglesia:97,farola:68,sombrilla:68,castillo:71,pelota:46,tronco:42,reno:63,muneco:72,iglu:48};
- const pon1=(n,x,y,k,c)=>cosa(x,y,k,c?`<g style="--k:${c}">${COSAS[n]}</g>`:COSAS[n]);
- const barca=(x,y)=>`<g class="isbar"><g transform="translate(${x} ${y}) scale(.8)" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"><path d="M-46 0h92L30 24h-62Z" fill="#c8281c"/><path d="M0-4v-62" /><path d="M5-62 38-10H5Z" fill="#fff6dc"/><path d="M-5-52-28-10h23Z" fill="#f0b428"/></g></g>`;
  const EST='M0-34 9-11 34-10 14 5 21 29 0 15-21 29-14 5-34-10-9-11Z';
- const cangrejo=(x,y,k)=>`<g class="iscan"><g transform="translate(${x} ${y}) scale(${k})" stroke="#1b120c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-22 6l-12 8M-20 12l-8 12M22 6l12 8M20 12l8 12M-22-6l-14-10M22-6l14-10" fill="none"/><circle cx="-40" cy="-20" r="9" fill="#e4572e"/><circle cx="40" cy="-20" r="9" fill="#e4572e"/><ellipse rx="25" ry="17" fill="#e4572e"/><circle cx="-8" cy="-5" r="5" fill="#fff"/><circle cx="8" cy="-5" r="5" fill="#fff"/><path d="M-7-4v1M7-4v1M-7 6q7 6 14 0" fill="none"/><path d="M-16-15Q0-46 22-30l-6 15Z" fill="#c8281c"/><path d="M-19-14h38" stroke="#fff" stroke-width="7"/><circle cx="23" cy="-30" r="5" fill="#fff"/></g></g>`;
- const nube=(x,y,k,t)=>`<g class="isnub" style="animation-duration:${t}s"><path transform="translate(${x} ${y}) scale(${k})" d="M-46 14q-22-4-12-22 8-14 24-8 6-22 30-16 18 4 18 18 24-6 28 12 2 16-16 16Z" fill="#fffdf4" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/></g>`;
- const nieve=()=>`<g fill="#fff" stroke="#8fb0b4" stroke-width="1">${Array.from({length:12},(_,i)=>`<circle class="iscop" style="animation-delay:-${(i*.53).toFixed(2)}s;animation-duration:${4+i%4}s" cx="${150+i*58}" cy="${36+(i*37)%50}" r="${3+i%3}"/>`).join('')}</g>`;
- function tablero(s){
-  PT=camino(s.n);const r=FI.length,h=AN/2,M=PT.at(-1),P=PT[0],hondo=x=>Math.abs(7*Math.sin((x-XI)/(XD-XI)*2*Math.PI)),suelo=(i,x)=>FI[i]-h-5-hondo(x),libre=FI[0]-FI[1]-AN-30;
-  /* la costa: un cuadrado de esquinas muy redondas, un poco torcido */
-  const costa=m=>{const l=[];for(let i=0;i<96;i++){const t=i/96*2*Math.PI,c=Math.cos(t),q=Math.sin(t),o=1+.012*Math.sin(5*t)+.01*Math.cos(9*t),e=v=>Math.sign(v)*Math.abs(v)**.5;l.push({x:500+(468+m)*o*e(c),y:398+(346+m)*o*e(q)})}return d(l)+'Z'};
-  const zona=(y,c,t)=>{const l=[];for(let x=0;x<=1000;x+=20)l.push({x,y:y+9*Math.sin(x/38)});return `<path d="${d(l)}V0H0Z" fill="${c}"/><path d="${d(l)}V0H0Z" fill="url(#${t})"/>`};
-  const col=(i,n,xs,e=1,c)=>xs.map((x,j)=>pon1(n,x,suelo(i,x),Math.min(1,(i===r-1?92:libre+hondo(x))/ALTOS[n])*e,c&&c[j%c.length])).join(''),b=r>4?[1,3,4]:[1,2,3];
-  const olas=[[40,60],[880,742],[60,752],[905,40],[8,300],[952,360],[6,560],[955,590]].map(([x,y],i)=>`<path class="isola" style="animation-delay:-${i*.7}s" d="M${x} ${y}q9-10 18 0t18 0" fill="none" stroke="#e9f6f2" stroke-width="5" stroke-linecap="round"/>`).join('');
-  const bosque=r-2,casas=['#d98b4a','#e6c15a','#8fb5c0','#d9705a'];
-  return `<svg class="ismapa" viewBox="0 0 ${W} ${H}" role="img" aria-label="La isla del turrón, con ${s.n} casillas hasta la cima"><defs><clipPath id="isco"><path d="${costa(0)}"/></clipPath><clipPath id="iscir"><circle r="25"/></clipPath>
-   <pattern id="isare" width="60" height="44" patternUnits="userSpaceOnUse"><g fill="#c99a4e"><circle cx="9" cy="12" r="2"/><circle cx="38" cy="30" r="2.500"/><circle cx="50" cy="7" r="1.600"/></g></pattern><pattern id="ishie" width="74" height="52" patternUnits="userSpaceOnUse"><path d="M10 20l4-9 4 9M50 44l4-9 4 9" fill="none" stroke="#1b120c" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/></pattern><pattern id="iscris" width="70" height="50" patternUnits="userSpaceOnUse"><path d="M12 14h8M16 10v8M48 36h8M52 32v8" stroke="#9cc4cc" stroke-width="2.500" stroke-linecap="round"/></pattern></defs>
-   ${olas}<path d="${costa(20)}" fill="#8fd0c8" opacity=".6"/><path d="${costa(9)}" fill="#e9f6f2"/><path d="${costa(0)}" transform="translate(0 9)" fill="#1b120c" opacity=".35"/>
-   <g clip-path="url(#isco)"><path d="M0 0h1000v770H0Z" fill="#f2d79d"/><path d="M0 0h1000v770H0Z" fill="url(#isare)"/>${zona(FI[b[0]],'#b3cf72','ishie')}${zona(FI[b[1]],'#6fa659','ishie')}${zona(FI[b[2]]+8,'#f1f7f5','iscris')}</g><path d="${costa(0)}" fill="none" stroke="#1b120c" stroke-width="6"/>
-   <g stroke="#1b120c" stroke-width="5" stroke-linejoin="round"><path d="M${M.x-150} ${M.y+20} ${M.x-62} ${M.y-96} ${M.x-22} ${M.y-52} ${M.x+34} ${M.y-122} ${M.x+148} ${M.y+20}Z" fill="#9db9c4"/><path d="M${M.x+34} ${M.y-122} ${M.x+82} ${M.y-62}l-20 12-17-14-20 15-20-13Z" fill="#fff"/><path d="M${M.x-62} ${M.y-96}l27 30-15 13-15-10-18 14Z" fill="#fff"/></g>
-   ${barca(905,96)}${col(r-1,'abeto',[430,484,742],.95)}${col(r-1,'iglu',[570],1)}${col(r-1,'muneco',[662],.95)}
-   ${col(bosque,'abeto',[212,258,366,412,570,616,744,790],1)}${col(bosque,'reno',[318,680],1)}${col(bosque,'tronco',[498],1)}
-   ${r>4?col(2,'casa',[250,430,650],1,casas)+col(2,'abeto',[340,560,740],.8)+col(2,'farola',[500],1):''}${col(1,'casa',[222,382,618,768],1,casas)}${col(1,'iglesia',[694])}${col(1,'arbol',[500])}${col(1,'farola',[302,446,556],1)}
-   ${col(0,'palmera',[330,792],.95)}${col(0,'palmera',r>4?[262]:[],.95)}${col(0,'sombrilla',[430],1)}${col(0,'castillo',[560],1)}${col(0,'pelota',[628],1)}${cangrejo(r>4?690:704,suelo(0,700)-15,r>4?.55:.72)}
-   <path d="${TR.slice(1).map(l=>d(l)+'Z').join('')}" transform="translate(0 9)" fill="#1b120c" stroke="#1b120c" stroke-width="12" stroke-linejoin="round" opacity=".9"/><path d="${TR.slice(1).map(l=>d(l)+'Z').join('')}" fill="#1b120c" stroke="#1b120c" stroke-width="12" stroke-linejoin="round"/>
-   <g stroke="#1b120c" stroke-width="6" stroke-linejoin="round"><rect x="${P.x-84}" y="${P.y-50}" width="168" height="112" rx="26" fill="#1b120c"/><rect x="${P.x-84}" y="${P.y-58}" width="168" height="112" rx="26" fill="#c8281c"/><rect x="${P.x-72}" y="${P.y-46}" width="144" height="88" rx="18" fill="none" stroke="#fff6dc" stroke-width="4" stroke-dasharray="10 9"/><path d="M${P.x-74} ${P.y+44}h148l-12 17 12 17h-148l12-17Z" fill="#fff6dc" stroke-width="5"/></g><text x="${P.x}" y="${P.y+68}" class="isnu" style="font-size:21px">SALIDA</text>
-   ${s.cas.map((t,i)=>{const p=PT[i];if(t==='cima'||!i)return '';return `<g class="iscas" data-c="${i}"><path d="${d(TR[i])}Z" fill="${COL[t]}" stroke="${t==='normal'?'#cdb27a':'#1b120c'}" stroke-width="${t==='normal'?2:3}" stroke-linejoin="round"/>${t==='normal'?`<text x="${r1(p.x)}" y="${r1(p.y+R*.24)}" class="isnu sua" style="font-size:${r1(R*.68)}px">${i}</text>`:icono(t,p.x,p.y,R/19)}</g>`}).join('')}
-   <g transform="translate(${r1(M.x)} ${r1(M.y)})" stroke="#1b120c" stroke-width="6" stroke-linejoin="round"><circle cy="9" r="68" fill="#1b120c"/><circle r="68" fill="#c8281c"/><circle r="56" fill="#fff6dc" stroke-width="4"/><g class="isest"><path transform="scale(1.45)" d="${EST}" fill="#f0b428" stroke-width="4.500"/></g><path d="M-62 48H62L51 64 62 80H-62l11-16Z" fill="#fff6dc" stroke-width="5"/><text y="73" class="isnu" stroke="none" style="font-size:25px">CIMA</text></g>
-   ${nieve()}<g id="isfic"></g>${nube(420,44,.7,46)}</svg>`}
+ /* una casilla: ficha gruesa de juego de mesa, con sombra, canto, tapa, brillo e icono */
+ const oscuro={normal:'#c9a45c',salida:'#7d150d',cima:'#a87206'};
+ function casilla(t,p,i,muelle){
+  const a=R*p.e*(t==='salida'||t==='cima'?1.22:1),b=a*.62,c=a*.24,col=t==='salida'?'#c8281c':t==='cima'?'#f0b428':muelle?'#dff0f2':COL[t],k=a/19;
+  const dentro=t==='normal'?muelle?`<g transform="translate(0 ${r1(-b*.1)}) scale(${r1(k*.95)} ${r1(k*.8)})" stroke="#1b120c" stroke-width="2" stroke-linejoin="round"><path d="M-12 4h24l-4 7H-8Z" fill="#c8281c"/><path d="M0 2v-15" /><path d="M2-13 11 1H2Z" fill="#f0b428"/></g>`:`<text y="${r1(b*.36)}" class="isnu sua" style="font-size:${r1(a*.74)}px">${i}</text>`
+   :t==='cima'?`<path d="${EST}" transform="scale(${r1(a/46)} ${r1(a/60)})" fill="#fff6dc" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/>`:t==='salida'?'':
+   `<g transform="scale(1 .82)">${['sorpresa','otra'].includes(t)?'':`<g class="ispe">${icono(t,0,0,r1(k))}</g>`}${icono(t,0,0,r1(k))}</g>`;
+  return `<g transform="translate(${r1(p.x)} ${r1(p.y)})"><ellipse cx="${r1(a*.08)}" cy="${r1(c+b*.3)}" rx="${r1(a*1.1)}" ry="${r1(b*1.08)}" fill="#1b120c" opacity=".28"/><path d="M${r1(-a)} 0V${r1(c)}A${r1(a)} ${r1(b)} 0 0 0 ${r1(a)} ${r1(c)}V0Z" fill="${oscuro[t]||col}" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"/>${oscuro[t]?'':`<path d="M${r1(-a)} 0V${r1(c)}A${r1(a)} ${r1(b)} 0 0 0 ${r1(a)} ${r1(c)}V0Z" fill="#1b120c" opacity=".38"/>`}<ellipse rx="${r1(a)}" ry="${r1(b)}" fill="${col}" stroke="#1b120c" stroke-width="4"/><path d="M${r1(-a*.8)} ${r1(-b*.2)}Q${r1(-a*.6)} ${r1(-b*.8)} ${r1(a*.1)} ${r1(-b*.82)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="${r1(a*.09)}" stroke-linecap="round"/>${dentro}</g>`}
+ const letrero1=(x,y,t)=>`<g transform="translate(${r1(x)} ${r1(y)})" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"><path d="M-78-20H78L66 0 78 20H-78l12-20Z" fill="#fff6dc"/><text y="9" class="isnu" stroke="none" style="font-size:25px">${t}</text></g>`;
+ /* qué isla se ve: la de quien juega o se mueve; entre rondas, la de quien va delante */
+ function mira(s){const q=s.paso==='anda'&&s.anda[0]?s.anda[0].id:!['mapa','orden','cima'].includes(s.paso)?I.actual(s):s.gana||'',f=s.f.find(f=>f.id===q)||s.f.slice().sort((a,b)=>b.pos-a.pos)[0];return islaDe(f?f.pos:0,s.n)}
+ const base=(s,v)=>v*deN(s.n);
+ const vida=o=>`${o.meta?`<g class="isdes" transform="translate(800 74)"><path d="M0-78 8-9 78 0 8 9 0 78-8 9-78 0-8-9Z" fill="#fff3b0"/></g><g fill="#fff" stroke="#8fb0b4" stroke-width="1.500">${Array.from({length:12},(_,i)=>`<circle class="iscop" style="animation-delay:-${r1(i*.53)}s;animation-duration:${4+i%4}s" cx="${540+i*46}" cy="${120+(i*67)%130}" r="${4+i%3}"/>`).join('')}</g>`:''}${[[130,330],[1390,190],[1480,560],[70,900],[1330,1130],[560,1160]].map(([x,y],i)=>`<path class="isbri" style="animation-delay:-${i*.8}s" d="M${x} ${y}h46m14 0h16M${x+14} ${y+13}h34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('')}`;
+ function tablero(s,v){
+  const o=viaje(s.n)[v],b=base(s,v),m=deN(s.n);PT=camino(o,m);
+  /* de atrás adelante: la de más abajo tapa a la de arriba */
+  const l=PT.map((p,k)=>({p,k,i:b+k})).sort((a,c)=>a.p.y-c.p.y);
+  return `<div class="iscam"><img class="isfon" src="img/corto/isla-${o.id}.webp" alt=""><svg class="ismapa" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.n}: casillas de la ${b||1} a la ${Math.min(s.n,b+m-1)} de ${s.n}"><defs><clipPath id="iscir"><circle r="25"/></clipPath></defs>${vida(o)}<g id="ispro"></g>
+   ${l.map(({p,k,i})=>casilla(s.cas[i],p,i,!o.meta&&k===PT.length-1)).join('')}
+   ${v?'':letrero1(PT[0].x-20,PT[0].y+78,'SALIDA')}<g id="isfic"></g></svg></div>`}
+ /* el viaje entero, en pequeño: en qué isla va cada ficha */
+ const ruta=s=>{const l=viaje(s.n);return l.length<2?'':`<ol class="isvia">${l.map((o,v)=>`<li class="${v===VE?'aqui':''}"><img src="img/corto/isla-${o.id}-mini.webp" alt="${o.n}"><span>${clasifica().filter(x=>islaDe(x.s,s.n)===v).map(x=>redonda(x.id)).join('')}</span></li>`).join('')}</ol>`};
  /* la cara de cada ficha: la de quien tira, que va rotando. Sin nadie todavía, la primera de su gente */
  const rostro=id=>{const l=caras(id),c=(G.isla.cara||{})[id];return l.find(x=>x[0]===c)||l[0]||[0,quien(id).c]};
  const redonda=(id,x='')=>{const[f,c]=rostro(id);return `<span class="isro ${x}" style="--c:${quien(id).c}">${caraSVG(f,c)}</span>`};
  /* la ficha: una sola cara, redonda, sobre la peana de su color, que lleva el número de la casilla para que nunca quede tapado */
  function ficha(id){
   const x=quien(id),[f,c]=rostro(id),w=58;
-  return `<ellipse cy="27" rx="31" ry="9" fill="#1b120c" opacity=".35"/><g class="isca" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"><path d="M-17 2-28 22q28 12 56 0L17 2Z" fill="${x.c}"/><circle cy="-22" r="33" fill="${x.c}"/><circle cy="-22" r="26" fill="#fff6dc" stroke-width="3"/><g transform="translate(0 -22)" stroke="none"><g clip-path="url(#iscir)">${caraSVG(f,c).replace('<svg ',`<svg x="${-w/2}" y="-31" width="${w}" height="${r1(w*1.26)}" `)}</g></g><text y="24" class="isnu isnp" stroke="none"></text></g>`}
+  return `<ellipse cx="5" cy="25" rx="34" ry="12" fill="#1b120c" opacity=".38"/><g class="isca"><g class="isbal" stroke="#1b120c" stroke-width="3.500" stroke-linejoin="round"><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="${x.c}"/><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="#1b120c" opacity=".2" stroke="none"/><ellipse cy="8" rx="28" ry="11" fill="${x.c}"/><circle cy="-26" r="35" fill="#f0b428"/><path d="M-25-40A29 29 0 0 1 4-55" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round"/><circle cy="-26" r="26" fill="#fff6dc" stroke="${x.c}" stroke-width="6"/><g transform="translate(0 -26)" stroke="none"><g clip-path="url(#iscir)">${caraSVG(f,c).replace('<svg ',`<svg x="${-w/2}" y="-31" width="${w}" height="${r1(w*1.26)}" `)}</g></g><text y="27" class="isnu isnp" stroke="none"></text></g></g><g class="isfle"><path d="M-15-92h30L0-70Z" fill="#f0b428" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"/></g>`}
  /* varias en la misma casilla: se separan sin taparse */
- const HUECO=[[[0,0]],[[-30,0],[30,0]],[[-30,-30],[30,-30],[0,38]],[[-30,-32],[30,-32],[-30,36],[30,36]]];
+ const HUECO=[[[0,0]],[[-31,0],[31,0]],[[-34,-26],[34,-26],[0,34]],[[-34,-34],[34,-34],[-34,34],[34,34]]];
  function coloca(){
-  const s=G.isla,g=$('isfic');if(!g)return;const k0=R/36,firma=s.f.map(f=>f.id+rostro(f.id)[0]+quien(f.id).c).join('|');
-  if(g.dataset.k!==firma){const y=[...g.children].map(e=>[e.dataset.f,e.style.transform]);g.dataset.k=firma;g.innerHTML=s.f.map(f=>`<g class="isf" data-f="${esc(f.id)}">${ficha(f.id)}</g>`).join('');y.forEach(([i,t])=>{const e=[...g.children].find(e=>e.dataset.f===i);if(e){e.style.transform=t;e.dataset.y=1}})}
+  const s=G.isla,g=$('isfic');if(!g)return;const firma=s.f.map(f=>f.id+rostro(f.id)[0]+quien(f.id).c).join('|'),b=base(s,VE);
+  if(g.dataset.k!==firma){const y=[...g.children].map(e=>[e.dataset.f,e.style.transform]);g.dataset.k=firma;g.innerHTML=s.f.map((f,i)=>`<g class="isf" data-f="${esc(f.id)}" style="--i:${i}">${ficha(f.id)}</g>`).join('');y.forEach(([i,t])=>{const e=[...g.children].find(e=>e.dataset.f===i);if(e&&t){e.style.transform=t;e.dataset.y=1}})}
   const va1=s.paso==='anda'&&s.anda[0]?s.anda[0].id:'',tur=!['mapa','orden','cima'].includes(s.paso)?I.actual(s):s.gana||'';
-  s.f.forEach(f=>{const e=[...g.children].find(e=>e.dataset.f===f.id);if(!e)return;const p=PT[f.pos],j=s.f.filter(x=>x.pos===f.pos),i=j.findIndex(x=>x.id===f.id),m=Math.min(4,j.length),fin=!f.pos||f.pos===s.n,k=(m>1?.8:1)*(fin?m>1?1:1.25:k0*1.12),[x,y]=m===2&&!fin?[0,i?38:-32]:HUECO[m-1][i%4],q=fin?.82:k0;
-   e.querySelector('.isnp').textContent=f.pos||'';
-   const t=`translate(${r1(p.x+x*q)}px,${r1(p.y+y*q*(fin?.8:1))}px) scale(${k.toFixed(2)})`;if(e.style.transform!==t){e.style.transform=t;const c=e.querySelector('.isca');if(s.paso!=='mapa'||e.dataset.y){c.style.animation='none';void c.getBoundingClientRect();c.style.animation=''}e.classList.add('salta')}
-   e.dataset.y=1;e.classList.toggle('toca',f.id===tur);e.dataset.o=r1(p.y+y+(f.id===va1||f.id===tur?500:0)+i/9)});
+  s.f.forEach(f=>{const e=[...g.children].find(e=>e.dataset.f===f.id);if(!e)return;const fuera=islaDe(f.pos,s.n)!==VE;e.classList.toggle('fuera',fuera);if(fuera){e.style.transform='';delete e.dataset.y;return}
+   const p=PT[f.pos-b],j=s.f.filter(x=>x.pos===f.pos),i=j.findIndex(x=>x.id===f.id),m=Math.min(4,j.length),k=p.e*(m>1?1.12:1.5),[x,y]=HUECO[m-1][i%4];e.querySelector('.isnp').textContent=f.pos||'';
+   const t=`translate(${r1(p.x+x*k)}px,${r1(p.y-R*p.e*.1+y*k)}px) scale(${k.toFixed(2)})`;if(e.style.transform!==t){e.style.transform=t;if(e.dataset.y){const c=e.querySelector('.isca');c.style.animation='none';void c.getBoundingClientRect();c.style.animation='';e.classList.add('salta')}}
+   e.dataset.y=1;e.classList.toggle('toca',f.id===tur);e.dataset.o=r1(p.y+y+(f.id===va1||f.id===tur?1500:0)+i/9)});
   /* delante, la que está más abajo; y por encima de todas, la que juega. Solo se reordena si hace falta, que mover nodos corta la animación */
-  const l=[...g.children],o=l.slice().sort((a,b)=>a.dataset.o-b.dataset.o);if(o.some((e,i)=>e!==l[i])&&s.paso!=='anda')o.forEach(e=>g.append(e))}
+  const l=[...g.children],o=l.slice().sort((a,b)=>(a.dataset.o||0)-(b.dataset.o||0));if(o.some((e,i)=>e!==l[i])&&s.paso!=='anda')o.forEach(e=>g.append(e));
+  /* dónde puede caer: se encienden al ir a tirar */
+  const f=I.de(s,tur),q=s.orden[s.i],h=f&&q&&s.paso==='turno'?(s.otra?6:q.dados.reduce((a,c)=>a+c,0)):0,z=[];if(h&&islaDe(f.pos,s.n)===VE)for(let i=1;i<=h;i++){const p=PT[f.pos-b+i];if(p)z.push(`<ellipse cx="${r1(p.x)}" cy="${r1(p.y+R*p.e*.12)}" rx="${r1(R*p.e*1.24)}" ry="${r1(R*p.e*.86)}"/>`)}
+  pone('ispro',z.join(''))}
 
  /* ---- dados ---- */
  const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -326,8 +309,9 @@ const Isla=(()=>{
  const pone=(id,h,k)=>{const e=$(id);k=k||h;if(e&&e.k!==k){e.k=k;e.innerHTML=h;return true}return false};
  function pinta(){
   if(!aqui())return;const s=G.isla,clave=G.codigo+s.n+s.cas.join();let m=document.querySelector('.isla');const nueva=!m||m.k!==clave;document.body.dataset.fase='isla';
-  if(nueva){$('app').innerHTML=`<section class="hoja isla nueva"><div class="ismar">${tablero(s)}<div id="iscar"></div></div><aside id="islad"></aside></section>`;m=document.querySelector('.isla');m.k=clave;pintar.antes='isla'+G.k;Corto.iris()}
-  programa();coloca();pone('islad',lado());
+  if(nueva){$('app').innerHTML=`<section class="hoja isla nueva"><div class="ismar"><div class="iscen"></div><div id="isvia"></div><div id="iscar"></div></div><aside id="islad"></aside></section>`;m=document.querySelector('.isla');m.k=clave;pintar.antes='isla'+G.k;Corto.iris()}
+  const v=mira(s);if(v!==VE||nueva){const c=document.querySelector('.iscen'),primera=nueva||VE<0;VE=v;c.innerHTML=tablero(s,v);c.classList.toggle('cruza',!primera);if(!primera){c.style.animation='none';void c.offsetWidth;c.style.animation=''}/* la siguiente isla, sin prisa */const g=viaje(s.n)[v+1];if(g)setTimeout(()=>{new Image().src=`img/corto/isla-${g.id}.webp`},4000)}
+  programa();coloca();pone('islad',lado());pone('isvia',ruta(s));
   const cambia=pone('iscar',cartel(),s.paso+s.num+JSON.stringify(s.resp)+JSON.stringify(s.duo||0));$('iscar').className=s.paso;if(cambia&&s.paso==='rueda')rueda();
   fichas();pasarPinta();pintarRed();adm()}
 
@@ -388,7 +372,7 @@ const Isla=(()=>{
 
  /* ================= SALA Y PODIO ================= */
  const enSala=()=>opciones('isla',[[0,'Ruleta'],[1,'La isla']],G.cfg.isla?1:0);
- const resumen1=()=>`${NOMBRE}: ${I.TAMANO[G.cfg.dur]} casillas, unos ${{corta:20,normal:25,larga:35}[G.cfg.dur]} min`;
+ const resumen1=()=>`${NOMBRE}: ${I.TAMANO[G.cfg.dur]} casillas, unos ${{corta:25,normal:45,larga:70}[G.cfg.dur]} min`;
  const rotulo=()=>G.isla.mini?G.isla.paso==='contra'?'Uno contra todos':'Duelo en la isla':`Ronda ${G.isla.r} en la isla`;
  return{on,va,vuelve,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,prisa:x=>prisa=x,tras,quien}
 })();

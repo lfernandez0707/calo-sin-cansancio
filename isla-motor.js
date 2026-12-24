@@ -6,7 +6,7 @@
    Todo sorteo se guarda en st antes de enseñarse: al recargar la tele no se vuelve a sortear.
    Una casilla a la que se llega por el efecto de otra no hace nada, y «tira otra vez» sale una sola vez por turno: no hay cadenas sin fin. */
 const IslaMotor=(()=>{
- const TAMANO={corta:36,normal:46,larga:60};
+ const TAMANO={corta:40,normal:80,larga:120},POR=40/* casillas de cada isla: la última y la primera, muelles, van limpias */;
  const NORMAL=6,EXTRA=[4,3,2,0];/* caras del dado de más según el puesto: oro, plata, bronce y nada */
  const PREMIO_RETO=4,PREMIO_DUELO=3,ROBO=2,APUESTA=1,ENGANO=4,CAZA=2;
  /* reparto de casillas, por cada diez. Lo demás son normales */
@@ -16,7 +16,7 @@ const IslaMotor=(()=>{
  /* el camino: de la 0 (la playa) a la n (la cima). Las tres primeras y la última antes de la cima son normales */
  function tablero(n,rnd,sin=[]){
   const MEZCLA=REPARTO.filter(x=>!sin.includes(x[0]));
-  const cas=Array(n+1).fill('normal'),libres=[];for(let i=3;i<n-1;i++)libres.push(i);cas[0]='salida';cas[n]='cima';
+  const cas=Array(n+1).fill('normal'),libres=[];for(let i=3;i<n-1;i++)if(i%POR&&i%POR!==POR-1)libres.push(i);cas[0]='salida';cas[n]='cima';
   const l=MEZCLA.flatMap(([t,x])=>Array(Math.max(1,Math.round(x*n/10))).fill(t));for(let i=l.length-1;i>0;i--){const j=al(rnd,i+1);[l[i],l[j]]=[l[j],l[i]]}
   /* repartidas a lo largo: a cada una le toca su tramo del camino, y nunca dos iguales seguidas */
   const paso=libres.length/l.length;l.forEach((t,k)=>{let i=Math.min(libres.length-1,Math.floor(k*paso+rnd()*paso));cas[libres[i]]=t});
