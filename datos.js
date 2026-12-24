@@ -566,9 +566,9 @@ cerca:TEMAS(`
 1|En una caja a oscuras hay diez bolas rojas y diez doradas. ¿Cuántas sacas para tener seguro dos del mismo color?|3|La tercera repite color a la fuerza
 1|¿Cuántos años tarda en crecer un abeto de Navidad como los de casa?|7|Aproximado. Algunos necesitan quince
 1|¿Cuántas horas antes que en la Península empieza el Año Nuevo en Nueva Zelanda?|12|Cuando aquí es mediodía de Nochebuena, allí ya es Navidad
-1|Si 16 personas se hacen un regalo todas a todas, ¿cuántos paquetes hay bajo el árbol?|240|Por eso existe el amigo invisible
+1|Si 16 personas se escriben una felicitación todas a todas, ¿cuántas felicitaciones hay?|240|Quince cada una. Menos mal que hay grupo de la familia
 2|Han puesto 60 cabras de paja gigantes en Gävle, Suecia, una por Navidad. ¿Cuántas han acabado rotas o quemadas?|41|Y eso que les pusieron cámaras y vigilantes
-2|Si cinco primos envuelven cinco regalos en cinco minutos, ¿cuántos minutos tardan cien primos en envolver cien?|5|Cada primo tarda cinco minutos en el suyo
+2|Si cinco primos pelan cinco mandarinas en cinco minutos, ¿cuántos minutos tardan cien primos en pelar cien?|5|Cada primo tarda cinco minutos en la suya
 2|Un caracol trepa a un árbol de Navidad de 10 metros. Sube 3 de día y resbala 2 de noche. ¿Qué día llega arriba?|8|El octavo día sube tres, llega y ya no resbala
 2|¿Cuántas bombillas llevaba el primer árbol de Navidad con luz eléctrica?|80|En 1882. Eran del tamaño de una nuez
 2|¿Cuántos años tardó «All I Want for Christmas Is You» en ser número uno en Estados Unidos?|25|Salió en 1994 y lo logró en 2019
@@ -700,7 +700,7 @@ quien:TEMAS(`
 ¿Quién guardaría la figurita del roscón y no diría nada hasta el postre del año que viene?|Que ponga ahora mismo cara de no haber sido.
 ¿Quién contaría los segundos entre campanada y campanada para comer uvas con método?|Que enseñe el método, con uvas invisibles.
 ¿Quién cantaría los números del Gordo mejor que los niños de San Ildefonso?|Que cante su número de la suerte.
-¿Quién envolvería un balón y le quedaría con forma de patata?|Que explique cómo se envuelve un balón.
+¿Quién haría una figura de mazapán y le quedaría con forma de patata?|Que diga qué figura quería hacer.
 ¿Quién lloraría con un anuncio de Navidad y diría que es por la cebolla?|Que cuente el último anuncio que le llegó.
 ¿Quién se subiría a la carroza equivocada de la cabalgata y acabaría saludando?|Que salude como si llevara dos horas en la carroza.
 ¿Quién propondría «una partidita corta» a la una de la madrugada?|Que elija el juego y a su primera víctima.
