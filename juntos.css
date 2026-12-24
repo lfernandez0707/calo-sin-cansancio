@@ -12,3 +12,21 @@
 #pand li.gru{grid-column:1/-1;display:flex;flex-wrap:wrap}#pand li.gru b{flex:1 1 8em;min-width:6em;overflow-wrap:break-word}
 #fichas .gru span{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.74em;line-height:1.02}
 .mlq b.largo{white-space:normal;overflow-wrap:break-word;line-height:1}
+/* motes: en grande el mote y debajo, pequeños, los nombres */
+.quis{display:block;flex-basis:100%;font:700 .62em/1.15 var(--txt);color:var(--mut);overflow-wrap:anywhere;-webkit-text-stroke:0;letter-spacing:0;text-transform:none}
+.silla .quis{font-size:.6em}.pod .tn .quis{color:var(--cr);-webkit-text-stroke:.25em var(--ink);paint-order:stroke fill}
+#pand li b .quis{font-size:.7em}
+.mc b .quis{font-style:italic}
+dialog.mote{width:min(92vw,540px);max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1em 1.2em;font:18px/1.3 var(--txt)}
+dialog.mote::backdrop{background:#1a120bcc}
+dialog.mote h2{font-size:26px;line-height:1.1;margin:0 0 .3em;outline:0;overflow-wrap:anywhere}dialog.mote p{margin:.3em 0}
+dialog.mote label{display:block;margin-top:.5em}dialog.mote input{width:100%;box-sizing:border-box;font:400 22px var(--tit);padding:.4em .5em;border:3px solid var(--ink);background:#fffaf0;color:var(--ink)}
+dialog.mote .fallo{min-height:1.3em;color:var(--red);font-weight:700}dialog.mote .btn{width:100%;margin:5px 0}
+.moteq .btn{margin:.15em 0}
+.eq h3 button{display:block;width:100%;min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+dialog.mote h2:focus{outline:0!important;box-shadow:none}
+#fichas .gru span{overflow-wrap:anywhere}
+.crb .quis{color:var(--cr);font-size:.72em;-webkit-text-stroke:.25em var(--ink);paint-order:stroke fill}
+#pand:has(li [data-h=equipo]) li{display:flex;flex-wrap:wrap}#pand:has(li [data-h=equipo]) li b{flex:1 1 5em;min-width:5em;overflow-wrap:break-word}#pand li [data-h=equipo]{max-width:11em;overflow-wrap:anywhere}
+.eqs[style*="--n:4"] h3{font-size:.82em}.eqs[style*="--n:4"] button b{font-size:.74em}
+.eqs.unos h3.largo{font-size:.8em;line-height:1.05;overflow-wrap:anywhere}

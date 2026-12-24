@@ -17,7 +17,7 @@ const pon=x=>tele.js(`(()=>{const l=lista(),L=l.map(p=>p.id);${x};$('toast').cla
 const juega=(id,x)=>pon(`G.juego='${id}';G.hechos=['${id}'];G.ronda=2;G.final=false;G.k=azar(4);G.resp={};G.n=l.length;G.tot=40;G.hasta=Date.now()+30000;G.it=null;${x}`);
 const recoge=async(id,n,mas='')=>{const e=await tele.js('JSON.stringify(ULT)');await mov.js(`(()=>{const m=${e};m.v=Date.now()+Math.random();ultV=0;M.id='${id}';M.dentro=true;M.echado=false;M.mio=true;M.red=true;M.ses=(m.otros['${id}']||m.js.find(p=>p.id==='${id}')||{}).ses;M.jt=null;M.paso='';oirM(m);${mas};$('toast').classList.remove('on')})()`);await foto(mov,n)};
 const cerca="G.it={q:'¿Cuántos kilómetros hay de Madrid a Lisboa?',a:503,nv:1};G.d={q:G.it.q};L.forEach((i,k)=>G.resp[i]=400+k*37)",cierra="cerrar();clearTimeout(tPaso);revelar();clearTimeout(tPaso)";
-/* se puede pedir solo una parte (1, 2 o 3) */
+/* se puede pedir solo una parte (1, 2, 3 o 4) */
 const parte=process.argv[3],va=n=>!parte||parte===String(n);
 /* 1 · pocos: una pareja y un trío */
 if(va(1)){
@@ -43,4 +43,20 @@ await monta(16,[[14,15]]);await foto(tele,'15j-01-sala');await juega('cerca',cer
 if(va(3)){
 await monta(9,[[0,3],[1,4,7]],2);await foto(tele,'eq-01-sala');await pon("G.fase='ruleta';irTabla()");await foto(tele,'eq-02-clasificacion');
 }
+/* 4 · motes largos y con emojis, en la tele a 1280x720 y en un móvil de 360x640 */
+if(va(4)){
+await tam(mov,360,640,true);const motes=l=>tele.js(`(()=>{${JSON.stringify(l)}.forEach(([i,n,e])=>e?Juntos.moteEq(i,n):Juntos.mote(G.j[i],n));$('toast').classList.remove('on');pintar();emitir()})()`),W='WWWWWWWWWWWWWWWW',E8='🎅🎄👨‍👩‍👧‍👦🐫🎁👑🧦🥳';
+await monta(9,[[0,1],[2,3,4],[5,6]]);await recoge('b0','mote-m1-pregunta');await mov.js("document.querySelector('dialog.mote [data-mo=azar]').click()");await foto(mov,'mote-m2-sorpresa');await mov.js("document.querySelector('dialog.mote input').value='Dani';document.querySelector('dialog.mote [data-mo=pon]').click()");await foto(mov,'mote-m3-cogido');await mov.js("document.querySelector('dialog.mote').o.hecho=1;document.querySelector('dialog.mote').close()");
+await motes([['b0',W],['b2',E8],['b5','Los Reyes 👑👑👑']]);await foto(tele,'mote-01-sala');await recoge('b0','mote-m4-sala');await recoge('b1','mote-m5-acompana');await recoge('b2','mote-m6-emojis');
+await tele.js("abrirPanel('gente')");await foto(tele,'mote-02-jugadores');await tele.js("document.querySelector('[data-j=mote]').click()");await foto(tele,'mote-03-ventana');await tele.js("document.querySelector('dialog.mote').o.hecho=1;document.querySelector('dialog.mote').close();$('pand').close()");
+await juega('cerca',cerca+";fase('jugar')");await pon(cierra);await foto(tele,'mote-04-resultado');
+await juega('maletin',"G.d=Maletin.plantea(l);G.d.mira='b0';G.d.decide='b2';fase('jugar')");await foto(tele,'mote-05-maletin');await recoge('b7','mote-m7-maletin');
+await juega('bicho',"G.d=Impostor.plantea(l);G.d.sub='pistas';G.d.orden=['b2',...L.filter(i=>i!=='b2')];G.d.t=0;fase('jugar')");await foto(tele,'mote-06-impostor');
+await juega('trola',"G.d={prota:'b0',us:[],tema:'una aventura en el campo',visto:1,paso:'cuenta'};fase('jugar')");await foto(tele,'mote-07-trola');
+await juega('c_robar',"G.rep.cara={b7:9,b8:9};Cara.plantea();clearTimeout(tPaso)");await foto(tele,'mote-08-en-persona');
+await pon("irTabla()");await foto(tele,'mote-09-clasificacion');await pon("G.fin=1;G.paso=3;fase('podio')");await foto(tele,'mote-10-podio');
+await monta(16,[[0,1],[2,3,4],[5,6,7,8,9]]);await motes([['b0',W],['b2',E8],['b5','Los Reyes 👑👑👑']]);await foto(tele,'mote-11-sala16');await juega('cerca',cerca+";fase('jugar')");await pon(cierra);await foto(tele,'mote-12-resultado16');await pon("irTabla()");await foto(tele,'mote-13-clasificacion16');
+await monta(16,[[0,4]],4);await motes([[0,'WWWWWWWWWWWWWW',1],[1,'🎅🎄👨‍👩‍👧‍👦🐫🎁👑🧦',1],[2,'Los "A" & <b>',1]]);await foto(tele,'mote-14-equipos-sala');await tele.js("abrirPanel('gente')");await foto(tele,'mote-15-equipos-panel');await tele.js("$('pand').close()");
+await juega('cerca',cerca+";fase('jugar')");await pon(cierra);await foto(tele,'mote-16-equipos-resultado');await pon("irTabla()");await foto(tele,'mote-17-equipos-clasificacion');await recoge('b0','mote-m8-equipo');await pon("G.fin=1;G.paso=3;fase('podio')");await foto(tele,'mote-18-equipos-podio');
+await monta(7,[[0,1],[2,3,4]]);await tele.js("(()=>{ajustar('eq',1);emitir()})()");await motes([['b0','WWWWWWWWWWWWWW'],['b2','🎅🎄👨‍👩‍👧‍👦🐫🎁👑🧦']]);await foto(tele,'mote-19-unmovil-sala');await recoge('b0','mote-m9-unmovil')}
 console.log(mal?mal+' capturas con algo que se sale':'Todo cabe');for(const p of[tele,mov])if(p.consola.length)console.log('consola: '+[...new Set(p.consola)].slice(0,5).join(' | '));await b.cerrar();s.cerrar();process.exit(0);

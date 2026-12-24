@@ -78,7 +78,7 @@ function mvRepManda(){const p=E&&yo(),r=M.rp;if(p&&r&&E.fase==='elegir'&&r.k===E
 const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return false}redM.decir(o);return true};
 
 /* ---- piezas ---- */
-const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`};
+const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)+Juntos.quienes(p)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`};
 const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.salta.q:'';if(!l.length)return '';
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
@@ -222,13 +222,14 @@ function mvModo(){
 /* llega el estado: se parte de lo que sabe la tele y se sueltan los que ya van con otro equipo */
 function mvEquipoDe(p){
  if(!E.uno){M.eq=null;return}
- if(!M.eq||!mvPuedeArmar(p)){M.eq={n:p.n,m:(p.m||[]).map(m=>({...m})),cp:p.cp||'',listo:!!p.listo};M.eqp=M.eqp||1;return}
+ if(!M.eq||!mvPuedeArmar(p)){M.eq={n:p.n,m:(p.m||[]).map(m=>({...m})),cp:p.cp||'',listo:!!p.listo};M.eqp=M.eqp||1;M.eqv=p.n;return}
+ if(M.eq.listo&&M.eqv!==undefined&&M.eqv!==p.n)M.eq.n=p.n;M.eqv=p.n;/* se lo han cambiado en la tele */
  const van=M.eq.m.filter(m=>mvEn(m.i,p));
  if(van.length){M.eq.m=M.eq.m.filter(m=>!van.includes(m));if(!M.eq.m.length){M.eq.listo=false;M.eqp=1}toast((van[0].n||'Ese personaje')+' ya va con '+mvEn(van[0].i,p).n)}
 }
 function mvSinc(ya){
  const p=E&&yo();if(!p||!E.uno||!M.eq||!mvPuedeArmar(p)||!redM||!redM.vivo())return;
- const e=M.eq,cp=e.m.some(m=>m.i===e.cp)?e.cp:(e.m[0]||{}).i||'',n=e.n.trim(),libre=n&&!mvMismo(n),f=(n,m,cp,l)=>JSON.stringify([n,m.map(x=>[x.i,x.n.trim(),x.f]),cp,!!l]);
+ const e=M.eq,cp=e.m.some(m=>m.i===e.cp)?e.cp:(e.m[0]||{}).i||'',n=Juntos.corta(e.n,14),libre=n&&!mvMismo(n),f=(n,m,cp,l)=>JSON.stringify([n,m.map(x=>[x.i,x.n.trim(),x.f]),cp,!!l]);
  if(f(libre?n:p.n,e.m,cp,e.listo)===f(p.n,p.m||[],p.cp||'',p.listo)||!ya&&Date.now()-(M.eqt||0)<1200)return;
  M.eqt=Date.now();redM.decir({t:'equipo',id:M.id,n:libre?n:p.n,m:e.m,cp,listo:e.listo?1:0});
 }
@@ -240,12 +241,12 @@ function mvArmar(p){
  if(M.eqp===1||!e.m.length){M.eqp=1;const otros=e.m.filter(m=>m.i[0]==='x');
   return `<h2>¿Quién va en tu equipo?</h2><p>Toca a cada uno. Tú también cuentas.</p><div class="names gal">${Personajes.LISTA.map(x=>{const de=mvEn(x.id,p),si=e.m.some(m=>m.i===x.id);return `<button data-m="pj" data-id="${x.id}" aria-pressed="${si}" class="${si?'el':''}" ${de?'disabled':''} aria-label="${esc(g[x.id]||'Personaje '+x.id.slice(1))}${de?', va con '+esc(de.n):''}">${Personajes.svg(x.id,de?de.c:p.c)}<span>${esc(g[x.id]||'')}</span>${de?`<small>Con ${esc(de.n)}</small>`:''}</button>`}).join('')}${otros.map(m=>`<button data-m="pj" data-id="${esc(m.i)}" aria-pressed="true" class="el" aria-label="Quitar a ${esc(m.n||'esta persona')}">${caraSVG(m.f,p.c)}<span>${esc(m.n)}</span></button>`).join('')}<button data-m="otropj" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div><p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" data-m="nombres">${e.m.length?`Seguir con ${e.m.length}`:'Seguir'}</button></div>`}
  const cp=e.m.some(m=>m.i===e.cp)?e.cp:e.m[0].i;
- return `<h2>¿Cómo se llaman?</h2><div class="vais">${e.m.map((m,i)=>`<div>${caraSVG(m.f,p.c)}<input id="pn${i}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<e.m.length-1?'next':'done'}" aria-label="Nombre del personaje ${i+1}" placeholder="Nombre" value="${esc(m.n)}"><button class="capi" data-m="capi" data-id="${esc(m.i)}" aria-pressed="${m.i===cp}">Capitán</button></div>`).join('')}</div><label for="eqn">Nombre del equipo</label><input id="eqn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${esc(e.n)}"><p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="eqlisto">¡Equipo listo!</button></div><button class="btn ghost" data-m="gale">Volver a los personajes</button>`;
+ return `<h2>¿Cómo se llaman?</h2><div class="vais">${e.m.map((m,i)=>`<div>${caraSVG(m.f,p.c)}<input id="pn${i}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<e.m.length-1?'next':'done'}" aria-label="Nombre del personaje ${i+1}" placeholder="Nombre" value="${esc(m.n)}"><button class="capi" data-m="capi" data-id="${esc(m.i)}" aria-pressed="${m.i===cp}">Capitán</button></div>`).join('')}</div><label for="eqn">Nombre del equipo</label><input id="eqn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${esc(e.n)}"><button class="btn ghost" data-m="eqazar">Nombre sorpresa</button><p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="eqlisto">¡Equipo listo!</button></div><button class="btn ghost" data-m="gale">Volver a los personajes</button>`;
 }
 const mvOrla=(p,l,cp)=>`<div class="orla">${l.map(m=>`<div class="${m.i===cp?'cap':''}" style="--c:${p.c}">${caraSVG(m.f,p.c)}<b>${esc(m.n)}</b>${m.i===cp?'<i>Capitán</i>':''}</div>`).join('')}</div>`;
 function mvListos(p){
  const e=M.eq,faltan=E.js.filter(x=>x.on&&!x.listo&&x.id!==M.id).map(x=>x.n);
- return `<div class="espera corta"><h2>${esc(e.n)}</h2><p class="${p.listo?'llego':'yendo'}">${p.listo?'✓ Ya salís en la tele.':'Enviando…'}</p></div>${mvOrla(p,e.m,e.cp)}${E.sig?'':`<p class="note">${faltan.length?'Falta por formarse: '+esc(faltan.join(', '))+'.':E.js.length<2?'Falta al menos otro equipo.':''}</p>`}<button class="btn ghost" data-m="gale">Cambiar el equipo</button><button class="btn ghost" data-m="sal">Salir de la sala</button>`;
+ return `<div class="espera corta"><h2>${esc(e.n)}</h2><p class="${p.listo?'llego':'yendo'}">${p.listo?'✓ Ya salís en la tele.':'Enviando…'}</p></div>${mvOrla(p,e.m,e.cp)}${E.sig?'':`<p class="note">${faltan.length?'Falta por formarse: '+esc(faltan.join(', '))+'.':E.js.length<2?'Falta al menos otro equipo.':''}</p>`}${Juntos.bloque(p)}<button class="btn ghost" data-m="gale">Cambiar el equipo</button><button class="btn ghost" data-m="sal">Salir de la sala</button>`;
 }
 /* representante: se toca a uno y la pantalla pasa a ser suya */
 function mvElegir(p){
@@ -265,8 +266,9 @@ const ACM={
  capi(b){M.eq.cp=b.dataset.id;vibra(15);mvSinc();pintarM()},
  eqlisto(){const e=M.eq,i=e.m.findIndex(m=>!m.n.trim()),g=mvGente(),v=e.m.map(m=>m.n.trim().toLowerCase()),dup=v.findIndex((n,k)=>v.indexOf(n)!==k);
   if(i>=0){mvFalla('Falta un nombre.',$('pn'+i));return}if(dup>=0){mvFalla('Hay dos personas con el mismo nombre.',$('pn'+dup));return}
-  if(!e.n.trim()){mvFalla('Ponedle nombre al equipo.',$('eqn'));return}if(mvMismo(e.n.trim())){mvFalla('Ya hay otro equipo con ese nombre.',$('eqn'));return}
-  if(!e.m.some(m=>m.i===e.cp))e.cp=e.m[0].i;e.m.forEach(m=>{m.n=m.n.trim();if(m.i[0]==='@')g[m.i]=m.n});e.n=e.n.trim();memo('gente',JSON.stringify(g));memo('equipo',e.n);e.listo=true;A();vibra(30);mvSinc(1);pintarM()},
+  if(!Juntos.corta(e.n,14)){mvFalla('Ponedle nombre al equipo.',$('eqn'));return}if(mvMismo(Juntos.corta(e.n,14))){mvFalla('Ya hay otro equipo con ese nombre.',$('eqn'));return}
+  if(!e.m.some(m=>m.i===e.cp))e.cp=e.m[0].i;e.m.forEach(m=>{m.n=m.n.trim();if(m.i[0]==='@')g[m.i]=m.n});e.n=Juntos.corta(e.n,14);memo('gente',JSON.stringify(g));memo('equipo',e.n);e.listo=true;A();vibra(30);mvSinc(1);pintarM()},
+ eqazar(){const i=$('eqn');i.value=M.eq.n=Juntos.sorpresa(E.js,[],M.id,i.value);vibra(15);mvSinc()},
  repre(b){M.rp={k:E.k,i:b.dataset.id};M.cambia=false;A();vibra([40,40,60]);mvRepManda();pintarM()},
  cambiarep(){M.cambia=true;pintarM()},
  ver(){M.visto=E.k;pintarM()},

@@ -62,6 +62,27 @@
  junta([2,3]);ok(lista().length===3,'ahí no se junta: se forma equipo');oir({t:'lleva',id:'b1'});ok(J(1)&&J(1).m.length===2,'pero se puede cambiar de móvil');oir({t:'separa',id:'b0'});ok(J(0)&&!J(0).listo&&J(1).m.length===1&&lista().length===4,'y separarse: cada persona en un solo sitio');
  ajustar('eq',0);ok(sano()&&J(0).n==='Ana'&&J(1).n==='Berto','al volver, cada uno es quien era');
  nueva(4,0,'sala');junta([0,1]);ajustar('eq',1);ajustar('eq',0);ok(J(0).n==='Ana y Berto'&&J(0).f.length===2&&sano(),'ida y vuelta sin tocar nada: siguen juntos');
+ /* motes de los grupos */
+ const mote=(i,n,x={})=>oir({t:'mote',id:'b'+i,n,...x}),avisa=()=>$('toast').textContent;
+ ok(Juntos.SORPRESA.every(x=>Juntos.corta(x,14)===x)&&new Set(Juntos.SORPRESA).size===Juntos.SORPRESA.length,'los motes sorpresa caben enteros y no se repiten: '+Juntos.SORPRESA.length);
+ {const c=Juntos.corta,fam='👨‍👩‍👧‍👦';ok(c('W'.repeat(40))==='W'.repeat(16)&&c(fam.repeat(20))===fam.repeat(5)&&c('🎅'.repeat(20))==='🎅'.repeat(8)&&c('Los Reyes 👑👑👑👑')==='Los Reyes 👑👑👑'&&c('🇪🇸🇪🇸')==='🇪🇸🇪🇸','se corta por letras y emojis enteros');
+  ok(c('  a \n\t b  ')==='a b'&&c('\u200b\u202e \u3164')===''&&c('👍'.slice(0,1)+'x')==='x'&&c('z'+'\u0335'.repeat(50)).length<5&&c(null)===''&&c('<b>x</b>')==='‹b›x‹/b›'&&c(c('Los Reyes 👑👑👑👑'))===c('Los Reyes 👑👑👑👑'),'sin caracteres invisibles, vueltas del texto ni etiquetas')}
+ nueva(6);junta([0,1]);ok(J(0).pm===1&&ult.js[0].pm===1,'recién juntados, se pregunta por el mote');mote(0,'Los Reyes');ok(J(0).n==='Los Reyes'&&!J(0).pm&&ult.js[0].mo==='Los Reyes'&&ult.js[0].g.length===2&&J(0).f.length===2&&Juntos.quienes(J(0)).includes('Ana y Berto')&&sano(),'con mote: el mote, sus caras y quiénes son');
+ junta([2,3]);mote(2,'los  RÉYES');ok(J(2).n==='Carla y Dani'&&/ya está cogido/.test(avisa())&&J(2).pm===1,'dos grupos no llevan el mismo, tampoco con tildes o mayúsculas');mote(2,'Elsa');ok(!J(2).mote,'ni el nombre de un jugador');mote(2,'Sucesos');ok(!J(2).mote,'ni el de un equipo');mote(2,'');ok(!J(2).pm&&J(2).n==='Carla y Dani','sin mote, los nombres');
+ G.fase='jugar';G.juego='cerca';G.it={q:'x',a:1,nv:1};G.d={q:'x',nom:['Los Reyes','z']};mote(1,'Dúo 🎄');ok(J(0).n==='Dúo 🎄'&&G.d.nom[0]==='Dúo 🎄','a media ronda, y también desde el móvil que acompaña');G.fase='ruleta';G.d={};
+ G=JSON.parse(JSON.stringify(G));emitir();ok(J(0).n==='Dúo 🎄'&&J(0).mote,'se conserva al recargar la tele');oir({t:'lleva',id:'b1'});ok(J(1).n==='Dúo 🎄','y al cambiar de móvil');
+ junta([1,4]);ok(J(1).n==='Dúo 🎄'&&J(1).g.length===3&&!J(1).pm,'si se suma alguien, siguen con su mote');oir({t:'separa',id:'b4'});ok(J(1).n==='Dúo 🎄'&&J(4).n==='Elsa','si sale uno, los demás también');oir({t:'separa',id:'b1'});ok(J(0).n==='Ana'&&J(1).n==='Berto'&&!J(0).mote&&!J(1).mote&&sano(),'al separarse, cada uno recupera su nombre');
+ mote(0,'Solo');ok(J(0).n==='Ana','quien juega solo no se pone mote');
+ nueva(4);junta([0,1]);mote(0,'Trío');J(0).visto=0;hola(9,{n:'Trío'});ok(J(0)&&J(0).g&&J(9)&&J(9).n!=='Trío','llamarse como el mote no da el sitio del grupo');
+ nueva(5);junta([0,1]);mote(0,'Pavos');quitar('b0');junta([2,3]);mote(2,'Pavos');G.fuera.b0.veto=false;hola(0);ok(J(2).n==='Pavos'&&J(0)&&J(0).n==='Ana y Berto','si al volver su mote ya lo lleva otro grupo, vuelve con los nombres');
+ nueva(3);junta([0,1]);mote(0,'<img src=x onerror=alert(1)>');ok(!/[<>]/.test(J(0).n)&&!document.querySelector('#app img[src=x]'),'una etiqueta no llega a serlo');for(const n of[5,null,{},undefined])mote(0,n);ok(sano(),'mensajes raros');
+ /* motes de los equipos */
+ nueva(6,2,'sala');G.orden.forEach((i,k)=>G.j[i].e=k%2);const c0=G.orden.map(i=>G.j[i].e).join();mote(0,'Los "A" & B',{eq:1});ok(EQUIPOS[0].n==='Los "A" & B'&&ult.eq[0].n==='Los "A" & B'&&ult.mq.join()==='0'&&/Los &quot;A&quot; &amp; B/.test($('app').innerHTML.replace(/"A"/g,'&quot;A&quot;')),'un equipo cambia su nombre por un mote');
+ mote(1,'los "a" & b',{eq:1});ok(EQUIPOS[1].n==='Sucesos','y otro no lo repite');mote(1,'Portada',{eq:1});mote(1,'Ana',{eq:1});ok(EQUIPOS[1].n==='Sucesos'||EQUIPOS[1].n==='Portada','ni el nombre de un jugador');
+ G.fase='tabla';pintar();ok($('app').textContent.includes('Los "A" & B'),'sale en la clasificación');G=JSON.parse(JSON.stringify(G));ok(EQUIPOS[0].n==='Los "A" & B','se conserva al recargar');mote(2,'',{eq:1});ok(EQUIPOS[0].n==='Portada','y se puede quitar');
+ /* un móvil por equipo */
+ nueva(4,0,'sala');junta([0,1]);mote(0,'Los Reyes');ajustar('eq',1);ok(J(0).n==='Los Reyes'&&J(0).listo,'al pasar a un móvil por equipo, el mote es el nombre del equipo');mote(0,'Pavos');mote(2,'Los Zorros');ok(J(0).n==='Pavos'&&J(2).n==='Los Zorros','y cualquiera cambia el suyo');mote(2,'pavos');ok(J(2).n==='Los Zorros','sin repetir');
+ ajustar('eq',0);ok(J(0).n==='Pavos'&&J(2).n==='Carla'&&J(2).f==='@3'&&sano(),'al volver, el grupo sigue con su mote y cada uno con su nombre');
  /* basura */
  nueva(3);for(const m of[{t:'junta',id:'b0'},{t:'junta',id:'b0',ids:'b1',nu:5},{t:'junta',id:'b0',ids:[null,{}],nu:[null,5,{i:'@9',n:'<b>',f:'<x>'}],rep:7},{t:'junta',id:'nadie',ids:['b0','b1']},{t:'lleva',id:'b0'},{t:'lleva',id:'nadie'},{t:'separa',id:'b0'}])oir(m);ok(lista().length===3&&sano()&&!J(0).g,'los mensajes raros no hacen nada');
  /* azar: muchas órdenes seguidas y siempre queda todo en su sitio */
