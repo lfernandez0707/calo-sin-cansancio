@@ -1,0 +1,113 @@
+/* Juega partidas completas con la tele y los móviles reales en marcos. Uso: partida.html?caso=doce
+   El resultado queda en window.RESULTADO (lo lee ejecutar.mjs). */
+const NOMBRES=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo'];
+const TODOS=['time','cerca','amigo','reto','bicho','quien'];
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+let red,errores,notas,salas,inicio;
+const almacenes={};
+const PRUEBA=window.PRUEBA={
+ almacen:k=>almacenes[k]||(almacenes[k]=new Map()),
+ error(q,t){const x=q+' · '+t;if(!errores.includes(x)){errores.push(x);apunta('✗ '+x)}},
+ rapido:()=>red.op.red!=='real',
+ conectar:(...a)=>red.conectar(...a)};
+function apunta(t){const s=inicio?((Date.now()-inicio)/1000).toFixed(1).padStart(6):'';const d=document.createElement('div');d.textContent=s+'  '+t;document.getElementById('registro').append(d);console.log('[prueba]'+s+'  '+t)}
+function comprueba(ok,t){notas.push({ok:!!ok,t});apunta((ok?'✓ ':'✗ ')+t);return !!ok}
+async function hasta(f,ms,que){const t=Date.now();for(;;){let v;try{v=f()}catch(e){}if(v)return v;if(Date.now()-t>ms){if(que)comprueba(false,'No llega: '+que);return null}await pausa(100)}}
+function marco(q,clase,hash,padre){const c=document.createElement('div');c.className='caja '+clase;const f=document.createElement('iframe');f.allow='autoplay';f.src='marco.html?q='+encodeURIComponent(q)+hash;c.append(f);const s=document.createElement('small');s.textContent=q;c.append(s);padre.append(c);return f}
+
+class Sala{
+ constructor(id,n,op={}){Object.assign(this,{id,n,op,robots:[],fases:[],retrasos:[],rondas:[],pausada:false,ausentes:new Set()});this.div=document.createElement('div');this.div.className='sala';document.getElementById('salas').append(this.div)}
+ get G(){return lee(this.tele,'G')}
+ puedeSeguir(E){return !this.pausada&&(E.fase!=='sala'||E.js.length>=this.n)&&E.fase!=='podio'}
+ async abrir(){
+  this.tele=marco(this.id+'·tele','tele','#tele',this.div);
+  if(!await hasta(()=>this.G&&lee(this.tele,'red&&red.vivo()'),20000,'la tele de '+this.id+' se conecta'))return false;
+  lee(this.tele,'S.muted=true');this.codigo=this.G.codigo;apunta(this.id+': tele lista, sala '+this.codigo);
+  if(this.op.juegos)lee(this.tele,`G.hechos=${JSON.stringify(TODOS.filter(j=>!this.op.juegos.includes(j)))}`);
+  for(let i=0;i<this.n;i++){this.entra(NOMBRES[i]);await pausa(this.n>6?250:500)}
+  this.reloj=setInterval(()=>this.vigila(),100);
+  return !!await hasta(()=>this.G.orden.length===this.n,25000,this.n+' jugadores en '+this.id)}
+ entra(nombre){const r=new Robot(this,nombre,marco(this.id+'·'+nombre,'movil','#'+this.codigo,this.div));this.robots.push(r);return r}
+ vigila(){
+  this.robots.forEach(r=>r.mueve());const G=this.G;if(!G)return;const c=G.fase+G.k,ahora=Date.now(),u=this.fases.at(-1);
+  if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
+   if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}/3`);
+   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:this.n-this.ausentes.size,suma:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}
+   if(G.fase==='podio')apunta(this.id+': podio');return}
+  for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
+  const lim=u.fase==='jugar'?130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
+ fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,170000,this.id+' llega al podio')}
+ async cambia(r,fuera){ /* un móvil se va (página cerrada) o vuelve (misma memoria, página nueva) */
+  if(fuera){r.quieto=true;this.ausentes.add(r);r.src=r.marco.src;r.marco.src='about:blank';apunta(`${this.id}: se va ${r.nombre}`)}
+  else{r.marco.src=r.src;r.quieto=false;r.clave='';this.ausentes.delete(r);apunta(`${this.id}: vuelve ${r.nombre}`)}}
+ async recargaTele(){const g=JSON.parse(JSON.stringify(this.G));apunta(`${this.id}: recarga la tele en ${g.fase} (${g.juego||'—'})`);const w=this.tele.contentWindow;w.__vieja=1;w.location.reload();
+  await hasta(()=>!this.tele.contentWindow.__vieja&&lee(this.tele,'red&&red.vivo()'),20000,'la tele vuelve');lee(this.tele,'S.muted=true');return g}
+ async revisa(){
+  const G=this.G;if(!G)return;const esperados=this.op.juegos||(this.n>2?TODOS:TODOS.slice(0,4));
+  comprueba(G.fase==='podio',this.id+': llega al podio');
+  const por={};this.rondas.forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
+  comprueba(esperados.every(j=>por[j]===3),`${this.id}: ${esperados.length} juegos con sus 3 rondas (${Object.keys(por).join(', ')})`);
+  const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes,this.op.minimo||99));
+  if(!this.op.irregular)comprueba(!cojas.length,`${this.id}: todas las respuestas llegan a la tele${cojas.length?' — faltan en '+cojas.map(r=>`${r.juego} ${r.ronda} (${r.resp}/${r.presentes})`).join(', '):''}`);
+  comprueba(G.orden.length===this.n,`${this.id}: ${G.orden.length} jugadores, sin duplicados ni intrusos`);
+  const total=this.rondas.reduce((a,r)=>a+r.suma,0),marcador=Object.values(G.j).reduce((a,p)=>a+p.s,0);
+  comprueba(total===marcador,`${this.id}: el marcador (${marcador}) es la suma de las rondas (${total})`);
+  const igual=r=>r.E&&r.E.fase==='podio'&&r.yo&&r.yo.s===G.j[r.M.id].s&&r.q('.puesto');
+  await hasta(()=>this.robots.every(igual),12000);const mal=this.robots.filter(r=>!igual(r));
+  comprueba(!mal.length,`${this.id}: los móviles muestran el podio y las mismas caladas${mal.length?' — fallan '+mal.map(r=>r.nombre):''}`);
+  const v=this.retrasos.sort((a,b)=>a-b);if(v.length)apunta(`  retraso tele→móvil: mediana ${v[v.length>>1]} ms, peor 5 % ${v[Math.floor(v.length*.95)]} ms, máximo ${v.at(-1)} ms`);
+  this.robots.forEach(r=>r.avisos.forEach(a=>apunta('  aviso: '+r.nombre+' '+a)))}
+ cierra(){clearInterval(this.reloj)}
+}
+const enFase=(s,f,mas=()=>true)=>hasta(()=>s.G.fase===f&&mas(s.G),160000,'fase '+f);
+const CASOS={
+ completa:{t:'3 jugadores, seis juegos, servidores reales',red:{red:'real'},n:3},
+ dos:{t:'2 jugadores',n:2},
+ doce:{t:'12 jugadores, seis juegos',n:12},
+ recarga:{t:'Recargar la tele en cuatro momentos',n:3,async eventos(s){
+  const igual=(a,t)=>{const b=s.G;comprueba(b.codigo===a.codigo&&b.orden.join()===a.orden.join()&&a.orden.every(i=>b.j[i].s===a.j[i].s),`tras recargar en ${t}: misma sala, jugadores y caladas`)};
+  await enFase(s,'jugar',G=>G.juego!=='bicho'&&Object.keys(G.resp).length>0);let a=await s.recargaTele();igual(a,'jugar');
+  if(s.G.k===a.k)comprueba(Object.keys(a.resp).every(i=>i in s.G.resp),'conserva las respuestas ya enviadas');
+  await enFase(s,'gira',G=>G.hechos.length>0);a=await s.recargaTele();igual(a,'gira');
+  await enFase(s,'votar');a=await s.recargaTele();igual(a,'votar');
+  await enFase(s,'reveal');a=await s.recargaTele();igual(a,'reveal')}},
+ ida:{t:'Un móvil se va y vuelve; después, el que lleva el mando',n:4,op:{irregular:true},async eventos(s){
+  const r=s.robots[2];await enFase(s,'jugar',G=>G.juego!=='bicho');const id=r.M.id,pts=s.G.j[id].s;await s.cambia(r,true);
+  const k=s.G.k,t=Date.now();await hasta(()=>s.G.k!==k,60000,'la partida sigue sin el que se ha ido');apunta(`  la partida sigue a los ${((Date.now()-t)/1000).toFixed(1)} s`);
+  await s.cambia(r,false);await hasta(()=>r.yo&&r.yo.on,12000,'vuelve a entrar');comprueba(r.M.id===id&&s.G.j[id].s>=pts&&s.G.orden.length===4,'vuelve con su mismo jugador y sus caladas');
+  await enFase(s,'tabla');const c=s.robots.find(x=>x.M.id===x.E.cap);await s.cambia(c,true);const t1=Date.now();
+  if(await hasta(()=>s.G.fase!=='tabla',40000,'otro móvil recoge el mando'))comprueba(true,`el mando pasa a otro a los ${((Date.now()-t1)/1000).toFixed(1)} s`);
+  await s.cambia(c,false);comprueba(await hasta(()=>c.yo&&c.E.cap===c.M.id,15000),'al volver recupera el mando')}},
+ desorden:{t:'Mensajes duplicados, perdidos y fuera de orden',red:{duplica:.3,perdida:.1,desorden:.2},n:4},
+ caido:{t:'Cae un servidor, luego el otro, luego los dos',red:{caidos:[0]},n:3,async eventos(s){
+  await enFase(s,'tabla');red.servidor(0,true);apunta('vuelve el servidor 1');await pausa(3500);red.servidor(1,false);apunta('cae el servidor 2');
+  await enFase(s,'tabla',G=>G.hechos.length>1);await enFase(s,'jugar');red.servidor(0,false);apunta('caen los dos');
+  comprueba(await hasta(()=>s.robots.every(r=>/Conectando/.test((r.q('#mred')||{}).textContent)),6000),'los móviles avisan de que no hay conexión');
+  await pausa(5000);red.servidor(0,true);red.servidor(1,true);apunta('vuelven los dos');
+  comprueba(await hasta(()=>s.robots.every(r=>r.E.k===s.G.k&&r.E.fase===s.G.fase),10000),'todos se ponen al día al volver la red')}},
+ 'caido-real':{t:'Un servidor real y otro caído',red:{red:'real',caidos:[0]},n:3,op:{juegos:['cerca','reto']}},
+ dossalas:{t:'Dos salas a la vez, con los mismos nombres',n:3,salas:2}
+};
+async function corre(nombre){
+ const c=CASOS[nombre];errores=[];notas=[];salas=[];window.RESULTADO=null;for(const k in almacenes)delete almacenes[k];
+ document.getElementById('salas').innerHTML='';document.getElementById('registro').innerHTML='';const est=document.getElementById('estado');est.className='';est.textContent='Jugando…';
+ red=crearRed({...c.red});inicio=Date.now();apunta(`${nombre}: ${c.t}`);
+ try{
+  for(let i=0;i<(c.salas||1);i++)salas.push(new Sala('sala'+(i+1),c.n,c.op));
+  const listas=await Promise.all(salas.map(s=>s.abrir()));
+  if(listas.every(Boolean)){
+   if(salas.length>1)comprueba(new Set(salas.map(s=>s.codigo)).size===salas.length,'cada sala tiene su código');
+   const ev=c.eventos?c.eventos(salas[0]).then(()=>apunta('  incidencias terminadas')):null;
+   await Promise.all(salas.map(s=>s.fin()));if(ev)await Promise.race([ev,pausa(3000).then(()=>comprueba(false,'las incidencias previstas no han terminado'))]);
+   for(const s of salas)await s.revisa()}
+ }catch(e){PRUEBA.error('prueba',e.stack)}
+ salas.forEach(s=>s.cierra());
+ comprueba(!errores.length,errores.length?errores.length+' errores en consola':'sin errores en consola');
+ const seg=Math.round((Date.now()-inicio)/1000);comprueba(seg<180,`dura ${seg} s`);apunta('  red: '+JSON.stringify(red.cuenta));
+ const mal=notas.filter(x=>!x.ok);est.textContent=mal.length?mal.length+' fallos':'Todo bien';est.className=mal.length?'mal':'bien';
+ return window.RESULTADO={caso:nombre,ok:!mal.length,seg,fallos:mal.map(x=>x.t),errores,red:red.cuenta};
+}
+const sel=document.getElementById('caso');sel.innerHTML=Object.entries(CASOS).map(([k,c])=>`<option value="${k}">${k}: ${c.t}</option>`).join('');
+const pedido=new URLSearchParams(location.search).get('caso');
+document.getElementById('va').onclick=async e=>{e.target.disabled=true;await corre(sel.value);e.target.disabled=false};
+if(CASOS[pedido]){sel.value=pedido;document.getElementById('va').click()}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<script>
+/* Carga el index.html real dentro de un marco de partida.html, con almacén propio (los marcos del mismo
+   origen comparten localStorage y sessionStorage) y con la red que diga la prueba. No sirve suelto. */
+(()=>{
+ const quien=new URLSearchParams(location.search).get('q'),P=parent.PRUEBA;
+ if(parent===window||!P)throw Error('Abre pruebas/partida.html');
+ const almacen=t=>{const m=P.almacen(quien+':'+t);return{getItem:k=>m.has(k+'')?m.get(k+''):null,setItem:(k,v)=>{m.set(k+'',v+'')},removeItem:k=>{m.delete(k+'')},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}};
+ Object.defineProperty(window,'localStorage',{value:almacen('local')});
+ Object.defineProperty(window,'sessionStorage',{value:almacen('sesion')});
+ const falla=(t,x)=>P.error(quien,t+': '+(x&&x.stack||x));
+ addEventListener('error',e=>{if(e.message)falla('error',e.error||e.message);else if(e.target&&e.target.src)falla('no carga',e.target.src)},true);
+ addEventListener('unhandledrejection',e=>falla('promesa',e.reason));
+ const ce=console.error;console.error=(...a)=>{falla('console.error',a.join(' '));ce.apply(console,a)};
+ /* con <base>, replaceState('#x') apuntaría a la web de verdad */
+ const rs=history.replaceState;history.replaceState=(a,b,u)=>rs.call(history,a,b,u==null?u:new URL(u,location.href).href);
+ /* los toques simulados no tienen un puntero real que capturar */
+ Element.prototype.setPointerCapture=()=>{};
+ try{Object.defineProperty(navigator,'vibrate',{value:()=>true})}catch(e){}
+ /* en los casos simulados la ruleta tarda menos (5,7 s → 2 s) para acortar la prueba */
+ if(P.rapido()){const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>st(f,ms===5700?2000:ms,...a)}
+ let lib;Object.defineProperty(window,'mqtt',{configurable:true,get:()=>lib,set(v){lib=Object.create(v,{connect:{value:(u,o)=>P.conectar(window,quien,v,u,o)},Buffer:{value:v.Buffer}})}});
+ const x=new XMLHttpRequest();x.open('GET','index.html',false);x.send();
+ document.write(x.responseText.replace(/<!DOCTYPE html>/i,''));
+})();
+</script>
+</head>
+</html>

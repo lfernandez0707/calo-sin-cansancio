@@ -1,6 +1,7 @@
 {
  "name": "Calo sin Cansancio",
  "short_name": "Calo",
+ "description": "La tele pregunta y cada amigo responde desde su móvil.",
  "lang": "es",
  "start_url": "./",
  "scope": "./",
