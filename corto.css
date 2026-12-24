@@ -162,3 +162,36 @@ body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost
 .enmovil .tin::placeholder{font:600 .82em var(--txt);opacity:.75}
 .enmovil .dm{margin-block:2vh 0}
 .podium.lleno h2{font-size:min(3.35vw,7vh);line-height:1.15}.podium.lleno .menc>div{padding:.1em .7em}.podium.lleno .menc span{font-size:.76em}
+/* ---- nombres de hasta 14 letras ---- */
+/* móvil: la letra gorda partía los nombres por la mitad */
+.enmovil .names button{font:800 18px/1.1 var(--txt);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.enmovil .names.gal button{font-size:16px;padding-inline:2px}.enmovil .names button>span{max-width:100%}
+.mc b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(17px,5.4vw,22px);line-height:1.05}
+/* entrada: aire bajo «¿Quién eres?», los ocupados se leen y el botón de entrar queda más arriba */
+#mvfam{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#mvfam:empty{display:none}
+.puerta .names button:disabled{opacity:1;background:#e3d5b0;border-color:#8a7650!important;color:var(--mut)}.puerta .names button:disabled .cara{opacity:.5}.puerta .names button:disabled small{color:var(--mut)}
+.puerta:has(.soytu) h1{display:none}.puerta .soytu .cara{height:min(22vh,190px)}.puerta .soytu{margin-bottom:0}
+@media (max-width:400px){.puerta .btn.big{font-size:min(19px,5.1vw);padding-inline:.3em}}@media (max-width:350px){#nom{font-size:22px}}
+/* tele: el nombre y la cifra nunca se parten letra a letra */
+.entele .fl span{flex:1 0 auto;max-width:100%}.entele .fl.largo span{flex:none}
+.entele .muchas .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.entele .muchas .fl b{font:800 1em/1.1 var(--txt)}.entele .muchas .fl span{grid-row:2;text-align:left}.entele .muchas .fl i{grid-area:1/2/3/3}
+.entele .muchas .filas:has(.fl:nth-child(9)){font-size:min(calc(max(.68,var(--z))*1.15em),1.32vw)}.entele .muchas .filas:has(.fl:nth-child(9)) .fl{grid-template-columns:minmax(0,1fr) auto auto}.entele .muchas .filas:has(.fl:nth-child(9)) b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entele .muchas .filas:has(.fl:nth-child(9)) :is(span,i){grid-area:auto}
+.entele .pie .btn{flex:none;white-space:nowrap}
+#fichas .fi span{font-family:var(--txt);font-weight:800}
+.mesa.llena .silla b{font:800 .8em/1 var(--txt)}.mesa.llena .cara{height:min(5.6vh,2.6em)}
+.entele .card .filas:not(.densas) .fl:not(.largo){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;align-content:center}
+/* de nueve respuestas en adelante, nombres en letra estrecha para que quepan 16 */
+.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .fl{border-width:2px!important;border-radius:10px!important;padding:.1em .45em}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) b{font:800 1em/1.1 var(--txt)}
+.entele .card .filas:not(.densas):has(.fl:nth-child(9)) i{border-width:2px!important;padding:0 .4em!important;line-height:1.2}
+.entele .card:has(.filas .fl:nth-child(9))>:is(p,.q2,.note){margin-block:0!important;line-height:1.1}
+/* sala con siete, ocho o nueve: cuatro por fila, que la tercera fila pisaba los ajustes */
+.mesa:not(.llena):has(.silla:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}.mesa:not(.llena):has(.silla:nth-child(7)) .cara{height:min(8vh,3.6em)}.mesa:not(.llena):has(.silla:nth-child(7)) b{font:800 .78em/1.05 var(--txt)}
+.entele .card:has(.filas:not(.densas) .fl:nth-child(9))>.q2{font-size:max(calc(var(--z)*1.5em),1em)}.entele .card:has(.filas:not(.densas) .fl:nth-child(9))>.ans{font-size:calc(var(--z)*min(6vw,9.5vh));line-height:1}
+.entele .card .filas:not(.densas):has(.fl:nth-child(9)){gap:.25em .4em;margin-top:.1em}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) b{font-size:.94em}
+.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo{display:block;line-height:1.12}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo b{margin-right:.4em}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo i{float:right;margin-left:.3em}
+/* el botón de pantalla completa ya es un icono: el título de la sala cabe en una línea también a 1024 */
+body.entele:has(#llena:not([hidden])) .sala h1{padding-inline:70px}
+/* móvil tumbado: «Enviar» no tapa los campos y el año cabe entero */
+@media (orientation:landscape) and (max-height:500px){.enmovil:not(.teclado) .manda{position:static}.yr .btn{width:48px}.mov .yr input{font-size:24px;padding-inline:.2em;text-align:center}}
+/* nombre en letra estrecha: junto a la cifra y los turrones, la gorda lo partía */
+.entele .card .filas:not(.densas) .fl b{font-family:var(--txt);font-weight:800}
