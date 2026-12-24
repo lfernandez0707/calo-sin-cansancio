@@ -1,0 +1,160 @@
+/* ================= CORTO DE 1930 =================
+   Aspecto y movimiento de dibujo animado antiguo: tinta gorda, fondos de acuarela, dibujo a 12 imágenes por segundo.
+   Se carga el último y manda sobre los demás estilos. */
+:root{--ink:#1b120c;--bg:#f4e5bf;--bg2:#e8d19c;--card:#fdf4da;--red:#c8281c;--yel:#f0b428;--teal:#1f6f78;--cr:#fff6dc;--mut:#5d452c;--grn:#2f6b3a;
+--tit:'Chango','Bowlby One',system-ui,sans-serif;--guion:'Oleo Script Swash Caps','Oleo Script',cursive;--txt:'Vollkorn',Georgia,serif;--maq:'Chango',system-ui,sans-serif;--bd:4px solid var(--ink);--rr:16px;
+--papel:radial-gradient(60% 50% at 50% 38%,#fffbe9aa,#0000 75%),radial-gradient(45% 40% at 100% 100%,#c98d3a4d,#0000),radial-gradient(45% 40% at 0 0,#c98d3a3d,#0000)}
+body{font-weight:600;background:#3a2114 url(img/corto/fondo.webp) 50%/cover fixed}
+.enmovil,body:not(.entele){background-attachment:scroll}
+/* película: viñeta, motas y parpadeo */
+body::before{content:'';position:fixed;inset:0;height:auto;z-index:45;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#0000 62%,#1b0d0588 112%);animation:proyector 1.1s steps(1) infinite}
+body:not(.entele)::before{position:fixed}
+body::after{content:'';position:fixed;inset:-20%;z-index:44;pointer-events:none;opacity:.5;background:radial-gradient(circle at 12% 30%,#1b120c 0 1.5px,#0000 2px),radial-gradient(circle at 71% 64%,#fff 0 2px,#0000 2.5px),radial-gradient(circle at 44% 82%,#1b120c 0 1px,#0000 1.6px),linear-gradient(90deg,#0000 63.1%,#fff5 63.15%,#0000 63.25%);animation:motas .9s steps(1) infinite;will-change:transform}
+@keyframes proyector{0%{opacity:1}20%{opacity:.88}45%{opacity:.97}70%{opacity:.85}}
+@keyframes motas{0%{transform:translate(0,0)}17%{transform:translate(-7%,5%)}34%{transform:translate(9%,-6%)}51%{transform:translate(-3%,-9%)}68%{transform:translate(6%,8%)}85%{transform:translate(-9%,2%)}}
+.enmovil::after{display:none}.enmovil::before{animation:none!important;opacity:.6}
+
+/* ---- carteles: papel con marco de tinta ---- */
+:is(.home,.wheelview,.game,.gala,.podium,.vote,.mando,.modebox,.pst,.hoja)::before{clip-path:none;border:6px solid var(--ink);border-radius:30px;background:var(--papel),var(--bg);box-shadow:inset 0 0 0 5px var(--cr),inset 0 0 0 8px var(--red),inset 0 0 0 11px var(--cr),0 10px 0 #1b120c88}
+.enmovil .hoja::before{border-width:4px;border-radius:22px;box-shadow:inset 0 0 0 4px var(--cr),inset 0 0 0 6px var(--red)}
+:is(.card,.howto,.mcard,.tghand,.clip,.setup>div)::before{clip-path:none;border:4px solid var(--ink);border-radius:22px;background:var(--papel),var(--card)}
+:is(.card,.howto,.mcard,.tghand,.clip,.setup>div)::after{clip-path:none;border-radius:24px;background:#1b120c;transform:translate(4px,7px)}
+.celo{display:none}
+.ghead,.sala h1{border-bottom:0;position:relative}
+.ghead::after,.sala h1::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 5q15-7 30 0t30 0' fill='none' stroke='%231b120c' stroke-width='4'/%3E%3C/svg%3E") 0/60px 100% repeat-x}
+.fecha{border-block:0;font:400 1em var(--guion);color:var(--red)}
+.note,.status,label{font-weight:600}
+
+/* ---- rótulos ---- */
+h1,h2,h3,.titj{color:var(--red);-webkit-text-stroke:.022em var(--ink);paint-order:stroke fill;letter-spacing:.005em}
+.ghead h2,.rul h2,.podium h2,.home h1,.sala h1{color:var(--red);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.045em .065em 0 var(--ink)}
+.anon{gap:.02em .34em;padding-bottom:.08em}.pal{gap:0}
+.anon i[class]{clip-path:none;background:none;padding:0;min-width:0;height:auto;font:400 1em/1.12 var(--tit);color:var(--yel);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:.03em .05em 0 var(--ink),.05em .085em 0 var(--ink);transform:rotate(calc(var(--g)*.7)) translateY(calc(var(--g)*.12))}
+.anon .pal:nth-child(even) i[class]{color:#ff5a3c}
+.anon i[class]{animation:bota 2.2s calc(var(--d)*1.2) infinite steps(7)}
+@keyframes bota{0%,64%,100%{translate:0 0;scale:1 1}70%{scale:1.12 .82}80%{translate:0 -.16em;scale:.92 1.14}90%{translate:0 0;scale:1.1 .88}}
+.ans{font-family:var(--tit);color:var(--red);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.04em .06em 0 var(--ink)}
+.q,.q2{font-family:var(--txt);font-weight:800}
+.sello,.timeup b{border:0!important;outline:0!important;background:none!important;font-family:var(--tit)!important;color:var(--yel)!important;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;text-shadow:.04em .07em 0 var(--ink);animation:golpe .62s steps(8) both}
+.timeup b{color:#ff5136!important;animation:golpe 1.4s steps(17) both!important}
+.timeup::before{content:'';position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(#fff6dce6 0 9deg,#f0b428e6 0 18deg);-webkit-mask:radial-gradient(circle,#000 22%,#0000 46%);mask:radial-gradient(circle,#000 22%,#0000 46%);animation:rayos 1.4s steps(12) both}
+@keyframes rayos{0%{opacity:0;transform:scale(.2)}15%,75%{opacity:1}100%{opacity:0;transform:scale(1.15) rotate(26deg)}}
+@keyframes golpe{0%{opacity:0;transform:scale(.1) rotate(-18deg)}28%{opacity:1;transform:scale(1.28,.86) rotate(4deg)}42%{transform:scale(.88,1.16) rotate(-3deg)}58%{transform:scale(1.06,.96)}72%,88%{opacity:1;transform:none}}
+
+/* ---- botones de goma ---- */
+.btn{border:4px solid var(--ink)!important;border-radius:999px;padding:.42em 1.25em .5em;box-shadow:inset 0 .22em 0 #ffffff59,inset 0 -.22em 0 #0003,0 6px 0 var(--ink)!important;font-weight:400;margin-bottom:8px;transition:transform .16s steps(3),filter .1s}
+.btn.big{-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;letter-spacing:.02em}
+.btn{background:var(--teal)}.btn.red{background:var(--red)}.btn.teal{background:var(--teal)}.btn.ghost{background:var(--cr);color:var(--ink)}
+@media (hover:hover){.btn:hover:not(:disabled){transform:none;filter:brightness(1.1);animation:gelatina .5s steps(6)!important}}
+@keyframes gelatina{0%{scale:1}25%{scale:1.1 .86}50%{scale:.94 1.1}75%{scale:1.04 .97}100%{scale:1}}
+.btn:active:not(:disabled){transform:translateY(5px) scale(1.06,.86);box-shadow:inset 0 .22em 0 #ffffff33,0 1px 0 var(--ink)!important}
+.btn:disabled{filter:grayscale(.7);opacity:.6}
+.entele .hoja .btn.big.red:not(:disabled){animation:llama 3.2s 2s steps(1) infinite}
+@keyframes llama{0%,74%,100%{scale:1;rotate:0deg}78%{scale:1.1 .88}82%{scale:.94 1.1;rotate:-3deg}86%{scale:1.05 .96;rotate:3deg}90%{rotate:-2deg}94%{rotate:1deg}}
+#llena,.entele #llena{border:4px solid var(--ink);border-radius:50%;background-color:var(--red);box-shadow:0 4px 0 var(--ink)}
+input,textarea,select{border:4px solid var(--ink)!important;border-radius:16px;background:#fffdf2;box-shadow:inset 0 4px 0 #1b120c1f}
+#nom,#une input,#cod{font-family:var(--tit)}
+.seg button,.tlt button,.modes button,.names button,.pts button{border:3px solid var(--ink)!important;border-radius:16px!important}
+.codigo b{border:4px solid var(--ink);border-radius:.22em;color:var(--cr);background:var(--teal);box-shadow:0 .1em 0 var(--ink);min-width:1.2em}.codigo b:nth-child(odd){background:var(--red)}
+.qrbox{border:5px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink)}
+
+/* ---- dibujos ---- */
+.cj{display:block;width:100%;height:100%;object-fit:contain}
+.ill{background:none;border:0;outline:0;padding:0;transform:none}
+.ill .cj{animation:mece 1.5s steps(9) infinite alternate;transform-origin:50% 96%}
+@keyframes mece{0%{transform:rotate(-3deg) scale(1.03,.96)}50%{transform:scale(.98,1.03)}100%{transform:rotate(3deg) scale(1.03,.96)}}
+.clip .cj{width:auto;height:auto;max-width:100%;aspect-ratio:1}.clip:hover .cj{animation:mece .5s steps(5) infinite alternate}
+.dm .cj{width:min(62vw,300px);height:auto;margin:auto;animation:mece 1.2s steps(8) infinite alternate;transform-origin:50% 96%}
+.jgs .cj{width:2.6em;height:2.6em}
+.foto{background:none!important;box-shadow:none!important;padding:0!important;transform:none!important;border:0!important}.foto::before,.foto::after{display:none!important}
+.foto .cartelera{display:block;width:100%;height:auto;border:6px solid var(--ink);border-radius:26px;box-shadow:0 9px 0 var(--ink)}
+.foto figcaption{font:400 1.05em var(--guion);color:var(--mut);text-align:center;padding-top:.7em}
+.silla{border-radius:18px;border-width:4px;background:var(--papel),var(--card);transform:none!important;animation:entra .5s steps(6) backwards;overflow:hidden}
+.silla .cara,.prota .cara{animation:asiente 1.4s steps(5) infinite alternate;transform-origin:50% 100%}.silla:nth-child(3n) .cara{animation-duration:1.1s}.silla:nth-child(3n+1) .cara{animation-duration:1.7s}
+@keyframes asiente{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg) scaleY(1.03)}}
+@keyframes entra{0%{opacity:0;transform:translateY(60%) scale(.6,1.3)}60%{opacity:1;transform:translateY(-8%) scale(1.12,.9)}100%{transform:none}}
+
+/* ---- respuestas, marcador y clasificación ---- */
+.fl,.fi,.tf .barra{border-radius:14px!important}.fl{border:3px solid var(--ink)!important}
+.fi{border:3px solid var(--ink)!important;box-shadow:0 3px 0 var(--ink)}
+.fi i,.fl i{border-radius:999px;border:3px solid var(--ink)!important;background:var(--yel)!important;color:var(--ink)!important;font-family:var(--tit)!important;padding:.1em .4em!important}
+.pasos{border-top:0}.pasos li{border-bottom:0;font-weight:700}
+.pasos li::before{display:grid;place-items:center;width:1.55em;height:1.55em;font-size:1.05em;color:var(--cr);background:var(--red);border:3px solid var(--ink);border-radius:50%;box-shadow:0 3px 0 var(--ink)}
+.pasos li:nth-child(even)::before{background:var(--teal)}
+.nueva .pasos li{animation:entra .45s steps(5) backwards}.nueva .pasos li:nth-child(1){animation-delay:.5s}.nueva .pasos li:nth-child(2){animation-delay:.68s}.nueva .pasos li:nth-child(3){animation-delay:.86s}.nueva .pasos li:nth-child(4){animation-delay:1.04s}
+.col .blk{border:5px solid var(--ink)!important;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#ffffff40 0 .5em,#0000 0),linear-gradient(90deg,#0000 84%,#0003 0),var(--c)!important}
+.pod .c1 .ret .cara{animation:asiente .5s steps(4) infinite alternate;transform-origin:50% 100%}
+.secreto{border:5px solid var(--ink)!important;border-radius:22px!important}
+#toast{border:4px solid var(--ink);border-radius:18px}
+.timer,.tgw img,.fotob,.mvm,.map{border-radius:14px}
+
+/* ---- entradas de pantalla: iris de cine ---- */
+.hoja.nueva,.podium.nueva{animation:llega .5s steps(6) backwards}
+@keyframes llega{0%{transform:scale(.9,1.06);opacity:0}45%{opacity:1;transform:scale(1.025,.975)}75%{transform:scale(.993,1.008)}}
+.hoja.nueva h2{animation:none}
+#iris{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#iris i{position:absolute;left:50%;top:50%;width:4vmax;height:4vmax;margin:-2vmax;border-radius:50%;box-shadow:0 0 0 160vmax #120a06;animation:iris .8s steps(10) forwards}
+@keyframes iris{0%{transform:scale(0)}35%{transform:scale(5)}48%{transform:scale(4.2)}100%{transform:scale(34)}}
+
+/* ---- el cuñado, de carne y tinta ---- */
+#actor{position:fixed;z-index:14;pointer-events:none;transition:opacity .15s}#actor.fuera{opacity:0}
+#actor[hidden]{display:none}
+#actor img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 5px 0 #1b120c55)}
+#actor .cuerpo{position:absolute;inset:0;transform-origin:50% 100%;animation:respira .84s steps(5) infinite alternate}
+@keyframes respira{from{transform:scale(1.02,.975)}to{transform:scale(.985,1.02) rotate(.6deg)}}
+#actor.salto .cuerpo{animation:pop .42s steps(5)}
+@keyframes pop{0%{transform:scale(1.3,.62)}40%{transform:translateY(-9%) scale(.86,1.18)}75%{transform:scale(1.08,.93)}100%{transform:none}}
+#actor[data-p=baila] .cuerpo{animation:baila .5s steps(4) infinite alternate}@keyframes baila{from{transform:rotate(-7deg) scale(1.05,.94)}to{transform:rotate(7deg) translateY(-5%) scale(.97,1.05)}}
+#actor[data-p=risa] .cuerpo{animation:risa .25s steps(2) infinite alternate}@keyframes risa{from{transform:scale(1.03,.96)}to{transform:scale(.98,1.02) translateY(-1.5%)}}
+#actor[data-p=susto] .cuerpo{animation:temblor .17s steps(2) infinite}@keyframes temblor{0%{transform:translateX(-1.2%)}100%{transform:translateX(1.2%) scale(.99,1.02)}}
+#actor q{position:absolute;left:0;bottom:calc(100% + 14px);width:max-content;max-width:15em;quotes:none;background:var(--cr);border:4px solid var(--ink);border-radius:26px;padding:.45em .9em;font:700 min(1.35vw,2.6vh)/1.2 var(--txt);color:var(--ink);box-shadow:0 5px 0 var(--ink);animation:golpe .5s steps(6) both}
+#actor q::after{content:"";position:absolute;left:calc(var(--pico,50%) - 12px);top:100%;border:12px solid #0000;border-top:16px solid var(--ink)}#actor q[hidden]{display:none}
+#actor q:empty{display:none}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.anon i[class],.ill .cj,.silla .cara,.prota .cara,#actor .cuerpo,.entele .hoja .btn.big.red,.nueva .pasos li,.dm .cj{animation:none!important}#iris{display:none}}
+/* portada en una sola pantalla */
+.home h2{font-size:min(3.1cqi,54px);line-height:1.12}
+@media (min-width:900px){.home{padding-top:clamp(14px,2.4vh,40px)}.home h1{padding:.16em 0 .22em;border-bottom:0;margin-bottom:clamp(8px,1.4vw,24px)}.plana{align-items:center}}
+@media (max-width:700px){.home h2{font-size:7.6cqi}}
+
+/* en la sala y en los ajustes, letra que quepa */
+.seg button,.tlt button,.modes button{font-family:var(--txt)!important;font-weight:800!important}
+.ajus{font-size:.84em}.ajus .btn{font-family:var(--txt);font-weight:800;padding-inline:1em}.ajus .note{min-width:9em}
+.seg{border:0;background:none;gap:.25em}
+#actor q{max-width:12em}
+/* ---- móvil: el cuñado acompaña las esperas ---- */
+.mvpose{display:block;height:min(34vh,290px);width:auto;max-width:86%;object-fit:contain;margin:1.2vh auto .6vh;transform-origin:50% 100%;animation:respira .84s steps(5) infinite alternate}
+.mvpose.p7{animation:baila .5s steps(4) infinite alternate}.mvpose.p6{animation:temblor .17s steps(2) infinite}
+@media (max-height:600px){.mvpose{height:24vh}}
+.mc{border-bottom:0;position:relative;padding-bottom:12px}.mc::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 5q15-7 30 0t30 0' fill='none' stroke='%231b120c' stroke-width='4'/%3E%3C/svg%3E") 0/50px 100% repeat-x}
+@media (prefers-reduced-motion:reduce){.mvpose{animation:none!important}}
+/* la barra de tiempo: caramelo de rayas que se acaba */
+.tbar,.prog{border:4px solid var(--ink);border-radius:999px;height:30px;background:#fffdf2;box-shadow:0 4px 0 var(--ink)}
+.tbar i,.prog i{border-radius:999px;background:repeating-linear-gradient(60deg,var(--red) 0 14px,var(--cr) 14px 28px);animation:caramelo .8s steps(6) infinite}
+.tbar.low i{background:repeating-linear-gradient(60deg,var(--red) 0 14px,var(--yel) 14px 28px)}
+@keyframes caramelo{to{background-position:32.3px 0}}
+.tnum{color:var(--yel);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}.tnum.low{color:#ff5136;animation:gelatina .5s steps(6) infinite}
+.cobros b{display:inline-block;border:3px solid var(--ink);border-radius:999px;background:var(--yel);color:var(--ink);font-family:var(--tit);padding:0 .5em;margin-right:.2em}
+@media (prefers-reduced-motion:reduce){.tbar i,.prog i,.tnum.low{animation:none}}
+/* etiquetas de la clasificación: sin sobresalir de la fila, que si no la letra se encoge */
+.tf .est{font:800 .72em/1 var(--txt);border:2px solid var(--ink);border-radius:999px;background:var(--teal);color:var(--cr);padding:.22em .6em;transform:none;animation:golpe .5s 1.4s steps(7) backwards}.tf .est.racha{background:var(--red);transform:none}
+/* muchas respuestas a la vez: filas más finas para que quepan 15 y 16 */
+.muchas .fl{border-width:2px!important;border-radius:10px!important;line-height:1.1}.muchas .fl i,.densas .fl i{border-width:2px!important;padding:0 .4em!important;line-height:1.2}
+.muchas .revmap,.muchas .map{max-height:calc(var(--z)*27vh)}
+@media (max-width:700px){.home{padding-inline:26px}.home::before{border-width:4px;border-radius:22px;box-shadow:inset 0 0 0 4px var(--cr),inset 0 0 0 6px var(--red)}.foto .cartelera{border-width:4px;border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+ .btn.big{font-size:min(5.6vw,24px);padding-inline:.7em}.home .fecha span:nth-child(2){display:none}.home h1{border-bottom:0;padding-bottom:0}}
+/* ruleta y podio: sin cartel, directamente en el comedor */
+body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) :is(.hoja,.podium)::before{background:none;border-color:#0000;box-shadow:none}
+body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) :is(.hoja,.podium) :is(p,.note,.fecha,.fecha span,.resto,.resto *){color:var(--cr);-webkit-text-stroke:.24em var(--ink);paint-order:stroke fill;stroke-linejoin:round;opacity:1}
+body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) :is(.rul h2,.podium h2){color:var(--yel)}
+.pointer{filter:drop-shadow(0 4px 0 #1b120c)}
+/* resplandor de la chimenea */
+.entele #app::before{content:'';position:fixed;left:-6vw;top:34vh;width:62vw;height:74vh;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#ff9a2e73,#ff9a2e00);animation:lumbre 1.3s steps(1) infinite}
+@keyframes lumbre{0%{opacity:.75;transform:none}18%{opacity:1;transform:scale(1.04)}37%{opacity:.6}55%{opacity:.95;transform:scale(1.02)}78%{opacity:.7;transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){.entele #app::before{animation:none}}
+body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost{-webkit-text-stroke:0 #0000!important;color:var(--ink)!important}
+/* 15 y 16 respuestas con su explicación */
+.entele .centro .densas{gap:.22em .35em}.densas .fl{border-width:2px!important;border-radius:10px!important;padding:.02em .45em .06em!important}.densas .fl em{font-size:max(1.75vh,.62em);line-height:1.05}
+.card:has(.densas)>:is(p,.q,.q2,.note){margin-block:0!important;line-height:1.1}.card:has(.densas) .ans{line-height:1}
+.menc>div{border:4px solid var(--ink)!important;border-radius:16px;transform:none!important}
+#fichas.muchos .fi{font-size:.9em;padding-inline:.5em}
+.podium .tn{color:var(--cr)!important;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill}

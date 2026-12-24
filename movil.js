@@ -73,7 +73,8 @@ const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento
 /* ---- piezas ---- */
 const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`};
 const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&E.sig&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span><button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}</div>`:''};
-const espera=(t,x)=>`<div class="espera"><h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
+const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
+const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
 const pregunta=t=>`<div class="pm"><h2>${esc(t)}</h2>${tiempo()}</div>`;
 const mvVotables=yoTambien=>E.uno?E.juego==='quien'?E.js.flatMap(p=>(p.m||[]).map(m=>({id:m.i,n:m.n,f:m.f,c:p.c}))):E.js.filter(p=>p.id!==M.id&&mvRepDe(p)).map(p=>({...mvRepDe(p),id:p.id,c:p.c,eq:p.n})):E.js.filter(p=>yoTambien||p.id!==M.id);
@@ -123,8 +124,8 @@ function pintarM(){
  else if(f==='sala'&&E.uno)h=mvListos(p);
  else if(f==='sala')h=espera('¡Estás dentro!','Busca tu retrato en la tele.')+(E.cap===M.id&&!E.sig?'<p class="note">Llevas el mando. En cuanto entre alguien más, podrás empezar.</p>':'')+`<div class="mia">${caraSVG(p.f,p.c)}</div><button class="btn ${typeof p.f==='string'?'':'red'}" data-m="cara">${typeof p.f==='string'?'Cambiar mi caricatura':'Elegir mi caricatura'}</button>`+'<button class="btn ghost" data-m="sal">Salir de la sala</button>';
  if(!arma){
- if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.');
- if(f==='gira')h=espera('Girando…','¿Qué tocará?');
+ if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.',2);
+ if(f==='gira')h=espera('Girando…','¿Qué tocará?',7);
  if(f==='cartel')h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.');
  if(f==='elegir')h=mvElegir(p);
  if(f==='jugar'&&g==='bicho'&&mvRepDe(p)&&M.visto!==E.k)h=mvPasa(p);
@@ -134,11 +135,11 @@ function pintarM(){
   else{h=mvFormulario();clave='form'+edita+(f==='votar'||g==='quien'?mvVotables(true).map(x=>x.id):'')}
   clave+=E.k+f}
  if(f==='juicio'){
-  if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.');
+  if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',d.susp?6:4);
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
   else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}
- if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>${E.uno?'Os habéis':'Te has'} quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${fmt(r)}.</p>`:''}`}
- if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
+ if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=mvPose(n?7:8)+`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>${E.uno?'Os habéis':'Te has'} quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${fmt(r)}.</p>`:''}`}
+ if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  mvPon('mvcab',cabM(p));
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
@@ -211,7 +212,7 @@ function mvListos(p){
 /* representante: se toca a uno y la pantalla pasa a ser suya */
 function mvElegir(p){
  const d=E.d,toca=(d.elige||[]).includes(M.id),r=M.rp&&M.rp.k===E.k&&(p.m||[]).find(m=>m.i===M.rp.i)||mvRepDe(p);
- if(!toca){const x=E.js.find(x=>x.id===d.prota),m=mvRepDe(x);return m?`<div class="soy" style="--c:${x.c}">${caraSVG(m.f,x.c)}<span>Representa a ${esc(x.n)}</span><b>${esc(m.n)}</b></div>`:espera(x?'Elige '+esc(x.n):'Eligiendo representantes','Mira la tele.')}
+ if(!toca){const x=E.js.find(x=>x.id===d.prota),m=mvRepDe(x);return m?`<div class="soy" style="--c:${x.c}">${caraSVG(m.f,x.c)}<span>Representa a ${esc(x.n)}</span><b>${esc(m.n)}</b></div>`:espera(x?'Elige '+esc(x.n):'Eligiendo representantes','Mira la tele.',4)}
  if(r&&!M.cambia)return `<div class="soy" style="--c:${p.c}" data-foco tabindex="-1">${caraSVG(r.f,p.c)}<span>Representa a ${esc(p.n)}</span><b>${esc(r.n)}</b></div>${p.m.length>1?'<button class="btn ghost" data-m="cambiarep">Elegir a otra persona</button>':''}`;
  const m=p.m||[],ya=m.filter(x=>(p.ya||[]).includes(x.i)),todos=ya.length>=m.length;
  return `<div class="pm"><h2>¿Quién os representa?</h2>${tiempo()}</div><p>${E.juego==='bicho'?'Solo esa persona podrá mirar el móvil.':'Tendrá que contestar la verdad sobre sí misma.'}</p><div class="names repr">${m.map(x=>{const no=!todos&&ya.includes(x);return `<button data-m="repre" data-id="${esc(x.i)}" ${no?'disabled':''}>${caraSVG(x.f,p.c)}${esc(x.n)}${no?'<small>Ya ha salido</small>':''}</button>`}).join('')}</div>`;
