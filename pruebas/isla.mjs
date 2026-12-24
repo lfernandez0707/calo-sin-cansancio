@@ -28,6 +28,17 @@ try{
     const c=clasif();if(G.fase!=='podio')mal.push('no acaba: '+G.fase+' '+(G.isla||{}).paso);else if(c[0].s!==G.isla.n)mal.push('gana sin llegar');if(nf!==(${eq}>1?${eq}:${n}))mal.push('fichas '+nf);pasoPodio(3);const t=document.querySelector('.podium');if(!/La cima/.test(t.textContent)||/sabelotodo oficial/.test(t.textContent))mal.push('podio: '+t.textContent.slice(0,80));
     return{mal:[...new Set(mal)],g,rondas,juegos:[...juegos]}})()`);
    nota(!r.mal.length,`${n} ${eq===1?'equipos con un móvil':eq?'personas en '+eq+' equipos':'sueltos'}: ${r.rondas} rondas, ${r.g} pasos, ${(r.juegos||[]).join(' ')} ${r.mal.join(' | ')}`)}
+  /* todos los juegos de duelo: juegan las dos fichas que toca y gana la que se marca, también si pierde quien ha caído, o nadie */
+  {const r=await pg.js(`(()=>{const mal=[],vistos={},T=JUEGOS.filter(j=>Isla.tipo(j)==='duelo').map(j=>j.id);let n=0;
+   for(const[modo,a]of[['sueltos',[4,0]],['equipos',[12,3]],['un móvil',[3,1,[3]]]])for(const id of T)for(const k of['g0','g1','e']){
+    mesa(...a);seguir();while(G.fase!=='isla'||G.isla.paso!=='turno')empuja();const q=G.isla,yo=I0(q);q.f.forEach((f,i)=>f.pos=12+i);const con=q.f.find(f=>f.id!==yo).id;
+    G.cfg.juegos=[id];if(!Isla.valen('duelo',[yo,con]).some(j=>j.id===id))continue;q.c={t:'duelo',con};q.paso='casilla';Isla.avanza();if(q.paso==='apuesta')Isla.avanza();
+    if(q.mini!==id){mal.push(modo+' '+id+' no arranca');continue}seguir();const x=modo+' '+id+' '+k;let bien;
+    if(id==='maletin'){if(k==='e')continue;const d=G.d,de=k==='g0'?'mio':'cambio';responder(G.j[d.decide],{o:de,ya:1});responder(G.j[d.mira],{t:'0123abcd',m:0});const mi=d.mira,cu=d.decide;clearTimeout(cierre);if(['jugar','suspense'].includes(G.fase))pasarYa();let z=0;while(G.fase==='suspense'&&z++<20)seguir();const ga=G.d[G.d.gana];bien=G.j[ga].e&&!unMovil()?'e'+G.j[ga].e:ga;if(![mi,cu].includes(ga))mal.push(x+' premio raro')}
+    else{let z=0;while(G.fase==='jugar'&&z++<30)seguir();const rep=JuegosCara.find(j=>'c_'+j.id===id).res==='repartir',op=G.d.ops.map(o=>o.k),kk=rep?{g0:'r0',g1:'r1',e:'rr'}[k]:k;if(!op.includes(kk)){if(k!=='e')mal.push(x+' sin opción: '+op);continue}
+     const fi=i=>unMovil()?lista().find(p=>p.m.some(m=>m.i===i)).id:porEquipos()?'e'+G.j[i].e:i;bien=k==='e'?'':fi(G.d.eq[+k[1]][0]);Cara.acaba(kk)}
+    if(G.fase!=='reveal'){mal.push(x+' se queda en '+G.fase);continue}seguir();if(G.fase!=='isla'||G.isla.c.gana!==bien)mal.push(x+': gana «'+(G.isla.c||{}).gana+'» y era «'+bien+'»');n++;(vistos[modo]=vistos[modo]||new Set()).add(id)}
+   const nunca=T.filter(id=>!Object.values(vistos).some(s=>s.has(id)));if(nunca.length)mal.push('nunca se pueden jugar: '+nunca);return{mal,n,v:Object.keys(vistos).map(m=>m+' '+vistos[m].size),t:T.length}})()`);nota(!r.mal.length&&r.n>60,`gana la ficha que toca en los ${r.t} juegos de duelo (${r.n} duelos; ${r.v.join(', ')}) ${r.mal.join(' | ')}`)}
   /* repetidos y de fuera */
   nota(await pg.js(`(()=>{mesa(4,0);seguir();while(G.isla.paso!=='turno')empuja();const q=G.isla,n=q.num,t=q.tir.id,otro=G.orden.find(i=>i!==t);oir({t:'isla',id:otro,n,a:'tira'});if(q.paso!=='turno')return 0;oir({t:'isla',id:t,n,a:'tira'});const x=JSON.stringify(G.isla.sale),p=G.isla.num;oir({t:'isla',id:t,n,a:'tira'});oir({t:'sig',id:'j0',k:G.k,fase:'isla',p:''+n});return G.isla.num===p&&JSON.stringify(G.isla.sale)===x&&G.isla.paso==='rueda'})()`),'solo tira a quien le toca, y un mensaje repetido no hace nada');
   /* recarga en cada paso */

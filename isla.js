@@ -97,7 +97,7 @@ const Isla=(()=>{
  /* ================= LA PARTIDA ================= */
  function empieza(){
   const ids=porEquipos()?equipos().map(e=>'e'+e.i):lista().map(p=>p.id).slice(0,4);
-  G.isla={...I.nueva(ids,G.cfg.dur,rnd,JUEGOS.some(j=>tipo(j)==='contra'&&G.cfg.juegos.includes(j.id))?[]:['contra']),con:{},hechos:[],ya:{},resp:{}};entra();sello('¡Todos a la isla!')}
+  G.isla={...I.nueva(ids,G.cfg.dur,rnd,lista1('contra').length?[]:['contra']),con:{},hechos:[],ya:{},resp:{}};entra();sello('¡Todos a la isla!')}
  function entra(){G.hasta=0;G.juego='';G.d={};G.resp={};G.final=false;G.turno=null;G.k=azar(4);fase('isla')}
  /* fase('ruleta') y fase('tabla') acaban aquí: empieza la partida, o se vuelve del minijuego (jugado o saltado) */
  function vuelve(){
