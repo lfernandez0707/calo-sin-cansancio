@@ -12,7 +12,7 @@ class Robot{
  pon(s,v){const i=this.q(s);if(!i)return false;i.value=v;i.dispatchEvent(new i.ownerDocument.defaultView.Event('input',{bubbles:true}));return true}
  mueve(){
   if(this.quieto)return;const M=this.M;if(!M)return;
-  if(!M.dentro){if(this.pon('#nom',this.nombre))this.toca('[data-m=entra]');return}
+  if(!M.dentro){if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
   const E=this.E,yo=this.yo;if(!E||!yo)return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
@@ -36,12 +36,13 @@ class Robot{
  contesta(E,M){
   const v=this.valor(E,M),g=E.juego;
   if(E.fase==='votar'||g==='quien')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
-  if(g==='cerca')return this.pon('#cif',v)&&this.toca('#envia');
-  if(g==='amigo')return this.pon('#txt',v)&&this.toca('#envia');
-  if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return this.toca('#envia')}
-  if(g==='time'){const s=this.q('#pmap');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
+  const envia=()=>this.toca(`[data-m=${g}]`);
+  if(g==='cerca')return this.pon('#cif',v)&&envia();
+  if(g==='amigo')return this.pon('#txt',v)&&envia();
+  if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
+  if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
    const o={bubbles:true,pointerId:7,clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.3+Math.random()*.4)};
    s.dispatchEvent(new w.PointerEvent('pointerdown',o));s.dispatchEvent(new w.PointerEvent('pointerup',o));
-   return this.pon('#ano',v.y)&&this.toca('#envia')}
+   return this.pon('#ano',v.y)&&envia()}
   return false}
 }
