@@ -58,6 +58,7 @@ class Robot{
   if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;
   if(E.fase==='juicio'&&ahora-this.t0<8000)return;
   if(E.fase==='gira'||this.sala.op.lupa&&['reveal','tabla'].includes(E.fase)&&ahora-this.t0<5000)return;/* como una persona: deja leer */
+  if(this.sala.op.prueba&&E.prueba===2&&this.toca('[data-m=prueba][data-a=va]'))return otra(3000);/* antes de cada juego, una ronda de prueba */
   if(!this.toca('[data-m=sig]')&&this.intentos===2)this.avisos.add('sin botón de seguir en '+E.fase);
   otra(3000)}
  /* un móvil por equipo: forma el suyo, elige representante y destapa la palabra */

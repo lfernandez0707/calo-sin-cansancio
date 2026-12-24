@@ -15,7 +15,7 @@ const Crono=(()=>{
  const reloj=cls=>`<svg class="crnd ${cls||''}" viewBox="0 0 240 262" aria-hidden="true" fill="none" stroke="#1b120c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 214 54 246h-22M170 214l16 32h22" stroke-width="9"/><path d="M38 132 10 112M202 132l28 22" stroke-width="9"/><circle cx="9" cy="108" r="9" fill="#fff6dc"/><circle cx="232" cy="158" r="9" fill="#fff6dc"/><path d="M104 14h32v26h-32Z" fill="#d3a03c"/><path d="M96 6h48v16H96Z" fill="#c8281c"/><path d="m184 56 16-16 14 14-16 16Z" fill="#d3a03c"/><circle cx="120" cy="132" r="94" fill="#c8281c"/><circle cx="120" cy="132" r="74" fill="#fff6dc"/><path d="M120 66v12M120 186v12M54 132h12M174 132h12" stroke-width="7"/><path d="M50 106q70-22 140 0l-3 34q-67-18-134 0Z" fill="#1f6f78"/><path d="m188 108 30-14-8 22 16 14-38-2Z" fill="#1f6f78"/><path d="M66 122q20-7 34-7M126 115q20 0 40 6" stroke="#fff8" stroke-width="4"/><path d="M92 162q28 24 56 0" stroke-width="7"/><path d="M104 170q16 10 32 0v6q-16 14-32 0Z" fill="#c8281c" stroke-width="4"/></svg>`;
 
  /* ================= TELE ================= */
- function plantea(){const o=OBJ[(G.ronda-1)%OBJ.length];return{q:'Para el cronómetro en '+cifra(o)+' segundos',obj:o}}
+ function plantea(){const o=OBJ[G.prueba?3:(G.ronda-1)%OBJ.length];return{q:'Para el cronómetro en '+cifra(o)+' segundos',obj:o}}
  const va=()=>!!G&&G.juego==='crono'&&!G.desem,callada=()=>va()&&G.fase==='jugar';
  /* una respuesta por persona: la primera es la que vale */
  function recibe(p,v){if(G.resp[p.id]!==undefined||!v)return null;if(v.x)return{x:1};return Number.isFinite(v.ms)&&v.ms>=0&&v.ms<120000?{ms:Math.round(v.ms*10)/10}:null}

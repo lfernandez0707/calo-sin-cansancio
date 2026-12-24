@@ -185,12 +185,12 @@ function pintarM(){
  if(!arma&&['ruleta','cartel','tabla'].includes(f))h+=Juntos.bloque(p);
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
  if(g==='todo'&&!arma)[h,clave]=Todo.movil(p,h,clave);
- mvPon('mvcab',cabM(p));
+ mvPon('mvcab',cabM(p)+Probar.cinta());
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
  Dibujo.monta();Subasta.monta();Linea.monta();Rosco.monta();Letras.monta();
- mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':mando());mvMira();
+ mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':Probar.mando(mando));mvMira();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }
 
