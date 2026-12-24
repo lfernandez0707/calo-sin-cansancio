@@ -1,0 +1,14 @@
+/* jugar juntos: la cara de un grupo es un solo dibujo, más ancho; donde no quepa, encoge */
+.cara.varias{max-width:100%}
+#fichas .fi .cara.varias{width:auto!important;max-width:4.6em}
+.prota .cara.varias{width:auto;height:clamp(84px,9.5vw,160px)}
+.jug{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5em),1fr));gap:10px;margin:.6em 0}
+.jug button{display:grid;justify-items:center;align-content:end;gap:.2em;padding:.4em .3em;border:var(--bd);background:var(--card);color:inherit;font:inherit;cursor:pointer;min-width:0}
+.jug button .cara{height:min(11vh,5em)}
+.jug button b{font-weight:400;font-family:var(--tit);overflow-wrap:anywhere;line-height:1.1}
+.jug .el{background:var(--yel,#e9b93a);outline:4px solid var(--red);outline-offset:-2px}
+.jun{margin:14px 0 4px}.jun .note{margin:.4em 0}
+.jun .btn{width:100%}
+#pand li.gru{grid-column:1/-1;display:flex;flex-wrap:wrap}#pand li.gru b{flex:1 1 8em;min-width:6em;overflow-wrap:break-word}
+#fichas .gru span{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.74em;line-height:1.02}
+.mlq b.largo{white-space:normal;overflow-wrap:break-word;line-height:1}

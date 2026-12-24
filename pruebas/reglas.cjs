@@ -12,6 +12,7 @@ A.deepEqual(R.reto([{id:'a',x:0},{id:'b',x:0}],2),{});
 A.deepEqual(R.amigo([{id:'a',si:true},{id:'b',si:false}],'p'),{a:4,p:2});A.deepEqual(R.amigo([],'p'),{});
 A.deepEqual(R.quien({a:'b',b:'c',c:'a'}),{});A.deepEqual(R.quien({a:'b',b:'b',c:'a'}),{a:3,b:3});
 A.deepEqual(R.bicho({a:'c',b:'c',c:'a'},'c'),{pts:{a:4,b:4},caza:true});A.deepEqual(R.bicho({a:'c',b:'a',c:'b'},'c').pts,{a:1,c:4});
+A.deepEqual(R.junta([{s:10,gan:3,racha:4},{s:5}]),{s:8,gan:2,racha:0});A.deepEqual(R.junta([{s:7,gan:1,racha:2}]),{s:7,gan:1,racha:2});A.deepEqual(R.junta([{s:9},{s:0},{s:0}]).s,3);A.deepEqual(R.junta([]),{s:0,gan:0,racha:0});
 {const c={};let u;for(let i=0;i<40;i++)u=R.turno(['a','b','c','d'],c,u);A(Math.max(...Object.values(c))-Math.min(...Object.values(c))<=2)}
 const premios=l=>{const p={};l.forEach(o=>{const s=l.filter(q=>q.x>o.x).length;if(s<3&&(l.length<2||s<l.length-1))p[o.id]=3-s});return p};
 const N=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283*Math.random()),rnd=n=>Math.floor(Math.random()*n);
