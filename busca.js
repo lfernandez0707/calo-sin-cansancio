@@ -86,14 +86,15 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   if(m.t!=='busca')return false;
   if(m.a==='sit')sienta(p,m.i,!!m.si);else if(m.a==='paso'&&m.k===G.k&&G.fase==='jugar')pasa(p,m.de);return true}
  function cierra(){
-  const d=G.d,c=cuenta();salen().forEach(p=>{const q=quienVa(p.id);if(G.resp[p.id]!=='paso')c[q]=(c[q]||0)+1});
-  d.op=d.van.filter(i=>G.j[i]).map(id=>({id,si:true}));d.ori='';if(!d.op.length){puntua();return}
+  const d=G.d;d.op=d.van.filter(i=>G.j[i]).map(id=>({id,si:true}));d.ori='';if(!d.op.length){puntua();return}
   if(!G.j[d.juez]||!vivo(G.j[d.juez]))d.juez=nuevo();fase('juicio')}
  function marca(id,i,v){
   const d=G.d,o=d.op.find(o=>o.id===id);if(!o)return;if(i==='o'){d.ori=v?id:'';if(v)o.si=true}else{o.si=v;if(!v&&d.ori===id)d.ori=''}tick();repinta();emitir()}
  /* sueltos, quien juzga o se queda sentado cobra la media de quienes buscan; por equipos, los compañeros cobran la mitad */
  function puntua(){
   const d=G.d,p=puntos(d.op,d.ori),pts={...p},pri=d.op.find(o=>o.si);d.por={};
+  /* la vez se apunta aquí: una ronda saltada o pasar no la gastan */
+  const c=cuenta();salen().forEach(p=>{const q=quienVa(p.id);if(G.resp[p.id]!=='paso')c[q]=(c[q]||0)+1});
   d.op.forEach(o=>d.por[o.id]=o.si?['Lo trae: +'+VALE,o===pri?'El primero: +'+PRIMERO:'',o.id===d.ori?'El más original: +'+ORIGINAL:''].filter(Boolean).join(' · '):'');
   if(suelto()){const m=media(p,salen().length);if(m)lista().filter(x=>!d.sale.includes(x.id)&&(x.id===d.juez||x.sen)).forEach(x=>pts[x.id]=m)}
   else if(porEquipos())Object.keys(p).forEach(i=>lista().filter(x=>x.id!==i&&x.e===G.j[i].e).forEach(x=>pts[x.id]=Math.round(p[i]/2)));
@@ -147,10 +148,10 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
  ACM.bsit=b=>{if(!mvDice({t:'busca',a:'sit',id:M.id,i:b.dataset.id,si:b.dataset.si?1:0}))return;b.disabled=true;vibra(20);setTimeout(()=>b.disabled=false,2500)};
  ACM.bori=b=>{const no=!!b.dataset.no,id=b.dataset.id;if(mvDice({t:'juez',id:M.id,k:E.k,a:id,i:'o',no})){E.d.ori=no?id:'';if(no)E.d.op.find(o=>o.id===id).si=true;pintarM()}};
 
- const PAGA=`Traerlo da ${VALE} turrones; el primero, ${PRIMERO} más, y el más original, ${ORIGINAL} más.`,OJO='Sin correr y con el suelo despejado. Nada de cristal, cuchillos, fuego, joyas ni cajones.',SENTADO=' ¿Mejor sentado? Quédate de juez fijo desde tu móvil.';
+ const PAGA=`Traerlo da ${VALE} turrones; el primero, ${PRIMERO} más, y el más original, ${ORIGINAL} más.`,OJO='Sin correr y con el suelo despejado. Nada de cristal, cuchillos, fuego, joyas ni cajones.',SENTADO=' ¿Mejor sentado? Quédate de juez.';
  const PASOS={
-  suelto:['La tele pide algo. Buscadlo por la casa y, al volver, pulsad «¡Lo tengo!» en el móvil.','El juez va rotando: decide si vale y qué es lo más original.'+SENTADO,PAGA+' El juez cobra la media.',OJO],
-  eq:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y qué es lo más original.'+SENTADO,PAGA+' Sus compañeros, la mitad.',OJO],
+  suelto:['La tele pide algo. Buscadlo por la casa y, al volver, pulsad «¡Lo tengo!» en el móvil.','Un juez, que va rotando, decide si vale y cuál es el más original.'+SENTADO,PAGA+' El juez cobra la media.',OJO],
+  eq:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y cuál es el más original.'+SENTADO,PAGA+' Sus compañeros, la mitad.',OJO],
   uno:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y qué es lo más original. Quien prefiera estar sentado puede ser juez fijo.',PAGA,OJO]};
  JUEGOS.push({id:'busca',seg:120,name:'Busca y trae',wl:['Busca','y trae'],color:'#c2571a',get min(){return G&&unMovil()?2:3},get pasos(){return PASOS[G&&porEquipos()?'eq':'suelto']},eq:PASOS.uno});
  DIB.busca=()=>dibu(`<path d="M28 176h144" stroke-width="7"/><path d="M52 92h96l-10 82H62Z" fill="#d3a03c"/><path d="M58 116h84M61 138h78M64 158h72M82 94l6 78M118 94l-6 78" stroke-width="3"/><path d="M64 92q36-66 72 0" stroke-width="9"/><path d="M78 92q-10-34 12-44 20-8 26 10l-6 34Z" fill="#c8281c"/><path d="M74 50q18-14 36-2" stroke="#fffaf0" stroke-width="11"/><circle cx="126" cy="76" r="17" fill="#2b6fb8"/><path d="M112 70q14-8 28 0" stroke="#fffaf0"/><circle cx="142" cy="48" r="30" fill="#e8f1ee" fill-opacity=".75" stroke-width="8"/><path d="m162 71 26 30" stroke-width="12"/><path d="M128 40q8-12 20-9" stroke="#fffaf0" stroke-width="5"/>`);
