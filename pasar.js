@@ -11,7 +11,7 @@ function pasarYa(){
  if(f==='jugar'&&['dibujo','linea','cuela'].includes(G.juego)&&!(G.hasta&&quedan()<=5))cerrarPronto();
  else if(f==='jugar'||f==='votar')cerrar();
  else if(f!=='sala'&&f!=='gira')seguir()}
-function dejarRonda(){clearTimeout(cierre);cierre=0;clearTimeout(tPaso);devolver();G.hasta=0;music('ambiente')}
+function dejarRonda(){repite=[];clearTimeout(cierre);cierre=0;clearTimeout(tPaso);devolver();G.hasta=0;music('ambiente')}
 function saltar(q){
  if(!puedeSaltar(q))return;
  if(G.desem){dejarRonda();G.resp={};desempatar([]);podio();return}
@@ -44,7 +44,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.c
    punto y se plantea otra vez, con los mismos papeles y sin turrones. Lo ya visto lo apunta cada juego, fuera de G. */
 /* con el rosco ya acabado, o en la trola sin nadie que cuente, no queda nada que cambiar */
 const cambiable=()=>EN_RONDA.includes(G.fase)&&G.fase!=='elegir'&&!(G.juego==='trola'&&!G.j[G.d.prota])&&!(G.juego==='rosco'&&G.d.est==='fin');
-const NO_VUELVE=['codigo','j','orden','fuera','cfg','cap','v','k','resp','isla','prt','vez'];
+const NO_VUELVE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','k','resp','isla','prt','vez'];
 let cambiando=false,repite=[];
 function apuntaVez(){
  if(!cambiando)repite=[];const o={};Object.keys(G).forEach(c=>{if(!NO_VUELVE.includes(c))o[c]=G[c]});G.vez={s:JSON.stringify(o),t:[],van:G.orden.slice()}}

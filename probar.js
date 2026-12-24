@@ -6,7 +6,7 @@
    Todo sale por fin(): el resultado, «Dejar la prueba», saltar la ronda o quedarse sin gente. Por eso va cargado el último,
    envolviendo las funciones de tele.js y pasar.js: lo que otro modo (La isla) cambie por dentro se mira después. */
 const Probar=(()=>{
- /* prt: precios ya vistos; rf: a quién le toca el rosco fácil */const SIGUE=['codigo','j','orden','fuera','cfg','cap','v','isla','prueba','vez','prt','rf'],MARCA=['s','racha','mx','gan','sub','ya'];
+ /* prt: precios ya vistos; rf: a quién le toca el rosco fácil */const SIGUE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','isla','prueba','vez','prt','rf'],MARCA=['s','racha','mx','gan','sub','ya'];
  const va=()=>typeof G!=='undefined'&&!!G&&!!G.prueba,sello0=()=>G.hechos.length+G.juego;
  const puede=()=>G.fase==='cartel'&&!G.prueba,texto=()=>G.probado===sello0()?'Probar otra vez':'Probar';
  const gente=()=>[...Object.values(G.j),...Object.values(G.fuera).map(x=>x.p)];
@@ -15,7 +15,7 @@ const Probar=(()=>{
   const g={},j={};Object.keys(G).forEach(c=>{if(!SIGUE.includes(c))g[c]=G[c]});gente().forEach(p=>{j[p.id]={};MARCA.forEach(c=>j[p.id][c]=p[c])});
   G.prueba=JSON.parse(JSON.stringify({g,j}));G.ronda=0;sello('¡De prueba!');ronda()}
  function fin(){
-  const z=G.prueba;if(!z)return;clearTimeout(cierre);cierre=0;clearTimeout(tPaso);
+  const z=G.prueba;if(!z)return;repite=[];clearTimeout(cierre);cierre=0;clearTimeout(tPaso);
   Object.keys(G).forEach(c=>{if(!SIGUE.includes(c))delete G[c]});delete G.vez;Object.assign(G,z.g);G.prueba=null;
   gente().forEach(p=>{const x=z.j[p.id];if(x)MARCA.forEach(c=>{if(x[c]===undefined)delete p[c];else p[c]=x[c]})});
   lista().filter(p=>!z.j[p.id]).forEach(p=>nivelar(p.id));/* quien ha entrado mientras tanto */
