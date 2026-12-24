@@ -31,7 +31,7 @@ const Trola=(()=>{
  const una=l=>l[Math.floor(Math.random()*l.length)],y=l=>l.join(', ').replace(/, ([^,]*)$/,' y $1');
 
  /* ================= TELE ================= */
- const SEG={piensa:40,cuenta:60,pregunta:30,voto:25};
+ const SEG={piensa:40,cuenta:60,pregunta:30,voto:30};
  const juega=()=>!!G&&G.juego==='trola'&&(G.fase==='jugar'||G.fase==='votar');
  const nom=()=>nomRep(G.d.prota);
  /* cada uno cuenta una vez si sois pocos; con mucha gente, dos o tres rondas. Por equipos, una persona de cada equipo.

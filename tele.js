@@ -2,11 +2,11 @@ let spinning=false;
 /* ================= TELE: dirige la partida ================= */
 const COLORES=['#a8261c','#28506e','#50612f','#6b4a1d','#7a2f5c','#1f635c','#44407a','#8f4a12','#5c1f2a','#3b3b3b','#2f6b3a','#8a1f5a'];
 const JUEGOS=[
- {id:'time',min:2,seg:80,name:'TimeGuesser',wl:['Time','Guesser'],color:'#c8281c',pasos:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Cobráis todos los que contestéis, por orden: cuanto más cerca, más turrones.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.'],eqp:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Solo cobra el equipo que más se acerque: 5 turrones.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.']},
- {id:'cerca',min:2,seg:35,name:'El que más se acerque',wl:['El que más','se acerque'],color:'#1f6f78',pasos:['Escribid en el móvil la cifra que creáis.','Cobráis todos: cuanto más cerca, más turrones.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1.','Clavarla da 2 más (1 % de margen si es grande).'],eqp:['Escribid en el móvil la cifra que creáis.','Solo cobra el equipo que más se acerque: 5 turrones.','Clavarla da 2 más. En cifras grandes vale un 1 % de margen.']},
- {id:'reto',min:2,seg:35,name:'Reto relámpago',wl:['Reto','relámpago'],color:'#4a3a8c',pasos:['Sale una categoría. Escribid hasta 5 cosas: lo repetido no cuenta.','Cuantos más rivales superes, más turrones: hasta 5. Las cinco válidas dan 1 más.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','El jurado va rotando y no juzga lo suyo: eso se toca en la tele.']},
+ {id:'time',min:2,seg:100,name:'TimeGuesser',wl:['Time','Guesser'],color:'#c8281c',pasos:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Cobráis todos los que contestéis, por orden: cuanto más cerca, más turrones.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.'],eqp:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Solo cobra el equipo que más se acerque: 5 turrones.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.']},
+ {id:'cerca',min:2,seg:45,name:'El que más se acerque',wl:['El que más','se acerque'],color:'#1f6f78',pasos:['Escribid en el móvil la cifra que creáis.','Cobráis todos: cuanto más cerca, más turrones.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1.','Clavarla da 2 más (1 % de margen si es grande).'],eqp:['Escribid en el móvil la cifra que creáis.','Solo cobra el equipo que más se acerque: 5 turrones.','Clavarla da 2 más. En cifras grandes vale un 1 % de margen.']},
+ {id:'reto',min:2,seg:50,name:'Reto relámpago',wl:['Reto','relámpago'],color:'#4a3a8c',pasos:['Sale una categoría. Escribid hasta 5 cosas: lo repetido no cuenta.','Cuantos más rivales superes, más turrones: hasta 5. Las cinco válidas dan 1 más.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','El jurado va rotando y no juzga lo suyo: eso se toca en la tele.']},
  {id:'bicho',min:3,seg:220,name:'El impostor',wl:['El','impostor'],color:'#3f7a3a',pasos:['Todos recibís la misma palabra en el móvil, menos el impostor, que solo sabe la categoría. Si sois muchos, hay dos.','Dos vueltas: cuando salga tu nombre, di una pista de una sola palabra. Luego, un minuto de debate y a votar.','Señalar al impostor da 4 turrones si le pilláis y 1 si escapa. Si escapa, él cobra 4.','Pillado, aún puede escribir la palabra: si acierta, él cobra 3 y quienes le señalaron, 2.','En la segunda ronda recibe una palabra parecida… ¡y no sabe que es el impostor!'],eq:['Cada equipo elige quién le representa: solo esa persona mira el móvil. El impostor no recibe la palabra, solo la categoría.','Dos vueltas: cuando salga tu nombre, di una pista de una sola palabra. Luego, un minuto de debate y a votar.','Señalar al impostor da 4 turrones si le pilláis y 1 si escapa. Si escapa, él cobra 4.','Pillado, aún puede escribir la palabra: si acierta, él cobra 3 y quienes le señalaron, 2.','En la segunda ronda recibe una palabra parecida… ¡y no sabe que es el impostor!']},
- {id:'quien',min:3,seg:30,name:'¿Quién de nosotros?',wl:['¿Quién de','nosotros?'],color:'#a8447a',pasos:['Sale una pregunta sobre la familia.','Votad en secreto a quien mejor le pegue. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.'],eq:['Sale una pregunta sobre la familia.','Cada equipo vota a una persona, sea del equipo que sea. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.']}
+ {id:'quien',min:3,seg:40,name:'¿Quién de nosotros?',wl:['¿Quién de','nosotros?'],color:'#a8447a',pasos:['Sale una pregunta sobre la familia.','Votad en secreto a quien mejor le pegue. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.'],eq:['Sale una pregunta sobre la familia.','Cada equipo vota a una persona, sea del equipo que sea. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.']}
 ];
 DIB.quien=()=>`<svg class="dib" viewBox="-110 -115 220 200" aria-hidden="true"><g transform="translate(-52 0) scale(.62)">${cara(0)}</g><g transform="translate(52 0) scale(.62)">${cara(2)}</g><g transform="translate(0 18) scale(.72)">${cara(1)}</g></svg>`;
 const juego=id=>JUEGOS.find(j=>j.id===id);
@@ -14,7 +14,9 @@ const juego=id=>JUEGOS.find(j=>j.id===id);
 const DURACION={corta:{t:'Corta',j:3,r:2},normal:{t:'Normal',j:9,r:3},larga:{t:'Larga',j:9,r:5}};
 const RITMO={rapido:{t:'Deprisa',x:.7},normal:{t:'Normal',x:1},calma:{t:'Con calma',x:1.5}};
 const EQUIPOS=[{n:'Portada',c:'#a8261c'},{n:'Sucesos',c:'#28506e'},{n:'Deportes',c:'#50612f'},{n:'Cultura',c:'#8f4a12'}];
-const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,isla:0,juegos:Juegos.recordados()});
+/* lo que se ha tocado en la portada: {eq:2} por equipos, {juego:id} un juego suelto. Vale para la sala nueva, también tras «Empezar otra» */
+let MODO={};
+const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:MODO.eq||0,isla:0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
 const CLAVE='calo-sala';
 let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -88,7 +90,7 @@ const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array
    La tele recuerda en este navegador cómo se llama cada uno, para la próxima partida */
 const caraOk=(f,id)=>Retrato.vale(f)||!unMovil()&&Personajes.vale(f)&&!lista().some(p=>p.id!==id&&p.f===f);
 let FAM=null;
-const familia=()=>{if(!FAM){try{FAM=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}if(!FAM||typeof FAM!=='object')FAM={}}return FAM};
+const familia=()=>{if(!FAM)FAM=leeFamilia();return FAM};
 /* fijo: los nombres vienen del enlace privado y ya no los cambia nadie desde un móvil */
 function apuntaFam(f,n,deEnlace){if(!Personajes.vale(f)||!n||familia().fijo&&!deEnlace||familia()[f]===n)return;familia()[f]=n;try{localStorage.setItem('calo-familia',JSON.stringify(FAM))}catch(e){}}
 /* nombres del enlace privado: 16 separados por comas, en el orden de los personajes, en base64url */
@@ -346,8 +348,13 @@ function ajustar(k,v){
  if(unMovil()!==era)cambiaModo(era);
  tick();pintar();panel();emitir();
 }
+/* qué casilla sale: más o menos un juego en persona por cada dos con móvil, y nunca dos en persona seguidos mientras queden de los otros.
+   Si solo hay de un tipo, cualquiera */
+function sale(l,h=G.hechos){
+ const per=j=>!!j&&j.grupo==='persona',ult=h.slice(-2).map(i=>per(juego(i))),toca=ult.length&&!ult[ult.length-1]&&(ult.length===2&&!ult[0]||Math.random()<.2);
+ const x=l.filter(j=>per(j)===!!toca),de=x.length?x:l;return l.indexOf(de[Math.floor(Math.random()*de.length)])}
 function girar(){
- if(girando)return;if(rueda!==enRueda())pintar();const l=disponibles(),n=l.length,a=360/n,i=Math.floor(Math.random()*n);girando=true;if(!n){girando=false;return}G.fase=document.body.dataset.fase='gira';emitir();$('wheel').getBoundingClientRect();
+ if(girando)return;if(rueda!==enRueda())pintar();const l=disponibles(),n=l.length,a=360/n,i=sale(l);girando=true;if(!n){girando=false;return}G.fase=document.body.dataset.fase='gira';emitir();$('wheel').getBoundingClientRect();
  const b=$('spinbtn');if(b)b.disabled=true;
  giro+=2160+(((360-(i*a+a/2)+(Math.random()-.5)*a*.7)-giro%360)%360+360)%360;spinning=true;$('wheel').style.transform=`rotate(${giro}deg)`;spinTicks(n);
  setTimeout(()=>{girando=spinning=false;G.juego=l[i].id;G.hechos.push(l[i].id);G.ronda=0;G.cambios=0;G.d={};G.resp={};G.k=azar(4);fanfare();papelillos(120);fase('cartel')},quieto()?900:5700);

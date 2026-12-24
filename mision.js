@@ -209,12 +209,12 @@ function escribe(){editando=true;const hay=vivos().length>1;
  f.onsubmit=k=>{k.preventDefault();const v=c.map(e=>e.value.trim()),ll=v.filter(Boolean),rep=ll.find((x,i)=>ll.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i),sin=IDS.find((p,i)=>est.gente[p]&&!v[i]);
   if(ll.length<2||rep||sin){$('mal').textContent=rep?`${rep} está dos veces: añade algo para distinguirlos.`:sin?`${nombre(sin)} ya tiene misión: para dejar su línea en blanco, toca antes su cara en la pantalla del código.`:'Hacen falta al menos dos nombres.';return}
   ponNombres(v);apunta();pinta()}}
-function ponNombres(v){const fam=lee('calo-familia')||{};IDS.forEach((id,i)=>{if(v[i])fam[id]=est.nom[id]=v[i];else{delete fam[id];delete est.nom[id]}});fam.fijo=1;guarda('calo-familia',fam);guarda('calo-mision',est)}
+function ponNombres(v){const fam=leeFamilia();IDS.forEach((id,i)=>{if(v[i])fam[id]=est.nom[id]=v[i];else{delete fam[id];delete est.nom[id]}});fam.fijo=1;guarda('calo-familia',fam);guarda('calo-mision',est)}
 /* enlace privado #familia=…: el mismo que entiende la tele (ponFamilia). Los nombres se quitan de la dirección */
 function deEnlace(){const b=new URLSearchParams(location.hash.slice(1)).get('familia');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return false;
  try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
 /* los nombres que hayan llegado por otro juego se copian; los que ya tenía esta página no se pierden aunque falten allí */
-function traeNombres(){const fam=lee('calo-familia')||{};IDS.forEach(p=>{const n=String(fam[p]||'').trim().slice(0,LARGO);if(n&&(fam.fijo||!nombre(p)))est.nom[p]=n});return !!fam.fijo}
+function traeNombres(){const fam=leeFamilia();IDS.forEach(p=>{const n=String(fam[p]||'').trim().slice(0,LARGO);if(n&&(fam.fijo||!nombre(p)))est.nom[p]=n});return !!fam.fijo}
 /* barra o Intro: el botón principal; en otro botón o en una casilla hacen lo suyo */
 function teclas(e){if(e.key!==' '&&e.key!=='Enter'||editando||document.querySelector('dialog[open]'))return;const f=document.activeElement;
  if(f&&f!==document.body&&!f.hasAttribute('data-prin')&&/^(BUTTON|A)$/.test(f.tagName)&&!f.disabled)return;e.preventDefault();if(e.repeat)return;const p=document.querySelector('[data-prin]');if(p&&!p.disabled)p.click()}
@@ -270,10 +270,10 @@ function tocaM(e){const b=e.target.closest('button');if(!b||b.disabled)return;co
  else if(d.por){pilla=false;apuntaYo({est:'pi',por:d.por});scrollTo(0,0)}
  else if(d.corr)apuntaYo({est:'',por:''});
  else if(d.cambia)pregunta('¿Cambiar de misión?','Solo se puede una vez y no podrás volver a esta.','Cambiarla',()=>{apuntaYo({cam:1,est:'',por:''});toast('Ya tienes otra. Mírala con disimulo')})}
-/* la misión solo se ve mientras se mantiene pulsado. El texto no está en la página hasta ese momento */
-function aprieta(){const c=$('app');let tecla=false;
- const ver=()=>{const t=$('papel');if(!t||viendo||!yo)return;viendo=true;t.textContent=mia();t.classList.add('ve')},tapa=()=>{if(!viendo)return;viendo=tecla=false;const t=$('papel');if(t){t.classList.remove('ve');t.textContent='Alto secreto'}pintaM()};
- c.addEventListener('pointerdown',e=>{if(e.target.closest('#mira')){e.preventDefault();ver()}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,tapa));addEventListener('blur',tapa);document.addEventListener('visibilitychange',tapa);
+/* la misión solo se ve mientras se mantiene pulsado; a quien da solo un toque se le queda 6 segundos, y otro toque la tapa. El texto no está en la página hasta ese momento */
+function aprieta(){const c=$('app');let tecla=false,desde=0,luego=0;
+ const ver=()=>{const t=$('papel');if(!t||viendo||!yo)return;viendo=true;desde=Date.now();t.textContent=mia();t.classList.add('ve')},tapa=()=>{clearTimeout(luego);if(!viendo)return;viendo=tecla=false;const t=$('papel');if(t){t.classList.remove('ve');t.textContent='Alto secreto'}pintaM()};
+ c.addEventListener('pointerdown',e=>{if(e.target.closest('#mira')){e.preventDefault();if(viendo)tapa();else ver()}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{clearTimeout(luego);if(viendo&&Date.now()-desde<700)luego=setTimeout(tapa,6000);else tapa()}));addEventListener('blur',tapa);document.addEventListener('visibilitychange',tapa);
  c.addEventListener('contextmenu',e=>{if(e.target.closest('#mira'))e.preventDefault()});
  c.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.id==='mira'){e.preventDefault();if(!e.repeat){tecla=true;ver()}}});addEventListener('keyup',()=>{if(tecla)tapa()})}
 const secreto=()=>`<div class="papel" id="papel" aria-live="polite">Alto secreto</div><button class="btn big teal" id="mira">Mantén pulsado para verla</button>`;

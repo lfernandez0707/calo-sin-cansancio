@@ -146,3 +146,6 @@ body.entele:has(#fichas.muchos) .cartel .titj{font-size:min(4.3vw,8vh);line-heig
 #pand .jgs button:not(.on):not(.no){background:var(--bg2)}#pand .jgs button>div{width:2.7em;height:2.7em}#pand .jgs small{font-size:.72em;color:var(--mut);font-weight:700}#pand .jgs .no{opacity:.55;filter:grayscale(1)}#pand .jgs .no small{color:var(--red);font-weight:800}
 .jgs.aparte a{display:grid;gap:.1em;padding:.5em .7em;border:var(--bd);border-radius:12px;background:#fffaf0;color:var(--ink);text-decoration:none}.jgs.aparte b{font:400 1em/1.1 var(--tit)}.jgs.aparte span{font-size:.8em}
 #pand .fijo{position:sticky;bottom:-1.2em;margin:.8em -1.4em -1.2em;padding:.6em 1.4em;background:var(--bg);border-top:3px solid var(--ink);z-index:2}#pand .fijo .note{margin-right:auto}
+#pand:has(.jgs){width:min(94vw,max(1080px,60em))}
+/* 13 o más: el nombre entero, aunque sea más pequeño */
+#fichas.muchos:not(.caras) .fi span{font-size:.66em}

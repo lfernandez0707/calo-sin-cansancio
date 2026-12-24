@@ -95,8 +95,8 @@ const nueva=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array(4)),b=
 const guardadas=()=>{const l=[];try{for(const k of Object.keys(localStorage))if(k.startsWith(GUARDA+'-')){const x=leer(k);if(x&&x.g&&x.g.codigo&&Date.now()-x.t<6*36e5)l.push(x);else localStorage.removeItem(k)}}catch(e){}return l.sort((a,b)=>b.t-a.t)};
 const guardar=()=>memoria(GUARDA+'-'+G.codigo,JSON.stringify({t:Date.now(),g:G}));
 let nombresFam=null;
-const familia=()=>{if(!nombresFam){const o=leer('calo-familia')||{};nombresFam={};Object.keys(o).forEach(k=>{if(buenaCara(k)&&typeof o[k]==='string'&&o[k].trim())nombresFam[k]=o[k].trim().slice(0,14)})}return nombresFam};
-function apunta(f,n){if(familia()[f]===n||(leer('calo-familia')||{}).fijo)return;familia()[f]=n;memoria('calo-familia',JSON.stringify({...(leer('calo-familia')||{}),[f]:n}))}
+const familia=()=>{if(!nombresFam){const o=leeFamilia();nombresFam={};Object.keys(o).forEach(k=>{if(buenaCara(k)&&typeof o[k]==='string'&&o[k].trim())nombresFam[k]=o[k].trim().slice(0,14)})}return nombresFam};
+function apunta(f,n){if(familia()[f]===n||leeFamilia().fijo)return;familia()[f]=n;memoria('calo-familia',JSON.stringify({...(leer('calo-familia')||{}),[f]:n}))}
 /* una sola pestaña lleva cada sala */
 let candado='';
 const toma=(c,roba)=>new Promise(ok=>{if(candado===c||!navigator.locks)return ok(true);

@@ -138,7 +138,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
  const premio=(r,n)=>3+Math.round(4*(n-r.mn)/(r.mx-r.mn)),ACIERTO=3,FALLO=1;
 
  /* ================= TELE ================= */
- const PUJA=9,APUESTA=16,LISTOS=25,FIN=20,s=t=>Math.round(t*RITMO[G.cfg.ritmo].x);
+ const PUJA=12,APUESTA=22,LISTOS=25,FIN=20,s=t=>Math.round(t*RITMO[G.cfg.ritmo].x);
  const mia=()=>G&&G.juego==='subasta',manda0=()=>(G.d.pu||[])[0],dobla=n=>G.final?n*2:n;
  const bando=id=>porEquipos()&&G.j[id]?lista().filter(p=>p.e===G.j[id].e).map(p=>p.id):[id];
  const nombre=id=>{const p=G.j[id];return !p?'':porEquipos()?(EQUIPOS[p.e]||{}).n||p.n:p.n};

@@ -64,7 +64,7 @@ const Dibujo=(()=>{
  function galeria(){
   const l=(G.dib||[]).map((o,i)=>({...o,nu:i+1})),f=G.fase,d=G.d;
   if(f!=='reveal')return `<div class="dbt"><p class="q2">${esc(d.q)}</p><p class="lema">${f==='votar'?'¿Cuál es el mejor? Votad su número en el móvil':'Y el favorito es…'}</p><div class="dbg" style="${reja(l.length,84,46)}">${l.map((o,i)=>pieza(o,i)).join('')}</div></div>`;
-  const v=d.votos||{},pts=d.pts||{},mx=Math.max(0,...Object.values(v)),pie=o=>{const p=G.j[o.id]||{n:'Se ha ido',c:'#574a37'},x=v[o.id]||0;return `<figcaption style="--c:${p.c}"><b>${esc(p.n)}</b><span>${x===1?'1 voto':x+' votos'}${pts[o.id]?` <i>+${pts[o.id]}</i>`:''}</span></figcaption>`};
+  const v=d.votos||{},pts=d.pts||{},mx=Math.max(0,...Object.values(v)),pie=o=>{const p=G.j[o.id]||{n:'Se ha ido',c:'#574a37'},x=v[o.id]||0;return `<figcaption style="--c:${p.c}"><b style="--l:${Math.max(...p.n.split(' ').map(w=>w.length))}">${esc(p.n)}</b><span>${x===1?'1 voto':x+' votos'}${pts[o.id]?` <i>+${pts[o.id]}</i>`:''}</span></figcaption>`};
   l.forEach(o=>o.gana=mx>0&&v[o.id]===mx);l.sort((a,b)=>(v[b.id]||0)-(v[a.id]||0));const solo=l.filter(o=>o.gana).length===1&&l.length>1,resto=solo?l.slice(1):l;
   return `<div class="dbt"><p class="q2">${esc(d.q)}</p><p class="lema">${esc(d.sol)}</p><div class="dbr">${solo?`<div class="dbg uno" style="--co:1;--an:32vw;--al:44vh">${pieza(l[0],0,pie(l[0]))}</div>`:''}${resto.length?`<div class="dbg ${resto.length>7?'mini':''}" style="${solo?resto.length>7?reja(resto.length,50,40,2):reja(resto.length,52,40):reja(resto.length,84,40)}">${resto.map((o,i)=>pieza(o,i+1,pie(o))).join('')}</div>`:''}</div></div>`}
  const teleVota=()=>`<section class="hoja juego">${cab(juego('dibujo').name)}<div class="centro">${galeria()}</div>${G.hasta?reloj():''}</section>`;
@@ -112,7 +112,7 @@ const Dibujo=(()=>{
  /* al guardar el móvil a media línea, el trazo no se queda colgado */
  document.addEventListener('visibilitychange',()=>{if(document.hidden)acaba()});
 
- JUEGOS.push({id:'dibujo',min:3,seg:60,name:'El retrato robot',wl:['El retrato','robot'],color:'#2b5fa8',pasos:['Sale una consigna sobre alguien de la partida. Dibujadla con el dedo en el móvil.','La tele enseña los dibujos sin decir de quién son. Votad vuestro favorito: el propio no vale.','Cuantos más rivales superes en votos, más turrones: hasta 5. Sin votos no se cobra.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.']});
+ JUEGOS.push({id:'dibujo',min:3,seg:75,name:'El retrato robot',wl:['El retrato','robot'],color:'#2b5fa8',pasos:['Sale una consigna sobre alguien de la partida. Dibujadla con el dedo en el móvil.','La tele enseña los dibujos sin decir de quién son. Votad vuestro favorito: el propio no vale.','Cuantos más rivales superes en votos, más turrones: hasta 5. Sin votos no se cobra.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.']});
  CON_SUSPENSE.push('dibujo');
  DIB.dibujo=()=>dibu(`<path d="M62 150 40 190M138 150l22 40M100 150v34" stroke-width="9"/><path d="M30 22h140v132H30Z" fill="#d3a03c"/><path d="M42 34h116v108H42Z" fill="#fffaf0"/><circle cx="96" cy="88" r="38" fill="#f2b896"/><path d="M58 78q8-36 40-34t36 34q-16-18-36-14T58 78Z" fill="#c8281c"/><g fill="#221c15" stroke="none"><circle cx="84" cy="86" r="5"/><circle cx="110" cy="86" r="5"/></g><path d="M80 104q16 14 32 0"/><path d="m118 128 48-60 16 13-48 60-20 8Z" fill="#2b6fb8"/><path d="m118 128 16 13-20 8Z" fill="#f3ead2"/>`);
  return{MAX,lee,svg,simple,aprieta,escribe,clave,plantea,recibe,cierra,teleDibuja,galeria,teleVota,movil,monta,IDEAS};

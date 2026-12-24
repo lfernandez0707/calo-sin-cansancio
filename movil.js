@@ -82,7 +82,7 @@ const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.sal
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
  return (l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase)||E.fase==='isla'&&!['mapa','orden'].includes(E.isla.paso);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:Cara.es(E.juego)?'Volver a sortear':'Cambiar encargo'}[E.juego]||'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase)||E.fase==='isla'&&!['mapa','orden'].includes(E.isla.paso);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:Cara.es(E.juego)?'Volver a sortear':'Cambiar encargo',bicho:'Cambiar palabra'}[E.juego]||'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
 const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
 const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -172,7 +172,7 @@ function pintarM(){
 
 /* ---- entrada ---- */
 /* cada uno con su móvil: primero se toca quién eres de la familia y después se confirma el nombre.
-   Los ocupados y los nombres ya sabidos los dice la tele; aquí no se escribe ninguno, que el repositorio es público */
+   Los ocupados y los nombres los dice la tele, que los saca de comun.js */
 const mvLleva=i=>E&&i?E.js.find(p=>p.f===i):null,mvSabe=i=>((mvLleva(i)||{}).n||(E.fam||{})[i]||'');
 function mvFamilia(){
  const f=$('pnom');if(!f||!E)return;let h='';
@@ -207,7 +207,7 @@ function mvEntra(){A();M.quiere=false;M.dup='';M.dentro=true;if(E&&!E.uno&&M.f!=
    M.eq es el equipo tal como se está montando aquí; la tele tiene la última palabra. */
 const mvRepDe=p=>{const r=p&&E.uno&&E.d&&E.d.rep;return r&&(p.m||[]).find(m=>m.i===r[p.id])||null};
 const mvEn=(i,p)=>E.js.find(x=>x.id!==p.id&&(x.m||[]).some(m=>m.i===i));
-const mvGente=()=>{try{return JSON.parse(memo('gente'))||{}}catch(e){return{}}};
+const mvGente=()=>{let g={};try{g=JSON.parse(memo('gente'))||{}}catch(e){}return{...(E||{}).fam,...g}};/* los de la tele y, encima, los escritos en este móvil */
 const mvPuedeArmar=p=>E.fase==='sala'||!p.listo;
 const mvArmando=p=>!!(E.uno&&M.eq&&mvPuedeArmar(p)&&!M.eq.listo);
 function mvModo(){
@@ -366,7 +366,7 @@ function mvMapa(caja){
  const cuenta=()=>{sitio.textContent=bor.p?mvCerca(bor.p)+'. Toca otro punto o arrastra la chincheta.':'Toca para marcar. Pellizca para ampliar.';w.classList.toggle('marcado',!!bor.p)};
  const marcaEn=(x,y)=>{const [lon,lat]=unproj(...xy(x,y));bor.p={lat:Math.max(-85,Math.min(85,lat)),lon};mvGuarda();ponPin();cuenta();const f=$('mverr');if(f)f.textContent=''};
  const pinXY=()=>{const [x,y]=proj(bor.p.lon,bor.p.lat);return[W/2+(x-a.cx)*esca(),H/2+(y-a.cy)*esca()]};
- mvGestos(el,{agarra(x,y){if(!bor.p)return false;const q=pinXY(),si=Math.hypot(x-q[0],y-(q[1]-20))<26;pin.classList.toggle('cogida',si);return si},
+ mvGestos(el,{agarra(x,y){if(!bor.p)return false;const q=pinXY(),si=Math.hypot(x-q[0],y-(q[1]-20))<36;pin.classList.toggle('cogida',si);return si},
   mueve(dx,dy,modo){if(modo==='pin'){const q=pinXY(),[lon,lat]=unproj(...xy(Math.max(0,Math.min(W,q[0]+dx)),Math.max(0,Math.min(H,q[1]+dy))));bor.p={lat:Math.max(-85,Math.min(85,lat)),lon};ponPin()}else{a.cx-=dx/esca();a.cy-=dy/esca();mueve()}},
   zoom,toca(x,y,doble){if(doble)zoom(2.5,x,y);else{marcaEn(x,y);tick();vibra(15)}},
   fin(modo,corre){pin.classList.remove('cogida');if(modo==='pin'&&corre){mvGuarda();cuenta()}}});

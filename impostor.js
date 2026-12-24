@@ -53,9 +53,9 @@ El cielo y el tiempo:sol/luna|lluvia/nieve|rayo/trueno|nube/niebla|viento/hurac�
  const turnoDeQuien=()=>G.d.orden[G.d.t%G.d.orden.length];
  function habla(){/* se salta a quien no esté conectado */
   const d=G.d,n=d.orden.length;while(d.t<n*2&&!vivo(G.j[turnoDeQuien()]||{visto:0}))d.t++;
-  if(d.t>=n*2){debate();return}G.imp.t=Date.now();seg(15);pintar();emitir();ding()}
+  if(d.t>=n*2){debate();return}G.imp.t=Date.now();seg(20);pintar();emitir();ding()}
  function debate(){music('tension');paso('debate',60);sello('¡A debatir!')}
- function pistas(){paso('pistas',15);music('tension');habla()}
+ function pistas(){paso('pistas',20);music('tension');habla()}
  /* un paso: lo usan el reloj, el mando y quien acaba de dar su pista */
  function sigue(){
   if(!G.imp||!G.d.sub){otra(true);return}
