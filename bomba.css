@@ -1,0 +1,14 @@
+/* La bomba, en la partida y en Cara a cara (mch = el dibujo). Se carga antes de corto.css */
+.mch{display:block;width:100%;height:100%;overflow:visible}.mch .chispa path{animation:mchispa .24s steps(2) infinite}@keyframes mchispa{from{transform:scale(.75) rotate(-14deg)}to{transform:scale(1.2) rotate(14deg)}}
+.bbd{display:grid;place-items:center}.dm .bbd{width:min(52vw,230px)}
+/* tele */
+.card.bbc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3vw;text-align:center}.bbc>div:first-child .mch{width:auto;height:calc(var(--z)*38vh)}.bbc p{margin:0}.bbp{flex-wrap:wrap}.bbp .note{margin-left:auto}
+.bbg{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;width:100%;margin-top:.3em}.bbg button{display:grid;justify-items:center;align-content:end;width:17%;border:4px solid var(--ink);border-radius:16px;background:#fffdf2;color:var(--ink);font:800 calc(var(--z)*1em)/1.05 var(--txt);padding:.25em;cursor:pointer}.bbg b{overflow-wrap:anywhere;max-width:100%}.bbg .cara{width:auto;max-width:100%;height:calc(var(--z)*8em)}
+.bbg.m10 .cara{height:calc(var(--z)*5.6em)}.bbg.m16 button{width:11.4%;font-size:calc(var(--z)*.85em)}.bbg.m16 .cara{height:calc(var(--z)*5em)}
+.bbx{display:flex;justify-content:center;align-items:center;gap:1em;margin:.3em 0}.bbx svg{width:auto;height:calc(var(--z)*24vh)}.bbx .cara{filter:grayscale(1) brightness(.55) contrast(1.2)}
+/* móvil */
+.bbm{display:grid;justify-items:center;gap:8px;text-align:center;user-select:none;-webkit-user-select:none}.bbm h2,.bbm p{margin:0}.bbq{font:400 min(8.4vw,38px)/1.1 var(--tit);color:var(--ink);margin:0;text-wrap:balance}
+.bbs{width:min(58vw,30vh,280px);aspect-ratio:240/250}.bbm .btn{width:100%}.arde .bbs{width:min(74vw,46vh,330px)}.bbf{display:flex;gap:10px;width:100%}.bbpa{opacity:.75;margin-top:18px}
+.tic .bbs,.tic.bbs{animation:bbtic .16s steps(3)}@keyframes bbtic{0%{transform:scale(1)}50%{transform:scale(1.09) rotate(2deg)}100%{transform:scale(1)}}
+.cac .mecha{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4vw;text-align:center;flex:1;min-height:0}.cac .mecha .bbs{width:auto;height:min(52vh,38vw)}.cac .mecha strong{display:block;font:400 min(5.6vw,10vh)/1.08 var(--tit);color:var(--red);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-wrap:balance}.cac .mecha p{margin:.3em 0;font-size:min(2vw,3.6vh)}
+@media (prefers-reduced-motion:reduce){.tic .bbs,.tic.bbs,.mch .chispa path{animation:none}}

@@ -24,7 +24,7 @@ const Cara=(()=>{
   quiensoy:[['¿Quién','soy?'],'#2b5fa8','De espaldas a la tele y con preguntas de sí o no'],
   cinco:[['Cinco','segundos'],'#c8281c','Tres cosas de una categoría en cinco segundos'],
   telepatia:[['Telepatía'],'#7a3b6b','Decid los dos la misma palabra a la vez']};
- const de=id=>JuegosCara.find(j=>PRE+j.id===id),es=id=>typeof id==='string'&&id.startsWith(PRE)&&!!de(id);
+ const de=id=>JuegosCara.find(j=>PRE+j.id===id&&!j.mecha),es=id=>typeof id==='string'&&id.startsWith(PRE)&&!!de(id);
  const va=()=>!!G&&!G.desem&&es(G.juego),jugando=()=>va()&&G.fase==='jugar',J=()=>de(G.juego);
 
  /* ---- quién hay: con un móvil por equipo juegan las personas y cobra el equipo ---- */
@@ -164,6 +164,7 @@ const Cara=(()=>{
  ACM.cara=b=>{if(!mvDice({t:'cara',id:M.id,k:E.k,a:b.dataset.a}))return;vibra(30);document.querySelectorAll('[data-m=cara]').forEach(x=>x.disabled=true);setTimeout(()=>document.querySelectorAll('[data-m=cara]').forEach(x=>x.disabled=false),2500)};
 
  JuegosCara.forEach((j,i)=>{
+  if(j.mecha)return;/* La bomba ya está en la ruleta, con un móvil: bomba.js */
   const c=CASILLA[j.id]||[[j.nombre],COLORES[i%COLORES.length],j.pasos[0]],t=Reglamento.tramos(j,'2c2',2).reduce((a,x)=>a+x.s,0);
   JUEGOS.push({id:PRE+j.id,grupo:'persona',que:c[2],tono:['risa'],name:j.nombre,wl:c[0],color:c[1],seg:t+45,get min(){return min(j)},pasos:[...j.pasos,`${j.material?'Hace falta: '+j.material[0].toLowerCase()+j.material.slice(1)+'. ':''}Ganar da ${GANA} turrones. Quien mira cobra la media.`]});
   DIB[PRE+j.id]=()=>`<img class="cj" src="img/corto/pose${i%8+1}.webp" alt="" width="400" height="400">`});

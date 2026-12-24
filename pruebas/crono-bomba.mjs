@@ -25,7 +25,15 @@ const T=[/* nombre, móvil, qué se prepara, espera */
  ['crono-m-ciego',1,`0`,3000],
  ['crono-m-parado',1,`document.querySelector('[data-crono]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true}))`],
  ['crono-m-cortado',1,`mesa(5);juega('crono',1);comoMovil('j1',()=>memo('crono',JSON.stringify({k:E.k,n:0,corre:1})))`],
- ['crono-m-final',1,`mesa(5);juega('crono',1);G.orden.forEach((i,k)=>G.resp[i]={ms:9000+k*400});cerrar();revelar();comoMovil('j3')`]
+ ['crono-m-final',1,`mesa(5);juega('crono',1);G.orden.forEach((i,k)=>G.resp[i]={ms:9000+k*400});cerrar();revelar();comoMovil('j3')`],
+ ['bomba-cartel',0,`mesa(8);G.juego='bomba';G.fase='cartel';pintar()`,1500],
+ ['bomba-lista',0,`mesa(8);juega('bomba',1)`],['bomba-arde',0,`mesa(8);juega('bomba',1);G.d.q='Comidas típicas de un pueblo o una ciudad';G.d.paso='arde';pintar()`],
+ ['bomba-sinred',0,`mesa(8);juega('bomba',1);G.d.paso='arde';G.j[G.d.lleva].visto=0;pintar()`],
+ ['bomba-quien',0,`mesa(5);juega('bomba',1);G.d.paso='boom';pintar()`],['bomba-quien16',0,`mesa(16);juega('bomba',1);G.d.paso='boom';pintar()`],
+ ['bomba-final',0,`mesa(16);juega('bomba',1);Bomba.explota();Bomba.cobra('j4')`,2500],['bomba-equipos',0,`mesa(3,1,3);juega('bomba',1);Bomba.explota();Bomba.cobra('@5')`,2500],
+ ['bomba-m-lista',1,`mesa(5);juega('bomba',1);comoMovil(G.d.lleva)`],['bomba-m-arde',1,`Mecha.dura=()=>9e5;ACM.bbarde()`],['bomba-m-parar',1,`ACM.bbpara()`],
+ ['bomba-m-quien',1,`mesa(8);juega('bomba',1);G.d.paso='boom';comoMovil(G.d.lleva)`],['bomba-m-quien16',1,`mesa(16);juega('bomba',1);G.d.paso='boom';comoMovil(G.d.lleva)`],
+ ['bomba-m-otro',1,`mesa(5);juega('bomba',1);G.d.paso='arde';comoMovil('j'+[0,1].find(i=>'j'+i!==G.d.lleva))`]
 ];
 try{
  fs.mkdirSync(dir,{recursive:true});let era=-1;

@@ -8,7 +8,7 @@ function valida(r,f,estan,t){sorteos++;const e=r.eq.flat(),todos=[...e,...r.rest
  if(f!=='trio'&&f!=='todos')ok(r.eq.length===2&&r.eq[0].length===r.eq[1].length&&r.eq[0].length>0,t+': equipos desiguales');
  ok(r.resto.every(x=>x.rol),t+': alguien sin papel');const j=r.resto.filter(x=>x.juez).length;ok(j===(r.resto.length>=3?3:r.resto.length?1:0),t+': jurado raro')}
 for(const j of J){const m=j.mazo;if(m)ok(m.length>=40&&new Set(m.map(x=>x.toLowerCase())).size===m.length,j.id+': mazo corto o repetido ('+m.length+')');ok(j.pasos.length===3&&j.sentado,j.id+': faltan pasos o variante sentada')}
-ok(J.length===17,'no son diecisiete');console.log('Tarjetas: '+J.filter(j=>j.mazo).map(j=>j.id+' '+j.mazo.length).join(', '));
+ok(J.length===18,'no son dieciocho');console.log('Tarjetas: '+J.filter(j=>j.mazo).map(j=>j.id+' '+j.mazo.length).join(', '));
 const media=l=>l.reduce((a,b)=>a+b,0)/l.length,repes=o=>Object.values(o).reduce((a,v)=>a+v*(v-1)/2,0);
 console.log('n  juegos  dif.máx  espera.máx  compañeros rep. (a ciegas)  rivales rep. (a ciegas)  jurado dif.  1c1');
 for(let n=DE;n<=A;n++){

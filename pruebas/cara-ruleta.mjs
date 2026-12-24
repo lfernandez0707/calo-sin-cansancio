@@ -16,7 +16,7 @@ try{
  if(que==='juego'){
   const r=await pg.js(`(()=>{S.muted=true;const mal=[],cuenta={rondas:0,juegos:{},formatos:{}},falla=t=>{if(mal.length<12)mal.push(t)};let dif=0;
    const modos=[...Array.from({length:15},(_,i)=>[i+2,0]),[4,2],[6,2],[7,3],[9,3],[16,4],[2,1,[1,1]],[2,1,[2,3]],[3,1,[1,2,4]],[4,1,[4]],[8,1,[2]]];
-   for(const[n,eq,m]of modos.filter((_,i)=>i%${+(process.argv[4]||1)}===${+(process.argv[3]||0)})){mesa(n,eq,m);const pers=eq===1?lista().flatMap(p=>p.m.map(x=>x.i)):[...G.orden],juegos=JuegosCara.map(j=>'c_'+j.id).filter(g=>presentes()>=minDe(juego(g)));cuenta.juegos[n+'/'+eq+(m?'/'+m:'')]=juegos.length;const sal={};
+   for(const[n,eq,m]of modos.filter((_,i)=>i%${+(process.argv[4]||1)}===${+(process.argv[3]||0)})){mesa(n,eq,m);const pers=eq===1?lista().flatMap(p=>p.m.map(x=>x.i)):[...G.orden],juegos=JuegosCara.filter(j=>!j.mecha).map(j=>'c_'+j.id).filter(g=>presentes()>=minDe(juego(g)));cuenta.juegos[n+'/'+eq+(m?'/'+m:'')]=juegos.length;const sal={};
     for(const g of juegos)for(let v=0;v<3;v++){const T=n+'/'+eq+' '+g+': ';try{
      G.juego=g;G.ronda=v===2?rondas()-1:v;G.hechos=[g];G.final=false;ronda();const d=G.d;if(G.fase!=='jugar'){falla(T+'no empieza: '+G.fase);continue}
      cuenta.formatos[d.f]=(cuenta.formatos[d.f]||0)+1;const van=d.eq.flat(),todos=[...van,...d.resto.map(x=>x.id)];

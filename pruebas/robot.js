@@ -33,6 +33,10 @@ class Robot{
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
+  if(E.fase==='jugar'&&E.juego==='bomba'){/* solo el móvil que hace de bomba: enciende y, al explotar, toca una cara */
+   if(E.d.lleva!==M.id)return;lee(this.marco,'Mecha.dura=()=>2500+Math.random()*2500;0');
+   if(this.q('[data-m=bbarde]')){this.toca('[data-m=bbarde]');this.respuestas++;return otra(1200)}
+   if(this.q('[data-m=bbquien]'))this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=bbquien]')]));return otra(1100)}
   if(E.fase==='jugar'&&E.juego==='crono'){/* empieza y para donde le parece: a veces se pasa */
    if(yo.ok)return;const dedo=q=>{const b=this.q(q);if(b)b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));return !!b};
    if(this.q('[data-crono=ya]')){dedo('[data-crono=ya]');this.respuestas++;return otra(this.sala.op.prisa?900+Math.random()*1500:E.d.obj*10-1800+Math.random()*2400)}
