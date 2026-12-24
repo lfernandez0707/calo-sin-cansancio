@@ -7,7 +7,8 @@ const Corto=(()=>{
  /* dónde hay algo que leer o tocar: el cuñado nunca se pone encima */
  const ocupado=()=>{const l=[],app=document.getElementById('app'),mete=r=>{if(r.width>2&&r.height>2)l.push(r)},w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),g=document.createRange();
   while(w.nextNode())if(w.currentNode.data.trim()){g.selectNodeContents(w.currentNode);for(const r of g.getClientRects())mete(r)}
-  app.querySelectorAll('img,svg,canvas,button,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b').forEach(e=>mete(e.getBoundingClientRect()));const f=document.getElementById('llena');if(f&&!f.hidden)mete(f.getBoundingClientRect());return l};
+  app.querySelectorAll('img,svg,canvas,button,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b').forEach(e=>mete(e.getBoundingClientRect()));
+  /* el número de cada regla se dibuja con CSS y no sale como texto */app.querySelectorAll('.pasos li').forEach(e=>{const r=e.getBoundingClientRect();g.selectNodeContents(e);mete(new DOMRect(r.left,r.top,g.getBoundingClientRect().left-r.left,r.height))});const f=document.getElementById('llena');if(f&&!f.hidden)mete(f.getBoundingClientRect());return l};
  const libre=(l,x,y,w,h)=>x>=0&&y>=0&&x+w<=innerWidth&&!l.some(r=>r.left<x+w&&r.right>x&&r.top<y+h&&r.bottom>y);
  function sitio(){const c=caja();if(!c||c.hidden)return false;const s=document.querySelector('#app .hoja,#app .podium,#app section');if(!s)return false;
   const R=s.getBoundingClientRect(),l=ocupado(),B=Math.min(R.bottom,innerHeight)-innerHeight*.022,q=c.querySelector('q');
@@ -17,7 +18,7 @@ const Corto=(()=>{
     if(!q.hidden){const b=q.offsetWidth,a=q.offsetHeight+22,xx=Math.max(R.left+20,Math.min(x+w/2-b/2,R.right-b-24));if(libre(l,xx,B-h-a+6,b,a-6)){q.style.left=xx-x+'px';q.style.setProperty('--pico',x+w/2-xx+'px')}else q.hidden=true}
     c.classList.remove('fuera');return true}}
   c.classList.add('fuera');return false}
- const busca=()=>{clearTimeout(cita);cita=setTimeout(sitio,620)};addEventListener('resize',()=>caja()&&busca());
+ const busca=()=>{clearTimeout(cita);cita=setTimeout(sitio,document.querySelector('.nueva .pasos')?1650:620)};/* las reglas del cartel tardan en entrar */addEventListener('resize',()=>caja()&&busca());
  const poner=(p,frase)=>{const c=caja();if(!c)return;c.hidden=false;if(p!==pose){pose=p;c.dataset.p=p;c.querySelector('img').src=DIR+'pose'+POSES[p]+'.webp';c.classList.remove('salto');void c.offsetWidth;c.classList.add('salto');clearTimeout(reloj);reloj=setTimeout(()=>c.classList.remove('salto'),430)}
   const q=c.querySelector('q');q.remove();const n=document.createElement('q');n.textContent=frase||'';n.hidden=true;c.append(n)};
  const POR={sala:()=>['saluda',''],ruleta:()=>['senala',uno(FRASES.ruleta)],gira:()=>['baila',''],cartel:()=>['habla',uno(FRASES.cartel)],elegir:()=>['piensa',''],jugar:()=>['piensa',''],votar:()=>['piensa',''],juicio:()=>['uy',''],
