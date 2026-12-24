@@ -27,8 +27,8 @@ const mvDi=t=>{const e=mvCaja('mvoz','status');if(e.textContent!==t)e.textConten
 function mvProblema(){
  const t=Date.now();if(!M.dentro)return '';
  if(!navigator.onLine)return ['Sin conexión a internet','Volverás a tu sitio en cuanto haya red.'];
- if(!M.red)return ultT?['Reconectando…','Tu sitio y tus caladas siguen en la tele.']:t-M.ini>12000?['No llegamos al servidor','Prueba a cambiar de wifi a datos.']:['Conectando…',''];
- if(M.vuelta>ultT&&t-M.vuelta<6000)return ['Reconectando…','Tu sitio y tus caladas siguen en la tele.'];
+ if(!M.red)return ultT?['Reconectando…','Tu sitio y tus turrones siguen en la tele.']:t-M.ini>12000?['No llegamos al servidor','Prueba a cambiar de wifi a datos.']:['Conectando…',''];
+ if(M.vuelta>ultT&&t-M.vuelta<6000)return ['Reconectando…','Tu sitio y tus turrones siguen en la tele.'];
  if(t-(ultT||M.redT)>9000)return ['La tele no responde','Comprueba que sigue encendida y con la partida abierta.'];
  return '';
 }
@@ -70,7 +70,7 @@ function manda(v){const p=yo();env={k:E.k,f:E.fase,v,ok:false};pend={k:E.k,f:E.f
 const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return false}redM.decir(o);return true};
 
 /* ---- piezas ---- */
-const cabM=p=>`<header class="mc" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b><span>${p.s} ${p.s===1?'calada':'caladas'}</span></header>`;
+const cabM=p=>`<header class="mc" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`;
 const mando=()=>{const juega=E.fase==='jugar'||E.fase==='votar';return E.cap===M.id&&E.sig&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span><button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}</div>`:''};
 const espera=(t,x)=>`<div class="espera"><h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -113,8 +113,8 @@ function mvPon(id,html,clave){
  if(s){const n=e.querySelector(s);if(n)n.focus({preventScroll:true})}return true;
 }
 function pintarM(){
- if(!M.dentro){if(mvMarco('puerta',`<section class="hoja mov puerta"><h1>${cut('Calo sin Cansancio')}</h1><div class="salac"><span>Sala</span><div class="codigo" role="text" aria-label="${esc([...M.codigo].join(' '))}">${[...M.codigo].map(c=>`<b>${esc(c)}</b>`).join('')}</div></div><p class="estado" id="mvsala" role="status"></p><form id="pnom" novalidate><label for="nom">¿Cómo te llamas?</label><input id="nom" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nomerr" value="${esc(M.n)}"><div class="fallo" id="nomerr" role="alert"></div><button class="btn big red">Entrar en la partida</button></form><button class="btn ghost" data-m="sal">Usar otro código</button></section>`))$('pnom').onsubmit=e=>{e.preventDefault();ACM.entra()};mvPuerta();return}
- const p=yo();if(!p){mvMarco('espera'+!!M.llena,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus caladas siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
+ if(!M.dentro){if(mvMarco('puerta',`<section class="hoja mov puerta"><h1>${cut('El cuñado sabelotodo')}</h1><div class="salac"><span>Sala</span><div class="codigo" role="text" aria-label="${esc([...M.codigo].join(' '))}">${[...M.codigo].map(c=>`<b>${esc(c)}</b>`).join('')}</div></div><p class="estado" id="mvsala" role="status"></p><form id="pnom" novalidate><label for="nom">¿Cómo te llamas?</label><input id="nom" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nomerr" value="${esc(M.n)}"><div class="fallo" id="nomerr" role="alert"></div><button class="btn big red">Entrar en la partida</button></form><button class="btn ghost" data-m="sal">Usar otro código</button></section>`))$('pnom').onsubmit=e=>{e.preventDefault();ACM.entra()};mvPuerta();return}
+ const p=yo();if(!p){mvMarco('espera'+!!M.llena,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
  const f=E.fase,g=E.juego,d=E.d;let h='',clave='';
  mvMarco('juego','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div><div id="mvmando"></div></section>');
  if(f==='sala')h=espera('¡Estás dentro!','Busca tu retrato en la tele.')+(E.cap===M.id&&!E.sig?'<p class="note">Llevas el mando. En cuanto entre alguien más, podrás empezar.</p>':'')+'<button class="btn ghost" data-m="sal">Salir de la sala</button>';
@@ -128,10 +128,10 @@ function pintarM(){
   clave+=E.k+f}
  if(f==='juicio'){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.');
-  else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar las caladas</button>`;
-  else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar las caladas</button>`}
- if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'calada':'caladas'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>Te has quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>Tú dijiste ${fmt(r)}.</p>`:''}`}
- if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'calada':'caladas'}</p></div>`+(f==='podio'&&pos===1?espera('¡Has ganado!'):'')}
+  else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
+  else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}
+ if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>Te has quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>Tú dijiste ${fmt(r)}.</p>`:''}`}
+ if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera('¡Has ganado!'):'')}
  mvPon('mvcab',cabM(p));
  const lugar=E.k+f+clave.slice(0,4)+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}

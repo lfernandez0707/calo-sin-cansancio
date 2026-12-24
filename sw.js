@@ -1,4 +1,4 @@
-/* Calo sin Cansancio: abre rápido y sin conexión.
+/* El cuñado sabelotodo: abre rápido y sin conexión.
    - index.html: siempre de la red primero; la copia guardada solo sale si no hay red o tarda demasiado.
    - archivos con ?v=N: de la copia. Al cambiar N son otra dirección y se bajan nuevos.
    - lib/, img/ y manifest (sin ?v=): de la copia, y se renuevan por detrás para la siguiente apertura.

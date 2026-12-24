@@ -1,13 +1,13 @@
 {
- "name": "Calo sin Cansancio",
- "short_name": "Calo",
- "description": "La tele pregunta y cada amigo responde desde su móvil.",
+ "name": "El cuñado sabelotodo",
+ "short_name": "El cuñado",
+ "description": "La tele pregunta y cada jugador responde desde su móvil.",
  "lang": "es",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
- "background_color": "#33261b",
- "theme_color": "#33261b",
+ "background_color": "#5e1713",
+ "theme_color": "#5e1713",
  "icons": [
   {
    "src": "img/icono192.png",
