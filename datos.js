@@ -567,7 +567,6 @@ cerca:TEMAS(`
 1|¿Cuántos años tarda en crecer un abeto de Navidad como los de casa?|7|Aproximado. Algunos necesitan quince
 1|¿Cuántas horas antes que en la Península empieza el Año Nuevo en Nueva Zelanda?|12|Cuando aquí es mediodía de Nochebuena, allí ya es Navidad
 1|Si 16 personas se escriben una felicitación todas a todas, ¿cuántas felicitaciones hay?|240|Quince cada una. Menos mal que hay grupo de la familia
-2|Han puesto 60 cabras de paja gigantes en Gävle, Suecia, una por Navidad. ¿Cuántas han acabado rotas o quemadas?|41|Y eso que les pusieron cámaras y vigilantes
 2|Si cinco primos pelan cinco mandarinas en cinco minutos, ¿cuántos minutos tardan cien primos en pelar cien?|5|Cada primo tarda cinco minutos en la suya
 2|Un caracol trepa a un árbol de Navidad de 10 metros. Sube 3 de día y resbala 2 de noche. ¿Qué día llega arriba?|8|El octavo día sube tres, llega y ya no resbala
 2|¿Cuántas bombillas llevaba el primer árbol de Navidad con luz eléctrica?|80|En 1882. Eran del tamaño de una nuez
@@ -591,7 +590,6 @@ cerca:TEMAS(`
 1|¿Cuántas ventanitas tiene un calendario de Adviento que acaba en Nochebuena?|24
 2|¿Cuántos regalos suman los del villancico inglés: uno el primer día, uno y dos el segundo, y así doce días?|364|Casi uno por cada día del año
 3|¿Cuántos metros medía Olympia, una muñeca de nieve gigante que hicieron en Estados Unidos?|37|Aproximado. Como un edificio de doce pisos
-3|¿En qué año tocaron unos astronautas «Jingle Bells» en el espacio?|1965|Con una armónica y cascabeles colados en la nave
 3|¿En qué año pararon la guerra unos soldados para celebrar juntos la Navidad?|1914|En las trincheras de la Primera Guerra Mundial
 3|¿En qué año se cantó por primera vez «Noche de paz», en Austria?|1818
 3|¿En qué año dio la tele las campanadas por primera vez en España?|1962
