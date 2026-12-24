@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba de la banda</title>
+<style>body{font:17px/1.5 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;background:#f3ead2;color:#221c15}button{font:inherit;padding:8px 14px;margin:3px}pre{white-space:pre-wrap;background:#fff8;padding:12px}#fx,#toast{display:none}</style></head>
+<body><h1>Prueba de la banda</h1>
+<p>Escucha cada sección o mide pico, volumen y tiempo de cálculo.</p>
+<div id="secs"></div><p><button data-p="0">Silencio</button><button data-final="1">Tensión: últimos 12 segundos</button><button data-m="1">Medir los tres temas</button></p>
+<p id="ahora"></p><pre id="sal"></pre><canvas id="fx"></canvas><div id="toast"></div>
+<script src="../comun.js"></script><script src="../banda.js"></script>
+<script>
+const dB=x=>+(20*Math.log10(x||1e-9)).toFixed(1);
+function nivel(b){let p=0,s=0;for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++){const x=Math.abs(d[i]);if(x>p)p=x;s+=x*x}}return{pico:+p.toFixed(3),rms:dB(Math.sqrt(s/b.length/2))}}
+async function medir(id,seg,op,B){const t=performance.now(),b=await(B||Banda).prueba(id,seg,op),ms=performance.now()-t;return{...nivel(b),ms:Math.round(ms),carga:+(ms/seg/10).toFixed(2)}}
+/* banda de otra versión, para comparar en la misma página */
+async function otra(url){let s=await(await fetch(url)).text();
+ s=s.replace('while(t<seg)t+=compas(a,m,id,b++,t,e);return a.startRendering()','const g=h=>{while(t<Math.min(h,seg))t+=compas(a,m,id,b++,t,e)};g(1);for(let u=.4;u<seg-.1;u+=.4)a.suspend(u).then(()=>{g(u+.9);a.resume()});return a.startRendering()'); // la versión de 2026-12 programaba todo de golpe
+ return new Function(s+';return Banda')()}
+let final=0;
+function cuenta(){final=Date.now()+12000;window.G={get hasta(){return final>Date.now()?final:0},fase:'jugar'}}
+$('secs').innerHTML=Object.keys(Banda.T).map(k=>`<h2>${k}</h2>`+Banda.T[k].f.map((s,i)=>`<button data-k="${k}" data-i="${i}">${s.n}</button>`).join('')).join('');
+document.onclick=async e=>{const d=e.target.dataset;if(d.k)Banda.toca(d.k,false,+d.i);if(d.p)Banda.para();if(d.final){cuenta();Banda.toca('tension',true,1)}
+ if(d.m){$('sal').textContent='Midiendo…';const r={};for(const k in Banda.T)r[k]=await medir(k,30);$('sal').textContent=JSON.stringify(r,null,1)+'\n'+JSON.stringify(Banda.estado())}};
+setInterval(()=>{const e=Banda.estado();$('ahora').textContent=e.seccion?e.seccion+', compás '+(e.compas+1):''},250);
+</script></body></html>
