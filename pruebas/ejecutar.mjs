@@ -57,7 +57,7 @@ const notas=[];const nota=(ok,t)=>{notas.push(ok);console.log((ok?'✓ ':'✗ ')
 async function casos(s,lista){
  const cola=[...lista],uno=async()=>{for(let c;c=cola.shift();){const b=await navegador(lista.length>1?c:'');
   const pg=await b.pagina();await pg.ve(s.url+'pruebas/partida.html?caso='+c);
-  let r;try{r=await pg.hasta('window.RESULTADO',200000)}catch(e){r={ok:false,fallos:[e.message]}}
+  let r;try{r=await pg.hasta('window.RESULTADO',450000)}catch(e){r={ok:false,fallos:[e.message]}}
   /* con un servidor caído el navegador siempre anota el intento fallido */
   const raros=pg.consola.filter(t=>!(c==='caido-real'&&t.includes('ws://127.0.0.1:9')));if(raros.length)console.log(c+' · consola del navegador:\n   '+[...new Set(raros)].slice(0,8).join('\n   '));
   nota(r.ok&&!raros.length,`CASO ${c} (${r.seg} s)${r.ok?'':' — '+(r.fallos||[]).join(' | ')}`);await b.cerrar()}};
