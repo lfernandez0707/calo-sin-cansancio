@@ -93,7 +93,7 @@ const Preguntas=(()=>{
   {id:'cerquita',g:'distancia',p:4,n:parejas(EE.length),q:i=>{const[a,b]=pareja(i);return lejos(EE[a],EE[b],60)}},
   cruce('viaje',3,AQUI,FUERA,(a,b)=>lejos(a,b,150),'distancia'),
   {id:'lejos',g:'distancia',p:.4,n:parejas(FUERA.length),q:i=>{const[a,b]=pareja(i);return lejos(FUERA[a],FUERA[b],150)}},
-  cruce('edad',3,vivos,M.hecho,(v,h)=>h[1]-v[1]<4?null:{q:`¿Cuántos años cumplió ${v[0]} el año en que ${h[0]}?`,a:h[1]-v[1]}),
+  cruce('edad',.05,vivos,M.hecho,(v,h)=>h[1]-v[1]<4?null:{q:`¿Cuántos años cumplió ${v[0]} el año en que ${h[0]}?`,a:h[1]-v[1]}),
   calculo];
  CERCA.forEach(f=>{if(f.id==='elem'||f.id==='isla'){const q=f.q;f.q=i=>{const x=q(i);if(f.id==='elem'||/Mallorca\?/.test(x.q))delete x.n;return x}}});
  const cerca=()=>{const{q,a,n}=sacar('cerca',CERCA);return n?{q,a,n}:{q,a}};
