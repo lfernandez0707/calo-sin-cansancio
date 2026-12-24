@@ -1,0 +1,111 @@
+/* Pantalla de la tele: letra grande, nada recortado, suspense y podio. Se carga después de sala.css */
+.entele{font-size:clamp(16px,min(1.75vw,3.1vh),44px)}
+.entele .note,.entele .status{font-size:.95em}
+.entele .btn.sm{font-size:.95em}
+.entele .hoja,.entele .podium{padding:2.6vh 3vw}
+/* «Pantalla completa»: esquina de la hoja; las cabeceras le dejan sitio mientras se vea */
+.entele #llena{top:calc(1.2vh + 14px);right:calc(1vw + 16px);min-height:44px;padding:0 14px;font-size:17px;box-shadow:3px 4px 0 #221c1566}
+.entele .ghead,.entele .fecha{padding-right:190px;min-height:56px}.entele .sala h1{padding-inline:190px}
+body.entele:not(:has(#llena:not([hidden]))) :is(.ghead,.fecha){padding-right:0;min-height:0}
+body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
+.ghead{align-items:center;flex-wrap:nowrap}.entele .ghead{padding-bottom:.25em;gap:.3em 1em}.entele .ghead h2{font-size:min(3.2vw,5.6vh);flex:1 1 auto}
+.ghead .note{flex:none;font-size:1em}
+.dobles{display:inline-block;font:400 1em var(--maq);color:var(--cr);background:var(--red);padding:.3em .6em .1em;transform:rotate(-1.5deg)}
+.meq{display:flex;flex-wrap:wrap;gap:.3em;justify-content:flex-end}.meq b{font:400 .9em/1.1 var(--tit);background:var(--c);color:var(--cr);padding:.2em .5em}.meq i{font-style:normal;background:var(--cr);color:var(--ink);padding:0 .3em;margin-left:.2em}
+.timeup b.largo{font-size:clamp(40px,8.5vw,170px);text-align:center;max-width:94vw}
+/* sala */
+.sala{grid-template-rows:auto minmax(0,1fr) auto auto}.sala h1{font-size:min(4.2vw,8vh);padding-bottom:1vh}
+.salag{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4vw;min-height:0}
+.entra{gap:1.4vw}.entra .qrbox{width:min(19vw,36vh);padding:.8vw}.codigo{font-size:min(4.1vw,7.8vh)}.sala .entra .q{font-size:min(2.6vw,5vh)}.entra .note{overflow-wrap:anywhere;line-height:1.25}
+.mesat{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.mesa{grid-template-columns:repeat(auto-fill,minmax(7em,1fr));gap:.5em .6em;margin-top:.5em}
+.silla b{font-size:.92em;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.1}
+.mesa.llena{gap:.35em .5em;grid-template-columns:repeat(4,minmax(0,1fr))}.mesa.llena .silla{padding:.15em .1em}.mesa.llena .cara{height:min(6.6vh,3em)}.mesa.llena b{font-size:.82em}
+.eqs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em;margin-top:.5em;align-items:start}
+.eq h3{background:var(--c);color:var(--cr);padding:.2em .4em;font-size:1.05em;text-align:center}
+.eqs .eq{background:var(--card);border:var(--bd)}.eqs button{display:flex;align-items:center;gap:.3em;width:100%;min-height:min(44px,5.6vh);padding:.05em .3em;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.eqs button b{font:400 .85em/1.05 var(--tit);overflow-wrap:anywhere}.eqs .cara{height:min(5vh,1.9em);flex:none}
+.ajus{display:flex;align-items:center;gap:.5em .7em;border-top:var(--bd);padding-top:1.2vh}.ajus .note{margin-left:auto;text-align:right;line-height:1.15}
+.ajus .seg{flex:none;flex-wrap:nowrap}.seg button{font-family:var(--tit);white-space:nowrap}.ajus .seg button{padding:.25em .7em}.ajus .btn{flex:none}
+/* panel de jugadores y de partida a medida */
+#pand{width:min(94vw,1080px);max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(17px,2.7vh,30px)}
+#pand::backdrop{background:#1a120bcc}#pand h2{font-size:1.9em}#pand h3{font-size:1.15em;margin:.7em 0 .35em}#pand p{margin:.5em 0}
+#pand ul{list-style:none;margin:.6em 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:0 1.2em}
+#pand li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto;gap:.5em;align-items:center;border-bottom:1px solid;padding:.25em 0}#pand li .cara{height:2.2em}#pand li b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}#pand li span{font-size:.85em;color:var(--mut)}
+#pand .veto .cara{filter:grayscale(1);opacity:.6}#pand .row{justify-content:flex-end;margin-top:.8em}
+.jgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.jgs button{position:relative;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 .6em;align-items:center;text-align:left;background:var(--card);border:var(--bd);padding:.4em .6em;opacity:.6}.jgs .dib{grid-row:1/3;width:100%;max-height:3.4em}
+.jgs button b{font:400 1em/1.1 var(--tit);align-self:end}.jgs button span{font-size:.8em;align-self:start}.jgs button.on{opacity:1;box-shadow:4px 5px 0 #221c1566;outline:3px solid var(--red)}.jgs button:not(.on) b{text-decoration:line-through 2px var(--red)}
+.dosc{display:flex;flex-wrap:wrap;gap:0 2em}.dosc .seg{width:max-content}
+/* ruleta y cartel */
+.rul .wheelbox{width:min(70vh,44vw)}.rul h2{font-size:min(5vw,9vh)}.titj{font-size:min(4.6vw,8.4vh)}
+.cartel{align-content:center}.cartel .pie{margin-top:.6em}
+/* centro: --z lo ajusta tele.js para que todo quepa */
+.centro{position:relative;--z:1}
+.entele .juego{padding-bottom:2.6vh;grid-template-rows:auto minmax(0,1fr) auto}
+.entele .centro .q{font-size:calc(var(--z)*min(4.4vw,7.8vh))}.entele .centro .q2{font-size:calc(var(--z)*1.5em)}
+.entele .centro .ans{font-size:calc(var(--z)*min(8vw,13vh));overflow-wrap:anywhere}.entele .centro .ans.m{font-size:calc(var(--z)*min(5vw,9vh))}
+.entele .card>.note{font-size:calc(max(.8,var(--z))*1.1em);margin:0}
+.centro .filas{font-size:calc(max(.68,var(--z))*1.15em);gap:.35em .5em;margin-top:.3em}
+.fl{padding:.22em .6em}.fl b{white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.entele .juego>.centro>.tgw img{max-height:calc(100dvh - 17em)}
+.revt{height:100%}.revt>div{min-height:0}.revt .tgw img{max-height:calc(var(--z)*31vh)}.revt .map{max-height:calc(var(--z)*40vh)}.entele .centro .revt .ans{font-size:calc(var(--z)*min(5.6vw,9.5vh))}.entele .centro .revt .q2{font-size:calc(var(--z)*1.25em)}
+.revt .cred{font-size:max(13px,.62em)}
+.entele .otra{position:static}.timer{flex-wrap:nowrap}
+.juego:has(.otra){grid-template-columns:minmax(0,1fr) auto;column-gap:1.2em;align-items:center}.juego:has(.otra)>.ghead,.juego:has(.otra)>.centro{grid-column:1/-1}.juego>.centro{align-self:stretch}
+.nota{font:400 1.15em/1.2 var(--tit)!important;color:var(--red)}
+/* fichas de abajo: en dos filas si sois muchos */
+#fichas{padding:0 1vw 1vh}.fi{cursor:pointer}.fi.eq{border-bottom:.35em solid var(--e)}
+#fichas:not(.muchos) .fi{flex:0 1 13em}
+#fichas.muchos{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:.3em .4em}#fichas[hidden]{display:none}
+.muchos .fi{padding:.18em .45em}.muchos .fi span{font-size:.86em}.muchos .fi b{font-size:1.1em}.muchos .fi.ok{transform:rotate(-1deg)}.muchos .fi i{top:-.35em;right:1.7em;font-size:1em}.muchos .fi.eq{border-bottom-width:.25em}
+/* suspense: sin respuesta y con redoble */
+.tapado line,.tapado .real{display:none}.rev .revmap .mk2{animation:none}
+.susp .ans,.susp .revt .q2{color:var(--red)}
+.susp .fl{animation:suelta .35s calc(.35s + var(--i)*.22s) backwards}.susp .revmap .mk2{animation:fin .4s .4s backwards}
+.susp.redoble .ans{animation:temb .13s infinite}.susp.redoble .fl{filter:saturate(.35)}
+.anonimo b{font-style:italic}
+.rev .ans{animation:sello .4s backwards}.rev .fl.gana{outline:4px solid var(--yel);outline-offset:-1px}
+.rev .fl{animation:bajar .35s calc(.25s + var(--i)*.07s) backwards}@keyframes bajar{from{opacity:0;transform:translateY(-.6em)}}
+/* clasificación */
+.entele .tabla{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);max-height:100%;align-content:stretch;gap:.6vh 2.4vw}
+.tabla.dos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--f),minmax(0,1fr));grid-auto-flow:column}
+.tf,.dos .tf{grid-template-columns:1.5em auto minmax(0,1fr) auto;font-size:calc(var(--z)*min(1.45em,5.2vh));gap:.5em;max-height:19vh;align-self:center;padding:.1em 0;animation:sube-fila .8s .5s cubic-bezier(.3,0,.2,1) backwards}
+.dos .tf{font-size:calc(var(--z)*min(1.15em,3.6vh));animation:none}
+@keyframes sube-fila{from{transform:translateY(calc(var(--m)*100%))}}
+.tf div,.tf .cs{height:auto}.cs{display:flex;justify-content:center;line-height:0}.tf .cs .cara{height:calc(var(--z)*min(2.3em,9vh));width:auto}.dos .tf .cs .cara{height:2em}.deeq .cs .cara+.cara,.pod .cs .cara+.cara{margin-left:-.75em}
+.tf>b:last-child{min-width:1.6em;font-size:1.5em}
+.tn2{display:flex;flex-wrap:wrap;align-items:center;gap:.05em .6em}.tf .tn2 span{white-space:normal;overflow:visible;line-height:1.1;overflow-wrap:anywhere}
+.tn2 p{flex-basis:100%;margin:.1em 0 0;font-size:.68em;line-height:1.2}
+.barra{flex-basis:100%;height:.55em!important}.tf .barra i{animation:crecebarra 1.2s .5s backwards}@keyframes crecebarra{from{transform:scaleX(var(--de,0))}}
+.est{font:400 .66em/1 var(--maq);color:var(--teal);border:2px solid;background:var(--cr);padding:.3em .4em .12em;transform:rotate(-2deg);animation:sello .35s 1.4s backwards;white-space:nowrap}.est.racha{color:var(--red);transform:rotate(1.5deg);animation-delay:1.7s}
+/* podio */
+.entele .hojap{display:grid;grid-template-rows:auto auto minmax(0,1fr);grid-auto-rows:auto;gap:1vh}
+.entele .fecha{font-size:.85em;align-items:center}.hojap h2{font-size:min(4.8vw,8.6vh);margin:0}
+.hojap .pod{height:auto;min-height:0;gap:1.6vw}.pod .col{display:grid;grid-template-rows:auto auto minmax(0,1fr);max-width:27vw;min-height:0}.hue{display:flex;align-items:flex-end;min-height:0}.hue .blk{width:100%;animation:none;transition:transform .7s cubic-bezier(.2,.8,.2,1);align-content:start;padding-top:.1em;overflow:hidden}
+.hojap .ret{font-size:min(3.4vw,5.4vh)}.hojap .ret .cara{height:min(13vh,7em)}.pod .cs .cara:nth-last-child(n+4),.pod .cs .cara:nth-last-child(n+4)~.cara{height:min(9vh,4.6em)}
+.pod .col{align-self:stretch;align-content:end}.pod .tn{font-size:min(2.5vw,4.6vh);margin:.1em 0 .2em}.pod .blk b{font-size:min(4.4vw,7.4vh)}.pod .blk span{font-size:1.1em}
+.pod .c2{padding-top:4vh}.pod .c3{padding-top:8vh}
+.pod .ret,.pod .tn{transition:opacity .3s .3s,transform .4s .3s}
+.podium[data-paso="0"] .col,.podium[data-paso="1"] :is(.c1,.c2),.podium[data-paso="2"] .c1{--off:1}
+:is(.podium[data-paso="0"] .col,.podium[data-paso="1"] :is(.c1,.c2),.podium[data-paso="2"] .c1) :is(.ret,.tn){opacity:0;transform:translateY(20%) rotate(6deg)}
+:is(.podium[data-paso="0"] .col,.podium[data-paso="1"] :is(.c1,.c2),.podium[data-paso="2"] .c1) .blk{transform:scaleY(0)}
+.podium[data-paso="1"] h2,.podium[data-paso="2"] h2{animation:none}.podium[data-paso="2"] h2{animation:temb .13s infinite}
+.podium[data-paso="1"],.podium[data-paso="2"],.podium[data-paso="3"]{animation:none}
+.podium[data-paso="3"] h2{animation:sello .45s backwards;color:var(--red)}.podium[data-paso="3"] .c1 .ret{animation:salta .6s .3s 5 alternate ease-in-out}.podium[data-paso="3"] .menc>div{animation:suelta .45s calc(1s + var(--d,0s)) backwards}
+@keyframes salta{to{transform:translateY(-.25em) rotate(-3deg)}}
+.resto{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em 1em;margin:0;font:400 1em/1.25 var(--tit)}
+.menc{display:flex;justify-content:center;gap:1em}.menc>div{flex:0 1 22em;background:var(--card);border:var(--bd);box-shadow:3px 4px 0 #221c1566;padding:.2em .7em;line-height:1.15;transform:rotate(-.8deg)}.menc>div:nth-child(2){transform:rotate(.7deg);--d:.25s}.menc>div:nth-child(3){--d:.5s}
+.menc span{display:block;font-size:.85em;font-style:italic;color:var(--mut)}.menc b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}
+@media (max-width:860px){.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
+/* respuestas largas: el nombre arriba y el texto debajo */
+.fl.largo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5em}.fl.largo span{grid-column:1/-1;grid-row:2;text-align:left}
+.hojap .blk{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;justify-content:center;gap:0 .5em;padding-inline:.3em;min-height:max-content}
+.lleno .ret .cara{height:min(10vh,5.2em)}.lleno .pod .c2{padding-top:1vh}.lleno .pod .c3{padding-top:2vh}
+.pod .col{grid-template-columns:100%;justify-content:stretch}
+.lleno .ret .cara{height:min(12vh,6.2em)}
+/* con muchos jugadores, el «+3» tapa un momento la cifra y deja ver el nuevo total */
+.muchos .fi i{top:auto;bottom:.1em;right:.2em;animation:mas 3s .5s both}
+@keyframes mas{0%{transform:rotate(9deg) scale(2.4);opacity:0}10%,85%{transform:none;opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.muchos .fi i{position:static}.muchos .fi:has(i) b{display:none}}
+.revt .fl{flex-wrap:wrap;gap:0 .5em}.revt .fl span{flex:1 0 auto;white-space:nowrap}
