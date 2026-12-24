@@ -41,18 +41,23 @@ const IslaFx=(()=>{
   luces:()=>`<div class="fxlu">${veces(16,i=>`<i style="--i:${i};--h:${Math.sin(i/15*Math.PI*3)**2*2.2}em;background:${['#ff5a3c','#f0b428','#8fd0c8','#7fc25a'][i%4]}"></i>`)}</div>`};
  const zona=(n,d,toca)=>escena('fxzon'+(n.length>11?' largo':''),`${(DET[d]||DET.luces)()}<div class="fxma"><b>${esc(n)}</b></div>`,1500,toca);
 
- /* ---- el barco ---- */
- const nave='<svg viewBox="-120 -190 240 250"><g stroke="#1b120c" stroke-width="7" stroke-linejoin="round"><path d="M10-20V-180" stroke-width="10"/><path d="M20-172 96-46H20Z" fill="#fff6dc"/><path d="M0-160-52-52H0Z" fill="#f0b428"/><path d="M10-182l34 9-34 12Z" fill="#c8281c"/><path d="M-112-24H112L82 40H-76Z" fill="#a9692f"/><path d="M-106-12H105" stroke="#fff6dc" stroke-width="8"/></g></svg>';
- const ola=(c,k)=>`<svg class="fxol o${k}" viewBox="0 0 2400 300" preserveAspectRatio="none"><path d="M0 60${veces(12,()=>'q50-70 100 0t100 0')}V300H0Z" fill="${c}" stroke="#1b120c" stroke-width="7"/></svg>`;
- function barco(x,destino,larga,toca){
-  if(!escena('fxbar'+(larga?'':' corto'),`<div class="fxma"><b>${esc(destino)}</b></div>${ola('#8fd0c8',1)}<div class="fxna"><div>${x.cara}${nave}</div><s></s><s></s><s></s></div>${ola('#3b98a0',2)}${ola('#1f6f78',3)}<div class="fxte">${ola('#8fd0c8',4)}<i></i></div>`,larga?3000:1000,toca))return false;
+ /* ---- el barco: el mar, las olas, el velero y la isla de destino son recortes de los fondos ilustrados. Se piden al empezar la partida ---- */
+ const pic=(n,c)=>`<img class="${c}" src="img/corto/isla-${n}.webp" alt="">`;
+ const prepara=l=>{['arbol',...(l.length>1?['mar','olas','velero',...l.slice(1).map(x=>x+'-lejos')]:[])].forEach(n=>new Image().src=`img/corto/isla-${n}.webp`)};
+ function barco(x,destino,larga,toca,id){
+  if(!escena('fxbar'+(larga?'':' corto'),`${pic('mar','fxmar')}${pic('olas','fxol o1')}${pic(id+'-lejos','fxlej')}<div class="fxna"><div>${pic('velero','')}${x.cara}</div></div>${pic('olas','fxol o2')}<div class="fxma"><b>${esc(destino)}</b></div>`,larga?3000:1000,toca))return false;
   if(larga){[523,659,784].forEach((f,i)=>tone(f,.35,'triangle',.16,.3+i*.16));hit(1.7/vel,.35,.9,500)}else hit(0,.3,.5,600);return true}
 
- /* ---- la cima. p(x,y): de % del dibujo a píxeles de la pantalla ---- */
- const LUCES=[[27,68],[31,69],[86,71],[41,52],[33,49],[27,44],[60,48],[67,44],[80,40],[74,34],[26,28.5],[31,27.5],[51,23],[47,21],[53.500,19.500],[48.500,17],[51.500,14.500],[49.300,12],[50.500,9.500]];
+ /* ---- la cima. p(x,y): de % del dibujo a píxeles de la pantalla ----
+    Se hace de noche, el árbol se enciende en su sitio de abajo arriba, viene al centro y delante sale el equipo entre fuegos */
+ /* bolas del árbol, en % de su recorte, y su color */
+ const BOLAS=[[35,85,1],[25,80,3],[64,84,1],[76,80,0],[17,76,1],[85,75,0],[39,74,0],[55,73,2],[28,65,1],[70,64,0],[75,58,1],[40,57,0],[51,58,2],[64,49,0],[45,42,2],[69,42,2],[51,38,1],[59,35,0],[47,23,1],[54,23,1]],LUZ=['#ff5a3c','#ffd75e','#6fb4ff','#e8fbff'];
+ /* un fuego: chispas en abanico (se abren) y su cola, vencida hacia abajo (caen) */
+ const rayos=(c,d)=>{let h='';for(let i=0;i<30;i++){const a=(i+(d?.5:0))/30*Math.PI*2,R=[94,62,80][i%3],X=Math.cos(a),Y=Math.sin(a),q=v=>v.toFixed(1),x=X*R,y=Y*R+(d?34:0);h+=`<path d="M${q(X*R*.42)} ${q(Y*R*.42)}Q${q(X*R*.8)} ${q(Y*R*.8)} ${q(x)} ${q(y)}" stroke="${c[i%2]}" stroke-width="${d?2:2.8}" ${d?'stroke-dasharray="1 7"':''}/><circle cx="${q(x)}" cy="${q(y)}" r="${d?2:3.2}" fill="${d?c[i%2]:'#fffbe8'}"/>`}return`<svg viewBox="-110 -110 220 230" fill="none" stroke-linecap="round">${h}</svg>`};
+ const COL=[['#ffd75e','#ff8a3c'],['#ff6a5a','#ffd0c0'],['#8fe3ff','#fff6dc'],['#9bea7c','#ffe98a'],['#ffd75e','#fff6dc'],['#ff9ad0','#ffd75e']];
  function victoria(x,p,toca){
-  const at=([a,b])=>{const[q,r]=p(a,b);return`left:${q.toFixed(0)}px;top:${r.toFixed(0)}px`},col=['#ff5a3c','#f0b428','#8fd0c8','#fff6dc','#7fc25a'];
-  if(!escena('fxvic',`${LUCES.map((l,i)=>`<i class="fxbo" style="${at(l)};--i:${i};--k:${col[i%5]}"></i>`).join('')}<i class="fxes" style="${at([50,6])}"></i>${veces(5,k=>`<div class="fxfu" style="left:${[16,82,30,70,50][k]}%;top:${[26,20,14,34,12][k]}%;--i:${k}">${veces(10,i=>`<i style="--a:${i*36}deg;background:${col[(k+i%2)%5]}"></i>`)}</div>`)}${veces(16,i=>`<svg class="fxtu" style="left:${2+i*6.2}%;--i:${i%6};--g:${az(200,520).toFixed(0)}deg" viewBox="0 0 60 34"><path d="M4 8h52v20H4Z" fill="#e2b062" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><g fill="#fff3d3"><ellipse cx="18" cy="16" rx="6" ry="4"/><ellipse cx="38" cy="20" rx="6" ry="4"/></g></svg>`)}<div class="fxeq ${x.gente.length>5?'muchas':''}" style="--c:${x.c}"><h2>¡${esc(x.n)}!</h2><div>${x.gente.map(([c,n])=>`<span>${c}<b>${esc(n)}</b></span>`).join('')}</div><p>${x.gente.length>1?'¡Habéis llegado a la cima!':'¡Ha llegado a la cima!'}</p></div>`,6400,toca))return false;
-  [0,.7,1.3,2.1,3].forEach((s,i)=>luego(1500+s*1000,()=>hit(0,.45,.5,1800+i*300)));luego(2300,fanfare);return true}
- return{sorteo,duelo,turno,zona,barco,victoria,cubo,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
+  const alto=innerHeight*.52,ancho=alto*495/652,X=(innerWidth-ancho)/2,[a,b]=p(43.125,3.333),[c]=p(56.875,3.333);
+  if(!escena('fxvic',`<i class="fxno"></i>${COL.map((k,i)=>`<div class="fxfu" style="left:${[17,83,30,71,12,88][i]}%;top:${[30,24,15,13,17,40][i]}%;--i:${i}"><div>${rayos(k,0)}${rayos(k,1)}</div></div>`).join('')}<div class="fxar" style="left:${X.toFixed(0)}px;top:0;width:${ancho.toFixed(0)}px;height:${alto.toFixed(0)}px;--x:${(a-X).toFixed(0)}px;--y:${b.toFixed(0)}px;--z:${((c-a)/ancho).toFixed(4)}"><svg class="fxra" viewBox="-100 -100 200 200">${veces(12,i=>`<path d="M0 0-9-100H9Z" transform="rotate(${i*30})"/>`)}</svg>${pic('arbol','')}${BOLAS.map(([l,t,k],i)=>`<i class="fxbo" style="left:${l}%;top:${t}%;--i:${i};--k:${LUZ[k]}"></i>`).join('')}<i class="fxbo es" style="left:50%;top:11%;--i:22;--k:#ffe98a"></i></div>${veces(12,i=>`<svg class="fxtu" style="left:${2+i*8.4}%;--i:${i%6};--g:${az(200,520).toFixed(0)}deg" viewBox="0 0 60 34"><path d="M4 8h52v20H4Z" fill="#e2b062" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><g fill="#fff3d3"><ellipse cx="18" cy="16" rx="6" ry="4"/><ellipse cx="38" cy="20" rx="6" ry="4"/></g></svg>`)}<div class="fxeq n${x.gente.length>8?'c':x.gente.length>4?'b':x.gente.length>1?'a':'s'}" style="--c:${x.c};--m:${Math.ceil(x.gente.length/2)}"><h2>¡${esc(x.n)}!</h2><div>${x.gente.map(([c,n],i)=>`<span style="--i:${i}">${c}<b>${esc(n)}</b></span>`).join('')}</div><p>${x.gente.length>1?'¡Habéis llegado a la cima!':'¡Ha llegado a la cima!'}</p></div>`,6400,toca))return false;
+  [0,.45,.9,1.4,1.9,2.4].forEach((s,i)=>luego(2100+s*1000,()=>hit(0,.45,.5,1800+i*300)));luego(2500,fanfare);return true}
+ return{prepara,sorteo,duelo,turno,zona,barco,victoria,cubo,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
 })();
