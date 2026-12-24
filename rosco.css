@@ -1,0 +1,34 @@
+/* El rosco: pantallas de la tele y del móvil. Se carga antes de corto.css */
+.ro svg{display:block;width:100%;height:auto;overflow:visible}
+.ro circle{fill:#5f5038;stroke:var(--ink);stroke-width:2}.ro text{font-family:var(--txt);font-weight:800;text-anchor:middle;fill:#fffaf0;stroke:none}
+.ro .lp circle{fill:#f0b428}.ro .lp text{fill:var(--ink)}.ro .lo circle{fill:#50612f}.ro .lx circle{fill:#c8281c}
+.ro .ya circle{stroke:#f0b428;stroke-width:5}
+.ro .rn{font:400 58px/1 var(--tit);fill:var(--c)}.ro .rt{font-size:17px;fill:var(--ink)}
+.rob{display:block;font:400 1.35em/1.05 var(--tit);color:var(--c);overflow-wrap:anywhere;text-align:center}
+.ro.off{opacity:.55}
+/* tele */
+.entele .roj{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);place-content:center;align-items:center;gap:1.2vw}
+.ro{width:100%;justify-self:center}.entele .ro svg{height:calc(var(--z)*38vh);max-width:100%}
+.roq{display:grid;justify-items:center;align-content:center;gap:.25em;min-width:0;width:100%}.roq p{margin:0}
+.entele .centro .roq .ans.m{font-size:calc(min(var(--z),1)*min(3vw,5.4vh));line-height:1.15}.entele .centro .roq .q{font-size:calc(var(--z)*min(3.1vw,5.5vh));line-height:1.15}.entele .roq .lema{margin:0;font-size:calc(var(--z)*1.5em)}
+.rop{font-size:calc(var(--z)*1.2em)}.rop small{font-weight:800;color:#50612f}
+.rol{font:400 calc(var(--z)*1.75em)/1.1 var(--tit);color:var(--red)}
+.roe{font-weight:800;font-size:calc(var(--z)*1.25em);padding:.1em .7em;border:3px solid var(--ink);border-radius:14px;background:var(--yel)}
+.ros .pie .btn{white-space:nowrap}
+.roc{align-content:center}.rov{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1vw;width:100%}
+.rov .rob{font-size:calc(var(--z)*1.7em)}.rovs{font:400 calc(var(--z)*1.4em)/1 var(--tit)}
+.rogs{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .7em;margin-top:.3em}
+.rog{display:grid;justify-items:center;max-width:7.5em}.rog .cara{height:calc(var(--z)*15vh);width:auto}.rog b{overflow-wrap:anywhere;line-height:1.1}
+.rogs:has(.rog:nth-child(3)) .cara{height:calc(var(--z)*10.5vh)}
+.entele .roc .lema{margin:.1em 0;font-size:calc(var(--z)*1.6em)}
+/* móvil */
+.rom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.rom div{display:grid;justify-items:center;padding:4px 8px;border:3px solid var(--ink);border-radius:16px;background:var(--card);opacity:.7}.rom .mio{opacity:1;background:#fbe7a6}
+.rom b{font:400 40px/1 var(--tit);color:var(--c)}.rom span{font-weight:800;text-align:center;overflow-wrap:anywhere}
+.roa{display:grid;gap:12px}.roa button{display:grid;gap:4px;justify-items:center;min-height:96px;padding:10px;border:4px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);font:800 16px/1.25 var(--txt)}
+.roa b{font:400 30px/1.1 var(--tit);color:var(--c);overflow-wrap:anywhere}.roa [aria-pressed=true]{background:var(--yel)}
+.mov .rod h2{font:800 19px/1.25 var(--txt);color:var(--ink);-webkit-text-stroke:0;letter-spacing:0}
+.mov .ros0{margin:6px 0}.mov .ros0 small{display:block;font-weight:700}
+.mov .rosi{min-height:92px;font-size:30px;background:#50612f;color:#fffaf0;touch-action:manipulation}
+.rodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mov .rodos .btn{min-height:76px;font-size:24px;padding-inline:.3em;touch-action:manipulation}.mov .ropa{background:#f0b428;color:var(--ink)}
+#rov0{min-height:1.3em;margin:0;text-align:center}

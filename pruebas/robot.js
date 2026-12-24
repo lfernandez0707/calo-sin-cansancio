@@ -35,6 +35,7 @@ class Robot{
    if(n)for(let i=0;i<n;i++)this.pon('#r'+i,uno(['Pan','los turrones','agua','Sol','perros','playa','una tele']));else this.pon('#txt',x);
    if(this.toca('[data-m=encuesta]'))this.respuestas++;return otra(1500)}
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
+  if(E.juego==='rosco'&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
   if(E.fase==='jugar'&&E.juego==='bomba'){/* solo el móvil que hace de bomba: enciende y, al explotar, toca una cara */
@@ -64,6 +65,15 @@ class Robot{
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
   return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+ /* el rosco: apuesta y, si es el juez, marca. Con sala.mudo no hace nada por su cuenta. Solo pasa de letra una vez */
+ rosco(E,M,yo,otra){
+  if(this.sala.mudo)return otra(300);const d=E.d;
+  if(E.fase==='jugar'){if(!yo.ok&&this.q('[data-m=vota]'))this.toca(`[data-m=vota][data-id="${Math.random()<.5?0:1}"]`);return otra(500)}
+  if(d.juez!==M.id)return otra(200);
+  if(d.est==='listos')this.toca('[data-m=roya]');
+  else if(d.est==='fin')this.toca('[data-m=ropaga]');
+  else if(d.est==='va'){const x=Math.random();this.toca(x<.12&&d.b[d.tu].r[d.i]==='.'?'[data-m=ropasa]':x<.25?'[data-m=rono]':'[data-m=rosi]')}
+  otra(700)}
  /* la subasta: puja o se planta, apuesta y, si es el juez, lleva la cuenta. Con sala.mudo no hace nada por su cuenta */
  subasta(E,M,yo,otra){
   const m=this.sala.mudo,R=Math.random,t=s=>{if(!this.toca(s)&&this.intentos===2&&!this.quieto)this.avisos.add('no encuentra '+s)};
