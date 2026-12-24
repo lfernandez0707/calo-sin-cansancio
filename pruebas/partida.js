@@ -33,7 +33,7 @@ class Sala{
   this.robots.forEach(r=>r.mueve());const G=this.G;if(!G)return;const c=G.fase+G.k,ahora=Date.now(),u=this.fases.at(-1);
   if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
    if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}/3`);
-   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:this.n-this.ausentes.size,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
+   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:this.n-this.ausentes.size,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   const lim=u.fase==='jugar'||u.juego==='subasta'?130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}

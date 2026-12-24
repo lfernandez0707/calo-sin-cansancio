@@ -45,7 +45,7 @@ class Robot{
  /* la subasta: puja o se planta, apuesta y, si es el juez, lleva la cuenta. Con sala.mudo no hace nada por su cuenta */
  subasta(E,M,yo,otra){
   const m=this.sala.mudo,R=Math.random,t=s=>{if(!this.toca(s)&&this.intentos===2&&!this.quieto)this.avisos.add('no encuentra '+s)};
-  if(E.fase==='jugar'){if(m||yo.ok)return;if(R()<.45)t('[data-m=sbpaso]');else{for(let i=0;i<Math.floor(R()*3);i++)this.toca('[data-m=sbsube]');this.toca('[data-m=sbpuja]')}return otra(500+R()*500)}
+  if(E.fase==='jugar'){if(m||yo.ok)return;if(E.d.pu.length&&R()<.45)t('[data-m=sbpaso]');else{for(let i=0;i<Math.floor(R()*3);i++)this.toca('[data-m=sbsube]');this.toca('[data-m=sbpuja]')}return otra(500+R()*500)}
   if(E.fase==='votar'){if(m&&m!=='apuestas'||yo.ok)return;t('[data-m=vota][data-id='+uno(['si','no'])+']');return otra(1500)}
   if(m||E.d.juez!==M.id)return;const e=E.d.est;
   if(e==='listos'){this.falla=R()<.35;t('[data-m=sbya]');return otra(400)}
