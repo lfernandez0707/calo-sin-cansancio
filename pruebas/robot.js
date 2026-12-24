@@ -34,6 +34,7 @@ class Robot{
    if(yo.ok||!this.q('[data-m=encuesta]'))return;const n=E.fase==='jugar'?(E.d.qs||[]).length:0,x=this.dice||(this.sala.G.enc.pan?uno([...this.sala.G.enc.pan.P.map(o=>o.tx),'zapatero','cocodrilo azul','tornillo']):'pan');
    if(n)for(let i=0;i<n;i++)this.pon('#r'+i,uno(['Pan','los turrones','agua','Sol','perros','playa','una tele']));else this.pon('#txt',x);
    if(this.toca('[data-m=encuesta]'))this.respuestas++;return otra(1500)}
+  if(E.juego==='pesa'&&E.fase==='jugar'&&E.d.paso==='ver')return;
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(E.juego==='rosco'&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
   if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
@@ -108,6 +109,8 @@ class Robot{
   if(g==='crono')return{x:1};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
+  if(g==='pesa')return uno([0,1]);
+  if(g==='porc')return Math.floor(Math.random()*101);
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
@@ -122,9 +125,11 @@ class Robot{
   if(g==='maletin'&&M.id===E.d.mira)return this.toca('[data-m=mlmira]');
   if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
   if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
+  if(g==='pesa')return this.toca(`[data-m=petoca][data-i="${v}"]`);
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');
   if(g==='cerca')return this.pon('#cif',v)&&envia();
+  if(g==='porc')return this.pon('#por',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
   if(g==='linea'){for(let a=0;a<4;a++)for(let k=0;k<4&&lee(this.marco,`Linea.orden().indexOf('${v[a]}')`)>a;k++)this.toca(`[data-m=lnm][data-i="${v[a]}"][data-d="-1"]`);return lee(this.marco,'Linea.orden()')===v&&envia()}
