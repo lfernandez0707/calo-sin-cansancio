@@ -99,7 +99,7 @@ const CASOS={
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, todos los juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
- equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta']}},
+ equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','todo']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  dibujo:{t:'El retrato robot: recargar un móvil a medio dibujo, no pulsar Enviar y recargar la tele al votar',n:4,op:{antes:"G.cfg.juegos=['dibujo'];emitir()",juegos:['dibujo']},async eventos(s){
   const [r,z,h]=s.robots.filter(x=>x.M.id!==s.G.orden[0]);/* el mando tiene que seguir jugando */r.quieto=z.quieto=true;await enFase(s,'jugar');
@@ -184,6 +184,40 @@ const CASOS={
    han.push(...G().d.sale);s.robots.forEach(r=>r.quieto=false);
    await enFase(s,'reveal',G=>G.ronda===n);const f=G(),t=f.final?2:1;comprueba(f.d.op.every(o=>{const y=(f.d.pts[o.id]||0)/t;return f.orden.filter(i=>i!==o.id&&f.j[i].e===f.j[o.id].e).every(i=>(f.d.pts[i]||0)/t===Math.round(y/2))}),`ronda ${n}: los compañeros cobran la mitad`)}
   comprueba(new Set(han).size===6,'en tres rondas han salido los seis ('+new Set(han).size+')')}},
+ todo:{t:'Todo o nada: secreto, reparto a medias, un móvil que se va, a cero, cambiar pregunta, recargar la tele y pago final',n:5,op:{irregular:true,antes:"G.cfg.juegos=['todo'];emitir()",juegos:['todo']},async eventos(s){
+  const J=o=>JSON.stringify(o),calla=v=>s.robots.forEach(r=>r.quieto=v),mas=(r,i,d)=>r.toca(`[data-m=tdmas][data-i="${i}"][data-d="${d}"]`),todo=(r,i)=>r.toca(`[data-m=tdtodo][data-i="${i}"]`),listos=()=>hasta(()=>s.robots.every(r=>s.ausentes.has(r)||r.E&&r.E.k===s.G.k&&r.q('[data-m=tdtodo]')),9000,'sale el reparto en los móviles'),marca=()=>J(lista().map(p=>p.s)),lista=()=>s.G.orden.map(i=>s.G.j[i]);
+  const nuevas=lee(s.tele,`(()=>{const a=localStorage.getItem('calo-todo');localStorage.removeItem('calo-todo');const r=[1,2,3].map(nv=>{const n=Todo.PREGUNTAS.filter(p=>p.nv===nv).length,l=Array.from({length:n},()=>Todo.saca(nv).q),m=Array.from({length:12},()=>Todo.saca(nv).q);return[n,new Set(l).size===n,!m.some(q=>l.slice(-8).includes(q)),new Set(m).size===12]});a?localStorage.setItem('calo-todo',a):localStorage.removeItem('calo-todo');return r})()`);
+  comprueba(nuevas.every(x=>x[0]>=30&&x[1]&&x[2]&&x[3]),'ninguna pregunta se repite hasta gastar su nivel, ni justo después ('+nuevas.map(x=>x[0])+')');
+  comprueba(lee(s.tele,"Todo.PREGUNTAS.every(p=>[1,2,3].includes(p.nv)&&p.o.length===4&&p.o.every(x=>x)&&new Set(p.o).size===4)"),'todas las preguntas tienen una buena y tres falsas distintas');
+  comprueba(J([2,3,5].map(R=>Array.from({length:R},(_,i)=>lee(s.tele,`Todo.cuantas(${i+1},${R})`)).join('')))==='["42","432","44332"]','cuatro respuestas, tres y al final dos');
+  /* ronda 1 */
+  await enFase(s,'cartel');s.pausada=true;await pausa(500);calla(true);comprueba(/100 monedas valen 20/.test(s.tele.contentDocument.querySelector('.pasos').textContent),'el cartel dice cuánto valen las monedas en la última ronda de la noche');lee(s.tele,'seguir()');await enFase(s,'jugar');await listos();
+  let [a,b,c,d,e]=s.robots,k=s.G.it.b,mal=(k+1)%4,otra=(k+2)%4,id=r=>r.M.id;const vale=['q','ops','nv','mon','resc','tope','fin'],secreto=t=>comprueba(s.robots.every(r=>s.ausentes.has(r)||Object.keys(r.E.d).every(x=>vale.includes(x))&&!('it' in r.E)&&!('todo' in r.E)),t);
+  secreto('ningún móvil recibe cuál es la buena');comprueba(s.G.d.ops.length===4&&Object.values(s.G.d.mon).every(x=>x===100),'cuatro respuestas y 100 monedas cada uno');
+  for(const v of[null,5,'todo',[100],[25,25,25,25],[3,0,0,0],[-5,5,0,0],[105,0,0,0],[50,55,0,0],[0,0,0,0],['50',0,0,0],[1e9,0,0,0],{0:5}])if(lee(s.tele,`Todo.recibe({id:${J(id(a))}},${J(v)})`)!==null)comprueba(false,'la tele acepta basura: '+J(v));
+  todo(a,k);a.toca('[data-m=todo]');todo(b,mal);b.toca('[data-m=todo]');
+  mas(c,k,25);mas(c,mal,25);mas(c,otra,5);mas(c,[0,1,2,3].find(i=>![k,mal,otra].includes(i)),5);comprueba(J(lee(c.marco,'bor.td').filter(x=>!x))==='[0]','no deja poner monedas en la última respuesta vacía');c.toca(`[data-m=tdno][data-i="${otra}"]`);
+  mas(d,k,25);mas(d,k,25);await hasta(()=>s.G.resp[id(a)]&&s.G.resp[id(b)]&&Object.keys(s.G.todo.bor).length>=4,8000,'llegan los repartos, también los que no se han enviado');await pausa(700);
+  comprueba(s.G.resp[id(c)]===undefined&&s.G.fase==='jugar','lo que está a medias no cuenta como enviado');await s.cambia(d,true);
+  const q1=s.G.d.q;await s.recargaTele();comprueba(s.G.fase==='jugar'&&s.G.d.q===q1&&s.G.it.b===k&&s.G.todo.bor[id(c)].v[k]===25,'al recargar la tele siguen la pregunta y lo que estaba a medias');
+  await hasta(()=>lee(c.marco,'redM.vivo()'),8000);c.toca('[data-m=todo]');await pausa(300);comprueba(/50 monedas sin poner/.test((c.q('.tdf')||{}).textContent||''),'antes de enviar avisa de lo que se va a perder');
+  const dId=Object.keys(s.G.j).find(i=>s.G.j[i].n===d.nombre);lee(s.tele,'G.hasta=Date.now()+2500;emitir()');await enFase(s,'suspense');await hasta(()=>a.E.susp,4000);comprueba(J(Object.keys(a.E.d))==='["q"]','con las trampillas a punto de abrirse, los móviles aún no saben nada');
+  await pausa(3000);await s.recargaTele();comprueba(['suspense','reveal'].includes(s.G.fase),'recargar con las trampillas abriéndose no la rompe');await enFase(s,'reveal');
+  const queda=()=>[a,b,c].map(r=>s.G.todo.mon[id(r)]).concat(s.G.todo.mon[dId],s.G.todo.mon[id(e)]);comprueba(J(queda())==='[100,0,25,50,0]','quedan las de la buena, también a quien no envió o se fue: '+queda());
+  comprueba(!Object.keys(s.G.d.pts).length&&marca()==='[0,0,0,0,0]','a media partida no hay turrones');await hasta(()=>b.E.fase==='reveal',5000);comprueba(/Te quedas a cero/.test(b.q('#mvcuerpo').textContent)&&/20 para la siguiente/.test(b.q('#mvcuerpo').textContent),'quien se queda a cero sabe que sigue jugando');
+  await s.cambia(d,false);d.quieto=true;await hasta(()=>d.yo&&d.yo.on,15000,'vuelve quien se fue');
+  /* ronda 2 */
+  await pausa(300);lee(s.tele,'seguir()');await enFase(s,'jugar');await listos();comprueba(J(queda())==='[100,20,25,50,20]'&&s.G.d.ops.length===3,'tres respuestas, y la casa deja 20 a quien no tenía nada: '+queda());secreto('la buena sigue sin salir de la tele');
+  const q2=s.G.d.q;de0().toca('[data-m=otra]');await hasta(()=>s.G.d.q!==q2,8000,'se cambia la pregunta');function de0(){return s.robots.find(r=>r.M.id===s.G.orden[0])}await listos();comprueba(J(queda())==='[100,20,25,50,20]'&&s.G.ronda===2,'cambiar la pregunta no toca las monedas');
+  k=s.G.it.b;mal=(k+1)%3;todo(a,mal);a.toca('[data-m=todo]');await hasta(()=>s.G.resp[id(a)],6000);a.toca('[data-m=corrige]');await pausa(200);todo(a,k);mas(a,mal,5);a.toca('[data-m=todo]');await hasta(()=>s.G.resp[id(a)][k]===100,8000,'se corrige el reparto ya enviado');
+  todo(b,k);b.toca('[data-m=todo]');mas(c,k,5);mas(c,mal,5);c.toca('[data-m=tdresto]');comprueba(J(lee(c.marco,'bor.td').slice().sort((x,y)=>x-y))==='[0,10,15]','«Repartir el resto» reparte a partes iguales entre las elegidas');const c2=lee(c.marco,'bor.td')[k];c.toca('[data-m=todo]');todo(d,mal);d.toca('[data-m=todo]');todo(e,mal);e.toca('[data-m=todo]');
+  await enFase(s,'reveal');comprueba(J(queda())===J([100,20,c2,0,0]),'con todos listos se cierra solo: '+queda());
+  /* ronda 3: dos respuestas y a cobrar */
+  await pausa(300);lee(s.tele,'seguir()');await enFase(s,'jugar');await listos();k=s.G.it.b;comprueba(s.G.d.ops.length===2&&s.G.d.fin===1,'al final, dos respuestas');
+  s.robots.forEach((r,i)=>{todo(r,i<3?k:1-k);r.toca('[data-m=todo]')});await enFase(s,'reveal');const P=s.G.d.pts;comprueba(P[id(a)]===20&&P[id(b)]===4&&P[id(c)]===Math.round((c2===10?20:c2)/5)&&!P[id(d)]&&!P[id(e)],'100 monedas son 20 turrones, 20 son 4 y cero, nada: '+J(Object.values(P)));
+  comprueba(s.robots.every(r=>s.G.j[id(r)].s===(P[id(r)]||0)),'los turrones entran una sola vez en el marcador');
+  comprueba(J(lee(s.tele,`(()=>{const g=JSON.stringify(G),i=G.orden[0];G.final=false;G.hechos=[];G.todo={mon:{[i]:60},bor:{},hechas:2,pagado:0};const s0=G.j[i].s;Todo.salda();const s1=G.j[i].s;Todo.salda();const r=[s1-s0,G.j[i].s-s1];Object.assign(G,JSON.parse(g));return r})()`))===J([lee(s.tele,'G.cfg.juegos.length')>1?6:6,0]),'si se salta el resto, las monedas se pagan en proporción y una vez');
+  await pausa(300);calla(false);s.pausada=false}},
  maletin:{t:'El maletín: secreto, trato, sin decidir, recargas, y se van quien mira y quien decide',n:6,op:{irregular:true,antes:"G.cfg.juegos=['maletin'];emitir()",juegos:['maletin']},async eventos(s){
   const de=id=>s.robots.find(r=>r.M.id===id),J=o=>JSON.stringify(o),ve=(r,q)=>hasta(()=>r.q(q),8000,q+' en '+r.nombre),calla=v=>s.robots.forEach(r=>r.quieto=v),salidas=[];calla(false);
   const mando=s.G.orden[0],par=G=>[G.d.mira,G.d.decide];

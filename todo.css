@@ -1,0 +1,27 @@
+/* Todo o nada: las trampillas de la tele y el reparto del móvil. Se carga antes de corto.css */
+.tdg{width:1.15em;height:1.15em;flex:none}
+/* tele */
+.tdk p{margin:0}.tdn{margin:0;font-size:calc(max(.75,var(--z))*1.05em);line-height:1.15}.tdk .lema{font:400 calc(var(--z)*1.7em)/1.1 var(--tit);color:var(--red)}
+.tdz{display:grid;gap:.5em;width:100%;margin:.4em 0;font-size:calc(var(--z)*1.15em)}.tdz.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.tdz.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.tdz.n2{grid-template-columns:repeat(2,minmax(0,26em));justify-content:center}
+.tdo{position:relative;display:grid;grid-template-rows:minmax(2.3em,auto) 1fr auto;min-width:0}
+.tdo>b{display:grid;place-items:center;padding:.2em .4em;font:400 1.1em/1.08 var(--tit);background:var(--cr);border:4px solid var(--ink);border-radius:14px;overflow-wrap:anywhere;hyphens:auto}
+.tdm{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:.15em .4em;min-height:.5em;padding-top:.25em}.alta .tdm{min-height:7em}.tdz.alta{padding-bottom:1em}body:has(.tdz.alta) #actor{opacity:0}
+.tdc{display:inline-flex;align-items:center;gap:.15em;font:400 1.1em/1 var(--tit)}.tdc .cara{height:2.3em;width:auto}.tdm.llena{font-size:.72em}
+.tdp{display:grid;grid-template-columns:1fr 1fr;height:.75em;border:4px solid var(--ink);border-width:4px 6px;background:var(--ink)}.tdp i{background:#b9793a;border-inline:1px solid var(--ink)}
+.tdo em{position:absolute;inset:auto 0 1.1em;text-align:center;font:400 2.6em/1 var(--tit);color:var(--red);-webkit-text-stroke:.12em var(--cr);paint-order:stroke fill;opacity:0}
+.tdr{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .8em;font-size:calc(max(.7,var(--z))*1.05em)}.tdr.llena{font-size:calc(max(.62,var(--z))*.9em)}.tdr .cara{height:2em}
+.tiembla .tdo:not(.cae){animation:tdtiembla .16s steps(2) infinite}@keyframes tdtiembla{0%{transform:translateX(-2px)}100%{transform:translate(2px,1px)}}
+.cae .tdp{background:none;border-block-color:transparent}.cae .tdp i{height:1.9em;border:3px solid var(--ink);animation:tdhoja .3s steps(4) both;transform-origin:0 0;width:.7em}.cae .tdp i+i{justify-self:end}
+@keyframes tdhoja{from{transform:scaleY(.2)}}
+.cae .tdm{animation:tdcae .6s .1s steps(8) forwards}@keyframes tdcae{to{transform:translateY(9em) rotate(6deg);opacity:0}}
+.cae>b{background:#d9c79c;color:var(--mut);text-decoration:line-through}.cae em{animation:tdsale .35s .55s steps(4) forwards}@keyframes tdsale{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.cae.ya .tdm{animation:none;opacity:0}.cae.ya em{animation:none;opacity:1}.cae.ya .tdp i{animation:none}
+/* móvil */
+.mov .tdh h2{font:800 19px/1.2 var(--txt);color:var(--ink);overflow-wrap:normal;-webkit-text-stroke:0;text-shadow:none}
+.tdl{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.15}.tdl .tdg{width:34px;height:34px}.tdl b{flex:none;font:400 34px/1 var(--tit);color:var(--red)}.tdl.cero b{color:var(--grn)}
+.tdx{display:grid;gap:7px}.tdx>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:4px 7px 6px;background:var(--card);border:3px solid var(--ink);border-radius:16px}.tdx .con{background:var(--yel)}
+.tdx b{font:400 20px/1.1 var(--tit);overflow-wrap:anywhere}.tdx output{font:400 26px/1 var(--tit)}.tdx p{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .8fr .9fr 1.5fr;gap:6px}
+.tdx button{min-height:44px;padding:0 2px;font:800 16px/1 var(--txt);white-space:nowrap;color:var(--ink);background:var(--cr);border:3px solid var(--ink);border-radius:12px;touch-action:manipulation}.tdx button:active{transform:translateY(2px)}.tdx button:disabled{opacity:.45}
+.mov .tdf{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px}.tdf .btn{flex:1 1 0;min-width:0}.tdf .fallo{flex:1 0 100%;background:var(--bg);margin:0;padding:4px 8px;border-radius:10px}.mov .tdf .btn{padding-inline:.3em;font-size:19px;line-height:1.05}
+.tdy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left}
+@media (prefers-reduced-motion:reduce){.tiembla .tdo,.cae .tdp i{animation:none!important}.cae .tdm{animation:none;opacity:0}.cae em{animation:none;opacity:1}}
