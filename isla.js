@@ -254,7 +254,7 @@ const Isla=(()=>{
   const k=G.codigo+s.n+s.cas.join(''),max=Math.max(...s.f.map(f=>f.pos));
   if(vis.k!==k){vis={k,z:new Set(),p:{},b:0,t:''};for(let i=0;i<=max;i++)if(!s.f.some(f=>f.pos===i&&i))vis.z.add(zonaDe(i,s.n).k);vis.z.add(zonaDe(0,s.n).k);s.f.forEach(f=>vis.p[f.id]=f.pos)}
   const x=s.f.find(f=>f.pos===(vis.p[f.id]??f.pos)+1);s.f.forEach(f=>vis.p[f.id]=f.pos);if(!x||s.paso==='cima')return 0;
-  const z=zonaDe(x.pos,s.n);if(x.pos%deN(s.n)===0){const larga=!vis.b;vis.b=1;vis.z.add(z.k);return IslaFx.barco(xq(x.id),viaje(s.n)[islaDe(x.pos,s.n)].n,larga,salta1)?larga?3000:1000:0}
+  const z=zonaDe(x.pos,s.n);if(x.pos%deN(s.n)===0){const larga=!vis.b;vis.b=1;vis.z.add(z.k);return IslaFx.barco(xq(x.id),viaje(s.n)[islaDe(x.pos,s.n)].n,larga,salta1,viaje(s.n)[islaDe(x.pos,s.n)].id)?larga?3000:1000:0}
   if(vis.z.has(z.k)||!z.z)return 0;vis.z.add(z.k);return IslaFx.zona(z.z.nombre,z.z.det,salta1)?1500:0}
  /* la cámara se acerca a quien se mueve y vuelve */
  const mapaR=()=>{const r=document.querySelector('.ismar').getBoundingClientRect();return{r,k:Math.max(r.width/W,r.height/H)}};
@@ -368,7 +368,7 @@ const Isla=(()=>{
  function pinta(){
   if(!aqui())return;const s=G.isla,clave=G.codigo+s.n+s.cas.join();let m=document.querySelector('.isla');const nueva=!m||m.k!==clave;document.body.dataset.fase='isla';
   if(nueva){$('app').innerHTML=`<section class="hoja isla nueva"><div class="ismar"><div class="iscen"></div><div id="isvia"></div><div id="iscar"></div></div><aside id="islad"></aside></section>`;m=document.querySelector('.isla');m.k=clave;pintar.antes='isla'+G.k;Corto.iris()}
-  const v=mira(s);if(v!==VE||nueva){const c=document.querySelector('.iscen'),primera=nueva||VE<0;VE=v;c.innerHTML=tablero(s,v);c.classList.toggle('cruza',!primera);if(!primera){c.style.animation='none';void c.offsetWidth;c.style.animation=''}/* la siguiente isla, sin prisa */const g=viaje(s.n)[v+1];if(g)setTimeout(()=>{new Image().src=`img/corto/isla-${g.id}.webp`},4000)}
+  const v=mira(s);if(v!==VE||nueva){const c=document.querySelector('.iscen'),primera=nueva||VE<0;VE=v;c.innerHTML=tablero(s,v);c.classList.toggle('cruza',!primera);if(!primera){c.style.animation='none';void c.offsetWidth;c.style.animation=''}/* la siguiente isla, sin prisa */const g=viaje(s.n)[v+1];if(nueva)setTimeout(()=>IslaFx.prepara(viaje(s.n).map(x=>x.id)),2500);if(g)setTimeout(()=>{new Image().src=`img/corto/isla-${g.id}.webp`},4000)}
   programa();coloca();camara();pone('islad',lado());pone('isvia',ruta(s));
   const cambia=pone('iscar',cartel(),s.paso+s.num+JSON.stringify(s.resp)+JSON.stringify(s.duo||0));$('iscar').className=s.paso;if(cambia&&s.paso==='rueda')rueda();
   fichas();pasarPinta();pintarRed();adm()}
