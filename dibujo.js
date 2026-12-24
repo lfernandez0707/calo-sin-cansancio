@@ -112,7 +112,7 @@ const Dibujo=(()=>{
  /* al guardar el móvil a media línea, el trazo no se queda colgado */
  document.addEventListener('visibilitychange',()=>{if(document.hidden)acaba()});
 
- JUEGOS.push({id:'dibujo',min:3,seg:60,name:'El retrato robot',wl:['El retrato','robot'],color:'#2b5fa8',pasos:['Sale una consigna sobre alguien de la partida. Dibujadla con el dedo en el móvil.','La tele enseña los dibujos sin decir de quién son. Votad vuestro favorito: el propio no vale.','Cuantos más rivales superes en votos, más turrones: hasta 5. Sin votos no se cobra.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.']});
+ JUEGOS.push({id:'dibujo',min:3,seg:75,name:'El retrato robot',wl:['El retrato','robot'],color:'#2b5fa8',pasos:['Sale una consigna sobre alguien de la partida. Dibujadla con el dedo en el móvil.','La tele enseña los dibujos sin decir de quién son. Votad vuestro favorito: el propio no vale.','Cuantos más rivales superes en votos, más turrones: hasta 5. Sin votos no se cobra.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.']});
  CON_SUSPENSE.push('dibujo');
  DIB.dibujo=()=>dibu(`<path d="M62 150 40 190M138 150l22 40M100 150v34" stroke-width="9"/><path d="M30 22h140v132H30Z" fill="#d3a03c"/><path d="M42 34h116v108H42Z" fill="#fffaf0"/><circle cx="96" cy="88" r="38" fill="#f2b896"/><path d="M58 78q8-36 40-34t36 34q-16-18-36-14T58 78Z" fill="#c8281c"/><g fill="#221c15" stroke="none"><circle cx="84" cy="86" r="5"/><circle cx="110" cy="86" r="5"/></g><path d="M80 104q16 14 32 0"/><path d="m118 128 48-60 16 13-48 60-20 8Z" fill="#2b6fb8"/><path d="m118 128 16 13-20 8Z" fill="#f3ead2"/>`);
  return{MAX,lee,svg,simple,aprieta,escribe,clave,plantea,recibe,cierra,teleDibuja,galeria,teleVota,movil,monta,IDEAS};

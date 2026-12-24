@@ -1,6 +1,12 @@
 /* El cuñado sabelotodo: piezas comunes (dibujos, mapa, sonido) */
 const S={muted:false};
 const $=id=>document.getElementById(id);
+/* iPhone con iOS 15.0-15.3 y navegadores viejos: no tienen <dialog>. Este apaño abre, cierra y avisa igual */
+if(!('showModal' in document.createElement('dialog'))){
+ const P=window.HTMLUnknownElement.prototype;Object.defineProperty(P,'open',{configurable:true,get(){return this.hasAttribute('open')}});
+ P.show=P.showModal=function(){this.setAttribute('open','');this.setAttribute('role','dialog');this.setAttribute('aria-modal','true')};
+ P.close=function(){if(!this.open)return;this.removeAttribute('open');const e=new Event('close');this.dispatchEvent(e);if(typeof this.onclose==='function')this.onclose(e)};
+ const e=document.createElement('style');e.textContent='dialog{display:block;position:fixed;z-index:9999;top:50%;left:50%;transform:translate(-50%,-50%);max-height:94vh;overflow:auto;box-shadow:0 0 0 200vmax #1a120bcc}dialog:not([open]){display:none!important}';document.head.prepend(e)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('es-ES');
 let toastT;
@@ -57,7 +63,7 @@ function cara(k){
   `<g fill="#6b4a1d" stroke="${TINTA}" stroke-width="3.500"><path d="M-42-14q-16 8-12 24-10 10 0 22-6 12 4 20l12-4q4-10-2-18 8-10 0-20 6-10 6-20Z"/><path d="M42-14q16 8 12 24 10 10 0 22 6 12-4 20l-12-4q-4-10 2-18-8-10 0-20-6-10-6-20Z"/></g><path d="M-54 50h16M38 50h16" stroke="#a8261c" stroke-width="7"/><path d="M-40-26Q-20-8 0-28 20-8 40-26V-40H-40Z" fill="#6b4a1d" stroke="${TINTA}" stroke-width="3"/><path d="M-46-36C-48-96 48-96 46-36Z" fill="#a8261c" stroke="${TINTA}" stroke-width="3.500"/><path d="M-40-58l10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9" fill="none" stroke="${PAPEL}" stroke-width="4"/><rect x="-52" y="-46" width="104" height="18" rx="8" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3.500"/><path d="M-36-45v16M-22-45v16M-8-45v16M8-45v16M22-45v16M36-45v16" stroke="${TINTA}" stroke-width="2"/><circle cx="0" cy="-88" r="15" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3.500"/><g fill="${TINTA}"><ellipse cx="-17" cy="0" rx="5.500" ry="7.500"/><ellipse cx="17" cy="0" rx="5.500" ry="7.500"/></g><g fill="${PAPEL}"><circle cx="-15" cy="-3" r="2"/><circle cx="19" cy="-3" r="2"/></g><path d="M-4 12q5 4 9-1" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/><g fill="${TINTA}"><circle cx="-27" cy="13" r="1.600"/><circle cx="-21" cy="16" r="1.600"/><circle cx="-29" cy="19" r="1.600"/><circle cx="27" cy="13" r="1.600"/><circle cx="21" cy="16" r="1.600"/><circle cx="29" cy="19" r="1.600"/></g><path d="M-20 25q20 7 40 0-4 21-20 21t-20-21Z" fill="${TINTA}"/><path d="M-16 27q16 5 32 0l-2 7h-28Z" fill="${PAPEL}"/><path d="M1 28h8v7H1Z" fill="${TINTA}"/><path d="M-34 62q34 24 68 0l8 16q-42 26-84 0Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3"/><path d="M14 84l24-4 8 44-26 6Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3"/><path d="M-20 74v12M0 78v12M34 92l-16 3M37 106l-15 3" stroke="#a8261c" stroke-width="5"/>`][k];
  return base+ex}
 /* la familia, del @1 al @16: el único sitio donde van los nombres. Si en este navegador se han corregido a mano o con el enlace, mandan esos */
-const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Ailén','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arancha','Alfonso hijo'];
+const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arantxa','Alfonso'];
 function leeFamilia(){let o=null;try{o=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}return o&&typeof o==='object'&&o.fijo?o:Object.assign({fijo:1},...NOMBRES.map((n,i)=>({['@'+(i+1)]:n})))}
 /* quien entra sin elegir retrato (un invitado): silueta de su color, nunca otro personaje */
 const silueta=c=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><path d="M-80 132C-80 84-44 70-16 66L16 66C44 70 80 84 80 132Z" fill="${c||'#574a37'}" stroke="#221c15" stroke-width="4"/><path d="M-46-20C-48 32-26 62 0 62S48 32 46-20C44-74-44-74-46-20Z" fill="#f3ead2" stroke="#221c15" stroke-width="4"/><text y="22" text-anchor="middle" font-family="Chango,sans-serif" font-size="62" fill="#221c15">?</text></svg>`;
