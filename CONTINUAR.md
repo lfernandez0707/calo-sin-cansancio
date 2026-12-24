@@ -20,6 +20,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `tele.js` la tele y las fases · `movil.js` el móvil · `red.js` la conexión (MQTT cifrado con el código de sala) · `reglas.js` los puntos · `comun.js` lo compartido · `inicio.js` la portada.
 - `pasar.js`: el botón de pasar de la tele (siguiente, saltar ronda, saltar juego) y el mando que se designa en «Jugadores». Vale para cualquier juego que use las fases de siempre y `cerrar()`.
 - `dibujo.js` y `dibujo.css`: «El retrato robot» entero (lienzo, galería, votos y consignas); la tele y el móvil solo lo llaman en unas líneas. Los dibujos se quedan en la tele (`G.dib`) y nunca van en `G.d`, que se manda cada tres segundos.
+- `juegos.js`: el apartado «Juegos» de la sala, donde se marca qué entra en la ruleta. Sale de `JUEGOS`; un juego nuevo aparece solo y en su `push` puede llevar `grupo` (`movil` o `persona`), `que` (una línea) y `tono` (`rapido`, `risa`, `mueve`, para las mezclas). Las páginas propias se apuntan en `APARTE`. Se recuerda lo desmarcado, en `calo-juegos`.
 - `clave.html`, `clave.js` y `clave.css`: «El soplo», palabras por equipos, en su propia página y con su propia sala. `amigo.html`, `amigo.js` y `amigo.css`: ruleta del amigo invisible. Se abren desde la portada y llevan su propio `?v=`: al cambiarlas hay que subirlo también ahí.
 - `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.

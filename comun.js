@@ -129,13 +129,18 @@ function escena(){
  <g transform="translate(92 232) scale(1.120)">${cara(0)}</g><g transform="translate(546 232) scale(1.120)">${cara(1)}</g>
  <path d="M0 352Q320 300 640 352V440H0Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="4"/><path d="M0 392Q320 340 640 392V440H0Z" fill="url(#ht)" opacity=".22"/>
  <g transform="translate(320 330)"><ellipse cx="6" cy="112" rx="120" ry="14" fill="${TINTA}" opacity=".4"/><circle r="128" fill="${TINTA}"/><g class="gira">${sec}</g><circle r="118" fill="none" stroke="${PAPEL}" stroke-width="2"/><circle r="26" fill="${PAPEL}" stroke="${TINTA}" stroke-width="4"/><circle r="9" fill="${TINTA}"/><path d="M-13-140h26l-13 34Z" fill="#a8261c" stroke="${TINTA}" stroke-width="3.500"/></g></svg>`}
+/* con muchas casillas el nombre va pegado al borde, en una línea o en dos: la forma que permita la letra más grande sin salirse del sector */
+function radio(g,mid,a){
+ const X=90,cabe=(l,f)=>{const w=Math.max(...l.map(x=>x.length))*f*.84,r=X-w;return r>36&&2*r*Math.tan(a*Math.PI/360)>=l.length*f*1.12},
+  mayor=l=>{for(let f=8.6;f>2;f-=.1)if(cabe(l,f))return f;return 2},una=[g.wl.join(' ')],f1=mayor(una),f2=mayor(g.wl),l=f1>=f2?una:g.wl,f=Math.max(f1,f2);
+ return `<g transform="rotate(${mid})"><text text-anchor="end" font-family="Chango,Bowlby One,Georgia,serif" stroke="#1b120c" stroke-width="${(f*.2).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" font-size="${f.toFixed(1)}" fill="#fff6dc">${l.map((w,j)=>`<tspan x="${X}" y="${((j-(l.length-1)/2)*f*1.05+f*.36).toFixed(2)}">${esc(w)}</tspan>`).join('')}</text></g>`}
 function wheelSVG(list){
  const n=list.length,a=360/n,R=94;let p='';
  list.forEach((g,i)=>{
   const a0=(i*a-90)*Math.PI/180,a1=((i+1)*a-90)*Math.PI/180;
   const d=n===1?`M0 ${-R} A${R} ${R} 0 1 1 -0.01 ${-R}Z`:`M0 0 L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)} A${R} ${R} 0 ${a>180?1:0} 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z`;
   p+=`<path d="${d}" fill="${g.color}" stroke="#1b120c" stroke-width="2.4" stroke-linejoin="round"/>`;
-  const mid=(i+.5)*a-90,l=Math.max(...g.wl.map(w=>w.length));
+  const mid=(i+.5)*a-90,l=Math.max(...g.wl.map(w=>w.length));if(n>7){p+=radio(g,mid,a);return}
   p+=`<g transform="rotate(${mid})"><text text-anchor="middle" font-family="Chango,Bowlby One,Georgia,serif" stroke="#1b120c" stroke-width="1.7" paint-order="stroke" stroke-linejoin="round" font-size="${Math.min(8.6,66/l).toFixed(1)}" fill="#fff6dc">${g.wl.map((w,j)=>`<tspan x="63" dy="${j===0?(g.wl.length>1?-1.5:3):9.5}">${esc(w)}</tspan>`).join('')}</text></g>`;
  });
  let clav='';for(let i=0;i<30;i++){const t=i/30*Math.PI*2;clav+=`<circle cx="${(98.5*Math.cos(t)).toFixed(2)}" cy="${(98.5*Math.sin(t)).toFixed(2)}" class="lz ${i%2?'o':''}" r="1.7" fill="${i%2?'#d3a03c':'#f3ead2'}"/>`}

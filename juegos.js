@@ -1,0 +1,39 @@
+/* ================= JUEGOS: el apartado de la sala para elegir qué entra en la ruleta =================
+   Sale de JUEGOS: un juego nuevo aparece solo. En su JUEGOS.push puede llevar estos campos, todos opcionales:
+   grupo:'movil' o 'persona' · que:'una línea de qué va' · tono:['rapido','risa','mueve'], para las mezclas.
+   Los que tienen página propia se apuntan en APARTE. La elección se recuerda en este navegador (calo-juegos). */
+const Juegos=(()=>{
+ const FICHA={time:{que:'Dónde y en qué año se hizo la foto',tono:['rapido']},cerca:{que:'Una cifra difícil: gana quien más se acerque',tono:['rapido']},
+  amigo:{que:'Uno contesta sobre sí mismo y los demás lo adivinan',tono:['risa']},reto:{que:'Cinco cosas de una categoría, a contrarreloj',tono:['rapido']},
+  bicho:{que:'Todos saben la palabra menos uno: descubridlo',tono:['risa']},quien:{que:'Votad a quién de la familia le pega más',tono:['rapido','risa']},
+  dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']}};
+ const GRUPOS=[['movil','Con el móvil'],['persona','En persona']];
+ const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más']];
+ const GUARDA='calo-juegos',CUANTOS=5;
+ const que=j=>j.que||(FICHA[j.id]||{}).que||(j.pasos||[''])[0],tono=j=>j.tono||(FICHA[j.id]||{}).tono||[],grupo=j=>GRUPOS.some(g=>g[0]===j.grupo)?j.grupo:'movil';
+ /* se guarda lo que se quitó, no lo que se eligió: así un juego nuevo entra solo */
+ function recordados(){let q=[];try{q=JSON.parse(localStorage.getItem(GUARDA))}catch(e){}if(!Array.isArray(q))q=[];return JUEGOS.map(j=>j.id).filter(i=>!q.includes(i))}
+ const recuerda=()=>{try{localStorage.setItem(GUARDA,JSON.stringify(JUEGOS.map(j=>j.id).filter(i=>!G.cfg.juegos.includes(i))))}catch(e){}};
+ /* por qué no se puede jugar ahora; con la sala aún vacía no se apaga nada */
+ const motivo=j=>{const n=lista().length,m=minDe(j);return n>1&&n<m?`Hacen falta ${m} ${gentes()} y sois ${n}`:''};
+ const puede=j=>!motivo(j),marcado=j=>G.cfg.juegos.includes(j.id),baraja=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+ const conTono=t=>JUEGOS.filter(j=>puede(j)&&(tono(j).includes(t)||t==='mueve'&&grupo(j)==='persona'));
+ /* variada: antes de repetir grupo y tono, uno de cada */
+ function sorpresa(){const l=baraja(JUEGOS.filter(puede)),sale=[],vistos=new Set();
+  for(const j of l){const k=grupo(j)+(tono(j)[0]||'');if(!vistos.has(k)&&sale.length<CUANTOS){vistos.add(k);sale.push(j)}}
+  for(const j of l)if(sale.length<CUANTOS&&!sale.includes(j))sale.push(j);return sale}
+ const MEZCLAS={todos:()=>JUEGOS,ninguno:()=>[],sorpresa,rapida:()=>conTono('rapido'),risa:()=>conTono('risa'),
+  mueve:()=>{const l=conTono('mueve');return l.length?[...l,...baraja(conTono('risa').filter(j=>!l.includes(j))).slice(0,Math.max(0,4-l.length))]:[]}};
+ function mezcla(k){if(!MEZCLAS[k])return;const l=MEZCLAS[k]();if(!l.length&&k!=='ninguno')return;G.cfg.juegos=l.map(j=>j.id);if(k==='rapida')G.cfg.dur='corta';recuerda()}
+ function cambia(id){const c=G.cfg;c.juegos=c.juegos.includes(id)?c.juegos.filter(j=>j!==id):[...c.juegos,id];recuerda()}
+ const boton=(k,t,no)=>`<button class="btn sm ghost" data-aj="mezcla:${k}" ${no?`disabled title="${no}"`:''}>${t}</button>`;
+ const tarjeta=j=>{const si=marcado(j),no=motivo(j),m=minDe(j);return `<button data-aj="juego:${j.id}" class="${si&&!no?'on':''} ${no?'no':''}" role="checkbox" aria-checked="${si}" ${no?'disabled':''}><i class="ck" aria-hidden="true">${si?'✓':''}</i>${DIB[j.id]?DIB[j.id]():''}<b>${esc(j.name)}</b><span>${esc(que(j))}</span><small>${no||`Desde ${m} ${gentes(m)}`}</small></button>`};
+ function panel(){
+  const l=JUEGOS.filter(j=>marcado(j)&&puede(j)),t=Math.min(l.length,DURACION[G.cfg.dur].j),puedo=G.fase==='sala'&&!!textoSeguir()&&l.length;
+  return `<h2>Juegos</h2><p>Marcad los que entran en la ruleta.</p><div class="mzs">${boton('todos','Todos')}${boton('ninguno','Ninguno')}${boton('sorpresa','Sorpresa')}<span>Mezclas:</span>${boton('rapida','Rápida')}${boton('risa','Para reírse')}${boton('mueve','Con movimiento',conTono('mueve').length?'':'Todavía no hay juegos de moverse para vosotros')}</div>
+  ${GRUPOS.map(([g,n])=>{const x=JUEGOS.filter(j=>grupo(j)===g);return x.length?`<h3>${n}</h3><div class="jgs">${x.map(tarjeta).join('')}</div>`:''}).join('')}
+  <h3>Toda la noche y aparte</h3><div class="jgs aparte">${APARTE.map(([u,n,q,m])=>`<a href="${u}"><b>${n}</b><span>${q}</span><small>${m} · Se abre en su página</small></a>`).join('')}</div>
+  <div class="dosc"><div><h3>Tiempo para responder</h3>${opciones('ritmo',Object.entries(RITMO).map(([i,o])=>[i,o.t]),G.cfg.ritmo)}</div><div><h3>Duración</h3>${deDur()}</div></div>
+  <div class="row fijo"><span class="note" role="status">${l.length?`${l.length===1?'1 juego':l.length+' juegos'} en la ruleta${t<l.length?`; se juegan ${t}`:''}. ${resumen()}.`:'Marcad al menos un juego.'}</span><button class="btn ghost" data-h="fin">Volver</button>${G.fase==='sala'?`<button class="btn red" data-h="arranca" ${puedo?'':'disabled'}>¡A la ruleta!</button>`:''}</div>`}
+ return{panel,mezcla,cambia,recordados,recuerda,motivo,GRUPOS,APARTE}
+})();
