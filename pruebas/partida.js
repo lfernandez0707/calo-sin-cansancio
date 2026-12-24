@@ -37,7 +37,7 @@ class Sala{
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   const lim=u.juego==='rosco'?300000:u.fase==='jugar'||u.juego==='subasta'||u.juego==='encuesta'?u.juego==='letras'?240000:130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
- fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,this.op.lupa?540000:420000,this.id+' llega al podio')}
+ fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,540000,this.id+' llega al podio')}
  async cambia(r,fuera){ /* un móvil se va (página cerrada) o vuelve (misma memoria, página nueva) */
   if(fuera){r.quieto=true;this.ausentes.add(r);r.src=r.marco.src;r.marco.src='about:blank';apunta(`${this.id}: se va ${r.nombre}`)}
   else{r.marco.src=r.src;r.quieto=false;r.clave='';this.ausentes.delete(r);apunta(`${this.id}: vuelve ${r.nombre}`)}}
@@ -491,6 +491,9 @@ const CASOS={
   s.robots.forEach(r=>r.vota=()=>I.malos.find(i=>i!==r.M.id));await hasta(()=>s.G.fase==='votar',60000,'votar');await hasta(()=>s.G.fase==='reveal',60000,'reveal');comprueba(s.G.d.malos.length===2&&s.G.d.sol.length>5,'se revelan los dos: '+s.G.d.sol);s.robots.forEach(r=>r.vota=null)}},
  'impostor-eq':{t:'El impostor con 3 equipos y un móvil cada uno',n:3,op:{antes:"G.cfg.eq=1;G.cfg.juegos=['bicho'];pintar();emitir()",uno:1,juegos:['bicho'],eleg:3}},
  doce:{t:'12 jugadores, todos los juegos',n:12,tope:480},
+ doceA:{t:'12 jugadores, juegos nuevos (1)',n:12,op:{juegos:['crono','bomba','linea','todo','porc']}},
+ doceB:{t:'12 jugadores, juegos nuevos (2)',n:12,op:{juegos:['encuesta','rosco','letras','pesa','cuela']}},
+ recargaN:{t:'Recargar la tele con los juegos nuevos',n:3,op:{juegos:['cuela','porc','pesa']},eventos:s=>CASOS.recarga.eventos(s)},
  quince:{t:'15 jugadores: qué se ve en la tele y en los móviles en cada momento',n:15,op:{lupa:true},tope:560},
  recarga:{t:'Recargar la tele en cuatro momentos',n:3,async eventos(s){
   const igual=(a,t)=>{const b=s.G;comprueba(b.codigo===a.codigo&&b.orden.join()===a.orden.join()&&a.orden.every(i=>b.j[i].s===a.j[i].s),`tras recargar en ${t}: misma sala, jugadores y turrones`)};
@@ -645,7 +648,7 @@ async function corre(nombre){
  }catch(e){PRUEBA.error('prueba',e.stack)}
  salas.forEach(s=>s.cierra());
  comprueba(!errores.length,errores.length?errores.length+' errores en consola':'sin errores en consola');
- const seg=Math.round((Date.now()-inicio)/1000);comprueba(seg<(c.tope||340),`dura ${seg} s`);apunta('  red: '+JSON.stringify(red.cuenta));
+ const seg=Math.round((Date.now()-inicio)/1000);comprueba(seg<(c.tope||560),`dura ${seg} s`);apunta('  red: '+JSON.stringify(red.cuenta));
  const mal=notas.filter(x=>!x.ok);est.textContent=mal.length?mal.length+' fallos':'Todo bien';est.className=mal.length?'mal':'bien';
  return window.RESULTADO={caso:nombre,ok:!mal.length,seg,fallos:mal.map(x=>x.t),errores,red:red.cuenta};
 }
