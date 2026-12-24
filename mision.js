@@ -169,7 +169,7 @@ function ficha(p){const g=est.gente[p],d=$('seguro');if(!g)return;
  $('segno').onclick=()=>d.close();pon('suelta',()=>{g.lib=1;apunta();ficha(p);refresca()});$('quita').onclick=()=>{delete est.gente[p];d.close();apunta();refresca()};if(!d.open)d.showModal()}
 /* lo que cambia solo, sin repintar la pantalla ni mover el foco */
 function refresca(){const d=$('dentro'),a=agentes();if(!d)return;
- $('red').textContent=!(red&&red.vivo())?'Conectando…':a.length?`${a.length} con misión. ${a.filter(presente).length} con el móvil en línea ahora.`:'Esperando al primer agente…';$('recuento').disabled=!a.length;
+ $('red').textContent=!(red&&red.vivo())?'Conectando…':a.length?`${a.length} con misión. ${a.filter(presente).length} con el móvil en línea ahora.`:'Esperando al primer agente…';$('recuento').disabled=$('nuevo').disabled=!a.length;
  const h=vivos().map(p=>{const g=est.gente[p];return `<li>${g?`<button data-p="${p}" class="con${presente(p)?' on':''}">`:'<div>'}${busto(p)}<span>${esc(nombre(p))}</span>${g?`<small>${g.lib?'cambia de móvil':'con misión'}</small></button>`:'</div>'}</li>`}).join('');if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h}}
 
 /* ---- la revelación, una a una ---- */
@@ -284,9 +284,9 @@ function pintaM(){if(viendo)return;let h;
   else if(f==='fin'&&E.pt){const s=E.pt[yo.p]||0,n=1+Object.values(E.pt).filter(x=>x>s).length;c=`<h2>${!s?'Sin turrones':n===1?'¡Entre los mejores agentes!':`Puesto ${n}`}</h2><div class="solo">${busto(yo.p)}</div><p class="q2">${s?`Te llevas ${turrones(s)}.`:'El año que viene, más disimulo.'}</p>`}
   else if(v)c=`<h2>${v.r==='si'?'¡Misión cumplida!':v.r==='pi'?'¡Te pillaron!':'Esta no ha colado'}</h2><p class="q2">${v.r==='si'?`${VALE} turrones para ti.`:v.r==='pi'?`${VALE} turrones para ${nom(v.por)}.`:'Sin turrones.'}</p><p class="tuyam">${esc(mia())}</p>`;
   else if(f==='reve'&&E.x===yo.p&&yo.est)c=`<h2>¡Te toca!</h2><p class="q2">${yo.est==='si'?'Cuenta a la familia cómo lo has hecho.':'Cuenta cómo te han pillado.'}</p>${secreto()}<button class="btn ghost" data-corr="1">Corregir</button>`;
-  else if(yo.est)c=`<h2>${yo.est==='si'?'¡Cumplida!':'Te ha pillado '+nom(yo.por)}</h2><p>${yo.est==='si'?`Disimula hasta el recuento: allí la familia decide si vale tus ${VALE} turrones.`:'No digas nada más: se cuenta en el recuento.'}</p>${secreto()}<button class="btn ghost" data-corr="1">Me he equivocado: corregir</button>`;
+  else if(yo.est)c=`<h2>${yo.est==='si'?'¡Cumplida!':'Te ha pillado '+nom(yo.por)}</h2><p>${yo.est==='si'?`Disimula hasta el recuento: allí la familia decide si te llevas los ${VALE} turrones.`:'No digas nada más: se cuenta en el recuento.'}</p>${secreto()}<button class="btn ghost" data-corr="1">Me he equivocado: corregir</button>`;
   else c=`${f==='reve'?'<h2>Ya es el recuento</h2><p>¿Cómo ha ido tu misión?</p>':'<h2>Tu misión secreta</h2>'}${secreto()}<div class="par"><button class="btn red" data-si="1">¡Cumplida!</button><button class="btn" data-pilla="1">Me han pillado</button></div>${yo.cam?'':'<button class="btn sm ghost" data-cambia="1">Cambiar de misión (una vez)</button>'}<details><summary>Cómo se juega</summary><p>Cumple la misión durante la cena sin que se note: ${VALE} turrones. Si alguien dice en voz alta cuál es, toca «Me han pillado» y se los lleva. ¿Sospechas de alguien? Díselo.</p></details>`;
-  h=`<section class="hoja mov"><header class="mc">${busto(yo.p)}<b>${nom(yo.p)}</b></header>${c}<p class="note guardada">${f==='cena'?'Guardada en este móvil: puedes bloquearlo y jugar a otra cosa. Vuelve aquí a los postres.':llego?'La tele ya lo sabe.':'Avisando a la tele…'}</p></section>`}
+  h=`<section class="hoja mov"><header class="mc">${busto(yo.p)}<b>${nom(yo.p)}</b></header>${c}<p class="note guardada">${f==='fin'||v?'':f==='cena'?'Guardada en este móvil: puedes bloquearlo y jugar a otra cosa. Vuelve aquí a los postres.':llego?'La tele ya lo sabe.':'Avisando a la tele…'}</p></section>`}
  const a=$('app');if(a.dataset.h!==h){const ab=a.querySelector('details[open]');a.dataset.h=h;a.innerHTML=h;if(ab&&a.querySelector('details'))a.querySelector('details').open=true}}
 
 /* ================= QUÉ ABRIR ================= */
