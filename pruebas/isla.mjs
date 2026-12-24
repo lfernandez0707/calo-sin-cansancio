@@ -3,7 +3,7 @@
    node pruebas/isla.mjs efectos          el dado, los carteles de zona, el barco y la victoria: salen, se saltan tocando y no cambian la partida
    node pruebas/isla.mjs cruces [1-3] [0-3]  con «Probar», con «Cambiar por otra» y con varias personas en un móvil
    node pruebas/isla.mjs guia [carpeta]   «Cómo se juega», el botón «?» y la frase de cada casilla la primera vez
-   node pruebas/isla.mjs fotos <carpeta>  las pantallas de la tele a 1280×720 y las del móvil a 360×640, y si algo se sale */
+   node pruebas/isla.mjs fotos <carpeta> [1|2]  las pantallas de la tele a 1280×720 y las del móvil a 360×640, y si algo se sale */
 import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from 'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from 'url';
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8');
 const a=src.indexOf('async function navegador'),b=src.indexOf('const notas=[]'),que=process.argv[2]||'juego',dir=process.argv[3];
@@ -158,12 +158,13 @@ try{
    const a=document.getElementById('islad');if(a&&a.scrollHeight>a.clientHeight+2)l.push('no cabe el lado: '+a.scrollHeight+'>'+a.clientHeight);const q=document.querySelector('.isle');if(q&&q.scrollHeight>q.clientHeight+2)l.push('no cabe la leyenda: '+q.scrollHeight+'>'+q.clientHeight);if(document.documentElement.scrollWidth>innerWidth+1)l.push('se desplaza a lo ancho');return l})()`;
   const mv=await br.pagina();await mv.di('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:2,mobile:true});
   await mv.ve(s.url+'index.html?m=1#ABCD');await mv.hasta('typeof M!=="undefined"&&M&&redM');
-  const movil=async(quien,n)=>{const e=await pg.js(`emitir();JSON.stringify(window.dicho)`);await mv.js(`M.dentro=true;M.id='${quien}';M.mio=true;M.nuevo=false;(()=>{const e=${e};e.v=ultV+1;e.js.forEach(p=>{if(p.id===M.id)p.ses=M.ses});oirM(e)})();0`);await pausa(450);const l=await mv.js(FUERA);nota(!l.length,`móvil ${n}: ${l.length?l.join(' | '):'cabe'}`);await saca(mv,'movil-'+n)};
-  const tele=async(n,ms=900)=>{await pausa(ms);const l=await pg.js(`document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()});`+FUERA);nota(!l.length,`tele ${n}: ${l.length?l.join(' | '):'cabe'}`);await saca(pg,'tele-'+n)};
+  const mitad=+(process.argv[4]||0);let van=0;const salta=()=>{van++;return mitad===1&&van>17||mitad===2&&van<=17};/* 1 o 2: solo esa mitad de las capturas */
+  const movil=async(quien,n)=>{const no=salta()&&n!=='10-duelo';if(no)return;const e=await pg.js(`emitir();JSON.stringify(window.dicho)`);await mv.js(`M.dentro=true;M.id='${quien}';M.mio=true;M.nuevo=false;(()=>{const e=${e};e.v=ultV+1;e.js.forEach(p=>{if(p.id===M.id)p.ses=M.ses});oirM(e)})();0`);await pausa(450);const l=await mv.js(FUERA);nota(!l.length,`móvil ${n}: ${l.length?l.join(' | '):'cabe'}`);await saca(mv,'movil-'+n)};
+  const tele=async(n,ms=900)=>{if(salta()){await pausa(80);return}await pausa(ms);const l=await pg.js(`document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()});`+FUERA);nota(!l.length,`tele ${n}: ${l.length?l.join(' | '):'cabe'}`);await saca(pg,'tele-'+n)};
   const pre=`G.isla.f.forEach((f,i)=>f.pos=[17,26,9,31][i]);`,para=`Isla.prisa(.001);`;
   await pg.js(`mesa(16,4);pintar();0`);await tele('01-sala');
   await pg.js(para+`seguir();0`);await tele('02-mapa',1900);await movil('j1','02-mapa');
-  await pg.js(pre+`G.isla.r=4;lanza0=0;Isla.avanza();0`);await tele('03-cartel',2200);
+  await pg.js(pre+`G.isla.r=4;G.isla.guia=0;Isla.avanza();0`);await tele('03-cartel',2200);
   await pg.js(`G.d.pts={j0:7,j4:5,j1:3,j2:1};G.d.res=undefined;fase('tabla');0`);await tele('04-orden',2400);await movil('j0','04-orden');
   await pg.js(`Isla.avanza();0`);await tele('05-turno');await movil(await pg.js('G.isla.tir.id'),'05-tira');await movil(await pg.js('lista().find(p=>p.id!==G.isla.tir.id).id'),'05-espera');
   await pg.js(`Isla.avanza();G.isla.sale=[5,3];0`);await pausa(300);await pg.js(`Isla.prisa(.2);G.isla.num++;Isla.pinta();0`);await tele('06-dado',8000);

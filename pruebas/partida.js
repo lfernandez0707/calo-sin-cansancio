@@ -570,7 +570,7 @@ const CASOS={
   const t=Date.now();let mal=0;while(Date.now()-t<15000){if(!await hasta(alDia,6000))mal++;await pausa(500)}comprueba(!mal,'y no se descuelga ninguno en 15 s');
   red.servidor(1,true);apunta('vuelve el servidor 2')}},
  'caido-real':{t:'Un servidor real y otro caído',red:{red:'real',caidos:[0]},n:3,op:{juegos:['cerca','reto']}},
- isla:{t:'La isla del turrón con móviles: tres equipos, red mala, recarga de la tele y alguien que se va cuando le toca',red:{duplica:.3,perdida:.1,desorden:.1},n:6,op:{isla:1,irregular:true,antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
+ isla:{t:'La isla del turrón con móviles: tres equipos, red mala, recarga de la tele y alguien que se va cuando le toca',red:{duplica:.3,perdida:.1,desorden:.1},n:6,op:{isla:1,irregular:true,juegos:['cerca','reto','quien','precio','porc','linea','trola'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
   const en=(p,mas=()=>true)=>hasta(()=>s.G.fase==='isla'&&s.G.isla.paso===p&&mas(s.G.isla),120000,'paso '+p);
   await en('turno');const x=s.robots.find(r=>r.M.id===s.G.isla.tir.id);x.quieto=true;const n=s.G.isla.num;comprueba(await hasta(()=>x.q('[data-a=tira]'),6000),'a quien le toca le sale el dado en su móvil');comprueba(s.robots.filter(r=>r.q('[data-a=tira]')).length===1,'y a nadie más');
   if(s.G.isla.num===n){const e=s.G.j[x.M.id].e;await s.cambia(x,true);await hasta(()=>s.G.isla.num!==n,25000,'sigue sin quien tiraba');const t=s.G.isla.tir;apunta('  tira '+(t?s.G.j[t.id].n:'la tele'))}
