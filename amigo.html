@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta del amigo invisible</title>
+<meta name="description" content="Ruleta para decidir en qué orden escoge cada uno su regalo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5e1713">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 3l28-2 1 29-29 1z' fill='%231d4a35'/%3E%3Ctext x='16' y='25' font-size='25' font-family='Georgia' font-weight='bold' text-anchor='middle' fill='%23f9f1dc'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icono192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Chango&family=Oleo+Script+Swash+Caps:wght@700&family=Vollkorn:wght@600;800&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&family=Rye&family=Special+Elite&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link href="periodico.css" rel="stylesheet">
+<link href="sala.css" rel="stylesheet">
+<link href="navidad.css" rel="stylesheet">
+<link href="pulido.css" rel="stylesheet">
+<link href="corto.css" rel="stylesheet">
+<link href="amigo.css" rel="stylesheet">
+</head>
+<body class="amg">
+<!-- Los archivos van sin ?v= a propósito: así esta página no depende de cambiar el número al publicar -->
+<main id="app"></main>
+<div id="carta" role="dialog" aria-modal="true" aria-live="assertive" hidden></div>
+<dialog id="seguro"><h2>¿Empezar de nuevo?</h2><p>Todos vuelven a la ruleta y se borra el orden que ha salido.</p><form method="dialog" class="row"><button class="btn ghost" value="no" autofocus>Cancelar</button><button class="btn red" value="si">Empezar de nuevo</button></form></dialog>
+<canvas id="fx"></canvas>
+<div id="toast" role="status"></div>
+<script src="comun.js"></script>
+<script src="amigo.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Ruleta del amigo invisible. Se carga después de corto.css y solo se usa en amigo.html */
+.amg{--w:min(92vh,55vw);min-height:100vh;font-size:clamp(16px,min(1.5vw,2.6vh),34px)}
+.amg #app{min-height:100vh;overflow:clip;display:grid;align-items:center;padding:3vh 2vw}
+.amg h1{font-size:min(3.5vw,7vh);color:var(--red);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.045em .065em 0 var(--ink);line-height:1.12}
+.amg .btn{text-decoration:none;display:inline-grid;place-items:center}
+.mesa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4.5vw;align-items:center}
+.mesa .wheelbox{width:var(--w);margin:0}
+.mesa .wheel{transition:transform 5.6s cubic-bezier(.12,.72,.08,1)}
+/* el puntero de siempre, girado un cuarto de vuelta: apunta desde la derecha */
+.flecha{position:absolute;inset:0;z-index:2;transform:rotate(90deg);pointer-events:none}
+.flecha .pointer{width:9%;top:-4.5%;filter:drop-shadow(4px 0 0 #1b120c)}
+.nom{font-family:Chango,'Bowlby One',Georgia,serif;fill:#fff6dc;stroke:#1b120c;stroke-width:1.9px;paint-order:stroke;stroke-linejoin:round}
+.lado{padding:3vh 2.2vw}.amg .lado h1{font-size:min(2.85vw,5.8vh);white-space:nowrap}
+.cuantos{font-size:1.15em;font-weight:800;margin:.3em 0}
+#gira{font-size:min(3vw,5.4vh);width:100%;padding-block:.25em .32em}
+.lado ol{list-style:none;margin:.8vh 0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1vw}.lado .busto{height:1.95em}
+.amg ol li{display:flex;align-items:center;gap:.35em;font-weight:800;line-height:1.1;white-space:nowrap}
+.amg ol b{flex:none;display:grid;place-items:center;width:1.65em;height:1.65em;font:400 .8em var(--tit);color:var(--cr);background:var(--red);border:2px solid var(--ink);border-radius:50%}
+.amg ol li:nth-child(even) b{background:var(--teal)}
+.busto{flex:none;height:2.25em;width:auto;aspect-ratio:184/244;object-fit:contain;object-position:50% 100%}
+.lado ol li:last-child{color:var(--red)}
+.mandos{margin:1vh 0 0;gap:.3em .4em!important}.amg .mandos .btn{min-height:40px;padding-block:.2em .3em}.mandos .btn{font-family:var(--txt);font-weight:800;font-size:.82em;padding-inline:.8em}
+.final{width:min(1500px,100%);margin:auto;text-align:center}
+.final h1{font-size:min(6vw,11vh)}
+.final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.4vw;font-size:1.06em;text-align:left}
+.final .busto{height:3.7em}.final .row{justify-content:center}
+.escribe{width:min(1200px,100%);margin:auto}
+.lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr;gap:.7vh 2vw;margin:1.5vh 0}
+.lineas label{display:flex;align-items:center;gap:.6em}.lineas input{flex:1;font-weight:800;padding:.2em .6em;min-height:44px}
+.fallo:empty{display:none}
+/* el anuncio, a pantalla completa y por debajo del confeti */
+#carta{position:fixed;inset:0;z-index:48;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;background:#c8281c}
+#carta .rayos{position:absolute;inset:-60vmax;z-index:-1;background:repeating-conic-gradient(#f0b428 0 10deg,#e58f1f 0 20deg);animation:amg-gira 40s linear infinite}
+@keyframes amg-gira{to{transform:rotate(360deg)}}
+#carta .busto{height:38vh;filter:drop-shadow(0 6px 0 #1b120c88);transform-origin:50% 100%;animation:asiente 1s steps(5) infinite alternate}
+#carta .turno{margin:0;font:400 min(4.4vh,6vw)/1.1 var(--guion);color:var(--ink)}
+#carta h2{font-size:min(6.6vh,7vw);color:var(--cr);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;text-shadow:.05em .08em 0 var(--ink)}
+#carta strong{display:block;font-weight:400;font-size:min(19vh,calc(112vw/var(--l)),24vw);line-height:1.1;color:var(--red);-webkit-text-stroke:.09em var(--ink);white-space:nowrap;animation:golpe .7s steps(9) both}
+#seguro{border:5px solid var(--ink);border-radius:26px;background:var(--papel),var(--card);color:var(--ink);padding:1.4em;max-width:min(92vw,34em)}#seguro::backdrop{background:#1b120ccc}#seguro h2{font-size:1.7em}#seguro .row{margin-top:1em}
+@media (max-width:860px){.amg{--w:calc(100vw - 48px)}.amg #app{align-items:start;padding:16px 12px 30px}.mesa{grid-template-columns:minmax(0,1fr);gap:20px}.mesa .wheelbox{justify-self:start}
+ .amg h1,.final h1{font-size:8vw}.lado,.final,.escribe{padding:28px 24px}.amg .lado h1{font-size:6.5vw}.cuantos{font-size:1em}#gira{font-size:30px}.amg ol{font-size:16px!important;gap:6px 8px!important}.final ol{grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr}.busto{height:2em}.final .busto{height:2.6em}
+ .lineas{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr}#carta .busto{height:32vh}}
+@media (prefers-reduced-motion:reduce){.mesa .wheel{transition-duration:.8s}#carta .rayos,#carta .busto,#carta strong{animation:none}}
