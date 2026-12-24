@@ -31,7 +31,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 #pand{width:min(94vw,1080px);max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(17px,2.7vh,30px)}
 #pand::backdrop{background:#1a120bcc}#pand h2{font-size:1.9em}#pand h3{font-size:1.15em;margin:.7em 0 .35em}#pand p{margin:.5em 0}
 #pand ul{list-style:none;margin:.6em 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:0 1.2em}
-#pand li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto;gap:.5em;align-items:center;border-bottom:1px solid;padding:.25em 0}#pand li .cara{height:2.2em}#pand li b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}#pand li span{font-size:.85em;color:var(--mut)}
+#pand li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto auto;gap:.5em;align-items:center;border-bottom:1px solid;padding:.25em 0}#pand li .cara{height:2.2em}#pand li b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}#pand li span{font-size:.85em;color:var(--mut)}
 #pand .veto .cara{filter:grayscale(1);opacity:.6}#pand .row{justify-content:flex-end;margin-top:.8em}
 .jgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
 .jgs button{position:relative;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 .6em;align-items:center;text-align:left;background:var(--card);border:var(--bd);padding:.4em .6em;opacity:.6}.jgs .dib{grid-row:1/3;width:100%;max-height:3.4em}

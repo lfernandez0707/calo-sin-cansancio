@@ -162,3 +162,5 @@ body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost
 .enmovil .tin::placeholder{font:600 .82em var(--txt);opacity:.75}
 .enmovil .dm{margin-block:2vh 0}
 .podium.lleno h2{font-size:min(3.35vw,7vh);line-height:1.15}.podium.lleno .menc>div{padding:.1em .7em}.podium.lleno .menc span{font-size:.76em}
+/* panel de jugadores: entrar a media partida */
+.suma{display:flex;gap:16px;align-items:center;margin-bottom:.6em}.suma>div{flex:none;background:#fff;padding:8px;border:3px solid var(--ink);border-radius:12px}.suma img,.suma canvas{width:110px;height:110px;display:block}.suma canvas[style*=none]{display:none}.suma p{margin:0}
