@@ -1,0 +1,23 @@
+/* Busca y trae: quién busca, la mesa del juez y el móvil. Se carga antes de corto.css */
+/* tele */
+.buc .lema{margin:0}
+.bul{display:grid;grid-template-columns:repeat(var(--co),minmax(0,auto));justify-content:center;gap:.35em .5em;margin:.35em 0}
+.bul.c1{--co:4}.bul.c2{--co:4}.bul.c3{--co:4;font-size:.8em}.bul.c4{--co:5;font-size:.74em}
+.bul button{display:flex;align-items:center;gap:.35em;min-height:44px;padding:.1em .6em .1em .3em;font:inherit;text-align:left;color:var(--ink);background:var(--cr);border:4px solid var(--c);border-radius:16px;cursor:pointer}
+.bul .cara{height:2.5em;width:auto;flex:none}.bul b,.bum b{font:400 1.05em/1.05 var(--tit);overflow:hidden;text-overflow:ellipsis}.bul span{min-width:0;display:grid}.bul small{font:italic .72em/1.1 var(--txt)}
+.bul .ya{background:var(--yel);border-color:var(--ink);animation:golpe .45s steps(6)}.bul i,.bum i{font:400 1.2em/1 var(--tit);color:var(--red)}.bul .no{opacity:.6}.bul em{font-size:.8em}
+.bum{display:grid;grid-template-columns:repeat(var(--co),minmax(0,auto));justify-content:center;gap:.35em .6em;margin:.35em 0}.bum>div{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:.4em;padding:.12em .4em;background:var(--cr);border:4px solid var(--c);border-radius:16px;text-align:left}
+.bum .cara{height:2em;width:auto}.bum button{min-height:44px;font:800 .85em/1 var(--txt);color:var(--ink);background:#fffaf0;border:3px solid var(--ink);border-radius:999px;padding:.3em .7em;white-space:nowrap;cursor:pointer}
+.bum [data-b=ori][aria-pressed=true]{background:var(--yel)}.bum .no{opacity:.72}.bum .no b{text-decoration:line-through}.bum [data-b=vale][aria-pressed=false]{background:var(--red);color:#fff}
+.bum:has(>:nth-child(9)){font-size:.76em}.bum:has(>:nth-child(9)) .cara{display:none}
+/* móvil */
+.mov .btn.big.butengo{width:100%;min-height:min(26vh,190px);font-size:min(12vw,54px)!important;line-height:1.05;border-radius:36px!important;padding-inline:.2em}
+.mov .bup h2{font-size:23px;line-height:1.14;overflow-wrap:normal}
+.mov #mvcuerpo:has([data-m=bsit]) .dib{width:auto;height:min(26vh,230px)}.mov #mvcuerpo:has([data-m=bsit]) .mvpose{height:min(22vh,220px)}
+.busa{display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px}.busa .cara{height:76px;width:auto}.busa b{font:400 26px/1.1 var(--tit)}
+.busi{width:100%}.busi h3{margin:0 0 8px;font-size:20px;text-align:center}.busi>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.busi button,.buz button{min-height:48px;padding:4px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--cr);color:var(--ink);font:800 17px/1.1 var(--txt)}.busi button:disabled,.buz button:disabled{opacity:.5}
+.busi [aria-pressed=true],.buz [data-m=bori][aria-pressed=true]{background:var(--yel)}
+.buz{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:10px;border:4px solid var(--ink);border-radius:16px;background:var(--card)}.buz b{grid-column:1/-1;font:400 22px/1.1 var(--tit);overflow-wrap:anywhere}.buz small{font:italic 16px/1.1 var(--txt)}
+.buz [data-m=juez][aria-pressed=false]{background:var(--red);color:#fff}.buz.no b{text-decoration:line-through}
+@media (prefers-reduced-motion:reduce){.bul .ya{animation:none}}
