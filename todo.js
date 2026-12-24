@@ -43,7 +43,6 @@ const Todo=(()=>{
 1|¿Qué mar baña la costa de Asturias?|El Cantábrico|El Mediterráneo|El mar del Norte|El Adriático
 1|¿Quién talló a Pinocho?|Geppetto|Comefuego|Pepito Grillo|El zorro
 1|¿Qué paga quien encuentra el haba en el roscón, según la tradición?|El roscón|El chocolate|La cena de Reyes|Un décimo de lotería
-1|¿De qué colegio son los niños que cantan la Lotería de Navidad?|San Ildefonso|San Isidro|San Fernando|San Antón
 1|¿Qué mineral es el más duro?|El diamante|El cuarzo|El topacio|El rubí
 1|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Aracnofobia
 1|¿Quién dibujó a Mafalda?|Quino|Mingote|Forges|Ibáñez
@@ -51,12 +50,10 @@ const Todo=(()=>{
 1|¿En qué fruta vive Bob Esponja?|En una piña|En un coco|En una sandía|En una papaya
 1|¿Cómo se llama el reno de la nariz roja?|Rodolfo|Cometa|Relámpago|Bailarín
 1|¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans
-1|¿Quién marcó el gol de España en la final del Mundial de 2010?|Andrés Iniesta|Fernando Torres|David Villa|Cesc Fàbregas
 1|¿De qué continente vino la patata a Europa?|De América|De Asia|De África|De Oceanía
 1|¿Quién pintó «La noche estrellada»?|Vincent van Gogh|Claude Monet|Paul Gauguin|Paul Cézanne
 1|¿Qué animal sale en el logotipo de WWF?|El panda gigante|El koala|El tigre|El elefante
 2|¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth
-2|¿En qué país se cantó por primera vez «Noche de paz»?|Austria|Alemania|Suiza|Suecia
 2|¿Cuál es la isla más grande de Canarias?|Tenerife|Fuerteventura|Gran Canaria|Lanzarote
 2|¿Quién escribió «La casa de Bernarda Alba»?|Federico García Lorca|Ramón del Valle-Inclán|Jacinto Benavente|Rafael Alberti
 2|¿Qué ciudad fue la capital del Imperio inca?|Cuzco|Machu Picchu|Lima|Quito
@@ -84,8 +81,6 @@ const Todo=(()=>{
 2|¿En qué ciudad nació Mozart?|En Salzburgo|En Viena|En Praga|En Múnich
 2|¿Cuál es el hueso más pequeño del cuerpo?|El estribo|El martillo|La rótula|La falange del meñique
 2|¿Qué ciudad gallega está rodeada por una muralla romana?|Lugo|Ourense|Pontevedra|Santiago de Compostela
-2|¿Quién canta «Mediterráneo», de 1971?|Joan Manuel Serrat|Joaquín Sabina|Lluís Llach|Víctor Manuel
-2|¿Qué grupo grabó «Bohemian Rhapsody»?|Queen|The Beatles|Pink Floyd|Led Zeppelin
 2|¿Quién fue la mascota de la Expo de Sevilla del 92?|Curro|Cobi|Naranjito|Fluvi
 2|¿Quién dirigió «Todo sobre mi madre» y «Volver»?|Pedro Almodóvar|Alejandro Amenábar|Fernando Trueba|Luis García Berlanga
 2|¿Cuál es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver
@@ -109,7 +104,7 @@ const Todo=(()=>{
 2|¿Cuál es el grupo de sangre donante universal?|O negativo|AB positivo|A negativo|B positivo
 2|¿Qué perra fue el primer ser vivo que dio vueltas a la Tierra?|Laika|Belka|Strelka|Lassie
 2|¿Quién dibujó a Mortadelo y Filemón?|Francisco Ibáñez|José Escobar|Manuel Vázquez|Jan
-2|¿Qué animal es Pumba, el amigo de Timón?|Un facóquero|Un jabalí|Un tapir|Un hipopótamo
+2|¿Qué animal es Pumba, el amigo de Timón?|Un facóquero|Una hiena|Un tapir|Un hipopótamo
 2|¿Qué país ganó el primer Mundial de fútbol?|Uruguay|Argentina|Brasil|Italia
 2|¿Cómo es el maillot del mejor escalador del Tour?|Blanco con lunares rojos|Verde|Amarillo|Rosa
 2|¿Qué río es el más largo de la península ibérica?|El Tajo|El Ebro|El Duero|El Guadalquivir
@@ -250,7 +245,7 @@ const Todo=(()=>{
  const dicta=()=>{if(redM&&redM.vivo()&&E&&E.juego==='todo'&&E.fase==='jugar'&&bor.td){dicho=firma();redM.decir({t:'todo',id:M.id,k:E.k,n:Date.now(),v:bor.td})}};
  setInterval(()=>{if(E&&E.juego==='todo'&&bor.td&&dicho!==firma())dicta()},2000);/* si no había conexión, en cuanto vuelva */
  /* se manda al parar un instante y otra vez poco después, por si el primero se pierde. Tras enviar, vale lo enviado */
- function cambiado(){A();vibra(15);M.tdav='';mvGuarda();pintarM();clearTimeout(tBor);tBor=setTimeout(()=>{dicta();tBor=setTimeout(dicta,1500)},350)}
+ function cambiado(){A();vibra(15);M.tdav='';mvGuarda();pintarM();clearTimeout(tBor);if(fin&&fin-Date.now()<6000){dicta();return}/* al final, cada toque sale al momento */tBor=setTimeout(()=>{dicta();tBor=setTimeout(dicta,1500)},350)}
  const LLENA='Una respuesta tiene que quedarse vacía';
  const cabe=i=>puesto()[i]>0||puesto().filter(x=>!x).length>1;
  ACM.tdmas=b=>{const i=+b.dataset.i,v=puesto(),r=resto();if(!cabe(i)){toast(LLENA);return}if(r<=0){toast('Ya no quedan. Quita de otra o toca «Todo aquí».');return}v[i]+=Math.min(+b.dataset.d,r);cambiado()};
@@ -263,6 +258,7 @@ const Todo=(()=>{
  /* lo llama movil.js al final: devuelve lo que se pinta y la clave; sus cuatro primeras letras cambian de pantalla */
  function movil(p,h,clave){
   const d=E.d,f=E.fase,uno=E.uno;
+  if(f==='juicio'&&!(E.sal||[]).length)return[h,clave];/* el podio a medias también llega como «juicio», pero sin nada que saltar */
   if(f==='juicio')return[`<h2>¡Atentos a las trampillas!</h2><p>Mira la tele: se abren las falsas.</p>${M.tdop&&M.tdop.k===E.k&&bor.td?M.tdop.html:''}`,'tdoS'+E.k];
   if(f==='reveal'&&d.queda){const q=d.queda[M.id]||0,x=d.pierde[M.id]||0,n=(d.pts||{})[M.id]||0;
    return[`${mvPose(q?7:8)}<div class="premio ${q?'':'cero'}" data-foco tabindex="-1">${d.fin?n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Sin monedas, sin turrones</b>':q?`<b class="sello">${q} monedas</b>`:`<b>${uno?'Os quedáis':'Te quedas'} a cero</b>`}</div><p class="qm">${esc(d.sol)}</p><p>${d.nula?'Nadie ha repartido: no se pierde nada.':x?`${uno?'Perdéis':'Pierdes'} ${x} monedas.`:`No ${uno?'perdéis':'pierdes'} ninguna.`}${d.fin&&q?` ${q} monedas valen ${n} ${n===1?'turrón':'turrones'}.`:!d.fin&&q<RESCATE?` La casa ${uno?'os':'te'} deja ${RESCATE} para la siguiente.`:''}</p>`,'tdoR'+E.k]}
