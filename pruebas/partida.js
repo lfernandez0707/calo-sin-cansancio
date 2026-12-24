@@ -95,6 +95,17 @@ class Sala{
 }
 const enFase=(s,f,mas=()=>true)=>hasta(()=>s.G.fase===f&&mas(s.G),160000,'fase '+f);
 const CASOS={
+ motes:{t:'Motes de los equipos desde el móvil',n:4,tope:240,op:{porEq:1,antes:"G.cfg.eq=2;barajar();pintar();emitir()",juegos:['cerca']},async eventos(s){
+  s.pausada=true;const G=()=>s.G,d=()=>s.tele.contentDocument,vm=r=>r.marco.contentDocument.querySelector('dialog.mote'),pon=(v,n)=>{v.querySelector('input').value=n;v.querySelector('[data-mo=pon]').click()},[a,b]=s.robots;await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');
+  s.pausada=false;await enFase(s,'ruleta');s.pausada=true;const e=G().j[a.M.id].e,nom=()=>s.tele.contentWindow.eval('EQUIPOS['+e+'].n'),antes=nom();
+  await hasta(()=>a.toca('[data-m=jmoteq]'),8000,'botón del mote del equipo');pon(vm(a),'Los Pavos 🦃');comprueba(await hasta(()=>nom()==='Los Pavos 🦃',8000),'un móvil le pone mote a su equipo');
+  await s.recargaTele();comprueba(await hasta(()=>s.robots.every(r=>r.E&&r.E.eq.some(x=>x.n==='Los Pavos 🦃')),12000)&&nom()==='Los Pavos 🦃','se conserva al recargar la tele y lo ven todos los móviles');
+  await hasta(()=>a.toca('[data-m=jmoteq]'),8000,'botón');vm(a).querySelector('[data-mo=quita]').click();comprueba(await hasta(()=>nom()===antes,8000),'y se quita');s.pausada=false}},
+ 'motes-uno':{t:'Motes con un móvil por equipo',n:2,tope:240,op:{antes:"G.cfg.eq=1;pintar();emitir()",juegos:['trola'],uno:1},async eventos(s){
+  s.pausada=true;const G=()=>s.G,d=()=>s.tele.contentDocument,vm=r=>r.marco.contentDocument.querySelector('dialog.mote'),pon=(v,n)=>{v.querySelector('input').value=n;v.querySelector('[data-mo=pon]').click()},[a,b]=s.robots;await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');
+  const n=r=>G().j[r.M.id].n;await hasta(()=>s.robots.every(r=>G().j[r.M.id].listo),15000,'equipos formados');
+  s.tele.contentWindow.eval("Juntos.mote(G.j['"+a.M.id+"'],'Los Pavos')");await pausa(5000);comprueba(n(a)==='Los Pavos'&&a.M.eq.n==='Los Pavos','el nombre puesto en la tele no lo deshace el móvil');
+  await hasta(()=>b.toca('[data-m=jmote]'),8000,'botón del nombre');pon(vm(b),'Los Renos 🦌');comprueba(await hasta(()=>n(b)==='Los Renos 🦌',8000),'el móvil cambia el nombre de su equipo');await pausa(3000);comprueba(n(b)==='Los Renos 🦌'&&b.yo.n==='Los Renos 🦌','y se queda');s.pausada=false}},
  juntos:{t:'Jugar juntos: juntar desde el móvil y la tele, jugar, recargar todo, cambiar de móvil, apagarlo y separar',n:5,tope:420,op:{juntos:1,irregular:true,antes:"G.cfg.juegos=['cerca','quien','dibujo'];emitir()",juegos:['cerca','quien','dibujo']},async eventos(s){
   s.pausada=true;const [ana,berto,carla,dani,elsa]=s.robots,G=()=>s.G,d=()=>s.tele.contentDocument,id=r=>r.M.id,tele=q=>{const b=d().querySelector(q);if(b)b.click();return !!b},p=r=>G().j[id(r)],lleva=(r,q)=>hasta(()=>r.toca(q),8000,q+' en '+r.nombre),recarga=async r=>{r.marco.contentWindow.__vieja=1;r.marco.contentWindow.location.reload();await hasta(()=>!r.marco.contentWindow.__vieja&&r.M&&r.E,20000,r.nombre+' recarga')};
   await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');
