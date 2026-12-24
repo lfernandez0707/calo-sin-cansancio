@@ -14,8 +14,8 @@ class Robot{
   if(this.quieto)return;const M=this.M;if(!M)return;
   /* la mitad entra tocando un personaje de la familia; la otra, solo con su nombre */
   if(!M.dentro){const E=this.E;if(!E)return;
-   if(!E.uno&&!M.quien){const l=[...this.marco.contentDocument.querySelectorAll('[data-m=quien][data-id^="@"]')].filter(b=>!b.disabled);
-    this.toca(this.familia&&l.length?uno(l):'[data-m=quien][data-id=otro]');return}
+   if(!E.uno&&!M.quien){
+    this.toca(this.familia?`[data-m=quien][data-id="@${this.sala.robots.indexOf(this)+1}"]`:'[data-m=quien][data-id=otro]');return}
    if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
   const E=this.E,yo=this.yo;if(!E||!yo)return;if(E.uno&&this.equipo(E,yo))return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
