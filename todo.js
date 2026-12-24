@@ -74,9 +74,7 @@ const Todo=(()=>{
 2|¿Qué especia se saca de una flor morada, hebra a hebra?|El azafrán|La canela|La cúrcuma|El pimentón
 2|¿De dónde es típico el cachopo?|De Asturias|De Cantabria|De Galicia|De La Rioja
 2|¿De qué animal es la leche del queso manchego?|De oveja|De cabra|De vaca|De búfala
-2|¿Cómo se llama el carbonero que trae regalos en el País Vasco y Navarra?|Olentzero|Apalpador|Esteru|Anguleru
 2|¿Cómo se llama el tronco navideño al que pegan con un palo los niños en Cataluña?|Caga tió|Caganer|Pessebre|Escudella
-2|¿De qué santo viene Papá Noel?|De San Nicolás|De San Valentín|De San Martín|De San Silvestre
 2|¿Quién escribió «Cuento de Navidad», el del señor Scrooge?|Charles Dickens|Hans Christian Andersen|Mark Twain|Oscar Wilde
 2|¿En qué ciudad nació Mozart?|En Salzburgo|En Viena|En Praga|En Múnich
 2|¿Cuál es el hueso más pequeño del cuerpo?|El estribo|El martillo|La rótula|La falange del meñique
