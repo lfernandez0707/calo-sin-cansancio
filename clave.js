@@ -72,7 +72,7 @@ async function abrirSobre(jwk,s){
 /* por qué no vale una pista; '' si vale. `pal` son las palabras sin destapar */
 function pegaPista(p,pal){
  if(!p)return 'Escribe tu pista.';if(/\s/.test(p))return 'Solo una palabra, sin espacios.';if(!/^[\p{L}\p{M}-]{2,18}$/u.test(p))return 'Solo letras, y 18 como mucho.';
- const x=pal.find(w=>{const a=llana(p),b=llana(w),c=a.length<b.length?a:b,l=c===a?b:a;return a===b||c.length>3&&l.startsWith(c.slice(0,-1))&&l.length-c.length<5});
+ const raiz=s=>llana(s).replace(/s$/,'').replace(/[aeo]$/,''),x=pal.find(w=>{const a=llana(p),b=llana(w),ra=raiz(p),rb=raiz(w),c=ra.length<rb.length?ra:rb,l=c===ra?b:a;return a===b||ra===rb||c.length>3&&l.startsWith(c)});
  return x?`Se parece a «${x.toUpperCase()}», que está en la mesa. Busca otra.`:''}
 /* solo se repinta si cambia algo, y sin perder lo que se está escribiendo */
 let pintado='';
@@ -96,7 +96,7 @@ const guardadas=()=>{const l=[];try{for(const k of Object.keys(localStorage))if(
 const guardar=()=>memoria(GUARDA+'-'+G.codigo,JSON.stringify({t:Date.now(),g:G}));
 let nombresFam=null;
 const familia=()=>{if(!nombresFam){const o=leer('calo-familia')||{};nombresFam={};Object.keys(o).forEach(k=>{if(buenaCara(k)&&typeof o[k]==='string'&&o[k].trim())nombresFam[k]=o[k].trim().slice(0,14)})}return nombresFam};
-function apunta(f,n){if(familia()[f]===n)return;familia()[f]=n;memoria('calo-familia',JSON.stringify({...(leer('calo-familia')||{}),[f]:n}))}
+function apunta(f,n){if(familia()[f]===n||(leer('calo-familia')||{}).fijo)return;familia()[f]=n;memoria('calo-familia',JSON.stringify({...(leer('calo-familia')||{}),[f]:n}))}
 /* una sola pestaña lleva cada sala */
 let candado='';
 const toma=(c,roba)=>new Promise(ok=>{if(candado===c||!navigator.locks)return ok(true);
@@ -221,7 +221,7 @@ function carta(P,i,fin){const d=P.des[i],c=d||(fin?P.cla[i]:''),l=P.pal[i].lengt
  return `<div class="carta ${c?'c'+c:''} ${d?'abierta':''} ${fin&&!d?'velo':''} ${P.ult.includes(i)?'nueva':''} ${pr?'prop':''}" style="--l:${Math.max(6,l)}"><i>${i+1}</i><b>${esc(P.pal[i])}</b>${d?`<em>${{A:'★',B:'●',N:'',X:''}[c]}</em>`:''}${pr?`<u>${esc((G.j[P.prop.id]||{}).n||'')} propone</u>`:''}</div>`}
 function lado(e){const P=G.p,jefe=G.j[P.jefes[e]],t=G.fase==='juego'&&P.turno===e,q=quedanDe(e);
  if(P.coop&&e)return `<div class="lado e1"><div><b>● La tele</b><span>Si llega a cero, perdéis</span></div><strong>${q}</strong></div>`;
- return `<div class="lado e${e} ${t?'toca':''}"><div><b>${P.coop?'★ Vosotros':EQUIPO[e].s+' '+EQUIPO[e].n}</b><span class="caras">${jefe?busto(jefe.f,vivo(jefe)?'jefe':'jefe aus'):''}${miembros(e).filter(p=>p!==jefe).map(p=>busto(p.f,vivo(p)?'':'aus')).join('')}</span></div><strong>${q}</strong></div>`}
+ return `<div class="lado e${e} ${t?'toca':''}"><div><b>${P.coop?'★ Vosotros':EQUIPO[e].s+' '+EQUIPO[e].n}</b><span class="caras">${jefe?busto(jefe.f,vivo(jefe)?'jefe':'jefe aus'):''}${miembros(e,P.coop).filter(p=>p!==jefe).map(p=>busto(p.f,vivo(p)?'':'aus')).join('')}</span></div><strong>${q}</strong></div>`}
 function vistaJuego(){
  const P=G.p,fin=G.fase==='fin',jefe=G.j[P.jefes[P.turno]]||{n:'El jefe'},eq=P.coop?JUNTOS:EQUIPO[P.turno];let c='';
  if(fin)c=`<div class="centro ${P.gana>=0?'e'+P.gana:''}"><p>${{carbon:'¡Han tocado el carbón!',todas:'¡Todas encontradas!',tiempo:'La tele ha destapado todas las suyas'}[P.por]}</p><h2>${P.gana<0?'Esta vez no ha podido ser':P.coop?'¡Habéis ganado!':'¡Ganan los '+EQUIPO[P.gana].n+'!'}</h2></div>`;
@@ -247,7 +247,7 @@ async function identidad(){const k=await crypto.subtle.generateKey(CURVA,true,['
 async function abrirMovil(codigo){
  document.body.className='enmovil';const g=leer('soplo-yo-'+codigo)||{};try{Object.keys(localStorage).filter(k=>k.startsWith('soplo-yo-')&&k!=='soplo-yo-'+codigo).forEach(k=>localStorage.removeItem(k))}catch(e){}
  M={f:'',n:'',bor:'',bn:0,bk:'',dentro:false,...g,codigo,cla:null,clak:'',v:0,oido:0,ini:Date.now(),renueva:0,cada:12000,red:false,pend:null,pide:'',tapa:false,pasa:0,paso:''};
- pintaM();
+ pintaM();if(M.dentro)despierta();
  try{if(!M.id||!M.priv)await identidad();M.r=await conectar('soplo-'+codigo,false,oirM,v=>{M.red=v;if(v)hola(1);avisoM()})}catch(e){poner(sinRed);return}
  setInterval(()=>{hola();reenvia();const t=Date.now();if(t-(M.oido||M.ini)>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);M.r.renovar(8000)}avisoM()},2500);
  const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);hola(1);reenvia();despierta();avisoM()};
@@ -269,7 +269,7 @@ async function oirM(m){
  const s=m.sec[M.id],k=s?s.c:'';if(!P||m.fase!=='juego'||!P.jefes.includes(M.id)){M.cla=null;M.clak=''}
  else if(s&&M.clak!==k){M.clak=k;try{const o=await abrirSobre(M.priv,s);if(E.p&&o.k===E.p.k)M.cla=o.cla}catch(e){M.clak=''}if(E!==m){pintaM();return}}
  if(P&&M.bk!==P.k){M.bk=P.k;M.bor='';M.bn=0;guardaM()}
- const paso=P?P.k+P.turno+P.paso+m.fase:m.fase;if(M.paso!==paso){const y=yo();M.pasa=0;if(M.paso&&P&&y&&m.fase==='juego'&&y.e===P.turno&&(P.paso==='pista')===P.jefes.includes(y.id))vibra([80,60,80]);if(M.paso&&m.fase==='fin'&&y&&P.gana===y.e){vibra([60,40,60,40,200]);confetti(120)}M.paso=paso}
+ const paso=P?P.k+P.turno+P.paso+m.fase:m.fase;if(M.paso!==paso){const y=yo();M.pasa=0;if(M.paso&&P&&y&&m.fase==='juego'&&y.e===P.turno&&(P.paso==='pista')===P.jefes.includes(y.id))vibra([80,60,80]);if(M.paso&&m.fase==='fin'&&y&&gano(P,y)){vibra([60,40,60,40,200]);confetti(120)}M.paso=paso}
  pintaM();avisoM()}
 
 const chapa=p=>`<header class="yo ${E.juntos?'e0':'e'+p.e}">${busto(p.f)}<b>${esc(p.n)}</b><span>${E.juntos?'':EQUIPO[p.e].s+' '+EQUIPO[p.e].n}</span></header>`;
@@ -282,7 +282,8 @@ const mandoM=()=>{if(E.mando!==M.id)return '';const b=(h,t,c,d='')=>`<button cla
  if(E.fase==='sala')return `<div class="mando">${b('empezar','¡Empezar!','rojo gran',E.falta?'disabled':'')}${E.juntos?'':b('barajar','Barajar equipos')}<p class="nota">${E.falta||'Pulsa cuando estéis todos.'}</p></div>`;
  if(E.fase==='fin')return `<div class="mando">${b('empezar','Revancha','rojo gran',E.falta?'disabled':'')}${b('sala','Cambiar equipos')}</div>`;
  const P=E.p,e=[0,1].find(e=>P.jefes[e]&&!(E.js.find(p=>p.id===P.jefes[e])||{}).on),l=e===undefined?[]:E.js.filter(p=>p.e===e&&p.on&&!P.sabe.includes(p.id));
- return l.length>1?`<div class="mando"><p class="nota">Un jefe no está conectado.</p>${b('jefe','Que siga otro','','data-e="'+e+'"')}</div>`:''};
+ const vivos=E.js.filter(p=>p.e===P.turno&&p.on),jt=P.jefes[P.turno],atasco=P.paso==='pista'?!vivos.some(p=>p.id===jt):!vivos.some(p=>!P.sabe.includes(p.id));
+ return l.length>1||atasco?`<div class="mando"><p class="nota">Falta gente por conectarse.</p>${l.length>1?b('jefe','Que siga otro jefe','','data-e="'+e+'"'):''}${atasco?b('pasar','Pasar turno'):''}</div>`:''};
 const botonJefe=p=>E.jefes.includes(p.id)?`<p class="grande">${E.fase==='fin'?'En la próxima, el jefe eres tú':'Vas a ser el jefe'}</p><button class="bt" data-m="jefe" data-q="0">Mejor que sea otro</button>`:`<button class="bt" data-m="jefe" data-q="1">Quiero ser el jefe</button>`;
 function vistaSalaM(p){return `${chapa(p)}<section class="papel solo"><h2>¡Ya estás dentro!</h2>${E.juntos?'<p>Con 2 o 3 jugáis todos juntos contra la tele.</p>':`<div class="fila">${[0,1].map(e=>`<button class="bt eq e${e} ${p.e===e?'sel':''}" data-m="equipo" data-e="${e}" aria-pressed="${p.e===e}">${EQUIPO[e].s} ${EQUIPO[e].n}</button>`).join('')}</div>`}${botonJefe(p)}${mandoM()}<button class="bt peq" data-m="salir">No soy ${esc(p.n)}</button></section>`}
 /* rejilla de tres columnas con los mismos números que la tele */
@@ -291,7 +292,7 @@ const pistaM=()=>`<p class="lapista"><b>${esc(E.p.pista.p)}</b><strong>${E.p.pis
 function vistaJefe(p){
  const P=E.p,mio=P.turno===p.e,max=Math.max(1,P.quedan[p.e]);let h;if(M.bn>max)M.bn=max;
  if(!M.cla)return `${chapa(p)}<p class="linea">Preparando tus colores…</p>`;
- if(mio&&P.paso==='pista')h=`<form id="fpista"><input id="pis" maxlength="18" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Tu pista: una palabra" aria-label="Tu pista" value="${esc(M.bor)}"><div class="nums" role="group" aria-label="¿Para cuántas palabras?">${Array.from({length:max},(_,i)=>`<button type="button" class="${M.bn===i+1?'sel':''}" data-m="num" data-n="${i+1}" aria-pressed="${M.bn===i+1}">${i+1}</button>`).join('')}</div><button class="bt rojo gran" ${M.pend?'disabled':''}>${M.pend?'Enviando…':'Dar la pista'}</button></form>`;
+ if(mio&&P.paso==='pista')h=`<form id="fpista"><input id="pis" maxlength="18" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Tu pista: una palabra" aria-label="Tu pista"><div class="nums" role="group" aria-label="¿Para cuántas palabras?">${Array.from({length:max},(_,i)=>`<button type="button" class="${M.bn===i+1?'sel':''}" data-m="num" data-n="${i+1}" aria-pressed="${M.bn===i+1}">${i+1}</button>`).join('')}</div><button class="bt rojo gran" ${M.pend?'disabled':''}>${M.pend?'Enviando…':'Dar la pista'}</button></form>`;
  else h=`${mio||P.paso==='tocar'?pistaM():''}<p class="linea">${mio?'Tu equipo está pensando. ¡Ni una mueca!':P.paso==='pista'?'Piensa el otro jefe. Prepárate.':'Juega el otro equipo.'}</p>`;
  return `${chapa(p)}${h}${M.tapa?'<p class="linea">Colores tapados</p>':rejilla(M.cla)}<div class="fila abajo"><button class="bt peq" data-m="tapa">${M.tapa?'Ver los colores':'Tapar los colores'}</button><span class="nota">Negro: el carbón. ¡Que nadie lo vea!</span></div>${mandoM()}`}
 function vistaEquipo(p){
@@ -301,10 +302,13 @@ function vistaEquipo(p){
   else if(P.prop){const q=E.js.find(x=>x.id===P.prop.id);h+=`<p class="linea">¿Estáis de acuerdo?</p><div class="confirma"><p>${P.prop.id===M.id?'Propones':esc(q?q.n:'Alguien')+' propone'}</p><b>${esc(P.pal[P.prop.i])}</b><div class="fila"><button class="bt rojo gran" data-m="si" ${M.pend?'disabled':''}>Sí, esa</button><button class="bt gran" data-m="no" ${M.pend?'disabled':''}>No</button></div></div>`}
   else h+=`<p class="linea">${M.pend?'Enviando…':`Toca una palabra · ${P.toques===1?'queda 1 toque':'quedan '+P.toques+' toques'}`}</p>`}
  return `${chapa(p)}${h}${rejilla(null,toca)}${toca&&P.tocadas>0&&!P.prop?`<button class="bt pasar" data-m="pasa">${M.pasa?'¿Seguro? Toca otra vez':'Nos plantamos'}</button>`:''}${mandoM()}`}
-function vistaFinM(p){const P=E.p,g=P.gana===p.e;return `${chapa(p)}<section class="papel solo"><h1>${g?'¡Habéis ganado!':P.coop?'Esta vez no':'Ganan los '+EQUIPO[P.gana].n}</h1><p>${{carbon:P.coop?'Era el carbón.':g?'El otro equipo ha tocado el carbón.':'Era el carbón.',todas:'Han salido todas las palabras.',tiempo:'La tele ha destapado todas las suyas.'}[P.por]}</p>${botonJefe(p)}${mandoM()||'<p class="nota">Mirad la tele: allí está la revancha.</p>'}</section>`}
+const gano=(P,p)=>P.coop?P.gana===0:P.gana===p.e;
+function vistaFinM(p){const P=E.p,g=gano(P,p);return `${chapa(p)}<section class="papel solo"><h1>${g?'¡Habéis ganado!':P.coop?'Esta vez no':'Ganan los '+EQUIPO[P.gana].n}</h1><p>${{carbon:P.coop?'Era el carbón.':g?'El otro equipo ha tocado el carbón.':'Era el carbón.',todas:'Han salido todas las palabras.',tiempo:'La tele ha destapado todas las suyas.'}[P.por]}</p>${botonJefe(p)}${mandoM()||'<p class="nota">Mirad la tele: allí está la revancha.</p>'}</section>`}
 function pintaM(){
  if(!M)return;const p=yo();document.body.dataset.fase=p?E.fase:'';
- poner(!p?vistaEntra():E.fase==='sala'?vistaSalaM(p):E.fase==='fin'?vistaFinM(p):E.p.jefes.includes(p.id)?vistaJefe(p):vistaEquipo(p))}
+ poner(!p?vistaEntra():E.fase==='sala'?vistaSalaM(p):E.fase==='fin'?vistaFinM(p):E.p.jefes.includes(p.id)?vistaJefe(p):vistaEquipo(p));
+ /* el campo no se rehace mientras se escribe: en un móvil se cerraría el teclado */
+ const i=$('pis');if(i&&i.value!==M.bor)i.value=M.bor}
 function entra(f,n){M.f=f;M.n=n;M.pide='';M.dentro=true;memoria('calo-nombre',n);guardaM();despierta();hola(1);pintaM()}
 function pulsaM(e){
  const b=e.target.closest('[data-m]');if(!b)return;A();const m=b.dataset.m,d=b.dataset;
