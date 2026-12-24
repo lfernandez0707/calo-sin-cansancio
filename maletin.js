@@ -30,7 +30,7 @@ const Maletin=(()=>{
  /* ================= TELE ================= */
  const quien=r=>G.j[G.d[r]]||{id:'',n:'Se ha ido',c:'#574a37',f:0},nom=r=>esc(quien(r).n);
  function plantea(js){
-  const l=js.length>1?js:lista(),R=G.rep,C=R.mal=R.mal||{},V=R.mira=R.mira||{},[mira,decide]=pareja(l,C,V,(G.mal||{}).par||[],porEquipos());
+  const l=js.length>1?js:lista(),R=G.rep,C=R.mal=R.mal||{},V=R.mira=R.mira||{},[mira,decide]=Isla.pareja()||pareja(l,C,V,(G.mal||{}).par||[],porEquipos());
   [mira,decide].forEach(i=>C[i]=(C[i]||0)+1);V[mira]=(V[mira]||0)+1;
   G.mal={con:ROLES[crypto.getRandomValues(new Uint8Array(1))[0]&1],par:[mira,decide]};const x=G.final?2:1,oro=!G.final&&G.ronda===2?1:0;
   return{q:'¿Quién se lleva el premio?',mira,decide,oro,pr:PREMIO*x*(oro?2:1),ap:APUESTA*x}}

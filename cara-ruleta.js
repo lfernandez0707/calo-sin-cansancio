@@ -45,6 +45,7 @@ const Cara=(()=>{
   const t=e=>unMovil()?G.j[e]:EQUIPOS[+e.slice(1)];
   return{f:q,eq,resto:Sorteo.reparteResto(l.map(p=>p.id).filter(i=>!van.includes(i)),c),nom:dos.map(e=>t(e).n),col:dos.map(e=>t(e).c)}}
  function reparte(j,evita){
+  const is=Isla.bandos(j,cuentas());if(is!==undefined)return is;
   const l=gente(),ids=l.map(p=>p.id),c=cuentas(),b=deEquipos()&&deBandos(j,l,c);if(b)return b;
   const lleva=Sorteo.espera(ids,c),f=Sorteo.formato(j,ids.length,c,lleva);if(!f)return null;
   const r=Sorteo.reparte(f,ids,c,{evita:evita&&evita.length===Sorteo.FORMATOS[f].eq(ids.length).length?evita:undefined}),n=r.eq.length;

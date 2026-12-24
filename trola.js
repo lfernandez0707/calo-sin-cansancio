@@ -52,7 +52,7 @@ const Trola=(()=>{
   if(G.tre!==undefined&&G.trq[G.tre])G.trq[G.tre]--;/* han quitado a quien contaba: sigue la misma ronda */
   toca()}
  function toca(nueva){
-  const antes=G.d.prota,js=(dentro().length?dentro():lista()).filter(libre);G.k=azar(4);G.resp={};G.d={};G.hasta=0;G.turno=null;
+  const antes=G.d.prota,js=(dentro().length?dentro():lista()).filter(p=>libre(p)&&Isla.cuentan(p));G.k=azar(4);G.resp={};G.d={};G.hasta=0;G.turno=null;
   if(!js.length){G.d={paso:'fin',votos:{},sol:'Nadie quiere contar nada'};repartir({});return}
   let l=js;G.rep.cuenta=G.rep.cuenta||{};
   if(unMovil()&&js.some(p=>p.id===antes))l=js.filter(p=>p.id===antes);/* pasa una persona: cuenta otra de su equipo */

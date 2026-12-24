@@ -495,7 +495,7 @@ function fichas(){
 const marcaEq=()=>porEquipos()&&!G.final?`<span class="meq">${equipos().map(e=>`<b style="--c:${e.c}">${e.n} <i>${e.s}</i></b>`).join('')}</span>`:'';
 /* a quien sale elegido en solitario le cae un encargo de viva voz: sin turrones */
 const encargo=()=>{const d=G.d,v=Object.values(d.votos||{}),mx=Math.max(0,...v),i=Object.keys(d.votos||{}).filter(k=>d.votos[k]===mx),x=i.length===1&&mx>1&&votable(i[0]);return G.juego==='quien'&&d.m&&x?`<p class="q2 encargo"><b>Encargo para ${esc(x.n)}:</b> ${esc(d.m)}</p>`:''};
-const cab=(t,x)=>G.desem&&!x?cab('Desempate','Por el '+ORD[G.desem.p]+' puesto'):`<div class="ghead"><h2>${esc(t)}</h2>${x?'':marcaEq()}<span class="note">${x||(G.final?'<b class="dobles">Última ronda: turrones dobles</b>':Isla.va()?`Ronda ${G.isla.r} en la isla`:`Ronda ${G.ronda} de ${rondas()}`)}</span></div>`;
+const cab=(t,x)=>G.desem&&!x?cab('Desempate','Por el '+ORD[G.desem.p]+' puesto'):`<div class="ghead"><h2>${esc(t)}</h2>${x?'':marcaEq()}<span class="note">${x||(G.final?'<b class="dobles">Última ronda: turrones dobles</b>':Isla.va()?Isla.rotulo():`Ronda ${G.ronda} de ${rondas()}`)}</span></div>`;
 const pie=t=>`<div class="pie">${t}${textoSeguir()?`<button class="btn big red" data-t="sig">${esc(textoSeguir())}</button>`:''}</div>`;
 const reloj=()=>`<div class="timer"><div class="tnum" id="tnum">${quedan()}</div><div class="tbar"><i id="tbar" style="width:${quedan()/(G.tot||segDe(G.juego))*100}%"></i></div></div>`;
 /* sala: ajustes a la vista y panel con el resto */
