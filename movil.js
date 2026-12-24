@@ -100,6 +100,7 @@ function mvResumen(v){
  if(E.fase==='votar'||E.juego==='quien')return mvNombreDe(v);
  if(E.juego==='time')return v.y+', '+mvCerca(v).replace(/^./,c=>c.toLowerCase());
  if(E.juego==='cerca')return fmt(v);if(E.juego==='porc')return v+' %';
+ if(E.juego==='precio')return Precio.dice(v);
  return Array.isArray(v)?v.join(' · '):String(v);
 }
 function mvEnviada(){
@@ -112,6 +113,7 @@ function mvFormulario(){
  if(E.fase==='votar')return pregunta('¿Quién es el impostor?')+gente(false)+(edita?mvDejar():'');
  if(g==='time')return `<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><div class="tg"><button class="fotob" data-m="foto" aria-label="Ampliar la foto"><img class="fm" src="${esc(d.img)}" alt="La foto de la tele"><span aria-hidden="true">Ampliar</span></button><div id="mvmapa"></div><div class="anos"><label for="ano">¿En qué año?</label><div class="yr"><button class="btn ghost" data-m="ano" data-d="-1" aria-label="Un año menos">−</button><input id="ano" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${bor.y||mvANO}"><button class="btn ghost" data-m="ano" data-d="1" aria-label="Un año más">+</button></div><input type="range" id="anor" min="1850" max="${mvHASTA}" value="${bor.y||mvANO}" aria-label="Año, deslizador"><div class="siglos" aria-hidden="true">${[1850,1900,1950,2000].map(a=>`<span style="left:${(a-1850)/(mvHASTA-1850)*100}%">${a}</span>`).join('')}</div></div></div>${mvEnviar('time')}`;
  if(g==='cerca')return pregunta(d.q)+`<div class="uno"><input id="cif" class="tin" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="Tu cifra" aria-describedby="cifv" placeholder="Tu cifra" value="${esc(bor.v||'')}"><p class="note" id="cifv">${mvCifra(bor.v)}</p></div>${mvEnviar('cerca')}`;
+ if(g==='precio')return Precio.form();
  if(g==='amigo'){const pr=d.prota===M.id;const m=mvRepDe(E.js.find(x=>x.id===d.prota));return pregunta(m?pr?m.n+', di la verdad':'¿Qué va a contestar '+m.n+'?':pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${mvEnviar('amigo')}`}
  if(g==='reto')return pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="${i<4?'next':'send'}" aria-label="Respuesta ${i+1} de 5" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div>${mvEnviar('reto')}`;
  if(g==='porc')return Porc.form();
@@ -177,6 +179,7 @@ function pintarM(){
  if(f==='reveal'&&g==='encuesta')h+=Encuesta.pie();
  if(f==='reveal'&&g==='porc')h+=Porc.pie(M.id);
  if(f==='reveal'&&g==='cuela')h+=Cuela.pie();
+ if(f==='reveal'&&g==='precio')h+=Precio.pie(M.id);
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  if(!arma&&['ruleta','cartel','tabla'].includes(f))h+=Juntos.bloque(p);

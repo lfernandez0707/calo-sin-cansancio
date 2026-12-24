@@ -105,6 +105,7 @@ class Robot{
   color();traza([[.42,.42]]);traza([[.58,.42]]);traza(Array.from({length:20},(_,i)=>[.38+i*.0125,.6+.07*Math.sin(i/19*3.14)]));
   color();for(let k=0;k<3;k++)traza(Array.from({length:12},()=>[.2+R()*.6,R()*.25]));return true}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
+  if(g==='precio')return E.d.m==='duelo'?uno([0,1]):E.d.u==='€'?Math.floor(Math.random()*40)+uno([0,.25,.5,.95]):Math.floor(Math.random()*400);
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
@@ -130,6 +131,7 @@ class Robot{
   if(g==='pesa')return this.toca(`[data-m=petoca][data-i="${v}"]`);
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');
+  if(g==='precio'){if(E.d.m==='duelo')return this.toca(`[data-m=prtoca][data-i="${v}"]`);const c=Math.round(v*100)%100;return this.pon('#pre',Math.floor(v))&&(E.d.u!=='€'||this.pon('#prc',String(c).padStart(2,'0')))&&envia()}
   if(g==='cerca')return this.pon('#cif',v)&&envia();
   if(g==='porc')return this.pon('#por',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}

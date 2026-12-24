@@ -170,7 +170,7 @@ async function turnos(b,s,f='trola-turnos.js'){
 const encuestas=(b,s)=>turnos(b,s,'encuesta-reglas.js');
 
 const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
-const SIM=['doce','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
+const SIM=['doce','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','precio','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
  if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos})[arg[0]](b,s)}finally{await b.cerrar()}}
