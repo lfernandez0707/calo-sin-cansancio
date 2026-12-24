@@ -1,7 +1,6 @@
 /* Juega partidas completas con la tele y los móviles reales en marcos. Uso: partida.html?caso=doce
    El resultado queda en window.RESULTADO (lo lee ejecutar.mjs). */
 const NOMBRES=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pau'];
-const TODOS=['time','cerca','trola','reto','bicho','quien','dibujo','busca','maletin','subasta'];
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 let red,errores,notas,salas,inicio;
 const almacenes={};
@@ -24,7 +23,7 @@ class Sala{
   if(!await hasta(()=>this.G&&lee(this.tele,'red&&red.vivo()'),20000,'la tele de '+this.id+' se conecta'))return false;
   lee(this.tele,'S.muted=true');this.codigo=this.G.codigo;apunta(this.id+': tele lista, sala '+this.codigo);
   if(this.op.antes)lee(this.tele,this.op.antes);
-  if(this.op.juegos)lee(this.tele,`G.hechos=${JSON.stringify(TODOS.filter(j=>!this.op.juegos.includes(j)))}`);
+  if(this.op.juegos)lee(this.tele,`G.cfg.juegos=${JSON.stringify(this.op.juegos)}`);
   for(let i=0;i<this.n;i++){this.entra(NOMBRES[i]);await pausa(this.n>6?250:500)}
   this.reloj=setInterval(()=>this.vigila(),100);
   return !!await hasta(()=>this.G.orden.length===this.n,60000,this.n+' jugadores en '+this.id)}
@@ -44,10 +43,10 @@ class Sala{
  async recargaTele(){const g=JSON.parse(JSON.stringify(this.G));apunta(`${this.id}: recarga la tele en ${g.fase} (${g.juego||'—'})`);const w=this.tele.contentWindow;w.__vieja=1;w.location.reload();
   await hasta(()=>!this.tele.contentWindow.__vieja&&lee(this.tele,'red&&red.vivo()'),20000,'la tele vuelve');lee(this.tele,'S.muted=true');return g}
  async revisa(){
-  const G=this.G;if(!G)return;const esperados=this.op.juegos||(this.n>2?TODOS:TODOS.filter(j=>!['bicho','quien','dibujo'].includes(j)));
+  const G=this.G;if(!G)return;const esperados=this.op.juegos||JSON.parse(lee(this.tele,`JSON.stringify(JUEGOS.filter(j=>minDe(j)<=${this.n}).map(j=>j.id))`)),salen=Math.min(esperados.length,lee(this.tele,'DURACION[G.cfg.dur].j'));/* si hay más juegos que los que caben en la partida, salen los que caben */
   comprueba(G.fase==='podio',this.id+': llega al podio');
   const por={};this.rondas.forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
-  const rt=lee(this.tele,'G.rt');comprueba(esperados.every(j=>por[j]===(j==='trola'?rt:3)),`${this.id}: ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
+  const rt=lee(this.tele,'G.rt'),jug=Object.keys(por);comprueba(jug.length===salen&&jug.every(j=>esperados.includes(j)&&por[j]===(j==='trola'?rt:3)),`${this.id}: ${salen} de ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
   const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes-(r.juego==='trola'?1:0),this.op.minimo||99));
   if(!this.op.irregular)comprueba(!cojas.length,`${this.id}: todas las respuestas llegan a la tele${cojas.length?' — faltan en '+cojas.map(r=>`${r.juego} ${r.ronda} (${r.resp}/${r.presentes})`).join(', '):''}`);
   comprueba(G.orden.length===this.n,`${this.id}: ${G.orden.length} jugadores, sin duplicados ni intrusos`);
@@ -203,10 +202,10 @@ const CASOS={
   resto[3].toca('[data-m=vota][data-id=mira]');await enFase(s,'suspense');comprueba(resto[0].E.fase!=='reveal','el suspense no llega resuelto a los móviles');await hasta(()=>resto[0].E.susp,4000);comprueba(J(Object.keys(resto[0].E.d))==='["q"]','en el suspense los móviles solo saben que hay que mirar la tele');await enFase(s,'reveal');G=s.G;
   const gana=con==='mira'?'decide':'mira',P=G.d.pts;comprueba(G.d.gana===gana&&P[G.d[gana]]===5&&!P[G.d[gana==='mira'?'decide':'mira']]&&resto.every((r,i)=>(P[r.M.id]||0)===((i===3||i===1?'mira':'decide')===gana?3:0)),'con cambio, el premio pasa al otro: 5 turrones, y 3 a quien acierta ('+J(P)+')');
   /* ronda 2: nadie decide y se va quien mira, sin haber mirado */
-  lee(s.tele,'seguir()');await enFase(s,'jugar');G=s.G;a=de(G.d.mira);b=de(G.d.decide);salidas.push(...par(G));const c2=lee(s.tele,'G.mal.con');comprueba(G.d.oro===1&&G.d.pr===10,'la segunda ronda es el maletín de oro: 10');
+  await pausa(300);lee(s.tele,'seguir()');await enFase(s,'jugar');G=s.G;a=de(G.d.mira);b=de(G.d.decide);salidas.push(...par(G));const c2=lee(s.tele,'G.mal.con');comprueba(G.d.oro===1&&G.d.pr===10,'la segunda ronda es el maletín de oro: 10');
   await s.cambia(a,true);lee(s.tele,'G.hasta=Date.now()+16000;emitir()');await pausa(15000);comprueba(s.G.fase==='jugar'&&!lee(s.tele,`vivo(G.j[${J(a.M?a.M.id:G.d.mira)}])`),'quien mira se ha ido y la ronda sigue');await enFase(s,'reveal');comprueba(s.G.d.gana===c2&&!s.G.d.cambia,'sin decisión no hay cambio, y la ronda acaba');await s.cambia(a,false);a.quieto=true;await hasta(()=>a.yo&&a.yo.on,15000,'vuelve quien miraba');
   /* ronda 3: elige, no cierra y se va: vale lo elegido */
-  lee(s.tele,'seguir()');await enFase(s,'jugar');G=s.G;a=de(G.d.mira);b=de(G.d.decide);salidas.push(...par(G));const c3=lee(s.tele,'G.mal.con');comprueba(new Set(salidas).size===6,'en tres rondas han salido los seis, sin repetir');
+  await pausa(300);lee(s.tele,'seguir()');await enFase(s,'jugar');G=s.G;a=de(G.d.mira);b=de(G.d.decide);salidas.push(...par(G));const c3=lee(s.tele,'G.mal.con');comprueba(new Set(salidas).size===6,'en tres rondas han salido los seis, sin repetir');
   await ve(b,'[data-m=mlo]');b.toca('[data-m=mlo][data-v=cambio]');await hasta(()=>s.G.resp[G.d.decide],8000,'llega la decisión');await s.cambia(b,true);lee(s.tele,'G.hasta=Date.now()+6000;emitir()');await enFase(s,'reveal');comprueba(s.G.d.cambia===1&&s.G.d.gana!==c3&&s.G.d.pts[s.G.d[s.G.d.gana]]===10,'se va quien decide: vale lo que había elegido, y la última ronda dobla');
   await s.cambia(b,false);comprueba(await hasta(()=>b.yo&&b.yo.on,15000),'vuelve quien decidía');
   /* basura, equipos y quitar a uno de los dos */
