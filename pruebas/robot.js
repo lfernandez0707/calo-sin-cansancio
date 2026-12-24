@@ -82,6 +82,7 @@ class Robot{
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
+  if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
@@ -98,6 +99,7 @@ class Robot{
   if(g==='cerca')return this.pon('#cif',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
+  if(g==='linea'){for(let a=0;a<4;a++)for(let k=0;k<4&&lee(this.marco,`Linea.orden().indexOf('${v[a]}')`)>a;k++)this.toca(`[data-m=lnm][data-i="${v[a]}"][data-d="-1"]`);return lee(this.marco,'Linea.orden()')===v&&envia()}
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
    const o={bubbles:true,pointerId:7,clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.3+Math.random()*.4)};
    s.dispatchEvent(new w.PointerEvent('pointerdown',o));s.dispatchEvent(new w.PointerEvent('pointerup',o));

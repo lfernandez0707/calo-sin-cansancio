@@ -147,6 +147,7 @@ function pintarM(){
   clave+=E.k+f}
  if(g==='bicho'&&(f==='jugar'||f==='votar'))[h,clave]=Impostor.movil(p)||[h,clave];
  if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
+ if(g==='linea'&&f==='jugar')[h,clave]=Linea.movil(p);
  if(g==='trola'&&(f==='jugar'||f==='votar'))[h,clave]=Trola.movil(p);
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
  if(g==='crono'&&f==='jugar')[h,clave]=Crono.movil(p);
@@ -160,6 +161,7 @@ function pintarM(){
  if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=mvPose(n?7:8)+`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>${E.uno?'Os habéis':'Te has'} quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${fmt(r)}.</p>`:''}`}
  if(f==='reveal'&&g==='trola')h+=Trola.pie();
  if(f==='reveal'&&g==='crono')h+=Crono.pie();
+ if(f==='reveal'&&g==='linea')h+=Linea.pie();
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
@@ -167,7 +169,7 @@ function pintarM(){
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
- Dibujo.monta();Subasta.monta();
+ Dibujo.monta();Subasta.monta();Linea.monta();
  mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':mando());mvMira();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }

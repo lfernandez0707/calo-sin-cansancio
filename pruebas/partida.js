@@ -99,7 +99,7 @@ const CASOS={
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, todos los juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
- equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','crono','bomba']}},
+ equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','crono','bomba','linea']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  dibujo:{t:'El retrato robot: recargar un móvil a medio dibujo, no pulsar Enviar y recargar la tele al votar',n:4,op:{antes:"G.cfg.juegos=['dibujo'];emitir()",juegos:['dibujo']},async eventos(s){
   const [r,z,h]=s.robots.filter(x=>x.M.id!==s.G.orden[0]);/* el mando tiene que seguir jugando */r.quieto=z.quieto=true;await enFase(s,'jugar');
@@ -117,6 +117,30 @@ const CASOS={
   const a=await s.recargaTele(),orden=x=>x.dib.map(o=>o.s+o.id+o.t).join();comprueba(s.G.fase==='votar'&&orden(a)===orden(s.G)&&s.tele.contentDocument.querySelectorAll('.dbg .dbs').length===4,'al recargar la tele siguen los mismos dibujos en el mismo orden');
   for(const v of['<img src=x>','00AAA','90AAAA','00////',5,null,{a:1},['00AAAA'],'00AAAA.'.repeat(500),'00'+'_'.repeat(4)])if(lee(s.tele,'Dibujo.recibe('+JSON.stringify(v)+')')!==null)comprueba(false,'la tele acepta basura: '+String(v).slice(0,20));
   r.quieto=z.quieto=false}},
+ linea:{t:'La línea del tiempo: arrastrar, flechas, sin pulsar Listo, sin tocar nada y recargar móvil y tele',n:5,op:{irregular:true,antes:"G.cfg.juegos=['linea'];emitir()",juegos:['linea']},async eventos(s){
+  const [r,z,h,q]=s.robots.filter(x=>x.M.id!==s.G.orden[0]),G=()=>s.G;r.quieto=z.quieto=h.quieto=true;
+  /* los años y el orden bueno no salen de la tele hasta revelar */
+  let miradas=0;const fugas=new Set(),mira=setInterval(()=>{const g=G();if(!g||g.juego!=='linea'||!g.lin||!['jugar','suspense'].includes(g.fase))return;miradas++;
+   for(const x of s.robots){const E=x.E;if(E&&E.k===g.k&&E.fase!=='reveal'&&(E.d.fin||E.d.res||E.d.a||E.d.o||g.lin.a.some(a=>JSON.stringify(E.d).includes(a))))fugas.add(x.nombre+' en '+g.fase)}},60);
+  await enFase(s,'jugar');await hasta(()=>[r,z,h].every(x=>x.q('#lnl[data-ya]')),8000,'salen las fichas');
+  const arrastra=(x,f,pos,sin)=>{const c=x.q(`.lnc[data-f="${f}"]`),l=x.q('#lnl').getBoundingClientRect(),b=c.getBoundingClientRect(),w=c.ownerDocument.defaultView,y0=b.top+b.height/2,y1=l.top+l.height*(pos+.5)/4,
+   ev=(t,y)=>c.dispatchEvent(new w.PointerEvent(t,{bubbles:true,cancelable:true,pointerId:9,pointerType:'touch',clientX:b.left+80,clientY:y}));ev('pointerdown',y0);for(let i=1;i<=8;i++)ev('pointermove',y0+(y1-y0)*i/8);if(!sin)ev('pointerup',y1)};
+  arrastra(r,'0',3);comprueba(lee(r.marco,'Linea.orden()')==='1230','arrastrar la primera ficha al final la deja la última');
+  r.toca('[data-m=lnm][data-i="0"][data-d="-1"]');comprueba(lee(r.marco,'Linea.orden()')==='1203','la flecha la sube un puesto');
+  await pausa(300);/* las fichas acaban de moverse */arrastra(r,'1',2,true);const antes=lee(r.marco,'Linea.orden()');r.marco.contentWindow.__vieja=1;r.marco.contentWindow.location.reload();
+  await hasta(()=>!r.marco.contentWindow.__vieja&&r.q('#lnl[data-ya]'),20000,'el móvil vuelve a las fichas');comprueba(antes==='2013'&&lee(r.marco,'Linea.orden()')===antes,'al recargar a medio arrastrar sigue el orden ('+antes+')');
+  /* z mueve y no pulsa Listo; h no toca nada */
+  z.toca('[data-m=lnm][data-i="3"][data-d="-1"]');r.toca('[data-m=linea]');await hasta(()=>G().resp[r.M.id],6000,'llega el orden de quien pulsa Listo');comprueba(G().resp[r.M.id]===antes,'a la tele le llega ese orden');
+  for(const v of['0012','01234','012','abcd',5,null,{a:1},['0123'],'4012'])if(lee(s.tele,'Linea.recibe('+JSON.stringify(v)+')')!==null)comprueba(false,'la tele acepta basura: '+v);
+  const g0=await s.recargaTele();comprueba(G().fase==='jugar'&&G().lin.o===g0.lin.o&&G().resp[r.M.id]===antes,'al recargar la tele sigue la misma ronda');
+  lee(s.tele,'G.hasta=Date.now()+9000;emitir()');await enFase(s,'suspense');
+  comprueba(G().resp[z.M.id]==='0132','quien ha movido algo y no pulsa Listo manda su orden al acabar');comprueba(G().resp[h.M.id]===undefined,'quien no ha tocado nada no cuenta');
+  await hasta(()=>G().paso===2,8000);await s.recargaTele();comprueba(G().fase==='suspense','al recargar la tele a media línea se vuelve a colocar');await enFase(s,'reveal');
+  const d=G().d,bien=Object.entries(d.res).every(([i,x])=>{const v=G().resp[i],o=G().lin.o;let n=0;for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)n+=o.indexOf(v[a])<o.indexOf(v[b]);return n===x&&(d.pts[i]||0)===[0,0,1,2,3,4,7][x]*(G().final?2:1)});
+  comprueba(bien,'los puntos salen de las parejas bien puestas');comprueba(d.fin.every((x,i)=>!i||x[1]>d.fin[i-1][1])&&s.tele.contentDocument.querySelectorAll('.lns.ya').length===4,'la línea sale entera y en orden');
+  await hasta(()=>r.q('.lnr li b'),6000);comprueba(r.q('.lnr li b').textContent===String(d.fin[0][1]),'el móvil enseña el orden bueno con sus años');
+  h.quieto=z.quieto=r.quieto=false;s.finLinea=()=>{clearInterval(mira);comprueba(miradas>20&&!fugas.size,'los años no llegan a ningún móvil antes de revelar ('+miradas+' miradas)'+(fugas.size?': '+[...fugas]:''))};
+  await enFase(s,'podio');s.finLinea()}},
  trola:{t:'¿Verdad o trola?: el secreto no sale antes de tiempo, recargar, pasar y desconectarse en cada paso',n:4,tope:300,op:{irregular:true,antes:"G.cfg.juegos=['trola'];emitir()",juegos:['trola']},async eventos(s){
   /* se mira todo el rato lo que saben la tele y los móviles: ni el papel ni el arranque antes de cerrar los votos */
   let miradas=0;const fugas=new Set(),limpia=o=>{const {juego,cfg,hechos,nombre,resp,...x}=o;return JSON.stringify(x)};
