@@ -3,117 +3,114 @@
    Tres tipos de ronda en G.d.m: «precio» (se escribe), «duelo» (se toca el más caro o el más barato) y «cesta» (se suma a ojo),
    que siempre es la última. En G.d va lo que se ve: d.it, las cosas {e,n,d}, sin precio; d.u, la moneda; d.s, sitio y fecha.
    El precio bueno está en G.it, en la tele, y no pasa a G.d hasta que se cierran las respuestas.
-   Los productos: tipo|dibujo|nombre|detalle|precio y, en los de antes, |sitio y año. c comida · j juguetes · h casa · t aparatos · p pesetas.
-   Cada precio se leyó en su fuente; no se añade ninguno a ojo. Los de euros llevan la fecha de CUANDO: si se cambian, se cambia también. */
+   Los productos: tipo|dibujo|nombre|detalle|precio y, en los de antes, |sitio y año. j juguetes · c comida · h casa · e colegio · p pesetas.
+   Cada precio se leyó en su fuente; no se añade ninguno a ojo. Los de euros llevan la tienda de TIENDA y la fecha de CUANDO: si se cambian, se cambian también. Un duelo o una cesta son siempre de una sola tienda. */
 const Precio=(()=>{
- const CUANDO='En una tienda de España, diciembre de 2026';
+ const CUANDO='diciembre de 2026',TIENDA={j:'Toys"R"Us',c:'Eroski',h:'Eroski',e:'Eroski'};
  const P=`
-c|🥜|Turrón de Alicante|Caja de 250 g|2.90
-c|🥥|Turrón de coco|Caja de 200 g|1.90
-c|🍫|Turrón de chocolate crujiente|Tableta de 250 g|1.95
-c|🍬|Peladillas|Bolsa de 150 g|2.49
-c|🍰|Pan de Cádiz de mazapán|Caja de 350 g|5.09
-c|🎁|Surtido de mantecados y polvorones|Caja grande, de 1,33 kg|20.95
-c|🍞|Panettone clásico|Caja de 500 g|4.59
-c|🦐|Langostinos cocidos|Bandeja de 900 g|9.49
-c|🍖|Un jamón curado entero|Pieza de 7 a 8 kg|79.00
-c|🍇|Uvas blancas sin pepitas|Medio kilo, para las campanadas|2.80
-c|🍊|Mandarinas|Malla de 1 kg|1.69
-c|🍌|Plátanos de Canarias|1 kg|2.29
-c|🥚|Una docena de huevos|Talla L|3.05
-c|🏺|Aceite de oliva virgen extra|Botella de 1 litro|4.00
-c|🥛|Leche entera|Un cartón de 1 litro|1.15
-c|🍚|Azúcar blanco|Paquete de 1 kg|0.85
-c|🥖|Una barra de pan|Baguette de 220 g|0.57
-c|🍕|Pizza congelada de mozzarella|335 g|3.95
-c|🍗|Croquetas de pollo congeladas|Bolsa de 500 g|4.30
-c|🍪|Galletas María|Cuatro paquetes de 200 g|1.35
-c|☕|Café molido natural|Paquete de 500 g|4.40
-c|🍯|Miel de mil flores|Tarro de 1 kg|5.00
-c|🍫|Chocolate a la taza instantáneo|Bolsa de 350 g|2.30
-c|🐻|Ositos de gominola|Bolsa de 100 g|1.35
-c|🍭|Un bote enorme de gominolas|Tarrina de 1 kg|11.99
-c|💧|Agua mineral|Botella de litro y medio|0.44
-c|🍹|Zumo de naranja con pulpa|Cartón de 1 litro, de nevera|2.09
-c|🥔|Patatas fritas de bolsa|150 g, lisas|1.15
-c|🌻|Pipas aguasal|Bolsa de 200 g|1.10
-c|🍮|Flanes de huevo|Cuatro unidades|1.55
-j|❓|El clásico juego de preguntas y quesitos|De mesa, en caja|26.49
-j|✏️|Juego de mesa de dibujar y adivinar|Con tablero y tarjetas|20.99
-j|🃏|Juego de cartas de colores y números|Versión de echarse faroles|9.99
-j|🛴|Patinete plegable|Infantil, desde 3 años|29.95
-j|🚲|Bici sin pedales|De 2 a 5 años|36.99
-j|⛑️|Casco de bici infantil|Con talla ajustable|17.99
-j|🎨|Un bote de plastilina|85 g, de un color|1.00
-j|🍳|Cocinita con plastilina|Desde 3 años|37.95
-j|✈️|Avión teledirigido|Desde 8 años|39.99
-j|🚑|Ambulancia con muñecos|Desde 4 años|27.99
-j|⚽|Campo de fútbol con jugadores|De juguete, desde 5 años|36.99
-j|👶|Muñeco bebé|De 30 cm, con seis funciones|19.99
-j|🌷|Ramo de tulipanes para construir|De piezas, para adultos|41.00
-j|🦎|Lagarto trepador teledirigido|Desde 4 años|29.99
-j|🎒|Mochila escolar|De 20 litros|29.90
-h|🔋|Diez pilas|De las AA, alcalinas|2.29
-h|🧻|Papel higiénico|Doce rollos de dos capas, el más sencillo|2.45
-h|🦷|Pasta de dientes|Tubo de 75 ml|2.85
-h|🎄|Árbol de Navidad|De 120 cm|12.90
-h|✨|Luces de Navidad|Guirnalda de 120 luces led|7.99
-h|🐪|Portal de Belén con figuras|Cueva rústica, figuras de 7 cm|21.90
-h|👕|Tabla de planchar|De 113 × 34 cm|36.90
-h|☂️|Paraguas plegable automático|De bolso|9.99
-h|🍳|Tres sartenes|De 20, 24 y 28 cm|39.90
-h|🍲|Dos ollas a presión|De 4 y 6 litros|64.90
-h|🧦|Zapatillas de cuadros de estar por casa|De paño, cerradas|10.99
-h|🛒|Carro de la compra|Plegable, de dos ruedas|16.90
-h|🧳|Maleta de cabina|Rígida, con cuatro ruedas|24.90
+j|🐊|Cocodrilo sacamuelas|El que muerde si tocas la muela mala|24.99
+j|🦛|Tragabolas|El de los hipopótamos comilones|24.99
+j|🩺|Operación|El del pitido si tocas el borde|22.99
+j|🕵️|¿Quién es quién?|Juego de mesa|17.99
+j|🔴|Conecta 4|El de las fichas en vertical|16.99
+j|🏠|Monopoly|Edición Madrid|24.99
+j|🎲|Parchís y oca|Los dos juegos en uno|12.99
+j|🔎|Cluedo|El de descubrir al asesino|29.99
+j|❓|Trivial|Edición clásica, con 2.400 preguntas|36.99
+j|🔤|Scrabble|El original, de formar palabras|27.99
+j|🚢|Hundir la flota|Agua, tocado y hundido|23.99
+j|🧱|Jenga|La torre de bloques|18.99
+j|🟩|Cubo de Rubik|El clásico, de 3 × 3|14.99
+j|🎨|Play-Doh|Pack de 4 botes de plastilina|3.74
+j|🖍️|Pizarra mágica|De colores, con sellos|16.99
+j|👗|Muñeca Nancy|Con vestidos para cambiarla|33.59
+j|🎩|Magia Borras|La caja de 100 trucos|22.99
+j|🚦|Simon|El de repetir luces y sonidos|21.99
+j|🤸|Twister|El tapete de los círculos de colores|21.99
+j|🥢|Mikado|Palillos de madera de 26 cm|4.99
+j|🤹|Diábolo|De madera|9.99
+j|🪁|Una cometa|Con forma de animal|19.99
+j|👀|Lince|El juego de mesa, edición familia|31.99
+j|🥚|Tamagotchi|El original, la mascota virtual|24.99
+j|✏️|Pictionary|El de dibujar y adivinar|29.99
+j|♟️|Ajedrez y damas|Los dos juegos en uno|24.99
+j|📻|Walkie-talkies|Infantiles, de juguete|49.99
+j|🎶|Xilófono|De madera, de colores|22.49
+j|🛁|Pompas de jabón|Un bote de 59 ml|1.49
+j|🌈|Muelle de colores|El de toda la vida|1.99
+j|🗺️|Risk|El clásico de conquistar el mundo|39.99
+j|🔢|Bingo|Juego de mesa|14.99
+j|🐛|Gusy Luz|Se ilumina al apretarle la barriga|17.24
+j|🥔|Familia Potato|Para montarle la cara|22.99
+j|🦆|Patito de goma|Para la bañera|1.99
+j|☎️|Teléfono con cara y ruedas|De arrastre, para los más pequeños|15.99
+j|🏀|Balón de baloncesto|De goma, talla 7|7.49
+j|👑|Reyes Magos de Playmobil|Los tres, con sus regalos|15.99
+c|🍪|Lata de galletas danesas|454 g; luego sirve de costurero|3.69
+c|🥫|Cola Cao|El original, bote de 383 g|5.00
+c|🍫|Nocilla|Vaso de 360 g, de un sabor|4.00
+c|🤴|Galletas Príncipe|Paquete de 300 g|2.29
+c|🍩|Donuts|Cuatro, glaseados|2.85
+c|🥐|Bollycao|Paquete de cuatro|3.09
+c|🐾|Pantera Rosa|Paquete de tres pastelitos|2.75
+c|🍲|Avecrem de pollo|Caja de 24 pastillas|2.95
+c|🍭|Chupa Chups|Bolsa de diez|2.25
+c|🍬|Sugus|Bolsa de 150 g|2.99
+c|🥜|Conguitos|Con leche, bolsa de 200 g|4.30
+c|🟡|Lacasitos|Bolsa de 190 g|3.99
+c|☂️|Paragüitas de chocolate|Uno, de 11 g|1.09
+c|🍾|La Casera|Botella de litro y medio|1.29
+c|🍊|Fanta de naranja|Botella de 2 litros|1.99
+c|🥛|Leche condensada La Lechera|Lata de 370 g|3.05
+c|🍮|Flan Royal|Caja para 4 flanes|1.31
+c|🍘|Galletas Tosta Rica|Caja de 570 g|2.95
+c|🌾|Galletas Digestive|Caja de 700 g|3.99
+c|🥤|Horchata|Botella de 1 litro|1.76
+c|🥄|Natillas de vainilla|Cuatro, de 120 g|2.39
+c|🌻|Pipas aguasal|Bolsa de 190 g|3.19
+c|🐟|Sardinas en aceite de oliva|Lata de 115 g|1.99
+c|🧁|Magdalenas redondas|Paquete de 464 g|3.45
+c|🎁|Turrón de Alicante|Caja de 250 g|2.90
+c|🍡|Peladillas|Bolsa de 150 g|2.49
+h|🧵|Costurero|En caja de metal, con hilos y tijeras|3.50
+h|🧺|Pinzas de la ropa|De madera, 24|1.45
+h|🧽|Estropajos verdes|Paquete de tres|2.39
+h|🧼|Jabón en pastilla|Del de lavar a mano, 226 g|1.22
+h|👞|Betún marrón|Una lata|3.35
+h|⚪|Bolas antipolillas|Bolsa de 20|3.15
+h|🍽️|Fairy|Verde, botella de 654 ml|3.39
+h|🥫|Abrelatas de palomilla|El que hay que saber usar|6.59
 h|☕|Cafetera italiana|De aluminio, para 9 tazas|14.90
-h|🍞|Tostador|De dos ranuras|19.90
-h|🥪|Sandwichera|Para dos sándwiches grandes|19.90
-h|🍟|Freidora de aire|De 6 litros|47.90
-h|⏲️|Microondas sin grill|De los sencillos|59.90
-h|🧺|Lavadora|De 8 kg y 1.400 revoluciones|386.84
-h|❄️|Frigorífico con congelador|De 262 litros y 1,76 m de alto|329.00
-t|📺|Tele de 32 pulgadas|Con internet|139.00
-t|📺|Tele de 65 pulgadas|4K, con internet|499.00
-t|📞|Móvil de teclas|Solo para llamar|39.90
-t|📱|Móvil moderno de 6,7 pulgadas|Con 256 GB|499.00
-t|🎧|Auriculares sin cable|De botón, por bluetooth|13.99
-t|🔊|Altavoz portátil|De 15 W, aguanta el agua|19.99
-t|⌚|Reloj inteligente|De los sencillos|29.90
-t|🖱️|Ratón sin cable|Para el ordenador|16.90
-t|💾|Memoria USB|De 64 GB|15.99
-t|🖨️|Impresora|Imprime, copia y escanea|49.90
-t|📖|Libro electrónico|Pantalla táctil de 6 pulgadas|149.00
-t|📻|Radio portátil|De las de toda la vida|11.90
-t|⏰|Radio despertador|Para la mesilla|21.90
-t|💻|Ordenador portátil|De 15,6 pulgadas y 256 GB|479.00
-t|📱|Tableta|De 10,9 pulgadas y 128 GB|329.00
+h|🛒|Carro de la compra|Plegable, de dos ruedas|16.90
+h|☔|Paraguas plegable|Automático|9.99
+h|👕|Tabla de planchar|De 113 × 34 cm|36.90
+h|📻|Radio portátil|La de escuchar el partido|11.90
+h|🧦|Zapatillas de cuadros|De paño, de estar por casa|10.99
+e|🖊️|Bolígrafos Bic|Cinco Cristal, azules|2.79
+e|🌈|Boli de cuatro colores|Bic, con el cuerpo metalizado|2.99
+e|🖍️|Plastidecor|Caja de 12|2.19
+e|✏️|Lápices Alpino|Caja de 12|3.39
+e|🟩|Gomas Milan|Cuatro, del modelo 430|1.49
+e|📐|Compás|Con accesorios, 5 piezas|6.79
+e|📏|Regla de 30 cm|Plana y transparente|1.39
+e|✂️|Tijeras escolares|De 13 cm, con punta roma|4.59
+e|📎|Grapadora|Con 400 grapas|8.99
+e|📁|Carpeta azul de cartón|Con gomas y solapas|1.99
+e|📓|Cuaderno de cuadros|A4, 80 hojas, tapa de plástico|3.59
+e|🗄️|Archivador jaspeado|De cartón, con su caja|3.39
 p|🚗|Un SEAT 600|Recién salido de fábrica|65000|España, 1957
 p|🥖|Una barra de pan|De las de diario|9|Lugo, 1977
 p|☕|Un kilo de café|En el supermercado|195|Lugo, 1977
-p|🧀|Un kilo de queso|En el supermercado|200|Lugo, 1977
-p|🥔|Un kilo de patatas|En el supermercado|7|Lugo, 1977
-p|🍊|Un kilo de naranjas|En el supermercado|37|Lugo, 1977
-p|🐚|Un kilo de mejillones|En el supermercado|35|Lugo, 1977
 p|🏺|Un litro de aceite de oliva|En el supermercado|72|Lugo, 1977
 p|⛽|Un litro de gasolina|En el surtidor|24|Lugo, 1977
 p|📺|Una tele pequeña|De 12 pulgadas|10750|Lugo, 1977
+p|🚇|Un billete sencillo de metro|Un solo viaje|3|Madrid, 1970
 p|☕|Un café en el bar|Justo antes del euro|140|Madrid, 2001
 p|📰|El periódico|Justo antes del euro|150|España, 2001
 p|🎬|Una entrada de cine|Justo antes del euro|825|España, 2001
 p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001
-p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000|España, 2001
-p|🎟️|Un décimo de la Lotería de Navidad|Aquel año subió al doble|1000|España, 1967
-p|🚇|Un billete sencillo de metro|Un solo viaje|3|Madrid, 1970
-p|🚇|Un billete sencillo de metro|Un solo viaje|65|Madrid, 1989
-p|📰|Un periódico|El de cada mañana|3|Madrid, 1961
-p|🚌|Un bonobús|Diez viajes|105|Madrid, 1979
-p|📖|Una revista de tebeos|El primer número de una muy famosa|140|España, abril de 1987
-p|🎮|Una consola de 8 bits|Nueva, con dos mandos y un juego|25000|España, 1988
-p|👾|Un cartucho de tenis|Para la consola de 8 bits|4200|España, 1988
-p|🎮|Una consola de 64 bits|Recién salida|34990|España, 1997
-p|🕹️|Una consola de bolsillo|La que se jugaba en horizontal|19990|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):''}});
- const VISTOS='calo-precios',CESTAS={c:['La cesta de la compra',4],j:['La carta a los Reyes',3],h:['Para estrenar casa',3],t:['El escaparate de los aparatos',3]};
+p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):'',t:TIENDA[c]||''}});
+ const VISTOS='calo-precios',CESTAS={c:['La cesta de la compra',4],j:['La carta a los Reyes',3],h:['Cosas de casa',3],e:['La vuelta al cole',3]};
  const al=l=>l[Math.floor(Math.random()*l.length)],mezcla=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
  const miles=t=>t.replace(/\B(?=(\d{3})+$)/g,'.'),cifra=(v,u)=>u==='€'?(([e,c])=>miles(e)+','+c)(Number(v).toFixed(2).split('.')):miles(String(Math.round(v)));
  const din=(v,u)=>cifra(v,u)+(u==='€'?' €':Math.round(v)===1?' peseta':' pesetas');
@@ -128,11 +125,10 @@ p|🕹️|Una consola de bolsillo|La que se jugaba en horizontal|19990|España, 
  /* ---- qué toca ---- se gastan todos antes de repetir, y al acabarse se guarda la mitad más reciente */
  const memo0=()=>{let m={};try{m=JSON.parse(localStorage.getItem(VISTOS))||{}}catch(e){}return{v:Array.isArray(m.v)?m.v:[],n:+m.n||0,a:+m.a||0}};
  function libres0(M,f,k){const de=P.filter(f);let l=de.filter(p=>!M.v.includes(p.id));if(l.length<k){const ids=de.map(p=>p.id),q=M.v.filter(i=>ids.includes(i)),ult=M.v.slice(-20)/* dos partidas largas: eso no vuelve nunca, aunque falte */,tira=q.slice(0,Math.max(k-l.length,q.length-Math.floor(de.length/2))).filter(i=>!ult.includes(i));M.v=M.v.filter(i=>!tira.includes(i));l=de.filter(p=>!M.v.includes(p.id))}return l}
- const parecidos=(a,b)=>{const r=Math.max(a.a,b.a)/Math.min(a.a,b.a);return a!==b&&a.an===b.an&&r>=1.06&&r<=(a.an?6:3.5)};
+ const parecidos=(a,b)=>{const r=Math.max(a.a,b.a)/Math.min(a.a,b.a);return a!==b&&a.t===b.t&&r>=1.06&&r<=3.5};
  function pareja(M){
-  const antes=Math.random()<.34;
-  for(const f of antes?[p=>p.an==='1977'||p.an==='2001',p=>!p.an]:[p=>!p.an]){const l=mezcla(libres0(M,f,8));for(const a of l){const b=l.find(b=>parecidos(a,b));if(b)return[a,b]}}
-  const a=P[0];return[a,P.find(b=>parecidos(a,b))]}
+  const l=mezcla(libres0(M,p=>!p.an,8));for(const a of l){const b=l.find(b=>parecidos(a,b));if(b)return[a,b]}
+  const a=P[0];return[a,P.find(b=>!b.an&&parecidos(a,b))]}
  /* el tipo se queda fijo en cada ronda aunque se cambie la pregunta o se recargue la tele */
  function tipo(M){
   if(G.prt&&G.prt.r===G.ronda&&G.prt.h===G.hechos.length)return G.prt;
@@ -145,7 +141,7 @@ p|🕹️|Una consola de bolsillo|La que se jugaba en horizontal|19990|España, 
    l=mezcla(li).slice(0,CESTAS[c][1]);G.it={a:cent(l.reduce((s,p)=>s+p.a,0)),pr:l.map(p=>p.a)};d={t:'El escaparate',c:CESTAS[c][0],q:'¿Cuánto suma todo?'}}
   else{l=[al(libres0(M,p=>!!p.an===!!t.a,1))];G.it={a:l[0].a,pr:[l[0].a]};d={t:t.a?'El precio de antes':'El precio',q:'¿Cuánto '+(t.a?'costaba':'cuesta')+'?'}}
   M.v.push(...l.map(p=>p.id));try{localStorage.setItem(VISTOS,JSON.stringify(M))}catch(e){}
-  const an=l[0].an,si=[...new Set(l.map(p=>p.s))];return{...d,m:t.t,u:an?'pts':'€',s:an?(si.length>1?'En España, '+an:'En '+si[0]):CUANDO,it:l.map(ve)}}
+  const an=l[0].an;return{...d,m:t.t,u:an?'pts':'€',s:an?'En '+l[0].s:'Precio en '+l[0].t+', '+CUANDO,it:l.map(ve)}}
  function recibe(p,v){
   if(G.fase!=='jugar'||typeof v!=='number'||!isFinite(v))return;if(G.d.m==='duelo')return v===0||v===1?v:undefined;
   if(v<0||v>9999999)return;return G.d.u==='€'?cent(v):Math.round(v)}
