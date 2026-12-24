@@ -57,7 +57,7 @@ const Retrato=(()=>{
    +toq+A(B[o.barba])+`<path d="${cej}" fill="none" stroke="${o.piel===3&&o.tinte!==4?T:cc}" stroke-width="${cw}" stroke-linecap="round"/><g fill="${T}">${ojo}</g>${boca}<path d="${nar}" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>${gaf}`+A(alante+cab)}
  /* retratos ya hechos, para elegir de un toque */
  const HECHOS=[
-  {piel:1,cara:0,pelo:14,tinte:7,barba:4,ropa:7},
+  {piel:1,cara:0,pelo:14,tinte:4,barba:4,ropa:7},
   {piel:1,pelo:8,tinte:0,cejas:2,ropa:8},
   {piel:1,cara:0,pelo:13,tinte:1,cejas:2,ojos:2,boca:1,toque:5,ropa:8},
   {piel:0,cara:3,pelo:8,tinte:0,boca:1,ropa:9},
