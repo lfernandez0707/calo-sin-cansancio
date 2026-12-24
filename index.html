@@ -27,6 +27,10 @@
 <canvas id="fx"></canvas>
 <button id="llena" hidden>Pantalla completa</button>
 <div id="toast" role="status"></div>
+<script>/* si un archivo del juego no baja, se vuelve a intentar solo: hasta tres veces */
+addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||window.reintento)return;let n=0;try{n=+sessionStorage.getItem('calo-reintento')||0;sessionStorage.setItem('calo-reintento',n+1)}catch(x){n=3}
+ window.reintento=1;if(n<3)setTimeout(()=>location.reload(),1500*(n+1));else{try{sessionStorage.removeItem('calo-reintento')}catch(x){}const d=document.createElement('button');d.className='btn red';d.style.cssText='position:fixed;inset:40% 10% auto;z-index:99';d.textContent='La conexión ha fallado. Toca para volver a cargar';d.onclick=()=>location.reload();document.body.append(d)}},true);
+addEventListener('load',()=>{if(!window.reintento)try{sessionStorage.removeItem('calo-reintento')}catch(x){}});</script>
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.min.js"></script>
 <script src="comun.js?v=9"></script>
