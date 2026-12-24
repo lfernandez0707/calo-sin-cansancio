@@ -411,7 +411,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  function definicion(l,facil,no){
   const v=usadas(),t=BANCO.filter(b=>b.l===l&&!no.includes(b.q)),niv=t.filter(b=>b.v===(facil?'f':'n')),nuevas=x=>x.filter(b=>!v.includes(b.s[0]));
   let c=nuevas(niv);if(!c.length&&!facil)c=nuevas(t);
-  const b=c.length?azarDe(c):(niv.length?niv:t).slice().sort((a,z)=>v.indexOf(a.s[0])-v.indexOf(z.s[0]))[0];
+  const b=c.length?azarDe(c):(facil&&niv.length?niv:t).slice().sort((a,z)=>v.indexOf(a.s[0])-v.indexOf(z.s[0]))[0];
   try{localStorage.setItem(USADAS,JSON.stringify([...v.filter(x=>x!==b.s[0]),b.s[0]]))}catch(e){}return b}
  const pista=(l,c)=>(c?'Contiene la ':'Empieza por ')+l;
  /* turrones: la escala de los demás juegos */
@@ -430,7 +430,8 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  const cuenta0=()=>G.rep.rosco||(G.rep.rosco={});
  const menos=(l,k)=>{const c=cuenta0();return mezcla(l).sort((a,b)=>(c[k(a)]||0)-(c[k(b)]||0))};
  function bandos(js){
-  if(porEquipos()){const e=menos(equipos().filter(e=>e.js.some(p=>js.includes(p))),e=>'e'+e.i).slice(0,2);if(e.length>1)return e.map(e=>({k:['e'+e.i],ids:e.js.map(p=>p.id),n:e.n,c:e.c}))}
+  if(js.length<2)js=lista();/* si solo queda un móvil despierto, cuentan todos */
+  if(porEquipos()){const q=equipos().filter(e=>e.js.some(p=>js.includes(p))),e=menos(q.length>1?q:equipos(),e=>'e'+e.i).slice(0,2);if(e.length>1)return e.map(e=>({k:['e'+e.i],ids:e.js.map(p=>p.id),n:e.n,c:e.c}))}
   const l=menos(js,p=>p.id),t=unMovil()?1:Math.max(1,Math.min(4,Math.floor((js.length-1)/2))),x=mezcla(l.slice(0,t*2));
   return [0,1].map(i=>{const g=x.slice(i*t,i*t+t);return{k:g.map(p=>p.id),ids:g.map(p=>p.id),n:t>1?['Rojos','Azules'][i]:g[0].n,c:t>1?['#a8261c','#28506e'][i]:g[0].c}})}
  function plantea(js){
@@ -467,7 +468,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   const d=G.d,b=d.b[i],l=voces(b);d.tu=i;if(!misma||b.v<0)b.v++;d.voz=l.length?l[b.v%l.length]:{i:'',n:b.n};
   d.i=pendiente(b);d.n++;d.df='';d.co=RARAS.includes(d.ls[d.i])&&pregunta0()?pregunta0().c:0;d.est='listos';d.juez=juezDe();pone(sg||LISTOS);music('ambiente');ve()}
  function arranca(){const d=G.d,b=d.b[d.tu];d.era='';saca();G.ros.t0=b.t;d.est='va';visto=true;G.tot=d.seg;G.hasta=Date.now()+b.t*1000;music('tension');tone(880,.3,'triangle',.2);ve()}
- const cambia=b=>{const d=G.d;if(!acabado(d.b[1-b]))turno(1-b);else if(!acabado(d.b[b]))turno(b);else fin()};
+ const cambia=b=>{const d=G.d;if(!acabado(d.b[1-b]))turno(1-b);else if(!acabado(d.b[b]))turno(b);else cierraTodo()};
  const queda=()=>Math.max(0,(G.hasta-Date.now())/1000);
  const letra=(b,i,v)=>{b.r=b.r.slice(0,i)+v+b.r.slice(i+1)};
  function marca(v){
@@ -475,8 +476,8 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   letra(b,d.i,v);b.u=d.i;d.uv={b:d.tu,i:d.i,v,n:d.n,j:d.juez,voz:d.voz};d.era=v==='x'?`${d.ls[d.i]}: era «${G.ros.sol}»`:'';
   if(v==='o'){ding();if(pendiente(b)<0){sello('¡Rosco entero!');fanfare()}else if(b.t>=1){d.i=pendiente(b);if(va){saca();G.ros.t0=b.t;ve()}else turno(d.tu,0,true);return}}else if(v==='x')buzz();else tick();
   cambia(d.tu)}
- function tiempo(){const d=G.d;d.b[d.tu].t=0;d.uv=null;d.era=`${d.ls[d.i]}: era «${G.ros.sol}»`;sello('¡Tiempo!');buzz();cambia(d.tu)}
- function fin(){const d=G.d;d.est='fin';d.df='';d.n++;pone(FIN);music('ambiente');fanfare();ve()}
+ function agotado(){const d=G.d;d.b[d.tu].t=0;d.uv=null;d.era=`${d.ls[d.i]}: era «${G.ros.sol}»`;sello('¡Tiempo!');buzz();cambia(d.tu)}
+ function cierraTodo(){const d=G.d;d.est='fin';d.df='';d.n++;pone(FIN);music('ambiente');fanfare();ve()}
  /* el juez se ha equivocado: la letra cambia y sigue quien debía seguir */
  function corrige(v){
   const d=G.d,u=d.uv;if(!u||u.v===v||!['listos','va','fin'].includes(d.est))return;const b=d.b[u.b];u.v=v;letra(b,u.i,v);d.era='';ding();
@@ -486,19 +487,19 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   const d=G.d,g=ganador(d.b),o=d.b.map(b=>cuantos(b.r,'o')),pts={},por=d.por={},mas=(i,n,t)=>{if(!G.j[i])return;pts[i]=(pts[i]||0)+n;por[i]=(por[i]?por[i]+' · ':'')+t};
   if(o[0]+o[1])d.b.forEach((b,k)=>b.ids.forEach(i=>{if(g===k)mas(i,GANA,'Gana su bando');else if(g<0)mas(i,EMPATE,'Empate');else if(o[k])mas(i,PIERDE,'Aciertos de su bando');if(o[k]===d.ls.length)mas(i,LLENO,'Rosco entero')}));
   d.gana=g;Object.keys(d.res).forEach(i=>{if(g>=0&&i!==d.juez&&d.res[i]===String(g))mas(i,ACIERTO,'Acierta quién gana')});if(neutral(d.juez))mas(d.juez,JUEZ,'Por hacer de juez');
-  d.sol=g<0?`Empate a ${o[0]}`:o[0]===o[1]?`Gana ${d.b[g].n}: empate a ${o[0]}, con menos fallos`:`Gana ${d.b[g].n}: ${o[g]} a ${o[1-g]}`;if(d.b[0].ids.length>1&&!porEquipos())d.sol=d.sol.replace('Gana ','Ganan los ');repartir(pts)}
+  d.sol=g<0?`Empate a ${o[0]}`:o[0]===o[1]?`Gana ${d.b[g].n}: empate a ${o[0]}, con menos fallos`:`Gana ${d.b[g].n}: ${o[g]}\u00a0a\u00a0${o[1-g]}`;if(d.b[0].ids.length>1&&!porEquipos())d.sol=d.sol.replace('Gana ','Ganan los ');repartir(pts)}
 
  /* ---- lo que llama tele.js ---- */
  const recibe=(p,v)=>juegan0().includes(p.id)||p.id===G.d.juez||v!=='0'&&v!=='1'?undefined:v;
  function cierra(){
-  if(G.fase!=='jugar')return;const d=G.d;d.res={};Object.keys(G.resp).forEach(i=>{if(G.j[i]&&(G.resp[i]==='0'||G.resp[i]==='1'))d.res[i]=G.resp[i]});
+  if(G.fase!=='jugar')return;const d=G.d;clearTimeout(cierre);cierre=0;d.res={};Object.keys(G.resp).forEach(i=>{if(G.j[i]&&(G.resp[i]==='0'||G.resp[i]==='1'))d.res[i]=G.resp[i]});
   d.tu=Math.random()<.5?0:1;G.fase='juicio';turno(d.tu,PRIMERO);sello('¡A por el rosco!')}
- const espera=()=>G.juego==='rosco'&&G.fase==='jugar'&&G.tot-quedan()<10;/* que dé tiempo a ver quién va con quién */
- const boton=()=>!mia()?'':G.fase==='jugar'?'Cerrar las apuestas':G.fase==='juicio'?{listos:'¡En marcha el reloj!',va:'Pasapalabra',ver:'Ha acertado',fin:'Dar los turrones'}[G.d.est]||'':'';
+ const aguarda=()=>G.juego==='rosco'&&G.fase==='jugar'&&G.tot-quedan()<10;/* que dé tiempo a ver quién va con quién */
+ const boton=()=>!mia()?'':G.fase==='jugar'?'Empezar el rosco':G.fase==='juicio'?{listos:'¡En marcha el reloj!',va:'Pasapalabra',ver:'Ha acertado',fin:'Dar los turrones'}[G.d.est]||'':'';
  const avanza=()=>{const e=G.d.est;e==='listos'?arranca():e==='va'?marca('p'):e==='ver'?marca('o'):e==='fin'&&paga()};
  function vence(){
   if(!mia()||!['jugar','juicio'].includes(G.fase))return false;const e=G.d.est;G.hasta=0;
-  if(G.fase==='jugar')cerrar();else if(e==='va')tiempo();else if(e==='ver')marca('x');else avanza();return true}
+  if(G.fase==='jugar')cerrar();else if(e==='va')agotado();else if(e==='ver')marca('x');else avanza();return true}
  setInterval(()=>{if(visto||typeof G==='undefined'||!mia()||!enMarcha||G.fase!=='juicio')return;visto=true;if(G.d.est==='va'){para();ve()}},300);
  /* del móvil: el juez, para la definición n; y quien juega, para pedirlas fáciles */
  function oye(p,m){
@@ -533,12 +534,12 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  function centro0(){
   const d=G.d,L=d.ls[d.i],era=d.era?`<p class="roe">${esc(d.era)}</p>`:'',b=d.b[d.tu],solo=d.voz&&d.voz.n===b.n;
   if(d.est==='fin'){const g=ganador(d.b),o=d.b.map(b=>cuantos(b.r,'o'));return `${era}<b class="ans m">${o[0]} a ${o[1]}</b><p class="lema">${g<0?'¡Empate!':(d.b[0].ids.length>1&&!porEquipos()?'¡Ganan los ':'¡Gana ')+esc(d.b[g].n)+'!'}</p>`}
-  if(d.est==='listos')return `${era}<p class="q2">${solo?'Turno de':`Turno de ${esc(b.n)}. Contesta`}</p><b class="ans m" style="color:${b.c}">${esc(d.voz.n)}</b><p class="lema">Con la ${L}</p>`;
+  if(d.est==='listos')return `${era}<p class="q2">${solo?'Turno de':`${esc(b.n)}: contesta`}</p><b class="ans m" style="color:${b.c}">${esc(d.voz.n)}</b><p class="lema">Con la ${L}</p>`;
   return `<p class="rop"><b>${esc(d.voz.n)}</b>${d.fc?' <small>fácil</small>':''}</p><p class="rol">${pista(L,d.co)}</p><div class="q">${esc(d.df)}</div>${d.est==='ver'?`<b class="ans m">${esc(G.ros.sol)}</b>`:''}`}
  function tele(){
   const d=G.d,j=G.j[d.juez],hay=j&&vivo(j),b=(a,t)=>`<button class="btn sm ghost" data-ro="${a}">${t}</button>`,u=d.uv;
-  const nota=d.est==='ver'?'¿Ha acertado?':hay?`Juez: <b>${esc(j.n)}</b>, en su móvil`:'Sin juez: contestad y mirad la solución';
-  const bot=d.est==='ver'?b('x','Ha fallado'):d.est==='va'?(hay?'':b('ver','Ver la solución'))+(d.fc?'':b('facil','Más fácil')):u&&!(d.est==='listos'&&d.n<2)?b('corr',u.v==='o'?`La ${d.ls[u.i]} era fallo`:`La ${d.ls[u.i]} era acierto`):'';
+  const nota=d.est==='ver'?'¿Ha acertado?':hay?`Juez: <b>${esc(j.n)}</b>, en su móvil`:'Sin juez';
+  const bot=d.est==='ver'?b('x','Ha fallado'):d.est==='va'?(hay?'':b('ver','Ver la solución'))+(d.fc?'':b('facil','Más fácil')):u?b('corr',u.v==='o'?`La ${d.ls[u.i]} era fallo`:`La ${d.ls[u.i]} era acierto`):'';
   return `<section class="hoja juego ros">${cab(juego('rosco').name)}<div class="centro"><div class="card roj">${anillo(0)}<div class="roq">${centro0()}</div>${anillo(1)}</div></div>${G.hasta?reloj():''}${pie(`<span class="note">${nota}</span>${bot}${d.est==='fin'?'':b('acaba','Acabar ya')}`)}</section>`}
  function resultado(){
   const d=G.d,g=d.gana,r=Object.entries(d.res||{}).filter(([i])=>i!==d.juez),fl=[];
@@ -547,7 +548,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ro]');if(!b||!mia()||eligiendo||G.fase!=='juicio')return;A();const a=b.dataset.ro,d=G.d;
   if(a==='x')marca('x');if(a==='facil')masFacil();if(a==='corr'&&d.uv)corrige(d.uv.v==='o'?'x':'o');
   if(a==='ver'&&d.est==='va'){d.b[d.tu].t=queda();d.est='ver';pone(VER);ve()}
-  if(a==='acaba'&&d.est!=='fin'){if(d.est==='va')d.b[d.tu].t=queda();d.era='';d.uv=null;fin()}});
+  if(a==='acaba'&&d.est!=='fin'){if(d.est==='va')d.b[d.tu].t=queda();d.era='';d.uv=null;cierraTodo()}});
 
  /* ================= MÓVIL ================= */
  let J=null,pasoT=0,pasoN='';/* J: el último toque del juez, que se repite solo hasta que la tele pasa de definición */
@@ -568,10 +569,10 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   const m=mio(),B=d.b[m<0?0:m];
   if(E.fase==='jugar'){
    if(m>=0){const co=B.ids.filter(i=>i!==M.id).map(nJ);return[espera(E.uno||E.eq.length?`¡Juega ${esc(B.n)}!`:'¡Te toca jugar!',`${co.length?`Vas con ${esc(co.join(', '))}. `:''}Se contesta en voz alta${co.length||E.uno?' y os podéis ayudar':''}.`,7)+(E.uno?'':botonFacil()),'juga'+E.k+(d.fa||[]).includes(M.id)]}
-   if(d.juez===M.id)return[espera('Tú eres el juez','Verás la solución aquí. Que no la vea nadie.',2)+'<p>Marca si aciertan, fallan o dicen «pasapalabra». Cobras 2 turrones por el trabajo.</p>','juez'+E.k];
+   if(d.juez===M.id)return[espera('Tú eres el juez','Aquí verás la solución: que no la vea nadie. Marca si aciertan, fallan o dicen «pasapalabra». Cobras '+JUEZ*(E.final?2:1)+' turrones.',2),'juez'+E.k];
    const p=yo(),ya=(env||p.ok)&&!edita;
    if(ya)return[`<div class="espera enviada"><h2>${pend?'Enviando tu apuesta…':'Apuesta guardada'}</h2>${env&&d.b[env.v]?`<p class="tuya"><span>Crees que ganará</span><b>${esc(d.b[env.v].n)}</b></p>`:''}<p class="${pend?'yendo':'llego'}">${pend?'Se reintenta solo. No cierres esta página.':'✓ La tele ya la tiene.'}</p>${tiempo()}<button class="btn ghost" data-m="corrige">Cambiar la apuesta</button></div>`,'enviada'+!!pend+E.k+(env&&env.v)];
-   return[`<div class="pm"><h2>¿Quién ganará?</h2>${tiempo()}</div><p>Si aciertas, 3 turrones${E.final?', y hoy valen doble':''}.</p><div class="roa">${d.b.map((x,k)=>`<button data-m="vota" data-id="${k}" style="--c:${x.c}" aria-pressed="${!!env&&env.v===String(k)}"><b>${esc(x.n)}</b>${x.ids.length>1?`<span>${esc(x.ids.map(nJ).join(', '))}</span>`:''}</button>`).join('')}</div>${edita?mvDejar():''}`,'apue'+edita+E.k]}
+   return[`<div class="pm"><h2>¿Quién ganará?</h2>${tiempo()}</div><p>Si aciertas, ${ACIERTO*(E.final?2:1)} turrones.</p><div class="roa">${d.b.map((x,k)=>`<button data-m="vota" data-id="${k}" style="--c:${x.c}" aria-pressed="${!!env&&env.v===String(k)}"><b>${esc(x.n)}</b>${x.ids.length>1?`<span>${esc(x.ids.map(nJ).join(', '))}</span>`:''}</button>`).join('')}</div>${edita?mvDejar():''}`,'apue'+edita+E.k]}
   const e=d.est,L=d.ls[d.i],bt=d.b[d.tu],u=d.uv,z=d.voz||{n:''};if(pasoN!==E.k+d.n+e){pasoN=E.k+d.n+e;pasoT=Date.now()}
   const corr=u&&u.j===M.id&&e!=='va'&&e!=='ver'?`<button class="btn ghost" data-rj data-m="rocorr" data-v="${u.v==='o'?'x':'o'}">Me he equivocado: la ${d.ls[u.i]} era ${u.v==='o'?'fallo':'acierto'}</button>`:'',fir=e+d.n+d.juez+E.k+(u?u.n+u.v:'')+(d.fa||[]).length;
   if(d.juez===M.id&&e!=='ver'){
@@ -580,7 +581,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
    const s=solucion();
    return[`<div class="pm rod"><h2>${pista(L,d.co)}: ${esc(d.df)}</h2>${tiempo()}</div><p class="tuya ros0"><span>Solución</span><b>${s?esc(s[0]):'Decide tú'}</b>${s&&s[1]?`<small>También vale: ${esc(s.slice(1).join(', '))}</small>`:''}</p><button class="btn big rosi" data-rj data-m="rosi">Acierto</button><div class="rodos">${b('rono','Fallo','big red')}${b('ropasa','Pasa','big ropa')}</div>${d.fc?'':b('rootra','Más fácil')}<p class="note" id="rov0" role="status"></p>`,'jva-'+fir]}
   const def=e==='va'||e==='ver'?`<p class="qm"><b>${pista(L,d.co)}</b><br>${esc(d.df)}</p>`:'';
-  if(e==='fin')return[espera('¡Se acabó!','Mira la tele.',7)+marcador()+corr,'fin-'+fir];
+  if(e==='fin')return[espera('¡Se acabó!','Mira la tele.')+marcador()+corr,'fin-'+fir];
   if(m===d.tu){const yoSoy=!E.uno&&z.i===M.id;return[`<div class="pm"><h2>${yoSoy||E.uno&&z.n===bt.n?'¡Contesta tú!':`Contesta ${esc(z.n)}`}</h2>${tiempo()}</div><p>${yoSoy?'En voz alta. Si no lo sabes, di «pasapalabra».':'Ayudadle, pero vale lo que diga.'}</p>${def}${marcador()}${corr}${yoSoy||E.uno?botonFacil():''}`,'toca'+fir]}
   return[`<div class="pm"><h2>Contesta ${esc(z.n)}</h2>${tiempo()}</div>${def}${marcador()}${corr}${m>=0?`<p>${d.juez?`Juzga ${esc(nJ(d.juez))}. `:''}Después vais vosotros.</p>${E.uno?'':botonFacil()}`:'<p>No soples: tu apuesta está hecha.</p>'}`,'mira'+fir]}
  const tarde=()=>Date.now()-pasoT>500;
@@ -590,4 +591,4 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  JUEGOS.push({id:'rosco',min:2,seg:20,mas:125,grupo:'movil',que:'Una definición por letra, en voz alta y contra el reloj',tono:['rapido'],name:'El rosco',wl:['El','rosco'],color:'#2b6a4d',
   pasos:['Dos bandos, cada uno con su rosco y su reloj. Se contesta en voz alta.','Si aciertas, sigues. Si fallas o dices «pasapalabra», le toca al otro bando.','Gana quien más acierte: 5 turrones cada uno, y 2 el otro bando. El rosco entero, 2 más.','Los demás apostáis quién gana: acertar da 3. El juez cobra 2.']});
  DIB.rosco=()=>dibu(`<circle cx="100" cy="100" r="74" fill="#c98d3a"/><circle cx="100" cy="100" r="34" fill="#fbf3dc"/><g>${[...'ABCDEFGH'].map((c,i)=>{const a=i/8*TAU-TAU/4,x=100+54*Math.cos(a),y=100+54*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${['#50612f','#50612f','#c8281c','#50612f','#f0b428','#28506e','#28506e','#28506e'][i]}"/><text x="${x.toFixed(1)}" y="${(y+7).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="800" fill="#fffaf0" stroke="none">${c}</text>`}).join('')}</g>`);
- return{BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();
+ return{BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();
