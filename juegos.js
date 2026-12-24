@@ -6,7 +6,8 @@ const Juegos=(()=>{
  const FICHA={time:{que:'Dónde y en qué año se hizo la foto',tono:['rapido']},cerca:{que:'Una cifra difícil: gana quien más se acerque',tono:['rapido']},
   trola:{que:'Una anécdota: ¿es verdad o se la inventa?',tono:['risa']},reto:{que:'Cinco cosas de una categoría, a contrarreloj',tono:['rapido']},
   bicho:{que:'Todos saben la palabra menos uno: descubridlo',tono:['risa']},quien:{que:'Votad a quién de la familia le pega más',tono:['rapido','risa']},
-  dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']}};
+  dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']},
+  maletin:{que:'Uno mira y convence; el otro decide si cambia',tono:['risa']},subasta:{que:'Pujad por lo que haríais y cumplidlo en voz alta',tono:['risa']}};
  const GRUPOS=[['movil','Con el móvil'],['persona','En persona']];
  const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más'],['mision.html','Misión secreta','Un encargo por persona para toda la cena; el recuento, a los postres','2 o más'],['cara.html','Cara a cara','Juegos en persona con parejas y equipos al azar, sin móviles','2 o más']];
  const GUARDA='calo-juegos',CUANTOS=5;
