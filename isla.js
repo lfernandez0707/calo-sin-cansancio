@@ -101,6 +101,8 @@ const Isla=(()=>{
   if(p==='turno'){s.tir=elige(a);s.resp={}}
   if(p==='reto'){s.preg=pregunta();s.resp={}}
   if(p==='duelo'){s.preg=pregunta();s.resp={};s.duo={[a]:s.tir&&G.j[s.tir.id]&&vivo(G.j[s.tir.id])?s.tir:elige(a),[s.c.con]:elige(s.c.con)}}
+  /* a una buena tirada de la cima, la música aprieta */
+  if(p==='turno')music(s.f.some(f=>s.n-f.pos<=8)?'tension':'ambiente');
   ruido(p);pinta();emitir()}
  function ruido(p){
   const s=G.isla,c=s.c||{};
@@ -137,7 +139,7 @@ const Isla=(()=>{
  /* n+1 puntos a la misma distancia por el camino, contando con que el fondo se ve aplastado */
  function camino(n){
   const N=1600,l=[en(0)],s=[0];for(let i=1;i<=N;i++){const p=en(i/N),a=l[i-1];l.push(p);s.push(s[i-1]+Math.hypot(p.x-a.x,(p.y-a.y)*1.45))}
-  const o=[];let j=0;for(let k=0;k<n;k++){const q=s[N]*k/(n-.15);while(j<N&&s[j]<q)j++;o.push({...l[j],u:j/N})}o.push({x:CX,y:CY-ALTO-26,u:1});return o}
+  const o=[];let j=0;for(let k=0;k<n;k++){const q=s[N]*k/(n-.15);while(j<N&&s[j]<q)j++;o.push({...l[j],u:j/N})}o.push({x:CX,y:CY-ALTO+34,u:1});return o}
  /* la última terraza va cerrada y llana, como una mesa */
  const arriba=(u,q)=>{const t=T0+u*VUELTAS*2*Math.PI+q*2*Math.PI,k=1-u*.84;return{x:CX+(RX*k*.96+36)*Math.cos(t),y:CY+(RY*k*.96+22)*Math.sin(t)-ALTO*u-6}};
  const r1=n=>n.toFixed(1),d=l=>'M'+l.map(p=>r1(p.x)+' '+r1(p.y)).join('L');
@@ -159,6 +161,10 @@ const Isla=(()=>{
  const barca=()=>`<g class="isbar"><g transform="translate(92 690)" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"><path d="M-46 0h92L30 24h-62Z" fill="#c8281c"/><path d="M0-4v-62" /><path d="M5-62 38-10H5Z" fill="#fff6dc"/><path d="M-5-52-28-10h23Z" fill="#f0b428"/></g></g>`;
  const estrella=(x,y)=>`<g class="isest" transform="translate(${x} ${y}) scale(.72)"><g><path d="M0-34 9-11 34-10 14 5 21 29 0 15-21 29-14 5-34-10-9-11Z" fill="#f0b428" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/></g></g>`;
  const tam=n=>n<45?25:n<58?22:19;
+ const cangrejo=(x,y)=>`<g class="iscan"><g transform="translate(${x} ${y})" stroke="#1b120c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-22 6l-12 8M-20 12l-8 12M22 6l12 8M20 12l8 12M-22-6l-14-10M22-6l14-10" fill="none"/><circle cx="-40" cy="-20" r="9" fill="#e4572e"/><circle cx="40" cy="-20" r="9" fill="#e4572e"/><ellipse rx="25" ry="17" fill="#e4572e"/><circle cx="-8" cy="-5" r="5" fill="#fff"/><circle cx="8" cy="-5" r="5" fill="#fff"/><path d="M-7-4v1M7-4v1M-7 6q7 6 14 0" fill="none"/><path d="M-16-15Q0-46 22-30l-6 15Z" fill="#c8281c"/><path d="M-19-14h38" stroke="#fff" stroke-width="7"/><circle cx="23" cy="-30" r="5" fill="#fff"/></g></g>`;
+ const muneco=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"><circle cy="-14" r="16" fill="#fff"/><circle cy="-38" r="11" fill="#fff"/><path d="M-10-46h20v-12H-10ZM-15-46h30" fill="#1b120c"/><path d="M1-38l12 3-12 2Z" fill="#e4572e" stroke-width="2"/><path d="M-10-28q10 6 20 0" fill="none" stroke="#c8281c" stroke-width="6"/></g>`;
+ const nube=(x,y,k,t)=>`<g class="isnub" style="animation-duration:${t}s"><path transform="translate(${x} ${y}) scale(${k})" d="M-46 14q-22-4-12-22 8-14 24-8 6-22 30-16 18 4 18 18 24-6 28 12 2 16-16 16Z" fill="#fffdf4" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/></g>`;
+ const nieve=()=>`<g fill="#fff" stroke="#8fb0b4" stroke-width="1">${Array.from({length:14},(_,i)=>`<circle class="iscop" style="animation-delay:-${(i*.53).toFixed(2)}s;animation-duration:${4+i%4}s" cx="${CX-118+i*18}" cy="${CY-ALTO-120+(i*37)%50}" r="${2.5+i%3}"/>`).join('')}</g>`;
  let PT=[],R=20;
  function tablero(s){
   PT=camino(s.n);R=tam(s.n);const olas=[[60,130],[860,100],[905,690],[30,560],[230,44],[690,40],[760,752],[250,748]].map(([x,y],i)=>`<path class="isola" style="animation-delay:-${i*.7}s" d="M${x} ${y}q12-12 24 0t24 0 24 0" fill="none" stroke="#e9f6f2" stroke-width="5" stroke-linecap="round"/>`).join('');
@@ -167,10 +173,10 @@ const Isla=(()=>{
    ${olas}<path d="${orilla(62)}" fill="#8fd0c8" opacity=".65"/><path d="${orilla(44)}" fill="#e9f6f2"/><path d="${orilla(32)}" fill="#efd59b" stroke="#1b120c" stroke-width="5"/>${monte()}
    ${barca()}${palmera(48,400,1)}${palmera(958,440,.95)}${palmera(880,640,.85)}
    <path d="${d(PT.slice(0,-1))}" fill="none" stroke="#1b120c" stroke-width="${R*.95}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d(PT.slice(0,-1))}" fill="none" stroke="#b9793a" stroke-width="${R*.6}" stroke-linecap="round" stroke-linejoin="round"/>
-   ${s.cas.map((t,i)=>{const p=PT[i];if(t==='cima')return '';if(!i)return `<g><ellipse cx="${r1(p.x)}" cy="${r1(p.y)}" rx="${R*1.5}" ry="${R*1.05}" fill="#c8281c" stroke="#1b120c" stroke-width="4"/><text x="${r1(p.x)}" y="${r1(p.y+5)}" class="istx">SALIDA</text></g>`;
+   ${s.cas.map((t,i)=>{const p=PT[i];if(t==='cima')return '';if(!i)return `<g><ellipse cx="${r1(p.x)}" cy="${r1(p.y)}" rx="${R*1.5}" ry="${R*1.05}" fill="#c8281c" stroke="#1b120c" stroke-width="4"/><text x="${r1(p.x)}" y="${r1(p.y+5)}" class="istx" style="font-size:${r1(R*.56)}px">SALIDA</text></g>`;
      return `<g><ellipse cx="${r1(p.x)}" cy="${r1(p.y+R*.2)}" rx="${R}" ry="${r1(R*.8)}" fill="#1b120c"/><ellipse cx="${r1(p.x)}" cy="${r1(p.y)}" rx="${r1(R*.95)}" ry="${r1(R*.76)}" fill="${COL[t]}" stroke="#1b120c" stroke-width="3"/>${t==='normal'?`<text x="${r1(p.x)}" y="${r1(p.y+R*.3)}" class="isnu" style="font-size:${r1(R*.82)}px">${i}</text>`:icono(t,p.x,p.y,R/21)}</g>`}).join('')}
-   <g transform="translate(${CX} ${CY-ALTO+4})">${casa(-62,26,.6)}${abeto(58,22,.6)}${abeto(0,22,1)}</g>${estrella(CX,CY-ALTO-40)}
-   <g id="isfic"></g></svg>`}
+   <g transform="translate(${CX} ${CY-ALTO+24})">${casa(-62,26,.6)}${abeto(58,22,.6)}${muneco(84,44,.55)}${abeto(0,22,1)}</g>${estrella(CX,CY-ALTO-14)}
+   ${cangrejo(610,716)}<image class="iscun" href="img/corto/pose1.webp" x="690" y="590" width="150" height="150"/>${nieve()}<g id="isfic"></g>${nube(150,62,1,46)}${nube(820,52,.8,60)}</svg>`}
  /* la ficha: las caras de su gente sobre su color */
  function ficha(id){
   const x=quien(id),l=caras(id),v=l.slice(0,3),n=v.length,w=n<2?46:n<3?36:31,g=v.map(([f,c],i)=>caraSVG(f,c).replace('<svg ',`<svg x="${r1((i-(n-1)/2)*(n<3?25:19)-w/2)}" y="${-w*1.2-10}" width="${w}" height="${r1(w*1.26)}" `)).join('');
@@ -179,7 +185,7 @@ const Isla=(()=>{
   const s=G.isla,g=$('isfic');if(!g)return;const k=R/21*1.12,firma=s.f.map(f=>f.id+caras(f.id).map(x=>x[0]).join()+quien(f.id).c).join('|');
   if(g.dataset.k!==firma){g.dataset.k=firma;g.innerHTML=s.f.map(f=>`<g class="isf" data-f="${esc(f.id)}">${ficha(f.id)}</g>`).join('')}
   const va1=s.paso==='anda'&&s.anda[0]?s.anda[0].id:'',tur=!['mapa','orden','cima'].includes(s.paso)?I.actual(s):s.gana||'';
-  s.f.forEach(f=>{const e=[...g.children].find(e=>e.dataset.f===f.id);if(!e)return;const p=PT[f.pos],j=s.f.filter(x=>x.pos===f.pos),i=j.findIndex(x=>x.id===f.id),m=j.length,w=f.pos?25:30;
+  s.f.forEach(f=>{const e=[...g.children].find(e=>e.dataset.f===f.id);if(!e)return;const p=PT[f.pos],j=s.f.filter(x=>x.pos===f.pos),i=j.findIndex(x=>x.id===f.id),m=j.length,w=f.pos?25:48;
    const t=`translate(${r1(p.x+(m>1?(i-(m-1)/2)*w:0))}px,${r1(p.y+(m>1?(i%2?5:-3):0))}px) scale(${k.toFixed(2)})`;if(e.style.transform!==t){e.style.transform=t;const c=e.querySelector('.isca');if(s.paso!=='mapa'||e.dataset.y){c.style.animation='none';void c.getBoundingClientRect();c.style.animation=''}e.classList.add('salta')}
    e.dataset.y=1;e.classList.toggle('toca',f.id===tur);e.dataset.o=r1(p.y+(f.id===va1||f.id===tur?500:0)+i)});
   /* delante, la que está más abajo; y por encima de todas, la que juega. Solo se reordena si hace falta, que mover nodos corta la animación */
@@ -208,7 +214,7 @@ const Isla=(()=>{
   return `<ol class="ispu">${clasifica().map(x=>`<li class="${x.id===t?'toca':''}" style="--c:${x.c}"><b>${I.puesto(s,x.id)}º</b><span class="cs">${cuatro(x.id)}</span><span class="no">${esc(x.n)}</span><i>${x.s}</i></li>`).join('')}</ol>`}
  function lado(){
   const s=G.isla,p=s.paso,b=seguir(),t=s.tir,x=quien(I.actual(s)||s.f[0].id);let c='';
-  if(p==='mapa')c=`<div class="isle"><h3>Las casillas</h3>${Object.keys(TIT).map(k=>`<p>${insignia(k)}<span><b>${TIT[k]}${TIT[k].endsWith('!')?'':'.'}</b> ${LEY[k]}</span></p>`).join('')}</div>`;
+  if(p==='mapa')c=`<div class="isle" aria-label="Las casillas">${Object.keys(TIT).map(k=>`<p>${insignia(k)}<span><b>${TIT[k]}${TIT[k].endsWith('!')?'':'.'}</b> ${LEY[k]}</span></p>`).join('')}</div>`;
   else if(p==='orden')c='<p class="ista">Tira primero quien ha ganado el minijuego, y con mejor dado.</p>';
   else if(p==='cima')c='<p class="ista">¡Ha llegado a la cima!</p>';
   else{const o=s.orden[s.i]||{dados:[]};c=`<div class="istu" style="--c:${x.c}"><span class="cs">${t&&G.j[t.id]?caraSVG(t.f,t.c):cuatro(I.actual(s))}</span><p>${p==='turno'?t?`Tira <b>${esc(t.n)}</b>`:'Tira la tele':'Juega'}</p><h3>${esc(x.n)}</h3><div class="isds">${tipos(s.otra?[6]:o.dados)}</div>${p==='turno'&&t?'<p class="nt">Toca el dado en tu móvil</p>':''}</div>`}

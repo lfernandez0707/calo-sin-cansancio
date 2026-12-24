@@ -5,6 +5,10 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .ismapa{position:absolute;inset:0;width:100%;height:100%}.istx,.isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.istx{fill:var(--cr)}
 .isola{animation:isola 4s ease-in-out infinite alternate}@keyframes isola{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
 .isbar{animation:isbar 9s ease-in-out infinite alternate}@keyframes isbar{from{transform:translate(0,0)}50%{transform:translate(20px,-5px)}to{transform:translate(38px,3px)}}
+.iscan{animation:iscan 7s steps(14) infinite alternate}@keyframes iscan{from{transform:translateX(-46px)}to{transform:translateX(34px)}}
+.isnub{animation:isnub 50s linear infinite alternate}@keyframes isnub{from{transform:translateX(-60px)}to{transform:translateX(120px)}}
+.iscop{animation:iscop 5s linear infinite}@keyframes iscop{0%{transform:translate(0,-8px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(14px,120px);opacity:0}}
+.iscun{transform-box:fill-box;transform-origin:50% 100%;animation:iscun 1.6s steps(7) infinite alternate}@keyframes iscun{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scaleY(1.03)}}
 .isest>g{animation:isest 1.4s steps(6) infinite alternate}@keyframes isest{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.1)}}
 .isf{transition:transform .3s ease-in-out}.isf .cara{height:auto}.salta .isca{animation:isbota .3s ease-out}@keyframes isbota{0%{transform:none}45%{transform:translateY(-17px) scale(.95,1.06)}85%{transform:scale(1.07,.92)}}
 .isf.toca{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff)}
@@ -12,7 +16,7 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .ispu{list-style:none;margin:0;padding:0;display:grid;gap:.28em}.ispu li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.4em;padding:.12em .5em;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(#ffffff2e,#0000 45%),var(--c);color:var(--cr);font:800 1.1em/1.1 var(--txt)}
 .ispu li.toca{outline:4px solid var(--yel);outline-offset:-1px}.ispu b,.ispu i{font:400 1em var(--tit)}.ispu i{min-width:1.7em;text-align:center;background:var(--cr);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:.05em .3em}.ispu .no{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .isla .cs,#isadm .cs{display:flex}.isla .cs .cara,#isadm .cs .cara{height:2.3em;width:auto;margin-right:-.75em}.isla .cs .cara:last-child,#isadm .cs .cara:last-child{margin-right:0}
-.isle{min-height:0;border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:.35em .6em}.isle h3{margin:0;font-size:1.1em}.isle p{display:flex;gap:.45em;align-items:center;margin:.14em 0;font:600 .8em/1.08 var(--txt)}.isle .isi{flex:none;width:1.8em;height:1.8em}
+.isle{min-height:0;border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:.35em .6em}.isle h3{margin:0;font-size:1.1em}.isle p{display:flex;gap:.45em;align-items:center;margin:.09em 0;font:600 .8em/1.05 var(--txt)}.isle .isi{flex:none;width:1.62em;height:1.62em}
 .ista{margin:0;font:800 1.1em/1.2 var(--txt);text-align:center;text-wrap:balance}
 .istu{border:4px solid var(--ink);border-radius:20px;background:linear-gradient(#ffffff2e,#0000 45%),var(--c);color:var(--cr);text-align:center;padding:.4em;display:grid;justify-items:center;gap:.1em}.istu p{margin:0;font:800 1.15em/1.15 var(--txt)}.istu h3{margin:0;color:var(--cr);font-size:1.35em;line-height:1.1}.istu .cs .cara{height:5.6em}.istu .nt{font-size:.95em}
 .isds{display:flex;justify-content:center;gap:.4em}.isds .isd{width:2.7em;height:2.7em}
