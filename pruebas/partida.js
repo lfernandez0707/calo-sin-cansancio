@@ -52,9 +52,9 @@ class Sala{
   comprueba(G.orden.length===this.n,`${this.id}: ${G.orden.length} jugadores, sin duplicados ni intrusos`);
   const total=this.rondas.reduce((a,r)=>a+r.suma,0),marcador=Object.values(G.j).reduce((a,p)=>a+p.s,0);
   comprueba(total===marcador,`${this.id}: el marcador (${marcador}) es la suma de las rondas (${total})`);
-  const igual=r=>r.E&&r.E.fase==='podio'&&r.yo&&r.yo.s===G.j[r.M.id].s&&r.q('.puesto');
+  const igual=r=>r.E&&r.E.fase==='podio'&&r.yo&&r.yo.s===G.j[r.M.id].s+(G.oro===r.M.id?1:0)/* turrón de oro del desempate */&&r.q('.puesto');
   await hasta(()=>this.robots.every(igual),12000);const mal=this.robots.filter(r=>!igual(r));
-  comprueba(!mal.length,`${this.id}: los móviles muestran el podio y los mismos turrones${mal.length?' — fallan '+mal.map(r=>r.nombre):''}`);
+  comprueba(!mal.length,`${this.id}: los móviles muestran el podio y los mismos turrones${mal.length?' — fallan '+mal.map(r=>`${r.nombre} (${r.E?r.E.fase+' '+(r.yo?r.yo.s:'sin sitio')+'/'+(G.j[r.M.id]||{}).s:'sin estado'}${r.q('.puesto')?'':', sin puesto'})`):''}`);
   const v=this.retrasos.sort((a,b)=>a-b);if(v.length)apunta(`  retraso tele→móvil: mediana ${v[v.length>>1]} ms, peor 5 % ${v[Math.floor(v.length*.95)]} ms, máximo ${v.at(-1)} ms`);
   this.robots.forEach(r=>r.avisos.forEach(a=>apunta('  aviso: '+r.nombre+' '+a)))}
  cierra(){clearInterval(this.reloj)}
