@@ -36,5 +36,11 @@ const Juegos=(()=>{
   <h3>Toda la noche y aparte</h3><div class="jgs aparte">${APARTE.map(([u,n,q,m])=>`<a href="${u}"><b>${n}</b><span>${q}</span><small>${m} · Se abre en su página</small></a>`).join('')}</div>
   <div class="dosc"><div><h3>Tiempo para responder</h3>${opciones('ritmo',Object.entries(RITMO).map(([i,o])=>[i,o.t]),G.cfg.ritmo)}</div><div><h3>Duración</h3>${deDur()}</div>${G.cfg.juegos.includes('bicho')?`<div><h3>Impostores</h3>${opciones('imp',[[0,'Auto'],[1,'Uno'],[2,'Dos']],G.cfg.imp||0)}</div>`:''}</div>
   <div class="row fijo"><span class="note" role="status">${l.length?`En la ruleta, ${l.length}. Partida: ${resumen()}.`:'Marcad al menos un juego.'}</span><button class="btn ghost" data-h="fin">Volver</button>${G.fase==='sala'?`<button class="btn red" data-h="arranca" ${puedo?'':'disabled'}>¡A la ruleta!</button>`:''}</div>`}
- return{panel,mezcla,cambia,recordados,recuerda,motivo,GRUPOS,APARTE}
+ /* para la portada, sin sala abierta: todo lo de JUEGOS, lo de «Cara a cara» que no esté en la ruleta y lo que tiene página */
+ function catalogo(){
+  const minimo=j=>{let m=2;try{m=+j.min||2}catch(e){}return m},desde=m=>`Desde ${m} jugadores`,dib=j=>{try{return DIB[j.id]?DIB[j.id]():''}catch(e){return ''}};
+  const l=g=>JUEGOS.filter(j=>grupo(j)===g).map(j=>({n:j.name,q:que(j),m:desde(minimo(j)),d:dib(j)})),per=l('persona'),ya=new Set(per.map(x=>x.n));
+  if(typeof JuegosCara!=='undefined')JuegosCara.forEach(j=>{if(!ya.has(j.nombre))per.push({n:j.nombre,q:j.pasos[0],m:'Desde 2 jugadores',u:'cara.html'})});
+  return[{t:'Con el móvil',x:'En la partida con móviles',js:l('movil')},{t:'En persona',x:'En la partida o en «Cara a cara»',js:per},{t:'Aparte',x:'Se abren en su página',js:APARTE.map(([u,n,q,m])=>({u,n,q,m}))}].filter(g=>g.js.length)}
+ return{panel,catalogo,mezcla,cambia,recordados,recuerda,motivo,GRUPOS,APARTE}
 })();

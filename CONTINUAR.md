@@ -28,6 +28,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `maletin.js` y `maletin.css`: «El maletín» entero, con el mismo sistema. Quién tiene el premio está en `G.mal`, nunca en `G.d`; a los móviles va un sobre tapado que solo abre el de quien mira.
 - `subasta.js` y `subasta.css`: «La subasta» entera (retos, puja, apuestas y juez). Usa las fases de siempre: `jugar` es la puja, `votar` las apuestas y `juicio` la actuación, por pasos en `G.d.est`. Para añadir un reto, una línea en `RETOS` con su mínimo y su máximo.
 - `cara-ruleta.js` y `cara-ruleta.css`: los juegos de «Cara a cara» como casillas de la ruleta (ids `c_…`). Salen de `cara-juegos.js` y se reparten con `cara-sorteo.js`, los mismos de `cara.html`: un juego nuevo allí entra aquí solo; en `CASILLA` se le pone rótulo y color. En `jugar` manda `G.d.paso` (equipos, tarjeta, reloj y parado) y en `juicio` quien lleva el mando marca quién gana. Pruebas: `node pruebas/cara-ruleta.mjs juego` y `fotos <carpeta>`.
+- `portada.css` y `PORTADA`, en `inicio.js`: las tarjetas de la portada y su manejo con flechas. «Ver todos los juegos» sale de `Juegos.catalogo()`, que lee `JUEGOS`, `JuegosCara` y `APARTE`: un juego nuevo aparece solo.
 - `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
 - `corto.css` y `corto.js`: el estilo de dibujo animado de 1930. `corto.css` se carga el último y manda sobre los demás; los ajustes de aspecto van ahí.
