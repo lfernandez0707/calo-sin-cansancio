@@ -25,6 +25,7 @@
  nueva(3,1);ronda();representa();const eqp=G.d.prota,r1=G.d.rep[eqp];Trola.oye(G.j[eqp],{a:'pasa'});
  ok(G.fase==='elegir'&&G.d.prota===eqp&&!libres(G.j[eqp]).some(x=>x.i===r1),'un móvil por equipo: pasa una persona y el equipo elige a otra');
  representa();Trola.oye(G.j[eqp],{a:'pasa'});ok(G.d.prota!==eqp,'si pasa todo el equipo, le toca a otro');
+ nueva(3,0);ronda();pasos(5);ok(G.fase==='votar'&&G.d.mano,'pasar al destapar no pierde la ronda: se puede marcar a mano');cerrar();ok(G.fase==='reveal'&&!Object.keys(G.d.pts).length,'y si se vuelve a pasar, acaba sin turrones');
  /* tiempo, mando y última ronda */
  nueva(4,0);ronda();const a=G.d.prota;cerrar();ok(G.d.prota!==a&&G.ronda===1,'si no mira su papel a tiempo, le toca a otra persona');
  pasos(1);const m={t:'sig',id:capitan(),k:G.k,fase:'jugar',p:'cuenta'};oir(m);oir(m);ok(G.d.paso==='pregunta','dos toques seguidos del mando avanzan un solo paso');

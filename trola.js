@@ -76,7 +76,9 @@ const Trola=(()=>{
  function cierra(){
   const p=G.d.paso;
   if(p==='piensa'){if(G.d.visto)paso('cuenta');else otro(1)}
-  else if(p==='cuenta')paso('pregunta');else if(p==='pregunta')paso('voto');else if(p==='voto')paso('abre');else destapa('')}
+  else if(p==='cuenta')paso('pregunta');else if(p==='pregunta')paso('voto');else if(p==='voto')paso('abre');
+  else if(!G.d.mano){G.d.mano=1;G.hasta=Date.now()+25000;pintar();emitir()}/* con prisa por pasar: antes de perder la ronda, que lo marquen a mano */
+  else destapa('')}
  function destapa(v){
   const d=G.d;if(!juega()||d.paso!=='abre')return;const R={};Object.keys(G.resp).forEach(i=>{if(G.j[i]&&i!==d.prota)R[i]=G.resp[i]});G.resp=R;G.hasta=0;const l=Object.values(R);
   if(!DICE[v]){d.votos={};d.sol='Se queda sin resolver';repartir({});return}
