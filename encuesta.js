@@ -135,8 +135,9 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
   const B=x.r.map(claves),g=[];
   for(const t of textos){const k=clave(t);if(!k)continue;const i=delBanco(k,B);
    let e=g.find(o=>i>=0?o.i===i:o.i<0&&(o.ks.includes(k)||o.ks.some(c=>errata(c,k))));
-   if(!e)g.push(e={i,n:0,ks:i<0?[]:B[i].slice(),tx:i<0?luce(t):luce(x.r[i][0]),az:Math.random()});
-   e.n++;if(!e.ks.includes(k))e.ks.push(k)}
+   if(!e)g.push(e={i,n:0,ks:i<0?[]:B[i].slice(),tx:i<0?'':luce(x.r[i][0]),ts:{},az:Math.random()});
+   e.n++;const l=luce(t);e.ts[l]=(e.ts[l]||0)+1;if(!e.ks.includes(k))e.ks.push(k)}
+  g.forEach(o=>{if(!o.tx)o.tx=Object.keys(o.ts).sort((a,b)=>o.ts[b]-o.ts[a]||a.length-b.length||(a<b?-1:1))[0]});/* como más se ha escrito, sin mirar quién llegó antes */
   const orden=(a,b)=>b.n-a.n||(a.i<0?99:a.i)-(b.i<0?99:b.i)||a.az-b.az,si=g.filter(o=>o.n>1||o.i>=0).sort(orden),P=si.slice(0,CASILLAS);
   B.forEach((ks,i)=>{if(P.length<CASILLAS&&!g.some(o=>o.i===i))P.push({i,n:0,ks,tx:luce(x.r[i][0])})});
   const sale=o=>({tx:o.tx,n:o.n,ks:o.ks});
@@ -255,12 +256,13 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
    const p=G.j[d.va],u=d.ult,ult=u?u.rep?`<p class="enu">«${esc(u.tx)}» ya se había dicho. Otra.</p>`:u.ok?`<p class="enu si">¡${esc(u.tx)}, está!</p>`:`<p class="enu no">${u.tx?`«${esc(u.tx)}» no está.`:'Sin respuesta.'}</p>`:'';
    const quien=s==='panel'&&p?`<div class="prota">${caraDe(p)}<span>${esc(d.bn.n)===esc(d.per)?'Le toca a':esc(d.bn.n)+' · Le toca a'}<b>${esc(d.per)}</b></span></div>`
     :s==='robo'?`<p class="enr">¡Robo! Escribid una que falte</p>`:`<p class="enr">${quedanP()?'Y lo que faltaba era…':'¡Panel completo!'}</p>`;
-   c=`<div class="card enk" style="--e:${d.bn.c}"><div class="q2">${esc(d.q)}</div>${casillas(d)}<div class="enb">${quien}${s==='robo'?'':ult}${equis(d.f)}</div></div>`;
+   c=`<div class="card enk" style="--e:${d.bn.c}"><div class="q2">${esc(d.q)}</div>${casillas(d)}<div class="enb">${quien}${s==='robo'?'':s==='fin'&&d.rob?`<p class="enu ${d.rob.some(o=>o.ok)?'si':'no'}">${d.rob.some(o=>o.ok)?'¡Robo conseguido!':'Nadie roba.'}</p>`:ult}${equis(d.f)}</div></div>`;
    if(seguirT())b=`<button class="btn sm ghost trb" data-t="sig">${esc(seguirT())}</button>`}
   return `<section class="hoja juego">${cab(juego('encuesta').name)}<div class="centro">${c}</div>${G.hasta?reloj():'<span></span>'}${b}</section>`}
  function fin(){
   const d=G.d,pts=d.pts||{},x=G.final?2:1,ok=(d.rob||[]).filter(o=>o.ok&&G.j[o.id]),q=d.bn.ids.find(i=>pts[i]),nom=o=>esc(G.j[o.id].n)+' ('+esc(o.tx.toLowerCase())+')';
-  const t=`${d.ac?`<p><b>+${pts[q]||Math.min(5,d.ac)*x}</b> para ${esc(d.bn.n)}: ${d.ac===1?'1 acierto':d.ac+' aciertos'}</p>`:`<p>${esc(d.bn.n)} no destapa ninguna.</p>`}${ok.length?`<p><b>+${ROBO*x}</b> por robar: ${ok.map(nom).join(', ')}</p>`:d.rob?'<p>Nadie consigue robar.</p>':''}`;
+  const el=d.bn.n.replace(/^Los /,'los ').replace(/^Equipo /,'el equipo ');
+  const t=`${d.ac?`<p><b>+${pts[q]||Math.min(5,d.ac)*x}</b> para ${esc(el)}: ${d.ac===1?'1 acierto':d.ac+' aciertos'}</p>`:`<p>${esc(d.bn.n)} no destapa ninguna.</p>`}${ok.length?`<p><b>+${ROBO*x}</b> por robar: ${ok.map(nom).join(', ')}</p>`:d.rob?'<p>Nadie consigue robar.</p>':''}`;
   return `<div class="card enk" style="--e:${d.bn.c}"><div class="q2">${esc(d.q)}</div>${casillas(d,1)}${d.otras&&d.otras.length?`<div class="eno"><span>También habéis dicho:</span>${d.otras.slice(0,12).map(o=>`<button data-en="${esc(o.tx)}" aria-pressed="${toque===o.tx}">${esc(o.tx)}${o.n>1?' · '+o.n:''}</button>`).join('')}</div>`:''}<div class="cobros">${t}</div>${toque?`<p class="note">Toca otra que sea lo mismo que «${esc(toque)}»</p>`:'<p class="note">¿Hay dos que son lo mismo? Toca una y luego la otra para juntarlas.</p>'}</div>`}
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-en]');if(!b||!G||G.juego!=='encuesta'||eligiendo)return;A();const t=b.dataset.en;
@@ -294,7 +296,7 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
    const u=d.ult&&d.ult.rep&&mio()?`<p class="note">«${esc(d.ult.tx)}» ya se había dicho. Prueba otra.</p>`:'';
    if(mio()){if(enCamino())return[espera('Enviando…','Mira la tele.'),'t'+d.turno+'yendo'];
     return[`<div class="pm"><h2>${E.uno?'Contesta '+esc(d.per):'¡Te toca!'}</h2>${tiempo()}</div>${q}${u}${campo('¿Qué habrán dicho?')}${mvEnviar('encuesta')}<button class="btn ghost" data-m="enpaso">No se me ocurre</button>${hoja(d)}`,'t'+d.turno+E.k]}
-   return[`<h2>${van?'Ayuda a '+esc(d.per):'Le toca a '+esc(d.per)}</h2>${q}<p>${van?'Es de tu bando: dile ideas en voz alta.':'Piensa una para el robo, sin decirla.'}</p>${hoja(d)}<p class="note">${d.f?d.f===1?'1 fallo':d.f+' fallos':'Sin fallos'} de ${FALLOS}</p>`,'pan'+d.turno+E.k+JSON.stringify(d.ab)]}
+   return[`<h2>${van?'Ayuda a '+esc(d.per):'Le toca a '+esc(d.per)}</h2>${q}<p>${van?'Es de tu bando: dile ideas en voz alta.':'Piensa una para el robo, sin decirla.'}</p>${hoja(d)}<p class="note">Fallos: ${d.f} de ${FALLOS}</p>`,'pan'+d.turno+E.k+JSON.stringify(d.ab)]}
   if(s==='robo'){
    if(van)return[espera('¡Os quieren robar!','Mira la tele.',4),'rob'+E.k];
    if((env||p.ok)&&!edita)return[`<div class="espera enviada"><h2>${pend?'Enviando…':'¡Robo enviado!'}</h2>${env?`<p class="tuya"><span>Tu respuesta</span><b>${esc(env.v)}</b></p>`:''}${tiempo()}<button class="btn ghost" data-m="corrige">Corregir</button></div>`,'enviada'+!!pend+E.k+(env?env.v:'')];
