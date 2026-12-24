@@ -99,7 +99,7 @@ const CASOS={
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, todos los juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
- equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta']}},
+ equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','precio']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  dibujo:{t:'El retrato robot: recargar un móvil a medio dibujo, no pulsar Enviar y recargar la tele al votar',n:4,op:{antes:"G.cfg.juegos=['dibujo'];emitir()",juegos:['dibujo']},async eventos(s){
   const [r,z,h]=s.robots.filter(x=>x.M.id!==s.G.orden[0]);/* el mando tiene que seguir jugando */r.quieto=z.quieto=true;await enFase(s,'jugar');
@@ -253,6 +253,44 @@ const CASOS={
    comprueba(act.length===2&&eq(act[0])===eq(act[1])&&!act.some(i=>des.includes(i)),`ronda ${r}: actúa un equipo entero y no el que descansa`);
    await enFase(s,'juicio',G=>G.ronda===r);comprueba(!act.includes(s.G.d.juez)&&!Object.keys(s.G.d.res).some(i=>act.includes(i)),'el juez y las apuestas son del otro equipo');
    await enFase(s,'reveal',G=>G.ronda===r);comprueba((s.G.d.pts[act[0]]||0)===(s.G.d.pts[act[1]]||0),'el equipo cobra por igual');des=act}}},
+ precio:{t:'El precio justo: el precio no sale antes de tiempo, comas y céntimos, recargas, pasarse todos y alguien que se va',n:4,op:{antes:"G.cfg.juegos=['precio'];emitir()",juegos:['precio'],irregular:true},async eventos(s){
+  const T=c=>lee(s.tele,c),id=r=>r.M.id;
+  /* los puntos, sueltos */
+  const pt=(l,a,n,u,eq)=>JSON.stringify(T(`Precio.reglas(${JSON.stringify(l.map((v,i)=>({id:'j'+i,v})))},${a},${n},'${u||'€'}',${!!eq})`)),es=(x,y,t)=>comprueba(x===JSON.stringify(y),t+': '+x);
+  es(pt([3,4.5,4],4.1,3),{j0:4,j2:6},'quien se pasa no cobra, por poco que sea, y cuenta como rival superado');
+  es(pt([4.06,1],4.1,2),{j0:8,j1:1},'a 4 céntimos cuenta como clavado');es(pt([4.1,4.11],4.1,2),{j0:8},'pasarse un céntimo es pasarse');
+  es(pt([9,5,7],4.1,3),{j1:2},'si se pasan todos, 2 para quien menos');es(pt([3,2,9],4.1,3,'€',1),{j0:5},'por equipos solo cobra el mejor');es(pt([3,3,9],4.1,3,'€',1),{j0:3,j1:3},'por equipos, empate: 3');
+  es(pt([64500,60000],65000,2,'pts'),{j0:8,j1:1},'en cifras grandes vale un 1 %');es(pt([0.3,0.1],0.3,2),{j0:8,j1:1},'los decimales no hacen pasarse a quien lo clava');
+  /* los productos y su reparto */
+  const P=T('Precio.P');comprueba(P.length>=70&&new Set(P.map(p=>p.id)).size===P.length&&P.every(p=>p.a>0&&p.e&&p.n&&p.d)&&P.filter(p=>p.an).length>=20,`${P.length} productos sin repetir, ${P.filter(p=>p.an).length} de antes`);
+  const jug=T(`(()=>{const g=localStorage.getItem('calo-precios'),o=G,l=[];localStorage.removeItem('calo-precios');try{for(let p=0;p<1500;p++){const x=[];G={...o,hechos:{length:p+1},prt:null};for(let r=1;r<=3;r++){G.ronda=r;const d=Precio.plantea();x.push({m:d.m,u:d.u,it:d.it.map(i=>i.n+'|'+(d.u==='pts'?d.s:'')),a:G.it.a,pr:G.it.pr,ok:G.it.ok,mas:d.mas,s:d.s})}l.push(x)}}finally{G=o;if(g)localStorage.setItem('calo-precios',g);else localStorage.removeItem('calo-precios')}return l})()`);
+  comprueba(jug.every(x=>x[2].m==='cesta'&&x.slice(0,2).map(o=>o.m).sort().join()==='duelo,precio'),'cada partida: precio y duelo, y el escaparate al final');
+  comprueba(jug.every((x,i)=>{const de=o=>o.flatMap(r=>r.it),y=de(x),z=i?de(jug[i-1]):[];return new Set(y).size===y.length&&!y.some(k=>z.includes(k))}),'1.500 partidas seguidas: nada se repite en la partida ni en la siguiente');
+  comprueba(jug.flat().every(o=>o.m==='duelo'?o.pr.length===2&&o.pr[o.ok]===(o.mas?Math.max:Math.min)(...o.pr)&&o.pr[0]!==o.pr[1]:Math.abs(o.pr.reduce((a,b)=>a+b,0)-o.a)<.001),'la suma y el ganador de cada pareja están bien');
+  const v=jug.flat().filter(o=>o.m==='precio').map(o=>o.u);comprueba(v.filter(u=>u==='pts').length===750,'la mitad de los precios sueltos son de antes');
+  /* ronda 1: se fuerza un precio en euros */
+  await enFase(s,'jugar');s.robots.forEach(r=>r.quieto=true);const pone=(d,it)=>T(`G.k=azar(4);G.resp={};G.d=${JSON.stringify(d)};G.it=${JSON.stringify(it)};G.hasta=Date.now()+60000;pintar();emitir()`);
+  const cosa={e:'🥜',n:'Turrón de prueba',d:'Caja'},base={t:'El precio',q:'¿Cuánto cuesta?',m:'precio',u:'€',s:'En una tienda',it:[cosa]};pone(base,{a:12.5,pr:[12.5]});
+  const [a,b,c,z]=s.robots;await hasta(()=>s.robots.every(r=>r.E.k===s.G.k&&r.q('#pre')),8000,'sale el formulario');
+  comprueba(s.robots.every(r=>!/12[.,]5/.test(JSON.stringify(r.E.d))),'el precio no viaja a los móviles');
+  a.toca('[data-m=precio]');comprueba(a.q('#mverr').textContent.includes('euros')&&!Object.keys(s.G.resp).length,'en blanco no se envía');
+  a.pon('#pre','12,5');comprueba(a.q('#pre').value==='12'&&a.q('#prc').value==='5'&&a.q('#prv').textContent.includes('12,50'),'escribir «12,5» de un tirón vale 12,50');
+  a.marco.contentWindow.__vieja=1;a.marco.contentWindow.location.reload();await hasta(()=>!a.marco.contentWindow.__vieja&&a.q('#pre'),20000,'el móvil vuelve');comprueba(a.q('#pre').value==='12'&&a.q('#prc').value==='5','al recargar el móvil sigue lo escrito');a.toca('[data-m=precio]');
+  b.pon('#pre','10');b.toca('[data-m=prcent][data-i="95"]');b.toca('[data-m=precio]');c.pon('#pre','13');c.toca('[data-m=precio]');await hasta(()=>Object.keys(s.G.resp).length===3,8000,'llegan tres');
+  for(const x of['null','"9"','-3','NaN','{a:1}','1e12'])T(`responder(G.j[${JSON.stringify(id(z))}],${x})`);comprueba(s.G.resp[id(z)]===undefined,'la tele no admite basura');
+  const g=await s.recargaTele();comprueba(s.G.fase==='jugar'&&s.G.it.a===12.5&&JSON.stringify(s.G.d)===JSON.stringify(g.d)&&Object.keys(s.G.resp).length===3,'al recargar la tele siguen el producto, el precio y las respuestas');
+  await hasta(()=>z.E&&z.q('#pre'),8000);z.pon('#pre','1');z.toca('[data-m=precio]');await enFase(s,'suspense');await pausa(900);comprueba(z.E.fase==='juicio'&&!z.E.d.res&&!z.E.d.sol,'mientras sube el precio, los móviles no lo saben');
+  await s.recargaTele();comprueba(['suspense','reveal'].includes(s.G.fase),'recargar con el precio subiendo no rompe nada');await enFase(s,'reveal');
+  comprueba(s.G.d.pts[id(a)]===Math.max(...Object.values(s.G.d.pts))&&!s.G.d.pts[id(c)]&&s.G.d.pts[id(b)]>s.G.d.pts[id(z)],'cobran por orden y quien se pasa no: '+JSON.stringify(Object.values(s.G.d.pts)));
+  const f=[...s.tele.contentDocument.querySelectorAll('#app .fl')].map(e=>e.textContent);comprueba(f.length===4&&f[3].startsWith(c.nombre)&&f[3].includes('Se pasa 0,50')&&f[0].includes('¡Exacto!'),'la tele ordena: el que lo clava arriba y quien se pasa abajo');
+  await hasta(()=>c.E.fase==='reveal',5000);comprueba(c.marco.contentDocument.body.textContent.includes('te pasaste'),'el móvil dice que se ha pasado');s.robots.forEach(r=>r.quieto=false);
+  /* ronda 2: un duelo, con alguien que se va */
+  await enFase(s,'jugar',G=>G.ronda===2);s.robots.forEach(r=>r.quieto=true);const v2=s.robots.find(r=>id(r)!==s.G.orden[0]);pone({t:'¿Más caro o más barato?',mas:0,q:'¿Cuál es más barato?',m:'duelo',u:'€',s:'En una tienda',it:[cosa,{...cosa,n:'Otra cosa'}]},{a:3,ok:1,pr:[5,3]});
+  await s.cambia(v2,true);const q=s.robots.filter(r=>r!==v2);await hasta(()=>q.every(r=>r.q('[data-m=prtoca]')),8000,'salen los dos botones');q[0].toca('[data-m=prtoca][data-i="1"]');q[1].toca('[data-m=prtoca][data-i="0"]');q[2].toca('[data-m=prtoca][data-i="1"]');
+  await enFase(s,'reveal',G=>G.ronda===2);comprueba(JSON.stringify(Object.values(s.G.d.pts))==='[3,3]'&&!s.G.d.pts[id(q[1])],'sin quien se fue, la ronda se cierra y acertar da 3');await s.cambia(v2,false);s.robots.forEach(r=>r.quieto=false);
+  /* ronda 3: el escaparate, y se pasan todos. Vale doble */
+  await enFase(s,'jugar',G=>G.ronda===3);s.robots.forEach(r=>r.quieto=true);comprueba(s.G.d.m==='cesta'&&s.G.d.it.length>=3&&s.G.final,'la última es el escaparate');await hasta(()=>s.robots.every(r=>r.E&&r.E.k===s.G.k&&r.q('#pre')),20000,'todos con el formulario');
+  s.robots.forEach((r,i)=>{r.pon('#pre',5000+i);r.toca('[data-m=precio]')});await enFase(s,'reveal',G=>G.ronda===3);comprueba(JSON.stringify(s.G.d.pts)===JSON.stringify({[id(a)]:4}),'si se pasan todos, cobra quien menos (2, doblados)');s.robots.forEach(r=>r.quieto=false)}},
  impostor:{t:'El impostor: secreto solo en su móvil, recargas, última oportunidad y alguien que se va',n:4,op:{antes:"G.cfg.juegos=['bicho'];emitir()",juegos:['bicho'],irregular:true},async eventos(s){
   const w=s.tele,en=(sub,r)=>hasta(()=>s.G.juego==='bicho'&&s.G.ronda===r&&s.G.d.sub===sub&&(sub==='votar'?s.G.fase==='votar':s.G.fase==='jugar'),60000,sub+' de la ronda '+r),de=id=>s.robots.find(x=>x.M&&x.M.id===id);
   const vota=v=>s.robots.forEach(r=>r.vota=()=>v===r.M.id?s.G.d.orden.find(i=>i!==v):v);
