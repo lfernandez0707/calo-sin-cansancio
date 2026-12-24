@@ -55,7 +55,7 @@ const Maletin=(()=>{
  function tele(){
   const d=G.d,f=G.fase,abre=f==='reveal',susp=f==='suspense',pts=d.pts||{};
   const lado=r=>{const p=quien(r),m=d.cambia?otro(r):r,g=abre&&d.gana===r,ap=Object.keys(d.votos||{}).filter(i=>d.votos[i]===r&&G.j[i]);
-   return `<div class="mll ${r} ${abre?g?'gana':'pierde':''}" style="--c:${p.c}"><div class="mlq">${caraSVG(p.f,p.c)}<div><b>${esc(p.n)}</b><span>${abre?g?`+${pts[p.id]||d.pr} turrones`:'¡Carbón!':r==='mira'?'Sabe lo que lleva':'Tiene que decidir'}</span></div></div><div class="mlb">${maleta(COLOR[m],abre?g?'premio':'carbon':'',d.oro)}</div>${f==='jugar'?'':`<p class="mla">${ap.length?'Apuestan aquí: '+ap.map(i=>esc(G.j[i].n)).join(', ')+(g?` <i>+${d.ap}</i>`:''):'Nadie apuesta aquí'}</p>`}</div>`};
+   return `<div class="mll ${r==='mira'?'izq':'der'} ${abre?g?'gana':'pierde':''}" style="--c:${p.c}"><div class="mlq">${caraSVG(p.f,p.c)}<div><b class="${p.n.length>10?'largo':''}">${esc(p.n)}</b><span>${abre?g?`+${pts[p.id]||d.pr} turrones`:'¡Carbón!':r==='mira'?'Sabe lo que lleva':'Tiene que decidir'}</span></div></div><div class="mlb">${maleta(COLOR[m],abre?g?'premio':'carbon':'',d.oro)}</div>${f==='jugar'?'':`<p class="mla">${ap.length?'Apuestan aquí: '+ap.map(i=>esc(G.j[i].n)).join(', ')+(g?` <i>+${d.ap}</i>`:''):'Nadie apuesta aquí'}</p>`}</div>`};
   const arriba=abre?`<p class="lema">${esc(d.sol)}</p><p class="q2">${esc(d.fin)}</p>`:susp?`<p class="lema" id="intriga">${esc(intriga())}</p>`:`<p class="lema">${d.trato?'¡Trato hecho! Últimas apuestas':d.oro?'¡Maletín de oro! Hoy vale doble':'Un premio y un carbón'}</p><p class="q2">${d.trato?'En nada se abren los dos.':`${nom('mira')} puede mentir. ${nom('decide')}, ¿cambias o te lo quedas?`}</p>`;
   return `<div class="mlz ${susp&&d.cambia?'cruce':''}">${arriba}<div class="mlp">${lado('mira')}<div class="mlv">${abre||susp?'':`<b>${d.pr}</b><span>turrones en juego</span><small>+${d.ap} si aciertas la apuesta</small>`}</div>${lado('decide')}</div></div>`}
 
@@ -74,7 +74,7 @@ const Maletin=(()=>{
    return[pregunta('Tu maletín')+`<div class="mlu">${h}</div>`,'mltM'+fir]}
   if(r==='decide'){
    const o=env&&env.v.o,fin=d.trato||env&&env.v.ya,bo=(v,t,q)=>`<button data-m="mlo" data-v="${v}" aria-pressed="${o===v}" class="${o===v?'el':''}" ${fin?'disabled':''}>${maleta(COLOR[q],'',d.oro)}${t}</button>`;
-   return[pregunta('¿Cambias de maletín?')+`<div class="mlu"><p>${esc(a.n)} ha mirado el suyo y puede mentir. Pregunta, y decide.</p><div class="names mld">${bo('mio','Me quedo el mío','decide')}${bo('cambio','Cambio','mira')}</div>${fin?'<p class="mls si">¡Trato hecho!</p>':`<button class="btn big red" data-m="mltrato" ${o?'':'disabled'}>Cerrar el trato</button><p class="note">${o?'Puedes cambiar de idea hasta cerrar el trato.':'Si se acaba el tiempo sin elegir, no hay cambio.'}</p>`}</div>`,'mltD'+fir]}
+   return[pregunta('¿Cambias de maletín?')+`<div class="mlu"><p>${esc(a.n)} sabe lo que lleva y puede mentir. Pregunta y decide.</p><div class="names mld">${bo('mio','Me quedo el mío','decide')}${bo('cambio','Cambio','mira')}</div>${fin?'<p class="mls si">¡Trato hecho!</p>':`<button class="btn big red" data-m="mltrato" ${o?'':'disabled'}>Cerrar el trato</button><p class="note">${o?'Puedes cambiar de idea hasta cerrar el trato.':'Si se acaba el tiempo sin elegir, no hay cambio.'}</p>`}</div>`,'mltD'+fir]}
   if(p.ok&&!env)return[pregunta(d.q)+`<div class="mlu"><p class="llego">✓ La tele ya tiene tu apuesta. Puedes cambiarla.</p>${apuestas(a,b)}</div>`,'mltA'+fir];
   return[pregunta(d.q)+`<div class="mlu"><p>Uno acabará con el premio y otro con carbón. Si aciertas, <b>+${d.ap}</b>.</p>${apuestas(a,b)}${envio}<p class="note">Escúchalos bien: puedes cambiar hasta que se cierre el trato.</p></div>`,'mltA'+fir]}
  const apuestas=(a,b)=>`<div class="names">${[['mira',a,'Sabe lo que lleva'],['decide',b,'Tiene que decidir']].map(([r,x,t])=>`<button data-m="vota" data-id="${r}" aria-pressed="${!!env&&env.v===r}" class="${env&&env.v===r?'el':''}">${caraSVG(x.f,x.c)}${esc(x.n)}<small>${t}</small></button>`).join('')}</div>`;
@@ -84,7 +84,7 @@ const Maletin=(()=>{
  ACM.mlo=b=>{if(!E.d.trato)manda({o:b.dataset.v,ya:0})};
  ACM.mltrato=()=>{if(env&&env.v.o&&!env.v.ya)manda({o:env.v.o,ya:1})};
 
- JUEGOS.push({id:'maletin',min:3,seg:60,name:'El maletín',wl:['El','maletín'],color:'#7a4a1c',pasos:['Salen dos, cada uno con un maletín: en uno hay premio y en el otro, carbón. Van rotando.','Uno mira el suyo en el móvil y convence al otro, aunque sea mintiendo. El otro decide si cambian.','Quien acabe con el premio gana 5 turrones. En la segunda ronda, el maletín de oro da 10.','El resto apuesta en el móvil quién se lo lleva: acertar da 3.']});
+ JUEGOS.push({id:'maletin',min:3,seg:60,name:'El maletín',wl:['El','maletín'],color:'#7a4a1c',pasos:['Salen dos con un maletín cada uno: en uno hay premio y en el otro, carbón.','Uno mira el suyo en el móvil y puede mentir. El otro decide si los cambian.','El premio son 5 turrones. En la segunda ronda, el maletín de oro da 10.','Los demás apuestan quién gana: +3.']});
  CON_SUSPENSE.push('maletin');
  DIB.maletin=()=>`<div class="dib mlm2">${maleta('#c8281c','premio')}</div>`;
  return{PREMIO,APUESTA,ganador,puntos,pareja,maleta,plantea,devuelve,recibe,trato,cierra,intriga,tele,movil};
