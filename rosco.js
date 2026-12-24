@@ -431,11 +431,11 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  const menos=(l,k)=>{const c=cuenta0();return mezcla(l).sort((a,b)=>(c[k(a)]||0)-(c[k(b)]||0))};
  function bandos(js){
   if(js.length<2)js=lista();/* si solo queda un móvil despierto, cuentan todos */
-  if(porEquipos()){const q=equipos().filter(e=>e.js.some(p=>js.includes(p))),e=menos(q.length>1?q:equipos(),e=>'e'+e.i).slice(0,2);if(e.length>1)return e.map(e=>({k:['e'+e.i],ids:e.js.map(p=>p.id),n:e.n,c:e.c}))}
+  if(porEquipos()){const q=equipos().filter(e=>e.js.some(p=>js.includes(p))),e=menos(q.length>1?q:equipos(),e=>'e'+e.i).slice(0,2);if(e.length>1)return e.map(e=>({k:['e'+e.i],ids:e.js.map(p=>p.id),e:e.i,n:e.n,c:e.c}))}
   const l=menos(js,p=>p.id),t=unMovil()?1:Math.max(1,Math.min(4,Math.floor((js.length-1)/2))),x=mezcla(l.slice(0,t*2));
   return [0,1].map(i=>{const g=x.slice(i*t,i*t+t);return{k:g.map(p=>p.id),ids:g.map(p=>p.id),n:t>1?['Rojos','Azules'][i]:g[0].n,c:t>1?['#a8261c','#28506e'][i]:g[0].c}})}
  function plantea(js){
-  const b=bandos(js),ls=largo()?LETRAS:mezcla([...LETRAS].filter(l=>!RARAS.includes(l))).slice(0,12).sort((a,z)=>LETRAS.indexOf(a)-LETRAS.indexOf(z)).join('');
+  const b=bandos(js),ls=largo()?G.ronda>2?[...LETRAS].filter(l=>!RARAS.includes(l)).join(''):LETRAS:/* de las raras hay menos: el tercer rosco completo va sin ellas, para no repetir */mezcla([...LETRAS].filter(l=>!RARAS.includes(l))).slice(0,12).sort((a,z)=>LETRAS.indexOf(a)-LETRAS.indexOf(z)).join('');
   const jug=b.flatMap(x=>x.k);jug.forEach(k=>cuenta0()[k]=(cuenta0()[k]||0)+1);G.ros={q:[{},{}],jug,jz:['',''],t0:0,sol:''};visto=true;
   G.d={q:'El rosco',ls,seg:seg(),b:b.map(({k,...x})=>({...x,r:'.'.repeat(ls.length),t:seg(),u:-1,v:-1})),tu:0,n:0,est:'',fa:Object.keys(G.rf||{})};
   G.d.b.forEach(x=>x.ids.forEach(i=>G.resp[i]='juega'));G.d.juez=juezDe();if(neutral(G.d.juez))G.resp[G.d.juez]='juez';return G.d}
@@ -443,7 +443,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  function devuelve(){const R=G.ros;if(!R)return;G.ros=null;R.jug.forEach(k=>{if(cuenta0()[k])cuenta0()[k]--});[...new Set(R.jz)].forEach(i=>{if(G.rep.juez[i])G.rep.juez[i]--})}
 
  /* ---- el juez: rota, y nunca es del bando que contesta. Si todos juegan, juzga alguien del otro bando ---- */
- const juegan0=()=>G.d.b.flatMap(b=>b.ids),neutral=i=>!!i&&!juegan0().includes(i);
+ const juegan0=()=>G.d.b.flatMap(b=>b.ids),neutral=i=>!!i&&!juegan0().includes(i)&&!(porEquipos()&&G.j[i]&&G.d.b.some(b=>b.e===G.j[i].e));/* quien llega tarde a un equipo que juega tampoco es neutral */
  const jueces=()=>{const l=dentro().filter(p=>neutral(p.id));return l.length?l:dentro().filter(p=>G.d.b[1-G.d.tu].ids.includes(p.id))};
  function juezDe(){
   const l=jueces().map(p=>p.id),R=G.ros;if(!l.length||!R)return '';const va=R.jz.find(i=>l.includes(i));if(va)return va;
@@ -490,7 +490,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   d.sol=g<0?`Empate a ${o[0]}`:o[0]===o[1]?`Gana ${d.b[g].n}: empate a ${o[0]}, con menos fallos`:`Gana ${d.b[g].n}: ${o[g]}\u00a0a\u00a0${o[1-g]}`;if(d.b[0].ids.length>1&&!porEquipos())d.sol=d.sol.replace('Gana ','Ganan los ');repartir(pts)}
 
  /* ---- lo que llama tele.js ---- */
- const recibe=(p,v)=>juegan0().includes(p.id)||p.id===G.d.juez||v!=='0'&&v!=='1'?undefined:v;
+ const recibe=(p,v)=>!neutral(p.id)||p.id===G.d.juez||v!=='0'&&v!=='1'?undefined:v;
  function cierra(){
   if(G.fase!=='jugar')return;const d=G.d;clearTimeout(cierre);cierre=0;d.res={};Object.keys(G.resp).forEach(i=>{if(G.j[i]&&(G.resp[i]==='0'||G.resp[i]==='1'))d.res[i]=G.resp[i]});
   d.tu=Math.random()<.5?0:1;G.fase='juicio';turno(d.tu,PRIMERO);sello('¡A por el rosco!')}
@@ -589,6 +589,6 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
   rocorr:b=>dice('corr',{n:E.d.uv.n,v:b.dataset.v}),rofacil:b=>dice('facil',{z:b.dataset.id,v:b.dataset.si?1:0})});
 
  JUEGOS.push({id:'rosco',min:2,seg:20,mas:125,grupo:'movil',que:'Una definición por letra, en voz alta y contra el reloj',tono:['rapido'],name:'El rosco',wl:['El','rosco'],color:'#2b6a4d',
-  pasos:['Dos bandos, cada uno con su rosco y su reloj. Se contesta en voz alta.','Si aciertas, sigues. Si fallas o dices «pasapalabra», le toca al otro bando.','Gana quien más acierte: 5 turrones cada uno, y 2 el otro bando. El rosco entero, 2 más.','Los demás apostáis quién gana: acertar da 3. El juez cobra 2.']});
+  pasos:['Dos bandos, cada uno con su rosco y su reloj. Se contesta en voz alta.','Si aciertas, sigues. Si fallas o dices «pasapalabra», le toca al otro bando.','Gana quien más acierte: 5 turrones cada uno; el otro bando, 2. Si empatáis, 3. El rosco entero, 2 más.','Los demás apostáis quién gana: acertar da 3. El juez cobra 2.']});
  DIB.rosco=()=>dibu(`<circle cx="100" cy="100" r="74" fill="#c98d3a"/><circle cx="100" cy="100" r="34" fill="#fbf3dc"/><g>${[...'ABCDEFGH'].map((c,i)=>{const a=i/8*TAU-TAU/4,x=100+54*Math.cos(a),y=100+54*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${['#50612f','#50612f','#c8281c','#50612f','#f0b428','#28506e','#28506e','#28506e'][i]}"/><text x="${x.toFixed(1)}" y="${(y+7).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="800" fill="#fffaf0" stroke="none">${c}</text>`}).join('')}</g>`);
  return{BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();
