@@ -4,7 +4,7 @@
 .entele .ltz .ltpi{font:400 calc(var(--z)*4.2vh)/1.1 var(--tit);color:var(--red)}
 .ltpan{display:grid;gap:calc(var(--z)*.7vh);justify-items:center;padding:calc(var(--z)*1.3vh) calc(var(--z)*2vh);background:#8f4a12;border:4px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink)}
 .ltpan div{display:flex;gap:calc(var(--z)*.6vh)}.ltpan i{width:calc(var(--z)*3.6vh)}
-.ltc{display:grid;place-items:center;box-sizing:border-box;width:calc(var(--z)*7.6vh);height:calc(var(--z)*9.4vh);border:3px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:400 calc(var(--z)*6.6vh)/1 var(--tit)}
+.ltc{display:grid;place-items:center;box-sizing:border-box;width:calc(var(--z)*7.6vh);height:calc(var(--z)*9.4vh);border:3px solid var(--ink);border-radius:7px;background:var(--card);color:var(--ink);font:400 calc(var(--z)*5.8vh)/1 var(--tit)}
 .ltc.tapa{background:#1f6f78}
 .ltc.nu{animation:ltsale .5s calc(var(--i)*.09s) backwards steps(7)}
 @keyframes ltsale{0%{transform:scaleX(0);background:#f0b428}55%{transform:scale(1.18,1.12);background:#f0b428}100%{transform:none}}
