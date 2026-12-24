@@ -78,19 +78,20 @@ const Retrato=(()=>{
 })();
 /* el taller, en el móvil: se toca un rasgo y se ve cómo queda en la propia cara */
 const Taller={
- abre(cara,color,alCerrar){
+ /* cara: rasgos, '@n' de la familia o un número (sin elegir) · cogidos: los '@n' que ya llevan otros. Si no se toca nada, no cambia nada */
+ abre(cara,color,alCerrar,cogidos=[]){
   const N={hechos:'La familia',piel:'Piel',cara:'Cara',pelo:'Pelo',tinte:'Color de pelo',cejas:'Cejas',ojos:'Ojos',nariz:'Nariz',boca:'Boca',barba:'Barba',gafas:'Gafas',toque:'Detalles',cabeza:'Gorro',ropa:'Ropa'};
   let d=document.getElementById('taller');if(!d){d=document.createElement('dialog');d.id='taller';d.setAttribute('aria-label','Tu caricatura');document.body.appendChild(d)}
-  let yo=Retrato.lee(Retrato.vale(cara)?cara:Retrato.HECHOS[0]),k=Retrato.vale(cara)?'cara':'hechos';
+  const F=Personajes.LISTA;let pj=Personajes.vale(cara)?cara:'',tocado=Retrato.vale(cara),yo=Retrato.lee(tocado?cara:Retrato.HECHOS[Math.max(0,F.findIndex(x=>x.id===pj))]),k=tocado?'cara':'hechos';
   d.innerHTML='<div class="tlv"></div><div class="tlt" role="group" aria-label="Rasgos"></div><div class="tlo"></div><div class="tlb"><button type="button" class="btn" data-z="azar">Al azar</button><button type="button" class="btn red" data-z="fin">¡Este soy yo!</button></div>';
   const [v,t,o]=d.children;
-  const pinta=()=>{v.innerHTML=Retrato.svg(Retrato.escribe(yo),color);
+  const pinta=()=>{v.innerHTML=pj?Personajes.svg(pj,color):tocado?Retrato.svg(Retrato.escribe(yo),color):caraSVG(cara,color);
    t.innerHTML=['hechos',...Retrato.K].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${N[x]}</button>`).join('');
-   o.innerHTML=k==='hechos'?Retrato.HECHOS.map((h,i)=>`<button type="button" data-i="${i}" aria-label="Retrato ${i+1}" aria-pressed="${h===Retrato.escribe(yo)}">${Retrato.svg(h,color)}</button>`).join(''):Retrato.RASGOS[k].map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${yo[k]===i}">${Retrato.svg(Retrato.escribe({...yo,[k]:i}),color)}<span>${n}</span></button>`).join('')};
+   o.innerHTML=k==='hechos'?F.map((x,i)=>`<button type="button" data-i="${i}" aria-label="Personaje ${i+1}" aria-pressed="${x.id===pj}" ${cogidos.includes(x.id)?'disabled':''}>${Personajes.svg(x.id,color)}</button>`).join(''):Retrato.RASGOS[k].map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${yo[k]===i}">${Retrato.svg(Retrato.escribe({...yo,[k]:i}),color)}<span>${n}</span></button>`).join('')};
   d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=t.scrollLeft,y=o.scrollTop;
    if(b.dataset.z==='fin')return d.close();
-   if(b.dataset.z==='azar')yo=Retrato.lee(Retrato.azar());else if(b.dataset.k)k=b.dataset.k;else if(k==='hechos')yo=Retrato.lee(Retrato.HECHOS[+b.dataset.i]);else yo[k]=+b.dataset.i;
+   if(b.dataset.z==='azar'){yo=Retrato.lee(Retrato.azar());pj='';tocado=true}else if(b.dataset.k)k=b.dataset.k;else if(k==='hechos'){pj=F[+b.dataset.i].id;yo=Retrato.lee(Retrato.HECHOS[+b.dataset.i])}else{yo[k]=+b.dataset.i;pj='';tocado=true}
    const s=b.dataset.k?`[data-k=${k}]`:b.dataset.i?`[data-i="${b.dataset.i}"]`:'';pinta();t.scrollLeft=x;if(!b.dataset.k)o.scrollTop=y;else o.scrollTop=0;if(s)d.querySelector(s).focus({preventScroll:true})};
-  d.onclose=()=>{const c=Retrato.escribe(yo);d.innerHTML='';alCerrar(c)};pinta();d.showModal()},
+  d.onclose=()=>{const c=pj||(tocado?Retrato.escribe(yo):'');d.innerHTML='';if(c)alCerrar(c)};pinta();d.showModal()},
  cierra(){const d=document.getElementById('taller');if(d&&d.open)d.close()}
 };

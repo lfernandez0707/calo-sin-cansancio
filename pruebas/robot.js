@@ -3,7 +3,7 @@
 const lee=(m,c)=>{try{return m.contentWindow.eval(c)}catch(e){return undefined}};
 const uno=a=>a[Math.floor(Math.random()*a.length)];
 class Robot{
- constructor(sala,nombre,marco){Object.assign(this,{sala,nombre,marco,clave:'',t0:0,espera:0,intentos:0,quieto:false,respuestas:0,avisos:new Set()})}
+ constructor(sala,nombre,marco){Object.assign(this,{sala,nombre,marco,clave:'',t0:0,espera:0,intentos:0,quieto:false,familia:sala.robots.length%2===0,respuestas:0,avisos:new Set()})}
  get E(){return lee(this.marco,'E')}
  get M(){return lee(this.marco,'M')}
  get yo(){const E=this.E,M=this.M;return E&&M&&E.js.find(p=>p.id===M.id)}
@@ -12,7 +12,11 @@ class Robot{
  pon(s,v){const i=this.q(s);if(!i)return false;i.value=v;i.dispatchEvent(new i.ownerDocument.defaultView.Event('input',{bubbles:true}));return true}
  mueve(){
   if(this.quieto)return;const M=this.M;if(!M)return;
-  if(!M.dentro){if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
+  /* la mitad entra tocando un personaje de la familia; la otra, solo con su nombre */
+  if(!M.dentro){const E=this.E;if(!E)return;
+   if(!E.uno&&!M.quien){const l=[...this.marco.contentDocument.querySelectorAll('[data-m=quien][data-id^="@"]')].filter(b=>!b.disabled);
+    this.toca(this.familia&&l.length?uno(l):'[data-m=quien][data-id=otro]');return}
+   if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
   const E=this.E,yo=this.yo;if(!E||!yo)return;if(E.uno&&this.equipo(E,yo))return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
