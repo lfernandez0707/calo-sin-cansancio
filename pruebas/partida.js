@@ -44,7 +44,7 @@ class Sala{
  async recargaTele(){const g=JSON.parse(JSON.stringify(this.G));apunta(`${this.id}: recarga la tele en ${g.fase} (${g.juego||'—'})`);const w=this.tele.contentWindow;w.__vieja=1;w.location.reload();
   await hasta(()=>!this.tele.contentWindow.__vieja&&lee(this.tele,'red&&red.vivo()'),20000,'la tele vuelve');lee(this.tele,'S.muted=true');return g}
  async revisa(){
-  const G=this.G;if(!G)return;const esperados=this.op.juegos||JSON.parse(lee(this.tele,`JSON.stringify(JUEGOS.filter(j=>minDe(j)<=${this.n}).map(j=>j.id))`)),salen=Math.min(esperados.length,lee(this.tele,'DURACION[G.cfg.dur].j'));/* si hay más juegos que los que caben en la partida, salen los que caben */
+  const G=this.G;if(!G)return;const esperados=this.op.juegos||JSON.parse(lee(this.tele,`JSON.stringify(JUEGOS.filter(j=>minDe(j)<=${this.n}&&j.id.slice(0,2)!=='c_').map(j=>j.id))`)),salen=Math.min(esperados.length,lee(this.tele,'DURACION[G.cfg.dur].j'));/* si hay más juegos que los que caben en la partida, salen los que caben */
   comprueba(G.fase==='podio',this.id+': llega al podio');
   const por={};this.rondas.filter(r=>!r.des).forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
   const rt=lee(this.tele,'G.rt'),jug=Object.keys(por);comprueba(jug.length===salen&&jug.every(j=>esperados.includes(j)&&por[j]===(j==='trola'?rt:3)),`${this.id}: ${salen} de ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
