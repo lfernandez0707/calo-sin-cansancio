@@ -16,7 +16,7 @@ async function borrarTodo(){for(const k of await caches.keys())if(k.startsWith(P
 function bajar(url,almacen){
  let p=enCurso.get(url);
  if(!p){
-  p=(async()=>{const r=await fetch(url,{cache:'no-cache',credentials:'omit'});
+  p=(async()=>{const r=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout?AbortSignal.timeout(45000):undefined});
    if(r.ok&&r.status===200&&!r.redirected&&!apagado)try{await(await caches.open(almacen)).put(url,r.clone())}catch(e){}
    return r})();
   enCurso.set(url,p);const fin=()=>enCurso.delete(url);p.then(fin,fin);
@@ -66,7 +66,7 @@ self.addEventListener('activate',ev=>ev.waitUntil((async()=>{
 })()));
 /* arranque.js avisa de las letras que ha usado la página en la primera visita */
 self.addEventListener('message',ev=>{
- if(ev.data==='apagar'){apagado=true;ev.waitUntil(Promise.allSettled([...enCurso.values()]).then(borrarTodo).then(()=>ev.ports[0]&&ev.ports[0].postMessage(1)));return}
+ if(ev.data==='apagar'){apagado=true;ev.waitUntil(Promise.race([Promise.allSettled([...enCurso.values()]),new Promise(ok=>setTimeout(ok,1500))]).then(borrarTodo).then(()=>ev.ports[0]&&ev.ports[0].postMessage(1)));return}
  if(ACTIVO&&ev.data&&Array.isArray(ev.data.letras))ev.waitUntil(Promise.all(ev.data.letras.filter(u=>String(u).startsWith('https://fonts.gstatic.com/')).slice(0,30).map(u=>deCopia(u,WEB).catch(()=>{}))))});
 if(ACTIVO)self.addEventListener('fetch',ev=>{
  const q=ev.request;if(apagado||q.method!=='GET'||q.headers.has('range'))return;

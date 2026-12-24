@@ -13,12 +13,12 @@ const TIPOS={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'
 
 /* servidor como GitHub Pages: gzip, ETag y diez minutos de caché. "cambia" altera lo publicado sin tocar los archivos */
 async function servir(){
- const s={cambia:null,caido:false,colgado:false,pedidos:[]};
+ const s={cambia:null,caido:false,colgado:false,presas:[],pedidos:[]};
  const h=http.createServer((q,r)=>{
   if(s.caido){q.socket.destroy();return}
   let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(RAIZ,p);
   if(!f.startsWith(RAIZ+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);r.end();return}
-  let b=fs.readFileSync(f);if(s.cambia)b=Buffer.from(s.cambia(p,b));if(s.caido){q.socket.destroy();return}if(s.colgado)return;
+  let b=fs.readFileSync(f);if(s.cambia)b=Buffer.from(s.cambia(p,b));if(s.caido){q.socket.destroy();return}if(s.colgado){s.presas.push(q.socket);return}
   const t=TIPOS[path.extname(f)]||'application/octet-stream',c={'Content-Type':t,'Cache-Control':'max-age=600',ETag:'"'+zlib.crc32(b)+'"'};
   if(q.headers['if-none-match']===c.ETag){s.pedidos.push({p:q.url,n:0});r.writeHead(304,c);r.end();return}
   if(/text|javascript|json/.test(t)){b=zlib.gzipSync(b);c['Content-Encoding']='gzip'}
@@ -88,7 +88,7 @@ async function version(b,s){
  nota(v.js==='102'&&v.css==='102','descarga cortada a medias: sin red sigue saliendo entera la anterior ('+v.js+'/'+v.css+')');
  s.caido=false;publica(103);await abre();await pg.hasta('document.querySelector("#crea")');v=await ve();nota(v.js==='103','al volver la red entra la 103');
  /* red que se queda colgada: a los 6 s sale la copia */
- await guarda(103);s.colgado=true;t=Date.now();await abre();await pg.hasta('document.querySelector("#crea")',15000);const col=Date.now()-t;s.colgado=false;nota(col>5000&&col<9000,`red colgada: sale la copia a los ${(col/1000).toFixed(1)} s`);
+ await guarda(103);s.colgado=true;t=Date.now();await abre();await pg.hasta('document.querySelector("#crea")',15000);const col=Date.now()-t;s.colgado=false;s.presas.splice(0).forEach(x=>x.destroy());/* la red vuelve: las conexiones muertas se cierran */nota(col>5000&&col<9000,`red colgada: sale la copia a los ${(col/1000).toFixed(1)} s`);
  const claves=await pg.js(`caches.keys().then(async k=>{const o=[];for(const n of k)for(const q of await(await caches.open(n)).keys())o.push(q.url);return o})`);
  nota(!claves.some(u=>/\.bin/.test(u)),'la música cifrada no se guarda ('+claves.length+' archivos en la copia)');
  pg.consola.splice(0);await abre('?sw=no');await pausa(5000);
