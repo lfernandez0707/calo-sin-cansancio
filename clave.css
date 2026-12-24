@@ -1,5 +1,5 @@
 /* El soplo: aspecto propio, sin depender de las hojas del juego principal */
-:root{color-scheme:light;--ink:#1b120c;--papel:#fdf4da;--papel2:#f4e5bf;--rojo:#c8281c;--azul:#1f5c99;--oro:#f0b428;--mut:#5d452c;
+:root{color-scheme:only light;--ink:#1b120c;--papel:#fdf4da;--papel2:#f4e5bf;--rojo:#c8281c;--azul:#1f5c99;--oro:#f0b428;--mut:#5d452c;
 --tit:'Chango',system-ui,sans-serif;--txt:'Vollkorn',Georgia,serif;--pal:'Oswald','Arial Narrow',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}

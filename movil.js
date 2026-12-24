@@ -174,7 +174,7 @@ function pintarM(){
 
 /* ---- entrada ---- */
 /* cada uno con su móvil: primero se toca quién eres de la familia y después se confirma el nombre.
-   Los ocupados y los nombres ya sabidos los dice la tele; aquí no se escribe ninguno, que el repositorio es público */
+   Los ocupados y los nombres los dice la tele, que los saca de comun.js */
 const mvLleva=i=>E&&i?E.js.find(p=>p.f===i):null,mvSabe=i=>((mvLleva(i)||{}).n||(E.fam||{})[i]||'');
 function mvFamilia(){
  const f=$('pnom');if(!f||!E)return;let h='';
@@ -209,7 +209,7 @@ function mvEntra(){A();M.quiere=false;M.dup='';M.dentro=true;if(E&&!E.uno&&M.f!=
    M.eq es el equipo tal como se está montando aquí; la tele tiene la última palabra. */
 const mvRepDe=p=>{const r=p&&E.uno&&E.d&&E.d.rep;return r&&(p.m||[]).find(m=>m.i===r[p.id])||null};
 const mvEn=(i,p)=>E.js.find(x=>x.id!==p.id&&(x.m||[]).some(m=>m.i===i));
-const mvGente=()=>{try{return JSON.parse(memo('gente'))||{}}catch(e){return{}}};
+const mvGente=()=>{let g={};try{g=JSON.parse(memo('gente'))||{}}catch(e){}return{...(E||{}).fam,...g}};/* los de la tele y, encima, los escritos en este móvil */
 const mvPuedeArmar=p=>E.fase==='sala'||!p.listo;
 const mvArmando=p=>!!(E.uno&&M.eq&&mvPuedeArmar(p)&&!M.eq.listo);
 function mvModo(){

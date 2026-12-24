@@ -1,6 +1,6 @@
 /* ================= RULETA DEL AMIGO INVISIBLE =================
    Página suelta: decide en qué orden escoge cada uno. Usa de comun.js el sonido, el confeti y el tictac.
-   Los nombres están solo en este navegador (calo-familia); aquí no va ninguno, que el repositorio es público.
+   Los nombres salen de comun.js, o de este navegador (calo-familia) si se han corregido.
    calo-amigo guarda personajes (@1…@16), no nombres: sal = los que ya han salido, va = el de la tirada en marcha.
    Con móviles, además, se vota quién ha hecho cada regalo. Todo lo que se ve sale de `est`:
    codigo = sala; sit = {persona: móvil}; voto = ronda abierta {x, k, fase: votar|quien, votos: {persona: {a, s}}};
@@ -12,7 +12,7 @@ let spinning=false; /* lo mira spinTicks() */
 const TOTAL=16,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1)),COLORES=['#c8281c','#1f6f78','#e09a1c','#2f6b3a','#7a3b6b','#c2571a'];
 const lee=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'?o:null}catch(e){return null}},guarda=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){toast('Este navegador no deja guardar: no recargues la página')}};
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-let fam=lee('calo-familia')||{},est,giro=0,girando=false,editando=false,abierta=0,lista=[];
+let fam=leeFamilia(),est,giro=0,girando=false,editando=false,abierta=0,lista=[];
 function leeEstado(){const g=lee('calo-amigo')||{},ob=x=>x&&typeof x==='object'?x:null;
  est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],mejor:ob(g.mejor),fin:g.fin?1:0,pant:g.pant||''}}
 leeEstado();
@@ -100,7 +100,7 @@ function escribe(){
  f.onsubmit=k=>{k.preventDefault();const v=c.map(e=>e.value.trim()),ll=v.filter(Boolean),rep=ll.find((x,i)=>ll.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i);
   if(ll.length<2||rep){$('mal').textContent=rep?`${rep} está dos veces: añade algo para distinguirlos.`:'Hacen falta al menos dos nombres.';return}
   ponNombres(v);empieza()}}
-function ponNombres(v){fam=lee('calo-familia')||{};IDS.forEach((id,i)=>{if(v[i])fam[id]=v[i];else delete fam[id]});fam.fijo=1;guarda('calo-familia',fam)}
+function ponNombres(v){fam=leeFamilia();IDS.forEach((id,i)=>{if(v[i])fam[id]=v[i];else delete fam[id]});fam.fijo=1;guarda('calo-familia',fam)}
 /* enlace privado #familia=…: el mismo que entiende la tele (ponFamilia). Los nombres se quitan de la dirección */
 function deEnlace(){const b=new URLSearchParams(location.hash.slice(1)).get('familia');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return false;
  try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
@@ -247,7 +247,7 @@ const candado=roba=>new Promise(ok=>{if(!navigator.locks)return ok(true);let mio
 async function abreTele(roba){
  let mia=false;for(let i=0;i<8&&!(mia=await candado(roba));i++)await new Promise(f=>setTimeout(f,250));
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>La ruleta ya está en otra pestaña</h1><p>Solo una puede llevarla. Si la traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abreTele(true);return}
- leeEstado();deEnlace();fam=lee('calo-familia')||{};addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(CODIGO.test(location.hash))location.reload();else if(location.hash&&!girando&&!abierta&&deEnlace())empieza()});
+ leeEstado();deEnlace();fam=leeFamilia();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(CODIGO.test(location.hash))location.reload();else if(location.hash&&!girando&&!abierta&&deEnlace())empieza()});
  enlazar();empieza();if(document.fonts)document.fonts.load('10px Chango').then(encaja,()=>{});despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 async function despierta(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 

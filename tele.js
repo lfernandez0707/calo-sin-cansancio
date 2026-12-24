@@ -14,7 +14,9 @@ const juego=id=>JUEGOS.find(j=>j.id===id);
 const DURACION={corta:{t:'Corta',j:3,r:2},normal:{t:'Normal',j:9,r:3},larga:{t:'Larga',j:9,r:5}};
 const RITMO={rapido:{t:'Deprisa',x:.7},normal:{t:'Normal',x:1},calma:{t:'Con calma',x:1.5}};
 const EQUIPOS=[{n:'Portada',c:'#a8261c'},{n:'Sucesos',c:'#28506e'},{n:'Deportes',c:'#50612f'},{n:'Cultura',c:'#8f4a12'}];
-const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,juegos:Juegos.recordados()});
+/* lo que se ha tocado en la portada: {eq:2} por equipos, {juego:id} un juego suelto. Vale para la sala nueva, también tras «Empezar otra» */
+let MODO={};
+const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:MODO.eq||0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
 const CLAVE='calo-sala';
 let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -88,7 +90,7 @@ const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array
    La tele recuerda en este navegador cómo se llama cada uno, para la próxima partida */
 const caraOk=(f,id)=>Retrato.vale(f)||!unMovil()&&Personajes.vale(f)&&!lista().some(p=>p.id!==id&&p.f===f);
 let FAM=null;
-const familia=()=>{if(!FAM){try{FAM=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}if(!FAM||typeof FAM!=='object')FAM={}}return FAM};
+const familia=()=>{if(!FAM)FAM=leeFamilia();return FAM};
 /* fijo: los nombres vienen del enlace privado y ya no los cambia nadie desde un móvil */
 function apuntaFam(f,n,deEnlace){if(!Personajes.vale(f)||!n||familia().fijo&&!deEnlace||familia()[f]===n)return;familia()[f]=n;try{localStorage.setItem('calo-familia',JSON.stringify(FAM))}catch(e){}}
 /* nombres del enlace privado: 16 separados por comas, en el orden de los personajes, en base64url */
@@ -347,8 +349,13 @@ function ajustar(k,v){
  if(unMovil()!==era)cambiaModo(era);
  tick();pintar();panel();emitir();
 }
+/* qué casilla sale: más o menos un juego en persona por cada dos con móvil, y nunca dos en persona seguidos mientras queden de los otros.
+   Si solo hay de un tipo, cualquiera */
+function sale(l,h=G.hechos){
+ const per=j=>!!j&&j.grupo==='persona',ult=h.slice(-2).map(i=>per(juego(i))),toca=ult.length&&!ult[ult.length-1]&&(ult.length===2&&!ult[0]||Math.random()<.2);
+ const x=l.filter(j=>per(j)===!!toca),de=x.length?x:l;return l.indexOf(de[Math.floor(Math.random()*de.length)])}
 function girar(){
- if(girando)return;if(rueda!==enRueda())pintar();const l=disponibles(),n=l.length,a=360/n,i=Math.floor(Math.random()*n);girando=true;if(!n){girando=false;return}G.fase=document.body.dataset.fase='gira';emitir();$('wheel').getBoundingClientRect();
+ if(girando)return;if(rueda!==enRueda())pintar();const l=disponibles(),n=l.length,a=360/n,i=sale(l);girando=true;if(!n){girando=false;return}G.fase=document.body.dataset.fase='gira';emitir();$('wheel').getBoundingClientRect();
  const b=$('spinbtn');if(b)b.disabled=true;
  giro+=2160+(((360-(i*a+a/2)+(Math.random()-.5)*a*.7)-giro%360)%360+360)%360;spinning=true;$('wheel').style.transform=`rotate(${giro}deg)`;spinTicks(n);
  setTimeout(()=>{girando=spinning=false;G.juego=l[i].id;G.hechos.push(l[i].id);G.ronda=0;G.cambios=0;G.d={};G.resp={};G.k=azar(4);fanfare();papelillos(120);fase('cartel')},quieto()?900:5700);
