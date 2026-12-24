@@ -138,7 +138,7 @@ function wheelSVG(list){
   const mid=(i+.5)*a-90,dark=g.color==='#d3a03c',l=Math.max(...g.wl.map(w=>w.length));
   p+=`<g transform="rotate(${mid})"><text text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="${Math.min(9.5,88/l).toFixed(1)}" fill="${dark?'#221c15':'#f9f1dc'}">${g.wl.map((w,j)=>`<tspan x="63" dy="${j===0?(g.wl.length>1?-1.5:3):9.5}">${esc(w)}</tspan>`).join('')}</text></g>`;
  });
- let clav='';for(let i=0;i<30;i++){const t=i/30*Math.PI*2;clav+=`<circle cx="${(98.5*Math.cos(t)).toFixed(2)}" cy="${(98.5*Math.sin(t)).toFixed(2)}" r="1.7" fill="${i%2?'#d3a03c':'#f3ead2'}"/>`}
+ let clav='';for(let i=0;i<30;i++){const t=i/30*Math.PI*2;clav+=`<circle cx="${(98.5*Math.cos(t)).toFixed(2)}" cy="${(98.5*Math.sin(t)).toFixed(2)}" class="lz ${i%2?'o':''}" r="1.7" fill="${i%2?'#d3a03c':'#f3ead2'}"/>`}
  return `<svg viewBox="-104 -104 208 208"><circle r="103" fill="#221c15"/>${p}<circle r="${R}" fill="none" stroke="#f3ead2" stroke-width="1"/>${clav}<circle r="33" fill="#221c15"/><circle r="30.5" fill="#e6d8b2"/><circle r="30.5" fill="url(#hl)"/><clipPath id="cc"><circle r="30"/></clipPath><g clip-path="url(#cc)"><g transform="translate(0 6) scale(.29)">${cara(0)}</g></g></svg>`;
 }
 function spinTicks(n){const w=$('wheel'),pt=document.querySelector('.pointer'),seg=360/n;let last=null;(function f(){if(!spinning||!w||!w.isConnected)return;const m=getComputedStyle(w).transform;if(m&&m!=='none'){const v=m.slice(m.indexOf('(')+1,-1).split(',').map(Number);const ang=((Math.atan2(v[1],v[0])*180/Math.PI)+360)%360,idx=Math.floor(ang/seg);if(last!==null&&idx!==last){tick();if(pt){pt.classList.remove('flick');void pt.getBoundingClientRect();pt.classList.add('flick')}}last=idx}requestAnimationFrame(f)})()}

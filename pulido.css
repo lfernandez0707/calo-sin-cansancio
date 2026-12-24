@@ -1,0 +1,28 @@
+/* Acabado: botones con cuerpo, entradas de pantalla y luces */
+.btn{--bo:#0b0805;border-width:2px;border-radius:7px;box-shadow:inset 0 2px 0 #ffffff2e,0 5px 0 var(--bo),0 8px 0 #221c1533;margin-bottom:6px;transition:transform .09s ease-out,box-shadow .09s ease-out,filter .15s;-webkit-tap-highlight-color:#0000;touch-action:manipulation}
+.btn.red{--bo:#641410}.btn.teal{--bo:#142c40}.btn.ghost{--bo:#a08d62;box-shadow:inset 0 2px 0 #fff,0 5px 0 var(--bo),0 8px 0 #221c1522}
+.btn.sm{box-shadow:inset 0 2px 0 #ffffff2e,0 4px 0 var(--bo),0 6px 0 #221c1522}
+@media (hover:hover){.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 2px 0 #ffffff2e,0 7px 0 var(--bo),0 11px 0 #221c1533}}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:inset 0 2px 0 #ffffff14,0 0 0 var(--bo);transition-duration:.03s}
+.btn:disabled{box-shadow:none;transform:translateY(3px)}
+/* el botón que toca ahora respira de vez en cuando */
+.entele .hoja .btn.big.red:not(:disabled){animation:late 5s 3s infinite}
+@keyframes late{0%,86%,100%{transform:none}90%{transform:scale(1.045) rotate(-.8deg)}94%{transform:scale(1.02) rotate(.7deg)}}
+.entele .hoja .btn.big.red:is(:hover,:active){animation:none}
+/* pantalla completa: un icono, para no tapar el juego */
+#llena,.entele #llena{width:48px;padding:0;font-size:0;border-radius:7px;box-shadow:0 4px 0 #0b0805;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9f1dc' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E") 50%/26px no-repeat}
+body.entele:has(#llena:not([hidden])) :is(.ghead,.fecha){padding-right:64px}
+/* la guirnalda cuelga del borde y no tapa el texto al bajar */
+body:not(.entele)::before{position:absolute}
+body::before{animation:luces 2.4s steps(2) infinite}@keyframes luces{50%{filter:brightness(1.28) saturate(1.2)}}
+/* cada pantalla cae sobre la mesa como un recorte nuevo */
+.hoja.nueva,.podium.nueva{animation:posa .5s cubic-bezier(.2,1.25,.4,1) backwards}
+@keyframes posa{from{opacity:0;transform:translateY(-3.5vh) rotate(-1.4deg) scale(1.025)}}
+.hoja.nueva h2,.hoja.nueva .titj{animation:asoma .4s .16s backwards}@keyframes asoma{from{opacity:0;transform:translateY(.5em)}}
+/* ruleta */
+.lz{animation:bomb 1.2s steps(1) infinite}.lz.o{animation-delay:-.6s}@keyframes bomb{50%{fill:#7a5a1c}}
+[data-fase=gira] .lz{animation-duration:.24s}[data-fase=gira] .lz.o{animation-delay:-.12s}
+[data-fase=gira] .pointer{animation:clac .13s 34 alternate;transform-origin:50% 10%}@keyframes clac{from{rotate:0deg}to{rotate:-13deg}}
+/* marcador: caras también cuando sois muchos */
+#fichas.caras .fi{grid-template-columns:auto minmax(0,1fr) auto}#fichas.caras .fi .cara{display:block;height:2.1em;width:1.7em}
+@media (prefers-reduced-motion:reduce){body::before,.lz,.pointer,.hoja,.hoja.nueva h2,.hoja .btn.big.red{animation:none!important}}
