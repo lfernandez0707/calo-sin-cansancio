@@ -42,10 +42,11 @@ const Probar=(()=>{
  document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b||!G||eligiendo)return;A();if(b.dataset.pr==='va')empieza();else fin()});
  /* ---- el móvil. En E.prueba: 1, es una prueba; 2, se puede probar; 3, probar otra vez ---- */
  const paraMovil=()=>G.prueba?1:G.fase!=='cartel'?0:texto()==='Probar'?2:3;
- const cinta=()=>E.prueba===1?'<p class="mvprueba"><b>Prueba</b> No da turrones</p>':'';
+ const cinta=()=>E.prueba===1?`<p class="mvprueba"><b>Prueba</b> ${E.fase==='reveal'?'No cuentan':'Sin turrones'}</p>`:'';
  function mando0(f){
   const x=E.prueba;if(!x||E.cap!==M.id)return f();const sal=E.sal;if(x===1)E.sal=[];const h=f();E.sal=sal;/* dejar la prueba ya es saltársela */
   const b=x===1?'<button class="btn ghost" data-m="prueba" data-a="deja">Dejar la prueba</button>':`<button class="btn" data-m="prueba" data-a="va">${x===2?'Probar':'Probar otra vez'}</button>`;
+  const i=h.indexOf('<button class="btn ghost" data-m="salta"');if(i>0)return h.slice(0,i)+b+h.slice(i);/* junto a «¡A jugar!» */
   return h?h.replace(/<\/div>$/,b+'</div>'):`<div class="mandom">${b}</div>`}
  ACM.prueba=b=>{if(!mvDice({t:'prueba',a:b.dataset.a,id:M.id,k:E.k}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)};
  return{va,empieza,fin,boton,paraMovil,cinta,mando:mando0}
