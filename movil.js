@@ -90,7 +90,7 @@ const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que que
 const pregunta=t=>`<div class="pm"><h2>${esc(t)}</h2>${tiempo()}</div>`;
 const mvVotables=yoTambien=>E.uno?E.juego==='quien'?E.js.flatMap(p=>(p.m||[]).map(m=>({id:m.i,n:m.n,f:m.f,c:p.c}))):E.js.filter(p=>p.id!==M.id&&mvRepDe(p)).map(p=>({...mvRepDe(p),id:p.id,c:p.c,eq:p.n})):E.juego==='quien'?mvQuienes().map(x=>({id:x.i||x.id,n:x.n,f:x.f,c:x.c})):E.js.filter(p=>yoTambien||p.id!==M.id);
 /* las personas una a una, también las que juegan juntas. p: su jugador · sin: no tiene móvil · i: quién es dentro del grupo */
-const mvQuienes=()=>E.js.flatMap(p=>p.g&&!E.uno?p.g.map(m=>({id:m.t,i:m.i,n:m.n,f:m.f,c:p.c,p,sin:!m.t,on:!m.t||m.t===p.id?p.on:!!((E.con||{})[m.t]||{}).on})):[{id:p.id,n:p.n,f:p.f,c:p.c,p,on:p.on}]);
+const mvQuienes=()=>E.js.flatMap(p=>p.g&&!E.uno?p.g.map(m=>({id:m.t,i:m.i,n:m.n,f:m.f,c:p.c,p,sin:!m.t,on:!m.t||m.t===p.id?p.on:!!((E.otros||{})[m.t]||{}).on})):[{id:p.id,n:p.n,f:p.f,c:p.c,p,on:p.on}]);
 const mvNombreDe=id=>(mvVotables(true).find(x=>x.id===id)||{}).n||'';
 const gente=yoTambien=>`<div class="names ${E.uno&&mvVotables(yoTambien).length>6?'gal':''}">${mvVotables(yoTambien).map(p=>`<button data-m="vota" data-id="${esc(p.id)}" ${env?`aria-pressed="${env.v===p.id}"`:''} class="${env&&env.v===p.id?'el':''}">${caraSVG(p.f,p.c)}${esc(p.n)}${p.eq?`<small>${esc(p.eq)}</small>`:''}</button>`).join('')}</div>`;
 const mvEnviar=a=>`<p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="${a}">${edita?'Enviar corrección':'Enviar'}</button>${edita?mvDejar():''}</div>`;

@@ -77,6 +77,7 @@ const Juntos=(()=>{
     if(!fu){delete G.con[m.id];return false}if(fu.veto){c.visto=Date.now();return true}
     /* el grupo se había ido entero y vuelve primero este móvil */
     const a=c.a;delete G.con[m.id];delete G.fuera[a];cambiarId(a,m.id);fu.p.id=m.id;G.fuera[m.id]=fu;Object.values(G.con).forEach(x=>{if(x.a===a)x.a=m.id});G.con[a]={a:m.id,ses:fu.p.ses,visto:0};return false}
+   if(!vivo(c))c.des=Date.now();/* desde cuándo se le vuelve a oír */
    if(m.ses){if(m.toma||!c.ses){if(c.ses!==m.ses){c.ses=m.ses;c.visto=Date.now();emitir()}}else if(c.ses!==m.ses)return true}
    const off=!vivo(c);c.visto=Date.now();if(off||m.ya)emitir();return true}
   if(eligiendo)return false;
@@ -87,7 +88,9 @@ const Juntos=(()=>{
   if(m.t==='cara'&&p&&p.g){const x=mia(p);if(!unMovil()&&caraOk(m.f,m.id)&&x&&x.f!==m.f){olvidaFam(x.f,x.n);x.f=m.f;x.i=Personajes.vale(m.f)?m.f:'x'+azar(4);apuntaFam(m.f,x.n);pon(p);if(G.fase==='sala')pintar();else fichas();emitir()}return true}
   return !p&&!!c}
  /* una vez por segundo: si se apaga el móvil que representa, sigue otro del grupo */
- function late(){lista().forEach(p=>{if(!p.g||vivo(p))return;const o=p.g.find(m=>m.t&&G.con[m.t]&&vivo(G.con[m.t]));if(o&&releva(p.id,o.t)){toast('Ahora lleva el móvil '+o.n);if(!['gira','podio'].includes(G.fase))pintar();emitir()}})}
+ /* quien acaba de volver espera seis segundos: si la que se ha quedado muda es la tele, el que representa saluda enseguida y no se le quita */
+ const firme=c=>c&&vivo(c)&&Date.now()-(c.des||0)>6000;
+ function late(){lista().forEach(p=>{if(!p.g||vivo(p))return;const o=p.g.find(m=>m.t&&firme(G.con[m.t]));if(o&&releva(p.id,o.t)){toast('Ahora lleva el móvil '+o.n);if(!['gira','podio'].includes(G.fase))pintar();emitir()}})}
  /* vuelve un grupo que se había quitado: quien haya cogido entre tanto un personaje suyo se lo queda */
  function vuelve(p){if(!p.g)return;p.g.forEach((m,k)=>{if(Personajes.vale(m.f)&&usaCara(m.f,m.t||0)){m.f=k%8;m.i='x'+azar(4)}});pon(p)}
  /* turrones de quien iba en un grupo sin móvil y ahora entra por su cuenta */
@@ -118,7 +121,7 @@ const Juntos=(()=>{
  /* ================= MÓVIL =================
     M.jt: la pantalla de elegir con quién. orden: lo pedido a la tele, que se repite hasta verlo hecho */
  let orden=null;
- const miCon=()=>E&&E.con&&!yo()&&E.con[M.id]||null;
+ const miCon=()=>E&&E.otros&&!yo()&&E.otros[M.id]||null;
  const miGrupo=()=>{const c=miCon();return yo()||c&&E.js.find(p=>p.id===c.a)||null};
  const yoSoy=p=>p&&p.g&&p.g.find(m=>m.t===M.id)||p;
  const puedeM=()=>!!E&&FASES.includes(E.fase);
