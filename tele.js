@@ -259,6 +259,7 @@ function responder(p,v){
  else if(g==='dibujo'&&G.fase==='jugar'){r=Dibujo.recibe(v);if(!r)return}
  else if(g==='trola'){r=Trola.voto(p,v);if(!r)return}
  else if(g==='dibujo'){if(!(G.d.lam||[]).includes(v))return;r=v}
+ else if(g==='linea'){r=Linea.recibe(v);if(!r)return}
  else if(g==='maletin'){r=Maletin.recibe(p,v);if(!r)return}
  else if(g==='subasta'){r=Subasta.recibe(p,v);if(r===undefined)return}
  else return;
@@ -375,6 +376,7 @@ function plantear(){
  if(g==='dibujo')G.d=Dibujo.plantea(js);
  if(g==='busca')G.d=Busca.plantea(js);
  if(g==='maletin')G.d=Maletin.plantea(js);
+ if(g==='linea')G.d=Linea.plantea();
  if(g==='subasta')G.d=Subasta.plantea(js);
  if(rep&&g!=='busca')G.d.rep=rep;
  G.tot=g==='bicho'?Math.round(30*RITMO[G.cfg.ritmo].x):segDe(g);G.hasta=Date.now()+G.tot*1000;music('tension');fase('jugar');if(G.final){sello('¡Turrones dobles!');fanfare()}else if(G.d.oro){sello('¡Maletín de oro!');fanfare()}
@@ -395,6 +397,7 @@ function cerrar(){
  if(g==='trola'){Trola.cierra();return}
  if(g==='busca'){Busca.cierra();return}
  if(g==='maletin'){Maletin.cierra();return}
+ if(g==='linea'){Linea.cierra(ids);return}
  if(Cara.va()){Cara.avanza();return}
  if(g==='subasta'){Subasta.cierra();return}
  if(g==='time'){const res={};ids.forEach(i=>{const r=R[i],d=km(r.lat,r.lon,G.it.lat,G.it.lon),dy=Math.abs(r.y-G.it.a);res[i]={...r,km:Math.round(d),dy,col:G.j[i].c,x:Math.round(5000*Math.exp(-d/1500))+Math.round(5000*Math.max(0,1-dy/40))}});
@@ -422,6 +425,7 @@ function repartir(pts){
  if(CON_SUSPENSE.includes(G.juego)&&Object.keys(G.d.res||G.d.votos||{}).length)suspense();else revelar();
 }
 function suspense(){
+ if(G.juego==='linea'){Linea.suspense();return}
  G.paso=1;fase('suspense');const n=Math.min(8,Object.keys(G.d.res||G.d.votos).length);for(let i=0;i<n;i++)tone(520+i*60,.08,'square',.06,.35+i*.22);
  tPaso=setTimeout(()=>{G.paso=2;const s=document.querySelector('.hoja.susp');if(s)s.classList.add('redoble');const c=$('intriga');if(c)c.textContent=intriga();drumroll(1.9);tPaso=setTimeout(revelar,2000)},1700+n*220+(G.juego==='maletin'?1700:0));
 }
@@ -538,6 +542,7 @@ function pintar(){
   if(g.id==='reto')c=`<div class="card"><p class="note">Escribid 5…</p><div class="ans">${esc(d.q)}</div><p class="note">Lo que repita otro no cuenta</p></div>`;
   if(g.id==='dibujo')c=Dibujo.teleDibuja();
   if(g.id==='maletin')c=Maletin.tele();
+  if(g.id==='linea')c=Linea.tele();
   if(g.id==='subasta')c=Subasta.telePuja();
   h=`<section class="hoja juego">${cab(g.name)}<div class="centro">${c}</div>${reloj()}${G.desem||g.id==='maletin'?'':`<button class="btn sm ghost otra" data-t="otra">Cambiar ${g.id==='subasta'?'reto':'pregunta'}</button>`}</section>`}
  if(f==='jugar'&&g.id==='bicho')h=Impostor.teleJuega();
@@ -560,6 +565,7 @@ function pintar(){
   if(g.id==='busca')c=Busca.teleReveal();
   if(g.id==='maletin')c=Maletin.tele();
   if(g.id==='subasta')c=Subasta.resultado();
+  if(g.id==='linea')c=Linea.final(tap);
   if(g.id==='bicho')c=Impostor.teleFin(tap);
   if(Cara.va())c=Cara.fin();
   h=`<section class="hoja juego ${tap?'susp':'rev'}">${cab(g.name)}<div class="centro">${c}</div>${pie(tap?'':`<span class="note nota">${esc(G.nota)}</span>`)}</section>`}

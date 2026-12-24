@@ -5,10 +5,10 @@
 const EN_RONDA=['elegir','jugar','votar','juicio','suspense'];
 const puedeSaltar=q=>q==='ronda'?EN_RONDA.includes(G.fase):!G.desem&&[...EN_RONDA,'cartel','reveal'].includes(G.fase);
 const loQueSigue=()=>(EN_RONDA.includes(G.fase)&&(Cara.va()?Cara.seguir():G.juego==='trola'?Trola.seguir()||{piensa:G.d.visto?'Que empiece a contar':'Que cuente otra persona',abre:'Dejarlo sin resolver'}[G.d.paso]:G.juego==='subasta'&&Subasta.boton()))||({elegir:porElegir().length?'Que decida la suerte':'Empezar ya la ronda',jugar:G.juego==='bicho'?Impostor.textoPasar():G.juego==='dibujo'?'Acabar de dibujar':G.juego==='busca'?'Cerrar la búsqueda':G.juego==='maletin'?'Acabar ya el tiempo':'Cerrar ya las respuestas',votar:'Cerrar ya la votación'})[G.fase]||textoSeguir();
-/* sin esperar a nadie. En el dibujo se dan 5 segundos, para que los móviles manden lo que haya; al volver a tocar, ya */
+/* sin esperar a nadie. En el dibujo y en la línea del tiempo se dan 5 segundos, para que los móviles manden lo que haya; al volver a tocar, ya */
 function pasarYa(){
  const f=G.fase;
- if(f==='jugar'&&G.juego==='dibujo'&&!(G.hasta&&quedan()<=5))cerrarPronto();
+ if(f==='jugar'&&['dibujo','linea'].includes(G.juego)&&!(G.hasta&&quedan()<=5))cerrarPronto();
  else if(f==='jugar'||f==='votar')cerrar();
  else if(f!=='sala'&&f!=='gira')seguir()}
 function dejarRonda(){clearTimeout(cierre);cierre=0;clearTimeout(tPaso);devolver();G.hasta=0;music('ambiente')}
