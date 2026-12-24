@@ -177,7 +177,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
  function cierra(){if(!G.cue)return;if(G.fase==='jugar')aVotar();else cuenta()}
  function aVotar(){
   const o=dato(),l=[];
-  Object.keys(G.resp).forEach(i=>{if(!G.j[i])return;const t=G.resp[i].t,x=l.find(y=>igual(y.t,t));if(x)x.de.push(i);else l.push({t,de:[i]})});
+  Object.keys(G.resp).forEach(i=>{if(!G.j[i])return;const t=G.resp[i].t,x=l.find(y=>igual(y.t,t));if(x){x.de.push(i);if(t.length>x.t.length)x.t=t}else l.push({t,de:[i]})});
   mezcla(o.t).forEach(t=>{if(l.length<3&&!l.some(x=>igual(x.t,t)))l.push({t,de:[],casa:1})});
   l.push({t:lima(o.v),de:[],si:1});
   ponOps(mezcla(l).map(x=>({...x,k:azar(4)})));G.resp={};G.d.buena={};G.d.ideas={};
@@ -221,7 +221,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
  /* ---- pantallas de la tele ---- */
  function tele(){
   const d=G.d,vota=G.fase==='votar',n=vota?G.cue.ops.length:0;
-  const c=vota?`<p class="cud">${hueco(d.q,'')}</p><div class="cuo ${n>9?'muchas':n>6?'bastantes':''}">${G.cue.ops.map((o,i)=>`<div style="--i:${i}"><i>${i+1}</i><b>${esc(o.t)}</b><button data-cu="${o.k}" aria-label="Quitar la respuesta ${i+1}" title="Quitar esta respuesta">×</button></div>`).join('')}</div>`
+  const c=vota?`<div class="cuw"><p class="cud">${hueco(d.q,'')}</p><div class="cuo ${n>9?'muchas':n>6?'bastantes':''}">${G.cue.ops.map((o,i)=>`<div style="--i:${i}"><i>${i+1}</i><b>${esc(o.t)}</b><button data-cu="${o.k}" aria-label="Quitar la respuesta ${i+1}" title="Quitar esta respuesta">×</button></div>`).join('')}</div></div>`
    :`<div class="card cuc"><p class="cud">${hueco(d.q,'')}</p><p class="q2">${d.esc?`Escribe la trola: ${esc(noms(d.esc))}. Los demás, soplad bajito.`:'Escribid en el móvil una mentira que cuele.'}</p><p class="note">Que suene a verdad: luego votamos cuál es la buena.</p></div>`;
   return `<section class="hoja juego cuj">${cab(vota?'¿Cuál es la verdad?':juego('cuela').name)}<div class="centro">${c}</div>${G.hasta?reloj():'<span></span>'}${vota?'':'<button class="btn sm ghost otra" data-t="otra">Cambiar dato</button>'}</section>`}
  function desenlace(tap){
@@ -260,7 +260,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   const m=mia(),no=(d.suya||{})[yo2];
   if(env&&(!l.some(o=>o[0]===env.v)||env.v===no)){const q=env.v===no;limpiaEnvio();toast(q?(E.uno||E.eq.length?'Esa es la vuestra. Vota otra.':'Esa es la tuya. Vota otra.'):'Esa respuesta la han quitado. Vota otra.')}
   if((env||p.ok)&&!edita){const ya=!pend,o=env&&l.find(o=>o[0]===env.v);return[`<div class="espera enviada"><h2>${ya?'Voto guardado':'Enviando tu voto…'}</h2>${o?`<p class="tuya"><span>${E.uno?'Habéis votado':'Has votado'}</span><b>${esc(o[1])}</b></p>`:''}<p class="${ya?'llego':'yendo'}">${ya?'✓ La tele ya lo tiene.':'Se reintenta solo. No cierres esta página.'}</p>${tiempo()}<button class="btn ghost" data-m="corrige">Cambiar el voto</button></div>${pide}`,'enviada'+ya+manda1+E.k+(env?env.v:'')]}
-  return[`<div class="pm"><h2>¿Cuál es la verdad?</h2>${tiempo()}</div>${mvHueco('')}<div class="cuv">${l.map(([k,t],i)=>{const suya=k===no||m&&igual(m.t,t);return `<button data-m="vota" data-id="${esc(k)}" ${suya?'disabled':''} aria-pressed="${!!env&&env.v===k}"><i>${i+1}</i><b>${esc(t)}</b>${suya?`<small>${E.uno||E.eq.length?'La vuestra':'La tuya'}</small>`:''}</button>`}).join('')}</div>${edita?mvDejar():''}${pide}`,'form'+edita+manda1+E.k+'v'+l.map(o=>o[0])+(no||'')]}
+  return[`<div class="pm"><h2>¿Cuál es la verdad?</h2>${tiempo()}</div><div class="cumv">${mvHueco('')}</div><div class="cuv">${l.map(([k,t],i)=>{const suya=k===no||m&&igual(m.t,t);return `<button data-m="vota" data-id="${esc(k)}" ${suya?'disabled':''} aria-pressed="${!!env&&env.v===k}"><i>${i+1}</i><b>${esc(t)}</b>${suya?`<small>${E.uno||E.eq.length?'La vuestra':'La tuya'}</small>`:''}</button>`}).join('')}</div>${edita?mvDejar():''}${pide}`,'form'+edita+manda1+E.k+'v'+l.map(o=>o[0])+(no||'')]}
  function envia(t){const v={t:lima(t),i:azar(3)};memo('cuela',JSON.stringify({k:E.k,t:v.t}));delete bor.buena;bor.v=v.t;manda(v)}
  ACM.cuela=()=>{const i=$('txt'),t=i?i.value:'';if(!pega(t)){mvFalla('Escribe algo, o pide una idea.',i);return}envia(t)};
  ACM.cuidea=b=>{if(mvDice({t:'cuela',id:M.id,k:E.k,a:'idea'})){b.disabled=true;setTimeout(()=>b.disabled=false,2500)}};
