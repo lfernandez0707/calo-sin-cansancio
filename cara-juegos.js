@@ -2,7 +2,8 @@
    formatos: 'x' o ['x', mínimo, máximo de personas]. tiempos: [rótulo, segundos]; con turnos, uno por equipo.
    mazo: tarjetas; por = cuántas por ronda (2 = una por turno). tapada = la tele la enseña unos segundos y la vuelve a tapar.
    vueltas = veces que le toca a cada equipo. pasosUno y pasosTodos = las reglas cuando cambian en 1 contra 1 o con todos.
-   res: qué se pregunta al acabar (equipos, repartir, trio, uno, coop); todos = lo mismo cuando juegan todos juntos.
+   mecha = sin cronómetro: tictac y explosión al azar (mecha.js). Solo en cara.html: en la ruleta está la de bomba.js, con un móvil.
+   res: qué se pregunta al acabar (equipos, repartir, trio, uno, coop, cae); todos = lo mismo cuando juegan todos juntos.
    De las canciones van solo los títulos, nunca la letra. */
 const JuegosCara=[
 {id:'maletines',nombre:'Los dos maletines',formatos:['1c1','2c2','3c3'],tiempos:[['Convencer',45]],papeles:['Esconde','Elige'],res:'equipos',
@@ -77,7 +78,12 @@ const JuegosCara=[
 {id:'telepatia',nombre:'Telepatía',formatos:['2c2'],tiempos:[['Coincidir',45]],turnos:true,res:'equipos',
  pasos:['Por parejas. Sale una categoría: pensad una palabra sin decir nada ni hacer señas.','A la de tres, los dos decís la vuestra a la vez. Si no coincide, otra vez, sin repetir palabras.','Primero una pareja y luego la otra. Gana la que coincida en menos intentos.'],
  sentado:'Se juega sentado, cara a cara.',juez:'Cantad el «¡una, dos y tres!» y contad los intentos.',
- tarjeta:'Pensad en…',por:2,mazo:['Un animal','Un color','Una fruta','Un dulce de Navidad','Un número del 1 al 10','Una ciudad de España','Un deporte','Un villancico','Una verdura','Un mueble','Un oficio','Una bebida','Algo de la cocina','Una prenda de ropa','Un país','Un día de la semana','Un mes','Un instrumento','Un sabor de helado','Algo de la playa','Un cuento','Un superhéroe','Una parte del cuerpo','Algo que vuela','Algo rojo','Algo frío','Algo que da miedo','Algo del colegio','Una comida de domingo','Un juguete','Algo que hay en un bolso','Un insecto','Una flor','Un adorno del árbol','Algo redondo','Un medio de transporte','Algo que huele bien','Un personaje de dibujos','Una herramienta','Algo de una fiesta','Un ingrediente de pizza','Algo que haces al despertarte','Un animal marino','Un regalo típico']}
+ tarjeta:'Pensad en…',por:2,mazo:['Un animal','Un color','Una fruta','Un dulce de Navidad','Un número del 1 al 10','Una ciudad de España','Un deporte','Un villancico','Una verdura','Un mueble','Un oficio','Una bebida','Algo de la cocina','Una prenda de ropa','Un país','Un día de la semana','Un mes','Un instrumento','Un sabor de helado','Algo de la playa','Un cuento','Un superhéroe','Una parte del cuerpo','Algo que vuela','Algo rojo','Algo frío','Algo que da miedo','Algo del colegio','Una comida de domingo','Un juguete','Algo que hay en un bolso','Un insecto','Una flor','Un adorno del árbol','Algo redondo','Un medio de transporte','Algo que huele bien','Un personaje de dibujos','Una herramienta','Algo de una fiesta','Un ingrediente de pizza','Algo que haces al despertarte','Un animal marino','Un regalo típico']},
+{id:'bomba',nombre:'La bomba',mecha:true,formatos:[['todos',3,16],['mitades',8,16]],tiempos:[['Pasar la bomba',0]],res:'equipos',todos:'cae',material:'Algo blando que haga de bomba: un peluche, un cojín pequeño o una servilleta hecha bola',
+ pasos:['Poneos en corro, uno de cada equipo, con el objeto blando en la mano de alguien.','Di una cosa de la categoría y pasa la bomba al de al lado, en la mano. Nunca se lanza. Repetir no vale.','La mecha dura lo que quiere. Pierde el equipo de quien la tenga cuando explote.'],
+ pasosTodos:['Poneos en corro, con el objeto blando en la mano de alguien.','Di una cosa de la categoría y pasa la bomba al de al lado, en la mano. Nunca se lanza. Repetir no vale.','La mecha dura lo que quiere. A quien la tenga cuando explote, nada; los demás ganan un punto.'],
+ sentado:'Se juega igual alrededor de la mesa.',juez:'Vigilad que nadie repita ni pase la bomba sin decir nada.',
+ tarjeta:'Di…',por:1,mazo:(typeof Mecha==='undefined'?require('./mecha.js'):Mecha).CATS}
 ];
 /* lo que cambia según el formato. Lo usan la página suelta (cara.js) y la ruleta de la partida (cara-ruleta.js) */
 const Reglamento={

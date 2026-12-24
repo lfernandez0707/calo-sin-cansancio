@@ -39,7 +39,7 @@ const Juegos=(()=>{
  /* para la portada, sin sala abierta: todo lo de JUEGOS, lo de «Cara a cara» que no esté en la ruleta y lo que tiene página */
  function catalogo(){
   const minimo=j=>{let m=2;try{m=+j.min||2}catch(e){}return m},desde=m=>`Desde ${m} jugadores`,dib=j=>{try{return DIB[j.id]?DIB[j.id]():''}catch(e){return ''}};
-  const cc=typeof JuegosCara==='undefined'?[]:JuegosCara,suya=j=>cc.some(c=>'c_'+c.id===j.id)?{u:'cara.html#juego='+j.id.slice(2)}:{id:j.id};/* los que están en «Cara a cara» se juegan allí; el resto, en la sala */
+  const cc=typeof JuegosCara==='undefined'?[]:JuegosCara,suya=j=>cc.some(c=>(c.mecha?'':'c_')+c.id===j.id)?{u:'cara.html#juego='+j.id.replace(/^c_/,'')}:{id:j.id};/* los que están en «Cara a cara» se juegan allí; el resto, en la sala */
   const l=g=>JUEGOS.filter(j=>grupo(j)===g).map(j=>({n:j.name,q:que(j),m:desde(suya(j).u?Math.max(3,minimo(j)):minimo(j)),d:dib(j),...suya(j)})),per=l('persona'),ya=new Set(per.map(x=>x.n));
   cc.forEach(j=>{if(!ya.has(j.nombre))per.push({n:j.nombre,q:j.pasos[0],m:desde(3),u:'cara.html#juego='+j.id})});
   return[{t:'Con el móvil',x:'En la tele, y cada uno responde con el suyo',js:l('movil')},{t:'En persona',x:'Sin móviles, delante de la tele',js:per},{t:'Para otros momentos',x:'Cada uno en su página',js:APARTE.map(([u,n,q,m])=>({u,n,q,m}))}].filter(g=>g.js.length)}
