@@ -85,3 +85,17 @@ input[aria-invalid=true]{border-bottom-color:var(--red);background:#fff0e6}
  .teclado .anos label,.teclado .siglos,.teclado #anor{display:none}
 }
 @media (prefers-reduced-motion:reduce){.enmovil *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* un móvil por equipo: galería, nombres, equipo formado y representante */
+.names small{display:block;font:italic 15px/1.15 var(--txt);color:var(--mut)}.mc small{font:italic 16px var(--txt);color:var(--mut)}
+.mov .gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mov .gal button{min-height:112px;font-size:17px;line-height:1.1}.gal .cara{height:78px}
+.mov .gal button.el{outline:3px solid var(--ink);outline-offset:-3px}.gal .mas{border-style:dashed}.gal .mas b{font:400 44px/1 var(--tit)}
+.mov .names button:disabled .cara{filter:grayscale(1)}
+.mov .repr{grid-template-columns:repeat(2,minmax(0,1fr))}.mov .repr button{min-height:168px;font-size:22px}.repr .cara{height:118px}
+.vais{display:grid;gap:8px}.vais>div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center}.vais .cara{height:58px;width:48px}.vais input{font-size:20px;min-width:0}
+.capi{min-height:48px;padding:0 10px;border:2px solid var(--line);background:none;color:var(--mut);font:400 16px var(--tit)}.capi[aria-pressed=true]{background:var(--red);border-color:var(--ink);color:var(--cr)}
+.espera.corta{padding:3vh 0 1vh}
+.orla{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}.orla>div{width:92px;text-align:center}.orla .cara{height:92px}.orla b{display:block;font:400 18px/1.1 var(--tit);color:var(--c);overflow-wrap:anywhere}.orla i{display:inline-block;background:var(--red);color:var(--cr);font:400 14px/1.5 var(--tit);padding:0 8px;transform:rotate(-2deg)}
+.soy{text-align:center;background:var(--card);border:var(--bd);border-top:12px solid var(--c);padding:16px 12px;animation:suelta .4s}.soy .cara{display:block;margin:auto;height:min(40vh,300px)}.soy span{display:block;font-style:italic;color:var(--mut);font-size:19px;margin-top:8px}.soy b{display:block;font:400 clamp(38px,13vw,58px)/1.05 var(--tit);color:var(--c);overflow-wrap:anywhere}
+.teclado .vais .cara{height:44px}
+@media (orientation:landscape) and (max-height:500px){.mov .gal{grid-template-columns:repeat(6,minmax(0,1fr))}.mov .repr{grid-template-columns:repeat(4,minmax(0,1fr))}.vais{grid-template-columns:repeat(2,minmax(0,1fr))}.soy .cara{height:38vh}}
