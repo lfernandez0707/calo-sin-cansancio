@@ -33,7 +33,7 @@ class Sala{
   this.robots.forEach(r=>r.mueve());const G=this.G;if(!G)return;const c=G.fase+G.k,ahora=Date.now(),u=this.fases.at(-1);
   if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
    if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}/3`);
-   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:G.juego==='busca'?G.d.sale.length:this.n-this.ausentes.size/* en el desempate solo contestan los empatados */,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
+   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({desem:!!G.desem,juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:G.juego==='busca'?G.d.sale.length:this.n-this.ausentes.size/* en el desempate solo contestan los empatados */,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   const lim=u.fase==='jugar'||u.juego==='subasta'?130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
@@ -46,7 +46,7 @@ class Sala{
  async revisa(){
   const G=this.G;if(!G)return;const esperados=this.op.juegos||JSON.parse(lee(this.tele,`JSON.stringify(JUEGOS.filter(j=>minDe(j)<=${this.n}).map(j=>j.id))`)),salen=Math.min(esperados.length,lee(this.tele,'DURACION[G.cfg.dur].j'));/* si hay más juegos que los que caben en la partida, salen los que caben */
   comprueba(G.fase==='podio',this.id+': llega al podio');
-  const por={};this.rondas.forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
+  const por={};this.rondas.filter(r=>!r.desem).forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
   const rt=lee(this.tele,'G.rt'),jug=Object.keys(por);comprueba(jug.length===salen&&jug.every(j=>esperados.includes(j)&&por[j]===(j==='trola'?rt:3)),`${this.id}: ${salen} de ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
   const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes-(r.juego==='trola'?1:0),this.op.minimo||99));
   if(!this.op.irregular)comprueba(!cojas.length,`${this.id}: todas las respuestas llegan a la tele${cojas.length?' — faltan en '+cojas.map(r=>`${r.juego} ${r.ronda} (${r.resp}/${r.presentes})`).join(', '):''}`);
