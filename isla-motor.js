@@ -108,7 +108,7 @@ const IslaMotor=(()=>{
   if(!de(st,id))return st;const suyo=actual(st)===id||st.c&&st.c.con===id,en=!['mapa','juego','orden','cima'].includes(st.paso);
   st.f=st.f.filter(x=>x.id!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
-  if(en&&suyo)return finTurno(st);if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
+  if(en&&suyo){st.c=null;return finTurno(st)}/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
  return{TAMANO,EXTRA,PREMIO_RETO,PREMIO_DUELO,MEZCLA,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;

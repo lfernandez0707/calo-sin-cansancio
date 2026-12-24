@@ -30,6 +30,8 @@ class Robot{
   if(E.fase==='jugar'&&E.juego==='bicho'&&E.d.sub!=='debate')return;
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
+  if(E.fase==='isla'){/* tira, contesta y, si lleva el mando, sigue */
+   if(this.q('#iscif')){this.pon('#iscif',Math.floor(Math.random()*300));this.toca('[data-a=cifra]')}else if(!this.toca(uno(['[data-a=mas]','[data-a=menos]']))&&!this.toca('[data-a=tira]')&&E.cap===M.id&&['mapa','orden'].includes(E.isla.paso)&&this.sala.puedeSeguir(E,this))this.toca('[data-m=sig]');return otra(700)}
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
