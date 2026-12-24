@@ -82,7 +82,7 @@ const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.sal
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
  return (l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:Cara.es(E.juego)?'Volver a sortear':'Cambiar encargo'}[E.juego]||'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)||E.juego==='letras'&&E.d.tu===M.id))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&E.juego!=='letras'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:Cara.es(E.juego)?'Volver a sortear':'Cambiar encargo'}[E.juego]||'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
 const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
 const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -149,6 +149,7 @@ function pintarM(){
  if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
  if(g==='trola'&&(f==='jugar'||f==='votar'))[h,clave]=Trola.movil(p);
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
+ if(g==='letras'&&f==='jugar')[h,clave]=Letras.movil();
  if(Cara.es(g)&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Cara.movil(p);
  if(g==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(f))[h,clave]=Subasta.movil();
  else if(f==='juicio'&&g!=='busca'&&!Cara.es(g)){
@@ -164,7 +165,7 @@ function pintarM(){
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
- Dibujo.monta();Subasta.monta();
+ Dibujo.monta();Subasta.monta();Letras.monta();
  mvPon('mvmando',arma?'':mando());mvMira();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }

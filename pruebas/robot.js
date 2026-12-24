@@ -31,6 +31,7 @@ class Robot{
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
+  if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
@@ -62,6 +63,15 @@ class Robot{
   if(e==='fin'){t('[data-m=sbpaga]');return otra(500)}
   if(this.falla)t(E.d.rt.t==='c'?'[data-m=sbpara]':'[data-m=sbno]');else if(E.d.rt.t==='c')t('[data-m=sbmas]');else if(E.d.rt.t==='v')t('[data-m=sbsi]');else t('[data-m=sbno]');
   return otra(150)}
+ /* el panel de letras: gira, pide y, enseguida, resuelve: la solución la mira en la tele */
+ letras(E,M,otra){
+  if(this.sala.mudo)return;const R=Math.random,d=E.d,q=d.paso[0],l=s=>[...this.marco.contentDocument.querySelectorAll(s)].filter(b=>!b.disabled),alguna=s=>{const b=l(s);return b.length&&this.toca(uno(b))};
+  if(q==='c'){if(R()<.2)this.toca('[data-m=ltpulsa]')}else if(q==='j')this.toca('[data-m=ltsi]');
+  else if(d.tu===M.id){
+   if(q==='a'){if(R()<.35||!(this.toca('[data-m=ltgira]')))this.toca('[data-m=ltsolve]')}
+   else if(q==='l')alguna('[data-m=ltletra]');
+   else if(q==='r'&&this.pon('#txt',R()<.75?(lee(this.sala.tele,'G.let.f')||'').toLowerCase():'ni idea'))this.toca('[data-m=ltdice]')}
+  return otra(700+R()*500)}
  /* garabatos con el dedo: un óvalo, dos ojos y un par de rayas */
  dibuja(sin){
   const s=this.q('#dbl');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView,R=Math.random;
