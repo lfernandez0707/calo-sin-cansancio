@@ -1,6 +1,6 @@
 /* Juega partidas completas con la tele y los móviles reales en marcos. Uso: partida.html?caso=doce
    El resultado queda en window.RESULTADO (lo lee ejecutar.mjs). */
-const NOMBRES=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga'];
+const NOMBRES=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pau'];
 const TODOS=['time','cerca','amigo','reto','bicho','quien','dibujo'];
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 let red,errores,notas,salas,inicio;
@@ -33,7 +33,7 @@ class Sala{
   this.robots.forEach(r=>r.mueve());const G=this.G;if(!G)return;const c=G.fase+G.k,ahora=Date.now(),u=this.fases.at(-1);
   if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
    if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}/3`);
-   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:this.n-this.ausentes.size,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
+   if(G.fase==='reveal'){const x=G.d.res||G.d.votos||{};this.rondas.push({juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:this.n-this.ausentes.size/* en el desempate solo contestan los empatados */,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   const lim=u.fase==='jugar'?130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
@@ -140,6 +140,12 @@ const CASOS={
   comprueba(await hasta(()=>s.robots.every(r=>/onectando|No llegamos|Sin conexión/.test((r.q('#mvaviso')||{}).textContent)),6000),'los móviles avisan de que no hay conexión');
   await pausa(5000);red.servidor(0,true);red.servidor(1,true);apunta('vuelven los dos');
   comprueba(await hasta(()=>s.robots.every(r=>r.E.k===s.G.k&&r.E.fase===s.G.fase),10000),'todos se ponen al día al volver la red')}},
+ dieciseis:{t:'16 móviles; un servidor partido en dos nodos y el otro lento, que además cae a mitad',red:{partido:[0],lento:[1]},n:16,op:{antes:"G.cfg.juegos=['cerca','reto','time'];emitir()",juegos:['cerca','reto','time']},async eventos(s){
+  const alDia=()=>s.robots.every(r=>r.E&&r.E.k===s.G.k&&r.E.fase===s.G.fase);
+  await enFase(s,'jugar');await pausa(20000);red.servidor(1,false);apunta('cae el servidor 2: solo queda el partido');await pausa(4000);
+  comprueba(await hasta(alDia,8000),'sin el servidor 2, los 16 siguen a la tele'+(alDia()?'':' — se quedan atrás '+s.robots.filter(r=>!(r.E&&r.E.k===s.G.k)).length));
+  const t=Date.now();let mal=0;while(Date.now()-t<15000){if(!await hasta(alDia,6000))mal++;await pausa(500)}comprueba(!mal,'y no se descuelga ninguno en 15 s');
+  red.servidor(1,true);apunta('vuelve el servidor 2')}},
  'caido-real':{t:'Un servidor real y otro caído',red:{red:'real',caidos:[0]},n:3,op:{juegos:['cerca','reto']}},
  dossalas:{t:'Dos salas a la vez, con los mismos nombres',n:3,salas:2}
 };

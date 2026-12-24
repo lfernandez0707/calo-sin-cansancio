@@ -156,7 +156,7 @@ async function fallos(b,s){
  const c=await pg.js('G.codigo');await pg.cerrar();const p2=await b.pagina();await p2.ve(s.url+'#tele');await p2.hasta('typeof G!=="undefined"&&G&&red');di(await p2.js('G.codigo')!==c,'cerrar la pestaña de la tele y abrir otra pierde la partida');await p2.cerrar();
 }
 
-const SIM=['doce','dibujo','dos','recarga','ida','desorden','caido','dossalas'],arg=process.argv.slice(2);
+const SIM=['doce','dibujo','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
  if(['version','consumo','memoria','fallos'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos})[arg[0]](b,s)}finally{await b.cerrar()}}
