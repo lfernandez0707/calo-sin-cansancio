@@ -109,3 +109,12 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 @keyframes mas{0%{transform:rotate(9deg) scale(2.4);opacity:0}10%,85%{transform:none;opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.muchos .fi i{position:static}.muchos .fi:has(i) b{display:none}}
 .revt .fl{flex-wrap:wrap;gap:0 .5em}.revt .fl span{flex:1 0 auto;white-space:nowrap}
+/* por qué cobra cada uno */
+.fl{flex-wrap:wrap}.fl em{flex-basis:100%;grid-column:1/-1;font:italic max(2.1vh,.7em)/1.15 var(--txt,inherit);text-align:left}
+.cobros{width:100%;font-size:calc(max(.68,var(--z))*1.05em);line-height:1.2}.cobros p{margin:.3em 0 0}.cobros b{font:400 1em var(--maq);background:var(--cr);color:var(--red);border:2px solid;padding:.1em .35em 0}
+.revt:has(.muchas){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}.muchas .filas{grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em .3em}.muchas .fl{padding:.1em .4em;gap:0 .4em}.muchas .revmap,.muchas .map{max-height:calc(var(--z)*34vh)}
+/* lo del jurado se decide tocando en la tele */
+.fl.mia{grid-column:1/-1;outline:3px dashed var(--yel);outline-offset:-1px}.fl.mia button{font:inherit;color:inherit;background:#0003;border:2px solid currentColor;min-height:44px;padding:.1em .5em;margin:.1em 0}
+.muchos .fi{gap:.3em}.muchos .fi span{font-size:.8em}
+/* juicio con mucha gente: el nombre y las respuestas, seguidos */
+.entele .centro .densas{font-size:calc(max(.6,var(--z))*1.15em);gap:.2em .35em;margin-top:0}.card:has(.densas){padding:.3em .5em}.densas .fl{display:block;padding:.12em .45em;line-height:1.12}.densas .fl span{text-align:left;line-height:1.12}.densas .fl b{margin-right:.4em}.densas .fl i{float:right;margin-left:.3em}.densas .fl.mia button{margin:0;min-height:36px;padding:0 .4em}
