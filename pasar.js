@@ -4,7 +4,7 @@
    Una ronda saltada no da turrones ni rompe rachas, y a quien le tocaba un papel le vuelve a tocar. */
 const EN_RONDA=['elegir','jugar','votar','juicio','suspense'];
 const puedeSaltar=q=>q==='ronda'?EN_RONDA.includes(G.fase):!G.desem&&[...EN_RONDA,'cartel','reveal'].includes(G.fase);
-const loQueSigue=()=>({elegir:porElegir().length?'Que decida la suerte':'Empezar ya la ronda',jugar:G.juego==='bicho'?'Pasar a votar':G.juego==='dibujo'?'Acabar de dibujar':'Cerrar ya las respuestas',votar:'Cerrar ya la votación'})[G.fase]||textoSeguir();
+const loQueSigue=()=>({elegir:porElegir().length?'Que decida la suerte':'Empezar ya la ronda',jugar:G.juego==='bicho'?Impostor.textoPasar():G.juego==='dibujo'?'Acabar de dibujar':'Cerrar ya las respuestas',votar:'Cerrar ya la votación'})[G.fase]||textoSeguir();
 /* sin esperar a nadie. En el dibujo se dan 5 segundos, para que los móviles manden lo que haya; al volver a tocar, ya */
 function pasarYa(){
  const f=G.fase;

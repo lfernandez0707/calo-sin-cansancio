@@ -20,6 +20,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `tele.js` la tele y las fases · `movil.js` el móvil · `red.js` la conexión (MQTT cifrado con el código de sala) · `reglas.js` los puntos · `comun.js` lo compartido · `inicio.js` la portada.
 - `pasar.js`: el botón de pasar de la tele (siguiente, saltar ronda, saltar juego) y el mando que se designa en «Jugadores». Vale para cualquier juego que use las fases de siempre y `cerrar()`.
 - `dibujo.js` y `dibujo.css`: «El retrato robot» entero (lienzo, galería, votos y consignas); la tele y el móvil solo lo llaman en unas líneas. Los dibujos se quedan en la tele (`G.dib`) y nunca van en `G.d`, que se manda cada tres segundos.
+- `impostor.js` e `impostor.css`: «El impostor», el antiguo bicho raro; conserva el id `bicho`. Lleva sus palabras, los turnos y los puntos. Los pasos van en `G.d.sub`. Lo secreto queda en `G.imp`, en la tele, y a cada móvil le llega lo suyo cifrado solo para él: nunca lo pongas en `G.d`.
 - `clave.html`, `clave.js` y `clave.css`: «El soplo», palabras por equipos, en su propia página y con su propia sala. `amigo.html`, `amigo.js` y `amigo.css`: ruleta del amigo invisible. Se abren desde la portada y llevan su propio `?v=`: al cambiarlas hay que subirlo también ahí.
 - `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
@@ -35,7 +36,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
     node pruebas/ejecutar.mjs quince
     node pruebas/fotos.mjs quince ../fotos
 
-- Casos: doce, dibujo, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- Casos: doce, dibujo, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
 - Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
 - `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
 
@@ -53,5 +54,4 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.
-- En «El bicho raro», quién es el bicho viaja a todos los móviles, aunque no se enseñe. Convendría mandarlo solo al suyo.
 - Probar el estilo nuevo en una tele, una tablet y varios móviles de verdad.

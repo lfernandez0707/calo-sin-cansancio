@@ -22,6 +22,12 @@ class Robot{
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
   const otra=ms=>{this.t0=ahora;this.espera=ms;this.intentos++};
+  /* El impostor: mirar lo suyo, dar la pista cuando toca y, si le pillan, escribir la palabra */
+  if(E.fase==='jugar'&&E.juego==='bicho'&&!yo.ok){
+   if(E.d.sub==='mira'){this.toca('[data-m=imok]')||this.toca('[data-m=ver]');return otra(500)}
+   if(E.d.sub==='pistas'){if(this.q('[data-m=imya]'))this.toca('[data-m=imya]');return otra(350)}
+   if(E.d.sub==='ultima'){if(this.pon('#txt',this.adivina||'nada'))this.toca('[data-m=impostor]');return otra(2000)}}
+  if(E.fase==='jugar'&&E.juego==='bicho'&&E.d.sub!=='debate')return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok)return;const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
@@ -51,6 +57,7 @@ class Robot{
   color();for(let k=0;k<3;k++)traza(Array.from({length:12},()=>[.2+R()*.6,R()*.25]));return true}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
+  if(E.fase==='votar'&&this.vota)return this.vota();
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
   if(g==='cerca')return Math.floor(Math.random()*300);if(g==='amigo')return uno(['Pizza','pizzas','El mar']);return['Pera','uvas','Plátano '+this.nombre,'melón']}

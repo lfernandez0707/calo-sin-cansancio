@@ -105,7 +105,7 @@ async function teleSola(b,s){
   const nn=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo'];nn.forEach((n,i)=>oir({t:'hola',id:'b'+i,n}));A();
   window.cuadros=()=>new Promise(ok=>{const d=[];let u=performance.now(),t0=u;requestAnimationFrame(function f(t){d.push(t-u);u=t;t-t0<2500?requestAnimationFrame(f):ok(d.slice(1))})});
   window.ronda1=g=>{lista().forEach(p=>p.visto=Date.now());if(G.juego!==g||G.ronda>=3){G.juego=g;G.ronda=0}ronda();
-   lista().forEach((p,i)=>{if(g!=='bicho')responder(p,{time:{lat:i*9-30,lon:i*30-100,y:1950+i*5},cerca:i*30,amigo:'x'+i,reto:['a'+i,'b'],quien:'b'+(i%3)}[g])});cerrar();if(G.fase==='votar'){lista().forEach((p,i)=>responder(p,'b'+((i+1)%8)));cerrar()}if(G.fase==='juicio')seguir()};1`);
+   lista().forEach((p,i)=>{if(g!=='bicho')responder(p,{time:{lat:i*9-30,lon:i*30-100,y:1950+i*5},cerca:i*30,amigo:'x'+i,reto:['a'+i,'b'],quien:'b'+(i%3)}[g])});cerrar();while(g==='bicho'&&G.fase==='jugar')cerrar();if(G.fase==='votar'){lista().forEach((p,i)=>responder(p,'b'+((i+1)%8)));cerrar()}if(g==='bicho'&&G.fase==='jugar')cerrar();if(G.fase==='juicio')seguir()};1`);
  return pg;
 }
 
@@ -156,7 +156,7 @@ async function fallos(b,s){
  const c=await pg.js('G.codigo');await pg.cerrar();const p2=await b.pagina();await p2.ve(s.url+'#tele');await p2.hasta('typeof G!=="undefined"&&G&&red');di(await p2.js('G.codigo')!==c,'cerrar la pestaña de la tele y abrir otra pierde la partida');await p2.cerrar();
 }
 
-const SIM=['doce','dibujo','dos','recarga','ida','desorden','caido','dossalas'],arg=process.argv.slice(2);
+const SIM=['doce','dibujo','impostor','dos','recarga','ida','desorden','caido','dossalas'],arg=process.argv.slice(2);
 const s=await servir();
 try{
  if(['version','consumo','memoria','fallos'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos})[arg[0]](b,s)}finally{await b.cerrar()}}
