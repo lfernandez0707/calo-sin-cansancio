@@ -60,7 +60,6 @@ const Cuela=(()=>{
 * En Dinamarca, quien encuentra la almendra escondida en el postre de Nochebuena se lleva de premio ___ | un cerdo de mazapán/cerdo de mazapán/un cerdito de mazapán/mazapán/cerdito de mazapán | los platos por fregar | una zapatilla | un beso del abuelo | un sombrero de queso | Y la gracia es esconderla en la boca para que los demás repitan.
 * En Alemania, para adivinar el futuro en Nochevieja, echaban en agua fría ___ | plomo derretido/plomo/plomo fundido | salchichas | un reloj | sopa de letras | un calcetín usado | La forma que quedaba decía cómo iba a ir el año. Y a imaginar.
 * En Serbia, unos domingos antes de Navidad, los niños entran en la habitación y ___ a su madre | atan/atan los pies/amarran/atan con una cuerda | peinan | maquillan | pesan | subastan | La sueltan cuando paga el rescate: dulces y regalos.
-* La primera felicitación de Navidad que se vendió, en 1843, molestó a mucha gente porque en el dibujo salía una niña ___ | bebiendo vino/bebiendo/tomando vino/con una copa de vino | sin gorro | sacando la lengua | montada en un cerdo | durmiendo en misa | Era un brindis familiar, y le daban un sorbito.
 * En Kalofer (Bulgaria), el 6 de enero, los hombres del pueblo se ponen a bailar ___ | dentro de un río helado/en el río/en un río/en un río helado/en el agua/en agua helada/dentro del río | encima de un tractor | con la suegra a hombros | atados a un burro | en un gallinero | Con música y traje típico, y el agua a la cintura.
 * Desde 1947, la ciudad de Oslo le regala cada Navidad a Londres ___ | un abeto gigante/abeto/un abeto/un árbol/árbol/un árbol de navidad/un árbol gigante | dos toneladas de salmón | un reno | cien jerséis | un muñeco de nieve | Es para dar las gracias por la ayuda en la guerra. Lo ponen en Trafalgar Square.
 La caca de los wombats, unos animales de Australia, tiene forma de ___ | cubo/dado/cuadrado/cubos/cuadrada/dados | estrella | rosquilla | corazón | espiral | Así no rueda, y la dejan encima de las piedras para marcar su sitio.
@@ -180,7 +179,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   Object.keys(G.resp).forEach(i=>{if(!G.j[i])return;const t=G.resp[i].t,x=l.find(y=>igual(y.t,t));if(x){x.de.push(i);if(t.length>x.t.length)x.t=t}else l.push({t,de:[i]})});
   mezcla(o.t).forEach(t=>{if(l.length<3&&!l.some(x=>igual(x.t,t)))l.push({t,de:[],casa:1})});
   l.push({t:lima(o.v),de:[],si:1});
-  ponOps(mezcla(l).map(x=>({...x,k:azar(4)})));G.resp={};G.d.buena={};G.d.ideas={};
+  ponOps(mezcla(l).map(x=>({...x,k:azar(4)})));G.resp={};G.d.ideas={};/* G.d.buena se queda: quien escribió la verdad y nada más tiene que poder votarla */
   G.tot=Math.round((SEG.votar+G.cue.ops.length*1.5)*RITMO[G.cfg.ritmo].x);G.hasta=Date.now()+G.tot*1000;fase('votar')}
  function ponOps(l){G.cue.ops=l;G.d.ops=l.map(o=>[o.k,o.t])}
  /* fuera una respuesta que no gusta. Quien la había votado vota otra vez. Si es la verdad, no se dice: se cambia de dato */
@@ -227,8 +226,8 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
  function desenlace(tap){
   if(!G.cue||!G.cue.ops)return '';
   if(tap)return `<div class="card cues">${verdadYa().replace('Y la verdad es…',picadas().length?'¿Quién ha picado?':'Nadie ha picado…')}</div>`;
-  const b=G.cue.ops.find(o=>o.si),l=G.cue.ops.filter(o=>!o.si).sort((a,c)=>c.v.length-a.v.length),n=b.v.length,m=(G.final?2:1);
-  return `<div class="card cuf"><p class="cud">${hueco(G.cue.q,b.t,'bien')}</p><p class="cux">${esc(G.d.x||'')}</p><p class="q2">${n?`${n===1?'Lo ha adivinado':'Lo han adivinado'}: <b>${esc(noms(b.v))}</b> <i>+${ACIERTA*m}</i>`:'¡No lo ha adivinado nadie!'}</p><div class="cul ${l.length>9?'muchas':''}">${l.map(o=>`<div class="${o.v.length?'':'cero'}"><b>${esc(o.t)}</b><span>${o.de.length?esc(noms(o.de)):'De la casa'}${o.v.length?` · ${o.v.length===1?'pica 1':'pican '+o.v.length}`:''}</span></div>`).join('')}</div></div>`}
+  const b=G.cue.ops.find(o=>o.si),l0=G.cue.ops.filter(o=>!o.si).sort((a,c)=>c.v.length-a.v.length),l=l0.length>9&&l0[0].v.length?l0.filter(o=>o.v.length):l0,sin=l0.length-l.length,n=b.v.length,m=(G.final?2:1);
+  return `<div class="card cuf"><p class="cud">${hueco(G.cue.q,b.t,'bien')}</p><p class="cux">${esc(G.d.x||'')}</p><p class="q2">${n?`${n===1?'Lo ha adivinado':'Lo han adivinado'}: <b>${esc(noms(b.v))}</b> <i>+${ACIERTA*m}</i>`:'¡No lo ha adivinado nadie!'}</p><div class="cul ${l.length>9?'muchas':''}">${l.map(o=>`<div class="${o.v.length?'':'cero'}"><b>${esc(o.t)}</b><span>${o.de.length?esc(noms(o.de)):'De la casa'}${o.v.length?` · ${o.v.length===1?'pica 1':'pican '+o.v.length}`:''}</span></div>`).join('')}</div>${sin?`<p class="note">${sin===1?'La otra trola no ha engañado':`Las otras ${sin} trolas no han engañado`} a nadie.</p>`:''}</div>`}
  /* un jugador que vuelve con otro identificador, y uno que se quita */
  function cambiaId(v,n){
   const k=o=>{if(o&&o[v]!==undefined){o[n]=o[v];delete o[v]}},l=a=>a&&a.forEach((x,i)=>{if(x===v)a[i]=n});if(!juega()||!G.cue)return;
@@ -242,7 +241,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   if(b.dataset.seguro){borra(b.dataset.cu);return}b.dataset.seguro=1;b.textContent='¿Quitar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.seguro;b.textContent='×'}},3500)});
 
  /* ================= MÓVIL ================= */
- const mia=()=>{try{const m=JSON.parse(memo('cuela'));return m&&m.k===E.k?m:null}catch(e){return null}};
+ const mia=()=>{try{const m=JSON.parse(memo('cuela'));return m&&m.k===E.k&&!(m.i&&(E.d.buena||{})[M.id]===m.i)?m:null}catch(e){return null}};
  const mvHueco=(t)=>`<p class="cum">${hueco(E.d.q,t)}</p>`;
  function limpiaEnvio(){env=null;pend=null;edita=false;mvGuarda()}
  /* devuelve lo que se pinta y la clave que evita repintarlo mientras se escribe */
@@ -261,7 +260,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   if(env&&(!l.some(o=>o[0]===env.v)||env.v===no)){const q=env.v===no;limpiaEnvio();toast(q?(E.uno||E.eq.length?'Esa es la vuestra. Vota otra.':'Esa es la tuya. Vota otra.'):'Esa respuesta la han quitado. Vota otra.')}
   if((env||p.ok)&&!edita){const ya=!pend,o=env&&l.find(o=>o[0]===env.v);return[`<div class="espera enviada"><h2>${ya?'Voto guardado':'Enviando tu voto…'}</h2>${o?`<p class="tuya"><span>${E.uno?'Habéis votado':'Has votado'}</span><b>${esc(o[1])}</b></p>`:''}<p class="${ya?'llego':'yendo'}">${ya?'✓ La tele ya lo tiene.':'Se reintenta solo. No cierres esta página.'}</p>${tiempo()}<button class="btn ghost" data-m="corrige">Cambiar el voto</button></div>${pide}`,'enviada'+ya+manda1+E.k+(env?env.v:'')]}
   return[`<div class="pm"><h2>¿Cuál es la verdad?</h2>${tiempo()}</div><div class="cumv">${mvHueco('')}</div><div class="cuv">${l.map(([k,t],i)=>{const suya=k===no||m&&igual(m.t,t);return `<button data-m="vota" data-id="${esc(k)}" ${suya?'disabled':''} aria-pressed="${!!env&&env.v===k}"><i>${i+1}</i><b>${esc(t)}</b>${suya?`<small>${E.uno||E.eq.length?'La vuestra':'La tuya'}</small>`:''}</button>`}).join('')}</div>${edita?mvDejar():''}${pide}`,'form'+edita+manda1+E.k+'v'+l.map(o=>o[0])+(no||'')]}
- function envia(t){const v={t:lima(t),i:azar(3)};memo('cuela',JSON.stringify({k:E.k,t:v.t}));delete bor.buena;bor.v=v.t;manda(v)}
+ function envia(t){const v={t:lima(t),i:azar(3)};memo('cuela',JSON.stringify({k:E.k,...v}));delete bor.buena;bor.v=v.t;manda(v)}
  ACM.cuela=()=>{const i=$('txt'),t=i?i.value:'';if(!pega(t)){mvFalla('Escribe algo, o pide una idea.',i);return}envia(t)};
  ACM.cuidea=b=>{if(mvDice({t:'cuela',id:M.id,k:E.k,a:'idea'})){b.disabled=true;setTimeout(()=>b.disabled=false,2500)}};
  ACM.cuusa=()=>{const t=(E.d.ideas||{})[M.id];if(t)envia(t)};
@@ -276,6 +275,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
 
  JUEGOS.push({id:'cuela',min:3,seg:75,mas:60,grupo:'movil',tono:['risa'],que:'Inventad un final falso y adivinad el verdadero',name:'Cuela la trola',wl:['Cuela','la trola'],color:'#8c2f5e',
   pasos:['Sale un dato curioso con un hueco. En el móvil, rellenadlo con una mentira que suene a verdad. Si no se os ocurre, pedid una idea.','La tele mezcla la verdad con todas las trolas. Votad la que creáis verdadera: la propia no vale.','Dar con la verdad da 4 turrones.','Cada persona que pique en tu trola te da 1 turrón, hasta 4.'],
+  get eqp(){return porEquipos()?['Sale un dato curioso con un hueco. Escribe una persona de cada equipo, por turnos: una mentira que suene a verdad. Los demás, soplad.','La tele mezcla la verdad con las trolas. Votáis todos, cada uno en su móvil; la de vuestro equipo no vale.','Dar con la verdad da 4 turrones.','Cada persona que pique en la trola le da 1 turrón a quien la escribió, hasta 4.']:this.eq},
   eq:['Sale un dato curioso con un hueco. Cada equipo lo rellena con una mentira que suene a verdad. Si no se os ocurre, pedid una idea.','La tele mezcla la verdad con todas las trolas. Votad la que creáis verdadera: la propia no vale.','Dar con la verdad da 4 turrones.','Cada equipo que pique en vuestra trola os da 1 turrón, hasta 4.']});
  DIB.cuela=()=>dibu(`<path d="M22 58q0-32 78-32t78 32v46q0 32-78 32-12 0-22-1l-34 34 6-40q-28-8-28-25Z" fill="#fff6dc"/><path d="M46 62h64M46 84h26" stroke-width="7"/><path d="M80 74h74v24H80Z" fill="#f0b428"/><path d="M90 88h10M108 88h10M126 88h10" stroke-width="5"/><path d="M116 184q-4-34 26-36t30 36Z" fill="#c8281c"/><circle cx="142" cy="132" r="25" fill="#f2b896"/><path d="M117 128q0-26 26-26t24 24q-20-10-50 2Z" fill="#221c15"/><path d="M122 130h16v9h-16ZM146 130h16v9h-16ZM138 134h8" fill="#221c15" stroke-width="3"/><path d="M132 146q10 7 20 0" stroke-width="4"/>`);
  return{DATOS,lima,igual,acierta,puntos,plantea,juega:juegaP,recibe,oye,cierra,destape,tele,fin:desenlace,cambiaId,quita,movil,pie:pieM,borra,picadas}

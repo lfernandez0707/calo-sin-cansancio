@@ -28,7 +28,7 @@
  cambiarId('b0','q0');cola();ok(JSON.stringify(G.d.pts)===JSON.stringify({q0:6,b1:6})||G.d.pts.q0===6&&G.d.pts.b1===6&&Object.keys(G.d.pts).length===2,'cobran los dos autores y quien acierta, también tras cambiar de identificador');clearTimeout(tPaso);revelar();
  nueva(4,0);cerrar();const q=G.d.q;Cuela.borra(G.cue.ops.find(x=>x.si).k);ok(G.fase==='jugar'&&G.ronda===1&&G.d.q!==q,'quitar la verdad cambia de dato sin decirlo');
  /* por equipos */
- nueva(6,2);ok(G.d.esc.length===2&&G.j[G.d.esc[0]].e!==G.j[G.d.esc[1]].e&&juegan().length===2,'por equipos escribe uno de cada equipo');
+ nueva(6,2);ok(/por turnos/.test(pasosDe(juego('cuela'))[0]),'el cartel por equipos explica quién escribe');G.cfg.eq=1;ok(/Cada equipo/.test(pasosDe(juego('cuela'))[0]),'y el de un móvil por equipo, lo suyo');G.cfg.eq=2;ok(G.d.esc.length===2&&G.j[G.d.esc[0]].e!==G.j[G.d.esc[1]].e&&juegan().length===2,'por equipos escribe uno de cada equipo');
  const [e0,e1]=G.d.esc;oir({t:'r',id:lista().find(p=>!G.d.esc.includes(p.id)).id,k:G.k,v:{t:'no vale',i:'a'}});ok(!Object.keys(G.resp).length,'los demás del equipo no escriben');
  quitar(e0);ok(G.d.esc.length===2&&!G.d.esc.includes(e0)&&G.d.esc.every(i=>G.j[i]),'si se va quien escribe, sigue otra persona');
  const a=G.d.esc[0];oir({t:'r',id:a,k:G.k,v:{t:'un tractor verde',i:'a'}});para();cerrar();const c=lista().find(p=>p.e===G.j[a].e&&p.id!==a),x=G.cue.ops.find(z=>z.de.includes(a));oir({t:'r',id:c.id,k:G.k,v:x.k});ok(!G.resp[c.id]&&juegan().length===5,'nadie vota la trola de su equipo');para();
