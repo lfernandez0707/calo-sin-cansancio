@@ -319,6 +319,19 @@ const CASOS={
   await en('turno');const x=s.robots.find(r=>r.M.id===s.G.isla.tir.id);x.quieto=true;const n=s.G.isla.num;comprueba(await hasta(()=>x.q('[data-a=tira]'),6000),'a quien le toca le sale el dado en su móvil');comprueba(s.robots.filter(r=>r.q('[data-a=tira]')).length===1,'y a nadie más');
   if(s.G.isla.num===n){const e=s.G.j[x.M.id].e;await s.cambia(x,true);await hasta(()=>s.G.isla.num!==n,25000,'sigue sin quien tiraba');const t=s.G.isla.tir;apunta('  tira '+(t?s.G.j[t.id].n:'la tele'))}
   await s.cambia(x,false);await en('casilla');const g=await s.recargaTele();comprueba(s.G.isla&&s.G.isla.n===g.isla.n&&s.G.isla.cas.join()===g.isla.cas.join()&&s.G.isla.r>=g.isla.r,'al recargar la tele sigue la misma isla');lee(s.tele,'Isla.prisa(4)')}},
+ 'isla-duelos':{t:'La isla: dos duelos con apuestas (en persona y El maletín) y uno contra todos, desde los móviles, con recarga en medio',n:6,op:{isla:1,irregular:true,juegos:['cerca','c_sinreir','maletin','trola'],antes:"G.cfg.isla=1;G.cfg.dur='larga';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
+  const I=()=>s.G.isla,en=(p,ms=120000)=>hasta(()=>s.G.fase==='isla'&&p.includes(I().paso),ms,'paso '+p),cae=c=>lee(s.tele,`(()=>{const s=G.isla,a=s.orden[s.i].id;s.f.forEach((f,i)=>f.pos=20+i*3);s.c=${c};s.paso='casilla';Isla.avanza()})()`),vistos=[];
+  for(let k=0;k<2;k++){
+   await en(['turno']);cae("{t:'duelo',con:s.f.find(f=>f.id!==a).id}");comprueba(I().paso==='apuesta','duelo '+(k+1)+': primero se apuesta');
+   await hasta(()=>I().mini,30000,'empieza el juego del duelo');const ap={...I().c.ap},j=I().mini;vistos.push(j);comprueba(Object.keys(ap).length===1,'  apuesta desde el móvil la ficha que mira');
+   await hasta(()=>s.G.fase==='jugar',30000,'se juega');const du=JSON.parse(lee(s.tele,'JSON.stringify(Isla.duelistas())')),eq=i=>'e'+s.G.j[i].e;
+   comprueba((s.G.d.eq?s.G.d.eq.flat():[s.G.d.mira,s.G.d.decide]).every(i=>du.includes(eq(i))),'  '+j+': juegan los dos del duelo');
+   if(!k){await s.recargaTele();lee(s.tele,'Isla.prisa(4)');comprueba(I().mini===j,'  al recargar la tele, sigue el duelo')}
+   comprueba(await hasta(()=>s.G.fase==='isla',180000),'  '+j+' acaba y se vuelve a la isla');const g=I().c&&I().c.gana;comprueba(!I().mini&&(!g||du.includes(g)),'  gana '+(g||'nadie'));
+   if(I().paso==='duelofin')await hasta(()=>I().paso!=='duelofin',20000,'sigue');if(I().paso==='premio'){const v=s.robots.find(r=>r.M.id===I().pre.id);comprueba(await hasta(()=>I().paso!=='premio'||v.q('[data-a=roba]'),8000),'  quien gana elige premio en su móvil')}}
+  comprueba(new Set(vistos).size===2,'los dos duelos son de juegos distintos: '+vistos);
+  await en(['turno']);const a=I().orden[I().i].id;cae("{t:'contra'}");await hasta(()=>s.G.juego==='trola'&&s.G.fase==='jugar',30000,'empieza ¿Verdad o trola?');comprueba('e'+s.G.j[s.G.d.prota].e===a,'uno contra todos: cuenta alguien de la ficha que ha caído');
+  comprueba(await hasta(()=>s.G.fase==='isla',200000),'y al acabar se vuelve a la isla');apunta('  '+JSON.stringify(I().c));comprueba(I().paso!=='contrafin'||I().c.ella||I().c.caza.length,'con votos, sale quién avanza')}},
  'isla-real':{t:'La isla por los servidores reales, una ficha por persona',red:{red:'real'},n:3,op:{isla:1,irregular:true,antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(3);pintar();emitir()"}},
  cara:{t:'Cara a cara en la ruleta: el mando lleva el reloj y marca quién gana; recargar la tele y quien juega se va',n:6,op:{irregular:true,antes:"G.cfg.juegos=['c_suena','c_cinco'];emitir()",juegos:['c_suena','c_cinco']},async eventos(s){
   const G=()=>s.G,tele=q=>s.tele.contentDocument.querySelector(q),de=id=>s.robots.find(r=>r.M&&r.M.id===id);

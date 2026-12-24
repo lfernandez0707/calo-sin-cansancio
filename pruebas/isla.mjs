@@ -94,7 +94,7 @@ try{
    await pg.js(`(()=>{const k=Object.keys(G.isla.duo)[0];oir({t:'isla',id:G.isla.duo[k].id,n:G.isla.num,a:'cifra',v:5})})();0`);const a1=await da();await pg.js('G.isla.num++;Isla.pinta();0');const a2=await da();nota(a1==='iscif12'&&a2==='iscif12','en el duelo, quien tarda conserva lo escrito y el foco: '+a1+' '+a2);await pg.js('G.isla.resp={};0')}
   await pg.js(`Object.values(G.isla.duo).forEach((d,i)=>oir({t:'isla',id:d.id,n:G.isla.num,a:'cifra',v:G.isla.preg.a+i*7}));0`);await tele('11-duelofin',1500);
   await pg.js(`document.querySelector('[data-is=adm]').click();0`);await tele('12-ajustar');await pg.js(`document.getElementById('isadm').close();G.isla.f[1].pos=G.isla.n;G.isla.gana='e1';G.isla.paso='cima';G.isla.num++;Isla.pinta();0`);await tele('13-cima');
-  await pg.js(`podio();pasoPodio(3);0`);await tele('14-podio',3000);await movil('j1','14-podio');
+  await pg.js(`podio();pasoPodio(3);0`);await tele('14-podio',5000);await movil('j1','14-podio');
   await pg.js(`mesa(4,0);G.cfg.dur='larga';seguir();G.isla.f.forEach((f,i)=>f.pos=[40,40,41,60][i]);G.isla.num++;Isla.pinta();0`);await tele('15-larga-sueltos',1900);
  }
  nota(!pg.consola.length,'Sin errores en la consola'+(pg.consola.length?': '+[...new Set(pg.consola)].slice(0,4).join(' | '):''));
