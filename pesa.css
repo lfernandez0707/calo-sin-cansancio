@@ -1,0 +1,21 @@
+/* ¿Qué pesa más?: pantallas de la tele y del móvil. Se carga antes de corto.css */
+.ped{font-family:'Segoe UI Emoji','Noto Color Emoji','Apple Color Emoji',sans-serif;font-weight:400;-webkit-text-stroke:0;text-shadow:none;line-height:1.15}
+/* tele */
+.card.pe{align-content:center;gap:.4em}.card.pe p{margin:0}
+.pei{display:flex;justify-content:center;gap:.4em}.pei i{display:grid;place-items:center;width:1.7em;height:1.7em;border:3px solid var(--ink);border-radius:50%;font:400 calc(max(.7,var(--z,1))*.9em)/1 var(--tit);background:var(--cr);color:var(--ink)}.pei .ya{background:var(--ink);color:var(--cr)}.pei .es{background:var(--yel);transform:scale(1.2)}
+.pep{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.8em;width:100%;align-items:stretch}.pep em{align-self:center;font:400 calc(var(--z,1)*2.2em)/1 var(--guion);color:var(--red)}
+.pec{display:grid;justify-items:center;align-content:start;gap:.15em;padding:.4em .6em;border:4px solid var(--ink);border-radius:20px;background:var(--cr);text-align:center;min-width:0}
+.entele .pec .ped{font-size:calc(var(--z)*min(9vw,16vh))}.entele .ver .pec .ped{font-size:calc(var(--z)*min(5vw,9vh))}
+.pec b{font:400 calc(var(--z,1)*1.75em)/1.12 var(--tit);overflow-wrap:break-word;max-width:100%}.entele .ver .pec b{font-size:calc(var(--z)*1.3em)}
+.pec strong{font:400 calc(var(--z,1)*1.9em)/1.1 var(--tit);color:var(--red);animation:pesale .5s cubic-bezier(.3,1.7,.5,1) both}
+.pec.gana{background:var(--yel);outline:5px solid var(--red)}.pec.pierde{opacity:.72}
+@keyframes pesale{0%{transform:scale(.2);opacity:0}}
+.pvs{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em}.pev{background:var(--c);color:var(--cr);border:3px solid var(--ink);border-radius:12px;padding:.02em .5em;font-weight:800;font-size:calc(max(.75,var(--z,1))*.95em)}
+.entele .per{font-size:calc(max(.8,var(--z))*1.2em)}.per b{color:var(--red)}
+/* móvil */
+.peb{display:grid;gap:12px}.peb button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.7em;min-height:min(8.4em,24vh);padding:.6em .8em;border:4px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);text-align:left}
+.peb .ped{font-size:3.2em}.peb b{font:400 1.3em/1.12 var(--tit);overflow-wrap:break-word;min-width:0}.peb button[aria-pressed=true]{background:var(--yel);outline:4px solid var(--red)}
+.pem{text-align:center}.pem b{font:400 2.1em/1.2 var(--tit);color:var(--mut)}.pem.si b{color:var(--grn)}
+.pel{list-style:none;margin:.4em 0;padding:0;display:grid;gap:10px}.pel li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6em;align-items:center;padding:.45em .7em;border:3px solid var(--ink);border-radius:14px;background:var(--card);line-height:1.2}.pel .ped{font-size:2em}.pel li b{display:block;font:400 1.25em/1.2 var(--tit)}.pel .gana{background:var(--yel)}
+@media (orientation:landscape) and (max-height:500px){.peb,.pel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.pec strong{animation:none}}
