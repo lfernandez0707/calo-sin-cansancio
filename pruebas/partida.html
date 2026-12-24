@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icono192.png">
+<title>Pruebas de partida</title>
+<style>
+ body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#f4efe2;color:#221c15}
+ header{padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid #cbbb92}
+ h1{font-size:18px;margin:0 12px 0 0}select,button{font:inherit;padding:6px 12px}
+ #estado{font-weight:600}.bien{color:#2f6b3a}.mal{color:#a8261c}
+ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px}
+ .caja{position:relative;overflow:hidden;background:#33261b;border-radius:4px}.caja iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+ .caja small{position:absolute;right:4px;bottom:2px;color:#fff;background:#000a;padding:0 5px;border-radius:3px}
+ .tele{width:640px;height:360px}.tele iframe{width:1280px;height:720px;transform:scale(.5)}
+ .movil{width:131px;height:284px}.movil iframe{width:375px;height:812px;transform:scale(.35)}
+ .sala{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+ #registro{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Pruebas de partida</h1><label>Caso <select id="caso"></select></label><button id="va">Empezar</button><span id="estado" role="status"></span></header>
+<main><div id="salas"></div><div id="registro"></div></main>
+<script src="red-simulada.js"></script>
+<script src="robot.js"></script>
+<script src="partida.js"></script>
+</body>
+</html>
