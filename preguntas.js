@@ -18,26 +18,35 @@ const Preguntas=(()=>{
  const usada=(k,s)=>visto(k).has(hash(s));
  const marca=(k,s)=>{visto(k).add(hash(s));guarda()};
  /* ---- Reparto ----
-    familia: {id, g: grupo que no puede salir dos veces seguidas, p: peso, n: cuántas, q: i → pregunta o null, r: i → ¿es rebuscada?} */
- const clave=q=>q.k||q.q||q,agotada={},ultima=lee('calo-ultimas',{});
- function busca(k,f){const ini=R(f.n);
-  for(const vuelta of f.r?[0,1]:[1])for(let j=0;j<f.n;j++){const i=(ini+j)%f.n;if(!vuelta&&f.r(i)&&Math.random()<.85)continue;const q=f.q(i);if(q&&!usada(k,clave(q)))return q}
+    familia: {id, g: grupo que no puede salir dos veces seguidas, p: peso, n: cuántas, q: i → pregunta o null, r: i → ¿es rebuscada?,
+    res: 1 si es de reserva y solo sale cuando se acaba lo demás}
+    ultima[tipo]: [grupo, familia, grupo anterior, ¿era de año?, ¿y la anterior?] */
+ const clave=q=>q.k||q.q||q,agotada={},ultima=lee('calo-ultimas',{}),deAnyo=q=>/en qué año/i.test(q.q||'')?1:0;
+ function busca(k,f,ok){const ini=R(f.n);
+  for(const vuelta of f.r?[0,1]:[1])for(let j=0;j<f.n;j++){const i=(ini+j)%f.n;if(!vuelta&&f.r(i)&&Math.random()<.85)continue;const q=f.q(i);if(q&&(!ok||ok(q))&&!usada(k,clave(q)))return q}
   return null}
- function sacar(k,fams){
+ /* gustos: condiciones de más a menos exigentes; si ninguna se puede cumplir, vale cualquiera */
+ function sacar(k,fams,gustos=[]){
   for(let olvido=0;olvido<3;olvido++){
-   const no=agotada[k]||(agotada[k]=new Set());
-   for(;;){let l=fams.filter(f=>!no.has(f.id));if(!l.length)break;
-    const u=ultima[k]||[],otras=l.filter(f=>f.g!==u[0]);if(otras.length)l=otras;else if(l.length>1)l=l.filter(f=>f.id!==u[1]);
-    let x=Math.random()*l.reduce((s,f)=>s+f.p,0),f=l[0];for(f of l)if((x-=f.p)<0)break;
-    const q=busca(k,f);if(!q){no.add(f.id);continue}
-    ultima[k]=[f.g,f.id];pon('calo-ultimas',ultima);marca(k,clave(q));return q}
+   for(const ok of [...gustos,null]){
+    const no=ok?new Set():agotada[k]||(agotada[k]=new Set());
+    for(;;){let l=fams.filter(f=>!f.res&&!no.has(f.id));if(!l.length&&!ok)l=fams.filter(f=>!no.has(f.id));if(!l.length)break;
+     const u=Array.isArray(ultima[k])?ultima[k]:[],lejos=l.filter(f=>f.g!==u[0]&&f.g!==u[2]),otras=l.filter(f=>f.g!==u[0]);
+     if(lejos.length)l=lejos;else if(otras.length)l=otras;else if(l.length>1)l=l.filter(f=>f.id!==u[1]);
+     let x=Math.random()*l.reduce((s,f)=>s+f.p,0),f=l[0];for(f of l)if((x-=f.p)<0)break;
+     const q=busca(k,f,ok);if(!q){no.add(f.id);continue}
+     ultima[k]=[f.g,f.id,u[0]||'',deAnyo(q),u[3]||0];pon('calo-ultimas',ultima);marca(k,clave(q));return q}}
    /* Ha salido todo: se olvida la mitad más antigua y vuelta a empezar */
-   const a=[...visto(k)];conj[k]=new Set(olvido?[]:a.slice(a.length>>1));no.clear()}
+   const a=[...visto(k)];conj[k]=new Set(olvido?[]:a.slice(a.length>>1));if(agotada[k])agotada[k].clear()}
   return fams[0].q(0)}
  const fam=(id,p,l,f=x=>x,g=id)=>({id,g,p,n:l.length,q:i=>f(l[i]),r:l.some(x=>Array.isArray(x)&&x[x.length-1]===true)?i=>l[i][l[i].length-1]===true:0});
  /* parejas sin orden de una lista: la número i */
  const parejas=n=>n*(n-1)/2,pareja=i=>{const b=Math.floor((1+Math.sqrt(1+8*i))/2),a=i-b*(b-1)/2;return[a,b]};
  const cruce=(id,p,a,b,f,g=id)=>({id,g,p,n:a.length*b.length,q:i=>f(a[Math.floor(i/b.length)],b[i%b.length])});
+
+ /* el banco escrito a mano sale primero; las plantillas y listas de antes quedan de reserva */
+ const temas=(k,peso)=>Object.entries(BANK.nuevo[k]).map(([t,l])=>fam('*'+t,(peso&&peso[t])||(t==='Navidad'?2:1),l)),deReserva=l=>l.map(f=>({...f,res:1}));
+ const conReserva=(k,l)=>temas(k).concat(deReserva(l));
 
  /* ---- El que más se acerque ---- */
  const M=MUNDO,AP='Aproximado';
@@ -48,10 +57,6 @@ const Preguntas=(()=>{
  const cifra=(id,p,f,n=AP,g='mapa')=>fam(id,p,M[id],x=>({q:f(x[0]),a:x[1],n}),g);
  const lejos=(a,b,min)=>{const d=km(a[1],a[2],b[1],b[2]);return d<min?null:{q:`¿Cuántos kilómetros hay en línea recta de ${a[0]} a ${b[0]}?`,a:d<1000?Math.round(d/5)*5:Math.round(d/10)*10,n:'Aproximado, entre los centros de las dos ciudades'}};
  const EE=BANK.espana,ciu=CIUDADES.map(c=>[c[0]+(c[0]==='Santiago'?' de Chile':''),c[3],c[4],c[1]]),AQUI=ciu.filter(c=>c[3]==='España'),FUERA=ciu.filter(c=>c[3]!=='España');
- const calculo={id:'calculo',g:'calculo',p:.15,n:300,q:i=>{const t=i%3,j=(i-t)/3;
-  if(t===0){const a=13+j*7%83,b=17+j*11%79;return{q:`A ojo y sin calculadora: ¿cuánto es ${a} × ${b}?`,a:a*b}}
-  if(t===1)return{q:`¿Cuántos segundos hay en ${j+2} días?`,a:(j+2)*86400};
-  return j>88?null:{q:`¿Cuántos días ha vivido alguien el día que cumple ${j+6} años?`,a:Math.round((j+6)*365.25),n:'Contando los años bisiestos, aproximado'}}};
  /* Lo que conoce quien va al colegio, y lo navideño */
  const PEQUES=/^(Harry Potter|Parque Jur|Vengadores: End|Spider-Man|Alicia en|Barbie$|E\.T\.|El mago de Oz|Charlie y|Aladd|El rey le|La bella|Los Pitufos|Sonic|Alvin|Una película de Mine|Bob Esponja|Babe|Mary Poppins|Paddington|Wicked|Titanic|Solo en casa|Blancanieves|Pinocho|Bambi|La Cenicienta|Peter Pan|La dama y|101|El libro de la selva|Los aristogatos|La sirenita|Pocahontas|Hércules|Mulán|Tarzán|Toy Story|Monstruos|Buscando a|Los Incre|Cars|Ratatouille|WALL|Up$|Frozen|Del revés|Coco$|Encanto$|Shrek|Ice Age|Madagascar|Kung Fu|Gru|Los Minions|Zootr|Vaiana|Enredados|Rompe|Cómo entrenar|Lilo|Super Mario|Mi vecino|Los Simpson|Pokémon|Dragon Ball|Heidi|Shin Chan|Doraemon|Peppa|La Patrulla|Bluey|Los Picapiedra|Scooby|Barrio S|Los Teletubbies|Miércoles|Minecraft|Fortnite|Among|Pac-Man|Tetris|Mario Kart|Animal Crossing|Angry|Just Dance)/;
  const NAVI=/^(Solo en casa|Gremlins|El Grinch|Pesadilla antes|¡Qué bello|Klaus|Polar Express|Elf$|Un padre en apuros|Los fantasmas atacan)/;
@@ -79,8 +84,6 @@ const Preguntas=(()=>{
   anyo('libro',1.2,x=>'se publicó '+(/^El primer /.test(x)?x.replace('El','el'):tit(x))),
   anyo('cuadro',.5,x=>'se terminó el cuadro '+tit(x),'Año aproximado'),
   anyo('club',.7,x=>'se fundó '+x),
-  cifra('ciudad',1.5,x=>`¿Cuántas personas viven en ${x}?`,'Aproximado, solo el municipio'),
-  cifra('pais',3,x=>`¿Cuántos millones de personas viven en ${x}?`),
   fam('area',.5,M.pais,x=>({q:`¿Cuántos kilómetros cuadrados ${/^los /.test(x[0])?'tienen':'tiene'} ${x[0]}?`,a:x[2],n:'Aproximado. España tiene unos 506.000'}),'mapa'),
   cifra('alto',2.5,x=>`¿Cuántos metros ${/^las /.test(x)?'miden':'mide'} ${x}?`,AP,'alturas'),
   cifra('monte',1,x=>`¿Cuántos metros de altitud tiene ${x}?`,AP,'alturas'),
@@ -89,10 +92,12 @@ const Preguntas=(()=>{
   cifra('elem',.1,x=>`En la tabla periódica, ¿qué número tiene ${x}?`,undefined,'elem'),
   {id:'cerquita',g:'distancia',p:4,n:parejas(EE.length),q:i=>{const[a,b]=pareja(i);return lejos(EE[a],EE[b],60)}},
   cruce('viaje',3,AQUI,FUERA,(a,b)=>lejos(a,b,150),'distancia'),
-  {id:'lejos',g:'distancia',p:.4,n:parejas(FUERA.length),q:i=>{const[a,b]=pareja(i);return lejos(FUERA[a],FUERA[b],150)}},
-  calculo];
+  {id:'lejos',g:'distancia',p:.4,n:parejas(FUERA.length),q:i=>{const[a,b]=pareja(i);return lejos(FUERA[a],FUERA[b],150)}}];
  CERCA.forEach(f=>{if(f.id==='elem'||f.id==='isla'){const q=f.q;f.q=i=>{const x=q(i);if(f.id==='elem'||/Mallorca\?/.test(x.q))delete x.n;return x}}});
- const cerca=()=>{const{q,a,n}=sacar('cerca',CERCA);return n?{q,a,n}:{q,a}};
+ const CERCAS=conReserva('cerca',CERCA);
+ /* nivel (opcional): 1 para calentar, 2 y 3 para valientes. De cada tres, como mucho una de «¿En qué año…?» */
+ const cerca=nivel=>{const u=ultima.cerca||[],otra=q=>!(deAnyo(q)&&(u[3]||u[4]));
+  const{q,a,n,nv}=sacar('cerca',CERCAS,nivel?[x=>x.nv===nivel&&otra(x),x=>x.nv===nivel,otra]:[otra]);return{q,a,...(n?{n}:{}),...(nv?{nv}:{})}};
 
  /* ---- ¿Cuánto me conoces? ---- */
  const LEMA=['¿Qué elige @:','¿Qué elige @:','¿Qué elige @:','¿Qué llevaría peor @:','¿Adónde se iría antes @:','¿Qué se llevaría a casa @:','¿Qué plan prefiere @:','¿Qué se compraría antes @:','¿Qué le fastidia más a @:','¿Con quién cenaría antes @:','¿Qué preferiría @:'];
@@ -100,8 +105,8 @@ const Preguntas=(()=>{
  const AMIGO=[...BANK.elige.map((l,g)=>({id:'elige'+g,g:'elige',p:4,n:parejas(l.length),q:i=>{const[a,b]=pareja(i),c=[l[a],l[b]];return{k:'elige '+c.join('/'),t:`${LEMA[g]} ${Math.random()<.5?o(c[0],c[1]):o(c[1],c[0])}?`}}})),
   fam('si',16,BANK.si),fam('cual',22,BANK.cual),fam('nota',12,BANK.nota),fam('fav',8,BANK.fav),fam('cuanto',7,BANK.cuanto)];
  const NV=BANK.navidad,enNavidad=(l,normales,parte)=>{const t=normales.reduce((s,f)=>s+f.p,0)*parte/(1-parte),u=l.reduce((s,f)=>s+f.p,0);return normales.concat(l.map(f=>({...f,g:'navidad',p:f.p*t/u})))};
- const AMIGOS=enNavidad([...NV.elige.map(([lema,l],g)=>({id:'nelige'+g,p:g===4?1:3,n:parejas(l.length),q:i=>{const[a,b]=pareja(i),c=[l[a],l[b]];return{k:'nelige'+g+c.join('/'),t:`${lema} ${Math.random()<.5?o(c[0],c[1]):o(c[1],c[0])}?`}}})),
-  fam('nsi',9,NV.si),fam('ncual',10,NV.cual),fam('nnota',6,NV.nota),fam('nfav',4,NV.fav),fam('ncuanto',4,NV.cuanto)],AMIGO,.5);
+ const AMIGOS=conReserva('amigo',enNavidad([...NV.elige.map(([lema,l],g)=>({id:'nelige'+g,p:g===4?1:3,n:parejas(l.length),q:i=>{const[a,b]=pareja(i),c=[l[a],l[b]];return{k:'nelige'+g+c.join('/'),t:`${lema} ${Math.random()<.5?o(c[0],c[1]):o(c[1],c[0])}?`}}})),
+  fam('nsi',9,NV.si),fam('ncual',10,NV.cual),fam('nnota',6,NV.nota),fam('nfav',4,NV.fav),fam('ncuanto',4,NV.cuanto)],AMIGO,.5));
  const amigo=()=>{const q=sacar('amigo',AMIGOS);return q.t||q};
 
  /* ---- Reto relámpago ---- */
@@ -111,7 +116,7 @@ const Preguntas=(()=>{
   {id:'solo',g:'lugar',p:6.5,n:T.solo.length*T.dos.length,q:i=>{const a=T.solo[Math.floor(i/T.dos.length)],b=T.dos[i%T.dos.length];return a===b||T.igual.test(a+' '+b)?null:`cosas que hay en ${a} pero no en ${b}`}},
   fam('excusa',6,T.excusa),fam('llevar',5,T.llevar),fam('nunca',5,T.nunca),fam('hacer',5,T.hacer),fam('rima',4,T.rima,x=>x,'palabras'),fam('silaba',5,T.silaba,x=>x,'palabras')];
  const NL=[];for(let i=0;i<NV.letra.length;i+=2)for(const x of NV.letra[i])NL.push(NV.letra[i+1]+' que empiezan por la '+x);
- const RETOS=enNavidad([fam('ncat',14,NV.reto),fam('nexcusa',4,NV.excusa),fam('nlugar',3,NV.lugar),fam('nletra',2,NL)],RETO,.5);
+ const RETOS=conReserva('reto',enNavidad([fam('ncat',14,NV.reto),fam('nexcusa',4,NV.excusa),fam('nlugar',3,NV.lugar),fam('nletra',2,NL)],RETO,.5));
  const reto=()=>sacar('reto',RETOS);
 
  /* ---- ¿Quién de nosotros? ---- */
@@ -123,17 +128,17 @@ const Preguntas=(()=>{
   cruce('negocio',10,Q.negocio,Q.puesto,(a,b)=>`Si montáramos ${a}, ¿quién ${b}?`),
   cruce('viaje',10,Q.viaje,Q.viajero,(a,b)=>`Si nos fuéramos juntos ${a}, ¿quién ${b}?`),
   ...[0,1,2].map(t=>cruce('escena'+t,7.5,Q.hace.filter((x,i)=>i%3===t),Q.donde,(a,b)=>Q.no[a]&&Q.no[a].test(b)?null:`¿Quién ${a} ${b}?`,'escena'))];
- const QUIENES=enNavidad([fam('nsolas',15,NV.quien,x=>`¿Quién ${x}?`),cruce('nescena',7,NV.hace,NV.cuando,(a,b)=>`¿Quién ${a} ${b}?`),
+ const QUIENES=conReserva('quien',enNavidad([fam('nsolas',15,NV.quien,x=>`¿Quién ${x}?`),cruce('nescena',7,NV.hace,NV.cuando,(a,b)=>`¿Quién ${a} ${b}?`),
   fam('nbelen',3,NV.belen,x=>`Si montáramos un belén viviente, ¿a quién le tocaría ser ${x}?`),
   cruce('ncargo',4,['pondrías','no pondrías jamás'],NV.encargo,(a,b)=>`¿A quién ${a} a cargo de ${b}?`.replace(' de el ',' del ')),
-  cruce('naguanta',3,['más','menos'],NV.aguanta,(a,b)=>`¿Quién aguantaría ${a} ${b}?`)],QUIEN,.5);
+  cruce('naguanta',3,['más','menos'],NV.aguanta,(a,b)=>`¿Quién aguantaría ${a} ${b}?`)],QUIEN,.5));
  const quien=()=>sacar('quien',QUIENES);
 
  /* ---- El bicho raro ---- */
  const B=BANK.bicho,PESO={sitios:12,comida:12,animales:10,objetos:12,oficios:12,planes:12,vehiculos:8,cosas:12},pega=(a,b)=>{const s=a+' '+b;return B.no.some(r=>r.test(s))?null:s};
  const BICHO=[...Object.keys(B.temas).map(k=>fam(k,PESO[k],B.temas[k])),cruce('evento',9,B.evento,B.sitio,pega),cruce('personaje',9,B.quien,B.sitio,pega)];
  const NOPEGA=/(camello|oveja|pastor) en (un belén|la cabalgata)|(paje|camello) en (una carroza|la cabalgata)|bebé en un belén|elfo en una juguetería|reno en un trineo|(cuñado|abuela|tía abuela) en (la cena|la foto|una partida)|pavo en la cena|pingüino en una pista|bebé en la foto/;
- const BICHOS=enNavidad([fam('npalabra',3,NV.bicho),cruce('nraro',1,NV.raro,NV.sitio,(a,b)=>NOPEGA.test(a+' '+b)?null:a+' '+b)],BICHO,.5);
+ const BICHOS=conReserva('bicho',enNavidad([fam('npalabra',3,NV.bicho),cruce('nraro',1,NV.raro,NV.sitio,(a,b)=>NOPEGA.test(a+' '+b)?null:a+' '+b)],BICHO,.5));
  const bicho=()=>sacar('bicho',BICHOS);
 
  /* ---- Fotos ----
@@ -185,6 +190,6 @@ const Preguntas=(()=>{
   sitioAnt=pais(f);marca('foto',f.id);setTimeout(preparar,1500);return f}
 
  /* cuántas distintas hay de cada tipo, contadas de verdad */
- const cuantas=()=>Object.fromEntries(Object.entries({cerca:CERCA,amigo:AMIGOS,reto:RETOS,quien:QUIENES,bicho:BICHOS}).map(([k,l])=>{const s=new Set(),d={};for(const f of l){const a=s.size;for(let i=0;i<f.n;i++){const q=f.q(i);if(q)s.add(clave(q))}d[f.id]=s.size-a}return[k,{total:s.size,...d}]}));
+ const cuantas=()=>Object.fromEntries(Object.entries({cerca:CERCAS,amigo:AMIGOS,reto:RETOS,quien:QUIENES,bicho:BICHOS}).map(([k,l])=>{const s=new Set(),d={};let r=0;for(const f of l){const a=s.size;for(let i=0;i<f.n;i++){const q=f.q(i);if(q)s.add(clave(q))}d[f.id]=s.size-a;if(f.res)r+=s.size-a}return[k,{total:s.size,mano:s.size-r,...d}]}));
  return{cerca,amigo,reto,quien,bicho,foto,preparar,cola,nuevas,vale,fotos:()=>FOTOS,cuantas,ultima:k=>ultima[k],reserva:()=>reserva,generadores:CERCA.map(f=>[f.p,()=>f.q(R(f.n))]),vistas:()=>Object.fromEntries(Object.keys(vistas).map(k=>[k,vistas[k].length]))};
 })();

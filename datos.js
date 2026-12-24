@@ -84,13 +84,11 @@ cerca:F(`
 ¿Cuántas teclas tiene un piano?|88
 ¿Cuántas teclas negras tiene un piano?|36
 ¿Cuántos corazones tiene un pulpo?|3
-¿Cuántos países hay en la ONU?|193
 ¿A cuántos kilómetros está la Luna de la Tierra?|384400|Distancia media, aproximada
 ¿Cuántas casillas tiene un tablero de ajedrez?|64
 ¿Cuántas piezas hay en total al empezar una partida de ajedrez?|32
 ¿Cuántos metros mide el Teide?|3715
 ¿Cuántos kilómetros hay de Madrid a Barcelona por carretera?|620|~
-¿Cuántos millones de personas viven en España?|49|~
 ¿Cuántas medallas de oro olímpicas ganó Michael Phelps?|23
 ¿Cuántos ojos tiene una abeja?|5
 ¿Cuántos ojos tienen casi todas las arañas?|8
@@ -118,8 +116,6 @@ cerca:F(`
 ¿Cuántos metros de largo tiene una piscina olímpica?|50
 ¿Cuántos Roland Garros ganó Rafa Nadal?|14
 ¿Cuántos torneos de Grand Slam individuales ganó Rafa Nadal?|22
-¿Cuántas Copas de Europa de fútbol ganó el Real Madrid hasta 2024?|15
-¿Cuántas Copas de Europa de fútbol tiene el Barça hasta 2025?|5
 ¿Cuántos goles marcó Messi en el año 2012, el de su récord?|91
 ¿Cuántos segundos tardó Usain Bolt en correr los 100 metros en su récord?|9.58
 ¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245
@@ -138,20 +134,16 @@ cerca:F(`
 ¿Cuántas costillas tiene una persona?|24
 ¿Cuántas veces parpadea una persona en un minuto?|15|~
 ¿Cuántas provincias tiene España?|50
-¿Cuántos países tiene la Unión Europea?|27
 ¿Cuántos países tiene África?|54
 ¿Cuántos estados tiene Estados Unidos?|50
 ¿Cuántas estrellas tiene la bandera de la Unión Europea?|12
 ¿Cuántas franjas tiene la bandera de Estados Unidos?|13
 ¿Cuántos municipios tiene la provincia de Burgos, la que más tiene de España?|371
-¿Cuántos habitantes tiene la Ciudad del Vaticano?|900|~
-¿Cuántos diputados hay en el Congreso?|350
 ¿Cuántos artículos tiene la Constitución española?|169
 ¿Cuántas islas habitadas tiene Canarias, contando La Graciosa?|8
 ¿Cuántos kilómetros de costa tiene España?|7900|~ según el Instituto Geográfico Nacional
 ¿Cuántos kilómetros tiene el Camino de Santiago francés, desde Roncesvalles?|760|~
 ¿Cuántos arcos tiene el acueducto de Segovia?|167
-¿Cuántas estaciones tiene el metro de Madrid?|300|~
 ¿Cuántos kilómetros por hora alcanza un AVE en servicio normal?|300
 ¿Cuántos minutos tarda la luz del Sol en llegar a la Tierra?|8.3|~
 ¿Cuántas lunas tiene Marte?|2
@@ -179,8 +171,6 @@ cerca:F(`
 ¿Cuántos metros de ancho mide el Guernica?|7.77
 ¿Cuántas pesetas eran un euro?|166.386
 ¿Cuántas pesetas había que juntar para tener un duro?|5
-¿Cuántas calorías tiene un cruasán normal?|270|~
-¿Cuántas calorías tiene una hamburguesa Big Mac?|510|~
 ¿Cuántos gramos de azúcar lleva una lata de cola normal?|35
 ¿Cuántos litros de leche hacen falta para un kilo de queso curado?|10|~
 ¿Cuántas uvas se comen en Nochevieja?|12
@@ -213,7 +203,6 @@ cerca:F(`
 ¿Cuántos centímetros medía el hombre más alto registrado, Robert Wadlow?|272
 ¿Cuántos años vivió Jeanne Calment, la persona más longeva documentada?|122
 ¿Cuántas veces ha ganado España Eurovisión?|2
-¿Cuántas veces ganó Suecia Eurovisión hasta 2025?|7
 ¿Cuántos Tours de Francia ganó Miguel Induráin?|5
 ¿Cuántos mundiales de fútbol masculino tiene Brasil?|5
 ¿Cuántos Mundiales de motociclismo ganó Ángel Nieto?|13|Él decía «12+1»
@@ -237,17 +226,17 @@ elige:[
  L('una bici que vuela|un coche eléctrico|una furgoneta para viajar|un cohete de juguete enorme|un sofá gigante|una tele de cien pulgadas|una despensa llena de chuches|una piscina|una terraza con vistas|un robot de cocina|una colección de zapatos|una guitarra firmada|una entrada vitalicia para conciertos|un huerto|un jacuzzi|una máquina recreativa|una máquina de palomitas|un barco pequeño|una biblioteca con escalera|un billar|una cama enorme|un proyector de cine|un horno de leña|un futbolín|una caravana'),
  L('perder las llaves|perder el móvil|perder el equipaje|quedarse sin papel en el baño|pisar un charco en calcetines|que se le caiga la tostada por el lado de la mantequilla|sentarse al lado de un bebé llorando en el avión|que le saquen a bailar delante de todos|mandar un mensaje a quien no era|que se le rompa el pantalón en público|olvidar el nombre de quien le saluda|que se le cuelen en la cola|que le cuenten el final de una serie|quedarse sin batería a las once de la mañana|un examen sorpresa|una mudanza en agosto|un audio de diez minutos|un mosquito en la habitación|un grupo de WhatsApp con cien personas|que le canten cumpleaños feliz en un restaurante|una cama sin hacer al llegar de viaje|una sopa fría|una ducha sin agua caliente'),
  L('con Rosalía|con Rafa Nadal|con Antonio Banderas|con Penélope Cruz|con Shakira|con Karlos Arguiñano|con Leo Messi|con Lamine Yamal|con Bob Esponja|con Jordi Hurtado|con Beyoncé|con Leonardo DiCaprio|con Fernando Alonso|con Harry Potter|con Sherlock Holmes|con Darth Vader|con Homer Simpson|con Cleopatra|con Einstein|con Mary Poppins|con Pikachu|con Freddie Mercury|con Chiquito de la Calzada|con Picasso|con Super Mario'),
- L('ser estrella del rock|tener un restaurante con tres estrellas|viajar al espacio|jugar en la selección|ganar un Óscar|resolver crímenes|ser guía de safaris|pilotar un Fórmula 1|tener una heladería en la playa|presidir el Gobierno|vivir de hacer vídeos|hacer fotos por todo el mundo|ser juez de un concurso de tartas|probar colchones para vivir|escribir una novela de éxito|ser DJ|curar animales|inventar algo que use todo el mundo|hacer trucos de magia en un teatro|dar clase en una escuela de pueblo|hacer reír a un teatro entero|trabajar de agente secreto|cuidar un faro|presentar un concurso de la tele|diseñar montañas rusas|tener una librería con café')],
+ L('ser estrella del rock|tener un restaurante con tres estrellas|viajar al espacio|jugar en la selección|ganar un Óscar|resolver crímenes|ser guía de safaris|pilotar un Fórmula 1|tener una heladería en la playa|vivir de hacer vídeos|hacer fotos por todo el mundo|ser juez de un concurso de tartas|probar colchones para vivir|escribir una novela de éxito|ser DJ|curar animales|inventar algo que use todo el mundo|hacer trucos de magia en un teatro|dar clase en una escuela de pueblo|hacer reír a un teatro entero|trabajar de agente secreto|cuidar un faro|presentar un concurso de la tele|diseñar montañas rusas|tener una librería con café')],
 fav:L('la comida favorita|la película favorita|la canción favorita|el restaurante favorito|la serie favorita|el color favorito|el olor favorito|el postre favorito|la bebida favorita|el mes del año favorito|el día de la semana favorito|la ciudad favorita|el juego de mesa favorito|el deporte favorito|la palabra favorita|el sabor de helado favorito|el animal favorito|el grupo o cantante favorito|el plan de domingo favorito|el superhéroe favorito|el programa de la tele favorito|la serie de dibujos favorita|el rincón de casa favorito|el videojuego favorito|la fruta favorita|la fiesta del año favorita|el refrán favorito|la tapa favorita|el libro favorito|el villano de cine favorito|el momento del día favorito|la prenda de ropa favorita').map(s=>`¿Cuál es ${s} de @?`),
-si:L('le tocan cien mil euros|se queda en un ascensor sin cobertura|ve una cucaracha en la cocina|le regalan un viaje para mañana mismo|se encuentra una cartera llena de billetes|le nombran alcalde o alcaldesa por un día|le invitan a una boda donde no conoce a nadie|le echan la culpa de algo que no ha hecho|se despierta en 1985|puede cenar con cualquier persona de la historia|se queda sin batería en mitad de un viaje|le sirven un plato que odia en casa de alguien|le toca hablar en público sin avisar|aparece un fantasma en su casa|le regalan un caballo|puede cambiarse un día por otra persona|le proponen salir en la tele|tiene un día libre inesperado|se le cuela alguien en la cola del súper|se pierde en una ciudad desconocida|gana un burro en una tómbola|le piden que cuide a cinco niños|tiene que esconder un tesoro|se queda en casa sin luz una noche|le ofrecen vivir un año en Marte|se le cuela un pájaro en casa|se le quema la cena con los invitados en la puerta|encuentra una carta antiquísima|puede elegir otro nombre|le dejan inventar una ley|le regalan una heladería|su equipo pierde en el último minuto|le toca un asiento junto a alguien que no calla|tiene que vender algo suyo hoy mismo|puede repetir un día de su vida|encuentra un elefante dormido en su puerta|ve a un famoso en la mesa de al lado|le toca el karaoke con una canción que no se sabe|le dicen que hoy tiene que cocinar para veinte|se cruza con una vaca en la carretera|encuentra un pelo en la sopa de un restaurante caro|le regalan algo horrible y le preguntan si le gusta|tiene que pasar la noche en un aeropuerto|le dan un micrófono en una boda|se despierta y ha llegado dos horas tarde|le devuelven dinero de más en una tienda|le llaman por otro nombre durante toda una cena|se queda a solas con el perro de otra persona|le retan a comer algo muy picante|descubre que su mascota sabe hablar|le toca de compañero de viaje su peor enemigo|puede ser invisible durante una hora').map(s=>`¿Qué hace @ si ${s}?`),
+si:L('se queda en un ascensor sin cobertura|ve una cucaracha en la cocina|le regalan un viaje para mañana mismo|le nombran alcalde o alcaldesa por un día|le invitan a una boda donde no conoce a nadie|le echan la culpa de algo que no ha hecho|se despierta en 1985|puede cenar con cualquier persona de la historia|se queda sin batería en mitad de un viaje|le sirven un plato que odia en casa de alguien|le toca hablar en público sin avisar|aparece un fantasma en su casa|le regalan un caballo|puede cambiarse un día por otra persona|le proponen salir en la tele|tiene un día libre inesperado|se le cuela alguien en la cola del súper|se pierde en una ciudad desconocida|gana un burro en una tómbola|le piden que cuide a cinco niños|tiene que esconder un tesoro|se queda en casa sin luz una noche|le ofrecen vivir un año en Marte|se le cuela un pájaro en casa|se le quema la cena con los invitados en la puerta|encuentra una carta antiquísima|puede elegir otro nombre|le dejan inventar una ley|le regalan una heladería|su equipo pierde en el último minuto|le toca un asiento junto a alguien que no calla|tiene que vender algo suyo hoy mismo|puede repetir un día de su vida|encuentra un elefante dormido en su puerta|ve a un famoso en la mesa de al lado|le toca el karaoke con una canción que no se sabe|le dicen que hoy tiene que cocinar para veinte|se cruza con una vaca en la carretera|encuentra un pelo en la sopa de un restaurante caro|le regalan algo horrible y le preguntan si le gusta|tiene que pasar la noche en un aeropuerto|le dan un micrófono en una boda|se despierta y ha llegado dos horas tarde|le llaman por otro nombre durante toda una cena|se queda a solas con el perro de otra persona|le retan a comer algo muy picante|descubre que su mascota sabe hablar|le toca de compañero de viaje su peor enemigo|puede ser invisible durante una hora').map(s=>`¿Qué hace @ si ${s}?`),
 nota:[...L('le gusta madrugar|le gusta bailar|le gusta el picante|le gusta cocinar|le gusta hablar por teléfono|le gustan las sorpresas|le gusta montar en bici|le gusta la playa|le gusta el fútbol|le gustan las bodas|le gustan los musicales|le gusta el campo|le gusta ir de compras|le gusta la Navidad|le gustan los disfraces|le gusta el karaoke|le gusta el orden|le gustan los perros|le gustan los gatos|le gusta el frío|le gusta el reguetón|le gusta trasnochar|le gusta cotillear|le gustan las series turcas|le gusta la piña en la pizza|le cuesta pedir perdón|le cuesta guardar un secreto|le cuesta no comerse el último trozo|le cuesta decir que no|le cuesta salir de la cama|le dan miedo las alturas|le dan miedo las arañas|le dan miedo las películas de terror|le importa llegar puntual|le importa perder a un juego|le emocionan las películas tristes').map(s=>`Del 0 al 10, ¿cuánto ${s} a @?`),
  ...L('mintiendo|nadando|cantando|hablando inglés|contando chistes|cocinando|bailando|jugando a videojuegos|haciendo regalos|guardando secretos|montando muebles|haciendo maletas|jugando al fútbol|dando consejos|escuchando|orientándose sin GPS|doblando una sábana bajera|imitando a otras personas|dibujando|improvisando un discurso|regateando en un mercadillo|cuidando plantas|jugando a las cartas|planchando').map(s=>`Del 0 al 10, ¿qué nota se pone @ ${s}?`)],
 cuanto:L('¿Cuántas alarmas se pone @ por la mañana?|¿Cuántos pares de zapatos tiene @?|¿A qué hora se acostaría @ un sábado perfecto?|¿Cuántos helados se toma @ en un verano?|¿Cuántas fotos tiene @ en el móvil?|¿Cuántos minutos tarda @ en ducharse?|¿Cuántos países ha pisado @?|¿Cuántos polos se comería @ en una tarde de agosto?|¿Cuántos minutos aguanta @ sin mirar el móvil?|¿Cuántas veces ha perdido @ las llaves en su vida?|¿Cuántos minutos tarda @ en arreglarse para salir?|¿Cuántos trozos de pizza se come @ de una sentada?|¿Qué edad le gustaría tener siempre a @?|¿Cuántas películas ve @ al mes?|¿Cuántos kilómetros correría @ sin parar?|¿Cuántos mensajes sin leer tiene @ ahora mismo?|¿Cuántas croquetas se comería @ de una sentada?|¿Cuántas camisetas negras tiene @?|¿Cuántos días aguantaría @ en una isla desierta?|¿Cuántas horas haría cola @ para ver a su grupo favorito?|¿Cuántos paraguas ha perdido @?|¿Cuántas series tiene @ a medias?|¿Cuántos imanes hay en la nevera de @?|¿Cuántas veces a la semana pide @ comida a domicilio?|¿Cuántos minutos de siesta son perfectos para @?|¿Cuántos grupos de WhatsApp tiene silenciados @?'),
-cual:L('¿Qué cenaría @ hoy si pudiera pedir cualquier cosa?|¿Qué canción pondría @ a todo volumen en el coche?|¿Qué superpoder elegiría @?|¿Qué película ha visto @ más veces?|¿A qué país se iría @ mañana mismo?|¿Qué es lo que más saca de quicio a @?|¿Qué quiere o quería ser @ de mayor?|¿Qué comida no soporta @?|¿Con qué famoso o famosa se iría @ de merienda?|¿Cuál es la manía más rara de @?|¿Qué plato le sale mejor a @?|Si @ fuera un animal, ¿cuál diría que es?|¿Qué haría @ un día entero sin móvil?|¿Cuál es la excusa favorita de @ para llegar tarde?|¿Qué se llevaría @ a una isla desierta?|¿Qué compra @ siempre en el súper aunque no le haga falta?|¿Qué apodo ha tenido @?|¿Cuál es el mayor miedo de @?|¿Qué es lo primero que hace @ al despertarse?|¿Qué le da más vergüenza a @?|¿Cuál ha sido el peor regalo que ha recibido @?|¿Qué trabajo haría fatal @?|¿Qué pide @ siempre en un restaurante?|¿Qué cosa suya no prestaría @ jamás?|¿Qué asignatura se le da o se le daba peor a @?|¿Quién haría de @ en una película?|¿Qué título tendría la autobiografía de @?|¿Qué le regalarías a @ para acertar seguro?|¿Qué frase repite más @?|¿Qué invento no podría faltar en la vida de @?|¿En qué concurso de la tele ganaría @?|¿Qué tarea de casa odia más @?|¿Qué hace @ mejor que nadie en esta mesa?|¿A quién llamaría primero @ si se perdiera?|¿Qué cambiaría @ de su casa?|¿Qué prenda no se pondría jamás @?|¿Qué cantante pone de los nervios a @?|¿Qué época de la historia visitaría @?|¿Qué le hace reír siempre a @?|¿Qué se le olvida más a @ al salir de casa?|¿Qué deporte olímpico practicaría @?|¿Con qué personaje de ficción se identifica @?|¿Qué manía debería dejar @?|¿Cuál es el mejor recuerdo de @ en familia?|¿Qué tienda montaría @?|¿De qué podría hablar @ una hora sin parar?|¿Qué talento oculto tiene @?|¿Qué canción canta @ en la ducha?|¿A qué concierto iría @ sin pensarlo?|¿Qué disfraz elegiría @ para Carnaval?|¿Qué nombre le pondría @ a un barco?|¿Qué comida pide @ cuando tiene mal día?|¿Qué cosa barata le hace más feliz a @?|¿Qué cosa inútil guarda @ en casa «por si acaso»?|¿Qué moda juró @ que no seguiría y siguió?|¿Qué es lo más caro que ha roto @?|¿Qué haría @ si mañana no existiera el dinero?|¿Qué hace @ cuando no puede dormir?|¿Cuál es el primer juguete que recuerda @?|¿Qué pondría @ en una pancarta?|¿Qué norma pondría @ en su propio país?|¿Qué sabor de patatas fritas se inventaría @?|¿Qué discusión tonta gana siempre @?|¿Qué serie recomienda @ a todo el mundo?|¿Qué parte de un viaje odia más @: la maleta, el avión o la vuelta?|¿Qué rol tiene @ en un grupo de viaje: quien organiza, quien se pierde o quien se queja?|¿En qué se gastaría @ cien euros ahora mismo?|¿Qué le diría @ a su yo de cinco años?|¿Qué aplicación del móvil usa más @?|¿Qué actor o actriz le gusta más a @?|¿Qué ingrediente no puede faltar en la pizza de @?|¿Qué emoji usa más @?|¿Cómo sería el desayuno perfecto de @?|¿En qué tienda se pasaría horas @?|¿Qué palabra se le escapa a @ cada dos minutos?|¿Qué plan cancelaría @ sin ninguna pena?|¿Qué hace @ cuando cree que nadie le ve?|¿Qué olor le encanta a @?'),
+cual:L('¿Qué cenaría @ hoy si pudiera pedir cualquier cosa?|¿Qué canción pondría @ a todo volumen en el coche?|¿Qué superpoder elegiría @?|¿Qué película ha visto @ más veces?|¿A qué país se iría @ mañana mismo?|¿Qué es lo que más saca de quicio a @?|¿Qué quiere o quería ser @ de mayor?|¿Qué comida no soporta @?|¿Con qué famoso o famosa se iría @ de merienda?|¿Cuál es la manía más rara de @?|¿Qué plato le sale mejor a @?|Si @ fuera un animal, ¿cuál diría que es?|¿Qué haría @ un día entero sin móvil?|¿Cuál es la excusa favorita de @ para llegar tarde?|¿Qué se llevaría @ a una isla desierta?|¿Qué compra @ siempre en el súper aunque no le haga falta?|¿Qué apodo ha tenido @?|¿Cuál es el mayor miedo de @?|¿Qué es lo primero que hace @ al despertarse?|¿Qué le da más vergüenza a @?|¿Cuál ha sido el peor regalo que ha recibido @?|¿Qué trabajo haría fatal @?|¿Qué pide @ siempre en un restaurante?|¿Qué cosa suya no prestaría @ jamás?|¿Qué asignatura se le da o se le daba peor a @?|¿Quién haría de @ en una película?|¿Qué título tendría la autobiografía de @?|¿Qué le regalarías a @ para acertar seguro?|¿Qué frase repite más @?|¿Qué invento no podría faltar en la vida de @?|¿En qué concurso de la tele ganaría @?|¿Qué tarea de casa odia más @?|¿Qué hace @ mejor que nadie en esta mesa?|¿A quién llamaría primero @ si se perdiera?|¿Qué cambiaría @ de su casa?|¿Qué prenda no se pondría jamás @?|¿Qué cantante pone de los nervios a @?|¿Qué época de la historia visitaría @?|¿Qué le hace reír siempre a @?|¿Qué se le olvida más a @ al salir de casa?|¿Qué deporte olímpico practicaría @?|¿Con qué personaje de ficción se identifica @?|¿Qué manía debería dejar @?|¿Cuál es el mejor recuerdo de @ en familia?|¿Qué tienda montaría @?|¿De qué podría hablar @ una hora sin parar?|¿Qué talento oculto tiene @?|¿Qué canción canta @ en la ducha?|¿A qué concierto iría @ sin pensarlo?|¿Qué disfraz elegiría @ para Carnaval?|¿Qué nombre le pondría @ a un barco?|¿Qué comida pide @ cuando tiene mal día?|¿Qué cosa barata le hace más feliz a @?|¿Qué cosa inútil guarda @ en casa «por si acaso»?|¿Qué moda juró @ que no seguiría y siguió?|¿Qué es lo más caro que ha roto @?|¿Qué hace @ cuando no puede dormir?|¿Cuál es el primer juguete que recuerda @?|¿Qué pondría @ en una pancarta?|¿Qué norma pondría @ en su propio país?|¿Qué sabor de patatas fritas se inventaría @?|¿Qué discusión tonta gana siempre @?|¿Qué serie recomienda @ a todo el mundo?|¿Qué parte de un viaje odia más @: la maleta, el avión o la vuelta?|¿Qué rol tiene @ en un grupo de viaje: quien organiza, quien se pierde o quien se queja?|¿Qué le diría @ a su yo de cinco años?|¿Qué aplicación del móvil usa más @?|¿Qué actor o actriz le gusta más a @?|¿Qué ingrediente no puede faltar en la pizza de @?|¿Qué emoji usa más @?|¿Cómo sería el desayuno perfecto de @?|¿En qué tienda se pasaría horas @?|¿Qué palabra se le escapa a @ cada dos minutos?|¿Qué plan cancelaría @ sin ninguna pena?|¿Qué hace @ cuando cree que nadie le ve?|¿Qué olor le encanta a @?'),
 /* ---- Reto relámpago: se escriben 5 en 35 segundos y lo repetido no cuenta,
    así que cada categoría tiene que dar para bastante más de cinco ---- */
 reto:{
-cat:L('marcas de coche|frutas|ríos de España|cosas que hay en una nevera|películas de Disney|futbolistas españoles|países de Europa|cantantes españoles|animales de granja|cosas para llevar a la playa|provincias españolas|colores|programas de la tele|postres|herramientas|cosas que son rojas|deportes con pelota|instrumentos musicales|chuches|personajes de dibujos animados|cosas que se hacen en Navidad|verduras|superhéroes|comidas típicas españolas|cosas que hacen ruido|grupos o cantantes de rock|cosas que huelen mal|cosas que huelen bien|cosas redondas|cosas que se pierden siempre|cosas que se rompen con facilidad|cosas que dan miedo|cosas que se comen con las manos|cosas que hacen los perros|cosas que vuelan|cosas que pinchan|cosas pegajosas|cosas que se enchufan|cosas que cuestan menos de un euro|cosas que cuestan más de mil euros|cosas que no se deben decir en una cena|cosas que dicen los padres|cosas que dicen los abuelos|cosas que se alquilan|cosas frías|cosas que tienen ruedas|cosas que tienen patas|cosas que se cuelgan|cosas de los años ochenta|cosas de los años noventa|capitales de Europa|países de América|países de África|países de Asia|monumentos famosos|villanos de película|parejas famosas|personajes de cuentos|concursos de la tele|series de televisión|videojuegos|películas de risa|películas con segunda parte|cantantes o grupos de los ochenta|canciones del verano|bailes|deportes de agua|deportes de invierno|deportes olímpicos|equipos de fútbol|tipos de queso|tipos de pasta|salsas|ingredientes de pizza|ingredientes de una ensalada|tapas|batidos y zumos|pescados y mariscos|especias|flores|árboles|razas de perro|insectos y otros bichos|animales marinos|animales nocturnos|aves|animales que ponen huevos|prendas de invierno|tipos de zapato|muebles|electrodomésticos|cosas para limpiar|cosas que hay en un botiquín|partes de la cara o la cabeza|asignaturas del colegio|cosas que hay en un estuche|idiomas|monedas del mundo, de ahora o de antes|cosas del espacio|fenómenos del tiempo|islas|playas o pueblos de costa|supermercados y tiendas|marcas de ropa|marcas de comida o bebida|aplicaciones del móvil|cosas que se hacen con el móvil|juegos de cartas o de mesa|juegos del recreo|juguetes|disfraces|cosas de una fiesta de cumpleaños|cosas que se hacen en Nochevieja|supersticiones|palabras en inglés que usamos cada día|apodos cariñosos|nombres típicos de perro|sonidos que hacen los animales|oficios que ya casi no existen|cosas que lleva un mago|cosas que lleva un pirata|cosas que asustan a un gato|cosas que se hacen en un ascensor|cosas que no se prestan|regalos malos|cosas verdes|cosas amarillas|cosas blancas|cosas que flotan|cosas que brillan|cosas que se abren|cosas que se doblan|cosas que se beben calientes|cosas que se hacen con huevo|cosas que se hacen con patata|cosas que llevan chocolate|sabores de helado|bocadillos|cosas que se untan en el pan|bebidas sin alcohol|cosas que se comen en el cine|cosas que se compran en una panadería|cosas que se compran en una farmacia|cosas que se compran en un mercadillo|cosas que cruzan una carretera|cosas que se guardan en un bolsillo|cosas que se guardan en la guantera del coche|cosas que hay debajo de un sofá|cosas que hay en un baño|cosas que se hacen con los ojos cerrados|cosas que tienen botones|cosas que tienen agujeros|cosas que tienen tapa|cosas que tienen cuerda|cosas que tienen pantalla|cosas que se inflan|cosas que se pelan|cosas más pequeñas que una moneda|cosas más grandes que un autobús|cosas que pesan mucho|cosas que se derriten|cosas que se hacen en un atasco|cosas que sacan de quicio|cosas que dan vergüenza ajena|cosas que dan pereza|cosas que se dicen en una boda|cosas que dice todo el mundo en un ascensor|cosas que dice un camarero|cosas que se le gritan a un árbitro, sin insultar|cosas que dice un profesor|cosas que dice un taxista|frases de película|famosos que llevan bigote o barba|famosos calvos|famosos que cocinan|presentadores y presentadoras de la tele|actores y actrices de España|actores y actrices de Hollywood|deportistas que no juegan al fútbol|personajes históricos|escritores y escritoras|inventos importantes|personajes de «Los Simpson»|personajes de Harry Potter|personajes de Star Wars|personajes de videojuegos|princesas y príncipes de cuento o de Disney|películas de animación|películas de amor|películas españolas|series españolas|canciones de los Beatles, Queen o ABBA|canciones que se cantan a gritos|canciones con un nombre de persona|canciones infantiles|villancicos|grupos españoles|ciudades de Italia|ciudades de Francia, Alemania o Inglaterra|ciudades de Estados Unidos|ciudades con playa|ciudades de Andalucía|pueblos de España|equipos de baloncesto|marcas de tecnología|marcas de helados o chuches|marcas de galletas o chocolatinas|marcas deportivas|medios de transporte|partes de un coche|partes de una bici|partes de una casa|partes del cuerpo que van por pares|cosas que se llevan de acampada|cosas que se llevan en una maleta|cosas que se llevan a una boda|cosas que se hacen un domingo|cosas que se hacen en vacaciones|cosas que se aprenden de mayor|cosas que se hacen mejor en familia|cosas que se celebran|cosas que se firman|cosas que caducan|cosas que se reciclan|cosas que se coleccionan|cosas que se dicen al celebrar algo|formas de decir «dinero»|formas de decir «sueño» o «cansancio»|formas de saludar|formas de despedirse|formas de decir que algo mola|exclamaciones de abuela'),
+cat:L('marcas de coche|frutas|ríos de España|cosas que hay en una nevera|películas de Disney|futbolistas españoles|países de Europa|cantantes españoles|animales de granja|cosas para llevar a la playa|provincias españolas|colores|programas de la tele|postres|herramientas|cosas que son rojas|deportes con pelota|instrumentos musicales|chuches|personajes de dibujos animados|cosas que se hacen en Navidad|verduras|superhéroes|comidas típicas españolas|cosas que hacen ruido|grupos o cantantes de rock|cosas que huelen mal|cosas que huelen bien|cosas redondas|cosas que se pierden siempre|cosas que se rompen con facilidad|cosas que dan miedo|cosas que se comen con las manos|cosas que hacen los perros|cosas que vuelan|cosas que pinchan|cosas pegajosas|cosas que se enchufan|cosas que cuestan menos de un euro|cosas que no se deben decir en una cena|cosas que dicen los padres|cosas que dicen los abuelos|cosas que se alquilan|cosas frías|cosas que tienen ruedas|cosas que tienen patas|cosas que se cuelgan|cosas de los años ochenta|cosas de los años noventa|capitales de Europa|países de América|países de África|países de Asia|monumentos famosos|villanos de película|parejas famosas|personajes de cuentos|concursos de la tele|series de televisión|videojuegos|películas de risa|películas con segunda parte|cantantes o grupos de los ochenta|canciones del verano|bailes|deportes de agua|deportes de invierno|deportes olímpicos|equipos de fútbol|tipos de queso|tipos de pasta|salsas|ingredientes de pizza|ingredientes de una ensalada|tapas|batidos y zumos|pescados y mariscos|especias|flores|árboles|razas de perro|insectos y otros bichos|animales marinos|animales nocturnos|aves|animales que ponen huevos|prendas de invierno|tipos de zapato|muebles|electrodomésticos|cosas para limpiar|cosas que hay en un botiquín|partes de la cara o la cabeza|asignaturas del colegio|cosas que hay en un estuche|idiomas|monedas del mundo, de ahora o de antes|cosas del espacio|fenómenos del tiempo|islas|playas o pueblos de costa|supermercados y tiendas|marcas de ropa|marcas de comida o bebida|aplicaciones del móvil|cosas que se hacen con el móvil|juegos de cartas o de mesa|juegos del recreo|juguetes|disfraces|cosas de una fiesta de cumpleaños|cosas que se hacen en Nochevieja|supersticiones|palabras en inglés que usamos cada día|apodos cariñosos|nombres típicos de perro|sonidos que hacen los animales|oficios que ya casi no existen|cosas que lleva un mago|cosas que lleva un pirata|cosas que asustan a un gato|cosas que se hacen en un ascensor|cosas que no se prestan|regalos malos|cosas verdes|cosas amarillas|cosas blancas|cosas que flotan|cosas que brillan|cosas que se abren|cosas que se doblan|cosas que se beben calientes|cosas que se hacen con huevo|cosas que se hacen con patata|cosas que llevan chocolate|sabores de helado|bocadillos|cosas que se untan en el pan|bebidas sin alcohol|cosas que se comen en el cine|cosas que se compran en una panadería|cosas que se compran en una farmacia|cosas que se compran en un mercadillo|cosas que cruzan una carretera|cosas que se guardan en un bolsillo|cosas que se guardan en la guantera del coche|cosas que hay debajo de un sofá|cosas que hay en un baño|cosas que se hacen con los ojos cerrados|cosas que tienen botones|cosas que tienen agujeros|cosas que tienen tapa|cosas que tienen cuerda|cosas que tienen pantalla|cosas que se inflan|cosas que se pelan|cosas más pequeñas que una moneda|cosas más grandes que un autobús|cosas que pesan mucho|cosas que se derriten|cosas que se hacen en un atasco|cosas que sacan de quicio|cosas que dan vergüenza ajena|cosas que dan pereza|cosas que se dicen en una boda|cosas que dice todo el mundo en un ascensor|cosas que dice un camarero|cosas que se le gritan a un árbitro, sin insultar|cosas que dice un profesor|cosas que dice un taxista|frases de película|famosos que llevan bigote o barba|famosos calvos|famosos que cocinan|presentadores y presentadoras de la tele|actores y actrices de España|actores y actrices de Hollywood|deportistas que no juegan al fútbol|personajes históricos|escritores y escritoras|inventos importantes|personajes de «Los Simpson»|personajes de Harry Potter|personajes de Star Wars|personajes de videojuegos|princesas y príncipes de cuento o de Disney|películas de animación|películas de amor|películas españolas|series españolas|canciones de los Beatles, Queen o ABBA|canciones que se cantan a gritos|canciones con un nombre de persona|canciones infantiles|villancicos|grupos españoles|ciudades de Italia|ciudades de Francia, Alemania o Inglaterra|ciudades de Estados Unidos|ciudades con playa|ciudades de Andalucía|pueblos de España|equipos de baloncesto|marcas de tecnología|marcas de helados o chuches|marcas de galletas o chocolatinas|marcas deportivas|medios de transporte|partes de un coche|partes de una bici|partes de una casa|partes del cuerpo que van por pares|cosas que se llevan de acampada|cosas que se llevan en una maleta|cosas que se llevan a una boda|cosas que se hacen un domingo|cosas que se hacen en vacaciones|cosas que se aprenden de mayor|cosas que se hacen mejor en familia|cosas que se celebran|cosas que se firman|cosas que caducan|cosas que se reciclan|cosas que se coleccionan|cosas que se dicen al celebrar algo|formas de decir «sueño» o «cansancio»|formas de saludar|formas de despedirse|formas de decir que algo mola|exclamaciones de abuela'),
 excusa:L('no ir al gimnasio|no ir al cole o al trabajo|no ir a una boda|no coger el teléfono|no contestar un mensaje|no hacer la cama|no recoger la mesa|no cantar en público|no bailar|no cocinar hoy|no devolver un libro|no ordenar el cuarto|irte pronto de una fiesta|llegar tarde|repetir postre|comprar algo que no necesitas|colarte en la fila|no probar un plato|no ayudar en una mudanza|no ir a la reunión de vecinos|dormir la siesta|quedarte con el último trozo|no haber hecho los deberes|cancelar un plan a última hora|no prestar el coche|comer pizza dos días seguidos').map(s=>'excusas para '+s),
 llevar:L('una isla desierta|una acampada|la Luna|un festival de música|un viaje en coche de diez horas|una casa encantada|la nieve|un pícnic en el campo|un viaje en barco|un submarino|un safari|una cena en casa de los abuelos|un examen|un partido de fútbol|el Camino de Santiago|un crucero|un karaoke|un viaje al pasado|una barbacoa').map(s=>('cosas que te llevarías a '+s).replace(' a el ',' al ')),
 nunca:L('en una visita al médico|en una función del colegio|a tu profe|a tu abuela|a un mago en plena actuación|en un avión|en el dentista|en una boda|en un ascensor lleno|en clase|en el cine|en un examen|en una biblioteca|en un hospital|a un bebé|a alguien que acaba de cortarse el pelo|en un discurso|en el grupo de WhatsApp de la familia|a quien cocina|en una partida de parchís').map(s=>'cosas que no se deben decir '+s),
@@ -265,10 +254,10 @@ letra:Object.entries({'animales':'ABCEGHLMPST','comidas o bebidas':'ABCEFGHLMNPR
 },
 /* ---- ¿Quién de nosotros? ---- */
 quien:{
-solas:L('duraría menos de un día en una isla desierta|saldría corriendo antes en una película de zombis|tiene más pinta de ser agente secreto en sus ratos libres|saldría en las noticias por algo absurdo|sería un desastre como espía|se perdería incluso con el GPS puesto|habla con los animales como si le entendieran|se forraría con un invento ridículo|se comería un yogur caducado sin enterarse|canta a grito pelado en el coche|montaría un drama por el último trozo de tortilla|se apuntaría a un reality sin pensárselo|tiene el móvil lleno de fotos inútiles|acabaría en un ovni y los extraterrestres le devolverían al día siguiente|se dormiría en mitad de su propia fiesta|ganaría un concurso de cultura general|sobreviviría más tiempo sin internet|gobernaría mejor el país|escribiría un libro sobre esta familia|se teñiría el pelo de verde|se gastaría un premio enorme en tonterías|adoptaría diez gatos|sería una estrella del rock|acabaría viviendo en otro país|guardaría mejor un secreto de Estado|se haría viral por una caída|haría trampas al parchís|sabría arreglar un grifo|cocinaría para cien personas sin despeinarse|se apuntaría a una maratón y no iría|tendría un club de fans|resolvería antes un crimen|daría la vuelta al mundo en patinete|haría de malo en una película|discutiría con una máquina de refrescos|responde los mensajes tres semanas después|duraría más en un reality de supervivencia|daría las mejores clases|perdería los nervios con un puzle|llevaría paraguas en agosto|se compraría un barco sin saber navegar|convencería a cualquiera de cualquier cosa|se presentaría en chándal a una gala|lee las instrucciones hasta el final|manda audios de diez minutos|seguirá haciendo bromas con cien años|se duerme con la tele puesta|llora con los anuncios|haría el mejor discurso de boda|se apuntaría a un viaje a Marte|tiene la casa llena de plantas muertas|sabría qué hacer en un apagón mundial|dice «cinco minutos» y tarda una hora|dice «solo un trocito» y se acaba la tarta|se ríe antes de terminar su propio chiste|se sabe todas las canciones de los noventa|hace listas de las listas que tiene que hacer|contesta «jajaja» sin haberse reído|lleva de todo en el bolso o en la mochila|empieza propósitos los lunes y los acaba los martes|saluda a alguien y luego pregunta quién era|dice que no tiene hambre y se come lo de los demás|resolvería mejor un robo de película|sería mejor compañía en un ascensor averiado|llegaría antes al final de un laberinto|volvería de vacaciones con un perro|se creería una noticia falsa|se inventaría la mejor excusa|ganaría un concurso de comer croquetas|se colaría en el camerino de un famoso|aprendería antes a hablar chino|haría reír a un guardia del Palacio de Buckingham|viviría en un hotel si pudiera|sería capaz de vender hielo en el Polo Norte|le pondría nombre a su aspiradora|se emocionaría en una boda de desconocidos|tiene más historias que nadie se cree|se pondría a recoger en una fiesta ajena|pediría la cuenta con el gesto de escribir en el aire|se llevaría los botecitos de champú del hotel|se sentaría siempre en el mismo sitio|devolvería una cartera llena de dinero|tendría una habitación secreta en casa|haría amistad con el vecino más raro|se aprendería el guion entero de una película|acabaría de extra en una serie|se quedaría hablando con un comercial por no colgar|haría cola sin saber para qué es|abriría los regalos antes de tiempo|se pasaría de parada por ir a su bola|llevaría la contraria hasta a un semáforo'),
+solas:L('duraría menos de un día en una isla desierta|saldría corriendo antes en una película de zombis|tiene más pinta de ser agente secreto en sus ratos libres|saldría en las noticias por algo absurdo|sería un desastre como espía|se perdería incluso con el GPS puesto|habla con los animales como si le entendieran|se comería un yogur caducado sin enterarse|canta a grito pelado en el coche|montaría un drama por el último trozo de tortilla|se apuntaría a un reality sin pensárselo|tiene el móvil lleno de fotos inútiles|acabaría en un ovni y los extraterrestres le devolverían al día siguiente|se dormiría en mitad de su propia fiesta|ganaría un concurso de cultura general|sobreviviría más tiempo sin internet|escribiría un libro sobre esta familia|se teñiría el pelo de verde|adoptaría diez gatos|sería una estrella del rock|acabaría viviendo en otro país|guardaría mejor un secreto de Estado|se haría viral por una caída|haría trampas al parchís|sabría arreglar un grifo|cocinaría para cien personas sin despeinarse|se apuntaría a una maratón y no iría|tendría un club de fans|resolvería antes un crimen|daría la vuelta al mundo en patinete|haría de malo en una película|discutiría con una máquina de refrescos|responde los mensajes tres semanas después|duraría más en un reality de supervivencia|daría las mejores clases|perdería los nervios con un puzle|llevaría paraguas en agosto|se compraría un barco sin saber navegar|convencería a cualquiera de cualquier cosa|se presentaría en chándal a una gala|lee las instrucciones hasta el final|manda audios de diez minutos|seguirá haciendo bromas con cien años|se duerme con la tele puesta|llora con los anuncios|haría el mejor discurso de boda|se apuntaría a un viaje a Marte|tiene la casa llena de plantas muertas|sabría qué hacer en un apagón mundial|dice «cinco minutos» y tarda una hora|dice «solo un trocito» y se acaba la tarta|se ríe antes de terminar su propio chiste|se sabe todas las canciones de los noventa|hace listas de las listas que tiene que hacer|contesta «jajaja» sin haberse reído|lleva de todo en el bolso o en la mochila|empieza propósitos los lunes y los acaba los martes|saluda a alguien y luego pregunta quién era|dice que no tiene hambre y se come lo de los demás|resolvería mejor un robo de película|sería mejor compañía en un ascensor averiado|llegaría antes al final de un laberinto|volvería de vacaciones con un perro|se creería una noticia falsa|se inventaría la mejor excusa|ganaría un concurso de comer croquetas|se colaría en el camerino de un famoso|aprendería antes a hablar chino|haría reír a un guardia del Palacio de Buckingham|viviría en un hotel si pudiera|sería capaz de vender hielo en el Polo Norte|le pondría nombre a su aspiradora|se emocionaría en una boda de desconocidos|tiene más historias que nadie se cree|se pondría a recoger en una fiesta ajena|pediría la cuenta con el gesto de escribir en el aire|se llevaría los botecitos de champú del hotel|se sentaría siempre en el mismo sitio|tendría una habitación secreta en casa|haría amistad con el vecino más raro|se aprendería el guion entero de una película|acabaría de extra en una serie|se quedaría hablando con un comercial por no colgar|haría cola sin saber para qué es|abriría los regalos antes de tiempo|se pasaría de parada por ir a su bola|llevaría la contraria hasta a un semáforo'),
 /* «A quién…» con encargos y situaciones */
 llamar:L('esconder un tesoro|montar un mueble sin instrucciones|organizar un viaje para veinte|elegir un regalo|salir de un atasco|colarte en una fiesta|encontrar algo perdido en casa|cuidar a tu perro|preparar una merienda sorpresa|hacer una foto en la que salgáis todos bien|dar una sorpresa|regatear en un mercadillo|elegir el postre|sacar una araña de casa|cambiar una rueda|aprender a bailar|hacer reír a un bebé|animar una fiesta aburrida|escribir un discurso|decorar una casa|ganar un trivial|abrir un bote imposible|ir de compras|entender unas instrucciones en chino|recuperar una contraseña|encontrar aparcamiento|ponerle nombre a un bebé|elegir un disfraz|hacer una mudanza|preparar una barbacoa|inventar una excusa|hacer los deberes de mates|adivinar el final de una película|sobrevivir en el bosque').map(s=>`¿A quién llamarías para ${s}?`),
-cargo:L('las llaves de tu casa|tu móvil sin bloquear|tu hucha|tu planta favorita|tu perro|tu bici nueva|una paella para diez|la música de una boda|el dinero del viaje|la barbacoa|un bebé durante una hora|un secreto jugoso|tus redes sociales un día entero|la maleta con los pasaportes|el mando de la tele|el mapa del tesoro|un barco|una central nuclear|un museo por la noche|un país pequeño|una tarta de tres pisos|la organización de tu cumpleaños|el micrófono en un karaoke|una cabra|una excursión de treinta niños|la reserva del restaurante|el grupo de WhatsApp|un helicóptero|la última croqueta|tu diario'),
+cargo:L('las llaves de tu casa|tu móvil sin bloquear|tu planta favorita|tu perro|tu bici nueva|una paella para diez|la música de una boda|la barbacoa|un bebé durante una hora|un secreto jugoso|tus redes sociales un día entero|la maleta con los pasaportes|el mando de la tele|el mapa del tesoro|un barco|una central nuclear|un museo por la noche|un país pequeño|una tarta de tres pisos|la organización de tu cumpleaños|el micrófono en un karaoke|una cabra|una excursión de treinta niños|la reserva del restaurante|el grupo de WhatsApp|un helicóptero|la última croqueta|tu diario'),
 aguanta:L('sin hablar|sin mirar el móvil|sin reírse|sin quejarse|sin comer dulce|sin dormir|sin merendar|sin contar un secreto|sin discutir|en una sala de espera|bailando sin parar|en una habitación a oscuras|escuchando la misma canción|sin mirarse en un espejo|sin gastar dinero|sin decir una palabrota|a la pata coja|en una montaña rusa|en una casa encantada|en un atasco sin protestar|sin ducharse en un campamento|en un monasterio|sin preguntar «¿cuánto queda?»|viendo una ópera|haciendo el pino|sin contar un chiste malo|cuidando a trillizos|viviendo en una caravana|sin decir «yo ya lo sabía»|comiendo solo lechuga'),
 /* papeles de película, negocios y viajes en grupo */
 peli:L('de terror|del Oeste|de piratas|de espías|de zombis|de superhéroes|de dibujos animados|de ciencia ficción|de artes marciales|navideña de sobremesa|de la Edad Media|de romanos|de detectives|de catástrofes|de aventuras en la selva'),
@@ -312,13 +301,13 @@ elige:[
  ['¿Qué regalo preferiría @:',L('unos calcetines de renos|un juego de mesa|un libro|un pijama calentito|un viaje sorpresa|un juguete teledirigido|una bici|unas zapatillas|una caja de bombones|unas entradas para el circo|un jersey tejido por la abuela|un telescopio|un puzle gigante|una colonia|un cachorro|una consola|un micrófono de karaoke|una manta con mangas|un kit de magia|unos patines')],
  ['¿Quién le gustaría ser a @ en un belén:',L('el ángel|la estrella|el burro|el buey|el pastor que se duerme|la lavandera|el herrero|la oveja que se escapa|el camello|el panadero|el pescador del río|el posadero|la gallina|un pato del estanque')]],
 fav:L('el dulce navideño favorito|el villancico favorito|la película navideña favorita|el momento favorito de la Nochebuena|el adorno favorito del árbol|la figura favorita del belén|el turrón favorito|el rey mago favorito|el plato favorito de la cena de Nochebuena|el día favorito de las vacaciones de Navidad|el juguete favorito de su vida|el sitio favorito para ver las luces').map(s=>`¿Cuál es ${s} de @?`),
-si:L('se atraganta con la tercera uva|le toca el Gordo|le toca el haba del roscón|le toca la figurita del roscón|le regalan un jersey horrible|le regalan dos veces lo mismo|se come el último polvorón y le pillan|se apaga la luz en plena cena de Nochebuena|le piden que cante un villancico en solitario|un cuñado le lleva la contraria|la abuela le sirve el tercer plato|se queda sin sitio en la mesa|el perro se come el turrón|se cae el árbol de Navidad|se pierde el niño Jesús del belén|encuentra un reno en el garaje|le toca sentarse en la mesa de los niños|nieva muchísimo y nadie puede volver a casa|le cae un caramelo de la cabalgata en la cabeza|se queda sin pilas el juguete nuevo|le nombran paje real por un día|le toca aprender a montar en reno|se quema el asado media hora antes de cenar|un pariente cuenta la misma historia por décima vez|le toca bailar con la tía abuela|sale con los ojos cerrados en la foto familiar|hay empate jugando al parchís|se le olvida un regalo del amigo invisible|se queda dormido alguien en su hombro|descubre un polvorón de hace dos años').map(s=>`¿Qué hace @ si ${s}?`),
+si:L('se atraganta con la tercera uva|le toca el haba del roscón|le toca la figurita del roscón|le regalan un jersey horrible|le regalan dos veces lo mismo|se come el último polvorón y le pillan|se apaga la luz en plena cena de Nochebuena|le piden que cante un villancico en solitario|un cuñado le lleva la contraria|la abuela le sirve el tercer plato|se queda sin sitio en la mesa|el perro se come el turrón|se cae el árbol de Navidad|se pierde el niño Jesús del belén|encuentra un reno en el garaje|le toca sentarse en la mesa de los niños|nieva muchísimo y nadie puede volver a casa|le cae un caramelo de la cabalgata en la cabeza|se queda sin pilas el juguete nuevo|le nombran paje real por un día|le toca aprender a montar en reno|se quema el asado media hora antes de cenar|un pariente cuenta la misma historia por décima vez|le toca bailar con la tía abuela|sale con los ojos cerrados en la foto familiar|hay empate jugando al parchís|se le olvida un regalo del amigo invisible|se queda dormido alguien en su hombro|descubre un polvorón de hace dos años').map(s=>`¿Qué hace @ si ${s}?`),
 nota:[...L('le gustan los polvorones|le gustan los villancicos|le gusta el roscón|le gustan los langostinos|le gusta el turrón duro|le gusta adornar el árbol|le gustan las sobremesas largas|le gusta hacerse fotos en familia|le gustan los jerséis navideños|le gusta la nieve|le gusta la cabalgata|le gustan las uvas|le importa ganar al parchís en familia|le emociona volver a casa por Navidad|le cuesta parar de comer turrón|le cuesta esperar para abrir un regalo').map(s=>`Del 0 al 10, ¿cuánto ${s} a @?`),
  ...L('cantando villancicos|haciendo figuritas de mazapán|pelando langostinos|montando el belén|comiendo las uvas a tiempo|haciendo de cuñado que todo lo sabe|jugando al parchís|repartiendo el postre a partes iguales|adivinando qué hay dentro de un paquete|poniendo cara de sorpresa').map(s=>`Del 0 al 10, ¿qué nota se pone @ ${s}?`)],
 cuanto:L('¿Cuántos polvorones se comería @ de una sentada?|¿Cuántas uvas le quedan en la boca a @ cuando suena la última campanada?|¿Cuántos villancicos se sabe enteros @?|¿Cuántos minutos aguanta @ sin abrir un regalo?|¿Cuántos trozos de roscón se come @ el día de Reyes?|¿Cuántos langostinos se come @ en Nochebuena?|¿A qué hora se despierta @ la mañana de Reyes?|¿Cuántas horas de sobremesa aguanta @?|¿Cuántos caramelos coge @ en una cabalgata?|¿Cuántos jerséis navideños tiene @?'),
-cual:L('¿Qué villancico cantaría @ mejor?|¿Qué pediría @ en la carta a los Reyes?|¿Qué dulce de Navidad no soporta @?|¿Qué deseo pide @ con las uvas?|¿Cuál ha sido el mejor regalo que ha recibido @?|¿Qué propósito de Año Nuevo no cumplirá @?|¿Qué hace siempre @ en Nochebuena?|¿De qué habla @ en la sobremesa hasta aburrir?|¿Qué plato repetiría @ en la cena de Nochebuena?|¿Qué le pondría @ al roscón por dentro?|¿Qué frase de cuñado se le escapa a @?|¿De qué tema sabe @ más que nadie, o eso dice?|¿Qué haría @ con el premio Gordo?|¿Qué figurita rara pondría @ en el belén?|¿Qué juego de mesa saca @ siempre en Navidad?|¿Qué dice @ cuando le regalan algo que no le gusta?|¿Junto a quién se sentaría @ en Nochebuena?|¿Qué le dejaría @ a los camellos para cenar?|¿Qué tarea elige @ para ayudar en la cena?|¿De qué se disfrazaría @ en una función de Navidad?|¿Qué sabor de turrón se inventaría @?|¿Qué dibujo llevaría el jersey navideño de @?|¿Qué canción pondría @ después de las campanadas?|¿Qué consejo da @ aunque nadie se lo pida?|¿Qué recuerdo de Navidad le hace más gracia a @?|¿Qué es lo que más echa de menos @ cuando se acaban las vacaciones?|¿Qué juguete antiguo volvería a pedir @?|¿Qué nombre le pondría @ a un reno?'),
+cual:L('¿Qué villancico cantaría @ mejor?|¿Qué pediría @ en la carta a los Reyes?|¿Qué dulce de Navidad no soporta @?|¿Qué deseo pide @ con las uvas?|¿Cuál ha sido el mejor regalo que ha recibido @?|¿Qué propósito de Año Nuevo no cumplirá @?|¿Qué hace siempre @ en Nochebuena?|¿De qué habla @ en la sobremesa hasta aburrir?|¿Qué plato repetiría @ en la cena de Nochebuena?|¿Qué le pondría @ al roscón por dentro?|¿Qué frase de cuñado se le escapa a @?|¿De qué tema sabe @ más que nadie, o eso dice?|¿Qué figurita rara pondría @ en el belén?|¿Qué juego de mesa saca @ siempre en Navidad?|¿Qué dice @ cuando le regalan algo que no le gusta?|¿Junto a quién se sentaría @ en Nochebuena?|¿Qué le dejaría @ a los camellos para cenar?|¿Qué tarea elige @ para ayudar en la cena?|¿De qué se disfrazaría @ en una función de Navidad?|¿Qué sabor de turrón se inventaría @?|¿Qué dibujo llevaría el jersey navideño de @?|¿Qué canción pondría @ después de las campanadas?|¿Qué consejo da @ aunque nadie se lo pida?|¿Qué recuerdo de Navidad le hace más gracia a @?|¿Qué es lo que más echa de menos @ cuando se acaban las vacaciones?|¿Qué juguete antiguo volvería a pedir @?|¿Qué nombre le pondría @ a un reno?'),
 /* reto: listas de las que salen cinco sin sudar */
-reto:L('dulces de Navidad|villancicos|palabras de un villancico|cosas que hay en un belén|figuras y animales de un belén|adornos del árbol de Navidad|cosas que se hacen en Nochebuena|cosas que se hacen en Nochevieja|cosas que se hacen el día de Reyes|cosas que se ven en una cabalgata|platos típicos de Navidad|sabores de turrón|cosas que se piden en la carta a los Reyes|juguetes que caben en un calcetín|juguetes que necesitan pilas|juguetes de cuando los abuelos eran pequeños|regalos que huelen bien|regalos para una abuela|regalos para un cuñado|regalos que no gustan a nadie|cosas imposibles de envolver|películas de Navidad|frases de cuñado sabelotodo|temas de los que un cuñado siempre sabe más que tú|cosas que dice una abuela para que comas más|cosas que dicen los mayores a los niños en Navidad|cosas que dicen los niños en un viaje largo|cosas que se dicen al abrir un regalo|cosas que se dicen justo después de las uvas|propósitos de Año Nuevo|deseos para el año que viene|juegos para la sobremesa|cosas que pasan en una sobremesa larga|cosas que acaban debajo de la mesa en Nochebuena|cosas que se manchan en una cena familiar|cosas que hay encima de la mesa en Nochebuena|cosas que hay en un cotillón de Nochevieja|instrumentos para tocar villancicos|cosas que brillan en Navidad|cosas que hay en una calle en Navidad|cosas que se hacen con nieve|cosas que lleva un muñeco de nieve|ropa para salir a la nieve|cosas que llevaría un trineo|cosas que se comen con chocolate caliente|frutas y frutos secos de Navidad|parientes: tío, prima y todos los demás|nombres de abuelas y abuelos de antes|motivos para discutir jugando al parchís|cosas que se llevan en el coche para volver a casa por Navidad|sitios donde esconder el último polvorón|cosas que caben en una caja de zapatos|cosas que hacen los primos cuando se juntan|cosas que se oyen en una casa llena de gente|cosas rojas de Navidad|cosas verdes de Navidad|cosas blancas de Navidad|dibujos para un jersey navideño|cosas que harías con el premio Gordo|cosas que haría un camello en tu salón|cosas redondas de Navidad|razones para repetir roscón'),
+reto:L('dulces de Navidad|villancicos|palabras de un villancico|cosas que hay en un belén|figuras y animales de un belén|adornos del árbol de Navidad|cosas que se hacen en Nochebuena|cosas que se hacen en Nochevieja|cosas que se hacen el día de Reyes|cosas que se ven en una cabalgata|platos típicos de Navidad|sabores de turrón|cosas que se piden en la carta a los Reyes|juguetes que caben en un calcetín|juguetes que necesitan pilas|juguetes de cuando los abuelos eran pequeños|regalos que huelen bien|regalos para una abuela|regalos para un cuñado|regalos que no gustan a nadie|cosas imposibles de envolver|películas de Navidad|frases de cuñado sabelotodo|temas de los que un cuñado siempre sabe más que tú|cosas que dice una abuela para que comas más|cosas que dicen los mayores a los niños en Navidad|cosas que dicen los niños en un viaje largo|cosas que se dicen al abrir un regalo|cosas que se dicen justo después de las uvas|propósitos de Año Nuevo|deseos para el año que viene|juegos para la sobremesa|cosas que pasan en una sobremesa larga|cosas que acaban debajo de la mesa en Nochebuena|cosas que se manchan en una cena familiar|cosas que hay encima de la mesa en Nochebuena|cosas que hay en un cotillón de Nochevieja|instrumentos para tocar villancicos|cosas que brillan en Navidad|cosas que hay en una calle en Navidad|cosas que se hacen con nieve|cosas que lleva un muñeco de nieve|ropa para salir a la nieve|cosas que llevaría un trineo|cosas que se comen con chocolate caliente|frutas y frutos secos de Navidad|parientes: tío, prima y todos los demás|nombres de abuelas y abuelos de antes|motivos para discutir jugando al parchís|cosas que se llevan en el coche para volver a casa por Navidad|sitios donde esconder el último polvorón|cosas que caben en una caja de zapatos|cosas que hacen los primos cuando se juntan|cosas que se oyen en una casa llena de gente|cosas rojas de Navidad|cosas verdes de Navidad|cosas blancas de Navidad|dibujos para un jersey navideño|cosas que haría un camello en tu salón|cosas redondas de Navidad|razones para repetir roscón'),
 excusa:L('no cantar un villancico|no fregar después de cenar|comerte el último polvorón|no ponerte el jersey que te han regalado|levantarte de la mesa antes del postre|no jugar otra partida de parchís|no dar la razón a un cuñado|repetir roscón|no salir en la foto familiar|no comerte las uvas a tiempo|no sentarte en la mesa de los niños|quedarte con la figurita del roscón|no bailar con la tía abuela|dejar el árbol puesto hasta febrero').map(s=>'excusas para '+s),
 lugar:L('una cena de Nochebuena|una cabalgata|un belén|una fiesta de Nochevieja|una juguetería en Navidad|un mercadillo navideño|una cocina el día de Navidad|la carroza de un rey mago|el taller de los juguetes de Laponia|la casa de los abuelos|el salón la mañana de Reyes|un coche camino del pueblo').map(s=>'cosas que hay en '+s),
 letra:['ABCGLMNPRST','cosas de Navidad','ABCGLMPST','regalos','ABCHLMPST','cosas para una cena de Nochebuena'],
@@ -337,10 +326,8 @@ sitio:L('en un belén|en la cabalgata|en la cena de Nochebuena|en un trineo|en u
 cerca:F(`
 ¿Cuántas uvas se comen en Nochevieja?|12
 ¿Cuántas noches pasan desde Nochebuena hasta la noche de Reyes?|12|Del 24 de diciembre al 5 de enero
-¿Cuántos Reyes Magos hay?|3
 ¿Cuántos domingos tiene el Adviento?|4
 ¿Cuántas puntas tiene casi siempre un copo de nieve?|6
-¿Cuántos días tiene diciembre?|31
 ¿Qué día de enero se celebran los Reyes?|6
 ¿Cuántos segundos pasan entre una campanada y la siguiente en la Puerta del Sol?|3|~
 ¿Cuántas bolas hay en el bombo grande de la Lotería de Navidad?|100000|Del 00000 al 99999
@@ -348,10 +335,6 @@ cerca:F(`
 ¿Cuántas bolas de la pedrea hay en la Lotería de Navidad?|1794
 ¿Cuántos gramos pesa una bola de la Lotería de Navidad?|3
 ¿Cuántos milímetros mide una bola de la Lotería de Navidad?|18
-¿Cuántos euros cuesta un décimo de la Lotería de Navidad?|20
-¿Cuántos euros le tocan a un décimo del Gordo de Navidad, antes de impuestos?|400000
-¿Cuántos euros le tocan a un décimo del segundo premio de la Lotería de Navidad, antes de impuestos?|125000
-¿Cuántos euros le tocan a un décimo del tercer premio de la Lotería de Navidad, antes de impuestos?|50000
 ¿Cuántos décimos tiene un billete de la Lotería de Navidad?|10
 ¿Qué número fue el Gordo de Navidad de 2026?|11076
 ¿En qué año cantaron por primera vez los niños de San Ildefonso en un sorteo de lotería?|1771
@@ -416,7 +399,6 @@ BANK.facil=F(`
 ¿Cuántos puntos tiene la ficha más alta del dominó, el seis doble?|12
 ¿Cuántas cartas tiene una baraja francesa, sin comodines?|52
 ¿Cuántas monedas distintas de euro y céntimos hay?|8
-¿Cuántos céntimos hay en diez euros?|1000
 ¿Cuántas comunidades autónomas tiene España?|17
 ¿Cuántas patas suman tres perros y dos gallinas?|16
 ¿Cuántos lados tiene una señal de stop?|8
@@ -434,4 +416,468 @@ BANK.facil=F(`
 ¿Cuántas estrellas tiene la bandera de Estados Unidos?|50
 ¿Cuántas horas de diferencia hay entre la Península y Canarias?|1
 `).map(x=>{const[q,a,n]=x.split('|');return{q,a:+a,...(n?{n:n.replace('~','Aproximado')}:{})}});
+/* ---- Banco escrito a mano, el que sale primero. Lo de arriba queda de reserva para cuando se acabe ----
+   Cada tema va en su apartado, para que no salgan dos del mismo seguidos.
+   quien: pregunta | lo que le toca hacer a quien salga (se lee en la tele con el resultado, no da turrones) */
+const TEMAS=(s,f)=>{const o={};let t='';F(s).forEach(l=>{if(l[0]==='#')o[t=l.slice(1)]=[];else o[t].push(f(l.split('|')))});return o};
+BANK.nuevo={
+/* cerca: nivel (1 fácil, 3 difícil) | pregunta | cifra | nota. Cada cifra está comprobada en una fuente */
+cerca:TEMAS(`
+#animales
+1|¿Cuántos corazones tiene un pulpo?|3|Y ocho brazos para dar abrazos
+1|¿Cada cuántos días baja del árbol un perezoso de tres dedos para ir al baño?|7|Aproximado: una vez a la semana. No tiene prisa
+1|¿Cuántos ojos tiene una abeja?|5|Dos grandes a los lados y tres pequeños arriba
+1|¿Cuántas horas al día puede dormir un koala?|20|Como máximo, más o menos
+1|¿Cuántos brazos tiene un calamar, sin contar los dos tentáculos largos?|8
+2|¿Cuántas vértebras tiene el cuello de una jirafa?|7|Las mismas que el tuyo, pero bastante más largas
+2|¿Cuántos centímetros mide la lengua de una jirafa?|45|Aproximado. Y es de color negro
+2|¿Cuántos kilómetros por hora alcanza un avestruz a la carrera?|70|Aproximado. Nadie corre más con dos patas
+2|¿Cuántos meses dura el embarazo de una elefanta africana?|22|Aproximado
+2|¿Cuántos años esperó el perro Hachiko a su dueño en la estación?|9|Más de nueve, en Tokio. Hoy tiene una estatua
+2|¿Cuántos años vivió Creme Puff, la gata más vieja del mundo?|38|Y tres días
+3|¿Cuántas patas tiene el milpiés con más patas que se ha encontrado?|1306|Vive bajo tierra, en Australia
+3|¿Cuántos meses vivió Mike, un pollo de Estados Unidos, después de quedarse sin cabeza?|18|Le daban de comer con un cuentagotas
+3|¿Cuántos kilos pesaba el corazón de una ballena azul que llegó a la costa?|180|Es el más grande que se conoce
+3|¿Cuántos huevos puede poner una abeja reina en un solo día de primavera?|1500|Aproximado
+#el cuerpo
+1|¿Cuántos dientes de leche tiene un niño cuando le han salido todos?|20
+1|¿Cuántos dientes tiene una persona adulta, con las muelas del juicio?|32
+1|¿Cuántos centímetros mide la lengua de una persona, contando lo que no se ve?|10|Aproximado. Podéis comprobarlo, pero sin regla
+2|¿Cuántos huesos hay en una mano?|27
+2|¿Cuántos huesos tiene el cuerpo de una persona adulta?|206|Al nacer son unos 270: luego muchos se unen
+2|¿Cuántos centímetros medía Robert Wadlow, la persona más alta de la historia?|272
+2|¿Cuántos años vivió Jeanne Calment, la persona más longeva de la historia?|122
+3|¿Cuántos años le duró el hipo a Charles Osborne, el hombre del récord?|68|Se le quitó en 1990
+3|¿Cuántas horas seguidas aguantó despierto Randy Gardner, un estudiante, en su récord?|264|Once días. No lo probéis en casa
+3|¿Cuántos centímetros medía la melena más larga del mundo, la de Xie Qiuping?|563|5,627 metros. Empezó a dejársela larga en 1973, con 13 años
+#la mesa
+1|¿Cuántas uvas hacen falta para que tomen las campanadas 16 personas?|192|12 por cabeza, sin contar las que se caen
+1|Si cenan 14 personas y cada una usa tres platos, ¿cuántos platos hay que fregar?|42|Buen momento para mirar a quien se escaquea
+2|Si diez personas brindan todas con todas, ¿cuántos choques de copas hay?|45
+3|Si ocho personas se dan dos besos, todas con todas, ¿cuántos besos suenan?|56|Hay 28 parejas, a dos besos cada una
+2|¿En qué año nació el Chupa Chups?|1958|Es un invento español. El logo lo diseñó Dalí
+3|¿En qué año salió a la venta la Nutella?|1964
+3|¿En qué año abrió Botín, el restaurante de Madrid que tiene el récord del más antiguo del mundo?|1725
+2|¿En qué año abrió el primer McDonald's de España, en la Gran Vía de Madrid?|1981
+#juegos y palabras
+1|¿Cuántos puntos suman todas las caras de un dado?|21|Las caras opuestas siempre suman 7
+1|¿Cuántos cuadraditos de colores se ven en un cubo de Rubik?|54|Nueve por cada una de las seis caras
+1|¿Cuántas letras tiene la palabra «esternocleidomastoideo»?|22|Es un músculo del cuello
+1|¿Cuántas letras tiene la palabra «supercalifragilisticoespialidoso»?|32
+1|¿Cuántas casillas tiene el juego de la oca?|63
+2|¿Cuántas casillas tiene el tablero del Monopoly?|40
+2|¿Cuántas casillas numeradas tiene el parchís de toda la vida?|68
+2|¿Cuántas teclas tiene un piano?|88|52 blancas y 36 negras
+3|¿Cuántos puntos suman todas las fichas de un dominó?|168
+3|¿De cuántos millones de maneras se pueden encajar seis piezas iguales de Lego, de ocho botones?|915|915.103.765, para ser exactos
+3|¿Cuántas letras tiene el pueblo con el nombre más largo de Europa, en Gales?|58|Es Llanfairpwllgwyngyll… y sigue
+3|¿Cuántos movimientos bastan para resolver cualquier cubo de Rubik, si lo haces perfecto?|20
+#deporte
+1|¿Cuántos jugadores tiene un equipo de quidditch, el deporte de Harry Potter?|7
+1|¿Cuántos años tenía Lamine Yamal cuando debutó con el primer equipo del Barça?|15
+1|¿A cuántos centímetros del suelo está el aro de baloncesto?|305|Diez pies justos
+2|¿En qué minuto marcó Iniesta el gol que ganó el Mundial de 2010?|116|En la prórroga, contra Países Bajos
+2|¿Cuántos goles le metió España a Malta en el famoso partido de 1983?|12|Fue un 12 a 1
+2|¿Cuántas veces ganó Rafa Nadal el Roland Garros?|14
+2|¿Cuántos años tenía Nadia Comaneci cuando le dieron el primer 10 de la gimnasia olímpica?|14|El marcador no sabía poner un 10 y puso 1,00
+2|¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245|Más alto que una puerta
+2|¿Cuántos Tours de Francia seguidos ganó Miguel Induráin?|5
+2|¿Cuántos puntos metió Wilt Chamberlain en un solo partido de la NBA?|100
+3|¿Cuántos goles hubo en el partido de fútbol con más goles de la historia, en Madagascar?|149|Se los metieron en propia puerta, como protesta
+3|¿Cuántas horas duró el partido de tenis más largo de la historia?|11|11 horas y 5 minutos, repartidos en tres días
+3|¿Cuántos años tardó Shizo Kanakuri en acabar la maratón que empezó en 1912?|54|Paró, se volvió a casa y le invitaron a terminarla en 1967
+3|¿Cuántos goles marcó Messi en 2012, el año de su récord?|91
+#España
+1|¿Cuántas islas habitadas tiene Canarias?|8|La octava es La Graciosa
+1|¿Cuántas provincias tiene España?|50
+2|¿Cuántos metros se corren en un encierro de San Fermín?|875
+2|¿Cuántos metros mide el Teide?|3715
+2|¿Cuántas pesetas eran un euro?|166.386
+2|¿Cuántos episodios tiene «Verano azul»?|19
+2|¿En qué año empezó a emitir Televisión Española?|1956
+2|¿En qué año salió de la fábrica el primer Seat 600?|1957
+2|¿En qué año empezó a circular el primer AVE, de Madrid a Sevilla?|1992
+3|¿Cuántas rampas hay que subir para llegar a lo alto de la Giralda?|35|Anchas y sin escaleras, para poder subir a caballo
+3|¿Cuántos arcos tiene el acueducto de Segovia?|167
+3|¿Cuántas torres dibujó Gaudí para la Sagrada Familia?|18
+3|¿Cuántos capítulos tiene «Don Quijote de la Mancha», sumando las dos partes?|126|52 en la primera y 74 en la segunda
+3|¿En qué año se inauguró el metro de Madrid?|1919
+#cine y tele
+1|¿Cuántos centímetros mide Pikachu?|40
+1|¿Qué número tiene Pikachu en la Pokédex?|25
+1|¿Cuántas gemas del infinito busca Thanos en las películas de Marvel?|6
+1|¿Cuántas películas de Harry Potter hay?|8|Y siete libros: el último se partió en dos
+1|¿Cuántos años duerme la Bella Durmiente en el cuento?|100
+1|¿En qué año se estrenó «Frozen»?|2013
+2|¿Cuántos años tenía Yoda, el de «Star Wars»?|900
+2|¿Cuántos episodios tiene «Heidi», la de dibujos?|52
+2|¿Cuántos Óscar ganó «Titanic»?|11
+2|¿En qué año se estrenó «El rey león», la de dibujos?|1994
+2|¿En qué año empezó «Los Simpson»?|1989|El primer episodio fue uno de Navidad
+3|¿Cuántos episodios tiene «Friends»?|236
+3|¿Cuántos episodios tiene «Dragon Ball», la primera serie?|153
+3|¿En qué año se estrenó «Blancanieves», la de dibujos de Disney?|1937
+#música
+1|¿En qué año salió «Despacito»?|2017
+2|¿Cuántas semanas estuvo «Macarena» de número uno en Estados Unidos?|14
+2|¿En qué año salió el «Aserejé» de Las Ketchup?|2002
+2|¿En qué año publicó Serrat «Mediterráneo»?|1971
+2|¿En qué año tocaron los Beatles en la plaza de toros de Las Ventas?|1965
+3|¿Cuántos segundos dura «Bohemian Rhapsody», de Queen?|355|5 minutos y 55 segundos
+3|¿Cuántos minutos dura el videoclip de «Thriller», el de los zombis de Michael Jackson?|14
+3|¿En qué año cantó Massiel el «La, la, la»?|1968|Y ganó Eurovisión
+#ahora y antes
+1|¿Cuántos jugadores caben como máximo en una partida de Fortnite Battle Royale?|100
+1|¿Cuántas letras cabían como máximo en un tuit al principio?|140
+1|¿En qué año salió el primer iPhone?|2007
+2|¿Cuántos segundos dura el primer vídeo que se subió a YouTube?|19|Sale un chico en el zoo, delante de los elefantes
+2|¿Cuántos gramos pesaba el Nokia 3310?|133
+2|¿Cuántas horas tardaba en cargarse el primer móvil que se vendió?|10|Aproximado. Y daba para media hora de charla
+2|¿Cuántos segundos duró el primer vuelo en avión de los hermanos Wright?|12
+2|¿En qué año salió a la venta la Game Boy?|1989
+3|¿En qué año se envió el primer SMS de la historia?|1992|Decía «Feliz Navidad», en inglés
+3|¿En qué año se hizo la primera llamada desde un móvil por la calle?|1973|En Nueva York
+#el mundo
+1|¿Cuántas estrellas tiene la bandera de la Unión Europea?|12
+1|¿En qué año pisó la Luna una persona por primera vez?|1969
+2|¿Cuántos amaneceres se ven en un día desde la Estación Espacial Internacional?|16|Aproximado: da una vuelta a la Tierra cada hora y media
+2|¿Cuántas horas dura un día en Júpiter?|10|Aproximado
+2|¿Cuántas bolas de golf golpeó un astronauta en la Luna?|2|Fue Alan Shepard
+2|¿Cuántos metros mide el Burj Khalifa, el edificio más alto de Dubái?|828
+2|¿Cuántos metros mide la Estatua de la Libertad, con pedestal y antorcha?|93
+2|¿Cuántos metros mide el Everest?|8849|Aproximado
+3|¿Cuántos minutos duró la guerra más corta de la historia, entre Inglaterra y Zanzíbar?|38|Entre 38 y 45, según quién lo cuente
+3|¿Cuántos años duró la guerra de los Cien Años?|116
+3|¿Cuántos juguetes de baño cayeron de un barco al Pacífico en 1992?|28800|Patos, castores, tortugas y ranas. Fueron saliendo por playas de medio mundo
+3|¿Cuántos escalones tiene la Torre Eiffel, de abajo arriba del todo?|1665
+3|¿Cuántos minutos tardó en hundirse el Titanic desde que chocó?|160|Dos horas y cuarenta minutos
+#Navidad
+1|¿Cuántos renos tiran del trineo de Papá Noel, contando a Rudolph?|9
+1|¿Cuántas ventanitas tiene un calendario de Adviento que acaba en Nochebuena?|24
+1|¿Cuántas noches pasan de Nochebuena a la noche de Reyes?|12
+1|¿En qué año se estrenó «Solo en casa»?|1990
+2|¿En qué año salió «All I Want for Christmas Is You», de Mariah Carey?|1994
+2|¿En qué año se estrenó «El Grinch», la de Jim Carrey?|2000
+2|¿Cuántos regalos suman los del villancico inglés: uno el primer día, uno y dos el segundo, y así doce días?|364|Casi uno por cada día del año
+3|¿Cuántos metros medía Olympia, una muñeca de nieve gigante que hicieron en Estados Unidos?|37|Aproximado. Como un edificio de doce pisos
+3|¿En qué año tocaron unos astronautas «Jingle Bells» en el espacio?|1965|Con una armónica y cascabeles colados en la nave
+3|¿En qué año pararon la guerra unos soldados para celebrar juntos la Navidad?|1914|En las trincheras de la Primera Guerra Mundial
+3|¿En qué año se cantó por primera vez «Noche de paz», en Austria?|1818
+3|¿En qué año dio la tele las campanadas por primera vez en España?|1962
+`,([nv,q,a,n])=>({q,a:+a,nv:+nv,...(n?{n:n.replace('~','Aproximado')}:{})})),
+quien:TEMAS(`
+#mesa
+¿Quién diría «yo no quiero postre» y luego sacaría su cuchara para probar el tuyo?|Que confiese a quién se lo hizo la última vez.
+¿Quién convertiría tres sobras de la nevera en una cena de restaurante?|Que invente ahora mismo un plato con turrón y aceitunas.
+¿Quién pediría en un restaurante chino unas croquetas?|Que diga qué pide siempre, sin mirar la carta.
+¿Quién se levantaría de madrugada a por un trozo de la tarta de mañana?|Que cuente su mejor asalto nocturno a la nevera.
+¿Quién echaría sal al café pensando que es azúcar y se lo bebería sin decir nada?|Que ponga la cara que pondría con el primer sorbo.
+¿Quién haría la tortilla de patatas más grande del barrio?|Con cebolla o sin cebolla: que se moje.
+¿Quién se quedaría vigilando la última croqueta sin atreverse a cogerla?|Que señale a quien se la quitaría.
+¿Quién diría «está buenísimo» con un plato que le ha salido raro al cocinero?|Que lo diga ahora, con mucha convicción.
+¿Quién llevaría un táper a una boda, por si sobra algo?|Que diga qué se llevaría de la mesa de hoy.
+¿Quién comería pizza con cuchillo y tenedor delante de un italiano?|Que salude en italiano, o en algo que suene parecido.
+¿Quién inventaría un helado de fabada y lo vendería como algo moderno?|Que le ponga nombre al helado.
+¿Quién montaría un puesto de limonada en la puerta de casa y tendría cola?|Que venda el primer vaso a alguien de la mesa.
+#casa
+¿Quién montaría un mueble sin mirar el dibujo y diría que las piezas que sobran son de regalo?|Que cuente qué mueble le salió torcido.
+¿Quién hablaría con el robot aspirador como si fuera de la familia?|Que le ponga nombre al robot.
+¿Quién buscaría las gafas por toda la casa con las gafas puestas?|Que cuente lo más tonto que ha buscado teniéndolo encima.
+¿Quién escondería tan bien el mando de la tele que no lo encontraría ni en verano?|Que diga el mejor escondite de su casa, si se atreve.
+¿Quién pondría una lavadora y sacaría toda la ropa de color rosa?|Que cuente qué prenda perdió para siempre.
+¿Quién convertiría el salón en una cabaña con mantas y cojines?|Que decida quién puede entrar en la cabaña.
+¿Quién guardaría un cable sin saber de qué es, por si acaso?|Que diga el trasto más raro que guarda.
+¿Quién oiría un ruido por la noche e iría a mirar con una zapatilla en la mano?|Que enseñe cómo cogería la zapatilla.
+¿Quién convencería a una planta medio seca de que vuelva a crecer?|Que le dedique unas palabras de ánimo a la planta.
+¿Quién bajaría la basura en pijama y se encontraría a todo el vecindario?|Que describa el pijama.
+¿Quién tendría en casa una habitación secreta detrás de una estantería?|Que diga qué habría dentro.
+¿Quién llamaría a tres personas para que le ayuden a cazar una mosca?|Que elija a sus dos ayudantes.
+#viajes
+¿Quién llegaría al aeropuerto cuatro horas antes, con bocadillos para todos?|Que diga de qué serían los bocadillos.
+¿Quién se subiría al tren equivocado y acabaría pasándoselo mejor que nadie?|Que cuente la vez que más lejos acabó sin querer.
+¿Quién preguntaría una dirección y acabaría invitado a comer?|Que diga con quién hizo amistad en la cola de algo.
+¿Quién metería en la maleta un paraguas, un bañador y un abrigo para dos días?|Que diga lo más inútil que ha llevado de viaje.
+¿Quién pondría la mejor música para un viaje en coche de seis horas?|Que tararee la primera canción.
+¿Quién se perdería en un laberinto de setos y diría que lo está disfrutando?|Que señale la salida con total seguridad.
+¿Quién volvería de vacaciones hablando con el acento del sitio?|Que diga «feliz Navidad» con el acento que quiera.
+¿Quién aguantaría más tiempo en una isla desierta con solo una cuchara?|Que explique para qué usaría la cuchara.
+¿Quién haría amistad con un pulpo buceando?|Que le ponga nombre al pulpo.
+¿Quién montaría la tienda de campaña al revés y dormiría tan a gusto?|Que cuente la peor noche de camping, o la mejor.
+¿Quién sacaría una foto de cada comida del viaje y ninguna del monumento?|Que enseñe la última foto de comida de su móvil.
+¿Quién preguntaría «¿falta mucho?» antes de salir del garaje?|Que lo pregunte con la voz de cuando tenía cinco años.
+#móvil
+¿Quién mandaría al grupo de la familia un mensaje que era para otra persona?|Que cuente el peor mensaje que ha mandado por error.
+¿Quién haría una videollamada enseñando solo la frente?|Que repita la postura, tal cual.
+¿Quién mandaría un audio de siete minutos para decir que ya está llegando?|Que resuma su día en cinco segundos.
+¿Quién contestaría a un mensaje de hace tres meses como si nada?|Que mire cuántos mensajes tiene sin leer.
+¿Quién se haría famoso por un vídeo bailando con la fregona?|Que haga el primer paso del baile.
+¿Quién discutiría con el GPS y además tendría razón?|Que dé la orden: «en la rotonda…».
+¿Quién ganaría a un niño de doce años a su videojuego favorito?|Que rete a alguien de la mesa, para después de cenar.
+¿Quién usaría la linterna del móvil para buscar el móvil?|Que diga dónde lo encontró la última vez.
+¿Quién tendría la contraseña más larga del mundo y la olvidaría a los dos minutos?|Que diga qué es lo último que se le ha olvidado.
+¿Quién pondría un emoji que no pega nada en el momento más serio?|Que imite con la cara su emoji favorito.
+#de pequeños y de mayores
+¿Quién convencería a toda la clase de que el examen era otro día?|Que cuente su mejor travesura del cole, si se puede contar.
+¿Quién ganaría un concurso de saltar a la comba, ahora mismo?|Que dé tres saltos con una comba invisible.
+¿Quién se colaría en un parque de bolas aunque ya no tenga edad?|Que diga a qué atracción se subiría otra vez.
+¿Quién le contaría un cuento a un niño y se dormiría antes que el niño?|Que empiece un cuento: «Érase una vez un polvorón…».
+¿Quién haría los mejores disfraces con una sábana y dos pinzas?|Que cuente su disfraz más recordado.
+¿Quién aprendería a montar en monopatín a los ochenta años?|Que ponga postura de monopatín sin levantarse.
+¿Quién organizaría la mejor guerra de almohadas?|Que elija a su equipo de tres personas.
+¿Quién se sabría enteras las canciones de dibujos de cuando era pequeño?|Que cante la primera frase de una.
+¿Quién convencería a los demás de que inventó un juego que ya existía?|Que explique las reglas en una frase.
+¿Quién coleccionaría algo rarísimo, como sobres de azúcar?|Que cuente qué coleccionaba, o qué colecciona.
+¿Quién ganaría al escondite en esta casa?|Que mire a su alrededor y elija escondite.
+#imagina
+¿Quién daría de comer a un dinosaurio pensando que es un perro grande?|Que lo llame como se llama a un perro.
+¿Quién se haría amigo del fantasma de una casa encantada?|Que diga de qué hablarían.
+¿Quién sería el primero en probar un ascensor hasta la Luna?|Que diga a quién se llevaría.
+¿Quién abriría la puerta prohibida de una película de miedo?|Que explique por qué la abriría.
+¿Quién convencería a un dragón de que no eche fuego?|Que lo intente: el dragón es quien tiene a la derecha.
+¿Quién pilotaría un ovni sin leer las instrucciones?|Que haga el ruido del ovni al despegar.
+¿Quién acabaría dirigiendo una banda de piratas sin saber nadar?|Que dé la primera orden a la tripulación.
+¿Quién viajaría al pasado y volvería solo con un bocadillo?|Que diga a qué año iría.
+¿Quién ganaría un programa de cocina y daría las gracias a su sartén?|Que dé el discurso, de una frase.
+¿Quién doblaría la voz de un burro en una película de dibujos?|Que nos deje oír una muestra.
+¿Quién sería detective y resolvería el caso por pura casualidad?|Que diga quién se ha comido el último polvorón.
+¿Quién haría reír a un guardia de esos que no pueden moverse?|Que lo intente con quien tiene enfrente.
+¿Quién sería el mejor presentador de un telediario de buenas noticias?|Que dé la noticia de esta cena.
+¿Quién lanzaría un penalti a las nubes y lo celebraría igual?|Que celebre un gol, sin levantar mucho la voz.
+¿Quién convencería a un pingüino de que se venga a cenar?|Que diga qué le pondría en el plato.
+¿Quién adoptaría una cabra y le pondría nombre de persona?|Que diga el nombre.
+#Navidad
+¿Quién cantaría un villancico inventándose la mitad de la letra?|Que cante una frase, aunque sea inventada.
+¿Quién pondría un dinosaurio en el belén y diría que siempre ha estado ahí?|Que diga qué figura añadiría.
+¿Quién llegaría a la última campanada con ocho uvas en la boca?|Que diga su truco para las uvas.
+¿Quién adivinaría un regalo solo con agitar la caja?|Que cuente el regalo que menos se esperaba.
+¿Quién se quedaría hablando media hora en la puerta después de despedirse?|Que ensaye una despedida rápida. Hay cinco segundos.
+¿Quién haría el muñeco de nieve más raro del parque?|Que diga qué le pondría de nariz.
+¿Quién convencería a un camello para que le lleve al trabajo o al cole?|Que ponga nombre al camello.
+¿Quién llevaría con más orgullo un jersey de renos con luces?|Que desfile hasta la puerta o que salude como una estrella.
+¿Quién abriría los turrones «solo para ver si han salido buenos»?|Que diga cuál es el mejor, sin dudar.
+¿Quién desenredaría las luces del árbol y acabaría con ellas puestas?|Que pose como un árbol durante tres segundos.
+¿Quién haría trampas al bingo familiar y lo confesaría de la risa?|Que cante un número con mucho misterio.
+¿Quién bailaría en Nochevieja hasta que apaguen la música?|Que elija la canción para después de este juego.
+¿Quién esconde mejor el último polvorón para que nadie lo encuentre?|Que mire a los ojos a la mesa y diga «yo no he sido».
+¿Quién sería el paje real perfecto en una cabalgata?|Que lance un caramelo invisible.
+¿Quién tocaría una botella de anís con una cuchara mejor que nadie?|Que marque el ritmo en la mesa y le seguimos.
+¿Quién se pediría hacer de árbol en la función de Navidad y robaría el aplauso?|Que haga una reverencia. Aplauso para el árbol.
+`,([q,m])=>({q,m})),
+amigo:TEMAS(`
+#dilemas
+¿Qué preferiría @: hablar siempre cantando o andar siempre bailando?
+¿Qué preferiría @: tener una casa de chocolate o una piscina de gelatina?
+¿Qué preferiría @: un perro que habla o un gato que cocina?
+¿Qué preferiría @: ir a cenar con un pirata o con un astronauta?
+¿Qué preferiría @: oler siempre a ajo o a pescado?
+¿Qué preferiría @: perder el móvil un día o quedarse un mes sin postre?
+¿Qué preferiría @: dormir en un iglú o en una casa en un árbol?
+¿Qué preferiría @: saber volar muy despacio o correr más que un coche?
+¿Qué preferiría @: tener tres manos o tres ojos?
+¿Qué preferiría @: vivir en el fondo del mar o en la Luna?
+¿Qué preferiría @: que le persiga un pato enfadado o treinta hormigas educadas?
+¿Qué preferiría @: ver el futuro o repetir un día del pasado?
+¿Qué preferiría @: llevar zapatos de payaso o peluca verde durante una semana?
+¿Qué preferiría @: ser invisible una hora o volar cinco minutos?
+¿Qué preferiría @: tener cola de mono o orejas de conejo?
+¿Qué preferiría @: ganar un mundial o salir en una película famosa?
+¿Qué preferiría @: comer sopa con tenedor o filete con cuchara?
+¿Qué preferiría @: que siempre sea verano o que siempre sea Navidad?
+#en casa
+En casa de @, ¿el papel higiénico cuelga por delante o por detrás?
+Si suena el timbre sin esperar visita, ¿@ abre, mira por la mirilla o se esconde?
+¿Cómo duerme @: boca arriba, boca abajo o de lado?
+¿Qué hace @ con el despertador: se levanta a la primera o lo apaga y sigue?
+¿@ dobla la ropa o tiene una silla para dejarla?
+¿Qué canta @ en la ducha: algo en español, algo en inglés inventado o nada?
+¿@ sabe siempre dónde están sus llaves: sí o no?
+¿Qué tarea elegiría @: fregar los platos, planchar o limpiar los cristales?
+Si aparece una araña, ¿@ la saca a la calle, pide ayuda o se muda?
+¿Cuántas almohadas usa @ para dormir?
+¿@ habla con las plantas, con los animales o con la tele?
+¿Qué cajón tiene @ más desordenado: el de los calcetines, el de la cocina o todos?
+¿@ se ducha por la mañana o por la noche?
+¿Qué lado de la cama es el de @, mirando desde los pies: izquierda o derecha?
+#en la mesa
+¿Cómo le gusta la tortilla a @: con cebolla o sin cebolla?
+¿Qué echa antes @ en el tazón: la leche o los cereales?
+¿Qué le quitaría @ a una pizza: la piña, las aceitunas o nada?
+¿Cómo se come @ el huevo frito: mojando pan primero o dejando la yema para el final?
+¿Qué elige @ para siempre: solo dulce o solo salado?
+¿Qué pide @ en una heladería: chocolate, vainilla, fresa u otro sabor?
+Si solo queda una croqueta, ¿@ se la come, la parte o la ofrece?
+¿Qué parte del pan prefiere @: la corteza o la miga?
+¿Cuál es la fruta favorita de @?
+¿Qué se comería @ para desayunar todos los días de su vida?
+¿Qué comida no se comería @ ni por un viaje gratis?
+¿Con qué moja @ las patatas fritas: kétchup, mayonesa, las dos o nada?
+¿@ prefiere cocinar o fregar?
+¿@ se come el yogur a cucharadas grandes o rebaña hasta la tapa?
+¿Qué plato pediría @ si hoy cocinara su abuela, o como lo hacía su abuela?
+#así es
+¿Qué da más miedo a @: los payasos, las alturas o las cucarachas?
+¿@ llega pronto, en punto o «ya estoy saliendo»?
+¿Qué hace @ cuando pierde a un juego: se ríe, pide la revancha o revisa las reglas?
+¿@ llora con las películas: sí, no o «es que me ha entrado algo en el ojo»?
+¿Qué animal sería @: un gato, un perro, un búho o un mono?
+¿Qué estación del año elegiría @?
+¿Qué color se pone más @?
+¿Qué haría @ en un karaoke: cantar antes que nadie, esconderse o hacer los coros?
+¿Qué superpoder elegiría @: volar, ser invisible o parar el tiempo?
+¿Qué haría @ en una casa encantada: ir delante, ir detrás o esperar fuera?
+¿Qué tiene @ más en el móvil: fotos, juegos o mensajes sin leer?
+¿Qué emoji usa más @?
+¿@ baila en las bodas: desde el principio, si le obligan o jamás?
+¿Qué se le da mejor a @: contar chistes, guardar secretos o hacer regalos?
+Si @ pierde el autobús por un segundo, ¿corre detrás, se ríe o culpa al autobús?
+¿Dónde se sienta @ en un avión: ventana, pasillo o donde sirvan antes?
+¿Qué trabajo probaría @ por un día: bombero, chef, piloto o cuidar pandas?
+¿Qué montaña rusa elige @: la que da la vuelta, la infantil o el banco para guardar los abrigos?
+¿A qué época viajaría @: a los dinosaurios, a los romanos o al futuro?
+¿Qué asignatura se le daba, o se le da, mejor a @?
+¿Qué palabra o frase repite más @?
+¿A quién de esta mesa llamaría @ si se quedara fuera de casa en pijama?
+¿Con quién de esta mesa se iría @ a dar la vuelta al mundo?
+¿A quién de esta mesa pediría @ que le escogiera la ropa?
+#Navidad
+¿Qué turrón elige @: blando, duro, chocolate o ninguno?
+¿Qué le gusta más a @: abrir un regalo o ver la cara de quien lo abre?
+¿Cómo abre @ los regalos: con cuidado o rompiendo el papel?
+¿Cuántas uvas se come @ a tiempo en Nochevieja?
+¿Qué prefiere @: Nochebuena, Nochevieja o Reyes?
+¿Quién sería @ en un belén: pastor, ángel, burro o el que pregunta dónde está el baño?
+Si toca cantar un villancico, ¿@ canta, mueve los labios o toca la pandereta?
+¿Cuál es el villancico que mejor se sabe @?
+¿Qué hace @ después de la cena de Nochebuena: jugar, cantar, recoger o dormir?
+¿Qué prefiere @: una Navidad con nieve o una Navidad en la playa?
+¿Qué le pasa más a @ en Navidad: comer de más, dormir de menos o hablar de más?
+Si le regalan algo que no le gusta, ¿@ lo dice, disimula o se lo pone enseguida?
+¿Qué rey mago es el favorito de @?
+¿Qué hay en el roscón perfecto de @: nata, crema, chocolate o nada?
+¿Qué pone antes @ en casa: el árbol, el belén o ya veremos?
+¿Qué juego de mesa elige @ para esta noche: parchís, cartas, bingo u otro?
+`,x=>x[0]),
+reto:TEMAS(`
+#para reír
+cosas que no querrías oírle a tu dentista
+cosas que no se deben decir en una boda
+cosas que gritarías si ganaras un mundial
+nombres para una cabra
+nombres para un barco pirata
+nombres de grupo de música que suenen a desastre
+excusas para no salir a bailar
+excusas para llegar tarde que no se cree nadie
+cosas que haría un perro si supiera hablar
+cosas que diría tu móvil si pudiera quejarse
+cosas que no meterías en una lavadora
+cosas que no se pueden hacer con guantes de boxeo
+cosas que dirías si aparece un elefante en el salón
+sabores de helado que nadie compraría
+cosas que harías si fueras invisible una hora
+cosas que le enseñarías a un extraterrestre
+superpoderes que no sirven para nada
+motivos por los que ladra un perro a las tres de la mañana
+#en casa
+cosas que hay debajo de un sofá
+cosas que se pierden siempre en casa
+cosas que suenan en una casa por la noche
+cosas que se guardan «por si acaso»
+cosas que hay en un cajón desastre
+cosas que dice una madre o un padre cada día
+cosas que dicen los abuelos
+frases que se dicen al entrar en casa
+cosas que se arreglan con cinta adhesiva
+cosas que hay en una nevera y nadie se come
+cosas que se hacen cuando se va la luz
+cosas que se hacen en pijama
+cosas que se enchufan
+cosas que caben en una mano
+#comida
+cosas que se comen con las manos
+cosas que se mojan en leche o en café
+cosas que lleva un bocadillo
+cosas que crujen al comerlas
+comidas que manchan muchísimo
+ingredientes de una pizza
+cosas que se comen con cuchara
+comidas que huelen de lejos
+sabores de helado
+comidas que se comen en la calle
+cosas que se comen en un cumpleaños
+tapas
+#mundo animal y calle
+animales más pequeños que una mano
+animales que dan miedo a los mayores
+animales de granja
+animales que salen en películas de dibujos
+sonidos que hacen los animales
+cosas que vuelan
+cosas que hay en un parque
+cosas que se ven desde la ventanilla de un tren
+cosas que hacen mucho ruido
+cosas que se llevan a la playa
+cosas que pesan más que tú
+deportes en los que no hace falta una pelota
+#cine, tele y música
+películas de dibujos animados
+personajes de cuentos
+malos de película o de dibujos
+canciones que se sabe todo el mundo
+canciones para un viaje en coche
+cantantes que conoce hasta tu abuela
+programas de la tele, de ahora o de antes
+series de la tele, de ahora o de antes
+superhéroes
+instrumentos musicales
+animales famosos del cine, la tele o los cuentos
+dibujos animados, de ahora o de antes
+#antes y ahora
+juegos de recreo
+juguetes de toda la vida
+cosas que existían cuando los abuelos eran pequeños
+cosas que no existían cuando los abuelos eran pequeños
+cosas que hacíamos antes de tener móvil
+cosas que se hacen con un móvil, además de llamar
+palabras que dicen los jóvenes
+palabras que dicen los abuelos
+oficios que lleven uniforme
+cosas que tendrá una casa del futuro
+cosas que has aprendido fuera del colegio
+nombres de persona de toda la vida
+#Navidad
+cosas que se oyen en una cena de Nochebuena
+figuras de un belén
+adornos de un árbol de Navidad
+dulces de Navidad
+villancicos
+cosas que se hacen el día de Reyes
+frases que se dicen al abrir un regalo
+regalos que no se pueden envolver
+regalos que caben en un zapato
+cosas que hace un cuñado en una cena
+temas de los que sabe muchísimo un cuñado
+cosas que se dicen justo después de las uvas
+propósitos de Año Nuevo
+cosas que se ven en una cabalgata
+cosas que lleva puestas un muñeco de nieve
+sitios donde esconder un polvorón
+`,x=>x[0]),
+bicho:TEMAS(`
+#planes
+siesta|karaoke|escondite|mudanza|picnic|acampada|guerra de almohadas|cumpleaños|excursión del colegio|fiesta de pijamas|atasco|cola del baño|foto de grupo|barbacoa|bañarse en la playa|montaña rusa|casa encantada|cine de verano|partido de fútbol|examen
+#cosas
+paraguas|despertador|mando de la tele|calcetín perdido|espejo|globo|cometa|maleta|almohada|tirita|semáforo|escalera|chicle|zapatillas de estar por casa|gafas de sol|papel higiénico|llaves|linterna|bufanda|silbato
+#comida
+croqueta|tortilla de patatas|churros|palomitas|helado|huevo frito|sandía|espaguetis|queso|bocadillo|limón|sopa de la abuela|algodón de azúcar|patatas fritas|pizza|gazpacho|tarta de cumpleaños|plátano
+#animales
+pingüino|jirafa|pulpo|caracol|loro|mosquito|gato|camaleón|gallina|burro|delfín|canguro|murciélago|erizo|perezoso|hormiga|dinosaurio|tiburón
+#gente
+mago|astronauta|pirata|árbitro|bombero|bebé|vecino de arriba|payaso|dentista|superhéroe|fantasma|robot|bruja|portero de fútbol|profesora|detective|socorrista|vampiro
+#sitios
+ascensor|biblioteca|aeropuerto|piscina|zoo|castillo|peluquería|isla desierta|iglú|submarino|supermercado|circo|sala de espera|parque acuático|museo|feria|camping|gasolinera
+#Navidad
+las doce uvas|árbol de Navidad|muñeco de nieve|roscón de Reyes|villancico|trineo|cabalgata|amigo invisible|belén|jersey de renos|pandereta|polvorón|mesa de los niños|papel de regalo|cuñado|camello|sobremesa|bola de nieve
+`,x=>x)
+};
+for(const k in BANK.nuevo.bicho)BANK.nuevo.bicho[k]=BANK.nuevo.bicho[k].flat();/* van varias por línea */
 return BANK})();
