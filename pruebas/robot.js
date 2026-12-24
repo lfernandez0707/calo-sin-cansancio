@@ -22,6 +22,7 @@ class Robot{
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
   const otra=ms=>{this.t0=ahora;this.espera=ms;this.intentos++};
+  if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok)return;const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
@@ -41,6 +42,16 @@ class Robot{
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
   return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+ /* la subasta: puja o se planta, apuesta y, si es el juez, lleva la cuenta. Con sala.mudo no hace nada por su cuenta */
+ subasta(E,M,yo,otra){
+  const m=this.sala.mudo,R=Math.random,t=s=>{if(!this.toca(s)&&this.intentos===2&&!this.quieto)this.avisos.add('no encuentra '+s)};
+  if(E.fase==='jugar'){if(m||yo.ok)return;if(R()<.45)t('[data-m=sbpaso]');else{for(let i=0;i<Math.floor(R()*3);i++)this.toca('[data-m=sbsube]');this.toca('[data-m=sbpuja]')}return otra(500+R()*500)}
+  if(E.fase==='votar'){if(m&&m!=='apuestas'||yo.ok)return;t('[data-m=vota][data-id='+uno(['si','no'])+']');return otra(1500)}
+  if(m||E.d.juez!==M.id)return;const e=E.d.est;
+  if(e==='listos'){this.falla=R()<.35;t('[data-m=sbya]');return otra(400)}
+  if(e==='fin'){t('[data-m=sbpaga]');return otra(500)}
+  if(this.falla)t(E.d.rt.t==='c'?'[data-m=sbpara]':'[data-m=sbno]');else if(E.d.rt.t==='c')t('[data-m=sbmas]');else if(E.d.rt.t==='v')t('[data-m=sbsi]');else t('[data-m=sbno]');
+  return otra(150)}
  /* garabatos con el dedo: un óvalo, dos ojos y un par de rayas */
  dibuja(sin){
   const s=this.q('#dbl');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView,R=Math.random;
