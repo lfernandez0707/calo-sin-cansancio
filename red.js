@@ -59,7 +59,7 @@ async function conectar(codigo,esTele,alRecibir,alCambiar){
  /* ha vuelto internet: lo que hubiera a medias ya no vale */
  const alVolver=()=>{const t=Date.now();cs.forEach((s,i)=>{if(s.muerto||t-s.nace>3000&&(!s.sub||t-s.oido>LATIDO*2))abrir(i)})};addEventListener('online',alVolver);
  return{vivo,renovar,
-  /* por servidor: suscrito, y segundos desde que la ida y la vuelta con la tele funcionan (en la tele, a cuántos oye) */
+  /* por servidor: si está suscrito, si la ida y la vuelta con la tele funcionan (en la tele, a cuántos oye) y cuántas veces se ha abierto */
   estado:()=>cs.map((s,i)=>({sub:!!s.sub,bien:esTele?s.oye.size:!!s.sub&&Date.now()-s.bien<MUDO,abiertos:nombre[i]})),
   fin:()=>{acabado=true;clearInterval(reloj);clearInterval(pulso);clearTimeout(contesta);removeEventListener('online',alVolver);enlaces().forEach(mata)},
   async decir(o){const p=await cifra(o);let va=false;enlaces().forEach(s=>{if(!s.muerto&&s.c.connected){va=true;s.c.publish(digo,p)}});return va}};
