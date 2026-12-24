@@ -23,7 +23,7 @@
 .dbg .dbs{aspect-ratio:1;height:auto;border:4px solid var(--ink);border-radius:12px}
 .dbg .nu{position:absolute;left:-.25em;top:-.2em;min-width:1.5em;padding:0 .2em;text-align:center;font:400 1.35em/1.4 var(--tit);background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:999px}
 .dbr{display:flex;justify-content:center;align-items:center;gap:1.6em}
-.dbg figcaption{display:grid;justify-items:center;line-height:1.1;margin-top:.15em;font-size:.95em}.dbg figcaption b{max-width:100%;font:400 1.1em/1.1 var(--tit);color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg figcaption{display:grid;justify-items:center;line-height:1.1;margin-top:.15em;font-size:.95em}.dbg figure{container-type:inline-size}.dbg figcaption b{max-width:100%;font:400 min(1.1em,98cqw/(var(--l)*.86))/1.05 var(--tit);color:var(--c);text-align:center;overflow:hidden;text-overflow:ellipsis}
 .dbg figcaption i{font:400 1em var(--tit);color:var(--red)}
 .dbg figcaption span{white-space:nowrap}.mini figcaption{font-size:.74em}.mini .nu{font-size:1em}
 .dbg.uno figcaption{font-size:1.35em}.dbg .gana .dbs{border-color:var(--red);box-shadow:0 0 0 5px var(--yel)}
