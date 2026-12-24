@@ -295,7 +295,7 @@ const Banda=(()=>{
   if(!E)return 0;const x=E;E=null;clearInterval(x.iv);const a=x.a,m=x.m,t=a.currentTime,neg=x.s*4;donde[x.id]=x.b>1||x.f?x.f+1:x.f;
   let p=x.t0;if(sigue===true&&a.state==='running'){while(p<t+.06)p+=neg;while(p-neg>=t+.06)p-=neg}else p=t;
   [m.o,m.sa].forEach(n=>{if(n){n.gain.cancelScheduledValues(p);n.gain.setTargetAtTime(0,p,.09)}});m.libre=p+.7;
-  m.vivas.forEach(v=>{if(v[0]>p+.65)try{v[1].stop(p+.65)}catch(e){}});
+  m.vivas.forEach(v=>{if(v[0]>p+.65){v[0]=p+.65;try{v[1].stop(p+.65)}catch(e){}}});
   m.quita=setTimeout(()=>{m.o.disconnect();limpia(m)},(p-t+1.5)*1000);return p}
  function toca(id,otra,desde){
   const p=para(true),a=A();if(!a||!T[id])return;const m=coge(a),t=Math.max(p,a.currentTime+.08);ajusta(m,id,t,T[id].vol);
