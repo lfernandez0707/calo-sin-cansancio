@@ -89,3 +89,5 @@ input::placeholder{font:600 .85em var(--txt);color:#7a6c54;text-transform:none}
 .confirma{position:fixed;left:0;right:0;bottom:0;z-index:20;text-align:center;padding:8px 8px max(10px,env(safe-area-inset-bottom));background:var(--papel);border-top:5px solid var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -6px 0 #1b120c33}.enmovil:has(.confirma) #app{padding-bottom:190px}.confirma>b{display:block;font:700 36px/1.2 var(--pal);text-transform:uppercase}
 .pasar{display:flex;margin:12px auto 5px;font-size:1.15em;align-items:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* con el teclado abierto queda poca altura: primero la pista, los números y el botón */
+@media (max-height:330px){.enmovil .yo{display:none}}
