@@ -8,7 +8,7 @@ const Juegos=(()=>{
   bicho:{que:'Todos saben la palabra menos uno: descubridlo',tono:['risa']},quien:{que:'Votad a quién de la familia le pega más',tono:['rapido','risa']},
   dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']}};
  const GRUPOS=[['movil','Con el móvil'],['persona','En persona']];
- const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más']];
+ const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más'],['mision.html','Misión secreta','Un encargo por persona para toda la cena; el recuento, a los postres','2 o más'],['cara.html','Cara a cara','Juegos en persona con parejas y equipos al azar, sin móviles','2 o más']];
  const GUARDA='calo-juegos',CUANTOS=5;
  const que=j=>j.que||(FICHA[j.id]||{}).que||(j.pasos||[''])[0],tono=j=>j.tono||(FICHA[j.id]||{}).tono||[],grupo=j=>GRUPOS.some(g=>g[0]===j.grupo)?j.grupo:'movil';
  /* se guarda lo que se quitó, no lo que se eligió: así un juego nuevo entra solo */
