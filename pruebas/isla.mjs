@@ -1,5 +1,6 @@
 /* La isla del turrón con la tele de verdad, jugadores inventados y sin red.
    node pruebas/isla.mjs juego            partidas enteras en todos los modos, con recargas, saltos, bajas, mensajes repetidos y ajustes a mano
+   node pruebas/isla.mjs efectos          el dado, los carteles de zona, el barco y la victoria: salen, se saltan tocando y no cambian la partida
    node pruebas/isla.mjs fotos <carpeta>  las pantallas de la tele a 1280×720 y las del móvil a 360×640, y si algo se sale */
 import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from 'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from 'url';
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8');
@@ -76,6 +77,15 @@ try{
    /* la partida de siempre, igual */
    mesa(4,0);G.cfg.isla=0;seguir();if(G.fase!=='ruleta'||G.isla)mal.push('la ruleta ya no sale');return mal})()`);
   nota(!r.length,'bajas en cada paso, móviles apagados, turnos que rotan, llegadas, saltos, ajustes a mano y vuelta a la ruleta'+(r.length?':\n   '+[...new Set(r)].join('\n   '):''));
+ }else if(que==='efectos'){
+  const prep=(dur,pos,ex='')=>pg.js(`mesa(4,0);G.cfg.dur='${dur}';seguir();IslaFx.quita();(()=>{const s=G.isla;s.f.forEach((f,i)=>f.pos=${JSON.stringify(pos)}[i]);s.orden=s.f.map(f=>({id:f.id,dados:[6]}));s.i=0;s.paso='orden';s.num++;Isla.tras();Isla.avanza();${ex}})();0`),
+   anda=q=>`{const s=G.isla;s.paso='anda';s.anda=[{id:s.f[0].id,q:${q}}];s.antes=null;s.num++;Isla.avanza()}`,fx=()=>pg.js(`(document.querySelector('#isfx')||{}).className||''`),toca=()=>pg.js(`document.querySelector('#isfx').click();0`),pos=()=>pg.js('G.isla.f[0].pos');
+  await prep('corta',[9,3,4,5]);await pg.js(anda(3)+';0');nota(/fxzon/.test(await fx())&&await pos()===10,'al entrar en el pueblo sale su cartel');await toca();nota(!/fxzon/.test(await fx())&&await pos()===11,'tocar lo salta y la ficha sigue');
+  await pg.js(`G.isla.f[1].pos=9;0`);await pg.js(`{const s=G.isla;s.paso='anda';s.anda=[{id:s.f[1].id,q:2}];s.num++;Isla.avanza();s.num++}0`);nota(!/fxzon/.test(await fx()),'a la segunda ficha ya no le sale');
+  await prep('normal',[39,3,4,5]);await pg.js(anda(3)+';0');nota(/fxbar/.test(await fx())&&await pos()===40,'del muelle, en barco a la isla siguiente');const t0=Date.now();await pg.hasta('!document.querySelector("#isfx.fxbar")');const ms=Date.now()-t0;nota(ms<4500,'el viaje dura '+ms+' ms');await pg.hasta('G.isla.paso!=="anda"');nota(await pg.js('G.isla.f[0].pos===42||G.isla.paso!=="turno"'),'y después sigue contando los pasos: casilla '+await pos());
+  await prep('normal',[39,3,4,5]);await pg.js(anda(3)+';window.vieja=1;0');await pg.di('Page.reload');await pg.hasta(`!window.vieja&&typeof G!=='undefined'&&G&&red&&enMarcha`);await pg.js(MESA+`;lista().forEach(p=>p.visto=Date.now()+9e8);0`);await pg.hasta('G.isla.f[0].pos>=42||G.isla.paso!=="anda"');nota(await pos()>=40,'recargar en mitad del viaje: sigue en la isla nueva, casilla '+await pos());
+  await prep('corta',[12,3,4,5]);await pg.js(`{const s=G.isla;s.paso='turno';s.num++;I0(s);oir({t:'isla',id:(s.tir||{}).id,n:s.num,a:'tira'});if(s.paso==='turno')Isla.avanza()}0`);const sale=await pg.js('G.isla.sale.join()'),ve=await pg.js(`[...document.querySelectorAll('.fxd')].map(d=>d.querySelector('.val').querySelectorAll('circle').length).join()`);nota(sale===ve,'el dado enseña lo sorteado: '+sale+' y '+ve);await pausa(1500);nota(await pg.js('G.isla.sale.join()')===sale,'y no cambia');
+  await prep('corta',[39,3,4,5]);await pg.js(anda(1)+';0');nota(/fxvic/.test(await fx())&&await pg.js('G.isla.paso')==='cima','en la cima, la victoria');await toca();nota(await pg.js('G.fase')==='podio','y tocando se va al podio');
  }else{
   fs.mkdirSync(dir,{recursive:true});const saca=async(p,n)=>{const{data}=await p.di('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,n+'.png'),Buffer.from(data,'base64'))};
   const FUERA=`(()=>{const l=[];document.querySelectorAll('#app :is(button,h2,h3,p,li,.isd,.iscar,.isor>div,.isdu>div,.tira)').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.right>innerWidth+1||r.left<-1||r.top<-1||(!document.body.classList.contains('enmovil')&&r.bottom>innerHeight+1))l.push('fuera '+e.tagName+'.'+e.className+' «'+e.textContent.slice(0,24)+'»')});
