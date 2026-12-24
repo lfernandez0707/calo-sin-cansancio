@@ -14,7 +14,9 @@ const juego=id=>JUEGOS.find(j=>j.id===id);
 const DURACION={corta:{t:'Corta',j:3,r:2},normal:{t:'Normal',j:9,r:3},larga:{t:'Larga',j:9,r:5}};
 const RITMO={rapido:{t:'Deprisa',x:.7},normal:{t:'Normal',x:1},calma:{t:'Con calma',x:1.5}};
 const EQUIPOS=[{n:'Portada',c:'#a8261c'},{n:'Sucesos',c:'#28506e'},{n:'Deportes',c:'#50612f'},{n:'Cultura',c:'#8f4a12'}];
-const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,juegos:Juegos.recordados()});
+/* lo que se ha tocado en la portada: {eq:2} por equipos, {juego:id} un juego suelto. Vale para la sala nueva, también tras «Empezar otra» */
+let MODO={};
+const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:MODO.eq||0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
 const CLAVE='calo-sala';
 let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;

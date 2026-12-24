@@ -6,15 +6,15 @@ const Juegos=(()=>{
  const FICHA={time:{que:'Dónde y en qué año se hizo la foto',tono:['rapido']},cerca:{que:'Una cifra difícil: gana quien más se acerque',tono:['rapido']},
   trola:{que:'Una anécdota: ¿es verdad o se la inventa?',tono:['risa']},reto:{que:'Cinco cosas de una categoría, a contrarreloj',tono:['rapido']},
   bicho:{que:'Todos saben la palabra menos uno: descubridlo',tono:['risa']},quien:{que:'Votad a quién de la familia le pega más',tono:['rapido','risa']},
-  dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']},
+  dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Encontrad en casa lo que pide la tele',tono:['mueve','risa']},
   maletin:{que:'Uno mira y convence; el otro decide si cambia',tono:['risa']},subasta:{que:'Pujad por lo que haríais y cumplidlo en voz alta',tono:['risa']}};
  const GRUPOS=[['movil','Con el móvil'],['persona','En persona']];
- const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más'],['mision.html','Misión secreta','Un encargo por persona para toda la cena; el recuento, a los postres','2 o más'],['cara.html','Cara a cara','Juegos en persona con parejas y equipos al azar, sin móviles','2 o más']];
+ const APARTE=[['clave.html','El soplo','Palabras por equipos con una sola pista','4 o más; con 2 o 3, todos juntos'],['amigo.html','Amigo invisible','La ruleta del orden y quién ha hecho cada regalo','2 o más'],['mision.html','Misión secreta','Un encargo por persona para toda la cena; el recuento, a los postres','2 o más'],['cara.html','Cara a cara','Juegos en persona con parejas y equipos al azar, sin móviles','3 o más']];
  const GUARDA='calo-juegos',CUANTOS=5;
  const que=j=>j.que||(FICHA[j.id]||{}).que||(j.pasos||[''])[0],tono=j=>j.tono||(FICHA[j.id]||{}).tono||[],grupo=j=>GRUPOS.some(g=>g[0]===j.grupo)?j.grupo:'movil';
  /* se guarda lo que se quitó, no lo que se eligió: así un juego nuevo entra solo */
  function recordados(){let q=[];try{q=JSON.parse(localStorage.getItem(GUARDA))}catch(e){}if(!Array.isArray(q))q=[];return JUEGOS.map(j=>j.id).filter(i=>!q.includes(i))}
- const recuerda=()=>{try{localStorage.setItem(GUARDA,JSON.stringify(JUEGOS.map(j=>j.id).filter(i=>!G.cfg.juegos.includes(i))))}catch(e){}};
+ const recuerda=()=>{if(G.cfg.solo)return;/* un juego suelto no toca la elección de la ruleta */try{localStorage.setItem(GUARDA,JSON.stringify(JUEGOS.map(j=>j.id).filter(i=>!G.cfg.juegos.includes(i))))}catch(e){}};
  /* por qué no se puede jugar ahora; con la sala aún vacía no se apaga nada */
  const motivo=j=>{const n=lista().length,m=minDe(j);return n>1&&n<m?`Hacen falta ${m} ${gentes()} y sois ${n}`:''};
  const puede=j=>!motivo(j),marcado=j=>G.cfg.juegos.includes(j.id),baraja=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
@@ -36,5 +36,12 @@ const Juegos=(()=>{
   <h3>Toda la noche y aparte</h3><div class="jgs aparte">${APARTE.map(([u,n,q,m])=>`<a href="${u}"><b>${n}</b><span>${q}</span><small>${m} · Se abre en su página</small></a>`).join('')}</div>
   <div class="dosc"><div><h3>Tiempo para responder</h3>${opciones('ritmo',Object.entries(RITMO).map(([i,o])=>[i,o.t]),G.cfg.ritmo)}</div><div><h3>Duración</h3>${deDur()}</div>${G.cfg.juegos.includes('bicho')?`<div><h3>Impostores</h3>${opciones('imp',[[0,'Auto'],[1,'Uno'],[2,'Dos']],G.cfg.imp||0)}</div>`:''}</div>
   <div class="row fijo"><span class="note" role="status">${l.length?`En la ruleta, ${l.length}. Partida: ${resumen()}.`:'Marcad al menos un juego.'}</span><button class="btn ghost" data-h="fin">Volver</button>${G.fase==='sala'?`<button class="btn red" data-h="arranca" ${puedo?'':'disabled'}>¡A la ruleta!</button>`:''}</div>`}
- return{panel,mezcla,cambia,recordados,recuerda,motivo,GRUPOS,APARTE}
+ /* para la portada, sin sala abierta: todo lo de JUEGOS, lo de «Cara a cara» que no esté en la ruleta y lo que tiene página */
+ function catalogo(){
+  const minimo=j=>{let m=2;try{m=+j.min||2}catch(e){}return m},desde=m=>`Desde ${m} jugadores`,dib=j=>{try{return DIB[j.id]?DIB[j.id]():''}catch(e){return ''}};
+  const cc=typeof JuegosCara==='undefined'?[]:JuegosCara,suya=j=>cc.some(c=>'c_'+c.id===j.id)?{u:'cara.html#juego='+j.id.slice(2)}:{id:j.id};/* los que están en «Cara a cara» se juegan allí; el resto, en la sala */
+  const l=g=>JUEGOS.filter(j=>grupo(j)===g).map(j=>({n:j.name,q:que(j),m:desde(suya(j).u?Math.max(3,minimo(j)):minimo(j)),d:dib(j),...suya(j)})),per=l('persona'),ya=new Set(per.map(x=>x.n));
+  cc.forEach(j=>{if(!ya.has(j.nombre))per.push({n:j.nombre,q:j.pasos[0],m:desde(3),u:'cara.html#juego='+j.id})});
+  return[{t:'Con el móvil',x:'En la tele, y cada uno responde con el suyo',js:l('movil')},{t:'En persona',x:'Sin móviles, delante de la tele',js:per},{t:'Para otros momentos',x:'Cada uno en su página',js:APARTE.map(([u,n,q,m])=>({u,n,q,m}))}].filter(g=>g.js.length)}
+ return{panel,catalogo,mezcla,cambia,recordados,recuerda,motivo,GRUPOS,APARTE}
 })();
