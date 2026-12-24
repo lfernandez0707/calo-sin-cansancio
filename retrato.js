@@ -2,7 +2,7 @@
    Un retrato es una lista de rasgos; se guarda como texto corto: una cifra o letra por rasgo. */
 const Retrato=(()=>{
  const T=TINTA,P=PAPEL,RASGOS={
-  piel:['Clara','Rosada','Morena','Oscura'],cara:['Ovalada','Redonda','Cuadrada','Alargada'],
+  piel:['Clara','Rosada','Morena','Oscura','Tostada'],cara:['Ovalada','Redonda','Cuadrada','Alargada'],
   pelo:['Calvo','Corona de pelo','Corto','Raya al lado','De punta','Flequillo','Rizado corto','Media melena','Melena lisa','Melena rizada','Coleta','Trenzas','Moño','Melena ondulada','Rapado','Despeinado','Rizos arriba'],
   tinte:['Negro','Castaño','Rubio','Pelirrojo','Canoso','Castaño claro','Caoba','Entrecano'],cejas:['Normales','Pobladas','Finas','Levantada'],
   ojos:['Abiertos','Grandes','Risueños','Guiño'],nariz:['Normal','Chata','Grande','Larga'],boca:['Sonrisa','De oreja a oreja','Pícara','Seria','Mellada','Labios pintados'],
@@ -19,7 +19,7 @@ const Retrato=(()=>{
  const SOMBRA=['M41-20C45 30 24 58 2 58 24 40 32 10 25-44 34-40 40-32 41-20Z','M46-14C51 33 28 56 4 56 28 40 37 8 30-44 40-38 45-28 46-14Z','M42-22L41 22Q37 56 14 58C30 38 32 8 27-44 38-42 42-34 42-22Z','M36-22C40 33 21 65 2 65 20 44 28 8 22-46 31-42 35-34 36-22Z'];
  const raya=(d,w=2)=>`<path d="${d}" fill="none" ${st(w)} opacity=".55"/>`;
  function dibuja(s,color='#a8261c'){
-  const o=lee(s),piel=['#f3ead2','#f0cfb2','#cf9c6c','#8a5a3a'][o.piel],pelo=['#3a2f28','#7a4f26','#d9ac4a','#b5532a','#f7f2e4','#a87a48','#8a3420','#5b534c'][o.tinte],osc=o.piel===3?'#f3ead2':T;
+  const o=lee(s),piel=['#f3ead2','#f0cfb2','#cf9c6c','#8a5a3a','#e6b78e'][o.piel],pelo=['#3a2f28','#7a4f26','#d9ac4a','#b5532a','#f7f2e4','#a87a48','#8a3420','#5b534c'][o.tinte],osc=o.piel===3?'#f3ead2':T;
   const ancho=[1,1.1,1.02,.9][o.cara],alto=o.cara===3?7:0,pone=(d,x='')=>`<path d="${d}" fill="${pelo}" ${st()} ${x}/>`,g=(t,h)=>`<g transform="${t}">${h}</g>`,A=h=>g(`scale(${ancho} 1)`,h);
   const gorro=o.cabeza>0&&o.cabeza<4||o.cabeza===6;
   let atras='',alante='';
@@ -57,22 +57,22 @@ const Retrato=(()=>{
    +toq+A(B[o.barba])+`<path d="${cej}" fill="none" stroke="${o.piel===3&&o.tinte!==4?T:cc}" stroke-width="${cw}" stroke-linecap="round"/><g fill="${T}">${ojo}</g>${boca}<path d="${nar}" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>${gaf}`+A(alante+cab)}
  /* retratos ya hechos, para elegir de un toque */
  const HECHOS=[
-  {piel:1,cara:0,pelo:14,tinte:4,barba:4,ropa:7},
+  {piel:1,cara:0,pelo:0,tinte:4,barba:4,ropa:7},
   {piel:1,pelo:8,tinte:0,cejas:2,ropa:8},
   {piel:1,cara:0,pelo:13,tinte:1,cejas:2,ojos:2,boca:1,toque:5,ropa:8},
-  {piel:0,cara:3,pelo:8,tinte:0,boca:1,ropa:9},
+  {piel:1,cara:3,pelo:8,tinte:0,boca:1,ropa:9},
   {piel:1,cara:0,pelo:1,tinte:4,barba:4,gafas:2,cabeza:6,ropa:7},
   {piel:1,cara:2,pelo:5,tinte:0,cejas:1,ropa:9},
   {piel:1,cara:1,pelo:7,tinte:5,cejas:2,gafas:2,boca:5,ropa:8},
-  {piel:2,pelo:8,tinte:0,cejas:1,boca:2,toque:5,ropa:3},
+  {piel:4,pelo:8,tinte:0,cejas:1,boca:2,toque:5,ropa:3},
   {piel:1,cara:1,pelo:16,tinte:0,cejas:1,gafas:2,boca:2,ropa:9},
   {piel:1,cara:1,pelo:13,tinte:5,boca:1,ropa:8},
-  {piel:2,cara:2,pelo:3,tinte:7,boca:1,ropa:6},
-  {piel:0,pelo:15,tinte:0,ojos:1,boca:2,ropa:9},
+  {piel:4,cara:2,pelo:3,tinte:7,boca:1,ropa:6},
+  {piel:1,pelo:15,tinte:0,ojos:1,boca:2,ropa:9},
   {piel:1,cara:1,pelo:16,tinte:1,ojos:1,boca:1,ropa:9},
   {piel:1,cara:1,pelo:8,tinte:0,ojos:1,toque:4,cabeza:7,ropa:10},
-  {piel:0,pelo:13,tinte:6,cejas:2,boca:1,ropa:8},
-  {piel:2,cara:3,pelo:2,tinte:0,cejas:1,ropa:6}].map(escribe);
+  {piel:1,pelo:13,tinte:6,cejas:2,boca:1,ropa:8},
+  {piel:4,cara:3,pelo:2,tinte:0,cejas:1,ropa:6}].map(escribe);
  const svg=(s,c)=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true">${dibuja(s,c)}</svg>`;
  return{HECHOS,RASGOS,K,lee,escribe,vale,azar:azarR,dibuja,svg};
 })();
