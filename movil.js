@@ -45,6 +45,7 @@ function mvReloj(){
 
 /* ---- mensajes de la tele ---- */
 function oirM(m){
+ if(m.t==='sec'){Impostor.llega(m);return}
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
  const f=m.seg?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
@@ -81,7 +82,7 @@ const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.sal
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
  return (l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+(E.juego==='subasta'?'Cambiar reto':Cara.es(E.juego)?'Volver a sortear':'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'&&E.juego!=='maletin'&&!(Cara.es(E.juego)&&E.d.paso!=='s0')?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:Cara.es(E.juego)?'Volver a sortear':'Cambiar encargo'}[E.juego]||'Cambiar pregunta')+'</button>':''}${mvSalta()}</div>`:''};
 const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
 const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -105,7 +106,7 @@ function mvEnviada(){
 const mvHASTA=new Date().getFullYear(),mvANO=1975;
 function mvFormulario(){
  const g=E.juego,d=E.d;
- if(E.fase==='votar')return pregunta('¿Quién es el bicho raro?')+gente(false)+(edita?mvDejar():'');
+ if(E.fase==='votar')return pregunta('¿Quién es el impostor?')+gente(false)+(edita?mvDejar():'');
  if(g==='time')return `<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><div class="tg"><button class="fotob" data-m="foto" aria-label="Ampliar la foto"><img class="fm" src="${esc(d.img)}" alt="La foto de la tele"><span aria-hidden="true">Ampliar</span></button><div id="mvmapa"></div><div class="anos"><label for="ano">¿En qué año?</label><div class="yr"><button class="btn ghost" data-m="ano" data-d="-1" aria-label="Un año menos">−</button><input id="ano" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${bor.y||mvANO}"><button class="btn ghost" data-m="ano" data-d="1" aria-label="Un año más">+</button></div><input type="range" id="anor" min="1850" max="${mvHASTA}" value="${bor.y||mvANO}" aria-label="Año, deslizador"><div class="siglos" aria-hidden="true">${[1850,1900,1950,2000].map(a=>`<span style="left:${(a-1850)/(mvHASTA-1850)*100}%">${a}</span>`).join('')}</div></div></div>${mvEnviar('time')}`;
  if(g==='cerca')return pregunta(d.q)+`<div class="uno"><input id="cif" class="tin" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="Tu cifra" aria-describedby="cifv" placeholder="Tu cifra" value="${esc(bor.v||'')}"><p class="note" id="cifv">${mvCifra(bor.v)}</p></div>${mvEnviar('cerca')}`;
  if(g==='amigo'){const pr=d.prota===M.id;const m=mvRepDe(E.js.find(x=>x.id===d.prota));return pregunta(m?pr?m.n+', di la verdad':'¿Qué va a contestar '+m.n+'?':pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${mvEnviar('amigo')}`}
@@ -139,13 +140,12 @@ function pintarM(){
  if(f==='gira')h=espera('Girando…','¿Qué tocará?',7);
  if(f==='cartel')h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.');
  if(f==='elegir')h=mvElegir(p);
- if(f==='jugar'&&g==='bicho'&&mvRepDe(p)&&M.visto!==E.k)h=mvPasa(p);
- else if(f==='jugar'&&g==='bicho')h=(d.bicho===M.id?`<div class="secreto b" data-foco tabindex="-1"><span>Tú eres</span><b>el bicho raro</b></div><p>No sabes la palabra. Escucha las pistas, disimula y que no te pillen.</p>`:`<div class="secreto" data-foco tabindex="-1"><span>La palabra es</span><b>${esc(d.pal)}</b></div><p>Da una pista en voz alta, sin decir la palabra. Hay alguien que no la conoce.</p>`)+(mvRepDe(p)?'<button class="btn ghost" data-m="tapa">Tapar la pantalla</button>':'');
- else if(f==='jugar'||f==='votar'){
+ if(f==='jugar'||f==='votar'){
   if(E.des&&p.ok&&!env){h=espera('Desempate','Juegan solo los empatados. Mira la tele.',4);clave='desempate'}
   else if((env||p.ok)&&!edita){h=mvEnviada();clave='enviada'+!!pend+JSON.stringify(env&&env.v)}
   else{h=mvFormulario();clave='form'+edita+(f==='votar'||g==='quien'?mvVotables(true).map(x=>x.id):'')}
   clave+=E.k+f}
+ if(g==='bicho'&&(f==='jugar'||f==='votar'))[h,clave]=Impostor.movil(p)||[h,clave];
  if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
  if(g==='trola'&&(f==='jugar'||f==='votar'))[h,clave]=Trola.movil(p);
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
