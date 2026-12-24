@@ -13,7 +13,7 @@ const Preguntas=(()=>{
  const pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
  /* Si no cabe, primero sobran las fotos en reserva y después lo más antiguo; en memoria sigue todo */
  function guarda(){for(const k in conj)vistas[k]=[...conj[k]].slice(-TOPE);
-  if(pon('calo-vistas',vistas))return true;try{localStorage.removeItem('calo-fotos-2')}catch(e){return false}
+  if(pon('calo-vistas',vistas))return true;try{localStorage.removeItem('calo-fotos-3')}catch(e){return false}
   for(let p=1;p>.02;p*=.6)if(pon('calo-vistas',Object.fromEntries(Object.entries(vistas).map(([k,l])=>[k,l.slice(-Math.ceil(l.length*p))]))))return true;return false}
  const usada=(k,s)=>visto(k).has(hash(s));
  const marca=(k,s)=>{visto(k).add(hash(s));guarda()};
@@ -136,59 +136,55 @@ const Preguntas=(()=>{
  const BICHOS=enNavidad([fam('npalabra',3,NV.bicho),cruce('nraro',1,NV.raro,NV.sitio,(a,b)=>NOPEGA.test(a+' '+b)?null:a+' '+b)],BICHO,.5);
  const bicho=()=>sacar('bicho',BICHOS);
 
- /* ---- Fotos: álbum propio y fotos nuevas de Wikimedia Commons ----
-    Buscamos calles con vida: gente, coches, tiendas, fachadas. Fuera lo que no deja deducir
-    lugar ni época (primeros planos, interiores, trenes, vistas aéreas) y lo que canta la respuesta. */
- const NO=new RegExp([
-  /paint|drawing|engrav|lithograph|\bmaps?\b|\bplans?\b|poster|advert|stamp|coin|document|portrait|logo|\bbook|letter|manuscript|sculptur|statue|scale model|artwork|graffiti|mural|cover|screenshot|diagram|newspaper|magazine|ticket|postcard|exhibit|museum/,
-  /nude|naked|massacre|\bdead\b|corpse|execut|bomb|victim|funeral|killed|accident|nazi|hitler|disaster|attack|riot|cemeter|grave|damaged|ruins|\bfires?\b|\bwar\b/,
-  /interior|inside|indoor|\brooms?\b|kitchen|office|lobby|restaurant tables|close-?up|detail|furniture|\bobjects?\b|\bfood\b|flowers?\b|animals?|\bdogs?\b|\bcats?\b|birds?\b|aquarium|\bzoo\b|fossil|\bplants?\b|machine|engine/,
-  /\btrains?\b|locomotiv|railway|railroad|\brail transport|rolling stock|multiple unit|\bmetro\b|subway|underground|u-bahn|s-bahn|platforms?\b|\bdepots?\b|\bbahnhof|metró|estación|gare de|stazione|driver'?s cab|\baircraft|airplane|\bships?\b|\bboats?\b|\bdocks?\b|harbou?r/,
-  /aerial|luchtopname|luftbild|légi|satellite|night|nacht|\bfog|constructi|building site|demolit|excavat|tunnel/,
-  /plaque|gedenktafel|\bsigns?\b|signage|name ?plate|inscription|\bflags?\b|banner|street name/,
-  /politician|president|minister|\bpress\b|\bpers\b|conference|meeting|ceremon|coronation|visit of|football|soccer|olympic|match|\bteams?\b|players?\b|concert|festival|actors?\b|singer|people by name|\bmen of\b|\bwomen of\b|award|congress|fashion|composers?\b|writers?\b|shark|tibur[oó]n|troepenschip|stadi(on|um)|manifesta|foundation stone|children playing|panoramio|plattegrond|urin(oir|al)|\bstation\b|eating|odgruzow|smiling|backyard|rakennusty|klini|sorsia|garden|forest|\btrees?\b|\bnature\b|wetland|topolow|\blas kabacki|świadectw|\bschools?\b|pupils|\bworkers\b/
- ].map(r=>r.source).join('|'),'i');
- const SI=/street|\bstr\b|stra(ß|ss)e|straat|gasse|platz|plein|square|avenue|boulevard|\broad\b|\brue\b|\bplace\b|plaza|calle|avenida|\bvia\b|piazza|corso|\brua\b|praça|utca|\bút\b|\btér\b|körút|katu\b|tori\b|gatan|torget|gade\b|ulica|ulitsa|prospekt|market|marché|mercado|markt|traffic|shops?\b|downtown|cityscape|skyline|panorama|view|\bcars?\b|automobiles|bicycl|crossing|chinatown|promenade|улиц|площад|проспект|通り|商店街|交差点/i;
- const FT='(street OR square OR avenue OR boulevard OR plaza OR market OR traffic OR shops OR skyline)';
- /* las categorías de licencia, archivo y origen no dicen nada de la foto */
- const RUIDO=/^(CC-|CC |PD|GFDL|Files |Images |Media |Photographs by|Uploaded|Pages |Self-published|License|Scanned|Taken with|Artworks|Information field|Flickr|Collections? |\d{4} photographs by|Admin reviewed)/i;
- const vale=(t,cs,de='')=>{const c=cs.filter(x=>!RUIDO.test(x)).join(' · '),x=t.replace(/\.\w+$/,'').replace(/_/g,' ')+' · '+c;return SI.test(x)&&!NO.test(x+' · '+de)};
+ /* ---- Fotos ----
+    El álbum está elegido a ojo: gente haciendo algo, fiestas, rótulos, coches o monumentos, para que
+    siempre haya de dónde tirar. Cada pareja de fotos lleva una en color y otra en blanco y negro.
+    Solo cuando se acaba el álbum se piden fotos nuevas a Wikimedia, y solo de sitios muy conocidos. */
+ const NO=/paint|drawing|engrav|lithograph|\bmaps?\b|\bplans?\b|poster|stamp|coin|document|portrait|logo|\bbook|letter|manuscript|scale model|artwork|diagram|newspaper|magazine|ticket|postcard|exhibit|museum|nude|naked|massacre|\bdead\b|corpse|execut|bomb|victim|funeral|killed|accident|nazi|hitler|disaster|attack|riot|cemeter|grave|\bwar\b|interior|inside|indoor|close-?up|detail|aerial|luftbild|view from|views from|seen from|\bfog|constructi|demolit|plaque|\bpress\b|conference|meeting|politician|president|minister|ship|submarine|aircraft|airplane|peep|erotic|adult|\bsex/i;
+ const vale=(t,cs,de='')=>!NO.test(t.replace(/\.\w+$/,'').replace(/_/g,' ')+' · '+cs.join(' · ')+' · '+de);
  const limpia=s=>{const d=document.createElement('div');d.innerHTML=String(s||'').replace(/<(img|script|style|iframe)/gi,'<x');return d.textContent.replace(/\s+/g,' ').trim()};
- const donde=c=>c[0]===c[1]?c[0]:c[0]+' ('+c[1]+')';
- const FAMOSA=/^(París|Londres|Nueva York|Tokio|Madrid|Barcelona|Sevilla|Valencia|Bilbao|Roma|Venecia|Berlín|Ámsterdam|Atenas|Estambul|Lisboa|Moscú|San Francisco|La Habana|Río de Janeiro|El Cairo|Pekín|Hong Kong|Sídney|Washington)$/,FAMOSAS=CIUDADES.filter(c=>FAMOSA.test(c[0]));
  async function nuevas(){
-  const c=uno(Math.random()<.75?FAMOSAS:CIUDADES),d=1945+uno([0,1,2,2,3,3,3])*17,ys=[...new Set(Array.from({length:8},()=>d+R(17)))];
-  const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',maxlag:'5',generator:'search',gsrnamespace:6,gsrlimit:30,gsrsort:'random',gsrsearch:`incategory:"${ys.map(y=>`${y} in ${c[2]}`).join('|')}" filetype:bitmap ${FT}`,prop:'imageinfo|categories',cllimit:500,iiprop:'extmetadata|size|url|mime',iiextmetadatafilter:'Artist|LicenseShortName|ImageDescription',iiurlwidth:1280});
+  const s=uno(SITIOS),dec=[1950,1960,1970,1980,1990,2000];
+  const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',maxlag:'5',generator:'search',gsrnamespace:6,gsrlimit:30,gsrsort:'random',gsrsearch:`incategory:"${dec.map(d=>`${s[0]} in the ${d}s`).join('|')}" filetype:bitmap filew:>1000`,prop:'imageinfo|categories',cllimit:500,iiprop:'extmetadata|size|url|mime',iiextmetadatafilter:'Artist|LicenseShortName|ImageDescription|DateTimeOriginal',iiurlwidth:1280});
   const res=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined});if(!res.ok)throw Error('Wikimedia '+res.status);
   const j=await res.json(),sal=[],series={};if(j.error)throw Error(j.error.code);
-  for(const p of Object.values(j.query&&j.query.pages||{})){const i=p.imageinfo&&p.imageinfo[0],cs=(p.categories||[]).map(x=>x.title.slice(9)),y=cs.map(x=>/^(\d{4}) in (.+)$/.exec(x)).find(x=>x&&x[2]===c[2]);
-   if(!i||!y||i.mime!=='image/jpeg'||i.width<900||i.width/i.height<.9||i.width/i.height>2.3)continue;
-   const m=i.extmetadata||{},l=limpia(m.LicenseShortName&&m.LicenseShortName.value),au=limpia(m.Artist&&m.Artist.value).slice(0,60);
-   if(!l||!vale(p.title.slice(5),cs,limpia(m.ImageDescription&&m.ImageDescription.value).slice(0,300)))continue;
-   /* de una misma tanda del mismo autor y año, dos como mucho */
-   const s=au+y[1];if((series[s]=(series[s]||0)+1)>2)continue;
-   sal.push({id:'w'+p.pageid,img:i.thumburl.split('?')[0],a:+y[1],lat:c[3],lon:c[4],q:donde(c),c:(au||'Autor desconocido')+' · '+l})}
+  for(const p of Object.values(j.query&&j.query.pages||{})){const i=p.imageinfo&&p.imageinfo[0],cs=(p.categories||[]).map(x=>x.title.slice(9)),d=cs.map(x=>/ in the (\d{4})s$/.exec(x)).find(Boolean);
+   if(!i||!d||i.mime!=='image/jpeg'||i.width/i.height<.95||i.width/i.height>2.1)continue;
+   /* el año sale de la ficha y tiene que cuadrar con la década de la categoría */
+   const m=i.extmetadata||{},v=k=>limpia(m[k]&&m[k].value),y=/\b(19|20)\d\d\b/.exec(v('DateTimeOriginal')),l=v('LicenseShortName'),au=v('Artist').slice(0,60);
+   if(!y||Math.floor(y[0]/10)*10!==+d[1]||!l||!vale(p.title.slice(5),cs,v('ImageDescription').slice(0,300)))continue;
+   const t=au+y[0];if((series[t]=(series[t]||0)+1)>2)continue;
+   sal.push({id:'w'+p.pageid,img:i.thumburl.split('?')[0],a:+y[0],lat:s[2],lon:s[3],q:s[1],c:(au||'Autor desconocido')+' · '+l})}
   return sal}
- const PORCIUDAD=Object.values(ALBUM.reduce((m,x)=>((m[x[1]]=m[x[1]]||[]).push(x),m),{}));
- let sitioAnt='';
- /* primero se elige ciudad y luego foto: así una ciudad con muchas no se come el álbum */
- const delAlbum=()=>{const l=PORCIUDAD.map(g=>g.filter(x=>!usada('foto','w'+x[0])&&!cola.some(f=>f.id==='w'+x[0]))).filter(g=>g.length),nom=g=>donde(CIUDADES[g[0][1]]),ant=cola.length?cola[cola.length-1].q:sitioAnt,otras=l.filter(g=>nom(g)!==ant);
-  if(!l.length)return null;const q=otras.length?otras:l,fa=q.filter(g=>FAMOSA.test(CIUDADES[g[0][1]][0])),x=uno(uno(fa.length&&Math.random()<.7?fa:q)),c=CIUDADES[x[1]];return{id:'w'+x[0],img:x[3].replace('~','https://thumb.wikimedia.org/wikipedia/commons/thumb/'),a:x[2],lat:c[3],lon:c[4],q:donde(c),c:x[4]}};
- /* la reserva antigua («calo-fotos») venía sin este filtro: se tira */
- try{localStorage.removeItem('calo-fotos')}catch(e){}
- let reserva=lee('calo-fotos-2',[]);reserva=Array.isArray(reserva)?reserva.filter(x=>x&&x.id&&x.img&&x.a&&x.c):[];
+ const PROPIAS=TG.map(x=>({...x,id:x.img,img:'img/'+x.img,col:x.a===1958?0:1}));
+ const FOTOS=PROPIAS.concat(ALBUM.map(x=>({id:'w'+x[0],q:x[1],lat:x[2],lon:x[3],a:x[4],col:x[5],img:x[6].replace('~','https://thumb.wikimedia.org/wikipedia/commons/thumb/'),c:x[7]})));
+ const pais=f=>(/\(([^)]*)\)$/.exec(f.q)||[,f.q])[1];
+ const cola=[];let sitioAnt='',tocan=[];
+ /* colores por parejas, en orden al azar: la mitad justa sin que se note el turno */
+ const tocaCol=()=>{if(!tocan.length)tocan=R(2)?[0,1]:[1,0];return tocan[0]};
+ const elige=(l,justo)=>{const libres=l.filter(f=>!usada('foto',f.id)&&!cola.some(x=>x.id===f.id));if(!libres.length)return null;
+  const c=tocaCol(),t=libres.filter(f=>f.col===c);if(justo&&!t.length)return null;const q=t.length?t:libres,ant=cola.length?pais(cola[cola.length-1]):sitioAnt,o=q.filter(f=>pais(f)!==ant);
+  /* primero país y luego foto: así un país con muchas no se come el álbum */
+  const g={};for(const f of o.length?o:q)(g[pais(f)]=g[pais(f)]||[]).push(f);const k=Object.keys(g).flatMap(p=>Array(Math.min(4,g[p].length)).fill(p));return uno(g[uno(k)])};
+ const gasta=f=>{const i=tocan.indexOf(f.col);tocan.splice(i<0?0:i,1)};
+ const quedan=()=>FOTOS.filter(f=>!usada('foto',f.id)).length;
+ for(const k of ['calo-fotos','calo-fotos-2'])try{localStorage.removeItem(k)}catch(e){}
+ let reserva=[];const mala=x=>!(x&&x.id&&x.img&&x.a&&x.c&&x.col!=null);
+ {const r=lee('calo-fotos-3',[]);if(Array.isArray(r))reserva=r.filter(x=>!mala(x))}
  let proxima=0; // como mucho una consulta por minuto; si Wikimedia pide calma, diez minutos
- async function reponer(){if(Date.now()<proxima||reserva.length>400)return;proxima=Date.now()+60000;
-  try{const ya=new Set(reserva.map(x=>x.id));reserva.push(...(await nuevas()).filter(x=>!ya.has(x.id)&&!usada('foto',x.id)));pon('calo-fotos-2',reserva)}catch(e){proxima=Date.now()+600000}}
- const deReserva=()=>{reserva=reserva.filter(x=>!usada('foto',x.id));const l=reserva.filter(x=>!cola.some(y=>y.id===x.id)),ant=cola.length?cola[cola.length-1].q:sitioAnt,o=l.filter(x=>x.q!==ant);return l.length?uno(o.length?o:l):null};
- const cola=[];let ocupada=false;
- const precarga=f=>new Promise((ok,no)=>{const i=new Image(),t=setTimeout(()=>no(),12000);i.onload=()=>{clearTimeout(t);ok(f)};i.onerror=()=>{clearTimeout(t);no()};i.src=f.img});
+ async function reponer(){if(quedan()>12||Date.now()<proxima||reserva.length>200)return;proxima=Date.now()+60000;
+  try{const ya=new Set(reserva.concat(FOTOS).map(x=>x.id));reserva.push(...(await nuevas()).filter(x=>!ya.has(x.id)&&!usada('foto',x.id)).map(x=>({...x,col:1})));pon('calo-fotos-3',reserva)}catch(e){proxima=Date.now()+600000}}
+ /* en color si los tonos varían; en blanco y negro o sepia son todos iguales */
+ const esColor=i=>{const c=document.createElement('canvas');c.width=40;c.height=30;const g=c.getContext('2d');g.drawImage(i,0,0,40,30);const p=g.getImageData(0,0,40,30).data,s=[];for(let k=0;k<p.length;k+=4)s.push(p[k]-p[k+2]);const m=s.reduce((a,b)=>a+b)/s.length;return Math.sqrt(s.reduce((a,b)=>a+(b-m)**2,0)/s.length)>9?1:0};
+ let ocupada=false;
+ const precarga=(f,mira)=>new Promise((ok,no)=>{const i=new Image(),t=setTimeout(()=>no(),12000);if(mira)i.crossOrigin='anonymous';i.onload=()=>{clearTimeout(t);if(mira)try{f.col=esColor(i)}catch(e){}ok(f)};i.onerror=()=>{clearTimeout(t);no()};i.src=f.img});
  async function preparar(){if(ocupada)return;ocupada=true;let fallos=0;
-  while(cola.length<3&&fallos<5){try{const f=(Math.random()<.7&&deReserva())||delAlbum()||deReserva();if(!f){fallos++;await reponer();continue}cola.push(await precarga(f))}catch(e){fallos++}}
+  while(cola.length<3&&fallos<5){try{let f=elige(FOTOS),mira=false;if(!f){f=elige(reserva);mira=true}if(!f){fallos++;await reponer();continue}await precarga(f,mira);gasta(f);cola.push(f)}catch(e){fallos++}}
   ocupada=false;reponer()}
- function foto(){let f=cola.shift();if(!f){const l=TG.map(x=>({...x,id:x.img,img:'img/'+x.img})).filter(x=>!usada('foto',x.id));f=l.length?uno(l):delAlbum()||{...uno(TG)};if(!/\//.test(f.img))f.img='img/'+f.img}sitioAnt=f.q;marca('foto',f.id||f.img);setTimeout(preparar,1500);return f}
+ function foto(){let f=cola.shift();if(!f){f=elige(PROPIAS,true)||elige(FOTOS)||elige(reserva)||uno(FOTOS);gasta(f)}
+  sitioAnt=pais(f);marca('foto',f.id);setTimeout(preparar,1500);return f}
 
  /* cuántas distintas hay de cada tipo, contadas de verdad */
  const cuantas=()=>Object.fromEntries(Object.entries({cerca:CERCA,amigo:AMIGOS,reto:RETOS,quien:QUIENES,bicho:BICHOS}).map(([k,l])=>{const s=new Set(),d={};for(const f of l){const a=s.size;for(let i=0;i<f.n;i++){const q=f.q(i);if(q)s.add(clave(q))}d[f.id]=s.size-a}return[k,{total:s.size,...d}]}));
- return{cerca,amigo,reto,quien,bicho,foto,preparar,cola,nuevas,vale,cuantas,ultima:k=>ultima[k],reserva:()=>reserva,generadores:CERCA.map(f=>[f.p,()=>f.q(R(f.n))]),vistas:()=>Object.fromEntries(Object.keys(vistas).map(k=>[k,vistas[k].length]))};
+ return{cerca,amigo,reto,quien,bicho,foto,preparar,cola,nuevas,vale,fotos:()=>FOTOS,cuantas,ultima:k=>ultima[k],reserva:()=>reserva,generadores:CERCA.map(f=>[f.p,()=>f.q(R(f.n))]),vistas:()=>Object.fromEntries(Object.keys(vistas).map(k=>[k,vistas[k].length]))};
 })();
