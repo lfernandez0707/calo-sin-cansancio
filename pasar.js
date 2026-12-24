@@ -24,6 +24,7 @@ let pasaSeguro=false;
 function pasarPinta(){
  let b=$('pasar');if(!b){b=document.createElement('button');b.id='pasar';b.dataset.p='abre';b.setAttribute('aria-label','Pasar o saltar');b.title='Pasar o saltar';
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7ZM11 5l8 7-8 7ZM19 5h3v14h-3Z" fill="currentColor"/></svg>';document.body.appendChild(b)}
+ let m=$('salir');if(!m){m=document.createElement('button');m.id='salir';m.dataset.t='modos';m.textContent='◀ Menú';document.body.appendChild(m)}m.hidden=!G||G.fase==='sala';
  b.hidden=!G||G.fase==='sala';const d=$('dpasa');if(d&&d.open){if(b.hidden)d.close();else if(d.dataset.k!==G.k+G.fase)pasarPanel()}}
 function pasarPanel(){
  let d=$('dpasa');if(!d){d=document.createElement('dialog');d.id='dpasa';document.body.appendChild(d);d.addEventListener('close',()=>pasaSeguro=false)}

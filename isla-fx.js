@@ -12,18 +12,57 @@ const IslaFx=(()=>{
  document.addEventListener('click',e=>{if(!e.target.closest('#isfx'))return;e.stopPropagation();const f=al;quita();if(f)f()},true);
  const luego=(ms,f)=>setTimeout(f,ms/vel),az=(a,b)=>a+Math.random()*(b-a),veces=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 
- /* ---- el dado: un cubo de verdad, de seis caras. El número ya está sorteado: aquí solo se elige en qué postura acaba ---- */
- const PUN={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},POS={1:[0,0],6:[0,180],2:[-90,0],5:[90,0],3:[0,-90],4:[0,90]};
- const cara=(v,k)=>`<svg class="f${k}" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="15"/>${PUN[v].map(i=>`<circle cx="${25+i%3*25}" cy="${25+Math.floor(i/3)*25}" r="${v===1?13:9.5}"/>`).join('')}</svg>`;
- const cubo=(v,lados=6,tipo='',i=0)=>`<div class="fxd ${tipo}" style="--rx:${POS[v][0]}deg;--ry:${POS[v][1]}deg;--i:${i}"><i class="so"></i><div class="cae"><div class="vis"><div class="cub">${[1,2,3,4,5,6].map(k=>cara(k===v?v:(k-1)%lados+1,k+(k===v?' val':''))).join('')}</div></div></div>${veces(6,k=>`<u style="--x:${(k-2.5)*1.1}em;--y:${-.3-(k%3)*.45}em"></u>`)}</div>`;
- function suenaDado(){[.42,.74,.98].forEach((s,i)=>hit(s/vel,.55-.14*i,.1,600+i*250));luego(1350,ding)}
+ /* ---- el dado: un cubo dibujado punto a punto en un lienzo, sin 3D del navegador (hay teles que lo aplanan y salían dos papeles).
+    El número ya está sorteado: aquí solo se elige en qué postura acaba, con esa cara arriba ---- */
+ const PUN={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},RAD=Math.PI/180,TINTA='#1b120c',DT=1750;
+ const TONO={'':[255,250,240],oro:[247,191,47],plata:[207,214,220],bronce:[222,146,82]};
+ const mul=(A,B)=>A.map(f=>[0,1,2].map(j=>f[0]*B[0][j]+f[1]*B[1][j]+f[2]*B[2][j])),ap=(A,p)=>A.map(f=>f[0]*p[0]+f[1]*p[1]+f[2]*p[2]);
+ const gira=(x,y,z,g)=>{const c=Math.cos(g*RAD),s=Math.sin(g*RAD),k=1-c;return[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]]};
+ /* cada cara: hacia dónde mira y sus dos lados */
+ const CARAS={1:[[0,1,0],[1,0,0],[0,0,1]],6:[[0,-1,0],[1,0,0],[0,0,1]],2:[[0,0,1],[1,0,0],[0,1,0]],5:[[0,0,-1],[1,0,0],[0,1,0]],3:[[1,0,0],[0,0,1],[0,1,0]],4:[[-1,0,0],[0,0,1],[0,1,0]]};
+ const ARRIBA={1:gira(1,0,0,0),6:gira(1,0,0,180),2:gira(1,0,0,-90),5:gira(1,0,0,90),3:gira(0,0,1,90),4:gira(0,0,1,-90)},VISTA=gira(1,0,0,46);
+ const ESQ=[-.5,.5].flatMap(x=>[-.5,.5].flatMap(y=>[-.5,.5].map(z=>[x,y,z])));
+ function pintaDado(g,W,R,v,lados,tipo){
+  const a=W*.44,cx=W/2,gy=W*.69,baja=-Math.min(...ESQ.map(p=>ap(R,p)[1])),q=p=>{const w=ap(R,p);w[1]+=baja;const o=ap(VISTA,w),k=1/(1-o[2]*.1);return[cx+o[0]*k*a,gy-o[1]*k*a]};
+  const col=TONO[tipo]||TONO[''],rgb=s=>`rgb(${col.map(c=>Math.round(Math.min(255,c*s))).join()})`;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.lineJoin='round';
+  /* el contorno entero, de tinta y redondeado */
+  const P=ESQ.map(q).sort((m,n)=>m[0]-n[0]||m[1]-n[1]),cz=(o,m,n)=>(m[0]-o[0])*(n[1]-o[1])-(m[1]-o[1])*(n[0]-o[0]),media=l=>{const h=[];l.forEach(p=>{while(h.length>1&&cz(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)});h.pop();return h},H=[...media(P),...media([...P].reverse())];
+  g.beginPath();H.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.strokeStyle=TINTA;g.lineWidth=a*.17;g.stroke();g.strokeStyle=g.fillStyle=rgb(.8);g.lineWidth=a*.05;g.fill();g.stroke();
+  Object.keys(CARAS).forEach(k=>{const [n,u,w]=CARAS[k],en=(x,y,z=.5)=>q([0,1,2].map(i=>n[i]*z+u[i]*x+w[i]*y)),o=ap(VISTA,ap(R,n));
+   /* solo las que miran hacia aquí, contando la perspectiva */
+   const [A,B,C]=[en(0,0),en(.4,0),en(0,.4)],D=q([0,0,0]),fuera=(A[0]-D[0])*0+o[2];if(fuera<.07)return;
+   const m=ap(R,n),luz=.7+.34*Math.max(0,m[0]*-.32+m[1]*.86+m[2]*.4),e=.475,r=.3;
+   g.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([x,y],i,l)=>{const s=l[(i+3)%4],t=l[(i+1)%4],d=e-r,p1=en(x*(s[0]===x?e:d),y*(s[1]===y?e:d)),p2=en(x*(t[0]===x?e:d),y*(t[1]===y?e:d));i?g.lineTo(...p1):g.moveTo(...p1);g.quadraticCurveTo(...en(x*e,y*e),...p2)});g.closePath();
+   g.fillStyle=rgb(luz);g.fill();g.strokeStyle=TINTA;g.lineWidth=a*.035;g.stroke();
+   const c=+k===v?v:(k-1)%lados+1,R1=c===1?.15:.1;PUN[c].forEach(i=>{const x=(i%3-1)*.26,y=(Math.floor(i/3)-1)*.26;g.beginPath();for(let j=0;j<18;j++){const f=j/18*Math.PI*2,p=en(x+Math.cos(f)*R1,y+Math.sin(f)*R1);j?g.lineTo(...p):g.moveTo(...p)}g.closePath();g.fillStyle=c===1&&!tipo?'#c8281c':TINTA;g.fill()})})}
+ /* el vuelo: cae, rebota tres veces cada vez menos y se queda. TOCA: cuándo pega en la mesa */
+ const TOCA=[0,.3,.58,.78,.9,1],ALTO=[0,1.35,.5,.16,.04];
+ function vuelo(p){let i=0;while(i<4&&p>=TOCA[i+1])i++;const u=Math.min(1,(p-TOCA[i])/(TOCA[i+1]-TOCA[i]));return{h:p>=1?0:i?4*ALTO[i]*u*(1-u):4.4*(1-u*u),x:-3*(1-Math.min(1,p))**1.9,g:-980*(1-Math.min(1,p))**2.1,s:p>=1||!i?0:Math.max(0,1-u*4)*[0,.17,.1,.05,0][i]}}
+ let dando=false;
+ function lanzaDados(){
+  document.querySelectorAll('canvas.fxcv:not([data-on])').forEach(c=>{c.dataset.on=1;const W=Math.round(c.clientWidth*Math.min(2,devicePixelRatio||1))||300;c.width=c.height=W;const [v,l,t,i]=c.dataset.d.split(',');c.dd={v:+v,l:+l,t,i:+i,W,t0:performance.now()+(+i)*110,g:c.getContext('2d'),fin:mul(gira(0,1,0,+i%2?-27:24),ARRIBA[v])}});
+  if(!dando){dando=true;requestAnimationFrame(cuadro)}}
+ function cuadro(ahora){
+  let quedan=false;document.querySelectorAll('canvas.fxcv[data-on]').forEach(c=>{const d=c.dd;if(!d||d.ya)return;const p=calla()?1:Math.max(0,(ahora-d.t0)/DT),f=vuelo(p),e=1/Math.hypot(.3,.2,1);
+   pintaDado(d.g,d.W,mul(gira(.3*e,.2*e*(d.i%2?-1:1),-e,f.g*(1+d.i*.13)),d.fin),d.v,d.l,d.t);
+   c.style.transform=`translate(${(f.x/2.2*100).toFixed(2)}%,${(-f.h/2.2*100).toFixed(2)}%) scale(${(1+f.s).toFixed(3)},${(1-f.s).toFixed(3)})`;
+   const s=c.previousElementSibling;if(s){s.style.transform=`translateX(${(f.x/1.3*100).toFixed(1)}%) scale(${(1/(1+f.h*.5)).toFixed(3)})`;s.style.opacity=(1/(1+f.h*.9)).toFixed(3)}
+   if(p>=1)d.ya=true;else quedan=true});
+  if(quedan)requestAnimationFrame(cuadro);else dando=false}
+ const cubo=(v,lados=6,tipo='',i=0)=>{setTimeout(lanzaDados,0);setTimeout(lanzaDados,80);return `<div class="fxd ${tipo}" style="--i:${i}"><i class="so"></i><canvas class="fxcv" data-d="${v},${lados},${tipo},${i}"></canvas>${veces(6,k=>`<u style="--x:${(k-2.5)*1.1}em;--y:${-.3-(k%3)*.45}em"></u>`)}</div>`};
+ function suenaDado(){[1,2,3,4].forEach(k=>hit(TOCA[k]*DT/1000/vel,.55-.13*(k-1),.1,600+k*230));luego(DT+60,ding)}
 
  /* ---- el sorteo: las tarjetas pasan deprisa, frenan y la elegida salta al frente ---- */
  const dib=id=>{try{return DIB[id]?DIB[id]():''}catch(e){return''}},carta=j=>`<div class="fxc"><div>${dib(j.id)}</div><b>${esc(j.name)}</b></div>`;
- function sorteo(l,j,titulo){
-  const o=l.filter(x=>x.id!==j.id),N=16,fila=Array.from({length:N+3},(_,i)=>i===N?j:o.length?o[(i*7+3)%o.length]:j);
-  if(!escena('fxsor',`<h2>${esc(titulo)}</h2><div class="fxven"><div class="fxrod" style="--n:${N}">${fila.map((x,i)=>i===N?carta(x).replace('fxc','fxc ele'):carta(x)).join('')}</div></div><i class="fxfl"></i><strong>${esc(j.name)}</strong>`,2600))return false;
-  for(let i=1;i<15;i++)hit(1.5*(i/15)**2.3/vel,.22,.04,1500);luego(1520,()=>{hit(0,.7,.2,900);fanfare()});return true}
+ /* a qué velocidad pasan: la misma curva que la hoja de estilos, para que cada tarjeta suene al pasar */
+ const curva=x=>{let a=0,b=1;for(let i=0;i<24;i++){const s=(a+b)/2,X=3*(1-s)**2*s*.14+3*(1-s)*s*s*.24+s**3;X<x?a=s:b=s}const s=(a+b)/2;return 3*(1-s)**2*s*.5+3*(1-s)*s*s+s**3};
+ /* las tarjetas pasan deprisa, se van frenando, dudan entre dos y la elegida cae al centro */
+ function sorteo(l,j,titulo,corto){
+  const o=l.filter(x=>x.id!==j.id),N=corto?18:28,T=corto?4300:6900,fila=Array.from({length:N+3},(_,i)=>i===N?j:o.length?o[(i*7+3)%o.length]:j);
+  if(!escena('fxsor',`<h2>${esc(titulo)}</h2><div class="fxven"><div class="fxrod" style="--n:${N}">${fila.map((x,i)=>i===N?carta(x).replace('fxc','fxc ele'):carta(x)).join('')}</div><b class="fxpu"></b></div><i class="fxfl"></i><strong>${esc(j.name)}</strong>`,T))return false;
+  const rueda=T*.7/1000,van=N-.47+1.5;for(let i=1,p=0;i<van;i++){while(p<1&&curva(p)*van<i)p+=.002;hit(p*rueda/vel,.16+.16*p,.04,1700-700*p)}
+  luego(T*.79,()=>hit(0,.35,.12,500));luego(T*.82,()=>{hit(0,.7,.2,900);fanfare()});return true}
 
  /* ---- las dos caras del duelo, y a quién le toca ---- */
  const lado=(x,c)=>`<div class="fxla ${c}" style="--c:${x.c}">${x.cara}<b>${esc(x.n)}</b></div>`;

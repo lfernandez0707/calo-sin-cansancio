@@ -149,3 +149,9 @@ body.entele:has(#fichas.muchos) .cartel .titj{font-size:min(4.3vw,8vh);line-heig
 #pand:has(.jgs){width:min(94vw,max(1080px,60em))}
 /* 13 o más: el nombre entero, aunque sea más pequeño */
 #fichas.muchos:not(.caras) .fi span{font-size:.66em}
+
+/* la ruleta, más larga y frenando poco a poco (el tiempo lo acompaña girar() en tele.js) */
+.entele .wheel{transition:transform 8.8s cubic-bezier(.16,.5,.12,1)}
+/* salir al menú, siempre a mano menos en la sala, que ya lo lleva entre sus botones */
+#salir{position:fixed;left:10px;bottom:8px;z-index:44;padding:.35em .8em;border:3px solid var(--ink);border-radius:12px;background:#1f6f78;color:var(--cr);font:800 clamp(14px,1.1vw,20px) Vollkorn,serif;cursor:pointer}#salir[hidden]{display:none}#salir:focus-visible{outline:4px solid var(--yel)}
+body.entele:has(#salir:not([hidden])) #fichas:has(.fi:nth-child(5)){box-sizing:border-box;padding-left:calc(26px + max(74px,6vw))}
