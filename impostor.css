@@ -2,6 +2,7 @@
 .icat{margin:0;font-size:calc(var(--z,1)*1.5em)}.icat b{font:400 1.05em/1.1 var(--tit);color:var(--red)}
 .entele .imt .prota .cara{height:calc(var(--z)*20vh)}
 .juego:has(.imsig){grid-template-columns:minmax(0,1fr) auto;column-gap:1.2em;align-items:center}.juego:has(.imsig)>:is(.ghead,.centro){grid-column:1/-1}
+@media (max-width:374px){.secreto b{font-size:34px}}
 .secreto small{display:block;margin-top:.6em;font:italic 18px var(--txt)}
 .secreto.tapado{width:100%;border:0;transform:none;padding:12vh 12px}.secreto.tapado span{display:block;font:italic 18px var(--txt)}.secreto.tapado b{font-size:32px}
 /* tres ajustes en una fila */

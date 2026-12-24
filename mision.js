@@ -270,10 +270,10 @@ function tocaM(e){const b=e.target.closest('button');if(!b||b.disabled)return;co
  else if(d.por){pilla=false;apuntaYo({est:'pi',por:d.por});scrollTo(0,0)}
  else if(d.corr)apuntaYo({est:'',por:''});
  else if(d.cambia)pregunta('¿Cambiar de misión?','Solo se puede una vez y no podrás volver a esta.','Cambiarla',()=>{apuntaYo({cam:1,est:'',por:''});toast('Ya tienes otra. Mírala con disimulo')})}
-/* la misión solo se ve mientras se mantiene pulsado. El texto no está en la página hasta ese momento */
-function aprieta(){const c=$('app');let tecla=false;
- const ver=()=>{const t=$('papel');if(!t||viendo||!yo)return;viendo=true;t.textContent=mia();t.classList.add('ve')},tapa=()=>{if(!viendo)return;viendo=tecla=false;const t=$('papel');if(t){t.classList.remove('ve');t.textContent='Alto secreto'}pintaM()};
- c.addEventListener('pointerdown',e=>{if(e.target.closest('#mira')){e.preventDefault();ver()}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,tapa));addEventListener('blur',tapa);document.addEventListener('visibilitychange',tapa);
+/* la misión solo se ve mientras se mantiene pulsado; a quien da solo un toque se le queda 6 segundos, y otro toque la tapa. El texto no está en la página hasta ese momento */
+function aprieta(){const c=$('app');let tecla=false,desde=0,luego=0;
+ const ver=()=>{const t=$('papel');if(!t||viendo||!yo)return;viendo=true;desde=Date.now();t.textContent=mia();t.classList.add('ve')},tapa=()=>{clearTimeout(luego);if(!viendo)return;viendo=tecla=false;const t=$('papel');if(t){t.classList.remove('ve');t.textContent='Alto secreto'}pintaM()};
+ c.addEventListener('pointerdown',e=>{if(e.target.closest('#mira')){e.preventDefault();if(viendo)tapa();else ver()}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{clearTimeout(luego);if(viendo&&Date.now()-desde<700)luego=setTimeout(tapa,6000);else tapa()}));addEventListener('blur',tapa);document.addEventListener('visibilitychange',tapa);
  c.addEventListener('contextmenu',e=>{if(e.target.closest('#mira'))e.preventDefault()});
  c.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.id==='mira'){e.preventDefault();if(!e.repeat){tecla=true;ver()}}});addEventListener('keyup',()=>{if(tecla)tapa()})}
 const secreto=()=>`<div class="papel" id="papel" aria-live="polite">Alto secreto</div><button class="btn big teal" id="mira">Mantén pulsado para verla</button>`;

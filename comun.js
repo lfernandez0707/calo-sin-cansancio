@@ -1,6 +1,12 @@
 /* El cuñado sabelotodo: piezas comunes (dibujos, mapa, sonido) */
 const S={muted:false};
 const $=id=>document.getElementById(id);
+/* iPhone con iOS 15.0-15.3 y navegadores viejos: no tienen <dialog>. Este apaño abre, cierra y avisa igual */
+if(!('showModal' in document.createElement('dialog'))){
+ const P=window.HTMLUnknownElement.prototype;Object.defineProperty(P,'open',{configurable:true,get(){return this.hasAttribute('open')}});
+ P.show=P.showModal=function(){this.setAttribute('open','');this.setAttribute('role','dialog');this.setAttribute('aria-modal','true')};
+ P.close=function(){if(!this.open)return;this.removeAttribute('open');const e=new Event('close');this.dispatchEvent(e);if(typeof this.onclose==='function')this.onclose(e)};
+ const e=document.createElement('style');e.textContent='dialog{display:block;position:fixed;z-index:9999;top:50%;left:50%;transform:translate(-50%,-50%);max-height:94vh;overflow:auto;box-shadow:0 0 0 200vmax #1a120bcc}dialog:not([open]){display:none!important}';document.head.prepend(e)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('es-ES');
 let toastT;

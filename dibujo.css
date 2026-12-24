@@ -8,11 +8,16 @@
 .dbc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.dbo{display:grid;grid-template-columns:repeat(3,44px) minmax(0,1.2fr) minmax(0,1fr);gap:6px}.dbh .dbo button:nth-child(n+4){font:800 16px/1 var(--txt)}
 .dbh .dbc button,.dbh .dbo button{min-height:44px;padding:0;border:3px solid var(--ink);border-radius:12px;background:var(--cr);color:var(--ink);font:400 16px var(--tit)}.dbh button:disabled{opacity:.45}
 .dbh .dbc button{background:var(--c);font:800 11px/1 var(--txt);letter-spacing:-.02em}
+/* en el móvil, los colores en dos filas si no caben anchos: tienen que acertarlos niños y mayores */
+.dbc{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dbh .dbc button{min-height:48px;font-size:16px}.dbh .dbo button{min-height:48px}
+@media (min-width:600px) and (orientation:portrait){.dbc{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:374px){.dbo{grid-template-columns:repeat(3,44px) minmax(0,1.4fr) minmax(0,1fr);gap:5px}.dbh .dbo button:nth-child(n+4){font-size:14px;letter-spacing:-.03em}}
+@media (max-height:620px) and (orientation:portrait){.dbl{width:min(100%,44vh);width:min(100%,44dvh)}}
 .dbo i{display:block;width:var(--g);height:var(--g);margin:auto;border-radius:50%;background:var(--ink)}
 .dbh [aria-pressed=true]{outline:4px solid var(--yel);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--cr)}.dbh .dbo [aria-pressed=true]{background:var(--yel)}
 .dbv{width:min(70vw,260px);aspect-ratio:1;border:4px solid var(--ink);border-radius:14px;overflow:hidden}
 .dbn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.dbn button{min-height:76px;padding:4px 0;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink)}.dbn b{display:block;font:400 34px/1 var(--tit)}.dbn small{font-size:14px}.dbn button:disabled{opacity:.5;border-style:dashed}.dbn [aria-pressed=true]{background:var(--yel)}
+.dbn button{min-height:76px;padding:4px 0;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink)}.dbn b{display:block;font:400 34px/1 var(--tit)}.dbn small{font-size:15px}.dbn button:disabled{opacity:.5;border-style:dashed}.dbn [aria-pressed=true]{background:var(--yel)}
 @media (orientation:landscape) and (max-height:500px){.enmovil #mvcuerpo:has(.dbl){grid-template-columns:auto minmax(0,1fr);align-items:start}.enmovil .dbl{width:76vh;grid-area:1/1/6/2}.enmovil #mvcuerpo:has(.dbl)>:not(.dbl){grid-column:2}.dbn{grid-template-columns:repeat(8,minmax(0,1fr))}}
 /* tele */
 .dbq .mod .cara{height:calc(var(--z)*22vh)}

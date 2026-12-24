@@ -365,7 +365,7 @@ function mvMapa(caja){
  const cuenta=()=>{sitio.textContent=bor.p?mvCerca(bor.p)+'. Toca otro punto o arrastra la chincheta.':'Toca para marcar. Pellizca para ampliar.';w.classList.toggle('marcado',!!bor.p)};
  const marcaEn=(x,y)=>{const [lon,lat]=unproj(...xy(x,y));bor.p={lat:Math.max(-85,Math.min(85,lat)),lon};mvGuarda();ponPin();cuenta();const f=$('mverr');if(f)f.textContent=''};
  const pinXY=()=>{const [x,y]=proj(bor.p.lon,bor.p.lat);return[W/2+(x-a.cx)*esca(),H/2+(y-a.cy)*esca()]};
- mvGestos(el,{agarra(x,y){if(!bor.p)return false;const q=pinXY(),si=Math.hypot(x-q[0],y-(q[1]-20))<26;pin.classList.toggle('cogida',si);return si},
+ mvGestos(el,{agarra(x,y){if(!bor.p)return false;const q=pinXY(),si=Math.hypot(x-q[0],y-(q[1]-20))<36;pin.classList.toggle('cogida',si);return si},
   mueve(dx,dy,modo){if(modo==='pin'){const q=pinXY(),[lon,lat]=unproj(...xy(Math.max(0,Math.min(W,q[0]+dx)),Math.max(0,Math.min(H,q[1]+dy))));bor.p={lat:Math.max(-85,Math.min(85,lat)),lon};ponPin()}else{a.cx-=dx/esca();a.cy-=dy/esca();mueve()}},
   zoom,toca(x,y,doble){if(doble)zoom(2.5,x,y);else{marcaEn(x,y);tick();vibra(15)}},
   fin(modo,corre){pin.classList.remove('cogida');if(modo==='pin'&&corre){mvGuarda();cuenta()}}});

@@ -4,7 +4,7 @@
 --tit:'Abril Fatface','Playfair Display',Georgia,serif;--txt:'Old Standard TT',Georgia,serif;--maq:'Special Elite','Courier New',monospace;--bd:2px solid var(--ink);--rr:3px 6px 2px 5px/5px 2px 6px 3px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;overflow-x:clip;color:var(--ink);font:400 clamp(17px,1.35vw,28px)/1.4 var(--txt);background:#33261b repeating-linear-gradient(91deg,#0000 0 118px,#0005 118px 121px,#fff1 121px 122px),#33261b;background:repeating-linear-gradient(91deg,#0000 0 150px,#0006 150px 153px,#ffffff0d 153px 154px),repeating-linear-gradient(90.500deg,#0000 0 9px,#00000024 9px 11px),#3b2a1c}
+body{min-height:100vh;overflow-x:hidden;overflow-x:clip;color:var(--ink);font:400 clamp(17px,1.35vw,28px)/1.4 var(--txt);background:#33261b repeating-linear-gradient(91deg,#0000 0 118px,#0005 118px 121px,#fff1 121px 122px),#33261b;background:repeating-linear-gradient(91deg,#0000 0 150px,#0006 150px 153px,#ffffff0d 153px 154px),repeating-linear-gradient(90.500deg,#0000 0 9px,#00000024 9px 11px),#3b2a1c}
 h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:.4em 0}
 button,input,textarea,select{font:inherit;color:inherit}
