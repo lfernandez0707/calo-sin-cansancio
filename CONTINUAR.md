@@ -27,6 +27,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `busca.js` y `busca.css`: «Busca y trae» entero (encargos, quién sale, juez, puntos y pantallas). Usa las fases `jugar`, `juicio` y `reveal`, sin añadir ninguna.
 - `maletin.js` y `maletin.css`: «El maletín» entero, con el mismo sistema. Quién tiene el premio está en `G.mal`, nunca en `G.d`; a los móviles va un sobre tapado que solo abre el de quien mira.
 - `linea.js` y `linea.css`: «La línea del tiempo» entero. Las rondas van en `RONDAS`, una por línea; los años y el orden bueno se quedan en `G.lin` hasta revelar, nunca en `G.d`. Tras añadir rondas, `node pruebas/linea.cjs`.
+- `todo.js` y `todo.css`: «Todo o nada» entero (preguntas, reparto, trampillas y pantallas). Cada ronda es una pregunta. Las monedas están en `G.todo`; la respuesta buena, en `G.it`, nunca en `G.d` hasta abrir. Los turrones se pagan en la última ronda, o en `salda()` si se salta el resto. Para añadir una pregunta, una línea en `PREGUNTAS`: nivel, pregunta, buena y tres falsas, de más a menos creíble.
 - `subasta.js` y `subasta.css`: «La subasta» entera (retos, puja, apuestas y juez). Usa las fases de siempre: `jugar` es la puja, `votar` las apuestas y `juicio` la actuación, por pasos en `G.d.est`. Para añadir un reto, una línea en `RETOS` con su mínimo y su máximo.
 - `cara-ruleta.js` y `cara-ruleta.css`: los juegos de «Cara a cara» como casillas de la ruleta (ids `c_…`). Salen de `cara-juegos.js` y se reparten con `cara-sorteo.js`, los mismos de `cara.html`: un juego nuevo allí entra aquí solo; en `CASILLA` se le pone rótulo y color. En `jugar` manda `G.d.paso` (equipos, tarjeta, reloj y parado) y en `juicio` quien lleva el mando marca quién gana. Pruebas: `node pruebas/cara-ruleta.mjs juego` y `fotos <carpeta>`.
 - `crono.js` y `crono.css`: «El cronómetro ciego». Mide el móvil con `performance.now` al apoyar el dedo y manda solo el resultado: la red no influye. Mientras se juega no puede haber música, reloj ni nada que se mueva (`Crono.callada()` y la regla `:has(.crnt)`). Objetivos en `OBJ`, en centésimas. Capturas: `node pruebas/crono-bomba.mjs <carpeta> [filtro]`.
@@ -47,7 +48,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
     node pruebas/fotos.mjs quince ../fotos
 
 - `node pruebas/ejecutar.mjs turnos` comprueba en segundos los turnos y el sorteo de «¿Verdad o trola?».
-- Casos: doce, dibujo, linea, trola, busca, buscaeq, maletin, subasta, subastaeq, crono, bomba, bombaeq, cara, caraeq, carauno, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- Casos: doce, dibujo, linea, trola, busca, buscaeq, maletin, todo, subasta, subastaeq, crono, bomba, bombaeq, cara, caraeq, carauno, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
 - Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
 - `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
 

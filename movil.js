@@ -165,6 +165,7 @@ function pintarM(){
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
+ if(g==='todo'&&!arma)[h,clave]=Todo.movil(p,h,clave);
  mvPon('mvcab',cabM(p));
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}

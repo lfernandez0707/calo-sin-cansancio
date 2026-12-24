@@ -83,6 +83,7 @@ class Robot{
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
+  if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
@@ -91,6 +92,9 @@ class Robot{
   if(g==='cerca')return Math.floor(Math.random()*300);return['Pera','uvas','Plátano '+this.nombre,'melón']}
  contesta(E,M){
   const v=this.valor(E,M),g=E.juego;((this.dicho=this.dicho||{})[E.k]=this.dicho[E.k]||[]).push(v);
+  if(g==='todo'){/* a una, a veces a dos si puede ser, y el resto repartido */
+   const n=E.d.ops.length,i=Math.floor(Math.random()*n),j=(i+1)%n,mas=(o,d)=>this.toca(`[data-m=tdmas][data-i="${o}"][data-d="${d}"]`);if(!mas(i,5))return false;if(n>2&&Math.random()<.6)mas(j,5);this.toca('[data-m=tdresto]');
+   this.dicho[E.k].push([...lee(this.marco,'bor.td')]);return this.toca('[data-m=todo]')}
   if(g==='maletin'&&M.id===E.d.mira)return this.toca('[data-m=mlmira]');
   if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
   if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
