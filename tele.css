@@ -131,3 +131,11 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .reps .cara,.reps .inc{display:block;margin:auto;height:calc(var(--z,1)*min(24vh,7em))}.reps .inc{font:400 calc(var(--z,1)*5em)/1.4 var(--tit);color:var(--line);height:auto}.reps .ya .cara{animation:suelta .4s}
 .reps b{display:block;font:400 calc(var(--z,1)*1.15em)/1.1 var(--tit);color:var(--c);overflow-wrap:anywhere}.reps i{display:block;font-size:calc(var(--z,1)*.85em);color:var(--mut)}
 .reps.muchos>div{width:calc(var(--z,1)*5.4em)}.reps.muchos .cara{height:calc(var(--z,1)*min(16vh,4.6em))}.reps.muchos .inc{font-size:calc(var(--z,1)*3.3em)}
+/* pasar o saltar: siempre en la esquina; el de pantalla completa se aparta a su izquierda */
+#pasar{position:fixed;z-index:40;top:calc(1.2vh + 14px);right:calc(1vw + 16px);width:48px;height:48px;padding:9px;border:4px solid var(--ink);border-radius:50%;background:var(--cr);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}#pasar svg{display:block;width:100%;height:100%}#pasar[hidden]{display:none}
+.entele:has(#pasar:not([hidden])) #llena{right:calc(1vw + 74px)}
+body.entele:has(#pasar:not([hidden])) :is(.ghead,.fecha){padding-right:64px;min-height:52px}body.entele:has(#pasar:not([hidden])):has(#llena:not([hidden])) :is(.ghead,.fecha){padding-right:122px}
+#dpasa{width:min(92vw,680px);background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(17px,2.7vh,30px)}#dpasa::backdrop{background:#1a120bcc}#dpasa h2{font-size:1.7em}#dpasa .ops{display:grid;gap:.7em;margin-top:.8em}#dpasa .btn{width:100%}#dpasa .btn:disabled{opacity:.4}
+#elmando{font:inherit;padding:.2em .4em;border:2px solid var(--ink);border-radius:8px;background:#fffaf0;max-width:14em}
+/* cartel con el marcador en dos filas: título en una línea y reglas más juntas, que no se salga por arriba */
+body.entele:has(#fichas.muchos) .cartel .titj{font-size:min(4.3vw,8vh);line-height:1.05;margin:0}body.entele:has(#fichas.muchos) .cartel .pasos{margin:.5em 0}body.entele:has(#fichas.muchos) .cartel .pasos li{font-size:1.08em;line-height:1.18;padding:.26em 0}body.entele:has(#fichas.muchos) .cartel .pie{margin-top:.2em}

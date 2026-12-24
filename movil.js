@@ -77,7 +77,11 @@ const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento
 
 /* ---- piezas ---- */
 const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&E.sig&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span><button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}</div>`:''};
+const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.salta.q:'';if(!l.length)return '';
+ if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
+ if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
+ return (l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}${mvSalta()}</div>`:''};
 const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
 const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -266,6 +270,8 @@ const ACM={
  sal(){const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
  cara(){const p=E.js.find(x=>x.id===M.id);if(p)Taller.abre(p.f,p.c,c=>{if(c===p.f)return;M.f=c;memo('cara',c);mvDice({t:'cara',id:M.id,f:c})},E.js.filter(x=>x.id!==M.id).map(x=>x.f))},
  sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
+ salta(b){M.salta={k:E.k+E.fase,q:b.dataset.q};pintarM()},
+ saltasi(b){if(!mvDice({t:'salta',q:b.dataset.q,id:M.id,k:E.k,fase:E.fase}))return;M.salta=null;b.disabled=true;vibra(30)},
  otra(b){if(!mvDice({t:'otra',id:M.id,k:E.k}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500)},
  corrige(){edita=true;if(E.juego==='time'&&env&&!bor.p){bor.p={lat:env.v.lat,lon:env.v.lon};bor.y=env.v.y}pintarM();const i=document.querySelector('#cif,#txt,#r0');if(i)i.focus()},
  deja(){edita=false;pintarM()},

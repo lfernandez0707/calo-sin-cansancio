@@ -10,7 +10,10 @@ const Corto=(()=>{
   app.querySelectorAll('img,svg,canvas,button,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b').forEach(e=>mete(e.getBoundingClientRect()));
   /* el número de cada regla se dibuja con CSS y no sale como texto */app.querySelectorAll('.pasos li').forEach(e=>{const r=e.getBoundingClientRect();g.selectNodeContents(e);mete(new DOMRect(r.left,r.top,g.getBoundingClientRect().left-r.left,r.height))});const f=document.getElementById('llena');if(f&&!f.hidden)mete(f.getBoundingClientRect());return l};
  const libre=(l,x,y,w,h)=>x>=0&&y>=0&&x+w<=innerWidth&&!l.some(r=>r.left<x+w&&r.right>x&&r.top<y+h&&r.bottom>y);
- function sitio(){const c=caja();if(!c||c.hidden)return false;const s=document.querySelector('#app .hoja,#app .podium,#app section');if(!s)return false;
+ function sitio(){const c=caja();if(!c||c.hidden)return false;
+  /* mientras las reglas estén entrando no se sabe qué hueco queda: en una tele lenta pueden tardar */
+  if([...document.querySelectorAll('.pasos li')].some(e=>e.getAnimations&&e.getAnimations().some(a=>a.playState!=='finished'))){c.classList.add('fuera');busca();return false}
+  const s=document.querySelector('#app .hoja,#app .podium,#app section');if(!s)return false;
   const R=s.getBoundingClientRect(),l=ocupado(),B=Math.min(R.bottom,innerHeight)-innerHeight*.022,q=c.querySelector('q');
   for(const al of [.46,.38,.31,.25]){const h=innerHeight*al,w=h*(c.dataset.p==='senala'||c.dataset.p==='susto'||c.dataset.p==='baila'?.98:.78),paso=innerWidth*.02;
    for(let x=R.right-w-innerWidth*.018;x>=R.left+innerWidth*.015;x-=paso)if(libre(l,x,B-h,w,h)){
@@ -35,10 +38,11 @@ const Corto=(()=>{
 })();
 /* ilustraciones nuevas en el sitio de los dibujos anteriores */
 ['time','cerca','amigo','reto','bicho','quien'].forEach(k=>DIB[k]=()=>`<img class="cj" src="img/corto/${k}.webp" alt="" width="400" height="400">`);
-/* la familia: cada retrato ya hecho tiene su busto; los inventados en el taller siguen con su caricatura */
-(()=>{const n=Object.fromEntries(Retrato.HECHOS.map((h,i)=>[h,i+1])),antes=Retrato.svg,busto=r=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="img/corto/${r}.webp" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax meet"/></svg>`;
+/* las caras llevan ?c=2 para que ningún móvil enseñe las antiguas que tenga guardadas: súbelo aquí, en amigo.js y en clave.js si cambian.
+   la familia: cada retrato ya hecho tiene su busto; los inventados en el taller siguen con su caricatura */
+(()=>{const n=Object.fromEntries(Retrato.HECHOS.map((h,i)=>[h,i+1])),antes=Retrato.svg,CARA='.webp?c=2',busto=r=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><image href="img/corto/${r}${r[0]==='g'?CARA:'.webp'}" x="-92" y="-112" width="184" height="244" preserveAspectRatio="xMidYMax ${r[0]==='g'?'slice':'meet'}"/></svg>`;
  Retrato.svg=(f,c)=>n[f]?busto('g'+n[f]):antes(f,c);
- Personajes.LISTA.forEach((p,i)=>p.img='img/corto/g'+(i+1)+'.webp');window.bustoDe=busto})();
+ Personajes.LISTA.forEach((p,i)=>p.img='img/corto/g'+(i+1)+CARA);window.bustoDe=busto})();
 /* los dibujos se bajan de antemano, poco a poco, para que ninguno falte a mitad de la partida; si uno falla, se reintenta */
 addEventListener('load',()=>setTimeout(()=>{const l=[7,8,2,1,4,6,3,5].map(n=>'pose'+n).concat(['time','cerca','amigo','reto','bicho','quien'],[1,2,3,4,5,6,7,8].map(n=>'p'+n),Array.from({length:16},(_,i)=>'g'+(i+1)));let fallos=0;
- const baja=()=>{const n=l.shift();if(!n)return;const i=new Image();i.onload=baja;i.onerror=()=>{if(++fallos<20){l.push(n);setTimeout(baja,2500)}};i.src='img/corto/'+n+'.webp'};baja();baja()},1500));
+ const baja=()=>{const n=l.shift();if(!n)return;const i=new Image();i.onload=baja;i.onerror=()=>{if(++fallos<20){l.push(n);setTimeout(baja,2500)}};i.src='img/corto/'+n+(/^g/.test(n)?'.webp?c=2':'.webp')};baja();baja()},1500));

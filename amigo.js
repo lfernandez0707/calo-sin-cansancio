@@ -14,7 +14,7 @@ let fam=lee('calo-familia')||{},est,giro=0,girando=false,editando=false,abierta=
 function leeEstado(){const g=lee('calo-amigo')||{},ob=x=>x&&typeof x==='object'?x:null;
  est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],pant:g.pant||''}}
 leeEstado();
-const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp" alt="">`;
+const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
 const vivos=()=>IDS.filter(nombre),quedan=()=>vivos().filter(id=>!est.sal.includes(id));
 /* el último no se guarda: sale solo cuando no queda nadie más */
 const orden=()=>{const o=est.sal.filter(nombre),q=quedan();return q.length===1&&o.length?[...o,q[0]]:o};
