@@ -25,10 +25,10 @@
  J(1).visto=0;hola(0);Juntos.late();ok(J(0)&&G.con.b1&&G.resp.b0===4&&sano(),'si se apaga el que representa, coge el mando el otro');
  G.fase='ruleta';J(0).s=11;oir({t:'separa',id:'b1'});ok(lista().length===4&&J(0).s===11&&J(1).s===11&&J(0).n==='Ana'&&J(1).f==='@2'&&!J(0).g&&sano(),'al separar, cada uno con los del grupo');
  /* gente sin móvil */
- nueva(3);const tito=Retrato.azar();J(0).s=6;oir({t:'junta',id:'b0',ids:['b0'],nu:[{i:'xa1',n:'Tito',f:tito},{i:'@9',n:'Yaya',f:'@9'},{i:'@2',n:'Falsa',f:'@2'},{i:'@10',n:'Berto',f:'@10'},{i:'zz',n:'M',f:'@11'},{i:'@12',n:'',f:'@12'}],rep:'b0'});
+ nueva(3);const tito=Retrato.azar();J(0).s=6;oir({t:'junta',id:'b0',ids:['b0'],nu:[{i:'xa1',n:'Tito',f:tito},{i:'@9',n:'Rita',f:'@9'},{i:'@2',n:'Falsa',f:'@2'},{i:'@10',n:'Berto',f:'@10'},{i:'zz',n:'M',f:'@11'},{i:'@12',n:'',f:'@12'}],rep:'b0'});
  ok(J(0).g.length===3&&J(0).s===6&&sano(),'gente sin móvil: entra quien es válido, sin personajes ocupados ni nombres repetidos ('+J(0).n+')');
- oir({t:'hola',id:'z',n:'Yaya',f:'@9',ses:'q'});ok(!G.j.z&&G.con.z&&G.con.z.a==='b0'&&sano(),'si luego abre su móvil, entra en su grupo');
- oir({t:'separa',id:'z'});ok(G.j.z&&G.j.z.n==='Yaya'&&G.j.z.s===6&&J(0).g.length===2&&sano(),'y puede salir ella sola del grupo');
+ oir({t:'hola',id:'z',n:'Rita',f:'@9',ses:'q'});ok(!G.j.z&&G.con.z&&G.con.z.a==='b0'&&sano(),'si luego abre su móvil, entra en su grupo');
+ oir({t:'separa',id:'z'});ok(G.j.z&&G.j.z.n==='Rita'&&G.j.z.s===6&&J(0).g.length===2&&sano(),'y puede salir ella sola del grupo');
  oir({t:'separa',id:'b0'});ok(!J(0).g&&lista().length===4,'el que representa los separa');J(0).s=9;oir({t:'hola',id:'w',n:'Tito',f:tito,ses:'w'});ok(G.j.w&&G.j.w.s===6&&G.j.w.f===tito,'quien iba sin móvil entra luego con los turrones que tenía el grupo');
  /* muchos y límites */
  nueva(5);junta([0,1,2,3,4]);ok(lista().length===5,'a media partida no se pueden juntar todos');junta([3,0,1,2]);ok(lista().length===2&&J(3).g.length===4&&G.orden[0]==='b3'&&sano(),'cuatro en uno, y conserva el primer puesto de la fila');

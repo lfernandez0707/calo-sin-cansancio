@@ -111,12 +111,12 @@ const CASOS={
   await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');
   /* desde el móvil: alguien sin móvil y alguien que ya había entrado */
   await lleva(ana,'[data-m=jabre]');await lleva(ana,'[data-m=jtoca][data-id="@9"]');ana.toca(`[data-m=jtoca][data-id="${id(berto)}"]`);ana.toca('[data-m=jsigue]');await hasta(()=>ana.q('#jn0'),3000,'pide el nombre de quien no tiene móvil');
-  comprueba(ana.marco.contentDocument.querySelectorAll('[data-m=jrep]').length===2,'deja elegir entre los dos móviles');ana.toca('[data-m=jlisto]');comprueba(/Falta/.test(ana.q('#mverr').textContent),'sin nombre no sigue');ana.pon('#jn0','Yaya');ana.toca('[data-m=jlisto]');s.n=4;
+  comprueba(ana.marco.contentDocument.querySelectorAll('[data-m=jrep]').length===2,'deja elegir entre los dos móviles');comprueba(ana.q('#jn0').value===ana.marco.contentWindow.eval("NOMBRES[8]"),'el nombre de la familia ya sale puesto');ana.pon('#jn0','');ana.toca('[data-m=jlisto]');comprueba(/Falta/.test(ana.q('#mverr').textContent),'sin nombre no sigue');ana.pon('#jn0','Rita');ana.toca('[data-m=jlisto]');s.n=4;
   comprueba(await hasta(()=>G().orden.length===4&&p(ana).g.length===3,8000),'tres personas en un jugador: '+(p(ana)||{}).n);
-  comprueba(await hasta(()=>berto.q('[data-m=jlleva]')&&/Juegas con Ana y Yaya/.test(berto.q('h2').textContent),6000),'el otro móvil dice con quién juega');
-  const silla=[...d().querySelectorAll('.silla')].find(e=>/Yaya/.test(e.textContent));comprueba(silla&&['Ana','Berto','Yaya'].every(n=>silla.textContent.includes(n))&&silla.querySelectorAll('.varias image').length===3,'en la tele, las tres caras y los tres nombres');const mo=q=>ana.marco.contentDocument.querySelector('dialog.mote '+q),
+  comprueba(await hasta(()=>berto.q('[data-m=jlleva]')&&/Juegas con Ana y Rita/.test(berto.q('h2').textContent),6000),'el otro móvil dice con quién juega');
+  const silla=[...d().querySelectorAll('.silla')].find(e=>/Rita/.test(e.textContent));comprueba(silla&&['Ana','Berto','Rita'].every(n=>silla.textContent.includes(n))&&silla.querySelectorAll('.varias>svg').length===3,'en la tele, las tres caras y los tres nombres');const mo=q=>ana.marco.contentDocument.querySelector('dialog.mote '+q),
    pide=await hasta(()=>mo('[data-mo=azar]'),6000);comprueba(pide&&!berto.marco.contentDocument.querySelector('dialog.mote'),'pregunta por el mote solo en el móvil que representa');mo('[data-mo=azar]').click();const mote=mo('input').value;mo('[data-mo=pon]').click();
-  comprueba(await hasta(()=>p(ana).n===mote&&ana.yo.mo===mote&&!mo('input'),8000)&&[...d().querySelectorAll('.silla')].some(e=>e.textContent.includes(mote)&&e.textContent.includes('Yaya')),'mote sorpresa «'+mote+'» en la tele, con los nombres debajo');
+  comprueba(await hasta(()=>p(ana).n===mote&&ana.yo.mo===mote&&!mo('input'),8000)&&[...d().querySelectorAll('.silla')].some(e=>e.textContent.includes(mote)&&e.textContent.includes('Rita')),'mote sorpresa «'+mote+'» en la tele, con los nombres debajo');
   /* desde la tele, con el móvil del segundo */
   tele('[data-t=gente]');comprueba(tele('[data-j=abre]'),'la tele tiene «Jugar juntos»');tele(`[data-j=marca][data-id="${id(carla)}"]`);tele(`[data-j=marca][data-id="${id(dani)}"]`);tele('[data-j=sigue]');tele(`[data-j=rep][data-id="${id(dani)}"]`);s.n=3;
   comprueba(p(dani)&&p(dani).g.length===2&&!p(carla)&&await hasta(()=>carla.q('[data-m=jlleva]'),6000),'juntados desde la tele, y representa el móvil elegido');const tm=()=>d().querySelector('dialog.mote');comprueba(tm()&&await hasta(()=>dani.marco.contentDocument.querySelector('dialog.mote'),6000),'al juntar en la tele, pregunta en la tele y en el móvil');tm().querySelector('input').value='Los Pavos';tm().querySelector('[data-mo=pon]').click();comprueba(p(dani).n==='Los Pavos'&&await hasta(()=>!dani.marco.contentDocument.querySelector('dialog.mote'),6000),'se contesta en la tele y se cierra en el móvil');tele('[data-h=fin]');
@@ -132,7 +132,7 @@ const CASOS={
   const t2=p(dani).s;tele('#app [data-t=gente]');tele(`[data-j=separa][data-id="${id(dani)}"]`);s.n=5;comprueba(p(carla)&&p(carla).s===t2&&p(dani).s===t2&&!p(dani).g,'la tele separa a los otros dos');comprueba(p(carla).n==='Carla'&&p(dani).n==='Dani','y cada uno recupera su nombre');tele('[data-h=fin]');
   await hasta(()=>carla.yo&&dani.yo,8000);s.pausada=false}},
  completa:{t:'3 jugadores, seis juegos, servidores reales',red:{red:'real'},n:3},
- dos:{t:'2 jugadores',n:2},
+ dos:{t:'2 jugadores',n:2,tope:480}/* con los juegos largos (rosco, bomba…) pasa de 340 s */,
  equipos:{t:'3 equipos con un móvil cada uno, todos los juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
  equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','crono','bomba','linea','todo','encuesta','rosco','letras','pesa','porc','precio']}},
