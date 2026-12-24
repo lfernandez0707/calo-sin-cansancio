@@ -72,7 +72,7 @@ figcaption small{display:block;font:800 .8em var(--txt)}
 .premio ol{list-style:none;margin:1vh auto 0;padding:0;max-width:26em;font-size:1.05em}.premio ol small{font-weight:600}
 .amg .btn.teal{color:var(--cr)}
 /* ---- votación, en el móvil ---- */
-.amov .mov{min-height:100dvh}.amov .caras{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.amov .caras .busto{height:84px}.amov .caras span{font-size:14px}.amov .caras button{padding-inline:0}.amov .caras small{font-size:12px}
+.amov .mov{min-height:100dvh}.amov .caras{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.amov .caras .busto{height:84px}.amov .caras span{font-size:16px;letter-spacing:-.02em}.amov .caras button{padding-inline:0}.amov .caras small{font-size:14px;line-height:1.1}.amov .note{font-size:16px}.amov .btn.sm{min-height:48px}
 .amov .mc .busto{height:52px}.amov .mc{display:flex;align-items:center;gap:10px;margin-bottom:14px}.amov .mc b{flex:1;font:400 20px var(--tit)}.amov .solo .busto{display:block;height:34vh;margin:12px auto}
 .envio{font-weight:800;min-height:1.4em}.envio.bien{color:#2f6b3a}.amov .btn[aria-pressed=true]{background:var(--yel)}.amov .btn{margin-top:10px}.amov .gana .busto{height:20vh}
 @media (max-width:860px){.amg{--w:calc(100vw - 48px)}.amg #app{align-items:start;padding:16px 12px 30px}.mesa{grid-template-columns:minmax(0,1fr);gap:20px}.mesa .wheelbox{justify-self:start}
