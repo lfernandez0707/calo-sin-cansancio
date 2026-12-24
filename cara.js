@@ -18,7 +18,7 @@ function leeEstado(){
  if(!['quien','ronda','marca','podio'].includes(est.pant)||est.pant==='ronda'&&!est.ronda||est.pant==='marca'&&!est.hist.length)est.pant='quien';
  S.muted=est.mudo}
 const apunta=()=>guarda('calo-cara',est);
-const nombre=id=>String(fam[id]||'').trim()||'Personaje '+id.slice(1),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+const nombre=id=>String(fam[id]||'').trim()||'Personaje '+id.slice(1),CARA=id=>`img/corto/g${id.slice(1)}.webp?c=2`,busto=id=>`<img class="busto" src="${CARA(id)}" alt="">`; /* la misma dirección en la precarga y en DIBUJOS de sw-cara.js: si no, sin red no salen */
 const cuentas=()=>Sorteo.cuentas(est.hist,est.base),activos=()=>JuegosCara.filter(j=>!est.off.includes(j.id)),posibles=()=>activos().filter(j=>Sorteo.caben(j,est.estan.length).length);
 const pon=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 const boton=(id,t,c='sm ghost',x='')=>`<button class="btn ${c}" id="${id}" ${x}>${t}</button>`;
@@ -60,7 +60,7 @@ function acaba(txt,pts,gana){
  if(gana.length){fanfare();if(!quieto())confetti(200)}else buzz()}
 
 /* ---------- cronómetro ---------- */
-const tiempos=()=>{const r=est.ronda,j=JUEGO(r.j);return j.turnos&&r.f!=='todos'?r.eq.map((_,i)=>[`${j.tiempos[0][0]}: ${equipo(r,i)}`,j.tiempos[0][1]]):j.tiempos};
+const tiempos=()=>{const r=est.ronda,j=JUEGO(r.j);return Reglamento.tramos(j,r.f,r.eq.length).map(x=>[x.t+(x.e<0?'':`: ${equipo(r,x.e)}${x.v?` (${x.v} de ${j.vueltas})`:''}`),x.s,x.e])};
 const paso=r=>JUEGO(r.j).turnos?r.turno:r.ti,seg=ms=>Math.ceil(ms/1000);
 function ponPaso(i){const r=est.ronda;if(JUEGO(r.j).turnos)r.turno=i;else r.ti=i;r.resta=tiempos()[i][1]*1000;r.corre=false;visto=0;ultSeg=-1;apunta();pinta()}
 let marca0=0;
@@ -124,31 +124,31 @@ function animar(){
  const l=[...document.querySelectorAll('.bandos .fic')],caras=est.estan,app=$('app');if(!l.length)return;app.classList.add('girando');
  const fin=l.map((_,i)=>9+Math.round(i*Math.min(5,24/l.length)));let n=0;
  const fuera=l.map(b=>b.dataset.f);
- anima=setInterval(()=>{n++;l.forEach((b,i)=>{if(b.dataset.ok)return;const ya=n>=fin[i],x=ya?fuera[i]:caras[Sorteo.azar(caras.length)];b.querySelector('img').src=`img/corto/g${x.slice(1)}.webp?c=2`;b.querySelector('span').textContent=ya?nombre(x):'¿?';if(ya){b.dataset.ok=1;b.classList.add('cae');tone(520+i*45,.18,'triangle',.2)}});
+ anima=setInterval(()=>{n++;l.forEach((b,i)=>{if(b.dataset.ok)return;const ya=n>=fin[i],x=ya?fuera[i]:caras[Sorteo.azar(caras.length)];b.querySelector('img').src=CARA(x);b.querySelector('span').textContent=ya?nombre(x):'¿?';if(ya){b.dataset.ok=1;b.classList.add('cae');tone(520+i*45,.18,'triangle',.2)}});
   if(n%2)hit(0,.18,.04,2200);if(l.every(b=>b.dataset.ok)){clearInterval(anima);anima=0;app.classList.remove('girando');ding()}},85)}
 function paraAnima(){if(!anima)return;clearInterval(anima);anima=0;$('app').classList.remove('girando');pinta()}
 const POSES=8;
 function pReglas(){
- const r=est.ronda,j=JUEGO(r.j),p=r.f==='todos'&&j.pasosTodos||j.pasos;
+ const r=est.ronda,j=JUEGO(r.j),p=Reglamento.pasos(j,r.f);
  $('app').innerHTML=`<section class="hoja reglas">${cabeza(r)}<div class="cuerpo"><ol class="tres">${p.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol><img class="pose" src="img/corto/pose${JuegosCara.indexOf(j)%POSES+1}.webp" alt=""></div>
  <ul class="avisos">${j.material?`<li><b>Hace falta</b> ${j.material}.</li>`:''}<li><b>Sentados</b> ${j.sentado}</li><li><b>${r.resto.length?'Quien mira':'Sin jurado'}</b> ${r.resto.length?j.juez:r.f==='todos'?'Decidís entre todos.':'Decidís entre los dos equipos. Si no os ponéis de acuerdo, empate.'}</li></ul>
  <div class="row pie">${prin('vale',j.mazo?'¡Listos! A la tarjeta':'¡Listos! Al reloj')}${boton('atras','Ver los equipos')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}</div></section>`;
- pon('vale',()=>{A();if(!r.tarj.length){if(j.mazo)for(let i=0;i<(r.f==='todos'?1:j.por);i++)r.tarj.push(carta(j));r.turno=r.ti=0;r.resta=tiempos()[0][1]*1000}r.fase='juego';apunta();pinta()});
+ pon('vale',()=>{A();if(!r.tarj.length){for(let i=Reglamento.cartas(j,r.f);i--;)r.tarj.push(carta(j));r.turno=r.ti=0;r.resta=tiempos()[0][1]*1000}r.fase='juego';apunta();pinta()});
  pon('atras',()=>{r.fase='sorteo';apunta();pinta()});pon('pasa',()=>{est.pasados.push(j.id);nueva()})}
 function pJuego(){
- const r=est.ronda,j=JUEGO(r.j),T=tiempos(),i=paso(r),s=seg(r.resta),ent=r.resta>=T[i][1]*1000,ult=i>=T.length-1,k=r.tarj[Math.min(r.turno,r.tarj.length-1)],tap=j.tapada&&!visto;
+ const r=est.ronda,j=JUEGO(r.j),T=tiempos(),i=paso(r),s=seg(r.resta),ent=r.resta>=T[i][1]*1000,ult=i>=T.length-1,k=Reglamento.carta(r.tarj,r.turno),tap=Reglamento.oculta(j,visto,ent&&!r.corre),de=T[i][2];
  $('app').innerHTML=`<section class="hoja juego">${cabeza(r)}<div class="cuerpo"><div class="izq">
- ${j.mazo?`<div class="tarj${tap?' tapada':''}"><p>${j.tarjeta}</p>${tap?`<strong>Tarjeta tapada</strong>${boton('ensena','Enseñarla 8 segundos','teal')}<small>Antes, que se dé la vuelta el resto del equipo.</small>`:`<strong>${j.mazo[k]}</strong>`}</div>`:`<div class="tarj"><p>${r.resto.length?'Quien mira':'A tener en cuenta'}</p><strong class="men">${r.resto.length?j.juez:'Decidís entre los dos equipos'}</strong></div>`}
+ ${j.mazo?`<div class="tarj${tap?' tapada':''}"><p>${j.tarjeta}</p>${tap?`<strong>Tarjeta tapada</strong>${j.tapada==='reloj'?'<small>Sale en cuanto arranque el reloj.</small>':boton('ensena',j.tapada==='queda'?'Enseñarla':'Enseñarla 8 segundos','teal')+`<small>${j.avisoTapa||Reglamento.AVISO}</small>`}`:`<strong>${j.mazo[k]}</strong>`}</div>`:`<div class="tarj"><p>${r.resto.length?'Quien mira':'A tener en cuenta'}</p><strong class="men">${r.resto.length?j.juez:'Decidís entre los dos equipos'}</strong></div>`}
  ${bandos(r,estatica)}</div>
  <div class="der"><p class="fmt">${esc(T[i][0])}</p><div id="reloj" class="reloj"><b>${s}</b><small>${s===1?'segundo':'segundos'}</small></div>
- ${!s?ult?prin('gana','¿Quién ha ganado?'):prin('sigue',j.turnos?`Turno: ${esc(equipo(r,i+1))}`:T[i+1][0]):prin('va',r.corre?'Parar':ent?'¡Empezar!':'Seguir')}</div></div>
- <div class="row pie">${s?ult?boton('gana','Acabar ya: ¿quién ha ganado?'):boton('sigue',j.turnos?`Pasar ${r.f==='1c1'?'a ':'al '}${esc(elEquipo(r,i+1).replace(/^el /,''))}`:'Pasar a: '+T[i+1][0].toLowerCase()):''}${!ent?boton('repon','Reiniciar el reloj'):''}${i?boton('antes',j.turnos?'Volver al turno anterior':'Volver al paso anterior'):''}${j.mazo?boton('otrat','Otra tarjeta'):''}${boton('reglas','Reglas')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}${mudo()}</div></section>`;
- verReloj();if(j.turnos&&r.eq.length>1)document.querySelectorAll('.bando').forEach((b,x)=>b.classList.toggle('espera',!j.papeles&&x!==r.turno));
+ ${!s?ult?prin('gana','¿Quién ha ganado?'):prin('sigue',j.turnos?`Turno: ${esc(equipo(r,T[i+1][2]))}`:T[i+1][0]):prin('va',r.corre?'Parar':ent?'¡Empezar!':'Seguir')}</div></div>
+ <div class="row pie">${s?ult?boton('gana','Acabar ya: ¿quién ha ganado?'):boton('sigue',j.turnos?`Pasar ${r.f==='1c1'?'a ':'al '}${esc(elEquipo(r,T[i+1][2]).replace(/^el /,''))}`:'Pasar a: '+T[i+1][0].toLowerCase()):''}${!ent?boton('repon','Reiniciar el reloj'):''}${i?boton('antes',j.turnos?'Volver al turno anterior':'Volver al paso anterior'):''}${j.mazo?boton('otrat','Otra tarjeta'):''}${boton('reglas','Reglas')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}${mudo()}</div></section>`;
+ verReloj();if(j.turnos&&r.eq.length>1)document.querySelectorAll('.bando').forEach((b,x)=>b.classList.toggle('espera',!j.papeles&&x!==de));
  pon('va',()=>corre(!r.corre));pon('repon',()=>ponPaso(i));pon('sigue',()=>ponPaso(i+1));pon('antes',()=>ponPaso(i-1));
  pon('gana',()=>{r.corre=false;r.fase='gana';marcados=[];apunta();pinta()});
  pon('otrat',()=>{const x=Math.min(r.turno,r.tarj.length-1);r.tarj[x]=carta(j,r.tarj[x]);visto=0;apunta();pinta()});
  pon('reglas',()=>{r.corre=false;r.fase='reglas';apunta();pinta()});pon('pasa',()=>{est.pasados.push(j.id);nueva()});
- pon('ensena',()=>{visto=1;clearTimeout(tVisto);tVisto=setTimeout(()=>{visto=0;if(est.pant==='ronda'&&est.ronda.fase==='juego')pinta()},8000);pinta()})}
+ pon('ensena',()=>{visto=1;clearTimeout(tVisto);if(j.tapada!=='queda')tVisto=setTimeout(()=>{visto=0;if(est.pant==='ronda'&&est.ronda.fase==='juego')pinta()},8000);pinta()})}
 const da=(l,n)=>Object.fromEntries(l.map(x=>[x,n]));
 function pGana(){
  const r=est.ronda,j=JUEGO(r.j),res=r.f==='todos'&&j.todos||j.res,[a,b]=r.eq;let h,t='¿Quién ha ganado?';
@@ -202,7 +202,7 @@ async function despierta(){try{await navigator.wakeLock.request('screen')}catch(
 const candado=roba=>new Promise(ok=>{if(!navigator.locks)return ok(true);let mio=false;navigator.locks.request('calo-cara',roba?{steal:true}:{ifAvailable:true},l=>{ok(!!l);if(l){mio=true;return new Promise(()=>{})}}).catch(()=>{if(mio)location.reload();else ok(false)})});
 /* los dibujos y las letras se quedan en memoria: si se va internet, la página sigue entera */
 const DIBUJOS=[];
-function precarga(){for(const u of['fondo',...IDS.map(x=>'g'+x.slice(1)),...Array.from({length:POSES},(_,i)=>'pose'+(i+1))]){const i=new Image();i.src=`img/corto/${u}.webp`;DIBUJOS.push(i);if(i.decode)i.decode().catch(()=>{})}
+function precarga(){for(const u of['img/corto/fondo.webp',...IDS.map(CARA),...Array.from({length:POSES},(_,i)=>`img/corto/pose${i+1}.webp`)]){const i=new Image();i.src=u;DIBUJOS.push(i);if(i.decode)i.decode().catch(()=>{})}
  if(document.fonts)for(const f of['20px Chango','700 20px "Oleo Script Swash Caps"','600 20px Vollkorn','800 20px Vollkorn'])document.fonts.load(f,'Aáñ¿¡').catch(()=>{})}
 /* copia para abrirla o recargarla sin internet. En local, solo con ?sw=si */
 function sinRed(){if(!('serviceWorker'in navigator))return;const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),q=new URLSearchParams(location.search).get('sw');
