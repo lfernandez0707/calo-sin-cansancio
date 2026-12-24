@@ -226,7 +226,7 @@ Zapatos junto a la ventana`};
   const d=G.d,ii=donde(l);d.ba[d.b].din-=VOCAL;d.us+=l;if(!ii.length){buzz();pausa(`No hay ninguna ${l}`);return}
   d.msg=ii.length>1?`¡Hay ${ii.length} letras ${l}!`:`¡Hay una ${l}!`;acierta(ii)}
  function acierta(ii){destapa(ii);ii.forEach((_,i)=>tone(660+i*90,.12,'triangle',.2,i*.12));if(!tapadas().length){G.d.gan=G.d.tu;fin(G.d.b,'Completa el panel');return}pas('a',16,1)}
- function resuelve(){const d=G.d;d.msg='';d.nu=[];G.let.tap=tapadas().length/llena0().replace(/ /g,'').length;pas('r',d.car?25:32,1)}
+ function resuelve(){const d=G.d;d.msg='';d.nu=[];G.let.tap=tapadas().length/llena0().replace(/ /g,'').length;pas('r',(d.car?15:20)+d.pan.length/2,1)}
  function dice(t){
   const d=G.d;t=String(t||'').trim().slice(0,80);if(!t)return;
   if(vale(t,G.let.f)){d.gan=d.tu;fin(d.b,'Resuelve');return}falla(`«${t.length>34?t.slice(0,33)+'…':t}» no es`)}
@@ -322,7 +322,7 @@ Zapatos junto a la ventana`};
   if(!M||!E||E.juego!=='letras'||E.fase!=='jugar')return;if(visto!==E.k+E.d.paso){visto=E.k+E.d.paso;cuando=Date.now()}
   const e=$('ltmp');if(!e)return;const h=mini();if(e.h!==h){e.h=h;e.innerHTML=h}
   const s=espero();document.querySelectorAll('[data-m^=lt]').forEach(b=>b.disabled=s||b.dataset.no==='1');const n=$('ltes');if(n)n.textContent=s?'Enviando…':'';
-  const z=$('ltvoz');if(z){const t=M.ltv===E.d.paso?'Sí, la digo: a todo o nada':'Prefiero decirla en voz alta';if(z.textContent!==t)z.textContent=t}}
+  const z=$('ltvoz');if(z){const t=M.ltv===E.k+E.d.paso?'Sí, la digo: a todo o nada':'Prefiero decirla en voz alta';if(z.textContent!==t)z.textContent=t}}
  function movil(){
   const d=E.d,q=(d.paso||'p')[0],yo0=d.tu===M.id,b=mio()||{din:0},fir=E.k+d.paso,bt=(m,t,c,no)=>`<button class="btn ${c||'ghost'}" data-m="${m}" data-no="${no?1:0}" ${no?'disabled':''}>${t}</button>`,env1='<p class="yendo" id="ltes" role="status"></p>';
   if(q==='a'&&yo0){
@@ -343,7 +343,7 @@ Zapatos junto a la ventana`};
  const ya=f=>b=>{if(Date.now()-cuando>450)f(b)};/* la pantalla acaba de cambiar: ese toque era para la anterior */
  Object.assign(ACM,{ltpulsa:()=>toco('pulsa'),ltgira:ya(()=>toco('gira')),ltsolve:ya(()=>toco('resuelve')),ltpasa:ya(()=>toco('pasa')),ltvocal:ya(b=>toco('vocal',b.dataset.id)),ltletra:ya(b=>toco('letra',b.dataset.id)),
   ltdice:ya(()=>{const v=$('txt').value.trim();if(!v){mvFalla('Escribe la frase.',$('txt'));return}toco('dice',v)}),ltdeja:ya(()=>toco('deja')),
-  ltvoz:ya(()=>{if(M.ltv===E.d.paso)toco('voz');else{M.ltv=E.d.paso;monta()}}),ltsi:ya(()=>toco('si')),ltno:ya(()=>toco('no'))});
+  ltvoz:ya(()=>{if(M.ltv===E.k+E.d.paso)toco('voz');else{M.ltv=E.k+E.d.paso;monta()}}),ltsi:ya(()=>toco('si')),ltno:ya(()=>toco('no'))});
  /* a la carrera cuenta el momento de apoyar el dedo, no el de levantarlo */
  document.addEventListener('pointerdown',e=>{const b=M&&e.target.closest&&e.target.closest('[data-m=ltpulsa]');if(b&&!b.disabled)toco('pulsa')});
 
