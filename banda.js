@@ -61,7 +61,7 @@ const Banda=(()=>{
   const M=[[192,1,.075],[283,.55,.055],[351,.25,.04],[422,.3,.035],[566,.22,.028],[748,.14,.02]];
   for(let i=0;i<d.length;i++){const t=i/SR;let x=0;for(const [f,a,c] of M)x+=a*Math.exp(-t/c)*Math.sin(TAU*q*f*(t+.0016*(1-Math.exp(-t/.01))));d[i]=Math.tanh(cuerpo*x+z[i]*bord+(i<pa.length?pa[i]*.25:0))}
   return nivel(d,1)}
- const VARIANTES={caja:3,roce:3,char:3,ride:2,bombo:2}; // golpes parecidos pero nunca iguales
+ const VARIANTES={cascabel:3,caja:3,roce:3,char:3,ride:2,bombo:2}; // golpes parecidos pero nunca iguales
  const SON={
   bombo:()=>parche(.32,118,54,.022,.1,{maza:2300,gol:.32}),
   caja:()=>caja(.3,.62,.5,.07),roce:()=>caja(.14,.42,.4,.03),
@@ -70,6 +70,7 @@ const Banda=(()=>{
   ride:()=>modos(ligero?.6:.95,36,420,9500,.4,{centro:3000,z:.22,zc:.12,zf:4800,tapa:10500}),plato:()=>modos(ligero?1:1.8,44,380,10000,.75,{centro:2900,z:.75,zc:.55,zf:4200,tapa:9500,at:.004}),
   tomA:()=>parche(.38,232,176,.03,.13,{maza:2600,gol:.22}),tomM:()=>parche(.42,176,130,.035,.15,{maza:2300,gol:.22}),tomG:()=>parche(.52,126,90,.04,.19,{maza:2000,gol:.22}),
   huevo:()=>{const d=hueco(.09);for(let i=0;i<d.length;i++){const t=i/SR;d[i]=ruido()*(t<.03?t/.03:Math.exp(-(t-.03)/.014))}return nivel(filtro(d,5000,'banda',.7),1)},
+  cascabel:()=>modos(.2,30,3600,9800,.05,{centro:6000,z:.3,zc:.8,zf:6500,tapa:9500,at:.006}),
   mudo:()=>{const d=hueco(.05);for(let i=0;i<d.length;i++){const t=i/SR;d[i]=ruido()*Math.exp(-t/.009)+Math.sin(TAU*95*t)*Math.exp(-t/.015)}return nivel(filtro(d,900,'banda',.5),1)},
   dedo:n=>cuerda(n,1.2,{pua:.31,brillo:.11,roce:.01,dura:2.8,sat:1.25,tapa:2100,caja:600}),
   slap:n=>cuerda(n,1.1,{pua:.21,brillo:.32,roce:.03,dura:3,sat:1.35,chasca:.14,tapa:3800,caja:750}),
@@ -116,6 +117,7 @@ const Banda=(()=>{
   ride:(m,t,v)=>suena(m,'pla2','ride',undefined,t,v*.34,0,0,az()),
   plato:(m,t,v)=>suena(m,'pla2','plato',undefined,t,v*.34),
   huevo:(m,t,v)=>suena(m,'pla2','huevo',undefined,t,v*.3,0,0,az()),
+  cascabel:(m,t,v)=>suena(m,'pla2','cascabel',undefined,t,v*.17,0,0,az()),
   tom:(m,t,v,k)=>suena(m,'bat','tom'+k,undefined,t,v*.4),
   bajo:(m,t,n,d,v,k)=>k==='mudo'?suena(m,'baj','mudo',undefined,t,v*.2,0,0,az()):suena(m,'baj',k,n,t,v*(k==='pop'?.23:k==='slap'?.27:.29),d,.05),
   rhodes:(m,t,ns,d,v)=>ns.forEach((n,i)=>suena(m,'rho',v>.75&&!ligero?'rhoF':'rho',n,t+i*.005,v*.18,d,.2)),
@@ -156,16 +158,20 @@ const Banda=(()=>{
   intro:{bpm:118,sw:.05,vol:.76,vuelve:1,f:[
    {n:'Introducción',c:'Dm9|Dm9|Bb^#|C13s',bat:'funk',bajo:'portada',rho:'funk',met:'golpes',entra:{bat:1,rho:2,met:2},din:.9,fill:1},
    {n:'Tema',c:P_A,m:P_M,voz:'guit',bat:'funk',bajo:'portada',rho:'funk',met:'contesta',din:.95,fill:1},
+   /* guiños de Navidad: melodías antiguas de dominio público con acordes de la banda */
+   {n:'Guiño: Jingle Bells (1857)',c:'Dm9|Bb^#|Dm11|C13s',m:'0 a5 3,4 a5 3,8 a5 6|0 a5 3,4 a5 3,8 a5 6|0 a5 3,4 c6 3,8 f5 5,14 g5 2|0 a5 8',voz:'guit',bat:'funk',bajo:'portada',rho:'funk',met:'bloque',din:.95,fill:1},
    {n:'Puente',c:'Bb^#|Am11|Gm9|C13|F^#|Db^#|Eb^#|Em7b5 A7alt',m:'0 a5 6,6 g5 2,8 d5 6,14 c5 2|0 e5 10,12 g5 2,14 a5 2|0 a5 6,6 g5 2,8 f5 6,14 d5 2|0 e5 8,10 g5 2,12 a5 4|0 g5 6,6 a5 2,8 b5 6,14 a5 2|0 g5 6,6 f5 2,8 eb5 6,14 f5 2|0 g5 6,6 a5 2,8 d6 6|0 d6 3,4 bb5 3,8 c6 3,12 f5 4',voz:'flis',bat:'medio',bajo:'largo',rho:'largo',met:'colchon',din:.85,fill:1},
    {n:'Corte del solista',c:'Gm9|A7alt',bat:'parada',bajo:'parada',rho:'parada',solo:'guit',din:1,fill:2},
    {n:'Solo',c:P_A,solo:'guit',bat:'ride',bajo:'anda',rho:'funk',din:.95,fill:1},
    {n:'Solo con metales',c:P_A,solo:'guit',bat:'ride',bajo:'portada',rho:'funk',met:'golpes',din:1,fill:1,sube:1},
    {n:'Unísono',c:'Dm9|A7alt',m:'0 d5 1,1 f5 1,2 g5 1,3 a5 1,6 c6 1,7 a5 1,10 g5 1,11 f5 1,14 d5 1|0 c6 1,3 bb5 1,6 g5 1,8 f5 3',voz:'guit',bat:'unisono',bajo:'unisono',met:'bloque',din:1,fill:2},
+   {n:'Guiño: Adeste fideles (s. XVIII)',c:'Bb^9|C13s|Dm11 Gm11|F^9',m:'0 f5 7,8 c5 3,12 f5 4|0 g5 7,8 c5 6|0 a5 3,4 g5 3,8 a5 3,12 bb5 4|0 a5 7,8 g5 6',voz:'flis',bat:'medio',bajo:'largo',rho:'suave',met:'bloque',din:.95,fill:1},
    {n:'Vuelta al tema',c:P_A,m:P_M,voz:'guit',bat:'funk',bajo:'portada',rho:'funk',met:'bloque',din:1,fill:1},
    {n:'Vampiro',c:'Dm9|G13|Dm9|A7alt',solo:'rhodes',bat:'funk',bajo:'portada',rho:'poco',met:'golpes',din:.85,fill:1}]},
   ambiente:{bpm:96,sw:.13,vol:.63,vuelve:1,f:[
    {n:'Introducción',c:'F^9|G13s|F^9|C13s',bat:'suave',bajo:'nube',rho:'suave',entra:{bat:1,bajo:1},din:.8},
    {n:'Tema',c:P_N,m:P_O,voz:'flis',bat:'suave',bajo:'nube',rho:'suave',din:.85,fill:1},
+   {n:'Guiño: Noche de paz (1818)',c:'F^9|Dm9|C13|Bb^9',m:'0 c5 6,6 d5 2,8 c5 3,12 a4 4|0 c5 6,6 d5 2,8 c5 3,12 a4 4|0 g5 7,8 g5 3,12 e5 4|0 f5 7,8 f5 3,12 c5 4',voz:'flis',bat:'suave',bajo:'largo',rho:'suave',met:'colchon',din:.85,fill:1},
    {n:'Solo de Rhodes',c:P_N,solo:'rhodes',bat:'suave',bajo:'nube',rho:'poco',met:'colchon',din:.85,fill:1},
    {n:'Puente',c:'Db^#|Ab^9|Gb^#|F13s|Bbm9|Eb13|Ab^9|Gm7b5 C7alt',m:'0 c5 4,4 eb5 4,8 g5 6,14 f5 2|0 eb5 10,12 c5 2,14 bb4 2|0 f5 4,4 ab5 4,8 c6 6,14 bb5 2|0 g5 8,8 f5 2,10 c5 2,12 d5 4|0 c5 4,4 f5 4,8 ab5 6,14 g5 2|0 g5 8,8 f5 2,10 eb5 2,12 c5 4|0 eb5 4,4 g5 4,8 bb5 8|0 bb5 3,4 f5 3,8 eb5 4,12 ab4 4',voz:'flis',bat:'medio',bajo:'largo',rho:'largo',met:'colchon',din:.85,fill:1},
    {n:'Vuelta al tema',c:P_N,m:P_O,voz:'flis',bat:'suave',bajo:'nube',rho:'suave',met:'contesta',din:.9,fill:1},
@@ -181,10 +187,10 @@ const Banda=(()=>{
  };
  /* batería, dos compases: X acento, x normal, g suave, o abierto */
  const BAT={
-  funk:{k:'X..x...x..x.....|X..x..x...x..x..',s:'....X..g.g..X..g|....X..g.g.g.Xg.',h:'xgxgxgxgxgxgxgog|xgxgxgxgxgxgxgxg'},
-  ride:{k:'X......x..x.....|X..x......x...x.',s:'....X..g.g..X...|....X..g.g..X.g.',r:'X.xgX.xgX.xgX.xg|X.xgX.xgX.xgX.xg'},
+  funk:{k:'X..x...x..x.....|X..x..x...x..x..',s:'....X..g.g..X..g|....X..g.g.g.Xg.',h:'xgxgxgxgxgxgxgog|xgxgxgxgxgxgxgxg',j:'x.g.x.g.x.g.x.g.|x.g.x.g.x.g.x.gg'},
+  ride:{k:'X......x..x.....|X..x......x...x.',s:'....X..g.g..X...|....X..g.g..X.g.',r:'X.xgX.xgX.xgX.xg|X.xgX.xgX.xgX.xg',j:'....x.......x...|....x.......x...'},
   medio:{k:'X......x..x.....|X.....x...x..x..',s:'...g....X.....g.|...g....X....g..',r:'X.x.x.x.X.x.x.x.|X.x.x.x.X.x.x.x.'},
-  suave:{k:'X.....x...x.....|X.....x....x....',a:'....X.......X...|....X.......X..g',e:'xgxgxgxgxgxgxgxg|xgxgxgxgxgxgxgxg',h:'..x...x...x...x.|..x...x...x...o.'},
+  suave:{k:'X.....x...x.....|X.....x....x....',a:'....X.......X...|....X.......X..g',e:'xgxgxgxgxgxgxgxg|xgxgxgxgxgxgxgxg',h:'..x...x...x...x.|..x...x...x...o.',j:'x...x...x...x...|x...x...x...x.g.'},
   sigilo:{k:'X......x........|X......x..x.....',a:'...x..x.....x...|...x..x.....x..g',h:'x.g.x.g.x.g.x.g.|x.g.x.g.x.g.x.g.'},
   marcha:{k:'X..x...x..x.....|X..x...x..x...x.',s:'....X..g....X..g|....X..g.g..X...',h:'xgxgxgxgxgxgxgxg|xgxgxgxgxgxgxgog'},
   parada:{k:'X...............|X...............',s:'................|................',h:'....g...g...g...|....g...g.......'}};
@@ -262,7 +268,7 @@ const Banda=(()=>{
    if(sec.bat==='unisono')mel.forEach(([i],k)=>i<cor&&pon(i,(t,m)=>{I.bombo(m,t,.85*din);if(k%2)I.caja(m,t,.55*din);if(!(k%3))I.abierto(m,t,din)}));
    else{const g=BAT[sec.bat],f={X:1,x:.75,g:.28,o:1};for(const v in g)[...g[v][par]].forEach((c,i)=>{if(c==='.'||(i>=cor&&v!=='h'))return;const q=f[c]*din*(v==='s'&&c==='g'?.8:1);
      if(ligero&&c==='g'&&v!=='s')return;if(c==='g'&&R()<.12)return;
-     pon(i,(t,m)=>v==='k'?I.bombo(m,t,q*h()):v==='s'?I.caja(m,t,q*h()):v==='a'?I.aro(m,t,q*h()):v==='r'?I.ride(m,t,q*h()):v==='e'?I.huevo(m,t,q*h()):c==='o'?I.abierto(m,t,q):I.char(m,t,q*h()))})}
+     pon(i,(t,m)=>v==='k'?I.bombo(m,t,q*h()):v==='s'?I.caja(m,t,q*h()):v==='a'?I.aro(m,t,q*h()):v==='r'?I.ride(m,t,q*h()):v==='e'?I.huevo(m,t,q*h()):v==='j'?I.cascabel(m,t,q*h()):c==='o'?I.abierto(m,t,q):I.char(m,t,q*h()))})}
    if(red)[...red].forEach((c,i)=>c!=='.'&&pon(i,(t,m)=>{const v=(.45+.45*(i-cor)/(16-cor||1))*din;c==='s'?I.caja(m,t,v*h()):c==='k'?I.bombo(m,t,v):I.tom(m,t,v,{h:'A',m:'M',g:'G'}[c])}))}
   /* bajo */
   if(ent('bajo')){
