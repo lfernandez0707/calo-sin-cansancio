@@ -48,9 +48,6 @@ const Preguntas=(()=>{
  const cifra=(id,p,f,n=AP,g='mapa')=>fam(id,p,M[id],x=>({q:f(x[0]),a:x[1],n}),g);
  const lejos=(a,b,min)=>{const d=km(a[1],a[2],b[1],b[2]);return d<min?null:{q:`¿Cuántos kilómetros hay en línea recta de ${a[0]} a ${b[0]}?`,a:d<1000?Math.round(d/5)*5:Math.round(d/10)*10,n:'Aproximado, entre los centros de las dos ciudades'}};
  const EE=BANK.espana,ciu=CIUDADES.map(c=>[c[0]+(c[0]==='Santiago'?' de Chile':''),c[3],c[4],c[1]]),AQUI=ciu.filter(c=>c[3]==='España'),FUERA=ciu.filter(c=>c[3]!=='España');
- /* Gente que todo el mundo sitúa, para cruzarla con los momentos de «hecho» */
- const VIVOS=/^(Julio Iglesias|Raphael|Joan Manuel Serrat|Joaquín Sabina|Pedro Almodóvar|Antonio Banderas|Javier Bardem|Penélope Cruz|Santiago Segura|Shakira|Madonna|Steven Spielberg|Al Pacino|Robert De Niro|Sylvester Stallone|Arnold Schwarzenegger|Tom Cruise|Brad Pitt|Johnny Depp|Leonardo DiCaprio|Keanu Reeves|George Clooney|Tom Hanks|Jackie Chan|Stephen King|Paul McCartney|Ana Obregón|Isabel Pantoja|Karlos Arguiñano|Jordi Hurtado|Mariano Rajoy|José María Aznar|Felipe González|Pedro Sánchez|el rey Felipe VI|el rey Juan Carlos I|la reina Letizia|Rafa Nadal|Fernando Alonso|Miguel Induráin|Pau Gasol|Michael Jordan|David Beckham|Iker Casillas|Andrés Iniesta|Pep Guardiola|Leo Messi|Cristiano Ronaldo|David Bisbal|Alejandro Sanz|Bill Gates|Donald Trump|Barack Obama|Will Smith|Jennifer Lopez|Britney Spears|Pablo Motos|Ricky Martin|Julia Roberts|Nicole Kidman|Enrique Iglesias)$/;
- const vivos=M.nacer.filter(x=>VIVOS.test(x[0]));
  const calculo={id:'calculo',g:'calculo',p:.15,n:300,q:i=>{const t=i%3,j=(i-t)/3;
   if(t===0){const a=13+j*7%83,b=17+j*11%79;return{q:`A ojo y sin calculadora: ¿cuánto es ${a} × ${b}?`,a:a*b}}
   if(t===1)return{q:`¿Cuántos segundos hay en ${j+2} días?`,a:(j+2)*86400};
@@ -93,7 +90,6 @@ const Preguntas=(()=>{
   {id:'cerquita',g:'distancia',p:4,n:parejas(EE.length),q:i=>{const[a,b]=pareja(i);return lejos(EE[a],EE[b],60)}},
   cruce('viaje',3,AQUI,FUERA,(a,b)=>lejos(a,b,150),'distancia'),
   {id:'lejos',g:'distancia',p:.4,n:parejas(FUERA.length),q:i=>{const[a,b]=pareja(i);return lejos(FUERA[a],FUERA[b],150)}},
-  cruce('edad',3,vivos,M.hecho,(v,h)=>h[1]-v[1]<4?null:{q:`¿Cuántos años cumplió ${v[0]} el año en que ${h[0]}?`,a:h[1]-v[1]}),
   calculo];
  CERCA.forEach(f=>{if(f.id==='elem'||f.id==='isla'){const q=f.q;f.q=i=>{const x=q(i);if(f.id==='elem'||/Mallorca\?/.test(x.q))delete x.n;return x}}});
  const cerca=()=>{const{q,a,n}=sacar('cerca',CERCA);return n?{q,a,n}:{q,a}};
