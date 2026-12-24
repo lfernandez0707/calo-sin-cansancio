@@ -6,7 +6,7 @@
 .entele .sb .sbp .q{font-size:calc(var(--z)*min(3.5vw,6.2vh));line-height:1.12}
 .sbg{display:flex;align-items:center;justify-content:center;gap:.25em 1em;flex-wrap:wrap}.sbc{display:flex}
 .sbc .cara{height:calc(var(--z)*17vh);width:auto}.sbc .cara+.cara{margin-left:-.8em}
-.sbd{font:400 calc(var(--z)*1.7em)/1.1 var(--tit);color:var(--c);max-width:9em;overflow-wrap:anywhere}
+.sbd{font:400 calc(var(--z)*1.7em)/1.1 var(--tit);color:var(--c);max-width:11em;overflow-wrap:anywhere}
 .entele .centro .sbg .ans{line-height:1.05}.sbg .ans small{font-size:.45em}
 .sbb p{margin:.1em 0}.sb .pie .btn.sm{white-space:nowrap}
 /* móvil */

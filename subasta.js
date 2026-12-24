@@ -84,7 +84,7 @@ Decir # platos de cuchara 4-13
 Decir # tapas de bar 5-16
 Decir # ingredientes que valen para una pizza 6-17
 Decir # excusas para no fregar los platos 3-10
-Decir # frases típicas de abuela 3-10
+Decir # frases típicas de iaia 3-10
 Decir # frases típicas de cuñado 3-10
 Decir # refranes 2-9
 Decir # insultos graciosos que se puedan decir delante de un niño 4-14
