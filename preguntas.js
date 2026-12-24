@@ -19,7 +19,7 @@ const Preguntas=(()=>{
  const marca=(k,s)=>{visto(k).add(hash(s));guarda()};
  /* ---- Reparto ----
     familia: {id, g: grupo que no puede salir dos veces seguidas, p: peso, n: cuántas, q: i → pregunta o null, r: i → ¿es rebuscada?} */
- const clave=q=>q.k||q.q||q,agotada={},ultima=lee('calo-familia',{});
+ const clave=q=>q.k||q.q||q,agotada={},ultima=lee('calo-ultimas',{});
  function busca(k,f){const ini=R(f.n);
   for(const vuelta of f.r?[0,1]:[1])for(let j=0;j<f.n;j++){const i=(ini+j)%f.n;if(!vuelta&&f.r(i)&&Math.random()<.85)continue;const q=f.q(i);if(q&&!usada(k,clave(q)))return q}
   return null}
@@ -30,7 +30,7 @@ const Preguntas=(()=>{
     const u=ultima[k]||[],otras=l.filter(f=>f.g!==u[0]);if(otras.length)l=otras;else if(l.length>1)l=l.filter(f=>f.id!==u[1]);
     let x=Math.random()*l.reduce((s,f)=>s+f.p,0),f=l[0];for(f of l)if((x-=f.p)<0)break;
     const q=busca(k,f);if(!q){no.add(f.id);continue}
-    ultima[k]=[f.g,f.id];pon('calo-familia',ultima);marca(k,clave(q));return q}
+    ultima[k]=[f.g,f.id];pon('calo-ultimas',ultima);marca(k,clave(q));return q}
    /* Ha salido todo: se olvida la mitad más antigua y vuelta a empezar */
    const a=[...visto(k)];conj[k]=new Set(olvido?[]:a.slice(a.length>>1));no.clear()}
   return fams[0].q(0)}

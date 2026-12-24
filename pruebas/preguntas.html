@@ -28,7 +28,7 @@ const llave=(k,q)=>{q=q.q||q;const m=k==='amigo'&&/^([^:]*@:) (.*)\?$/.exec(q);r
  const g=(JSON.parse(caja.d['calo-vistas']||'{}').cerca||[]).length;P=carga();const ult=new Set(l.slice(-g));let r2=0;for(let i=0;i<200;i++)if(ult.has(P.cerca().q))r2++;
  di(!rep&&!r2&&g>100&&caja.d.otra.length===20000,`almacenamiento lleno: repetidas ${rep}, guardadas ${g}, repetidas al recargar entre las guardadas ${r2}`);
  caja.tope=0;caja.d={};P=carga();di(TIPOS.every(k=>P[k]()),'sin poder guardar nada, sigue funcionando');caja.tope=5e6;
- for(const x of ['null','[]','{"cerca":7}','{"cerca":[1,null]}','no es json','"a"']){caja.d={'calo-vistas':x,'calo-familia':x,'calo-fotos-3':x};let bien=true;try{P=carga();bien=TIPOS.every(k=>P[k]())&&!!P.foto()}catch(e){bien=false}di(bien,'historial estropeado: '+x)}
+ for(const x of ['null','[]','{"cerca":7}','{"cerca":[1,null]}','no es json','"a"']){caja.d={'calo-vistas':x,'calo-ultimas':x,'calo-fotos-3':x};let bien=true;try{P=carga();bien=TIPOS.every(k=>P[k]())&&!!P.foto()}catch(e){bien=false}di(bien,'historial estropeado: '+x)}
  /* fotos: sin repetir y mitad en color, mitad en blanco y negro mientras haya de las dos */
  caja.d={};P=carga();const F=P.fotos(),nb=F.filter(f=>!f.col).length,sal=[];for(let i=0;i<F.length;i++){if(i%20===19)P=carga();sal.push(P.foto())}
  const mit=sal.slice(0,2*Math.min(nb,F.length-nb)-6),bn=mit.filter(f=>!f.col).length;
