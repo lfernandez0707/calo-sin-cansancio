@@ -82,6 +82,12 @@ const Cara=(()=>{
   return{s:'¡Listos!',a:falta()?'Enseñar la tarjeta':'Arrancar el reloj',c:'Parar el reloj',f:i<tramos().length-1?turno(i+1):'¿Quién ha ganado?'}[letra()]}
  function juzga(){G.hasta=0;music('ambiente');G.d.ops=salidas().map(({k,t,i})=>({k,t,i}));G.d.mar=[];G.d.juez=capitan();fase('juicio')}
  function otra(){plantea(G.d.eq)}
+ /* «Cambiar por otra»: otra tarjeta para el mismo turno y la misma gente. Sin tarjetas, o antes de verlas, se sortea de nuevo */
+ function cambia(){
+  const n=G.it.tarj.length;G.k=azar(4);if(!n||letra()==='s'&&G.fase==='jugar'){otra();return}
+  const i=G.fase==='juicio'?0:tramo();G.resp={};delete G.d.ops;delete G.d.mar;delete G.d.juez;
+  if(G.fase==='juicio')G.it.tarj=G.it.tarj.map(()=>carta(J()));else G.it.tarj[Math.min(i,n-1)]=carta(J());
+  G.fase='jugar';otroTramo(i);fase('jugar')}
 
  /* ---- quién gana ---- */
  function salidas(){
@@ -136,7 +142,7 @@ const Cara=(()=>{
   if(s==='s'){const otras=Reglamento.pasos(j,d.f)!==j.pasos;
    return `<section class="hoja juego crj">${cab(j.nombre)}<div class="centro"><div class="card crs"><p class="note">${Sorteo.FORMATOS[d.f].n}</p>${bandos()}${publico()}${otras?`<p class="crr">${Reglamento.pasos(j,d.f).map((t,n)=>`<b>${n+1}</b> ${t}`).join(' ')}</p>`:''}${j.material?`<p class="crp"><b>Hace falta:</b> ${j.material}.</p>`:''}</div></div>${pie1(boton('sorteo','Volver a sortear'))}</section>`}
   const tp=tapada(),x=j.mazo?`<p class="note">${j.tarjeta}</p>${tp?`<div class="ans m">Tarjeta tapada</div><p class="q2">${j.tapada==='reloj'?'Sale en cuanto arranque el reloj.':falta()?j.avisoTapa||Reglamento.AVISO:'Ya la ha visto quien tenía que verla.'}</p>`:`<div class="ans m">${j.mazo[Reglamento.carta(G.it.tarj,i)]}</div>`}`:`<p class="q2">${d.resto.length?j.juez:'Decidís entre todos quién gana.'}</p>`;
-  return `<section class="hoja juego crj">${cab(j.nombre)}<div class="centro"><div class="card crt ${tp?'crtp':''}"><p class="lema">${T.e<0?T.t:turno(i)}</p>${x}${bandos(1)}</div></div>${G.hasta?reloj():`<p class="crq">${s==='f'?'Reloj parado':T.s+' segundos'}</p>`}${pie1((j.mazo?boton('carta','Otra tarjeta'):'')+(j.tapada&&j.tapada!=='reloj'&&tp&&!falta()?boton('ver','Volver a enseñarla'):'')+(s==='f'?boton('repite','Repetir el tiempo'):'')+(s!=='f'||i<tramos().length-1?boton('fin','Ya hay ganador'):'')+boton('sentado','¿Y sentados?'))}</section>`}
+  return `<section class="hoja juego crj">${cab(j.nombre)}<div class="centro"><div class="card crt ${tp?'crtp':''}"><p class="lema">${T.e<0?T.t:turno(i)}</p>${x}${bandos(1)}</div></div>${G.hasta?reloj():`<p class="crq">${s==='f'?'Reloj parado':T.s+' segundos'}</p>`}${pie1((j.mazo?boton('carta','Cambiar por otra'):'')+(j.tapada&&j.tapada!=='reloj'&&tp&&!falta()?boton('ver','Volver a enseñarla'):'')+(s==='f'?boton('repite','Repetir el tiempo'):'')+(s!=='f'||i<tramos().length-1?boton('fin','Ya hay ganador'):'')+boton('sentado','¿Y sentados?'))}</section>`}
  function teleJuicio(){
   const j=J(),l=salidas(),d=G.d,uno=l[0]&&l[0].p;
   return `<section class="hoja juego crj">${cab(j.nombre)}<div class="centro"><div class="card"><p class="q2">${uno?'¿Quién ha aguantado hasta el final?':j.res==='trio'?'¿Han engañado al público?':d.f==='todos'?'¿Ha salido bien?':j.res==='repartir'?'¿Qué han hecho?':'¿Quién ha ganado?'}</p><div class="${uno?'cru':'cro'}">${l.map(o=>uno?`<button data-c="u" data-id="${esc(o.p)}" aria-pressed="${(d.mar||[]).includes(o.p)}">${caraSVG(ficha(o.p).f,ficha(o.p).c)}<b>${esc(o.t)}</b></button>`:`<button data-c="${o.k}" class="${o.i===undefined?'':'eq'}" ${o.i===undefined?'':`style="--c:${d.col[o.i]}"`}>${o.i===undefined?'':`<span>${d.eq[o.i].slice(0,8).map(i=>caraSVG(ficha(i).f,ficha(i).c)).join('')}</span>`}<b>${esc(o.t)}</b><small>${o.s||GANA+' turrones cada uno'}</small></button>`).join('')}</div></div></div>
@@ -167,5 +173,5 @@ const Cara=(()=>{
   const c=CASILLA[j.id]||[[j.nombre],COLORES[i%COLORES.length],j.pasos[0]],t=Reglamento.tramos(j,'2c2',2).reduce((a,x)=>a+x.s,0);
   JUEGOS.push({id:PRE+j.id,grupo:'persona',que:c[2],tono:['risa'],name:j.nombre,wl:c[0],color:c[1],seg:t+45,get min(){return min(j)},pasos:[...j.pasos,`${j.material?'Hace falta: '+j.material[0].toLowerCase()+j.material.slice(1)+'. ':''}Ganar da ${GANA} turrones. Quien mira cobra la media.`]});
   DIB[PRE+j.id]=()=>`<img class="cj" src="img/corto/pose${i%8+1}.webp" alt="" width="400" height="400">`});
- return{es,va,seguir,avanza,plantea,otra,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
+ return{es,va,seguir,avanza,plantea,otra,cambia,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
 })();
