@@ -29,6 +29,8 @@ const Reglas=(()=>{
  /* Reparte papeles (bicho, protagonista, jurado): siempre a quien menos veces lo ha sido.
     cuenta: objeto {id:veces} que guarda quien llama; no:id que se evita si se puede */
  function turno(ids,cuenta,no){let l=ids.filter(i=>i!==no);if(!l.length)l=ids;const m=Math.min(...l.map(i=>cuenta[i]||0));l=l.filter(i=>(cuenta[i]||0)===m);const id=l[Math.floor(Math.random()*l.length)];cuenta[id]=m+1;return id}
- return{MAX,duelos,cercania,time,cerca,reto,amigo,quien,bicho,turno};
+ /* varias personas pasan a ser un solo jugador: la media de lo que llevaban. l:[{s,gan,racha}] */
+ function junta(l){const m=c=>l.length?Math.round(l.reduce((a,p)=>a+(p[c]||0),0)/l.length):0;return{s:m('s'),gan:m('gan'),racha:l.length?Math.min(...l.map(p=>p.racha||0)):0}}
+ return{MAX,duelos,cercania,time,cerca,reto,amigo,quien,bicho,turno,junta};
 })();
 if(typeof module!=='undefined')module.exports=Reglas;

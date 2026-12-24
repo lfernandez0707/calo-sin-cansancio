@@ -124,7 +124,7 @@ const Cara=(()=>{
  function oye(p,m){if(!va()||G.fase!=='juicio'||p.id!==capitan()||m.k!==G.k||typeof m.a!=='string'||!(G.d.ops||[]).some(o=>o.k===m.a))return;A();m.a.startsWith('u:')?acaba('u',[m.a.slice(2)]):acaba(m.a)}
 
  /* ================= TELE ================= */
- const cara1=i=>{const p=ficha(i);return `<figure>${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></figure>`};
+ const cara1=i=>{const p=ficha(i);return `<figure>${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b>${Juntos.quienes(G.j[i])}</figure>`};
  const tam=n=>n<4?n:n<5?4:n<9?8:16;
  function bandos(juega){const d=G.d,p=J().papeles,cambia=J().turnos&&p,t=tramo();
   return `<div class="crb u${d.eq.length}">${d.eq.map((e,i)=>`<div class="n${tam(e.length)} ${juega&&!p&&d.va>=0&&d.va!==i?'esp':''}" style="--c:${d.col[i]}">${d.f==='1c1'&&!p?'':`<h3>${d.f==='1c1'&&!deEquipos()?p[i]:esc(d.nom[i])+(p&&d.f!=='todos'?': '+p[cambia?(i+t)%2:i].toLowerCase():'')}</h3>`}<div>${e.map(cara1).join('')}</div></div>`).join('<i>contra</i>')}</div>`}

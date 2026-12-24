@@ -67,7 +67,11 @@ const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','El
 function leeFamilia(){let o=null;try{o=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}return o&&typeof o==='object'&&o.fijo?o:Object.assign({fijo:1},...NOMBRES.map((n,i)=>({['@'+(i+1)]:n})))}
 /* quien entra sin elegir retrato (un invitado): silueta de su color, nunca otro personaje */
 const silueta=c=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><path d="M-80 132C-80 84-44 70-16 66L16 66C44 70 80 84 80 132Z" fill="${c||'#574a37'}" stroke="#221c15" stroke-width="4"/><path d="M-46-20C-48 32-26 62 0 62S48 32 46-20C44-74-44-74-46-20Z" fill="#f3ead2" stroke="#221c15" stroke-width="4"/><text y="22" text-anchor="middle" font-family="Chango,sans-serif" font-size="62" fill="#221c15">?</text></svg>`;
-const caraSVG=(k,c)=>typeof k==='string'?k[0]==='@'?Personajes.svg(k,c):Retrato.svg(k,c):silueta(c);
+/* una lista es la cara de un grupo (juntos.js): todas en un solo dibujo, para que quepa donde cabía una */
+function carasJuntas(l,c){
+ const n=l.length,filas=n<4?1:n<11?2:3,por=Math.ceil(n/filas),PX=132,PY=172,w=184+PX*(por-1),h=244+PY*(filas-1);
+ return `<svg class="cara varias v${filas}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${l.map((k,i)=>{const r=Math.floor(i/por),q=r<filas-1?por:n-por*(filas-1);return caraSVG(k,c).replace(/^<svg class="cara"/,`<svg x="${(w-184-PX*(q-1))/2+PX*(i%por)}" y="${PY*r}" width="184" height="244"`)}).join('')}</svg>`}
+const caraSVG=(k,c)=>Array.isArray(k)?k.length===1?caraSVG(k[0],c):carasJuntas(k,c):typeof k==='string'?k[0]==='@'?Personajes.svg(k,c):Retrato.svg(k,c):silueta(c);
 const nube=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c||''}"><path d="M-46 18c-20-2-20-28 0-30 2-22 34-26 42-8 16-12 40 0 34 18 20 2 18 24-2 24-10 12-28 10-34 0-10 10-32 8-40-4Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3.500"/><path d="M-30 8c6 8 18 8 24 0M0 10c8 8 20 6 26-2" fill="none" stroke="${TINTA}" stroke-width="2.500" stroke-linecap="round"/></g></g>`;
 const dibu=s=>`<svg class="dib" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#221c15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
 const DIB={

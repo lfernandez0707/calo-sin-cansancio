@@ -110,7 +110,7 @@ const Trola=(()=>{
  /* pantallas de la tele: las mismas sea verdad o trola */
  const PIDE=['¿Quién más estaba?','¿Y qué hiciste después?','¿Cuándo fue?','¿Qué cara pusieron?','¿Quién puede confirmarlo?'];
  function tele(){
-  const d=G.d,p=G.j[d.prota]||lista()[0],n=esc(nom()),f=d.paso,tema=d.tema?`<p class="trt">${esc(d.tema)}</p>`:'',cara=t=>`<div class="prota">${caraDe(p)}<span>${t}<b>${n}</b></span></div>`;
+  const d=G.d,p=G.j[d.prota]||lista()[0],n=esc(nom()),f=d.paso,tema=d.tema?`<p class="trt">${esc(d.tema)}</p>`:'',cara=t=>`<div class="prota">${caraDe(p)}<span>${t}<b>${n}</b>${Juntos.quienes(p)}</span></div>`;
   const c=f==='piensa'?cara('Va a contar una anécdota')+tema+`<p class="note">Su móvil le dice en secreto si tiene que ser verdad o trola. ¡No miréis!</p>`
    :f==='cuenta'?cara('Cuenta una anécdota')+(tema||'<p class="trt">con el tema que quiera</p>')+'<p class="note">Escuchad bien. Después podréis preguntar.</p>'
    :f==='pregunta'?cara('Interrogad a')+`<p class="trt">¡Preguntad!</p><p class="q2">${PIDE.slice(0,3).map(esc).join(' ')}</p>`

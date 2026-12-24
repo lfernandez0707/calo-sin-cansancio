@@ -160,6 +160,9 @@ async function fallos(b,s){
  const c=await pg.js('G.codigo');await pg.cerrar();const p2=await b.pagina();await p2.ve(s.url+'#tele');await p2.hasta('typeof G!=="undefined"&&G&&red');di(await p2.js('G.codigo')!==c,'cerrar la pestaña de la tele y abrir otra pierde la partida');await p2.cerrar();
 }
 
+async function juntos(b,s){
+ const pg=await b.pagina();await pg.ve(s.url+'#tele');await pg.hasta("typeof Juntos!=='undefined'&&typeof G!=='undefined'&&G&&G.fase==='sala'&&!!red");
+ (await pg.js(fs.readFileSync(path.join(RAIZ,'pruebas/juntos-estado.js'),'utf8'))).forEach(([ok,t])=>nota(ok,t));nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
 async function turnos(b,s,f='trola-turnos.js'){
  const pg=await b.pagina();await pg.ve(s.url+'#tele');await pg.hasta('typeof G!=="undefined"&&G&&red');
  (await pg.js(fs.readFileSync(path.join(RAIZ,'pruebas/'+f),'utf8'))).forEach(([ok,t])=>nota(ok,t));nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
@@ -170,7 +173,7 @@ const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
 const SIM=['doce','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
- if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas})[arg[0]](b,s)}finally{await b.cerrar()}}
+ if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos})[arg[0]](b,s)}finally{await b.cerrar()}}
  else await casos(s,arg[0]==='real'?['completa','caido-real']:arg.length?arg:SIM);
 }catch(e){nota(false,e.stack)}
 s.cerrar();
