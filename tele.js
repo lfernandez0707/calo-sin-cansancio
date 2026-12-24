@@ -42,7 +42,8 @@ const carasDe=(x,n)=>(unMovil()&&(x.js[0].m||[]).length?x.js[0].m.map(m=>caraSVG
 const libres=p=>{const m=p.m||[],l=m.filter(x=>!(p.ya||[]).includes(x.i));return l.length?l:m};
 const dentro=()=>lista().filter(p=>vivo(p)&&lleno(p));
 /* con cuánta gente se cuenta para elegir juego: los presentes; si se apagan casi todos los móviles a la vez, dos */
-const presentes=()=>Math.max(dentro().length,Math.min(2,lista().length));
+/* se cuenta a quien se ha oído en el último minuto y medio: un móvil bloqueado un rato no acaba la partida ni pone los turrones dobles */
+const presentes=()=>Math.max(lista().filter(p=>Date.now()-p.visto<90000&&lleno(p)).length,Math.min(2,lista().length));
 const capitan=()=>(dentro()[0]||lista()[0]||{}).id;
 const elegibles=n=>JUEGOS.filter(j=>G.cfg.juegos.includes(j.id)&&n>=minDe(j));
 const disponibles=()=>G.final||G.hechos.length>=DURACION[G.cfg.dur].j?[]:elegibles(presentes()).filter(j=>!G.hechos.includes(j.id));
@@ -319,6 +320,7 @@ function otra(forzada){
  if(G.d.rep&&forzada!==true){if(G.juego==='bicho')devolver();G.k=azar(4);G.resp={};plantear();return}/* otra pregunta, mismos representantes */
  devolver();G.ronda--;ronda()}
 function ronda(){
+ if(faltan()){toast('Para «'+juego(G.juego).name+'» hacen falta '+minDe(juego(G.juego))+'.');irTabla();return}/* p. ej. se quita al bicho y quedan 2 */
  const g=G.juego;G.ronda++;G.final=false;G.final=ultima(G.ronda);G.nota='';G.k=azar(4);G.resp={};G.d={};G.it=null;G.turno=null;const js=dentro().length?dentro():lista();G.n=js.length;
  if(unMovil()&&g==='amigo'){const id=turnoDe('prota',js);music('ambiente');elegir([id],{prota:id});return}
  if(unMovil()&&g==='bicho'){music('ambiente');elegir(js.map(p=>p.id));return}
@@ -391,7 +393,7 @@ function revelar(){
 }
 /* clasificación entre juegos: guarda el puesto anterior para enseñar quién sube */
 function irTabla(){
- const l=clasif(),a=G.ant||{};G.mov={};
+ G.hasta=0;const l=clasif(),a=G.ant||{};G.mov={};
  l.forEach((x,i)=>{const v=a[x.id],p=puestoEn(l,x);G.mov[x.id]=v?{de:v.s,i:v.i,sube:v.p-p}:{de:0,i,sube:0};if(v&&!porEquipos())x.js[0].sub=Math.max(x.js[0].sub||0,v.p-p)});
  G.ant=Object.fromEntries(l.map((x,i)=>[x.id,{s:x.s,i,p:puestoEn(l,x)}]));fase('tabla');
 }
@@ -413,7 +415,7 @@ function desempatar(l){
 const ORD=['','primer','segundo','tercer'];
 /* podio: tercero, segundo, redoble y ganador */
 function podio(){
- G.fin=1;G.desem=null;const g=porDesempatar();if(g){desempate(g);return}
+ G.fin=1;G.desem=null;G.hasta=0;const g=porDesempatar();if(g){desempate(g);return}
  const l=clasif(),i=l.findIndex((x,i)=>i<3&&l[i+1]&&x.s&&x.s===l[i+1].s&&mejor(x,l[i+1])<0);
  if(i>=0&&!G.oro){const p=puestoEn(l,l[i]);G.desTx=['Desempate por el '+ORD[p]+' puesto',esc(l[i].n),l[i].gan>l[i+1].gan?'más rondas ganadas':'la cifra más cercana'];if(!i)G.oro=l[0].id}
  music('tension');G.paso=0;fase('podio');const hay=l.length;
