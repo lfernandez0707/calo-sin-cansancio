@@ -20,7 +20,7 @@ $('llena').onclick=llenar;['fullscreenchange','webkitfullscreenchange','resize']
 function entrar(){let h=location.hash.slice(1);if(h.startsWith('musica=')){abrirIncluidas(h.slice(7));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4)abrirMovil(codigoDe(h));else{portada(h&&h!=='tele'?'Ese enlace no lleva un código válido. Escríbelo aquí.':'');cargarMusica()}verLlena()}
 addEventListener('hashchange',()=>{if(location.hash!=='#tele'||!G)location.reload()});
 entrar();
-/* si en este móvil hay una misión secreta guardada, un botón al pie la abre en otra pestaña: la partida sigue donde estaba */
+/* si en este móvil hay una misión secreta guardada, una pestañita arriba la abre en otra pestaña: la partida sigue donde estaba */
 function miMision(){try{const y=JSON.parse(localStorage.getItem('calo-mision-yo'));if(!y||!Array.isArray(y.m)||!/^[A-Z]{4}$/.test(y.c))return;
- $('app').insertAdjacentHTML('afterend',`<p id="mimision" style="margin:0;padding:0 0 18px;text-align:center"><a class="btn sm ghost" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="mision.html#${y.c}">Mi misión</a></p>`)}catch(e){}}
+ $('app').insertAdjacentHTML('afterend',`<p id="mimision" style="position:absolute;z-index:40;top:0;left:50%;transform:translateX(-50%);margin:0"><a style="display:block;padding:5px 14px 6px;border:3px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;background:var(--yel);color:var(--ink);font:800 14px/1.1 var(--txt);text-decoration:none;white-space:nowrap" target="_blank" rel="noopener" href="mision.html#${y.c}">Mi misión</a></p>`)}catch(e){}}
 if(document.body.classList.contains('enmovil'))miMision();
