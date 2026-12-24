@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Chango&family=Oleo+Script+Swash+Caps:wght@700&family=Vollkorn:wght@600;800&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&family=Rye&family=Special+Elite&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <link href="periodico.css" rel="stylesheet">
 <link href="sala.css" rel="stylesheet">
+<link href="movil.css" rel="stylesheet">
 <link href="navidad.css" rel="stylesheet">
 <link href="pulido.css" rel="stylesheet">
 <link href="corto.css" rel="stylesheet">
@@ -23,10 +24,13 @@
 <!-- Los archivos van sin ?v= a propósito: así esta página no depende de cambiar el número al publicar -->
 <main id="app"></main>
 <div id="carta" role="dialog" aria-modal="true" aria-live="assertive" hidden></div>
-<dialog id="seguro"><h2>¿Empezar de nuevo?</h2><p>Todos vuelven a la ruleta y se borra el orden que ha salido.</p><form method="dialog" class="row"><button class="btn ghost" value="no" autofocus>Cancelar</button><button class="btn red" value="si">Empezar de nuevo</button></form></dialog>
+<dialog id="seguro"></dialog>
 <canvas id="fx"></canvas>
 <div id="toast" role="status"></div>
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/qrcode.min.js"></script>
 <script src="comun.js"></script>
+<script src="red.js"></script>
 <script src="amigo.js"></script>
 </body>
 </html>
