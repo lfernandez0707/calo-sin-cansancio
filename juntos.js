@@ -67,7 +67,7 @@ const Juntos=(()=>{
  function mote(p,n){
   const uno=unMovil(),v=p.n;if(!p.g&&!uno)return '';n=corta(n,uno?MOTEQ:MOTE);if(n&&cogido(n,lista(),nEq(),p.id))return YA;
   if(!n&&!p.g)return '';const pm=p.pm;delete p.pm;if(ventana&&ventana.o.sola)cierraMote();if(p.g){if(n)p.mote=n;else delete p.mote}
-  if(uno){p.n=n||nombre(p.g,MOTEQ);if(p.eqn)p.eqn=p.n}pon(p);if(p.n===v){if(pm)emitir();return ''}renombra(v,p.n);return trasMote(n?nombre(p.g||p.m||[{n:v}])+': ahora sois «'+n+'»':p.n+' juegan sin mote')}
+  if(uno){p.n=n||nombre(p.g,MOTEQ);if(p.eqn)p.eqn=p.n}else if(p.eqn)p.eqn=corta(n,MOTEQ)||nombre(p.g,MOTEQ);pon(p);if(p.n===v){if(pm)emitir();return ''}renombra(v,p.n);return trasMote(n?nombre(p.g||p.m||[{n:v}])+': ahora sois «'+n+'»':p.n+' juegan sin mote')}
  function moteEq(i,n){
   if(!porEquipos()||!(i>=0&&i<G.cfg.eq))return '';const v=EQUIPOS[i].n;n=corta(n,MOTEQ);if(n&&cogido(n,lista(),nEq(),i))return YA;
   G.meq=G.meq||{};if(n)G.meq[i]=n;else delete G.meq[i];if(EQUIPOS[i].n===v)return '';renombra(v,EQUIPOS[i].n);return trasMote('El equipo '+v+' es ahora «'+EQUIPOS[i].n+'»')}
@@ -133,7 +133,7 @@ const Juntos=(()=>{
  /* una vez por segundo: si se apaga el móvil que representa, sigue otro del grupo */
  /* quien acaba de volver espera seis segundos: si la que se ha quedado muda es la tele, el que representa saluda enseguida y no se le quita */
  const firme=c=>c&&vivo(c)&&Date.now()-(c.des||0)>6000;
- function late(){if(ventana&&ventana.o.sola&&ventana.o.fase!==G.fase)cierraMote();lista().forEach(p=>{if(!p.g||vivo(p))return;const o=p.g.find(m=>m.t&&firme(G.con[m.t]));if(o&&releva(p.id,o.t)){toast('Ahora lleva el móvil '+o.n);if(!['gira','podio'].includes(G.fase))pintar();emitir()}})}
+ function late(){if(ventana&&ventana.o.sola&&ventana.o.fase!==G.fase)cierraMote();lista().forEach(p=>{if(p.pm&&!puede())delete p.pm;/* se pregunta una vez */if(!p.g||vivo(p))return;const o=p.g.find(m=>m.t&&firme(G.con[m.t]));if(o&&releva(p.id,o.t)){toast('Ahora lleva el móvil '+o.n);if(!['gira','podio'].includes(G.fase))pintar();emitir()}})}
  /* vuelve un grupo que se había quitado: quien haya cogido entre tanto un personaje suyo se lo queda */
  function vuelve(p){if(!p.g)return;p.g.forEach((m,k)=>{if(Personajes.vale(m.f)&&usaCara(m.f,m.t||0)){m.f=k%8;m.i='x'+azar(4)}});if(p.mote&&cogido(p.mote,lista(),nEq(),p.id))delete p.mote;pon(p)}
  /* turrones de quien iba en un grupo sin móvil y ahora entra por su cuenta */
@@ -226,5 +226,5 @@ const Juntos=(()=>{
   jsepara(){A();const eran=miGrupo();if(!eran||!eran.g)return;pide({t:'separa'},()=>{const g=miGrupo();return !!g&&!g.g});pintarM()},
   jlleva(){A();vibra(30);pide({t:'lleva'},()=>!!yo());pintarM()}});
  document.addEventListener('input',e=>{if(M&&M.jt&&e.target.classList.contains('jn'))M.jt.n[e.target.dataset.k]=e.target.value});
- return{REGLA,SORPRESA,corta,quienes,mote,moteEq,filaEq,sorpresa:(js,eq,yo,no)=>sorpresa(n=>!cogido(n,js,eq,yo),no),nombre,y,pon,puede,junta,separa,releva,cambia,oye,late,vuelve,deja,aEquipo,con,usaCara,usaNombre,boton,enFila,completo,panel:panelJ,cierra:()=>{sel=null},miCon,yoSoy,otro,esMio,pintaOtro,bloque,elige,quieto:()=>!!orden}
+ return{REGLA,SORPRESA,corta,cogido,quienes,mote,moteEq,filaEq,sorpresa:(js,eq,yo,no)=>sorpresa(n=>!cogido(n,js,eq,yo),no),nombre,y,pon,puede,junta,separa,releva,cambia,oye,late,vuelve,deja,aEquipo,con,usaCara,usaNombre,boton,enFila,completo,panel:panelJ,cierra:()=>{sel=null},miCon,yoSoy,otro,esMio,pintaOtro,bloque,elige,quieto:()=>!!orden}
 })();

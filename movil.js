@@ -252,7 +252,7 @@ function mvSinc(ya){
  if(f(libre?n:p.n,e.m,cp,e.listo)===f(p.n,p.m||[],p.cp||'',p.listo)||!ya&&Date.now()-(M.eqt||0)<1200)return;
  M.eqt=Date.now();redM.decir({t:'equipo',id:M.id,n:libre?n:p.n,m:e.m,cp,listo:e.listo?1:0});
 }
-const mvMismo=n=>E.js.some(x=>x.id!==M.id&&x.n.toLowerCase()===n.toLowerCase());
+const mvMismo=n=>n!==(yo()||{}).n&&Juntos.cogido(n,E.js,[],M.id);
 /* paso 1: tocar los personajes · paso 2: nombres y capitán */
 const mvArmarClave=()=>'arma'+M.eqp+M.eq.m.map(m=>m.i+m.f)+M.eq.cp+(M.eqp===2&&M.eq.m.length?'':'|'+E.js.flatMap(p=>p.id===M.id?[]:(p.m||[]).map(m=>m.i+p.n)));/* en los nombres no se repinta por lo que hagan otros equipos: se cerraría el teclado */
 function mvArmar(p){

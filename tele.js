@@ -251,7 +251,7 @@ function formar(p,m){
  if(!Array.isArray(m.m))return;const ya=new Set(lista().filter(q=>q!==p).flatMap(q=>(q.m||[]).map(x=>x.i))),antes=JSON.stringify([p.n,p.m,p.cp,p.listo]),estaba=p.listo;
  p.m=m.m.slice(0,8).filter(x=>x&&/^[@x][0-9a-f]{1,12}$/.test(x.i)&&!ya.has(x.i)&&ya.add(x.i)&&(Personajes.vale(x.f)||Retrato.vale(x.f))).map(x=>({i:x.i,n:String(x.n||'').trim().slice(0,14),f:x.f}));
  const c=p.m.find(x=>x.i===m.cp)||p.m[0],n=Juntos.corta(m.n,14);p.cp=c?c.i:'';if(c)p.f=c.f;p.listo=!!m.listo&&!!c&&p.m.every(x=>x.n);
- if(n&&!lista().some(q=>q!==p&&q.n.toLowerCase()===n.toLowerCase()))p.n=n;
+ if(n&&n!==p.n&&!Juntos.cogido(n,lista(),[],p.id)){p.n=n;if(p.g)p.mote=n}
  if(antes===JSON.stringify([p.n,p.m,p.cp,p.listo]))return;
  if(p.listo&&!estaba){p.m.forEach(x=>apuntaFam(x.i,x.n));ding();if(G.fase!=='sala')toast(p.n+' ya tiene equipo')}refresca();emitir();
 }
