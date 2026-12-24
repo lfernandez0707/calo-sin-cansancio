@@ -1,8 +1,7 @@
 /* ================= PERSONAJES: la galería para formar equipos =================
    Único sitio que hay que tocar cuando lleguen las imágenes: a cada personaje se le añade
    img:'img/gente/1.webp' (busto, proporción 184×244). Mientras no la tenga, sale su caricatura.
-   El id no se cambia: es lo que viaja entre los móviles y la tele. Los nombres los escribe cada equipo
-   y se quedan en su móvil: aquí no va ninguno, que el repositorio es público. */
+   El id no se cambia: es lo que viaja entre los móviles y la tele. Los nombres están en comun.js (NOMBRES). */
 const Personajes=(()=>{
  const LISTA=Retrato.HECHOS.map((f,i)=>({id:'@'+(i+1),f}));
  const de=id=>LISTA.find(p=>p.id===id),vale=id=>typeof id==='string'&&!!de(id);

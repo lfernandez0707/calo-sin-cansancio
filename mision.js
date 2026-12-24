@@ -209,12 +209,12 @@ function escribe(){editando=true;const hay=vivos().length>1;
  f.onsubmit=k=>{k.preventDefault();const v=c.map(e=>e.value.trim()),ll=v.filter(Boolean),rep=ll.find((x,i)=>ll.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i),sin=IDS.find((p,i)=>est.gente[p]&&!v[i]);
   if(ll.length<2||rep||sin){$('mal').textContent=rep?`${rep} está dos veces: añade algo para distinguirlos.`:sin?`${nombre(sin)} ya tiene misión: para dejar su línea en blanco, toca antes su cara en la pantalla del código.`:'Hacen falta al menos dos nombres.';return}
   ponNombres(v);apunta();pinta()}}
-function ponNombres(v){const fam=lee('calo-familia')||{};IDS.forEach((id,i)=>{if(v[i])fam[id]=est.nom[id]=v[i];else{delete fam[id];delete est.nom[id]}});fam.fijo=1;guarda('calo-familia',fam);guarda('calo-mision',est)}
+function ponNombres(v){const fam=leeFamilia();IDS.forEach((id,i)=>{if(v[i])fam[id]=est.nom[id]=v[i];else{delete fam[id];delete est.nom[id]}});fam.fijo=1;guarda('calo-familia',fam);guarda('calo-mision',est)}
 /* enlace privado #familia=…: el mismo que entiende la tele (ponFamilia). Los nombres se quitan de la dirección */
 function deEnlace(){const b=new URLSearchParams(location.hash.slice(1)).get('familia');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return false;
  try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
 /* los nombres que hayan llegado por otro juego se copian; los que ya tenía esta página no se pierden aunque falten allí */
-function traeNombres(){const fam=lee('calo-familia')||{};IDS.forEach(p=>{const n=String(fam[p]||'').trim().slice(0,LARGO);if(n&&(fam.fijo||!nombre(p)))est.nom[p]=n});return !!fam.fijo}
+function traeNombres(){const fam=leeFamilia();IDS.forEach(p=>{const n=String(fam[p]||'').trim().slice(0,LARGO);if(n&&(fam.fijo||!nombre(p)))est.nom[p]=n});return !!fam.fijo}
 /* barra o Intro: el botón principal; en otro botón o en una casilla hacen lo suyo */
 function teclas(e){if(e.key!==' '&&e.key!=='Enter'||editando||document.querySelector('dialog[open]'))return;const f=document.activeElement;
  if(f&&f!==document.body&&!f.hasAttribute('data-prin')&&/^(BUTTON|A)$/.test(f.tagName)&&!f.disabled)return;e.preventDefault();if(e.repeat)return;const p=document.querySelector('[data-prin]');if(p&&!p.disabled)p.click()}

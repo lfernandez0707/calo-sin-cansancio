@@ -1,7 +1,7 @@
 /* ================= CARA A CARA =================
    Página de la tele, sin móviles y sin servidores: sortea quién juega contra quién, explica el juego y cuenta los puntos.
    Usa de comun.js el sonido, el confeti y el aviso; de cara-sorteo.js el sorteo y de cara-juegos.js los juegos.
-   Los nombres están solo en este navegador (calo-familia); aquí no va ninguno, que el repositorio es público.
+   Los nombres salen de comun.js, o de este navegador (calo-familia) si se han corregido.
    calo-cara lo guarda todo con personajes (@1…@16), no nombres. Los puntos y quién ha jugado se cuentan siempre de `hist`,
    y por eso deshacer nunca los descuadra. */
 (()=>{
@@ -188,11 +188,11 @@ function pPodio(){
 
 /* ---------- nombres: los mismos de todo el juego ---------- */
 function escribe(){
- $('app').innerHTML=`<section class="hoja escribe"><h1>¿Quiénes sois?</h1><p>Un nombre por personaje. Se quedan solo en este navegador. También se puede pegar la lista entera en la primera casilla.</p><form id="fn"><div class="lineas">${IDS.map(x=>`<label>${busto(x)}<input maxlength="${LARGO}" value="${esc(String(fam[x]||''))}" aria-label="Personaje ${x.slice(1)}" autocomplete="off" spellcheck="false"></label>`).join('')}</div><div class="row"><button class="btn red">Guardar</button>${boton('nada','Cancelar','ghost','type="button"')}</div></form></section>`;
+ $('app').innerHTML=`<section class="hoja escribe"><h1>¿Quiénes sois?</h1><p>Un nombre por personaje. Lo que cambies se queda en este navegador. También se puede pegar la lista entera en la primera casilla.</p><form id="fn"><div class="lineas">${IDS.map(x=>`<label>${busto(x)}<input maxlength="${LARGO}" value="${esc(String(fam[x]||''))}" aria-label="Personaje ${x.slice(1)}" autocomplete="off" spellcheck="false"></label>`).join('')}</div><div class="row"><button class="btn red">Guardar</button>${boton('nada','Cancelar','ghost','type="button"')}</div></form></section>`;
  editando=true;document.body.dataset.p='nombres';const c=[...document.querySelectorAll('.lineas input')];pon('nada',pinta);
  c.forEach((e,i)=>e.onpaste=k=>{const l=k.clipboardData.getData('text').split(/\r?\n|,/).map(x=>x.trim());while(l.length&&!l[l.length-1])l.pop();if(l.length<2)return;k.preventDefault();l.slice(0,TOTAL-i).forEach((x,q)=>c[i+q].value=x.slice(0,LARGO))});
  $('fn').onsubmit=k=>{k.preventDefault();ponNombres(c.map(e=>e.value.trim()));pinta()}}
-function ponNombres(v){fam=lee('calo-familia')||{};IDS.forEach((x,i)=>{if(v[i])fam[x]=v[i];else delete fam[x]});fam.fijo=1;guarda('calo-familia',fam)}
+function ponNombres(v){fam=leeFamilia();IDS.forEach((x,i)=>{if(v[i])fam[x]=v[i];else delete fam[x]});fam.fijo=1;guarda('calo-familia',fam)}
 /* enlace privado #familia=…: el mismo que entienden la tele y la ruleta. Los nombres se quitan de la dirección */
 function deEnlace(){const q=new URLSearchParams(location.hash.slice(1)),b=q.get('familia');if(JUEGO(q.get('juego')))pedido=q.get('juego');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return;
  try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);toast('La familia ya está en esta tele')}catch(e){toast('Ese enlace de la familia está incompleto')}}
@@ -216,7 +216,7 @@ const abrePedido=()=>{if(!pedido)return false;if((lee('calo-cara')||{}).estan)re
 async function abre(roba){
  let mia=false;for(let i=0;i<8&&!(mia=await candado(roba));i++)await new Promise(f=>setTimeout(f,250));
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>Ya está abierto en otra pestaña</h1><p>Solo una puede llevar el marcador. Si lo traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abre(true);return}
- leeEstado();deEnlace();fam=lee('calo-familia')||{};addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(location.hash){deEnlace();fam=lee('calo-familia')||{};if(!editando&&!abrePedido())pinta()}});
+ leeEstado();deEnlace();fam=leeFamilia();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(location.hash){deEnlace();fam=leeFamilia();if(!editando&&!abrePedido())pinta()}});
  addEventListener('pointerdown',()=>A(),{passive:true});if(!abrePedido())pinta();setInterval(late,100);despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 precarga();sinRed();abre();
 })();

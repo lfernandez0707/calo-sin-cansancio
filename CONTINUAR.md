@@ -20,7 +20,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `tele.js` la tele y las fases · `movil.js` el móvil · `red.js` la conexión (MQTT cifrado con el código de sala) · `reglas.js` los puntos · `comun.js` lo compartido · `inicio.js` la portada.
 - `pasar.js`: el botón de pasar de la tele (siguiente, saltar ronda, saltar juego) y el mando que se designa en «Jugadores». Vale para cualquier juego que use las fases de siempre y `cerrar()`.
 - `dibujo.js` y `dibujo.css`: «El retrato robot» entero (lienzo, galería, votos y consignas); la tele y el móvil solo lo llaman en unas líneas. Los dibujos se quedan en la tele (`G.dib`) y nunca van en `G.d`, que se manda cada tres segundos.
-- `juegos.js`: el apartado «Juegos» de la sala, donde se marca qué entra en la ruleta. Sale de `JUEGOS`; un juego nuevo aparece solo y en su `push` puede llevar `grupo` (`movil` o `persona`), `que` (una línea) y `tono` (`rapido`, `risa`, `mueve`, para las mezclas). Las páginas propias se apuntan en `APARTE`. Se recuerda lo desmarcado, en `calo-juegos`.
+- `juegos.js`: el apartado «Juegos» de la sala, donde se marca qué entra en la ruleta. Sale de `JUEGOS`; un juego nuevo aparece solo y en su `push` puede llevar `grupo` (`movil` o `persona`), `que` (una línea) y `tono` (`rapido`, `risa`, `mueve`, para las mezclas). Las páginas propias se apuntan en `APARTE`. Se recuerda lo desmarcado, en `calo-juegos`. La ruleta reparte (`sale` en `tele.js`): más o menos uno en persona por cada dos con móvil, sin dos en persona seguidos.
 - `impostor.js` e `impostor.css`: «El impostor», el antiguo bicho raro; conserva el id `bicho`. Lleva sus palabras, los turnos y los puntos. Los pasos van en `G.d.sub`. Lo secreto queda en `G.imp`, en la tele, y a cada móvil le llega lo suyo cifrado solo para él: nunca lo pongas en `G.d`.
 - `clave.html`, `clave.js` y `clave.css`: «El soplo», palabras por equipos, en su propia página y con su propia sala. `amigo.html`, `amigo.js` y `amigo.css`: ruleta del amigo invisible. `mision.*`: «Misión secreta». `cara*.*`: «Cara a cara», juegos en persona sin móviles. Se abren desde la portada y llevan su propio `?v=`: al cambiarlas hay que subirlo también ahí.
 - `trola.js` y `trola.css`: «¿Verdad o trola?» entero (temas, arranques, turnos y pantallas). Sustituye a «¿Cuánto me conoces?» (`amigo`), que ya no está en `JUEGOS`; su código en `tele.js`, `movil.js` y `reglas.js` ha quedado sin uso y se puede quitar. El papel lo sortea y lo guarda el móvil de quien cuenta: la tele solo lo recibe con los votos cerrados. No lo pongas nunca en `G`, que va a todos los móviles.
@@ -56,7 +56,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 5. A los uno o dos minutos, mirar que la web ya sirve el `?v=` nuevo.
 
 ## Normas
-- El repositorio es público: nada de nombres reales, fotos de la familia ni claves.
+- El repositorio es público: los nombres de pila junto a las caricaturas están en `comun.js` (`NOMBRES`) con permiso del usuario; nada de fotos, apellidos ni claves.
 - El enlace privado de la música no se guarda aquí.
 - Personajes propios: el estilo es de los años 30, sin copiar los de ningún juego.
 
