@@ -29,10 +29,18 @@ const Isla=(()=>{
  function cambiaId(v,n){const s=G.isla;if(!s)return;const t=JSON.stringify(s).split(JSON.stringify(v)).join(JSON.stringify(n)).split('\\"'+v+'\\"').join('\\"'+n+'\\"');G.isla=JSON.parse(t)}
 
  /* ================= MINIJUEGOS: de una ronda, cortos y en los que compiten todas las fichas ================= */
- const TODOS=['cerca'];
- const apto=j=>TODOS.includes(j.id);
+ /* Fuera: el impostor, ¿Verdad o trola? y La subasta, por largos o porque solo se luce una persona. Busca y trae, solo por equipos: suelto, alguien
+    hace de juez y no compite. El maletín y los de cara a cara enfrentan a dos: solo con dos fichas, y si cada una pone la gente que hace falta */
+ const TODOS=['cerca','time','reto','quien','dibujo'],TOPE=100;
+ const personas=id=>unMovil()?((G.j[id]||{}).m||[]).length:suyos(id).filter(vivo).length;
+ function apto(j){
+  if(TODOS.includes(j.id))return true;const f=G.isla.f,dos=f.length===2;if(j.id==='busca')return deEquipos();if(!dos)return false;if(j.id==='maletin')return true;
+  const c=Cara.es(j.id)&&JuegosCara.find(x=>'c_'+x.id===j.id);if(!c||!['equipos','repartir'].includes(c.res)||!deEquipos()&&lista().length>2)return false;
+  return ['1c1','2c2','3c3'].some(x=>c.formatos.includes(x)&&f.every(y=>personas(y.id)>=+x[0])&&Reglamento.tramos(c,x,2).reduce((a,t)=>a+t.s,0)<=TOPE)}
  const juegos=()=>{const n=presentes(),l=JUEGOS.filter(j=>apto(j)&&n>=minDe(j)),m=l.filter(j=>G.cfg.juegos.includes(j.id));return m.length?m:l};
- function siguiente(){const s=G.isla,l=juegos();let q=l.filter(j=>!s.hechos.includes(j.id));if(!q.length){const u=s.hechos.at(-1);s.hechos=[];q=l.filter(j=>j.id!==u);if(!q.length)q=l}return q[Math.floor(rnd()*q.length)]}
+ function siguiente(){const s=G.isla,l=juegos();let q=l.filter(j=>!s.hechos.includes(j.id));if(!q.length){const u=s.hechos.at(-1);s.hechos=[];q=l.filter(j=>j.id!==u);if(!q.length)q=l}
+  /* con dos fichas hay muchos en persona: se van alternando con los del móvil */
+  const es=id=>Cara.es(id),u=s.hechos.at(-1),x=q.filter(j=>es(j.id)!==es(u));if(l.some(j=>es(j.id))&&u&&x.length)q=x;return q[Math.floor(rnd()*q.length)]}
  function lanza(){
   const j=siguiente(),s=G.isla;if(!j){toast('No hay ningún minijuego para esta gente');I.ordena(s,null,rnd);entra();return}
   s.hechos.push(j.id);s.paso='juego';s.num++;s.ult=j.name;G.juego=j.id;G.hechos.push(j.id);G.ronda=0;G.cambios=0;G.d={};G.resp={};G.k=azar(4);fanfare();fase('cartel')}
@@ -41,6 +49,8 @@ const Isla=(()=>{
   const d=G.d||{},g=G.juego,o={};if(!d.pts)return null;
   G.isla.f.forEach(f=>{const js=suyos(f.id);
    if((g==='cerca'||g==='time')&&d.res&&G.it){const l=js.map(p=>d.res[p.id]).filter(r=>r!==undefined).map(r=>g==='time'?r.x:-Math.abs(r-G.it.a));if(l.length)o[f.id]=Math.max(...l);return}
+   /* en estos no juega todo el equipo: vale lo que saque su mejor persona */
+   if(g==='busca'||g==='maletin'||Cara.es(g)){o[f.id]=Math.max(0,...js.map(p=>d.pts[p.id]||0));return}
    const l=js.filter(p=>vivo(p)||d.pts[p.id]);o[f.id]=l.reduce((a,p)=>a+(d.pts[p.id]||0),0)/Math.max(1,l.length)});
   return Object.keys(o).length?o:null}
 
