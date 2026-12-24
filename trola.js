@@ -118,7 +118,7 @@ const Trola=(()=>{
   if(!p||!d.era)return `<div class="card trk"><div class="ans m">${esc(d.sol||'')}</div>${p?`<p class="q2">Solo ${n} sabe la verdad.</p>`:''}</div>`;
   const l=v=>lista().filter(x=>R[x.id]===v),col=v=>{const g=l(v);return `<div class="trc ${v} ${tap?'':d.era===v?'si':'no'}"><h3>${DICE[v]} <b>${g.length}</b></h3><div>${g.map((x,i)=>`<span style="--c:${x.c};--i:${i}">${caraSVG(x.f,x.c)}<b>${esc(x.n)}</b></span>`).join('')||'<em>Nadie</em>'}</div></div>`};
   const total=Object.keys(R).length,mal=total-l(d.era).length,ok=l(d.era)[0],q=(x,t)=>x?`<p><b>+${x}</b> ${t}</p>`:'';
-  return `<div class="card trk"><div class="q2">${n}${d.tema?`: ${esc(d.tema)}`:''}</div><div class="ans m" ${tap?'id="intriga"':''}>${tap?intriga():esc(d.sol)}</div><div class="trv">${col('verdad')}${col('trola')}</div>${tap?'':`<div class="cobros">${q(ok&&pts[ok.id],unMovil()?'para cada equipo que acierta':'para cada persona que acierta')}${q(pts[d.prota],`para ${n}, que engaña a ${mal} de ${total}`)}${total?'':'<p>Nadie ha votado.</p>'}</div>`}</div>`}
+  return `<div class="card trk"><div class="q2">${n}${d.tema?`: «${esc(d.tema)}»`:''}</div><div class="ans m" ${tap?'id="intriga"':''}>${tap?intriga():esc(d.sol)}</div><div class="trv">${col('verdad')}${col('trola')}</div>${tap?'':`<div class="cobros">${q(ok&&pts[ok.id],unMovil()?'para cada equipo que acierta':'para cada persona que acierta')}${q(pts[d.prota],`para ${n}, que engaña a ${mal} de ${total}`)}${total?'':'<p>Nadie ha votado.</p>'}</div>`}</div>`}
  /* partidas y ajustes guardados de cuando estaba «¿Cuánto me conoces?» (id amigo) */
  function migra(g){
   const c=g.cfg;if(c&&Array.isArray(c.juegos)&&c.juegos.includes('amigo'))c.juegos=[...new Set(c.juegos.map(j=>j==='amigo'?'trola':j))];
@@ -155,6 +155,7 @@ const Trola=(()=>{
  const arranque=(c,no)=>una(GRUPOS[c].a.filter(a=>a!==no));
  ACM.trve=()=>{A();vibra(20);cambia({visto:1})};
  ACM.trte=b=>{const i=+b.dataset.i,t=papel();if(!t.ops.includes(i))return;vibra(15);cambia({sel:i,arr:t.v==='trola'?arranque(TEMAS[i].c):''})};
+ ACM.trca=()=>cambia({sel:-1,arr:''});
  ACM.trot=()=>cambia({ops:propone(),sel:-1,arr:''});
  ACM.trar=()=>{const t=papel();if(t.sel>=0)cambia({arr:arranque(TEMAS[t.sel].c,t.arr)})};
  ACM.trpa=()=>cambia({pasa:1});
@@ -164,13 +165,13 @@ const Trola=(()=>{
  const cartel=t=>t.v?`<div class="secreto trs ${t.v}"><span>Tiene que ser</span><b>${t.v==='verdad'?'VERDAD':'TROLA'}</b></div>`:'';
  const idea=t=>t.v==='trola'?t.arr?`<div class="tra"><span>Puedes empezar así</span><p>${esc(t.arr)}</p><button class="btn ghost" data-m="trar">Otro arranque</button></div>`:'<p>Invéntatelo todo. Elige un tema y te damos un arranque.</p>'
   :t.v?'<p>Cuenta algo que te haya pasado de verdad. Cuanto más raro parezca, mejor.</p>':'';
- const elige=t=>`<div class="trl">${t.ops.map(i=>`<button data-m="trte" data-i="${i}" aria-pressed="${t.sel===i}">${esc(TEMAS[i].t)}</button>`).join('')}</div>`;
+ const elige=t=>`<div class="trl">${t.ops.filter(i=>t.sel<0||t.sel===i).map(i=>`<button data-m="trte" data-i="${i}" aria-pressed="${t.sel===i}">${esc(TEMAS[i].t)}</button>`).join('')}</div>`;
  function cuentaM(p){
   const t=papel(),d=E.d,m=mvRepDe(p),s=d.paso,k='tr'+s+E.k+JSON.stringify([t.visto,t.ops,t.sel,t.arr,t.mira,t.sigue===s,t.pasa,t.v,d.visto,d.tema]);if(s==='abre'&&t.v)avisa();
   if(s==='piensa'){
    if(t.pasa)return[espera0('Pasas esta vez','Le toca a otra persona.'),k];
-   if(!t.visto)return[`<div class="soy" style="--c:${p.c}" data-foco tabindex="-1">${caraSVG((m||p).f,p.c)}<span>${m?'Pásale el móvil a':'Te toca contar una anécdota'}</span><b>${esc((m||p).n)}</b></div><p>Que nadie más mire la pantalla.</p><button class="btn big red" data-m="trve">Ver mi papel</button><button class="btn ghost" data-m="trpa">Paso, que cuente otra persona</button>`,k];
-   return[`<div class="pm"><h2>Elige un tema</h2>${tiempo()}</div>${cartel(t)}${elige(t)}${idea(t)}<div class="manda"><button class="btn big red" data-m="trsi" ${t.sel<0||t.sigue===s?'disabled':''}>¡Empezar a contar!</button></div><div class="trx"><button class="btn ghost" data-m="trot">Otros temas</button><button class="btn ghost" data-m="trpa">Paso</button></div>`,k]}
+   if(!t.visto)return[`<div class="soy trs0" style="--c:${p.c}" data-foco tabindex="-1">${caraSVG((m||p).f,p.c)}<span>${m?'Pásale el móvil a':'Te toca contar una anécdota'}</span><b>${esc((m||p).n)}</b></div><p>Que nadie más mire la pantalla.</p><button class="btn big red" data-m="trve">Ver mi papel</button><button class="btn ghost" data-m="trpa">Paso, que cuente otra persona</button>`,k];
+   return[`<div class="pm"><h2>${t.sel<0?'Elige un tema':'Piénsalo un poco'}</h2>${tiempo()}</div>${cartel(t)}${elige(t)}${idea(t)}<div class="manda"><button class="btn big red" data-m="trsi" ${t.sel<0||t.sigue===s?'disabled':''}>¡Empezar a contar!</button></div><div class="trx">${t.sel<0?'<button class="btn ghost" data-m="trot">Otros temas</button>':'<button class="btn ghost" data-m="trca">Cambiar tema</button>'}<button class="btn ghost" data-m="trpa">Paso</button></div>`,k]}
   if(s==='cuenta'||s==='pregunta'){
    const sin=s==='cuenta'&&t.sel<0&&!d.tema,h=s==='cuenta'?sin?'Elige un tema y cuenta':'Cuéntalo en voz alta':'Te están interrogando';
    return[`<div class="pm"><h2>${h}</h2>${tiempo()}</div>${sin?elige(t):`<p class="qm">${esc(t.sel>=0?TEMAS[t.sel].t:d.tema||'')}</p>`}${t.mira?cartel(t)+idea(t):`<p>${s==='cuenta'?'Con muchos detalles, cuela todo mejor.':'Contesta sin reírte y no te contradigas.'}</p>`}<button class="btn big red" data-m="trsi" ${t.sigue===s?'disabled':''}>${s==='cuenta'?'Ya está: que pregunten':'Que voten ya'}</button>${t.v?`<button class="btn ghost" data-m="trmi">${t.mira?'Tapar mi papel':'Ver mi papel'}</button>`:''}`,k]}

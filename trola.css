@@ -1,7 +1,7 @@
 /* ¿Verdad o trola?: papel secreto y voto en el móvil; retrato, urna y desenlace en la tele. Se carga antes de corto.css */
 .trd,.trz,.trv{--ve:#2f6b3a;--tr:#c8281c}
 /* móvil */
-.trs{padding:14px 12px 16px}.trs.verdad{background:#2f6b3a}.trs.trola{background:var(--red)}
+.trs0 .cara{height:min(27vh,220px)}.trs{padding:9px 12px 12px}.trs b{font-size:36px}.trl~.manda{position:static}.trs.verdad{background:#2f6b3a}.trs.trola{background:var(--red)}
 .trl{display:grid;gap:8px}.trl button{min-height:52px;padding:8px 14px;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);font:800 19px/1.15 var(--txt);text-align:left}
 .trl button::first-letter{text-transform:uppercase}.trl [aria-pressed=true]{background:var(--yel)}
 .tra{background:var(--card);border:4px dashed var(--ink);border-radius:16px;padding:10px 14px}.tra span{font:400 17px/1.2 var(--guion,var(--tit));color:var(--red)}.tra p{margin:4px 0 8px;font-size:19px;line-height:1.25}.tra .btn{font-size:16px;margin-bottom:6px}
@@ -11,7 +11,7 @@
 .trz .ve{background:var(--ve)}.trz .tr{background:var(--tr)}.trz [aria-pressed=true]{outline:5px solid var(--yel);outline-offset:2px}.trz button:active{transform:translateY(5px)}
 .trq{margin:0;padding:0;list-style:none;display:grid;gap:8px}.trq li{background:var(--card);border:3px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:800;font-size:19px}
 /* tele */
-.entele .trk p{margin:0;text-align:center}.entele .trk{justify-items:center;align-content:center}
+.entele .trk p{margin:0;text-align:center}.entele .trk .q2{text-wrap:balance}.entele .trk{justify-items:center;align-content:center}
 .entele .centro .trt{font:400 calc(var(--z)*min(3.5vw,6.2vh))/1.15 var(--tit);color:var(--red);-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;max-width:24em;text-wrap:balance}.trt::first-letter{text-transform:uppercase}
 .juego:has(.trb){grid-template-columns:minmax(0,1fr) auto;column-gap:1.2em;align-items:center}.juego:has(.trb)>.ghead,.juego:has(.trb)>.centro{grid-column:1/-1}
 .trd{display:flex;align-items:center;justify-content:center;gap:.5em;font:400 calc(var(--z)*min(5vw,9vh))/1 var(--tit)}.trd b{font-weight:400;padding:.3em .6em .4em;border:6px solid var(--ink);border-radius:.6em;color:var(--cr);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;box-shadow:0 .12em 0 var(--ink)}.trd i{font:400 .7em var(--txt)}

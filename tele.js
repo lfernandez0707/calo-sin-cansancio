@@ -375,7 +375,7 @@ function suspense(){
  G.paso=1;fase('suspense');const n=Math.min(8,Object.keys(G.d.res||G.d.votos).length);for(let i=0;i<n;i++)tone(520+i*60,.08,'square',.06,.35+i*.22);
  tPaso=setTimeout(()=>{G.paso=2;const s=document.querySelector('.hoja.susp');if(s)s.classList.add('redoble');const c=$('intriga');if(c)c.textContent=intriga();drumroll(1.9);tPaso=setTimeout(revelar,2000)},1700+n*220);
 }
-const intriga=()=>({time:['Esto habéis marcado','Y la foto es de…'],cerca:['Esto habéis dicho','Y la respuesta es…'],quien:['La urna está abierta','Y la mayoría señala a…'],bicho:['Los votos, sobre la mesa','El bicho raro era…'],trola:['Los votos están echados','Y la verdad es que…']}[G.juego]||['',''])[G.paso>1?1:0];
+const intriga=()=>({time:['Esto habéis marcado','Y la foto es de…'],cerca:['Esto habéis dicho','Y la respuesta es…'],quien:['La urna está abierta','Y la mayoría señala a…'],bicho:['Los votos, sobre la mesa','El bicho raro era…'],trola:['Votos sobre la mesa','Y la verdad es que…']}[G.juego]||['',''])[G.paso>1?1:0];
 /* con estas reglas casi todos suman algo: la racha pide rondas de 3 turrones o más.
    Ser protagonista no la rompe, porque no depende de uno */
 function anotar(pts){
