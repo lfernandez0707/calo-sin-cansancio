@@ -42,9 +42,9 @@ const Sorteo=(()=>{
   const cabe=o.mezcla&&tam.length>1&&tam[0]>1,hay=t=>estan.filter(x=>edad[x]===t),mezclable=cabe&&hay('p').length>=2&&hay('m').length>=2;
   const falta=eq=>eq.reduce((s,e)=>s+(e.some(x=>edad[x]==='p')?0:1)+(e.some(x=>edad[x]==='m')?0:1),0);
   let mejor=null,coste=Infinity;
-  for(let v=0;v<260;v++){
-   /* al volver a sortear se permite una partida de diferencia; si no, con dos personas saldrían siempre las mismas */
-   const peso={};estan.forEach(x=>peso[x]=jug(x)+(no&&v%2?azar(v%4===1?2:4):0));
+  for(let v=0;v<260;v++){if(v===200&&coste<1e6)break;
+   /* al volver a sortear se permite una partida de diferencia; si ni así cambia, algo más */
+   const peso={};estan.forEach(x=>peso[x]=jug(x)+(!no?0:v>=200?azar(4):v%2?azar(2):0));
    const cola=baraja(estan).sort((a,b)=>peso[a]-peso[b]);let van=cola.slice(0,k);
    if(mezclable&&v%4){ /* dos peques y dos mayores, los que menos hayan jugado, y el resto por orden */
     const fijos=[...cola.filter(x=>edad[x]==='p').slice(0,2),...cola.filter(x=>edad[x]==='m').slice(0,2)],otros=cola.filter(x=>!fijos.includes(x)),l=[...fijos,...otros].slice(0,k);

@@ -111,7 +111,7 @@ function pSorteo(){
  $('app').innerHTML=`<section class="hoja sorteo">${cabeza(r)}${bandos(r)}
  ${r.resto.length?`<ul class="resto r${r.resto.length>10?3:r.resto.length>5?2:1}">${r.resto.map(o=>`<li class="${o.juez?'juez':''}">${ficha(o.id,'mini')}<small>${o.rol}</small></li>`).join('')}</ul>`:'<p class="nota">Hoy juega todo el mundo: aquí no mira nadie.</p>'}
  <p class="nota" id="pista">${elige?`¿Por quién cambiamos a ${esc(nombre(elige))}? Toca otra cara.`:r.mezcla?'':'Esta vez no sale un peque y un mayor en cada equipo: así nadie juega de menos.'}</p>
- <div class="row pie">${prin('vale','¿Cómo se juega?')}${boton('otra','Volver a sortear')}${r.f!=='todos'?boton('camb',elige?'No cambiar':'Cambiar a alguien'):''}${boton('pasa','Otro juego')}${fs.length>1?boton('form','Cambiar formato'):''}${boton('gente','Quién juega')}${est.hist.length?boton('tabla','Marcador'):''}</div></section>`;
+ <div class="row pie">${prin('vale','¿Cómo se juega?')}${boton('otra','Volver a sortear')}${r.f!=='todos'?boton('camb',elige?'No cambiar':'Cambiar a alguien'):''}${boton('pasa','Otro juego')}${fs.length>1?boton('form','Otro formato'):''}${boton('gente','Quién juega')}${est.hist.length?boton('tabla','Marcador'):''}</div></section>`;
  pon('vale',()=>{if(anima)return paraAnima();r.fase='reglas';elige='';apunta();pinta()});
  pon('otra',()=>sortea(j,r.f,r.eq));
  pon('camb',()=>{paraAnima();if(elige){elige='';return pinta()}$('pista').textContent='Toca la cara de quien sale y luego la de quien entra.'});
