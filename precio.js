@@ -84,7 +84,7 @@ t|🖱️|Ratón sin cable|Para el ordenador|16.90
 t|💾|Memoria USB|De 64 GB|15.99
 t|🖨️|Impresora|Imprime, copia y escanea|49.90
 t|📖|Libro electrónico|Pantalla táctil de 6 pulgadas|149.00
-t|📻|Radio portátil|De las de siempre, a pilas o cable|11.90
+t|📻|Radio portátil|De las de toda la vida|11.90
 t|⏰|Radio despertador|Para la mesilla|21.90
 t|💻|Ordenador portátil|De 15,6 pulgadas y 256 GB|479.00
 t|📱|Tableta|De 10,9 pulgadas y 128 GB|329.00
@@ -127,7 +127,7 @@ p|🕹️|Una consola de bolsillo|La que se jugaba en horizontal|19990|España, 
   const r=Reglas.cercania(den.map(o=>({id:o.id,x:o.v})),Math.max(n||0,l.length),eq);den.forEach(o=>{if(r[o.id])p[o.id]=r[o.id]+(clava(o.v,a,u)?2:0)});return p}
  /* ---- qué toca ---- se gastan todos antes de repetir, y al acabarse se guarda la mitad más reciente */
  const memo0=()=>{let m={};try{m=JSON.parse(localStorage.getItem(VISTOS))||{}}catch(e){}return{v:Array.isArray(m.v)?m.v:[],n:+m.n||0,a:+m.a||0}};
- function libres0(M,f,k){const de=P.filter(f);let l=de.filter(p=>!M.v.includes(p.id));if(l.length<k){const ids=de.map(p=>p.id),q=M.v.filter(i=>ids.includes(i)),tira=q.slice(0,Math.max(k-l.length,q.length-Math.floor(de.length/2)));M.v=M.v.filter(i=>!tira.includes(i));l=de.filter(p=>!M.v.includes(p.id))}return l}
+ function libres0(M,f,k){const de=P.filter(f);let l=de.filter(p=>!M.v.includes(p.id));if(l.length<k){const ids=de.map(p=>p.id),q=M.v.filter(i=>ids.includes(i)),ult=M.v.slice(-20)/* dos partidas largas: eso no vuelve nunca, aunque falte */,tira=q.slice(0,Math.max(k-l.length,q.length-Math.floor(de.length/2))).filter(i=>!ult.includes(i));M.v=M.v.filter(i=>!tira.includes(i));l=de.filter(p=>!M.v.includes(p.id))}return l}
  const parecidos=(a,b)=>{const r=Math.max(a.a,b.a)/Math.min(a.a,b.a);return a!==b&&a.an===b.an&&r>=1.06&&r<=(a.an?6:3.5)};
  function pareja(M){
   const antes=Math.random()<.34;
