@@ -30,9 +30,25 @@ class Robot{
   if(E.fase==='jugar'&&E.juego==='bicho'&&E.d.sub!=='debate')return;
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
+  if(E.juego==='encuesta'&&(E.fase==='jugar'||E.fase==='votar')){/* contesta, adivina en su turno (a veces acierta) y roba */
+   if(yo.ok||!this.q('[data-m=encuesta]'))return;const n=E.fase==='jugar'?(E.d.qs||[]).length:0,x=this.dice||(this.sala.G.enc.pan?uno([...this.sala.G.enc.pan.P.map(o=>o.tx),'zapatero','cocodrilo azul','tornillo']):'pan');
+   if(n)for(let i=0;i<n;i++)this.pon('#r'+i,uno(['Pan','los turrones','agua','Sol','perros','playa','una tele']));else this.pon('#txt',x);
+   if(this.toca('[data-m=encuesta]'))this.respuestas++;return otra(1500)}
+  if(E.juego==='pesa'&&E.fase==='jugar'&&E.d.paso==='ver')return;
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
+  if(E.juego==='rosco'&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
+  if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
+  if(E.fase==='jugar'&&E.juego==='bomba'){/* solo el móvil que hace de bomba: enciende y, al explotar, toca una cara */
+   if(E.d.lleva!==M.id)return;lee(this.marco,'Mecha.dura=()=>2500+Math.random()*2500;0');
+   if(this.q('[data-m=bbarde]')){this.toca('[data-m=bbarde]');this.respuestas++;return otra(1200)}
+   if(this.q('[data-m=bbquien]'))this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=bbquien]')]));return otra(1100)}
+  if(E.fase==='jugar'&&E.juego==='crono'){/* empieza y para donde le parece: a veces se pasa */
+   if(yo.ok)return;const dedo=q=>{const b=this.q(q);if(b)b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));return !!b};
+   if(this.q('[data-crono=ya]')){dedo('[data-crono=ya]');this.respuestas++;return otra(this.sala.op.prisa?900+Math.random()*1500:E.d.obj*10-1800+Math.random()*2400)}
+   dedo('[data-crono=para]');return otra(1500)}
+  if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
@@ -52,6 +68,15 @@ class Robot{
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
   return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+ /* el rosco: apuesta y, si es el juez, marca. Con sala.mudo no hace nada por su cuenta. Solo pasa de letra una vez */
+ rosco(E,M,yo,otra){
+  if(this.sala.mudo)return otra(300);const d=E.d;
+  if(E.fase==='jugar'){if(!yo.ok&&this.q('[data-m=vota]'))this.toca(`[data-m=vota][data-id="${Math.random()<.5?0:1}"]`);return otra(500)}
+  if(d.juez!==M.id)return otra(200);
+  if(d.est==='listos')this.toca('[data-m=roya]');
+  else if(d.est==='fin')this.toca('[data-m=ropaga]');
+  else if(d.est==='va'){const x=Math.random();this.toca(x<.12&&d.b[d.tu].r[d.i]==='.'?'[data-m=ropasa]':x<.25?'[data-m=rono]':'[data-m=rosi]')}
+  otra(700)}
  /* la subasta: puja o se planta, apuesta y, si es el juez, lleva la cuenta. Con sala.mudo no hace nada por su cuenta */
  subasta(E,M,yo,otra){
   const m=this.sala.mudo,R=Math.random,t=s=>{if(!this.toca(s)&&this.intentos===2&&!this.quieto)this.avisos.add('no encuentra '+s)};
@@ -62,6 +87,15 @@ class Robot{
   if(e==='fin'){t('[data-m=sbpaga]');return otra(500)}
   if(this.falla)t(E.d.rt.t==='c'?'[data-m=sbpara]':'[data-m=sbno]');else if(E.d.rt.t==='c')t('[data-m=sbmas]');else if(E.d.rt.t==='v')t('[data-m=sbsi]');else t('[data-m=sbno]');
   return otra(150)}
+ /* el panel de letras: gira, pide y, enseguida, resuelve: la solución la mira en la tele */
+ letras(E,M,otra){
+  if(this.sala.mudo)return;const R=Math.random,d=E.d,q=d.paso[0],l=s=>[...this.marco.contentDocument.querySelectorAll(s)].filter(b=>!b.disabled),alguna=s=>{const b=l(s);return b.length&&this.toca(uno(b))};
+  if(q==='c'){if(R()<.2)this.toca('[data-m=ltpulsa]')}else if(q==='j')this.toca('[data-m=ltsi]');
+  else if(d.tu===M.id){
+   if(q==='a'){if(R()<.35||!(this.toca('[data-m=ltgira]')))this.toca('[data-m=ltsolve]')}
+   else if(q==='l')alguna('[data-m=ltletra]');
+   else if(q==='r'&&this.pon('#txt',R()<.75?(lee(this.sala.tele,'G.let.f')||'').toLowerCase():'ni idea'))this.toca('[data-m=ltdice]')}
+  return otra(700+R()*500)}
  /* garabatos con el dedo: un óvalo, dos ojos y un par de rayas */
  dibuja(sin){
   const s=this.q('#dbl');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView,R=Math.random;
@@ -73,7 +107,13 @@ class Robot{
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
+  if(g==='crono')return{x:1};
+  if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
+  if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
+  if(g==='pesa')return uno([0,1]);
+  if(g==='porc')return Math.floor(Math.random()*101);
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
+  if(g==='cuela'){if(E.fase==='jugar')return{t:uno(['un pato','dos','una tele','el vecino','siete'])+' '+uno(['con botas','de goma','azul','que canta'])+' '+this.nombre,i:'r'+this.nombre+this.intentos};const l=this.marco.contentDocument.querySelectorAll('.cuv [data-m=vota]:not(:disabled)');return l.length?uno([...l]).dataset.id:uno(E.d.ops)[0]}
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar'&&this.vota)return this.vota();
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
@@ -81,14 +121,21 @@ class Robot{
   if(g==='cerca')return Math.floor(Math.random()*300);return['Pera','uvas','Plátano '+this.nombre,'melón']}
  contesta(E,M){
   const v=this.valor(E,M),g=E.juego;((this.dicho=this.dicho||{})[E.k]=this.dicho[E.k]||[]).push(v);
+  if(g==='todo'){/* a una, a veces a dos si puede ser, y el resto repartido */
+   const n=E.d.ops.length,i=Math.floor(Math.random()*n),j=(i+1)%n,mas=(o,d)=>this.toca(`[data-m=tdmas][data-i="${o}"][data-d="${d}"]`);if(!mas(i,5))return false;if(n>2&&Math.random()<.6)mas(j,5);this.toca('[data-m=tdresto]');
+   this.dicho[E.k].push([...lee(this.marco,'bor.td')]);return this.toca('[data-m=todo]')}
   if(g==='maletin'&&M.id===E.d.mira)return this.toca('[data-m=mlmira]');
   if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
   if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
+  if(g==='pesa')return this.toca(`[data-m=petoca][data-i="${v}"]`);
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');
   if(g==='cerca')return this.pon('#cif',v)&&envia();
+  if(g==='porc')return this.pon('#por',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
+  if(g==='linea'){for(let a=0;a<4;a++)for(let k=0;k<4&&lee(this.marco,`Linea.orden().indexOf('${v[a]}')`)>a;k++)this.toca(`[data-m=lnm][data-i="${v[a]}"][data-d="-1"]`);return lee(this.marco,'Linea.orden()')===v&&envia()}
+  if(g==='cuela')return this.pon('#txt',v.t)&&envia();
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
    const o={bubbles:true,pointerId:7,clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.3+Math.random()*.4)};
    s.dispatchEvent(new w.PointerEvent('pointerdown',o));s.dispatchEvent(new w.PointerEvent('pointerup',o));

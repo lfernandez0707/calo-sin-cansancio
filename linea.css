@@ -1,0 +1,25 @@
+/* La línea del tiempo: fichas del móvil y línea de la tele. Se carga antes de corto.css */
+/* móvil */
+.mov .lnm h2{font-size:23px;line-height:1.12}
+.mov .lnx{margin:0;font:800 16px/1.2 var(--txt);text-align:center}
+.lnl{--h:clamp(62px,11.4vh,96px);--h:clamp(62px,11.4dvh,96px);--g:8px;position:relative;height:calc(var(--h)*4 + var(--g)*3);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lnc{position:absolute;left:0;right:0;top:0;height:var(--h);display:grid;grid-template-columns:32px minmax(0,1fr) 44px 44px;gap:5px;align-items:center;padding:0 6px;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);cursor:grab;touch-action:none;transform:translateY(calc(var(--p)*(var(--h) + var(--g))));transition:transform .16s ease-out}
+.lnc.lleva{z-index:2;transform:translateY(var(--y)) scale(1.02);transition:none;background:var(--yel);cursor:grabbing}
+.lnc .nu{display:grid;place-items:center;width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;background:var(--yel);font:400 18px/1 var(--tit)}
+.lnc span{font:800 18px/1.1 var(--txt);overflow-wrap:break-word;pointer-events:none}.lnc .lar{font-size:16px;line-height:1.08}
+.lnc button{min-height:48px;height:calc(100% - 12px);max-height:64px;padding:0;border:3px solid var(--ink);border-radius:12px;background:var(--cr);color:var(--ink);font:400 18px/1 var(--txt);touch-action:none}.lnc button[aria-disabled=true]{opacity:.3}
+.lnl~.manda{position:static}.lnl~.fallo{margin:0;text-align:center}.lnl~.fallo:empty{display:none}
+.lnr{margin:0;padding:0;list-style:none;display:grid;gap:6px;width:100%;text-align:left}.lnr li{padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);font:600 17px/1.2 var(--txt)}.lnr b{font:400 20px/1 var(--tit);color:var(--red);margin-right:6px}
+@media (orientation:landscape) and (max-height:500px){.lnl{--h:62px}}
+/* tele */
+.lnp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em;width:100%;margin:.5em 0}
+.lnf{display:grid;place-items:center;min-height:4.4em;padding:.35em .5em;border:4px solid var(--ink);border-radius:14px;background:#fffaf0;color:var(--ink);text-align:center;transition:opacity .3s}.lnf b{font:800 1.02em/1.15 var(--txt)}
+.lnf.fuera{opacity:0}.lnf.hueco{border-style:dashed;background:none;opacity:.45}
+.lnt{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em;width:100%;margin:.4em 0}
+.lnt::before{content:"";position:absolute;left:0;right:0;top:1.02em;height:6px;background:var(--ink);border-radius:3px}
+.lns{display:grid;grid-template-rows:auto 1fr;justify-items:stretch;gap:.35em}.lns>i{position:relative;justify-self:center;padding:0 .55em;border:4px solid var(--ink);border-radius:999px;background:var(--cr);font:400 1.3em/1.4 var(--tit);color:var(--ink)}.lns.ya>i{background:var(--yel)}
+.lns.cae{animation:entra .5s steps(6) backwards}
+.entele .lnk .lnq{margin:.1em 0;color:var(--red)}
+/* con mucha gente, la línea se aprieta para que quepan todas las filas */
+.entele .lnk:has(.fl:nth-child(9)) .lnf{min-height:3.5em;padding:.1em .4em}.entele .lnk:has(.fl:nth-child(9)) .lnf b{font-size:.94em;line-height:1.08}.entele .lnk:has(.fl:nth-child(9)) .lnt{margin:.15em 0;gap:.2em .5em}.entele .lnk:has(.fl:nth-child(9)) .lns{gap:.15em}.entele .lnk:has(.fl:nth-child(9))>.q2:first-child{display:none}
+@media (prefers-reduced-motion:reduce){.lns.cae{animation:none}.lnc{transition:none}}

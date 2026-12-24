@@ -7,7 +7,7 @@ const Corto=(()=>{
  /* dónde hay algo que leer o tocar: el cuñado nunca se pone encima */
  const ocupado=()=>{const l=[],app=document.getElementById('app'),mete=r=>{if(r.width>2&&r.height>2)l.push(r)},w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),g=document.createRange();
   while(w.nextNode())if(w.currentNode.data.trim()){g.selectNodeContents(w.currentNode);for(const r of g.getClientRects())mete(r)}
-  app.querySelectorAll('img,svg,canvas,button,.trc,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b').forEach(e=>mete(e.getBoundingClientRect()));
+  app.querySelectorAll('img,svg,canvas,button,.trc,.cul div,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b,.ltc').forEach(e=>mete(e.getBoundingClientRect()));
   /* el número de cada regla se dibuja con CSS y no sale como texto */app.querySelectorAll('.pasos li').forEach(e=>{const r=e.getBoundingClientRect();g.selectNodeContents(e);mete(new DOMRect(r.left,r.top,g.getBoundingClientRect().left-r.left,r.height))});const f=document.getElementById('llena');if(f&&!f.hidden)mete(f.getBoundingClientRect());return l};
  const libre=(l,x,y,w,h)=>x>=0&&y>=0&&x+w<=innerWidth&&!l.some(r=>r.left<x+w&&r.right>x&&r.top<y+h&&r.bottom>y);
  function sitio(){const c=caja();if(!c||c.hidden)return false;

@@ -69,12 +69,25 @@ const paso=r=>JUEGO(r.j).turnos?r.turno:r.ti,seg=ms=>Math.ceil(ms/1000);
 function ponPaso(i){const r=est.ronda;if(JUEGO(r.j).turnos)r.turno=i;else r.ti=i;r.resta=tiempos()[i][1]*1000;r.corre=false;visto=0;ultSeg=-1;apunta();pinta()}
 let marca0=0;
 function corre(si){const r=est.ronda;A();r.corre=si;marca0=performance.now();ultSeg=seg(r.resta);if(si)tone(660,.15,'triangle',.2);apunta();pinta()}
+/* La bomba: aquí hace de bomba la tele. Si se recarga o se sale de la pantalla, se apaga y se vuelve a encender */
+let mch=null,cMecha=0;
+function enciende(){const r=est.ronda,t=performance.now();A();mch={ini:t,fin:t+Mecha.dura(r.eq.flat().length),p:Mecha.prisa()};r.corre=true;apunta();pinta();tictac(r)}
+function tictac(r){
+ clearTimeout(cMecha);if(est.ronda!==r||est.pant!=='ronda'||r.fase!=='juego'||!r.corre)return;const t=performance.now();
+ if(t>=mch.fin){r.corre=false;r.fase='gana';marcados=[];apunta();Mecha.bum();suenaFin('¡BUM!');pinta();return}
+ Mecha.tic();const e=$('mecha');if(e){e.classList.remove('tic');void e.offsetWidth;e.classList.add('tic')}cMecha=setTimeout(tictac,Math.min(mch.fin-t,Mecha.espera(t-mch.ini,mch.p)),r)}
+function pMecha(r,j){
+ const c=j.mazo[r.tarj[0]].replace(/^./,x=>x.toLowerCase());
+ $('app').innerHTML=`<section class="hoja juego">${cabeza(r)}<div class="mecha"><div class="bbs" id="mecha">${Mecha.svg(r.corre?'arde':'')}</div><div><p>${j.tarjeta}</p><strong>${c}</strong><p>${r.corre?'Una cada uno, sin repetir. <b>En la mano, sin lanzarla.</b>':'Coged el objeto blando. Cuando estéis en corro, encended la mecha.'}</p></div></div>
+ <div class="row pie">${r.corre?boton('apaga','Parar y repetir'):prin('va','Encender la mecha')+boton('otrat','Otra categoría')+boton('reglas','Reglas')+boton('pasa','Otro juego')+boton('gente','Quién juega')}${mudo()}</div></section>`;
+ pon('va',enciende);pon('apaga',()=>{r.corre=false;apunta();pinta()});pon('otrat',()=>{r.tarj[0]=carta(j,r.tarj[0]);apunta();pinta()});
+ pon('reglas',()=>{r.fase='reglas';apunta();pinta()});pon('pasa',()=>{est.pasados.push(j.id);nueva()})}
 function late(){
- const r=est.ronda;if(est.pant!=='ronda'||!r||r.fase!=='juego'||!r.corre)return;
+ const r=est.ronda;if(est.pant!=='ronda'||!r||r.fase!=='juego'||!r.corre||JUEGO(r.j).mecha)return;
  const t=performance.now();r.resta=Math.max(0,r.resta-(t-marca0));marca0=t;const s=seg(r.resta);if(s===ultSeg)return;ultSeg=s;apunta();
  if(s>0&&s<=5)tone(s===1?1100:880,.12,'triangle',.3);else if(s>0&&s<=10)hit(0,.25,.05,1800);
  verReloj();if(!s){r.corre=false;apunta();buzz();hit(0,.8,.8,2500);suenaFin();pinta()}}
-function suenaFin(){const e=$('tiempo');e.innerHTML='<b>¡Tiempo!</b>';e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,1500)}
+function suenaFin(t='¡Tiempo!'){const e=$('tiempo');e.innerHTML='<b>'+t+'</b>';e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,1500)}
 function verReloj(){const e=$('reloj'),r=est.ronda;if(!e)return;const s=seg(r.resta),tot=tiempos()[paso(r)][1];e.querySelector('b').textContent=s;e.style.setProperty('--q',r.resta/(tot*1000));e.classList.toggle('poco',s<=10)}
 
 /* ---------- pantallas ---------- */
@@ -136,10 +149,11 @@ function pReglas(){
  const r=est.ronda,j=JUEGO(r.j),p=Reglamento.pasos(j,r.f);
  $('app').innerHTML=`<section class="hoja reglas">${cabeza(r)}<div class="cuerpo"><ol class="tres">${p.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol><img class="pose" src="img/corto/pose${JuegosCara.indexOf(j)%POSES+1}.webp" alt=""></div>
  <ul class="avisos">${j.material?`<li><b>Hace falta</b> ${j.material}.</li>`:''}<li><b>Sentados</b> ${j.sentado}</li><li><b>${r.resto.length?'Quien mira':'Sin jurado'}</b> ${r.resto.length?j.juez:r.f==='todos'?'Decidís entre todos.':'Decidís entre los dos equipos. Si no os ponéis de acuerdo, empate.'}</li></ul>
- <div class="row pie">${prin('vale',j.mazo?'¡Listos! A la tarjeta':'¡Listos! Al reloj')}${boton('atras','Ver los equipos')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}</div></section>`;
+ <div class="row pie">${prin('vale',j.mecha?'¡Listos! A la bomba':j.mazo?'¡Listos! A la tarjeta':'¡Listos! Al reloj')}${boton('atras','Ver los equipos')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}</div></section>`;
  pon('vale',()=>{A();if(!r.tarj.length){for(let i=Reglamento.cartas(j,r.f);i--;)r.tarj.push(carta(j));r.turno=r.ti=0;r.resta=tiempos()[0][1]*1000}r.fase='juego';apunta();pinta()});
  pon('atras',()=>{r.fase='sorteo';apunta();pinta()});pon('pasa',()=>{est.pasados.push(j.id);nueva()})}
 function pJuego(){
+ if(JUEGO(est.ronda.j).mecha)return pMecha(est.ronda,JUEGO(est.ronda.j));
  const r=est.ronda,j=JUEGO(r.j),T=tiempos(),i=paso(r),s=seg(r.resta),ent=r.resta>=T[i][1]*1000,ult=i>=T.length-1,k=Reglamento.carta(r.tarj,r.turno),tap=Reglamento.oculta(j,visto,ent&&!r.corre),de=T[i][2];
  $('app').innerHTML=`<section class="hoja juego">${cabeza(r)}<div class="cuerpo"><div class="izq">
  ${j.mazo?`<div class="tarj${tap?' tapada':''}"><p>${j.tarjeta}</p>${tap?`<strong>Tarjeta tapada</strong>${j.tapada==='reloj'?'<small>Sale en cuanto arranque el reloj.</small>':boton('ensena',j.tapada==='queda'?'Enseñarla':'Enseñarla 8 segundos','teal')+`<small>${j.avisoTapa||Reglamento.AVISO}</small>`}`:`<strong>${j.mazo[k]}</strong>`}</div>`:`<div class="tarj"><p>${r.resto.length?'Quien mira':'A tener en cuenta'}</p><strong class="men">${r.resto.length?j.juez:'Decidís entre los dos equipos'}</strong></div>`}
@@ -161,14 +175,15 @@ function pGana(){
  else if(res==='repartir'){t='¿Qué han hecho?';h=op('ra','Roba '+elEquipo(r,0),'3 puntos; el otro, nada',a,'b0')+`<div class="pila">${op('rr','Los dos reparten','2 puntos cada persona','','em')}${op('rn','Los dos roban','Nadie se lleva nada','','em')}</div>`+op('rb','Roba '+elEquipo(r,1),'3 puntos; el otro, nada',b,'b1')}
  else if(res==='trio'){t='¿Ha adivinado el público de quién era?';h=op('ts','No: ¡ha colado!','2 puntos para cada uno de los tres',a,'b0')+op('tn','Sí, lo han pillado','1 punto para cada persona del público',r.resto.map(x=>x.id),'b1')}
  else if(res==='coop'){t='¿Ha salido bien?';h=op('cs','¡Conseguido!','1 punto para todo el mundo','','b0')+op('cn','No ha salido','Sin puntos','','em')}
- else{t='¿Quién ha aguantado hasta el final?';h=`<div class="gale elegir">${a.map(x=>`<div class="per"><button class="quita" data-g="${x}" aria-pressed="${marcados.includes(x)}">${busto(x)}<span>${esc(nombre(x))}</span></button></div>`).join('')}</div>`}
- $('app').innerHTML=`<section class="hoja gana">${cabeza(r)}<h2>${t}</h2><div class="ops">${h}</div><div class="row pie">${res==='uno'?prin('uno',marcados.length?'2 puntos para '+varios(marcados.length,'persona','personas'):'No ha ganado nadie'):''}${boton('atras','Volver al juego')}${boton('sin','Dejarlo sin apuntar')}</div></section>`;
+ else{t=res==='cae'?'¿Quién la tenía en la mano?':'¿Quién ha aguantado hasta el final?';h=`<div class="gale elegir">${a.map(x=>`<div class="per"><button class="quita" data-g="${x}" aria-pressed="${marcados.includes(x)}">${busto(x)}<span>${esc(nombre(x))}</span></button></div>`).join('')}</div>`}
+ $('app').innerHTML=`<section class="hoja gana">${cabeza(r)}<h2>${t}</h2><div class="ops">${h}</div><div class="row pie">${res==='cae'?prin('cae',marcados.length?'1 punto para los demás':'No pierde nadie'):res==='uno'?prin('uno',marcados.length?'2 puntos para '+varios(marcados.length,'persona','personas'):'No ha ganado nadie'):''}${boton('atras','Volver al juego')}${boton('sin','Dejarlo sin apuntar')}</div></section>`;
  const g=i=>acaba(`¡Gana ${elEquipo(r,i)}!`,da(r.eq[i],2),r.eq[i]);
  pon('g0',()=>g(0));pon('g1',()=>g(1));pon('ge',()=>acaba('¡Empate!',da([...a,...b||[]],1),[...a,...b||[]]));
  pon('ra',()=>acaba(`¡Roba ${elEquipo(r,0)}!`,da(a,3),a));pon('rb',()=>acaba(`¡Roba ${elEquipo(r,1)}!`,da(b,3),b));pon('rr',()=>acaba('¡Han repartido!',da([...a,...b],2),[...a,...b]));pon('rn',()=>acaba('Han robado todos: nadie se lleva nada',{},[]));
  pon('ts',()=>acaba('¡Han engañado al público!',da(a,2),a));pon('tn',()=>{const l=r.resto.map(x=>x.id);acaba('¡El público los ha pillado!',da(l,1),l)});
  pon('cs',()=>acaba('¡Conseguido entre todos!',da(a,1),a));pon('cn',()=>acaba('Esta vez no ha salido',{},[]));
- document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{const x=e.dataset.g;marcados=marcados.includes(x)?marcados.filter(y=>y!==x):[...marcados,x];pinta()});
+ document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{const x=e.dataset.g;marcados=marcados.includes(x)?marcados.filter(y=>y!==x):res==='cae'?[x]:[...marcados,x];pinta()});
+ pon('cae',()=>{const l=marcados.length?a.filter(x=>!marcados.includes(x)):[];acaba(marcados.length?`¡Le ha explotado a ${nombre(marcados[0])}!`:'Esta vez no pierde nadie',da(l,1),l)});
  pon('uno',()=>acaba(!marcados.length?'No ha aguantado nadie':marcados.length===1?`¡Gana ${nombre(marcados[0])}!`:'¡Aguantan '+marcados.length+'!',da(marcados,2),[...marcados]));
  pon('atras',()=>{r.fase='juego';apunta();pinta()});pon('sin',()=>{est.pasados.push(j.id);nueva()})}
 const puntos=n=>n===1?'1 punto':n+' puntos';
