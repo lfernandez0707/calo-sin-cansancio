@@ -1,7 +1,7 @@
 /* Juega partidas completas con la tele y los móviles reales en marcos. Uso: partida.html?caso=doce
    El resultado queda en window.RESULTADO (lo lee ejecutar.mjs). */
 const NOMBRES=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pau'];
-const TODOS=['time','cerca','amigo','reto','bicho','quien','dibujo'];
+const TODOS=['time','cerca','trola','reto','bicho','quien','dibujo'];
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 let red,errores,notas,salas,inicio;
 const almacenes={};
@@ -47,12 +47,12 @@ class Sala{
   const G=this.G;if(!G)return;const esperados=this.op.juegos||(this.n>2?TODOS:TODOS.slice(0,4));
   comprueba(G.fase==='podio',this.id+': llega al podio');
   const por={};this.rondas.forEach(r=>por[r.juego]=Math.max(por[r.juego]||0,r.ronda));
-  comprueba(esperados.every(j=>por[j]===3),`${this.id}: ${esperados.length} juegos con sus 3 rondas (${Object.keys(por).join(', ')})`);
-  const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes,this.op.minimo||99));
+  const rt=lee(this.tele,'G.rt');comprueba(esperados.every(j=>por[j]===(j==='trola'?rt:3)),`${this.id}: ${esperados.length} juegos con sus 3 rondas${esperados.includes('trola')?' ('+rt+' de trola)':''} (${Object.keys(por).join(', ')})`);
+  const cojas=this.rondas.filter(r=>r.resp<Math.min(r.presentes-(r.juego==='trola'?1:0),this.op.minimo||99));
   if(!this.op.irregular)comprueba(!cojas.length,`${this.id}: todas las respuestas llegan a la tele${cojas.length?' — faltan en '+cojas.map(r=>`${r.juego} ${r.ronda} (${r.resp}/${r.presentes})`).join(', '):''}`);
   comprueba(G.orden.length===this.n,`${this.id}: ${G.orden.length} jugadores, sin duplicados ni intrusos`);
   if(!this.op.uno){const c=Object.values(G.j).map(p=>p.f).filter(f=>typeof f==='string');comprueba(new Set(c).size===c.length&&c.length===Math.ceil(this.n/2),this.id+': cada personaje de la familia lo lleva uno ('+c.join(' ')+')')}
-  if(this.op.uno){const m=Object.values(G.j).flatMap(p=>p.m);comprueba(Object.values(G.j).every(p=>p.listo&&p.m.length)&&new Set(m.map(x=>x.i)).size===m.length,this.id+': cada equipo con su gente y nadie repetido ('+m.length+' personas)');comprueba(this.fases.filter(f=>f.fase==='elegir').length===(this.n>2?6:3),this.id+': se elige representante antes de cada ronda que lo pide')}
+  if(this.op.uno){const m=Object.values(G.j).flatMap(p=>p.m);comprueba(Object.values(G.j).every(p=>p.listo&&p.m.length)&&new Set(m.map(x=>x.i)).size===m.length,this.id+': cada equipo con su gente y nadie repetido ('+m.length+' personas)');comprueba(this.fases.filter(f=>f.fase==='elegir').length===(this.n>2?3:0)+rt,this.id+': se elige representante antes de cada ronda que lo pide')}
   const total=this.rondas.reduce((a,r)=>a+r.suma,0),marcador=Object.values(G.j).reduce((a,p)=>a+p.s,0);
   comprueba(total===marcador,`${this.id}: el marcador (${marcador}) es la suma de las rondas (${total})`);
   if(this.op.lupa){await pausa(9000);await this.lupa(this.G,this.G.fase+this.G.k);apunta('  pantallas miradas: '+JSON.stringify(this.miradas));comprueba(!this.vistas,this.id+': nada sale antes de tiempo y todo cuadra al revelarlo')}
@@ -77,7 +77,7 @@ class Sala{
   if(G.fase==='reveal'){
    const pts={...G.d.pts},R={...G.resp},it=G.it||{},n=i=>G.j[i].n;await pausa(2300);if(!sigue()){this.falla(donde+': la solución dura menos de 2,3 s');return}
    const fl=q('#app .fl').map(e=>e.textContent);
-   if(['time','cerca','amigo','reto'].includes(J)){const l=Object.keys(R).filter(i=>i!==G.d.prota);
+   if(['time','cerca','reto'].includes(J)){const l=Object.keys(R).filter(i=>i!==G.d.prota);
     const sin=l.filter(i=>!fl.some(t=>t.startsWith(n(i))));if(sin.length)this.falla(`${donde}: en la tele faltan las respuestas de ${sin.map(n).join(', ')}`)}
    const a=(d.querySelector('#app .ans')||{}).textContent;
    if(J==='time'&&a!==String(it.a))this.falla(`${donde}: sale ${a} y era ${it.a}`);if(J==='cerca'&&a!==G.d.sol)this.falla(`${donde}: sale ${a} y era ${G.d.sol}`);
@@ -98,8 +98,8 @@ const CASOS={
  completa:{t:'3 jugadores, seis juegos, servidores reales',red:{red:'real'},n:3},
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, siete juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
- 'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['amigo','bicho']}},
- equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','amigo','reto','quien']}},
+ 'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
+ equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  dibujo:{t:'El retrato robot: recargar un móvil a medio dibujo, no pulsar Enviar y recargar la tele al votar',n:4,op:{antes:"G.cfg.juegos=['dibujo'];emitir()",juegos:['dibujo']},async eventos(s){
   const [r,z,h]=s.robots.filter(x=>x.M.id!==s.G.orden[0]);/* el mando tiene que seguir jugando */r.quieto=z.quieto=true;await enFase(s,'jugar');
@@ -117,6 +117,41 @@ const CASOS={
   const a=await s.recargaTele(),orden=x=>x.dib.map(o=>o.s+o.id+o.t).join();comprueba(s.G.fase==='votar'&&orden(a)===orden(s.G)&&s.tele.contentDocument.querySelectorAll('.dbg .dbs').length===4,'al recargar la tele siguen los mismos dibujos en el mismo orden');
   for(const v of['<img src=x>','00AAA','90AAAA','00////',5,null,{a:1},['00AAAA'],'00AAAA.'.repeat(500),'00'+'_'.repeat(4)])if(lee(s.tele,'Dibujo.recibe('+JSON.stringify(v)+')')!==null)comprueba(false,'la tele acepta basura: '+String(v).slice(0,20));
   r.quieto=z.quieto=false}},
+ trola:{t:'¿Verdad o trola?: el secreto no sale antes de tiempo, recargar, pasar y desconectarse en cada paso',n:4,tope:300,op:{irregular:true,antes:"G.cfg.juegos=['trola'];emitir()",juegos:['trola']},async eventos(s){
+  /* se mira todo el rato lo que saben la tele y los móviles: ni el papel ni el arranque antes de cerrar los votos */
+  let miradas=0;const fugas=new Set(),limpia=o=>{const {juego,cfg,hechos,nombre,resp,...x}=o;return JSON.stringify(x)};
+  const mira=setInterval(()=>{const G=s.G;if(!G||G.juego!=='trola'||!['jugar','votar'].includes(G.fase))return;miradas++;
+   const mal=/"(verdad|trola)"|"era"/,c=s.robots.find(r=>r.M&&r.M.id===G.d.prota),a=c&&lee(c.marco,'(JSON.parse(memo("trola")||"{}")).arr');
+   for(const [q,o] of [['la tele',G],...s.robots.filter(r=>r!==c&&r.E&&r.E.k===G.k&&['jugar','votar'].includes(r.E.fase)).map(r=>[r.nombre,r.E])]){const t=limpia(o);if(mal.test(t)||a&&t.includes(a.slice(0,30)))fugas.add(q+' en '+G.d.paso)}},60);
+  const paso=(p,mas)=>enFase(s,p==='voto'||p==='abre'?'votar':'jugar',G=>G.d.paso===p&&(!mas||mas(G))),cuenta=()=>s.robots.find(r=>r.M&&r.M.id===s.G.d.prota),papel=r=>JSON.parse(lee(r.marco,'memo("trola")')||'{}');
+  const quietos=v=>s.robots.forEach(r=>{if(!s.ausentes.has(r))r.quieto=v}),reloj=n=>lee(s.tele,`G.hasta=Date.now()+${n};emitir()`),hanContado=[];
+  const lleva=async(r,sel)=>{comprueba(await hasta(()=>r.toca(sel),8000),'aparece '+sel)};
+  /* ronda 1: recargar el móvil de quien cuenta, y la tele al votar */
+  await paso('piensa');quietos(true);let c=cuenta();await hasta(()=>c.q('[data-m=trve]'),8000);comprueba(!c.q('.trs'),'el papel no se enseña hasta tocar «Ver mi papel»');
+  await lleva(c,'[data-m=trve]');await lleva(c,'[data-m=trte]');const p1=papel(c);comprueba(p1.k===s.G.k&&['verdad','trola'].includes(p1.v)&&(p1.v==='trola')===!!p1.arr,'papel sorteado en su móvil; con trola, arranque ('+p1.v+')');
+  c.marco.contentWindow.__vieja=1;c.marco.contentWindow.location.reload();await hasta(()=>!c.marco.contentWindow.__vieja&&c.q('.trs'),20000,'el móvil vuelve a su papel');const p2=papel(c);
+  comprueba(p2.v===p1.v&&p2.sel===p1.sel&&p2.arr===p1.arr,'al recargar sigue el mismo papel, tema y arranque');
+  await lleva(c,'[data-m=trsi]');await paso('cuenta');await hasta(()=>s.G.d.tema,4000,'la tele sabe el tema');await lleva(c,'[data-m=trsi]');await paso('pregunta');await lleva(c,'[data-m=trsi]');await paso('voto');
+  const otros=s.robots.filter(r=>r!==c);await hasta(()=>otros.every(r=>r.q('.trz')),6000);comprueba(!c.q('.trz')&&otros.every(r=>r.q('.trz')),'votan todos menos quien cuenta');
+  lee(s.tele,`oir({t:'r',id:${JSON.stringify(c.M.id)},k:G.k,v:'verdad'});oir({t:'r',id:${JSON.stringify(otros[0].M.id)},k:G.k,v:'nada'})`);comprueba(!Object.keys(s.G.resp).length,'la tele no admite el voto de quien cuenta ni un voto raro');
+  const mal=p1.v==='verdad'?'trola':'verdad';otros[0].toca(`[data-id=${p1.v}]`);await hasta(()=>Object.keys(s.G.resp).length===1,5000);const a=await s.recargaTele();comprueba(s.G.d.paso==='voto'&&Object.keys(s.G.resp).length===1&&s.G.k===a.k,'al recargar la tele siguen el paso y los votos');
+  otros[1].toca(`[data-id=${mal}]`);otros[2].toca(`[data-id=${mal}]`);await enFase(s,'reveal');hanContado.push(c.M.id);
+  comprueba(s.G.d.era===p1.v&&s.G.d.pts[otros[0].M.id]===4&&!s.G.d.pts[otros[1].M.id]&&s.G.d.pts[c.M.id]===3,'acertar da 4 y engañar a 2 de 3 da 3: '+JSON.stringify(s.G.d.pts));
+  await pausa(600);quietos(false);
+  /* ronda 2: pasar; después, quien toca se va mientras piensa */
+  await paso('piensa',G=>G.ronda===2);quietos(true);const pasa=cuenta();comprueba(!hanContado.includes(pasa.M.id),'nadie repite antes de que cuenten todos');const k=s.G.k;await lleva(pasa,'[data-m=trpa]');
+  await hasta(()=>s.G.k!==k,6000,'pasar cambia de persona');const va=cuenta();comprueba(va!==pasa&&s.G.ronda===2,'pasa y cuenta otra persona en la misma ronda');
+  const k2=s.G.k;await s.cambia(va,true);await hasta(()=>s.G.k!==k2,30000,'quien se va mientras piensa deja su sitio');const c3=cuenta();comprueba(c3!==va&&c3!==pasa&&s.G.d.paso==='piensa','le toca a otra persona, y no a quien pasó');await s.cambia(va,false);
+  /* esa persona ve su papel y se le apaga el móvil mientras cuenta: la partida llega al final y se marca a mano */
+  await lleva(c3,'[data-m=trve]');await lleva(c3,'[data-m=trte]');await lleva(c3,'[data-m=trsi]');await paso('cuenta');await s.cambia(c3,true);reloj(1200);await paso('pregunta');reloj(1200);await paso('voto');quietos(false);await paso('abre');
+  const d=s.tele.contentDocument;comprueba(await hasta(()=>d.querySelector('[data-tr=trola]'),12000),'si su móvil no contesta, la tele deja marcarlo a mano');d.querySelector('[data-tr=trola]').click();
+  await enFase(s,'reveal');comprueba(s.G.d.era==='trola'&&Object.values(s.G.d.pts).length>0,'marcado a mano, reparte turrones');await s.cambia(c3,false);
+  /* ronda 3: se apaga y nadie marca nada: tampoco se atasca */
+  await paso('piensa',G=>G.ronda===3);const c4=cuenta();await paso('voto');await s.cambia(c4,true);await paso('abre');await pausa(400);reloj(1500);await enFase(s,'reveal',G=>G.ronda===3);comprueba(!Object.keys(s.G.d.pts).length,'sin saber qué era, la ronda acaba sin turrones');await s.cambia(c4,false);
+  await enFase(s,'podio');clearInterval(mira);comprueba(!fugas.size&&miradas>100,`el papel no sale del móvil antes de tiempo (${miradas} miradas)${fugas.size?': '+[...fugas].join(', '):''}`);
+  /* sorteo, turnos y puntos */
+  const q=x=>lee(s.tele,x);comprueba(q("JSON.stringify([Trola.puntos({a:'verdad',b:'trola'},'verdad','p'),Trola.puntos({a:'trola'},'trola','p'),Trola.puntos({a:'verdad'},'trola','p'),Trola.puntos({},'trola','p')])")==='[{"a":4,"p":2},{"a":4},{"p":4},{}]','cuentas de los turrones');
+  comprueba(q("JSON.stringify(Trola.migra({cfg:{juegos:['time','amigo','trola']},hechos:['time','amigo'],juego:'amigo',fase:'juicio',d:{prota:'a'},resp:{a:1},hasta:9}).cfg.juegos)")==='["time","trola"]','los ajustes guardados con el juego viejo pasan al nuevo')}},
  doce:{t:'12 jugadores, siete juegos',n:12},
  quince:{t:'15 jugadores: qué se ve en la tele y en los móviles en cada momento',n:15,op:{lupa:true},tope:420},
  recarga:{t:'Recargar la tele en cuatro momentos',n:3,async eventos(s){

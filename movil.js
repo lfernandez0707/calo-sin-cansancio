@@ -81,7 +81,7 @@ const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.sal
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;
  return (l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}${mvSalta()}</div>`:''};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase);return E.cap===M.id&&(E.sig||(E.sal||[]).length)&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>Llevas el mando</span>${E.sig&&!(E.fase==='jugar'&&E.juego==='trola'&&E.d.prota===M.id)?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&E.juego!=='trola'?'<button class="btn ghost" data-m="otra">Cambiar pregunta</button>':''}${mvSalta()}</div>`:''};
 const mvPose=n=>`<img class="mvpose p${n}" src="img/corto/pose${n}.webp" alt="">`;
 const espera=(t,x,n)=>`<div class="espera">${n?mvPose(n):''}<h2>${t}</h2>${x?`<p>${x}</p>`:''}</div>`;
 const tiempo=()=>fin?`<span class="mt" role="timer" aria-label="Segundos que quedan">${Math.max(0,Math.ceil((fin-Date.now())/1000))}</span>`:'';
@@ -147,11 +147,13 @@ function pintarM(){
   else{h=mvFormulario();clave='form'+edita+(f==='votar'||g==='quien'?mvVotables(true).map(x=>x.id):'')}
   clave+=E.k+f}
  if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
+ if(g==='trola'&&(f==='jugar'||f==='votar'))[h,clave]=Trola.movil(p);
  if(f==='juicio'){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" ${o.id===M.id?'disabled':''}><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
   else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep||o.id===M.id?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}
  if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=mvPose(n?7:8)+`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>${E.uno?'Os habéis':'Te has'} quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${fmt(r)}.</p>`:''}`}
+ if(f==='reveal'&&g==='trola')h+=Trola.pie();
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  mvPon('mvcab',cabM(p));
@@ -241,7 +243,7 @@ function mvElegir(p){
  if(!toca){const x=E.js.find(x=>x.id===d.prota),m=mvRepDe(x);return m?`<div class="soy" style="--c:${x.c}">${caraSVG(m.f,x.c)}<span>Representa a ${esc(x.n)}</span><b>${esc(m.n)}</b></div>`:espera(x?'Elige '+esc(x.n):'Eligiendo representantes','Mira la tele.',4)}
  if(r&&!M.cambia)return `<div class="soy" style="--c:${p.c}" data-foco tabindex="-1">${caraSVG(r.f,p.c)}<span>Representa a ${esc(p.n)}</span><b>${esc(r.n)}</b></div>${p.m.length>1?'<button class="btn ghost" data-m="cambiarep">Elegir a otra persona</button>':''}`;
  const m=p.m||[],ya=m.filter(x=>(p.ya||[]).includes(x.i)),todos=ya.length>=m.length;
- return `<div class="pm"><h2>¿Quién os representa?</h2>${tiempo()}</div><p>${E.juego==='bicho'?'Solo esa persona podrá mirar el móvil.':'Tendrá que contestar la verdad sobre sí misma.'}</p><div class="names repr">${m.map(x=>{const no=!todos&&ya.includes(x);return `<button data-m="repre" data-id="${esc(x.i)}" ${no?'disabled':''}>${caraSVG(x.f,p.c)}${esc(x.n)}${no?'<small>Ya ha salido</small>':''}</button>`}).join('')}</div>`;
+ return `<div class="pm"><h2>¿Quién os representa?</h2>${tiempo()}</div><p>${E.juego==='bicho'?'Solo esa persona podrá mirar el móvil.':E.juego==='trola'?'Contará una anécdota, verdadera o inventada. Solo esa persona podrá mirar el móvil.':'Tendrá que contestar la verdad sobre sí misma.'}</p><div class="names repr">${m.map(x=>{const no=!todos&&ya.includes(x);return `<button data-m="repre" data-id="${esc(x.i)}" ${no?'disabled':''}>${caraSVG(x.f,p.c)}${esc(x.n)}${no?'<small>Ya ha salido</small>':''}</button>`}).join('')}</div>`;
 }
 const mvPasa=p=>{const m=mvRepDe(p);return `<div class="soy" style="--c:${p.c}" data-foco tabindex="-1">${caraSVG(m.f,p.c)}<span>Pásale el móvil a</span><b>${esc(m.n)}</b></div><p>Que nadie más mire la pantalla.</p><button class="btn big red" data-m="ver">Soy ${esc(m.n)}: ver lo mío</button>`};
 
@@ -269,7 +271,7 @@ const ACM={
  recupera(b){const x=E.js.find(p=>p.id===b.dataset.id);if(!x)return;M.id=x.id;M.mio=false;M.n=x.n;if(!E.uno)M.f=typeof x.f==='string'?x.f:'';mvEntra()},
  sal(){const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
  cara(){const p=E.js.find(x=>x.id===M.id);if(p)Taller.abre(p.f,p.c,c=>{if(c===p.f)return;M.f=c;memo('cara',c);mvDice({t:'cara',id:M.id,f:c})},E.js.filter(x=>x.id!==M.id).map(x=>x.f))},
- sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
+ sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase,p:E.fase==='jugar'&&E.d.paso||''}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
  salta(b){M.salta={k:E.k+E.fase,q:b.dataset.q};pintarM()},
  saltasi(b){if(!mvDice({t:'salta',q:b.dataset.q,id:M.id,k:E.k,fase:E.fase}))return;M.salta=null;b.disabled=true;vibra(30)},
  otra(b){if(!mvDice({t:'otra',id:M.id,k:E.k}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500)},

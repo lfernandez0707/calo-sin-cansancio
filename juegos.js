@@ -4,7 +4,7 @@
    Los que tienen página propia se apuntan en APARTE. La elección se recuerda en este navegador (calo-juegos). */
 const Juegos=(()=>{
  const FICHA={time:{que:'Dónde y en qué año se hizo la foto',tono:['rapido']},cerca:{que:'Una cifra difícil: gana quien más se acerque',tono:['rapido']},
-  amigo:{que:'Uno contesta sobre sí mismo y los demás lo adivinan',tono:['risa']},reto:{que:'Cinco cosas de una categoría, a contrarreloj',tono:['rapido']},
+  trola:{que:'Una anécdota: ¿es verdad o se la inventa?',tono:['risa']},reto:{que:'Cinco cosas de una categoría, a contrarreloj',tono:['rapido']},
   bicho:{que:'Todos saben la palabra menos uno: descubridlo',tono:['risa']},quien:{que:'Votad a quién de la familia le pega más',tono:['rapido','risa']},
   dibujo:{que:'Dibujad a alguien con el dedo y votad el mejor',tono:['risa']},busca:{que:'Traed corriendo lo que pide la tele',tono:['mueve','risa']}};
  const GRUPOS=[['movil','Con el móvil'],['persona','En persona']];
