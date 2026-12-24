@@ -178,7 +178,14 @@ function cambiarId(v,n){
  ['juez','prota','bicho','mira','decide'].forEach(c=>q(d,c));l(d.act);l(d.des);(d.pu||[]).forEach(o=>q(o,'id'));(d.op||[]).forEach(o=>q(o,'id'));Object.keys(G.ult).forEach(c=>q(G.ult,c));q(G.turno,'id');q(G.turno,'ant');q(G,'oro');q(G,'cap');if(G.desem){l(G.desem.ids);l(G.desem.ent)}
  (G.dib||[]).forEach(o=>q(o,'id'));
  if(G.imp){const w=G.imp.votos||{};[G.imp.malos,d.orden,d.caz,d.malos].forEach(l);Object.keys(w).forEach(i=>q(w,i));k(w);(d.adiv||[]).forEach(o=>q(o,'id'))}
- if(G.j[n])G.j[n].id=n;
+ if(G.j[n])G.j[n].id=n;repasaId(v,n);
+}
+/* repaso general: lo que un juego guarde en G con el identificador de un móvil, como clave o como valor, cambia solo.
+   Un juego nuevo no tiene que apuntarse arriba si no lo mete dentro de otro texto ni lo guarda fuera de G */
+function repasaId(v,n){
+ if(!/^[0-9a-f]{16}$/.test(v))return;
+ const ve=o=>{if(!o||typeof o!=='object')return;for(const c of Object.keys(o)){if(o[c]===v)o[c]=n;else ve(o[c]);if(c===v){o[n]=o[v];delete o[v]}}};
+ for(const c of Object.keys(G))if(!['j','con','fuera','deja'].includes(c)){if(G[c]===v)G[c]=n;else ve(G[c])}
 }
 /* devuelve true si ese nombre ya tiene sitio y hay que esperar o se lo ha quedado.
    Solo se da el sitio de alguien ausente. Si el nombre está conectado, se espera a saber si es

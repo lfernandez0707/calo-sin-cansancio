@@ -44,6 +44,9 @@
  nueva(4);junta([0,1]);quitar('b0');hola(1);hola(0);ok(lista().length===2,'quitar al grupo deja fuera a los dos móviles');G.fuera.b0.veto=false;hola(1);ok(lista().length===3&&J(1)&&J(1).g.length===2&&sano(),'y al readmitirlo vuelve entero');
  nueva(4);junta([0,1]);oir({t:'cara',id:'b0',f:'@8'});ok(J(0).f.join()==='@8,@2'&&sano(),'cambiar de personaje dentro del grupo');oir({t:'cara',id:'b2',f:'@2'});ok(J(2).f==='@3','y nadie coge uno del grupo');
  nueva(3);junta([0,1]);G=JSON.parse(JSON.stringify(G));hola(0);hola(1);ok(lista().length===2&&sano(),'sobrevive a guardar y recargar la tele');
+ /* un juego que no conoce cambiarId */
+ {const A='a'.repeat(16),B='b'.repeat(16);nueva(2);[[A,'Eva','@7'],[B,'Fede','@8']].forEach(([id,n,f])=>oir({t:'hola',id,n,f,ses:id}));oir({t:'junta',id:A,ids:[B],nu:[],rep:A});G.d={lleva:A,cola:['b0',A],nota:{[A]:3}};G.nuevo={t:{[A]:{de:A}},n:0};oir({t:'lleva',id:B});
+  ok(G.j[B]&&!G.j[A]&&G.d.lleva===B&&G.d.cola[1]===B&&G.d.nota[B]===3&&G.nuevo.t[B].de===B&&!JSON.stringify([G.d,G.nuevo]).includes(A)&&G.con[A].a===B&&sano(),'el relevo llega a lo que guarde cualquier juego nuevo');delete G.nuevo}
  /* mínimos y turnos */
  nueva(4);G.cfg.juegos=['cerca','maletin','quien'];const antes=disponibles().map(j=>j.id).join();junta([0,1]);junta([2,3]);ok(presentes()===2&&disponibles().every(j=>j.min<=2)&&antes!==disponibles().map(j=>j.id).join(),'los mínimos cuentan grupos: '+antes+' → '+disponibles().map(j=>j.id).join());
  nueva(4);junta([0,1]);G.juego='quien';ok(votable('@1').n==='Ana'&&votable('@2').n==='Berto'&&votable('b2').n==='Carla'&&!votable('b1'),'en ¿Quién de nosotros? se vota a cada persona');

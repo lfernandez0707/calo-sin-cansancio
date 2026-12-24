@@ -27,6 +27,8 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `busca.js` y `busca.css`: «Busca y trae» entero (encargos, quién sale, juez, puntos y pantallas). Usa las fases `jugar`, `juicio` y `reveal`, sin añadir ninguna.
 - `maletin.js` y `maletin.css`: «El maletín» entero, con el mismo sistema. Quién tiene el premio está en `G.mal`, nunca en `G.d`; a los móviles va un sobre tapado que solo abre el de quien mira.
 - `subasta.js` y `subasta.css`: «La subasta» entera (retos, puja, apuestas y juez). Usa las fases de siempre: `jugar` es la puja, `votar` las apuestas y `juicio` la actuación, por pasos en `G.d.est`. Para añadir un reto, una línea en `RETOS` con su mínimo y su máximo.
+- `juntos.js` y `juntos.css`: «Jugar juntos», varias personas como un solo jugador desde un móvil. El grupo es un jugador normal de `G.j` con `p.g` (sus personas); `p.n` es el nombre compuesto y `p.f` una lista de caras, y solo se escriben en `Juntos.pon`. `G.con` son los otros móviles, que acompañan y pueden relevar al que representa.
+- Al hacer un juego nuevo: pinta con `p.n` y `caraSVG(p.f,p.c)` sin suponer que `p.f` es un texto; para tratar a cada persona por separado usa `personas()` y `persona(id)` en la tele y `mvQuienes()` en el móvil; y guarda lo suyo dentro de `G`, que `cambiarId` ya lo repasa entero cuando el jugador cambia de móvil.
 - `cara-ruleta.js` y `cara-ruleta.css`: los juegos de «Cara a cara» como casillas de la ruleta (ids `c_…`). Salen de `cara-juegos.js` y se reparten con `cara-sorteo.js`, los mismos de `cara.html`: un juego nuevo allí entra aquí solo; en `CASILLA` se le pone rótulo y color. En `jugar` manda `G.d.paso` (equipos, tarjeta, reloj y parado) y en `juicio` quien lleva el mando marca quién gana. Pruebas: `node pruebas/cara-ruleta.mjs juego` y `fotos <carpeta>`.
 - `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
@@ -43,7 +45,8 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
     node pruebas/fotos.mjs quince ../fotos
 
 - `node pruebas/ejecutar.mjs turnos` comprueba en segundos los turnos y el sorteo de «¿Verdad o trola?».
-- Casos: doce, dibujo, trola, busca, buscaeq, maletin, subasta, subastaeq, cara, caraeq, carauno, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- `node pruebas/ejecutar.mjs juntos-estado` comprueba en segundos juntar, separar y relevar; el caso `juntos` lo juega con cinco móviles; `node pruebas/fotos-juntos.mjs ../fotos [1|2|3]` guarda las pantallas y avisa si algo se sale.
+- Casos: juntos, doce, dibujo, trola, busca, buscaeq, maletin, subasta, subastaeq, cara, caraeq, carauno, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
 - Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
 - `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
 
