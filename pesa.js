@@ -15,7 +15,6 @@ peso|✈️|Un Airbus A380 al despegar, lleno|hasta 575 toneladas|🛰️|La Est
 peso|🔔|La campana del Big Ben|13,7 toneladas|🐘|Un elefante africano macho|unas 6 toneladas
 peso|🏀|Un balón de baloncesto|unos 600 g|⚽|Un balón de fútbol|unos 430 g
 peso|🎾|Una pelota de tenis|unos 58 g|⛳|Una pelota de golf|46 g como mucho
-peso|🪙|Una moneda de 50 céntimos|7,8 g|🪙|Una moneda de 1 euro|7,5 g
 peso|🪙|Una moneda de 10 céntimos|4,1 g|🏓|Una pelota de ping-pong|2,7 g
 peso|🐳|El cerebro de un cachalote|unos 8 kg|🧠|El cerebro de una persona|unos 1,4 kg
 peso|🏆|La Copa del Mundo de fútbol|6,2 kg|🎬|Un Óscar|3,9 kg
