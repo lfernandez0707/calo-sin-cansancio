@@ -149,6 +149,7 @@ function pintarM(){
  if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
  if(g==='linea'&&f==='jugar')[h,clave]=Linea.movil(p);
  if(g==='trola'&&(f==='jugar'||f==='votar'))[h,clave]=Trola.movil(p);
+ if(g==='encuesta'&&(f==='jugar'||f==='votar'))[h,clave]=Encuesta.movil(p,h,clave);
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
  if(g==='crono'&&f==='jugar')[h,clave]=Crono.movil(p);
  if(g==='bomba'&&f==='jugar')[h,clave]=Bomba.movil();
@@ -162,6 +163,7 @@ function pintarM(){
  if(f==='reveal'&&g==='trola')h+=Trola.pie();
  if(f==='reveal'&&g==='crono')h+=Crono.pie();
  if(f==='reveal'&&g==='linea')h+=Linea.pie();
+ if(f==='reveal'&&g==='encuesta')h+=Encuesta.pie();
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
@@ -308,7 +310,7 @@ document.addEventListener('input',e=>{
  if(/^r\d$/.test(i)){bor.r=bor.r||[];bor.r[+i[1]]=v}
  const f=$('mverr');if(f&&f.textContent)f.textContent='';mvGuarda()});
 document.addEventListener('change',e=>{if(M&&e.target.id==='ano'){const y=parseInt(e.target.value,10);if(y>=1800&&y<=mvHASTA)mvAno(y)}});/* un año a medias se queda como está: al enviar sale el aviso en vez de mandar el año anterior */
-document.addEventListener('keydown',e=>{if(!M||e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT'||e.target.form)return;const n=/^r([0-3])$/.exec(e.target.id),q=/^pn(\d)$/.exec(e.target.id);e.preventDefault();if(q){const s=$('pn'+(+q[1]+1));if(s)s.focus();else e.target.blur();return}if(e.target.id==='eqn'){e.target.blur();return}if(n){$('r'+(+n[1]+1)).focus();return}if(e.target.id==='ano'){e.target.blur();return}const b=$('envia');if(b)b.click()});
+document.addEventListener('keydown',e=>{if(!M||e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT'||e.target.form)return;const n=/^r([0-3])$/.exec(e.target.id),q=/^pn(\d)$/.exec(e.target.id);e.preventDefault();if(q){const s=$('pn'+(+q[1]+1));if(s)s.focus();else e.target.blur();return}if(e.target.id==='eqn'){e.target.blur();return}if(n&&$('r'+(+n[1]+1))){$('r'+(+n[1]+1)).focus();return}if(e.target.id==='ano'){e.target.blur();return}const b=$('envia');if(b)b.click()});
 document.addEventListener('error',e=>{if(M&&e.target.classList&&e.target.classList.contains('fm')){const b=e.target.closest('.fotob');b.disabled=true;b.innerHTML='<em>La foto no carga aquí: mírala en la tele.</em>'}},true);
 /* mantener pulsado − o + corre los años */
 (()=>{let t=0,r=0;const para=()=>{clearTimeout(t);clearInterval(r)};
