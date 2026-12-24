@@ -334,7 +334,7 @@ function plantear(){
  if(g==='cerca'){G.it=Preguntas.cerca();G.d={q:G.it.q}}
  if(g==='amigo'){const id=rep?G.d.prota:turnoDe('prota',js),n=nomRep(id);G.d={q:Preguntas.amigo().replace(/@/g,()=>n),prota:id}}
  if(g==='reto')G.d={q:Preguntas.reto()};
- if(g==='quien')G.d={q:Preguntas.quien()};
+ if(g==='quien'){const x=Preguntas.quien();G.d={q:x.q||x}}
  if(g==='bicho'){G.d={pal:Preguntas.bicho(),bicho:turnoDe('bicho',js),empieza:nomRep(js[Math.floor(Math.random()*js.length)].id)}}
  if(g==='dibujo')G.d=Dibujo.plantea(js);
  if(rep)G.d.rep=rep;
