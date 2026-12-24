@@ -20,3 +20,7 @@
 .sbmas b{font:400 104px/1 var(--tit)}.sbmas span{font:800 20px var(--txt)}.sbmas:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .sbdos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.sbdos .btn{padding-inline:.4em}
 .sbk{text-align:center;margin:0}.sbk b{font:400 44px/1.1 var(--tit);color:var(--red)}
+.sb .pie .btn.big{white-space:nowrap}.sbp .densas .fl em{margin-left:.45em}
+.mov .sbt h2{font:800 21px/1.22 var(--txt);color:var(--ink);-webkit-text-stroke:0;letter-spacing:0}.sbt .sbn{font-size:1.35em}
+#mvcuerpo:has(#sbcif){row-gap:9px}#mvcuerpo:has(#sbcif) .btn{margin-bottom:2px}
+.mov .sbt~.espera,.mov .espera:has(+.tuya){padding:2vh 0}:is(.sbt~.espera,.espera:has(+.tuya)) .mvpose{height:26vh}.sbk{margin-top:4px}

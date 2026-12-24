@@ -217,7 +217,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
   else{
    const b=(a,t)=>`<button class="btn sm ghost" data-sb="${a}">${t}</button>`,ok=logrado();
    c=`${q}${d.est==='listos'?`<div class="sbg" style="--c:${color()}">${quien}<span class="sbd">${esc(d.quien)}</span></div><p class="lema">¡A escena!</p>`:`<div class="sbg" style="--c:${color()}">${quien}${marcador()}<span class="sbd">${esc(d.quien)}</span></div>${d.est==='fin'&&d.rt.t==='c'?`<p class="lema">${ok?'¡Conseguido!':'No ha llegado'}</p>`:''}`}${bandos()}`;
-   abajo=pie(`<span class="note">${jz?`${d.rt.t==='c'?'Cuenta':'Decide'} <b>${esc(jz.n)}</b> en su móvil`:'Llevad la cuenta aquí'}</span>${d.est==='listos'?'':d.rt.t==='c'?b('menos','− 1')+b('mas','+ 1'):d.est==='va'?b('no','Ha fallado')+(d.rt.t==='v'?b('si','Lo ha hecho'):''):b(ok?'no':'si',ok?'No, ha fallado':'Sí, lo ha hecho')}${d.est==='fin'&&d.queda>0&&!ok?b('sigue',`Seguir (${d.queda} s)`):''}${d.est==='va'?'':b('anula','Anular')}`)}
+   abajo=pie(`<span class="note">${jz?`${d.rt.t==='c'?'Cuenta':'Decide'} <b>${esc(jz.n)}</b> en su móvil`:'Llevad la cuenta aquí'}</span>${d.est==='listos'?'':d.rt.t==='c'?b('menos','− 1')+b('mas','+ 1'):d.est==='va'?b('no','Ha fallado')+(d.rt.t==='v'?b('si','Lo ha hecho'):''):b(ok?'no':'si',ok?'No, ha fallado':'Sí, lo ha hecho')}${d.est==='fin'&&d.queda>0&&!ok?b('sigue','Seguir'):d.est==='va'?'':b('anula','Anular')}`)}
   return `<section class="hoja juego sb">${cab(juego('subasta').name)}<div class="centro"><div class="card sbp">${c}</div></div>${G.hasta?reloj():''}${abajo}</section>`}
  function resultado(){
   const d=G.d,m=manda0(),r=Object.entries(d.res||{}).sort((a,b)=>((d.pts||{})[b[0]]||0)-((d.pts||{})[a[0]]||0));
@@ -244,13 +244,13 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
    if(P&&P.k===E.k&&c>=P.v){if(c===P.v&&!gano)toast('Se te ha adelantado '+d.quien);P=null}
    if(!vale(r,bor.sb)||bor.sb<prox){if(bor.sb!==undefined&&!gano){freno=Date.now()+400;setTimeout(monta,420)}bor.sb=prox;mvGuarda()}
    const espera0=!!P&&P.k===E.k&&P.v!=='paso',no=gano||tope||espera0||Date.now()<freno;
-   pon('sbcif',''+bor.sb);pon('sbyo',gano?`${E.uno||E.eq.length?'Vais ganando':'Vas ganando'} con ${c}`:c===undefined?'Nadie ha pujado todavía':`Gana ${d.quien} con ${c}`);$('sbyo').className=gano?'llego':'yendo';
+   pon('sbcif',''+(gano?c:bor.sb));pon('sbyo',gano?`${E.uno||E.eq.length?'Vais ganando':'Vas ganando'} con ${c}`:c===undefined?'Nadie ha pujado todavía':`Gana ${d.quien} con ${c}`);$('sbyo').className=gano?'llego':'yendo';
    pon('sbtx',espera0?'Enviando…':gano?'¡La puja es tuya!':tope?'No se puede subir más':'¡Yo digo '+bor.sb+'!');pon('sbgana',`Si cumples, ${premio(r,gano?c:bor.sb)*(E.final?2:1)} turrones`);
    q('sbpuja').disabled=no;q('sbbaja').disabled=no||bor.sb<=prox;q('sbsube').disabled=no||bor.sb>=r.mx;
    const pl=!gano&&(p.ok||P&&P.v==='paso');q('sbpaso').disabled=gano||pl;pon('sbpl',pl?'Te has plantado. Puedes volver a pujar':'Me planto')}
   if(E.fase==='juicio'){pon('sbk',cuenta()+'');pon('sbkt',cuenta()+' de '+cifra())}}
  function movil(){
-  const d=E.d,f=E.fase,r=d.rt,v=cifra(),tit=`<div class="pm"><h2>${fraseH(r,f==='jugar'?undefined:v)}</h2>${tiempo()}</div>`,b=(m,t,c)=>`<button class="btn ${c||'ghost'}" data-m="${m}">${t}</button>`;
+  const d=E.d,f=E.fase,r=d.rt,v=cifra(),tit=`<div class="pm sbt"><h2>${fraseH(r,f==='jugar'?undefined:v)}</h2>${tiempo()}</div>`,b=(m,t,c)=>`<button class="btn ${c||'ghost'}" data-m="${m}">${t}</button>`;
   if(f==='jugar'){
    if(d.des.includes(M.id))return[espera('Esta vez descansas','Quien gana una subasta no puja en la siguiente. Luego podrás apostar.',4),'desc'+E.k];
    return[`${tit}<p id="sbyo" class="yendo" role="status"></p><div class="sbs"><button data-m="sbbaja" aria-label="Bajar">−</button><b id="sbcif" aria-live="polite"></b><button data-m="sbsube" aria-label="Subir">+</button></div><p class="note" id="sbgana"></p><button class="btn big red" data-m="sbpuja"><span id="sbtx"></span></button><button class="btn ghost" data-m="sbpaso"><span id="sbpl"></span></button>`,'puja'+E.k]}
@@ -266,7 +266,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
   const ok=r.t==='c'?d.c>=v:!!d.ok;
   if(e==='listos')return[`<div class="pm"><h2>Tú eres el juez</h2>${tiempo()}</div><p class="tuya"><span>${esc(d.quien)} ha prometido</span><b>${esc(d.q)}</b></p><p>${r.t==='c'?'Toca el botón cada vez que diga o haga una que valga. Lo repetido no cuenta.':r.t==='a'?'Vigila. Si falla antes de tiempo, toca «Ha fallado».':'Escucha bien y di si lo ha hecho.'}</p>${b('sbya','¡En marcha el reloj!','big red')}`,'jli-'+E.k];
   if(e==='va')return[`${tit}${r.t==='c'?`<button class="sbmas" data-m="sbmas"><b id="sbk"></b><span>Toca: una más</span></button><div class="sbdos">${b('sbmenos','Quitar una')}${b('sbpara','Parar el reloj')}</div>`:`${r.t==='v'?b('sbsi','¡Lo ha hecho!','big'):'<p>Si aguanta hasta el final, la tele lo da por bueno sola.</p>'}${b('sbno','Ha fallado','big red')}`}`,'jva-'+E.k];
-  return[`<div class="pm"><h2>${ok?'¡Conseguido!':'No lo ha conseguido'}</h2>${tiempo()}</div><p>${esc(d.q)}. Si no estáis de acuerdo, corrígelo antes de cobrar.</p>${r.t==='c'?`<div class="sbs"><button data-m="sbmenos" aria-label="Quitar una">−</button><b id="sbk"></b><button data-m="sbmas" aria-label="Una más">+</button></div>`:b(ok?'sbno':'sbsi',ok?'No, ha fallado':'Sí, lo ha hecho')}${d.queda>0&&!ok?b('sbsigue',`Seguir con el reloj (${d.queda} s)`):''}${b('sbpaga','Dar los turrones','big red')}`,'jfi-'+E.k+ok+(d.queda>0)]}
+  return[`<div class="pm"><h2>${ok?'¡Conseguido!':'No lo ha conseguido'}</h2>${tiempo()}</div><p>${esc(d.q)}. Si no estáis de acuerdo, corrígelo antes de cobrar.</p>${r.t==='c'?`<div class="sbs"><button data-m="sbmenos" aria-label="Quitar una">−</button><b id="sbk"></b><button data-m="sbmas" aria-label="Una más">+</button></div>`:b(ok?'sbno':'sbsi',ok?'No, ha fallado':'Sí, lo ha hecho')}${d.queda>0&&!ok?b('sbsigue',`Seguir: quedan ${d.queda} s`):''}${b('sbpaga','Dar los turrones','big red')}`,'jfi-'+E.k+ok+(d.queda>0)]}
  const mueve=n=>{const r=E.d.rt,v=bor.sb+n*r.p;if(vale(r,v)){bor.sb=v;vibra(15);mvGuarda();monta()}};
  const puja=v=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}P={k:E.k,v};vibra(30);dicePuja();monta()};
  /* al llegar a la cifra cambia la pantalla: un toque de más no debe repartir los turrones ni reabrir el reloj */
@@ -275,7 +275,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
   sbya:()=>marcaJ('ya'),sbmas:()=>marcaJ('',cuenta()+1),sbmenos:()=>marcaJ('',cuenta()-1),sbpara:()=>marcaJ('para'),sbsi:()=>marcaJ('si'),sbno:()=>marcaJ('no'),
   sbsigue:()=>{if(tarde())marcaJ('sigue')},sbpaga:()=>{if(tarde())marcaJ('paga')}});
 
- const PASOS=q=>['Sale un reto. Pujad en el móvil: gana quien más prometa y, a igual cifra, quien pujó primero.',`${q} lo cumple delante de todos. Los demás apuestan antes si lo conseguirá.`,'Si cumple, cobra de 3 a 7 turrones: cuanto más alta la puja, más. Si falla, cada rival cobra 1.','Acertar la apuesta da 3. El juez, que va rotando, lleva la cuenta. Quien gana la puja descansa en la siguiente.'];
+ const PASOS=q=>['Pujad en el móvil: gana quien más prometa.',`${q} lo cumple y descansa en la siguiente.`,'Si cumple, de 3 a 7 turrones: más cuanto más prometió. Si falla, 1 para cada rival.','Los demás apostáis si lo logrará: acertar da 3.'];
  JUEGOS.push({id:'subasta',min:2,seg:20,mas:55,name:'La subasta',wl:['La','subasta'],color:'#b5521b',get pasos(){return PASOS(typeof G!=='undefined'&&G&&G.cfg.eq>1?'El equipo que gana':'Quien gana')},eq:PASOS('El equipo que gana')});
  DIB.subasta=()=>dibu(`<path d="M22 164h112v20H22Z" fill="#8f4a12"/><path d="M34 146h88v18H34Z" fill="#d3a03c"/><g transform="rotate(-32 112 84)"><path d="M104 96h14v92h-14Z" fill="#c98d3a"/><path d="M66 50h90v48H66Z" fill="#c8281c"/><path d="M56 44h18v60H56ZM148 44h18v60h-18Z" fill="#f0b428"/></g><path d="M20 128 8 118M44 124l-6-16M78 128l2-16" stroke-width="6"/><circle cx="164" cy="160" r="24" fill="#f3ead2"/><path d="M164 148v24M152 160h24" stroke-width="6"/>`);
  return{RETOS,frase,vale,premio,plantea,recibe,cierra,juez,relevo,boton,avanza,vence,juzga,quita,telePuja,tele,resultado,movil,monta}})();
