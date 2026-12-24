@@ -13,7 +13,7 @@ Di una figura que no puede faltar en el belén > niño Jesús/niño/bebé, Marí
 Di algo que hace todo el mundo en Nochevieja > comer uvas/uvas/tomar las uvas, brindar/brindis, bailar, ver la tele/ver las campanadas/campanadas, cenar/comer mucho, abrazarse/abrazos/besos/felicitar, ponerse guapo/arreglarse/vestirse bien, llevar algo rojo/ropa interior roja, trasnochar/acostarse tarde, mandar mensajes/llamar por teléfono, tirar petardos/petardos
 Di un regalo que nunca falla > colonia/perfume, calcetines, libro, ropa/jersey/camiseta, juguete/juguetes, chocolate/bombones, pijama, bufanda/guantes, juego de mesa/juego, flores/planta, zapatillas
 Di algo que se oye en todas las cenas de familia > está muy bueno/qué rico/qué bueno, no puedo más/estoy lleno/estoy llena, come más/come un poco más/repite, cuánto has crecido/qué mayor estás/qué grande estás, risas/carcajadas, pásame el pan/pásame la sal, a la mesa/a cenar, villancicos/música, la tele, discusiones/gritos, brindis/chinchín
-Di un villancico > Los peces en el río/peces, Campana sobre campana/campana, Noche de paz, El tamborilero/tamborilero, Hacia Belén va una burra/burra/rin rin, Ay del chiquirritín/chiquirritín, Fum fum fum/fum, Pero mira cómo beben, Navidad Navidad/jingle bells/dulce Navidad, Arre borriquito/arre borriquito, Ya vienen los Reyes, Blanca Navidad
+Di un villancico > Los peces en el río/peces/pero mira cómo beben/beben y beben, Campana sobre campana/campana, Noche de paz, El tamborilero/tamborilero, Hacia Belén va una burra/burra/rin rin, Ay del chiquirritín/chiquirritín, Fum fum fum/fum, Navidad Navidad/jingle bells/dulce Navidad, Arre borriquito/arre borriquito, Ya vienen los Reyes, Blanca Navidad
 Di algo que se hace la mañana de Reyes > abrir regalos/regalos/abrir los regalos, desayunar roscón/roscón/comer roscón, madrugar/levantarse temprano, jugar/estrenar juguetes, chocolate con churros/chocolate, hacer fotos/fotos, ir a casa de los iaios/visitar a la familia/visitar a los abuelos, buscar los zapatos/mirar los zapatos, recoger papeles/tirar papeles, gritar/dar saltos, mirar si han bebido los camellos/camellos
 Di algo que se pone en la mesa en las fiestas > mantel, copas/vasos, velas, platos/vajilla, servilletas, cubiertos/tenedores/cuchillos, flores/centro de mesa/centro, pan, turrón/bandeja de turrones/dulces, vino/cava, camino de mesa
 Di algo que se guarda en un trastero > adornos de Navidad/árbol de Navidad/belén, bicicleta/bici, maletas, ropa/ropa de otra temporada, herramientas/taladro, cajas, juguetes, muebles/sillas, esquís/patines, tienda de campaña, libros/apuntes
@@ -87,7 +87,6 @@ Di algo que se dice al contestar el teléfono > diga/dígame, sí, hola, quién 
 Di algo que se dice cuando alguien estornuda > Jesús, salud, ponte la chaqueta/abrígate, toma un pañuelo/pañuelo, qué susto, estás resfriado/te has resfriado, tápate/tápate la boca, otra vez, dinero/amor, achís
 Di algo que se hace en una boda > bailar, comer, brindar, tirar arroz/arroz, llorar, hacer fotos/fotos, gritar vivan los novios/vivan los novios, tirar el ramo/ramo, cortar la tarta/tarta, casarse/dar el sí/sí quiero, cantar, quitarse los zapatos
 Di una canción que todos bailan en una boda > Paquito el chocolatero/Paquito, Macarena, La conga/conga, Los pajaritos/pajaritos, vals, Bomba, Follow the leader/sigue al líder, Sevillanas, Mi gran noche, YMCA, Bamboleo, Saturday Night
-Di algo que hace un cuñado en las comidas > dar consejos/aconsejar, contar chistes/chistes, saberlo todo/opinar de todo/opinar, encargarse de la barbacoa/barbacoa, comer mucho/comer, hablar de coches/coches, hablar de fútbol/fútbol, decir que él lo consigue más barato/más barato, elegir el vino/vino, cortar el jamón/jamón, llegar tarde, dormirse/siesta
 Di algo que se lleva a una excursión > mochila, bocadillo/comida, agua/cantimplora, gorra, zapatillas/botas, crema/crema solar, chubasquero/paraguas, cámara/móvil, mapa, fruta/frutos secos, chaqueta, tiritas/botiquín
 Di algo que haya en una mochila de colegio > libros/libro, estuche, cuaderno/libreta, bocadillo/almuerzo, lápiz/lápices/bolígrafo, agenda, botella de agua/agua, goma, regla, chándal, migas, flauta
 Di una asignatura del colegio > matemáticas/mates, lengua, inglés, educación física/gimnasia, historia, plástica/dibujo, música, ciencias/naturales/cono, geografía/sociales, religión, recreo
@@ -117,13 +116,14 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
  function clave(s){
   const l=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean),u=l.filter(w=>!VACIAS.has(w));
   return(u.length?u:l).map(raiz).join(' ')}
- const POBRES=new Set('hacer ver ir tener comer poner jugar cosa casa comida algo alguien gente persona ropa'.split(' ').map(raiz));
+ const POBRES=new Set('hacer ver ir tener comer poner jugar cosa casa comida algo alguien gente persona ropa mirar dar dejar'.split(' ').map(raiz));
  function letras(a,b){/* cuántas letras cambian de una palabra a otra */
   let f=Array.from({length:b.length+1},(_,i)=>i);
   for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,f[j]+1,f[j-1]+(a[i-1]!==b[j-1]));f=n}return f[b.length]}
  const errata=(a,b)=>{const m=Math.min(a.length,b.length);return m>4&&!/\d/.test(a+b)&&a[0]===b[0]&&Math.abs(a.length-b.length)<3&&letras(a,b)<=(m>8?2:1)};
- /* «patatas» y «patatas fritas»: todas las palabras de la corta están en la larga */
- const cabeEn=(a,b)=>{let x=a.split(' '),y=b.split(' ');if(x.length>y.length)[x,y]=[y,x];return x.every(w=>w.length>2&&!POBRES.has(w)&&y.includes(w))};
+ /* «patatas» y «patatas fritas»: todas las palabras de la corta están en la larga. Si el intento es el largo, la casilla
+    tiene que llevar su primera palabra: así no vale escribir una lista y acertar con cualquiera */
+ const cabeEn=(c,k)=>{let x=c.split(' '),y=k.split(' ');const largo=y.length>x.length;if(!largo)[x,y]=[y,x];return x.every(w=>w.length>2&&!POBRES.has(w)&&y.includes(w))&&(!largo||x.includes(y.find(w=>!POBRES.has(w))))};
  const claves=r=>r.map(clave);
  /* qué entrada del banco es: igual, con una errata o, si la del banco es una sola palabra, que empiece por ella */
  function delBanco(k,B){
@@ -239,7 +239,8 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
   if(G.juego!=='encuesta')return;if(d.va===v)d.va=n;if(d.bn){d.bn.ids=d.bn.ids.map(i=>i===v?n:i);if(d.bn.id===v)d.bn.id=n}(d.rob||[]).forEach(o=>{if(o.id===v)o.id=n})}
  const seguirT=()=>!juega()||G.d.paso==='escribe'?null:{panel:'Pasar turno',robo:'Cerrar el robo'}[G.d.paso]||'';
  const pasar=()=>juega()&&G.d.paso==='fin'?'Enseñar el panel':seguirT();
- const pronto=()=>{const s=G.d.paso;if(s==='panel'||s==='fin')cerrar();return s==='panel'||s==='fin'};
+ /* recién cambiado el turno, el toque era para la persona de antes: no se le apunta el fallo a la siguiente */
+ const pronto=()=>{const s=G.d.paso;if(s==='panel'&&G.tot*1000-(G.hasta-Date.now())<1500)return true;if(s==='panel'||s==='fin')cerrar();return s==='panel'||s==='fin'};
  const quieta=()=>juega()&&(G.d.paso==='panel'||G.d.paso==='fin');
 
  /* ---- pantallas de la tele ---- */

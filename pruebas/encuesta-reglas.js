@@ -22,6 +22,9 @@
  ok(!JSON.stringify(E.agrupa(X,[])).includes('"n":1')&&E.agrupa(X,[]).P.length===6,'sin respuestas, el panel sale entero de la casa');
  const P=[{ks:[K('arroz con leche')]},{ks:[K('pan')]},{ks:[K('patatas fritas')]}];ok(E.busca('patatas',P)===2&&E.busca('Arroz',P)===0&&E.busca('panel',P)===-1&&E.busca('fuet',P)===-1,'un intento vale si es casi lo mismo, y no si no');
 
+ const L=v=>['pan','arroz','patatas'].map((x,i)=>({ks:[K(x)],vis:v&&!i?1:0}));ok(E.busca('pan patatas arroz',L())===0&&E.busca('pan patatas arroz',L(1))===0&&E.busca('patatas',L(1))===2&&E.busca('un arroz',L(1))===1,'escribir una lista solo vale por su primera palabra');
+ ok(E.busca('dar',[{ks:[K('dar las buenas noches')]}])===-1&&E.busca('mirar',[{ks:[K('mirar por la ventana')]}])===-1,'un verbo suelto no destapa nada');
+
  /* ---- partidas ---- */
  const nueva=(n,eq,dur)=>{G=nuevaPartida();G.cfg.eq=eq;G.cfg.dur=dur||'normal';
   for(let i=0;i<n;i++){oir({t:'hola',id:'b'+i,n:'N'+i});const p=G.j['b'+i];p.e=eq>1?i%eq:0;if(eq===1){p.m=['p','q'].map((x,j)=>({i:'@'+(i*2+j+1),n:x+i,f:'@1'}));p.listo=true}}
@@ -52,6 +55,8 @@
  nueva(4,0);ronda();escribe();const a=tapada().tx,v1=G.d.va,n1=G.d.turno;di(a);di(a,v1,n1);ok(G.d.ac===1&&G.d.f===0&&G.d.turno===n1+1,'el mismo intento repetido por la red cuenta una vez');
  const va=G.d.va;di(a);ok(G.d.f===0&&G.d.va===va&&G.d.ult.rep,'lo ya destapado no es un fallo');const fuera=lista().find(p=>!G.d.bn.ids.includes(p.id)).id;di(tapada().tx,fuera);ok(G.d.ac===1,'no vale el intento de quien no tiene el turno');
  falla();const mala=G.d.mal[0];di(mala);ok(G.d.f===1,'repetir un fallo no cuenta otra vez');
+ /* dos toques seguidos en «Pasar turno» */
+ nueva(4,0);ronda();escribe();seguir();ok(G.d.f===0,'«Pasar turno» no cuenta si el turno acaba de cambiar');G.hasta-=2000;seguir();seguir();ok(G.d.f===1,'y dos toques seguidos son un solo fallo');
  /* pasar en cada paso y no se queda parado nunca */
  nueva(4,0);let pasos=[];for(let i=0;i<40&&G.ronda<3||G.fase!=='reveal'&&i<40;i++){pasos.push(G.fase+(G.d.paso||''));if(!loQueSigue())break;pasarYa()}ok(G.ronda===3&&G.fase==='reveal'&&pasos.includes('votarfin'),'pasando siempre se llega al final: '+[...new Set(pasos)].join(', '));
  /* saltar la ronda escribiendo y en el panel */
