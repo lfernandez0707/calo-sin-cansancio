@@ -6,8 +6,8 @@ const Linea=(()=>{
  /* tema | para quién es más fácil: i iaios, n nietos, m todos | 1 fácil, 2 media, 3 difícil | cuatro fichas, ya en orden, con su año.
     Las cuatro separadas 3 años o más (5 en las fáciles). Para añadir una ronda, una línea; lo comprueba «pruebas/linea.cjs» */
  const RONDAS=`
-inventos|m|1|El teléfono, patentado por Bell=1876;Primer vuelo de los hermanos Wright=1903;Primera llamada desde un móvil de mano=1973;El primer iPhone=2007
-inventos|i|2|La dinamita, patentada por Nobel=1867;La primera radiografía=1895;El primer correo electrónico=1971;El primer mensaje de Twitter=2006
+inventos|m|1|El teléfono, patentado por Bell=1876;Primer vuelo a motor de los Wright=1903;Primera llamada desde un móvil de mano=1973;El primer iPhone=2007
+inventos|i|2|La dinamita, patentada por Nobel=1867;La primera radiografía=1895;Primer correo entre dos ordenadores=1971;El primer mensaje de Twitter=2006
 inventos|m|2|Primer cajero automático, en Londres=1967;Primer código de barras en una tienda=1974;Se funda Amazon=1994;Llega Bizum=2016
 inventos|m|1|El Sputnik, primer satélite=1957;El ser humano pisa la Luna=1969;Se lanza el telescopio Hubble=1990;Viaja el primer turista espacial=2001
 inventos|i|2|Primera mujer en el espacio=1963;Primer vuelo del transbordador Columbia=1981;Primer viaje al espacio de Pedro Duque=1998;El Perseverance aterriza en Marte=2021
@@ -26,7 +26,7 @@ cine|i|2|Cantando bajo la lluvia=1952;Sonrisas y lágrimas=1965;Grease=1978;Mamm
 cine|i|2|Bienvenido, Mister Marshall=1953;La gran familia=1962;Mujeres al borde de un ataque de nervios=1988;Ocho apellidos vascos=2014
 cine|i|2|Marcelino, pan y vino=1955;Los santos inocentes=1984;Los otros=2001;Campeones=2018
 cine|m|2|La guerra de las galaxias=1977;Los cazafantasmas=1984;Solo en casa=1990;Matrix=1999
-cine|n|2|Mi vecino Totoro=1988;El viaje de Chihiro=2001;Gru, mi villano favorito=2010;Super Mario Bros.: la película=2023
+cine|n|2|Mi vecino Totoro, en Japón=1988;El viaje de Chihiro=2001;Gru, mi villano favorito=2010;Super Mario Bros.: la película=2023
 cine|m|2|Superman, la de Christopher Reeve=1978;Batman, la de Tim Burton=1989;Spider-Man, la de Tobey Maguire=2002;Los Vengadores=2012
 cine|m|2|En busca del arca perdida=1981;Forrest Gump=1994;Piratas del Caribe, la primera=2003;Barbie, la película=2023
 cine|m|2|¡Qué bello es vivir!=1946;Gremlins=1984;Pesadilla antes de Navidad=1993;Polar Express=2004
@@ -54,7 +54,7 @@ juguetes|m|2|El ladrillo de Lego, como el de hoy=1958;Los primeros juegos de Pok
 historia|m|1|Colón llega a América=1492;Se publica la primera parte del Quijote=1605;El levantamiento del 2 de mayo=1808;Se aprueba la Constitución actual=1978
 historia|m|1|El Mundial de fútbol de Naranjito=1982;La Expo de Sevilla=1992;Los primeros billetes de euro=2002;España gana su primer Mundial de fútbol=2010
 historia|i|2|Sale de fábrica el primer Seat 600=1957;Primeras elecciones tras la dictadura=1977;España entra en la Comunidad Europea=1986;Se casan Felipe y Letizia=2004
-historia|i|2|Las mujeres votan en unas generales=1933;Televisión Española empieza a emitir=1956;Los primeros premios Goya=1987;Se apaga la tele analógica en España=2010
+historia|i|2|Las españolas votan por primera vez=1933;Televisión Española empieza a emitir=1956;Los primeros premios Goya=1987;Se apaga la tele analógica en España=2010
 historia|i|2|Primer sorteo de Navidad de la Lotería=1812;Se funda la ONCE=1938;Primera San Silvestre Vallecana=1964;Primer anuncio del calvo de la Lotería=1998
 historia|i|2|Juan Carlos I, proclamado rey=1975;Se casan Carlos y Lady Di=1981;Se casa la infanta Elena=1995;Felipe VI, proclamado rey=2014
 historia|m|1|La toma de la Bastilla=1789;Acaba la Segunda Guerra Mundial=1945;Cae el Muro de Berlín=1989;Obama gana sus primeras elecciones=2008
@@ -71,7 +71,7 @@ comida|m|2|La Coca-Cola=1886;La Fanta=1940;La Nutella=1964;Red Bull, en Austria=
 comida|i|2|El ColaCao llega a las tiendas=1946;El Chupa Chups=1958;El primer McDonald's de España=1981;MasterChef llega a la tele española=2013
 comida|i|3|El Toblerone=1908;Se funda Danone, en Barcelona=1919;El primer Starbucks=1971;Se funda Nespresso=1986
 comida|m|3|Los Corn Flakes de Kellogg=1906;El KitKat=1935;El Kinder Sorpresa=1974;El helado Magnum=1989
-series|m|1|Los Picapiedra=1960;Heidi, los dibujos=1974;Los Simpson, como serie=1989;Bob Esponja=1999
+series|m|1|Los Picapiedra=1960;Heidi, los dibujos, en Japón=1974;Los Simpson, como serie=1989;Bob Esponja=1999
 series|i|1|Verano azul=1981;Farmacia de guardia=1991;Aquí no hay quien viva=2003;La casa de papel=2017
 series|i|2|Un, dos, tres… responda otra vez=1972;Médico de familia=1995;Cuéntame cómo pasó=2001;La que se avecina=2007
 series|n|2|Friends=1994;Juego de tronos=2011;Stranger Things=2016;El juego del calamar=2021
