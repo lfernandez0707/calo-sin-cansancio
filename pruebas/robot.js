@@ -13,7 +13,7 @@ class Robot{
  mueve(){
   if(this.quieto)return;const M=this.M;if(!M)return;
   if(!M.dentro){if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
-  const E=this.E,yo=this.yo;if(!E||!yo)return;
+  const E=this.E,yo=this.yo;if(!E||!yo)return;if(E.uno&&this.equipo(E,yo))return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
@@ -29,8 +29,16 @@ class Robot{
   if(E.fase==='gira'||this.sala.op.lupa&&['reveal','tabla'].includes(E.fase)&&ahora-this.t0<5000)return;/* como una persona: deja leer */
   if(!this.toca('[data-m=sig]')&&this.intentos===2)this.avisos.add('sin botón de seguir en '+E.fase);
   otra(3000)}
+ /* un móvil por equipo: forma el suyo, elige representante y destapa la palabra */
+ equipo(E,yo){
+  const t=Date.now();if(t<(this.te||0))return true;const w=ms=>{this.te=t+ms;return true};
+  if(this.q('[data-m=eqlisto]')){for(let i=0;this.q('#pn'+i);i++)this.pon('#pn'+i,this.nombre+' '+(i+1));this.toca('[data-m=eqlisto]');return w(500)}
+  if(this.q('[data-m=nombres]')){const n=this.sala.op.gente||2,l=[...this.marco.contentDocument.querySelectorAll('[data-m=pj]')];if(l.filter(b=>b.classList.contains('el')).length<n)this.toca(uno(l.filter(b=>!b.disabled&&!b.classList.contains('el'))));else this.toca('[data-m=nombres]');return w(150)}
+  if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
+  if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
+  return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
-  if(E.fase==='votar')return uno(otros).id;if(g==='quien')return uno(E.js).id;
+  if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
   if(g==='cerca')return Math.floor(Math.random()*300);if(g==='amigo')return uno(['Pizza','pizzas','El mar']);return['Pera','uvas','Plátano '+this.nombre,'melón']}
  contesta(E,M){
