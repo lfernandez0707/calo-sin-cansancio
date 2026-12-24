@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pruebas de preguntas</title>
+<style>body{font:16px/1.45 system-ui;max-width:900px;margin:2rem auto;padding:0 1rem;background:#f3ead2;color:#221c15}li.mal{color:#a8261c;font-weight:700}button{font:inherit;padding:.4rem .8rem;margin:.2rem}pre{white-space:pre-wrap}img{max-width:280px;margin:.3rem;vertical-align:top}</style></head>
+<body><h1>Pruebas de preguntas</h1><p>Usa una memoria de mentira: no toca el historial de la partida.</p>
+<div id="b"></div><canvas id="fx" hidden></canvas><ul id="r"></ul><pre id="m"></pre><div id="f"></div>
+<script>
+/* localStorage falso con límite, para no ensuciar el de verdad (es el mismo sitio) */
+const caja={d:{},tope:5e6,getItem(k){return k in this.d?this.d[k]:null},setItem(k,v){v=String(v);let n=v.length;for(const x in this.d)if(x!==k)n+=this.d[x].length;if(n>this.tope)throw new DOMException('lleno','QuotaExceededError');this.d[k]=v},removeItem(k){delete this.d[k]}};
+Object.defineProperty(window,'localStorage',{value:caja,configurable:true});
+</script>
+<script src="../comun.js"></script><script src="../mundo.js"></script><script src="../datos.js"></script>
+<script>
+const $id=i=>document.getElementById(i),TIPOS=['cerca','amigo','reto','quien','bicho'],di=(ok,t)=>{const l=document.createElement('li');l.className=ok?'bien':'mal';l.textContent=(ok?'✓ ':'✗ ')+t;$id('r').append(l)};
+/* amigo baraja el orden de las dos opciones: se comparan sin orden */
+const llave=(k,q)=>{q=q.q||q;const m=k==='amigo'&&/^([^:]*@:) (.*)\?$/.exec(q);return m?m[1]+m[2].split(/ [ou] /).sort().join('/'):q};
+(async()=>{
+ const src=await(await fetch('../preguntas.js',{cache:'no-store'})).text(),carga=()=>new Function(src+'\nreturn Preguntas')();
+ let P=carga();const c=P.cuantas();$id('m').textContent=JSON.stringify(c,null,1);
+ for(const k of TIPOS){const n=Math.min(3000,c[k].total),s=new Set();let rep=0,seg=0,mal=0,ant='';
+  for(let i=0;i<n;i++){if(i%250===249)P=carga();/* recarga */const q=P[k]();const y=llave(k,q),f=P.ultima(k)[1];if(s.has(y))rep++;s.add(y);if(f===ant)seg++;ant=f;
+   const t=q.q||q;if(!t||/undefined|NaN|null|\*|\|/.test(t)||(k==='cerca'&&!(q.a>0)))mal++}
+  di(!rep&&!mal,`${k}: ${n} seguidas con ${Math.floor(n/250)} recargas · repetidas ${rep} · mal formadas ${mal} · misma familia seguida ${seg} · distintas en total ${c[k].total}`)}
+ /* cuando se acaba un tipo, sigue dando preguntas */
+ caja.d={};P=carga();let ok=true;for(let i=0;i<c.reto.total+500;i++)if(!P.reto())ok=false;di(ok,'reto sigue después de agotarse');
+ /* almacenamiento casi lleno: no falla, no repite en la sesión y conserva lo último al recargar */
+ caja.d={otra:'x'.repeat(20000),'calo-fotos-2':JSON.stringify([{id:'w1',img:'a/b',a:1950,c:'x'}])};caja.tope=32000;P=carga();const s=new Set(),l=[];let rep=0;
+ for(let i=0;i<2500;i++){const y=P.cerca().q;if(s.has(y))rep++;s.add(y);l.push(y)}
+ const g=(JSON.parse(caja.d['calo-vistas']||'{}').cerca||[]).length;P=carga();const ult=new Set(l.slice(-g));let r2=0;for(let i=0;i<200;i++)if(ult.has(P.cerca().q))r2++;
+ di(!rep&&!r2&&g>100&&caja.d.otra.length===20000,`almacenamiento lleno: repetidas ${rep}, guardadas ${g}, repetidas al recargar entre las guardadas ${r2}`);
+ caja.tope=0;caja.d={};P=carga();di(TIPOS.every(k=>P[k]()),'sin poder guardar nada, sigue funcionando');caja.tope=5e6;
+ for(const x of ['null','[]','{"cerca":7}','{"cerca":[1,null]}','no es json','"a"']){caja.d={'calo-vistas':x,'calo-familia':x,'calo-fotos-2':x};let bien=true;try{P=carga();bien=TIPOS.every(k=>P[k]())&&!!P.foto()}catch(e){bien=false}di(bien,'historial estropeado: '+x)}
+ caja.d={};P=carga();window.P=P;for(const k of TIPOS){const b=document.createElement('button');b.textContent='20 de '+k;b.onclick=()=>{$id('m').textContent=Array.from({length:20},()=>{const q=P[k]();return q.q?q.q+' → '+q.a+(q.n?' ('+q.n+')':''):q}).join('\n')};$id('b').append(b)}
+ const b=document.createElement('button');b.textContent='Una foto';b.onclick=()=>{const f=P.foto(),i=new Image();i.src=/^http/.test(f.img)?f.img:'../'+f.img;i.title=i.alt=`${f.q}, ${f.a}. ${f.c}`;$id('f').prepend(i)};$id('b').append(b);
+ document.title='Pruebas: '+document.querySelectorAll('li.mal').length+' fallos'})();
+</script></body></html>

@@ -1,80 +1,172 @@
 /* ============ PREGUNTAS SIN FIN ============
-   Mezcla datos reales, combinaciones y fotos nuevas de Wikimedia Commons.
-   Lo que ya ha salido se recuerda en este aparato y no vuelve a salir. */
+   Cada tipo se reparte en familias y cada familia sabe enumerar todas sus preguntas,
+   así que nunca se repite una mientras quede otra sin salir. Lo que ya ha salido se
+   recuerda en este aparato. Los textos están en datos.js y las cifras en mundo.js. */
 const Preguntas=(()=>{
  const R=n=>Math.floor(Math.random()*n),uno=a=>a[R(a.length)];
- const dos=a=>{const i=R(a.length);let j=R(a.length-1);if(j>=i)j++;return i<j?[a[i],a[j]]:[a[j],a[i]]};
  const hash=s=>{let h=5381,g=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h=h*33^c;g=g*31^c}return((h>>>0).toString(36)+((g>>>0)%46656).toString(36))};
- let vistas;try{vistas=JSON.parse(localStorage.getItem('calo-vistas'))||{}}catch(e){vistas={}}
- const conj={};
- const visto=k=>conj[k]||(conj[k]=new Set(vistas[k]||[]));
- function marca(k,s){visto(k).add(hash(s));const a=[...conj[k]];vistas[k]=a.length>15000?a.slice(-15000):a;try{localStorage.setItem('calo-vistas',JSON.stringify(vistas))}catch(e){}}
+ /* ---- Historial ---- */
+ const TOPE=15000;
+ const lee=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:def}catch(e){return def}};
+ const vistas=(v=>Array.isArray(v)?{}:Object.fromEntries(Object.entries(v).filter(([,l])=>Array.isArray(l)).map(([k,l])=>[k,l.filter(x=>typeof x==='string')])))(lee('calo-vistas',{}));
+ const conj={},visto=k=>conj[k]||(conj[k]=new Set(vistas[k]||[]));
+ const pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+ /* Si no cabe, primero sobran las fotos en reserva y después lo más antiguo; en memoria sigue todo */
+ function guarda(){for(const k in conj)vistas[k]=[...conj[k]].slice(-TOPE);
+  if(pon('calo-vistas',vistas))return true;try{localStorage.removeItem('calo-fotos-2')}catch(e){return false}
+  for(let p=1;p>.02;p*=.6)if(pon('calo-vistas',Object.fromEntries(Object.entries(vistas).map(([k,l])=>[k,l.slice(-Math.ceil(l.length*p))]))))return true;return false}
  const usada=(k,s)=>visto(k).has(hash(s));
- function sacar(k,gen,txt){for(let i=0;i<600;i++){const q=gen(i);if(q&&!usada(k,txt(q))){marca(k,txt(q));return q}}
-  const a=[...visto(k)];conj[k]=new Set(a.slice(a.length>>1));const q=gen(0)||gen(1);marca(k,txt(q));return q}
- const lista=s=>s.trim().split(/\s*\|\s*/);
+ const marca=(k,s)=>{visto(k).add(hash(s));guarda()};
+ /* ---- Reparto ----
+    familia: {id, g: grupo que no puede salir dos veces seguidas, p: peso, n: cuántas, q: i → pregunta o null, r: i → ¿es rebuscada?} */
+ const clave=q=>q.k||q.q||q,agotada={},ultima=lee('calo-familia',{});
+ function busca(k,f){const ini=R(f.n);
+  for(const vuelta of f.r?[0,1]:[1])for(let j=0;j<f.n;j++){const i=(ini+j)%f.n;if(!vuelta&&f.r(i)&&Math.random()<.85)continue;const q=f.q(i);if(q&&!usada(k,clave(q)))return q}
+  return null}
+ function sacar(k,fams){
+  for(let olvido=0;olvido<3;olvido++){
+   const no=agotada[k]||(agotada[k]=new Set());
+   for(;;){let l=fams.filter(f=>!no.has(f.id));if(!l.length)break;
+    const u=ultima[k]||[],otras=l.filter(f=>f.g!==u[0]);if(otras.length)l=otras;else if(l.length>1)l=l.filter(f=>f.id!==u[1]);
+    let x=Math.random()*l.reduce((s,f)=>s+f.p,0),f=l[0];for(f of l)if((x-=f.p)<0)break;
+    const q=busca(k,f);if(!q){no.add(f.id);continue}
+    ultima[k]=[f.g,f.id];pon('calo-familia',ultima);marca(k,clave(q));return q}
+   /* Ha salido todo: se olvida la mitad más antigua y vuelta a empezar */
+   const a=[...visto(k)];conj[k]=new Set(olvido?[]:a.slice(a.length>>1));no.clear()}
+  return fams[0].q(0)}
+ const fam=(id,p,l,f=x=>x,g=id)=>({id,g,p,n:l.length,q:i=>f(l[i]),r:l.some(x=>Array.isArray(x)&&x[x.length-1]===true)?i=>l[i][l[i].length-1]===true:0});
+ /* parejas sin orden de una lista: la número i */
+ const parejas=n=>n*(n-1)/2,pareja=i=>{const b=Math.floor((1+Math.sqrt(1+8*i))/2),a=i-b*(b-1)/2;return[a,b]};
+ const cruce=(id,p,a,b,f,g=id)=>({id,g,p,n:a.length*b.length,q:i=>f(a[Math.floor(i/b.length)],b[i%b.length])});
+
  /* ---- El que más se acerque ---- */
- const M=MUNDO,F=(k,f)=>()=>{const x=uno(M[k]);return f(x)};
- const dist=()=>{const [a,b]=dos(CIUDADES),d=km(a[3],a[4],b[3],b[4]);return d<150?null:{q:`¿Cuántos kilómetros hay en línea recta de ${a[0]} a ${b[0]}?`,a:Math.round(d/10)*10,n:'Aproximado, entre los centros de las dos ciudades'}};
- const calculo=()=>{const t=R(4);if(t===0){const a=13+R(86),b=13+R(86);return{q:`A ojo y sin calculadora: ¿cuánto es ${a} × ${b}?`,a:a*b}}
-  if(t===1){const d=2+R(60);return{q:`¿Cuántos segundos hay en ${d} días?`,a:d*86400}}
-  if(t===2){const a=101+R(899),b=101+R(899),c=101+R(899);return{q:`A ojo: ¿cuánto suman ${a}, ${b} y ${c}?`,a:a+b+c}}
-  const e=6+R(90);return{q:`¿Cuántos días ha vivido alguien el día que cumple ${e} años?`,a:Math.round(e*365.25),n:'Contando los años bisiestos, aproximado'}};
- const CERCA=[[9,F('cine',x=>({q:`¿En qué año se estrenó la película «${x[0]}»?`,a:x[1]}))],[9,F('nacer',x=>({q:`¿En qué año nació ${x[0]}?`,a:x[1]}))],[5,F('serie',x=>({q:`¿En qué año empezó la serie «${x[0]}»?`,a:x[1]}))],[3,F('juego',x=>({q:`¿En qué año salió el videojuego «${x[0]}»?`,a:x[1]}))],[4,F('empresa',x=>({q:`¿En qué año se fundó la empresa ${x[0]}?`,a:x[1]}))],[2,F('club',x=>({q:`¿En qué año se fundó el club de fútbol ${x[0]}?`,a:x[1]}))],[3,F('disco',x=>({q:`¿En qué año salió el disco «${x[0]}»?`,a:x[1]}))],[3,F('cuadro',x=>({q:`¿En qué año se terminó el cuadro «${x[0]}»?`,a:x[1],n:'Año aproximado'}))],[5,F('pais',x=>({q:`¿Cuántos millones de personas viven en ${x[0]}?`,a:x[1],n:'Aproximado'}))],[3,F('pais',x=>({q:`¿Cuántos kilómetros cuadrados tiene ${x[0]}?`,a:x[2],n:'Aproximado. España tiene unos 506.000'}))],[4,F('monte',x=>({q:`¿Cuántos metros de altitud tiene esta montaña: ${x[0]}?`,a:x[1],n:'Aproximado'}))],[3,F('rio',x=>({q:`¿Cuántos kilómetros de largo tiene este río: ${x[0]}?`,a:x[1],n:'Aproximado'}))],[3,F('rasca',x=>({q:`¿Cuántos metros mide este rascacielos: ${x[0]}?`,a:x[1],n:'Aproximado'}))],[2,F('isla',x=>({q:`¿Cuántos kilómetros cuadrados tiene esta isla: ${x[0]}?`,a:x[1],n:'Aproximado'}))],[1,F('elem',x=>({q:`En la tabla periódica, ¿qué número tiene el elemento ${x[0]}?`,a:x[1]}))],[7,dist],[2,calculo],[7,()=>uno(BANK.cerca)]].filter(([,f],i)=>{try{f();return true}catch(e){return false}});
- const pesoT=CERCA.reduce((s,x)=>s+x[0],0);let antes=-1;
- const cerca=()=>sacar('cerca',i=>{if(i>550)return calculo();let r=Math.random()*pesoT,j=0;while((r-=CERCA[j][0])>0)j++;if(j===antes&&i<40)return null;const q=CERCA[j][1]();if(q&&!usada('cerca',q.q))antes=j;return q},q=>q.q);
+ const M=MUNDO,AP='Aproximado';
+ /* «Título», la de fulano: la aclaración va fuera de las comillas */
+ const COLA=/, (?=(?:la|el|los) (?:de|del|original|española|primera|primero|muda|alemana|serie|comedia|máquina|primer)\b|de (?:[A-ZÁÉÍÓÚÑ¿\d]|a-ha|los |las |la )|en (?:su|Japón|Windows|inglés)\b|versión |abierto )/;
+ const tit=s=>{const i=s.search(COLA);return i<0?`«${s}»`:`«${s.slice(0,i)}»${s.slice(i)}`};
+ const anyo=(id,p,f,n,g)=>fam(id,p,M[id],x=>({q:`¿En qué año ${f(x[0])}?`,a:x[1],...(n?{n}:{})}),g);
+ const cifra=(id,p,f,n=AP,g='mapa')=>fam(id,p,M[id],x=>({q:f(x[0]),a:x[1],n}),g);
+ const lejos=(a,b,min)=>{const d=km(a[1],a[2],b[1],b[2]);return d<min?null:{q:`¿Cuántos kilómetros hay en línea recta de ${a[0]} a ${b[0]}?`,a:d<1000?Math.round(d/5)*5:Math.round(d/10)*10,n:'Aproximado, entre los centros de las dos ciudades'}};
+ const EE=BANK.espana,ciu=CIUDADES.map(c=>[c[0]+(c[0]==='Santiago'?' de Chile':''),c[3],c[4],c[1]]),AQUI=ciu.filter(c=>c[3]==='España'),FUERA=ciu.filter(c=>c[3]!=='España');
+ /* Gente que todo el mundo sitúa, para cruzarla con los momentos de «hecho» */
+ const VIVOS=/^(Julio Iglesias|Raphael|Joan Manuel Serrat|Joaquín Sabina|Pedro Almodóvar|Antonio Banderas|Javier Bardem|Penélope Cruz|Santiago Segura|Shakira|Madonna|Steven Spielberg|Al Pacino|Robert De Niro|Sylvester Stallone|Arnold Schwarzenegger|Tom Cruise|Brad Pitt|Johnny Depp|Leonardo DiCaprio|Keanu Reeves|George Clooney|Tom Hanks|Jackie Chan|Stephen King|Paul McCartney|Ana Obregón|Isabel Pantoja|Karlos Arguiñano|Jordi Hurtado|Mariano Rajoy|José María Aznar|Felipe González|Pedro Sánchez|el rey Felipe VI|el rey Juan Carlos I|la reina Letizia|Rafa Nadal|Fernando Alonso|Miguel Induráin|Pau Gasol|Michael Jordan|David Beckham|Iker Casillas|Andrés Iniesta|Pep Guardiola|Leo Messi|Cristiano Ronaldo|David Bisbal|Alejandro Sanz|Bill Gates|Donald Trump|Barack Obama|Will Smith|Jennifer Lopez|Britney Spears|Pablo Motos|Ricky Martin|Julia Roberts|Nicole Kidman|Enrique Iglesias)$/;
+ const vivos=M.nacer.filter(x=>VIVOS.test(x[0]));
+ const calculo={id:'calculo',g:'calculo',p:.25,n:300,q:i=>{const t=i%3,j=(i-t)/3;
+  if(t===0){const a=13+j*7%83,b=17+j*11%79;return{q:`A ojo y sin calculadora: ¿cuánto es ${a} × ${b}?`,a:a*b}}
+  if(t===1)return{q:`¿Cuántos segundos hay en ${j+2} días?`,a:(j+2)*86400};
+  return j>88?null:{q:`¿Cuántos días ha vivido alguien el día que cumple ${j+6} años?`,a:Math.round((j+6)*365.25),n:'Contando los años bisiestos, aproximado'}}};
+ const CERCA=[
+  fam('dato',13,BANK.cerca),
+  anyo('hecho',10,x=>x),
+  anyo('cine',11,x=>'se estrenó la película '+tit(x)),
+  anyo('cancion',7,x=>'salió la canción '+tit(x),0,'musica'),
+  anyo('serie',7,x=>'empezó la serie '+tit(x)),
+  anyo('nacer',7,x=>'nació '+x),
+  anyo('empresa',4,x=>'se fundó '+x),
+  anyo('juego',2.5,x=>'salió el videojuego '+tit(x)),
+  anyo('disco',2,x=>'salió el disco '+tit(x),0,'musica'),
+  anyo('libro',2,x=>'se publicó '+(/^El primer /.test(x)?x.replace('El','el'):tit(x))),
+  anyo('cuadro',1.2,x=>'se terminó el cuadro '+tit(x),'Año aproximado'),
+  anyo('club',1.2,x=>'se fundó '+x),
+  cifra('ciudad',3,x=>`¿Cuántas personas viven en ${x}?`,'Aproximado, solo el municipio'),
+  cifra('pais',4,x=>`¿Cuántos millones de personas viven en ${x}?`),
+  fam('area',1.5,M.pais,x=>({q:`¿Cuántos kilómetros cuadrados ${/^los /.test(x[0])?'tienen':'tiene'} ${x[0]}?`,a:x[2],n:'Aproximado. España tiene unos 506.000'}),'mapa'),
+  cifra('alto',2.5,x=>`¿Cuántos metros ${/^las /.test(x)?'miden':'mide'} ${x}?`,AP,'alturas'),
+  cifra('monte',1.5,x=>`¿Cuántos metros de altitud tiene ${x}?`,AP,'alturas'),
+  cifra('rio',1.5,x=>`¿Cuántos kilómetros de largo tiene ${x}?`),
+  cifra('isla',.8,x=>`¿Cuántos kilómetros cuadrados tiene ${x}?`,'Aproximado. Mallorca tiene unos 3.600'),
+  cifra('elem',.3,x=>`En la tabla periódica, ¿qué número tiene ${x}?`,undefined,'elem'),
+  {id:'cerquita',g:'distancia',p:4,n:parejas(EE.length),q:i=>{const[a,b]=pareja(i);return lejos(EE[a],EE[b],60)}},
+  cruce('viaje',4,AQUI,FUERA,(a,b)=>lejos(a,b,150),'distancia'),
+  {id:'lejos',g:'distancia',p:.8,n:parejas(FUERA.length),q:i=>{const[a,b]=pareja(i);return lejos(FUERA[a],FUERA[b],150)}},
+  cruce('edad',5,vivos,M.hecho,(v,h)=>h[1]-v[1]<4?null:{q:`¿Cuántos años cumplió ${v[0]} el año en que ${h[0]}?`,a:h[1]-v[1]}),
+  calculo];
+ CERCA.forEach(f=>{if(f.id==='elem'||f.id==='isla'){const q=f.q;f.q=i=>{const x=q(i);if(f.id==='elem'||/Mallorca\?/.test(x.q))delete x.n;return x}}});
+ const cerca=()=>{const{q,a,n}=sacar('cerca',CERCA);return n?{q,a,n}:{q,a}};
+
  /* ---- ¿Cuánto me conoces? ---- */
- const ELIGE=[
-  lista('una pizza|un chuletón|un plato de sushi|una paella|una hamburguesa|unas croquetas|un cocido|un kebab|una tortilla de patatas|unos huevos rotos|una ensalada|un bocadillo de calamares|una fondue|unos tacos|un arroz con leche|una tarta de queso|un helado|unos churros|una tabla de quesos|una mariscada|un ramen|unas patatas bravas|una lasaña|un gazpacho'),
-  lista('un fin de semana en la playa|un fin de semana en la montaña|una noche de casino|una noche de karaoke|un concierto en primera fila|un partido en el palco|un día de spa|un maratón de series|una ruta en moto|una cena de lujo|un día de compras|una barbacoa con todos|una tarde de siesta|un parque de atracciones|un curso de cocina|una escapada a Roma|un paseo en globo|un salto en paracaídas|una noche de acampada|un crucero|un día de pesca|una noche de juegos de mesa|una verbena de pueblo|un musical'),
-  lista('volar|ser invisible|leer la mente|viajar en el tiempo|no tener que dormir|hablar todos los idiomas|parar el tiempo|teletransportarse|no pagar nunca impuestos|comer sin engordar|hablar con los animales|no volver a madrugar|saber cuándo le mienten|respirar bajo el agua|cantar como los ángeles|ganar siempre a las cartas|tener chófer de por vida|tener cocinero en casa|aparcar siempre a la primera|recordar todo lo que lee'),
-  lista('un mes sin móvil|un mes sin café|un mes sin internet|un mes sin dulces|un mes sin música|un mes sin ver a los amigos|un mes sin coche|un mes sin series|un mes con agua fría en la ducha|un mes madrugando a las cinco|un mes comiendo solo arroz|un mes sin quejarse|un mes durmiendo en el sofá|un mes sin aire acondicionado en verano|un mes hablando en rima|un mes vistiendo de naranja'),
-  lista('Japón|Italia|México|Islandia|Egipto|Nueva York|Australia|Argentina|la India|Marruecos|Grecia|Tailandia|Cuba|Noruega|Perú|Kenia|París|Londres|las Maldivas|Escocia|Brasil|Turquía|Canadá|Portugal'),
-  lista('un perro|un gato|un loro|un caballo|una tortuga|un hurón|un acuario enorme|una cabra|un burro|una iguana|un mono|una gallina ponedora')];
- const FAV=lista('la comida favorita|la película favorita|la canción favorita|el bar favorito|la serie favorita|el color favorito|el olor favorito|el postre favorito|la bebida favorita|el mes del año favorito|el día de la semana favorito|la ciudad favorita|el juego de mesa favorito|el deporte favorito|la palabrota favorita|el sabor de helado favorito|el animal favorito|el grupo de música favorito|el plan de domingo favorito|el superhéroe favorito|el programa de la tele favorito|la aplicación del móvil favorita|el dibujo animado favorito de cuando era peque|el rincón de casa favorito|la marca de coche favorita|el actor o la actriz que más le gusta|la fruta favorita|el ingrediente de pizza favorito|la fiesta del año favorita|el refrán favorito').map(s=>`¿Cuál es ${s} de @?`);
- const SI=lista('le tocan cien mil euros|se queda en un ascensor sin cobertura|ve una cucaracha en la cocina|le regalan un viaje para mañana mismo|se encuentra una cartera llena de billetes|es alcalde o alcaldesa por un día|le invitan a una boda y no conoce a nadie|le ponen una multa injusta|se despierta en 1985|puede cenar con cualquier persona de la historia|se queda sin batería en mitad de un viaje|le sirven un plato que odia en casa de alguien|le toca hablar en público sin avisar|aparece un fantasma en casa|le regalan un caballo|puede cambiar de trabajo mañana|le proponen salir en la tele|tiene un día libre inesperado|se le cuela alguien en la cola del súper|se pierde en una ciudad desconocida|gana un coche que no le gusta|le piden que cuide a cinco niños|tiene que esconder un tesoro|se queda en casa sin luz una noche|le ofrecen vivir un año en Marte|le para la policía por error|se le quema la cena con invitados|encuentra una carta de amor antigua|le cambian el nombre y puede elegir otro|le dejan inventar una ley|le regalan un bar|su equipo pierde en el último minuto|le toca un asiento junto a alguien que no calla|tiene que vender algo suyo hoy mismo|puede repetir un día de su vida').map(s=>`¿Qué hace @ si ${s}?`);
- const NOTA=lista('le gusta madrugar|le gusta bailar|le gusta el picante|le gusta cocinar|le gusta hablar por teléfono|le gustan las sorpresas|le gusta conducir|le gusta la playa|le gusta el fútbol|le gustan las bodas|le gustan los musicales|le gusta el campo|le gusta ir de compras|le gusta la Navidad|le gustan los disfraces|le gusta el karaoke|le gusta el orden|le gustan los perros|le gusta el frío|le gusta el reguetón|le gusta trasnochar|le cuesta pedir perdón|le cuesta guardar un secreto|le cuesta ahorrar|le cuesta decir que no|le dan miedo las alturas|le dan miedo las arañas|le importa llegar puntual|le importa perder a un juego|se fía del GPS|le emocionan las películas tristes|se le da bien mentir|se le da bien aparcar|se le da bien cantar|se le dan bien los idiomas|se le da bien contar chistes').map(s=>`Del 0 al 10, ¿cuánto ${s} a @?`.replace(/¿cuánto (se fía del GPS) a @/,'¿cuánto $1 @'));
- const CUANTO=lista('¿Cuántas alarmas se pone @ por la mañana?|¿Cuántos pares de zapatos tiene @?|¿A qué hora se acostaría @ un sábado perfecto?|¿Cuántos cafés se toma @ en un día malo?|¿Cuántas fotos tiene @ en el móvil?|¿Cuántos minutos tarda @ en ducharse?|¿Cuántos países ha pisado @?|¿Cuántas mudanzas ha hecho @?|¿Cuántos minutos aguanta @ sin mirar el móvil?|¿Cuántas veces ha suspendido @ un examen?|¿Cuántos minutos tarda @ en arreglarse para salir?|¿Cuánto dinero se gastaría @ como mucho en una cena?|¿Cuántos hijos querría o quería tener @?|¿Qué edad le gustaría tener siempre a @?|¿Cuántas películas ve @ al mes?|¿Cuántos kilómetros correría @ sin parar?');
- const CUAL=lista('¿Qué compra @ siempre en el súper aunque no lo necesite?|¿Qué apodo ha tenido @?|¿Cuál es el mayor miedo de @?|¿Qué es lo primero que hace @ al despertarse?|¿Qué le da más vergüenza a @?|¿Cuál ha sido el peor regalo que le han hecho a @?|¿Qué trabajo haría fatal @?|¿Qué pide @ siempre en un bar?|¿Qué objeto salvaría @ de un incendio?|¿Qué asignatura se le daba peor a @?|¿Qué famoso haría de @ en una película?|¿Qué título tendría la autobiografía de @?|¿Qué le regalarías a @ para acertar seguro?|¿Qué frase repite más @?|¿Qué invento no podría faltar en la vida de @?|¿En qué concurso de la tele ganaría @?|¿Qué tarea de casa odia más @?|¿Qué es lo que más valora @ en un amigo?|¿A quién llamaría @ si acaba en comisaría?|¿Qué cambiaría @ de su casa?|¿Qué prenda no se pondría jamás @?|¿Qué cantante le pone de los nervios a @?|¿Qué época de la historia visitaría @?|¿Qué le hace reír siempre a @?|¿Qué se le olvida más a @ al salir de casa?|¿Qué deporte olímpico practicaría @?|¿Con qué personaje de ficción se identifica @?|¿Qué hábito quiere dejar @?|¿Cuál es el mejor recuerdo de infancia de @?|¿Qué negocio montaría @?');
- const amigo=()=>sacar('amigo',i=>{const r=i>300?.1:Math.random();if(r<.36){const [a,b]=dos(uno(ELIGE));return Math.random()<.5?`¿Qué elige @: ${a} o ${b}?`:`¿Qué elige @: ${b} o ${a}?`}return uno(r<.5?SI:r<.62?NOTA:r<.72?FAV:r<.79?CUANTO:r<.92?CUAL:BANK.amigo)},q=>q.startsWith('¿Qué elige')?q.slice(14,-1).split(' o ').sort().join():q);
+ const LEMA=['¿Qué elige @:','¿Qué elige @:','¿Qué elige @:','¿Qué llevaría peor @:','¿Adónde se iría antes @:','¿Qué se llevaría a casa @:','¿Qué plan prefiere @:','¿Qué se compraría antes @:','¿Qué le fastidia más a @:','¿Con quién cenaría antes @:','¿Qué preferiría @:'];
+ const o=(a,b)=>`${a} ${/^h?o/i.test(b)?'u':'o'} ${b}`;
+ const AMIGO=[...BANK.elige.map((l,g)=>({id:'elige'+g,g:'elige',p:4,n:parejas(l.length),q:i=>{const[a,b]=pareja(i),c=[l[a],l[b]];return{k:'elige '+c.join('/'),t:`${LEMA[g]} ${Math.random()<.5?o(c[0],c[1]):o(c[1],c[0])}?`}}})),
+  fam('si',16,BANK.si),fam('cual',22,BANK.cual),fam('nota',12,BANK.nota),fam('fav',8,BANK.fav),fam('cuanto',7,BANK.cuanto)];
+ const amigo=()=>{const q=sacar('amigo',AMIGO);return q.t||q};
+
  /* ---- Reto relámpago ---- */
- const LUGAR=lista('un hospital|un colegio|un supermercado|una gasolinera|un aeropuerto|un taller mecánico|una peluquería|un gimnasio|un circo|un barco|un camping|una boda|una farmacia|un zoo|un cine|una granja|una oficina|un hotel|un estadio de fútbol|una ferretería|un parque infantil|una cocina|un garaje|un cuarto de baño|una mochila|un castillo|una comisaría|una biblioteca|una discoteca|un mercadillo|un tren|una panadería|un museo|un trastero|un salón|una piscina|un bar|una playa|un bosque|un quirófano|un cajón desastre|un maletero|una estación de esquí|una iglesia|un estudio de grabación|una feria|un huerto|un laboratorio|un bolso|un dormitorio|una redacción de periódico|un barco pirata|una película del Oeste|una nave espacial|una casa encantada');
- const LETRA=[...'ABCDEFGLMNPRST'],CONL=lista('animales|comidas|nombres de persona|ciudades del mundo|profesiones|marcas|objetos que hay en casa|adjetivos|personas famosas|títulos de películas|títulos de canciones|cosas que se compran|partes del cuerpo o prendas de ropa|apellidos|cosas que caben en un bolsillo|palabras de más de tres sílabas');
- const CAT=lista('cosas que huelen mal|cosas redondas|cosas que se pierden siempre|cosas que se rompen fácil|cosas que dan miedo|cosas que se comen con las manos|cosas que hacen los perros|cosas que vuelan|cosas que pinchan|cosas pegajosas|cosas que se enchufan|cosas que cuestan menos de un euro|cosas que cuestan más de mil euros|cosas que se hacen en pareja|cosas que no se deben decir en una cena|excusas para no ir a trabajar|cosas que dicen los padres|cosas que dicen los abuelos|cosas que se hacen a oscuras|cosas que se alquilan|cosas frías|cosas que tienen ruedas|cosas que tienen patas|cosas que se cuelgan|cosas de los años ochenta|cosas de los años noventa|inventos del siglo XX|capitales de Europa|países de América|países de África|países de Asia|monumentos famosos|villanos de película|parejas famosas|personajes de cuentos|programas de cocina o concursos|series de televisión|videojuegos|películas de miedo|películas con segunda parte|cantantes de los ochenta|canciones del verano|bailes|instrumentos de viento o cuerda|deportes de agua|deportes de invierno|deportes olímpicos|jugadores de baloncesto|equipos de fútbol|tenistas|pilotos de coches o motos|quesos|tipos de pasta|salsas|ingredientes de pizza|cosas que lleva una ensalada|tapas de bar|cócteles|pescados y mariscos|especias|flores|árboles|razas de perro|insectos|animales marinos|animales con cuernos|animales nocturnos|aves|dinosaurios|animales que ponen huevos|prendas de invierno|cosas que lleva una novia|tipos de zapato|telas y materiales|muebles|electrodomésticos|cosas de limpiar|cosas que lleva un botiquín|enfermedades leves|huesos y músculos|asignaturas del colegio|cosas que hay en un estuche|idiomas|monedas del mundo|planetas y cosas del espacio|fenómenos del tiempo|islas|montañas o sierras|pueblos con encanto|playas|barrios o calles famosas|supermercados y tiendas|marcas de ropa|marcas de comida|aplicaciones del móvil|cosas que se hacen con el móvil|juegos de cartas o de mesa|juegos del recreo|juguetes|disfraces|cosas de una fiesta de cumpleaños|cosas que se hacen en Nochevieja|supersticiones|refranes|palabras en inglés que usamos cada día|insultos cariñosos|nombres de mascota|sonidos de animales|oficios antiguos|cosas que lleva un mago|cosas que lleva un pirata|cosas que asustan a un gato|cosas que se hacen en un ascensor|motivos para llegar tarde|cosas que no se prestan|regalos malos|cosas que se hacen al jubilarse|cosas verdes|cosas amarillas|cosas blancas|cosas que flotan|cosas que brillan|cosas que se abren|cosas que se doblan|cosas que se soplan|cosas que se beben calientes');
- const VOC=/^(A|E)$/;
- const reto=()=>sacar('reto',i=>{const r=Math.random();if(i>250||r>.85)return`cosas que hay en ${uno(LUGAR)} y empiezan por ${uno(LETRA)}`;return r<.45?uno(Math.random()<.2?BANK.reto:CAT):r<.68?`cosas que hay en ${uno(LUGAR)}`:`${uno(CONL)} con la letra ${uno(LETRA)}`},q=>q);
+ const T=BANK.reto,LETRAS=T.letra.flatMap(([c,l])=>[...l].map(x=>`${c} que empiezan por la ${x}`));
+ const RETO=[fam('cat',46,T.cat),fam('letra',16,LETRAS),fam('sitio',9,T.sitio,x=>'cosas que hay en '+x,'lugar'),
+  {id:'dos',g:'lugar',p:6,n:parejas(T.dos.length),q:i=>{const[a,b]=pareja(i);return`cosas que hay tanto en ${T.dos[a]} como en ${T.dos[b]}`}},
+  {id:'solo',g:'lugar',p:6.5,n:T.solo.length*T.dos.length,q:i=>{const a=T.solo[Math.floor(i/T.dos.length)],b=T.dos[i%T.dos.length];return a===b||T.igual.test(a+' '+b)?null:`cosas que hay en ${a} pero no en ${b}`}},
+  fam('excusa',6,T.excusa),fam('llevar',5,T.llevar),fam('nunca',5,T.nunca),fam('hacer',5,T.hacer),fam('rima',4,T.rima,x=>x,'palabras'),fam('silaba',5,T.silaba,x=>x,'palabras')];
+ const reto=()=>sacar('reto',RETO);
+
  /* ---- ¿Quién de nosotros? ---- */
- const HACE=lista('se echaría una siesta|se pondría a cantar|acabaría discutiendo con un desconocido|perdería el móvil|haría amigos para toda la vida|pediría hablar con el encargado|llegaría una hora tarde|se quitaría los zapatos|contaría un secreto sin querer|se comería lo que no es suyo|se haría cien fotos|se quedaría sin batería|acabaría mandando sobre todos|se perdería buscando el baño|lloraría de emoción|se reiría en el peor momento|montaría un negocio|se colaría sin pagar|se haría pasar por otra persona|se pondría a bailar encima de algo|saludaría a alguien que no conoce|se iría sin despedirse|contaría el mismo chiste tres veces|se olvidaría de por qué ha ido|se llevaría un recuerdo a escondidas|se pondría a ordenarlo todo|acabaría saliendo en las noticias|se liaría a dar consejos|rompería algo carísimo|se quejaría de la temperatura|ligaría sin darse cuenta|pagaría la cuenta de todos|se escaquearía con una excusa brillante|haría una apuesta absurda|se quedaría hasta que lo echen todo a cerrar'.replace('se quedaría hasta que lo echen todo a cerrar','se quedaría hasta que cierren'));
- const DONDE=lista('en una boda|en un funeral|en un museo|en un avión|en un hospital|en un ascensor|en una entrevista de trabajo|en un concierto|en la cola del súper|en una isla desierta|en una comisaría|en un crucero|en un hotel de cinco estrellas|en una reunión de vecinos|en el cine|en un barco pirata|en un monasterio|en plena mudanza|en una cena de empresa|en un safari|en un karaoke|en la playa|en un camping|en una biblioteca|en un partido de fútbol|en la Luna|en un casino|en un parque de atracciones|en una clase de yoga|en un rodaje de cine|en un taxi|en un spa|en una excursión del colegio|en un bautizo|en una gasolinera de madrugada|en la nieve|en un castillo encantado|en un bufé libre|en una manifestación|en un programa de la tele');
- const QUIEN=lista('ganaría un concurso de cultura general|sobreviviría más tiempo sin internet|sería mejor presidente o presidenta del país|escribiría un libro sobre este grupo|se tatuaría algo de lo que se arrepentiría|se gastaría la lotería en un mes|adoptaría diez gatos|sería una estrella del rock|acabaría viviendo en otro país|guardaría mejor un secreto de Estado|se haría viral por una caída|se dejaría timar por teléfono|haría trampas a las cartas|sabría arreglar un grifo|cocinaría para cien personas sin despeinarse|se apuntaría a una maratón y no iría|tendría un club de fans|sería el mejor detective|se casaría en Las Vegas|haría de malo en una película|discutiría con una máquina de vending|respondería un mensaje tres semanas después|duraría más en un reality de supervivencia|sería mejor profesor o profesora|se pondría de los nervios con un puzle|llevaría paraguas en agosto|se compraría un barco sin saber navegar|convencería a cualquiera de cualquier cosa|se quedaría encerrado o encerrada en un baño|se presentaría en chándal a una gala|leería las instrucciones hasta el final|mandaría un audio de diez minutos|sería el alma de una residencia de ancianos|dormiría con la tele puesta|lloraría con un anuncio|haría el mejor discurso de boda|reñiría a un camarero y luego dejaría propina|se apuntaría a un viaje a Marte|tendría la casa llena de plantas muertas|sabría qué hacer en un apagón mundial');
- const quien=()=>sacar('quien',i=>{const r=i>300?1:Math.random();return r<.2?uno(CATS):r<.5?`¿Quién ${uno(QUIEN)}?`:`¿Quién ${uno(HACE)} ${uno(DONDE)}?`},q=>q);
+ const Q=BANK.quien;
+ const QUIEN=[fam('solas',34,Q.solas,x=>`¿Quién ${x}?`),fam('llamar',12,Q.llamar),
+  cruce('cargo',12,['pondrías','no pondrías jamás'],Q.cargo,(a,b)=>`¿A quién ${a} a cargo de ${b}?`.replace(' de el ',' del ')),
+  cruce('aguanta',12,['más','menos'],Q.aguanta,(a,b)=>`¿Quién aguantaría ${a} ${b}?`),
+  cruce('peli',9,Q.peli,Q.papel,(a,b)=>`Si hiciéramos una película ${a}, ¿a quién le tocaría ${b}?`),
+  cruce('negocio',10,Q.negocio,Q.puesto,(a,b)=>`Si montáramos ${a}, ¿quién ${b}?`),
+  cruce('viaje',10,Q.viaje,Q.viajero,(a,b)=>`Si nos fuéramos juntos ${a}, ¿quién ${b}?`),
+  ...[0,1,2].map(t=>cruce('escena'+t,7.5,Q.hace.filter((x,i)=>i%3===t),Q.donde,(a,b)=>Q.no[a]&&Q.no[a].test(b)?null:`¿Quién ${a} ${b}?`,'escena'))];
+ const quien=()=>sacar('quien',QUIEN);
+
  /* ---- El bicho raro ---- */
- const COSA=lista('faro|volcán|desierto|submarino|molino|iglú|pirámide|acueducto|tranvía|helicóptero|globo aerostático|tobogán|noria|semáforo|rotonda|peaje|gasolinera|autobús|tractor|patinete|monopatín|ambulancia|camión de la basura|bicicleta|yate|kayak|isla desierta|cascada|cueva|glaciar|arcoíris|tormenta|eclipse|terremoto|huerto|invernadero|viñedo|granja|establo|gallinero|colmena|acuario|telescopio|microscopio|brújula|mapa|pasaporte|maleta|mochila|paraguas|sombrero|corbata|zapatillas|pijama|bufanda|bañador|gafas de sol|reloj de cuco|despertador|espejo|almohada|sofá|lavadora|nevera|microondas|tostadora|cafetera|aspiradora|plancha|escoba|martillo|taladro|tijeras|sacacorchos|abanico|vela|linterna|cerilla|mando a distancia|altavoz|micrófono|guitarra|batería|violín|trompeta|acordeón|castañuelas|disco de vinilo|cámara de fotos|televisor|ordenador|impresora|auriculares|robot|dron|satélite|cohete|marcianos|fantasma|vampiro|momia|dragón|sirena|unicornio|pirata|vaquero|ninja|detective|espía|astronauta|bombero|policía|cartero|camarero|cocinero|fontanero|electricista|veterinario|profesor|juez|mago|payaso|torero|portero de fútbol|árbitro|socorrista|taxista|modelo|presentador de la tele|churros|croquetas|gazpacho|sushi|hamburguesa|helado|chocolate|palomitas|chicle|queso|jamón|aceitunas|sandía|piña|aguacate|ajo|cebolla|huevo frito|sopa|bocadillo|tarta|turrón|polvorón|café|cerveza|vino|champán|zumo de naranja|perro|gato|loro|tortuga|delfín|tiburón|ballena|pingüino|oso polar|koala|canguro|jirafa|elefante|cocodrilo|serpiente|araña|mosquito|mariposa|caracol|camaleón|búho|murciélago|pavo real|flamenco|ajedrez|parchís|póker|bingo|billar|bolos|golf|tenis|baloncesto|boxeo|esquí|surf|escalada|natación|gimnasia|Carnaval|Semana Santa|Nochevieja|Halloween|San Valentín|cumpleaños|bautizo|despedida de soltero|luna de miel|divorcio|funeral|huelga|elecciones|lotería|rebajas|examen|entrevista de trabajo|atasco|multa|resaca|siesta|insomnio|estornudo|hipo|bostezo|abrazo|beso|cosquillas|secreto|mentira|deja vu|sueño|pesadilla|tatuaje|bigote|peluca|maquillaje|perfume|dentadura postiza|escayola|vacuna|termómetro|farmacia|óptica|banco|notaría|cárcel|convento|cementerio|catedral|mezquita|teatro|ópera|discoteca|casino|balneario|parque acuático|feria|mercadillo|librería|floristería|joyería|juguetería|zapatería|tintorería|locutorio|estación de esquí|refugio de montaña|plató de televisión|estudio de radio|cabina telefónica|buzón|código de barras|contraseña|selfi|emoticono|podcast|influencer|videollamada|escape room|sala de espera|máquina de vending|escalera mecánica|puerta giratoria|probador|aparcamiento|azotea|sótano|chimenea|mecedora|hamaca|castillo hinchable|tirolina|laberinto|espantapájaros|muñeco de nieve|castillo de arena');
- const EVENTO=lista('una boda|un robo|una primera cita|una pelea|un rodaje|una clase de baile|una fiesta sorpresa|un partido de tenis|un apagón|una subasta|un desfile de moda|un examen|una reunión de trabajo|una carrera de sacos|una sesión de fotos|un concierto|un concurso de cocina|una mudanza|una siesta|un truco de magia|un divorcio|un picnic|una persecución|una clase de yoga|un funeral|una rueda de prensa|una partida de póker|una mascletà|un parto|una declaración de amor|una huelga|una cena romántica|un bautizo|un eclipse|una inundación|un karaoke|una guerra de almohadas|una entrevista de trabajo|una despedida de soltero|una operación|una barbacoa|un desayuno|una carrera de coches|una pedida de mano|un juicio'),SITIO=lista('en la playa|en un submarino|en el espacio|en un cementerio|en un supermercado|en un avión|en la nieve|en una granja|en un castillo|en un ascensor|en el zoo|en un hospital|en el metro|en el desierto|en una biblioteca|en un barco pirata|en un colegio|en una azotea|en la selva|en un museo|en una comisaría|en un taxi|en una piscina|en un parque de atracciones|en un monasterio|en un camping|en un estadio|en una cueva|en un iglú|en una gasolinera|en un tejado|en un rascacielos|en una bodega|en un circo|en un crucero|en una noria|en un volcán|en un ayuntamiento|en un gimnasio|en una peluquería|en la cárcel|en un tren|en un plató de televisión|en una isla desierta|en casa de los suegros');
- const bicho=()=>sacar('bicho',i=>{const r=Math.random();return i>200||r>.88?uno(EVENTO)+' '+uno(SITIO):r<.12?uno(PALABRAS):uno(COSA)},q=>q);
- /* ---- Fotos: álbum propio y fotos nuevas de Wikimedia Commons ---- */
- const NO=/paint|drawing|engrav|lithograph|\bmap\b|\bplan\b|poster|advert|stamp|coin|document|portrait|logo|\bbook|letter|manuscript|sculptur|statue|scale model|nude|naked|massacre|\bdead\b|corpse|execut|bomb|victim|funeral|killed|accident|nazi|hitler|museum|interior|cover|screenshot|diagram|newspaper|magazine|ticket|painting|artwork|graffiti|disaster|attack|riot|cemeter|grave/i;
- const FT='(street OR square OR station OR tram OR bus OR market OR bridge OR avenue OR traffic OR cars OR shop)';
+ const B=BANK.bicho,PESO={sitios:12,comida:12,animales:10,objetos:12,oficios:12,planes:12,vehiculos:8,cosas:12},pega=(a,b)=>{const s=a+' '+b;return B.no.some(r=>r.test(s))?null:s};
+ const BICHO=[...Object.keys(B.temas).map(k=>fam(k,PESO[k],B.temas[k])),cruce('evento',9,B.evento,B.sitio,pega),cruce('personaje',9,B.quien,B.sitio,pega)];
+ const bicho=()=>sacar('bicho',BICHO);
+
+ /* ---- Fotos: álbum propio y fotos nuevas de Wikimedia Commons ----
+    Buscamos calles con vida: gente, coches, tiendas, fachadas. Fuera lo que no deja deducir
+    lugar ni época (primeros planos, interiores, trenes, vistas aéreas) y lo que canta la respuesta. */
+ const NO=new RegExp([
+  /paint|drawing|engrav|lithograph|\bmaps?\b|\bplans?\b|poster|advert|stamp|coin|document|portrait|logo|\bbook|letter|manuscript|sculptur|statue|scale model|artwork|graffiti|mural|cover|screenshot|diagram|newspaper|magazine|ticket|postcard|exhibit|museum/,
+  /nude|naked|massacre|\bdead\b|corpse|execut|bomb|victim|funeral|killed|accident|nazi|hitler|disaster|attack|riot|cemeter|grave|damaged|ruins|\bfires?\b|\bwar\b/,
+  /interior|inside|indoor|\brooms?\b|kitchen|office|lobby|restaurant tables|close-?up|detail|furniture|\bobjects?\b|\bfood\b|flowers?\b|animals?|\bdogs?\b|\bcats?\b|birds?\b|aquarium|\bzoo\b|fossil|\bplants?\b|machine|engine/,
+  /\btrains?\b|locomotiv|railway|railroad|\brail transport|rolling stock|multiple unit|\bmetro\b|subway|underground|u-bahn|s-bahn|platforms?\b|\bdepots?\b|\bbahnhof|metró|estación|gare de|stazione|driver'?s cab|\baircraft|airplane|\bships?\b|\bboats?\b|\bdocks?\b|harbou?r/,
+  /aerial|luchtopname|luftbild|légi|satellite|night|nacht|\bfog|constructi|building site|demolit|excavat|tunnel/,
+  /plaque|gedenktafel|\bsigns?\b|signage|name ?plate|inscription|\bflags?\b|banner|street name/,
+  /politician|president|minister|\bpress\b|\bpers\b|conference|meeting|ceremon|coronation|visit of|football|soccer|olympic|match|\bteams?\b|players?\b|concert|festival|actors?\b|singer|people by name|\bmen of\b|\bwomen of\b|award|congress|fashion|composers?\b|writers?\b|shark|tibur[oó]n|troepenschip|stadi(on|um)|manifesta|foundation stone|children playing|\bworkers\b/
+ ].map(r=>r.source).join('|'),'i');
+ const SI=/street|\bstr\b|stra(ß|ss)e|straat|gasse|platz|plein|square|avenue|boulevard|\broad\b|\brue\b|\bplace\b|plaza|calle|avenida|\bvia\b|piazza|corso|\brua\b|praça|utca|\bút\b|\btér\b|körút|katu\b|tori\b|gatan|torget|gade\b|ulica|ulitsa|prospekt|market|marché|mercado|markt|traffic|shops?\b|downtown|cityscape|skyline|panorama|view|\bcars?\b|automobiles|trams?\b|bus(es)?\b|bicycl|crossing|chinatown|promenade|улиц|площад|проспект|通り|商店街|交差点/i;
+ const FT='(street OR square OR avenue OR boulevard OR plaza OR market OR traffic OR shops OR skyline)';
+ /* las categorías de licencia, archivo y origen no dicen nada de la foto */
+ const RUIDO=/^(CC-|CC |PD|GFDL|Files |Images |Media |Photographs by|Uploaded|Pages |Self-published|License|Scanned|Taken with|Artworks|Information field|Flickr|Collections? |\d{4} photographs by|Admin reviewed)/i;
+ const vale=(t,cs,de='')=>{const c=cs.filter(x=>!RUIDO.test(x)).join(' · '),x=t.replace(/\.\w+$/,'').replace(/_/g,' ')+' · '+c;return SI.test(x)&&!NO.test(x+' · '+de)};
  const limpia=s=>{const d=document.createElement('div');d.innerHTML=String(s||'').replace(/<(img|script|style|iframe)/gi,'<x');return d.textContent.replace(/\s+/g,' ').trim()};
+ const donde=c=>c[0]===c[1]?c[0]:c[0]+' ('+c[1]+')';
  async function nuevas(){
   const c=uno(CIUDADES),d=1945+R(4)*17,ys=[...new Set(Array.from({length:8},()=>d+R(17)))];
-  const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',maxlag:'5',generator:'search',gsrnamespace:6,gsrlimit:30,gsrsort:'random',gsrsearch:`incategory:"${ys.map(y=>`${y} in ${c[2]}`).join('|')}" filetype:bitmap ${FT}`,prop:'imageinfo|categories',cllimit:500,iiprop:'extmetadata|size|url|mime',iiextmetadatafilter:'Artist|LicenseShortName',iiurlwidth:1280});
-  const j=await(await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined})).json(),sal=[];
+  const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',maxlag:'5',generator:'search',gsrnamespace:6,gsrlimit:30,gsrsort:'random',gsrsearch:`incategory:"${ys.map(y=>`${y} in ${c[2]}`).join('|')}" filetype:bitmap ${FT}`,prop:'imageinfo|categories',cllimit:500,iiprop:'extmetadata|size|url|mime',iiextmetadatafilter:'Artist|LicenseShortName|ImageDescription',iiurlwidth:1280});
+  const res=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined});if(!res.ok)throw Error('Wikimedia '+res.status);
+  const j=await res.json(),sal=[],series={};if(j.error)throw Error(j.error.code);
   for(const p of Object.values(j.query&&j.query.pages||{})){const i=p.imageinfo&&p.imageinfo[0],cs=(p.categories||[]).map(x=>x.title.slice(9)),y=cs.map(x=>/^(\d{4}) in (.+)$/.exec(x)).find(x=>x&&x[2]===c[2]);
-   if(!i||!y||i.mime!=='image/jpeg'||i.width<900||i.width/i.height<.7||i.width/i.height>2.3||NO.test(p.title+' '+cs.join(' ')))continue;const l=limpia(i.extmetadata.LicenseShortName&&i.extmetadata.LicenseShortName.value);if(!l)continue;
-   sal.push({id:'w'+p.pageid,img:i.thumburl.split('?')[0],a:+y[1],lat:c[3],lon:c[4],q:c[0]+' ('+c[1]+')',c:(limpia(i.extmetadata.Artist&&i.extmetadata.Artist.value).slice(0,60)||'Autor desconocido')+' · '+l})}
+   if(!i||!y||i.mime!=='image/jpeg'||i.width<900||i.width/i.height<.9||i.width/i.height>2.3)continue;
+   const m=i.extmetadata||{},l=limpia(m.LicenseShortName&&m.LicenseShortName.value),au=limpia(m.Artist&&m.Artist.value).slice(0,60);
+   if(!l||!vale(p.title.slice(5),cs,limpia(m.ImageDescription&&m.ImageDescription.value).slice(0,300)))continue;
+   /* de una misma tanda del mismo autor y año, dos como mucho */
+   const s=au+y[1];if((series[s]=(series[s]||0)+1)>2)continue;
+   sal.push({id:'w'+p.pageid,img:i.thumburl.split('?')[0],a:+y[1],lat:c[3],lon:c[4],q:donde(c),c:(au||'Autor desconocido')+' · '+l})}
   return sal}
- const delAlbum=()=>{for(let i=0;i<80;i++){const x=uno(ALBUM);if(!x)break;const c=CIUDADES[x[1]],id='w'+x[0];if(!usada('foto',id)&&!cola.some(f=>f.id===id))return{id,img:x[3].replace('~','https://thumb.wikimedia.org/wikipedia/commons/thumb/'),a:x[2],lat:c[3],lon:c[4],q:c[0]+' ('+c[1]+')',c:x[4]}}return null};
- let reserva;try{reserva=JSON.parse(localStorage.getItem('calo-fotos'))||[]}catch(e){reserva=[]}
+ const PORCIUDAD=Object.values(ALBUM.reduce((m,x)=>((m[x[1]]=m[x[1]]||[]).push(x),m),{}));
+ let sitioAnt='';
+ /* primero se elige ciudad y luego foto: así una ciudad con muchas no se come el álbum */
+ const delAlbum=()=>{const l=PORCIUDAD.map(g=>g.filter(x=>!usada('foto','w'+x[0])&&!cola.some(f=>f.id==='w'+x[0]))).filter(g=>g.length),nom=g=>donde(CIUDADES[g[0][1]]),ant=cola.length?cola[cola.length-1].q:sitioAnt,otras=l.filter(g=>nom(g)!==ant);
+  if(!l.length)return null;const x=uno(uno(otras.length?otras:l)),c=CIUDADES[x[1]];return{id:'w'+x[0],img:x[3].replace('~','https://thumb.wikimedia.org/wikipedia/commons/thumb/'),a:x[2],lat:c[3],lon:c[4],q:donde(c),c:x[4]}};
+ /* la reserva antigua («calo-fotos») venía sin este filtro: se tira */
+ try{localStorage.removeItem('calo-fotos')}catch(e){}
+ let reserva=lee('calo-fotos-2',[]);reserva=Array.isArray(reserva)?reserva.filter(x=>x&&x.id&&x.img&&x.a&&x.c):[];
  let proxima=0; // como mucho una consulta por minuto; si Wikimedia pide calma, diez minutos
  async function reponer(){if(Date.now()<proxima||reserva.length>400)return;proxima=Date.now()+60000;
-  try{const ya=new Set(reserva.map(x=>x.id));reserva.push(...(await nuevas()).filter(x=>!ya.has(x.id)&&!usada('foto',x.id)));try{localStorage.setItem('calo-fotos',JSON.stringify(reserva))}catch(e){}}catch(e){proxima=Date.now()+600000}}
- const deReserva=()=>{reserva=reserva.filter(x=>!usada('foto',x.id));const l=reserva.filter(x=>!cola.some(y=>y.id===x.id));return l.length?uno(l):null};
+  try{const ya=new Set(reserva.map(x=>x.id));reserva.push(...(await nuevas()).filter(x=>!ya.has(x.id)&&!usada('foto',x.id)));pon('calo-fotos-2',reserva)}catch(e){proxima=Date.now()+600000}}
+ const deReserva=()=>{reserva=reserva.filter(x=>!usada('foto',x.id));const l=reserva.filter(x=>!cola.some(y=>y.id===x.id)),ant=cola.length?cola[cola.length-1].q:sitioAnt,o=l.filter(x=>x.q!==ant);return l.length?uno(o.length?o:l):null};
  const cola=[];let ocupada=false;
  const precarga=f=>new Promise((ok,no)=>{const i=new Image(),t=setTimeout(()=>no(),12000);i.onload=()=>{clearTimeout(t);ok(f)};i.onerror=()=>{clearTimeout(t);no()};i.src=f.img});
  async function preparar(){if(ocupada)return;ocupada=true;let fallos=0;
   while(cola.length<3&&fallos<5){try{const f=(Math.random()<.5&&deReserva())||delAlbum()||deReserva();if(!f){fallos++;await reponer();continue}cola.push(await precarga(f))}catch(e){fallos++}}
   ocupada=false;reponer()}
- function foto(){let f=cola.shift();if(!f){const l=TG.map(x=>({...x,id:x.img,img:'img/'+x.img})).filter(x=>!usada('foto',x.id));f=l.length?uno(l):delAlbum()||{...uno(TG)};if(!/\//.test(f.img))f.img='img/'+f.img}marca('foto',f.id||f.img);setTimeout(preparar,1500);return f}
- return{cerca,amigo,reto,quien,bicho,foto,preparar,cola,nuevas,reserva:()=>reserva,generadores:CERCA,vistas:()=>Object.fromEntries(Object.keys(vistas).map(k=>[k,vistas[k].length]))};
+ function foto(){let f=cola.shift();if(!f){const l=TG.map(x=>({...x,id:x.img,img:'img/'+x.img})).filter(x=>!usada('foto',x.id));f=l.length?uno(l):delAlbum()||{...uno(TG)};if(!/\//.test(f.img))f.img='img/'+f.img}sitioAnt=f.q;marca('foto',f.id||f.img);setTimeout(preparar,1500);return f}
+
+ /* cuántas distintas hay de cada tipo, contadas de verdad */
+ const cuantas=()=>Object.fromEntries(Object.entries({cerca:CERCA,amigo:AMIGO,reto:RETO,quien:QUIEN,bicho:BICHO}).map(([k,l])=>{const s=new Set(),d={};for(const f of l){const a=s.size;for(let i=0;i<f.n;i++){const q=f.q(i);if(q)s.add(clave(q))}d[f.id]=s.size-a}return[k,{total:s.size,...d}]}));
+ return{cerca,amigo,reto,quien,bicho,foto,preparar,cola,nuevas,vale,cuantas,ultima:k=>ultima[k],reserva:()=>reserva,generadores:CERCA.map(f=>[f.p,()=>f.q(R(f.n))]),vistas:()=>Object.fromEntries(Object.keys(vistas).map(k=>[k,vistas[k].length]))};
 })();
