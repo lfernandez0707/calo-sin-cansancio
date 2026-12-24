@@ -42,7 +42,7 @@ const Preguntas=(()=>{
  /* ---- El que más se acerque ---- */
  const M=MUNDO,AP='Aproximado';
  /* «Título», la de fulano: la aclaración va fuera de las comillas */
- const COLA=/, (?=(?:la|el|los) (?:de|del|original|española|primera|primero|muda|alemana|serie|comedia|máquina|primer)\b|de (?:[A-ZÁÉÍÓÚÑ¿\d]|a-ha|los |las |la )|en (?:su|Japón|Windows|inglés)\b|versión |abierto )/;
+ const COLA=/, (?=(?:la|el|los) (?:de|del|original|española|primera|primero|muda|alemana|serie|comedia|máquina|primer)\b|del? (?:[A-ZÁÉÍÓÚÑ¿\d]|a-ha|los |las |la )|en (?:su|Japón|Windows|inglés)\b|versión |abierto )/;
  const tit=s=>{const i=s.search(COLA);return i<0?`«${s}»`:`«${s.slice(0,i)}»${s.slice(i)}`};
  const anyo=(id,p,f,n,g)=>fam(id,p,M[id],x=>({q:`¿En qué año ${f(x[0])}?`,a:x[1],...(n?{n}:{})}),g);
  const cifra=(id,p,f,n=AP,g='mapa')=>fam(id,p,M[id],x=>({q:f(x[0]),a:x[1],n}),g);
@@ -132,7 +132,7 @@ const Preguntas=(()=>{
  /* ---- El bicho raro ---- */
  const B=BANK.bicho,PESO={sitios:12,comida:12,animales:10,objetos:12,oficios:12,planes:12,vehiculos:8,cosas:12},pega=(a,b)=>{const s=a+' '+b;return B.no.some(r=>r.test(s))?null:s};
  const BICHO=[...Object.keys(B.temas).map(k=>fam(k,PESO[k],B.temas[k])),cruce('evento',9,B.evento,B.sitio,pega),cruce('personaje',9,B.quien,B.sitio,pega)];
- const NOPEGA=/(camello|oveja|pastor) en (un belén|la cabalgata)|(paje|camello) en una carroza|reno en un trineo|(cuñado|abuela|tía abuela) en (la cena|la foto|una partida)|pavo en la cena|pingüino en una pista|bebé en la foto/;
+ const NOPEGA=/(camello|oveja|pastor) en (un belén|la cabalgata)|(paje|camello) en (una carroza|la cabalgata)|bebé en un belén|elfo en una juguetería|reno en un trineo|(cuñado|abuela|tía abuela) en (la cena|la foto|una partida)|pavo en la cena|pingüino en una pista|bebé en la foto/;
  const BICHOS=enNavidad([fam('npalabra',3,NV.bicho),cruce('nraro',1,NV.raro,NV.sitio,(a,b)=>NOPEGA.test(a+' '+b)?null:a+' '+b)],BICHO,.5);
  const bicho=()=>sacar('bicho',BICHOS);
 
