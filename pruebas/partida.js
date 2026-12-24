@@ -101,7 +101,6 @@ const CASOS={
  equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','amigo','reto','quien']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  doce:{t:'12 jugadores, seis juegos',n:12},
- quince2:{t:'15 jugadores, solo los dos juegos con más texto en la tele',n:15,op:{lupa:true,juegos:['time','cerca']},tope:200},
  quince:{t:'15 jugadores: qué se ve en la tele y en los móviles en cada momento',n:15,op:{lupa:true},tope:420},
  recarga:{t:'Recargar la tele en cuatro momentos',n:3,async eventos(s){
   const igual=(a,t)=>{const b=s.G;comprueba(b.codigo===a.codigo&&b.orden.join()===a.orden.join()&&a.orden.every(i=>b.j[i].s===a.j[i].s),`tras recargar en ${t}: misma sala, jugadores y turrones`)};

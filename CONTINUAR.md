@@ -1,0 +1,54 @@
+# Cómo seguir con «El cuñado sabelotodo»
+
+Web sin compilación: HTML, CSS y JavaScript sueltos en GitHub Pages. La tele manda, los móviles pintan lo que reciben.
+
+## Ramas
+- `main`: lo que está publicado en https://lfernandez0707.github.io/calo-sin-cansancio/ . Subir aquí es publicar.
+- `union`: la rama de trabajo, siempre con lo último. Se trabaja aquí.
+- `mejora-*`: ramas antiguas, ya incluidas en `union`.
+
+## Poner en marcha
+Hace falta Git, Node 22.15 o posterior y Chrome. Python, solo para el servidor de prueba y para recortar dibujos (este último con Pillow).
+
+    git clone -b union https://github.com/lfernandez0707/calo-sin-cansancio.git
+    cd calo-sin-cansancio
+    python -m http.server 8765
+
+Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta la web publicada, que va por https.
+
+## Archivos
+- `tele.js` la tele y las fases · `movil.js` el móvil · `red.js` la conexión (MQTT cifrado con el código de sala) · `reglas.js` los puntos · `comun.js` lo compartido · `inicio.js` la portada.
+- `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
+- `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
+- `corto.css` y `corto.js`: el estilo de dibujo animado de 1930. `corto.css` se carga el último y manda sobre los demás; los ajustes de aspecto van ahí.
+- `img/corto/`: `portada`, `fondo`, `pose1-8` (el presentador), un dibujo por juego, `g1-g16` (caricaturas) y `p1-p9` (caras para el resto).
+- `sw.js` y `arranque.js`: la copia para jugar sin conexión.
+
+## Pruebas
+    node --check archivo.js
+    node pruebas/reglas.cjs
+    node pruebas/ejecutar.mjs dos recarga equipos2
+    node pruebas/ejecutar.mjs version
+    node pruebas/ejecutar.mjs quince
+    node pruebas/fotos.mjs quince ../fotos
+
+- Casos: doce, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
+- `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
+
+## Publicar
+1. En `union`: subir el número de versión, cambiando todos los `?v=N` de `index.html` por el siguiente. Sin esto, los móviles se quedan con lo viejo.
+2. Pasar las pruebas y guardar los cambios.
+3. `git fetch` y comprobar que `main` no se ha movido por su cuenta.
+4. `git push origin union` y después `git push origin union:main`.
+5. A los uno o dos minutos, mirar que la web ya sirve el `?v=` nuevo.
+
+## Normas
+- El repositorio es público: nada de nombres reales, fotos de la familia ni claves.
+- El enlace privado de la música no se guarda aquí.
+- Personajes propios: el estilo es de los años 30, sin copiar los de ningún juego.
+
+## Pendiente
+- Decidir si se ponen nombres bajo las caricaturas; la web es pública.
+- En «El bicho raro», quién es el bicho viaja a todos los móviles, aunque no se enseñe. Convendría mandarlo solo al suyo.
+- Probar el estilo nuevo en una tele, una tablet y varios móviles de verdad.

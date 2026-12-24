@@ -158,3 +158,7 @@ body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost
 .menc>div{border:4px solid var(--ink)!important;border-radius:16px;transform:none!important}
 #fichas.muchos .fi{font-size:.9em;padding-inline:.5em}
 .podium .tn{color:var(--cr)!important;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill}
+.enmovil .dm{display:flex;justify-content:center;width:100%;margin-inline:auto}.enmovil .dm .cj{margin:0;width:min(58vw,280px)}
+.enmovil .tin::placeholder{font:600 .82em var(--txt);opacity:.75}
+.enmovil .dm{margin-block:2vh 0}
+.podium.lleno h2{font-size:min(3.35vw,7vh);line-height:1.15}.podium.lleno .menc>div{padding:.1em .7em}.podium.lleno .menc span{font-size:.76em}
