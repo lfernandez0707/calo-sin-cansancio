@@ -3,11 +3,11 @@ let spinning=false;
 const COLORES=['#a8261c','#28506e','#50612f','#6b4a1d','#7a2f5c','#1f635c','#44407a','#8f4a12','#5c1f2a','#3b3b3b','#2f6b3a','#8a1f5a'];
 const JUEGOS=[
  {id:'time',min:2,seg:80,name:'TimeGuesser',wl:['Time','Guesser'],color:'#c8281c',pasos:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Cobráis todos los que contestéis, por orden: cuanto más cerca, más turrones.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.'],eqp:['Mirad la foto. En el móvil, marcad dónde y en qué año se hizo.','Solo cobra el equipo que más se acerque: 5 turrones.','Casi clavarla da 2 más: a 100 km y 2 años como mucho.']},
- {id:'cerca',min:2,seg:35,name:'El que más se acerque',wl:['El que más','se acerque'],color:'#1f6f78',pasos:['Escribid en el móvil la cifra que creáis.','Cobráis todos los que contestéis, por orden: cuanto más cerca, más turrones.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','Clavarla da 2 más. En cifras grandes vale un 1 % de margen.'],eqp:['Escribid en el móvil la cifra que creáis.','Solo cobra el equipo que más se acerque: 5 turrones.','Clavarla da 2 más. En cifras grandes vale un 1 % de margen.']},
+ {id:'cerca',min:2,seg:35,name:'El que más se acerque',wl:['El que más','se acerque'],color:'#1f6f78',pasos:['Escribid en el móvil la cifra que creáis.','Cobráis todos: cuanto más cerca, más turrones.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1.','Clavarla da 2 más (1 % de margen si es grande).'],eqp:['Escribid en el móvil la cifra que creáis.','Solo cobra el equipo que más se acerque: 5 turrones.','Clavarla da 2 más. En cifras grandes vale un 1 % de margen.']},
  {id:'amigo',min:2,seg:50,name:'¿Cuánto me conoces?',wl:['¿Cuánto me','conoces?'],color:'#e09a1c',pasos:['En cada ronda hay un protagonista. Todos lo seréis por turnos.','Contesta la verdad y el resto escribe qué cree que dirá.','Acertar da 4 turrones. El protagonista cobra la media de los demás.'],eq:['En cada ronda le toca a un equipo, que elige en su móvil quién le representa.','Esa persona contesta la verdad y los demás equipos escriben qué creen que dirá.','Acertar da 4 turrones. El equipo del protagonista cobra la media de los demás.']},
  {id:'reto',min:2,seg:35,name:'Reto relámpago',wl:['Reto','relámpago'],color:'#4a3a8c',pasos:['Sale una categoría. Escribid hasta 5 cosas: lo repetido no cuenta.','Cuantos más rivales superes, más turrones: hasta 5. Las cinco válidas dan 1 más.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.','El jurado va rotando y no juzga lo suyo: eso se toca en la tele.']},
  {id:'bicho',min:3,seg:120,name:'El bicho raro',wl:['El bicho','raro'],color:'#3f7a3a',pasos:['Todos recibís la misma palabra en el móvil, menos uno: el bicho raro.','Por turnos, decid en voz alta una pista sin pasaros de claros.','Votad. Señalar al bicho da 4 turrones si le pilláis y 1 si escapa.','Si escapa, el bicho se lleva 4.'],eq:['Cada equipo elige quién le representa. Solo esa persona mira el móvil.','Todos reciben la misma palabra, menos uno: el bicho raro.','Por turnos, decid en voz alta una pista. Después, votad.','Señalar al bicho da 4 turrones si le pilláis y 1 si escapa. Si escapa, se lleva 4.']},
- {id:'quien',min:3,seg:30,name:'¿Quién de nosotros?',wl:['¿Quién de','nosotros?'],color:'#a8447a',pasos:['Sale una pregunta sobre la familia.','Votad en secreto a quien mejor le pegue.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.'],eq:['Sale una pregunta sobre la familia.','Cada equipo se pone de acuerdo y vota a una persona, sea del equipo que sea.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.']}
+ {id:'quien',min:3,seg:30,name:'¿Quién de nosotros?',wl:['¿Quién de','nosotros?'],color:'#a8447a',pasos:['Sale una pregunta sobre la familia.','Votad en secreto a quien mejor le pegue. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.'],eq:['Sale una pregunta sobre la familia.','Cada equipo vota a una persona, sea del equipo que sea. A quien salga le cae un encargo, por echar unas risas.','Votar como la mayoría da 3 turrones. Si hay empate arriba, 1.']}
 ];
 DIB.quien=()=>`<svg class="dib" viewBox="-110 -115 220 200" aria-hidden="true"><g transform="translate(-52 0) scale(.62)">${cara(0)}</g><g transform="translate(52 0) scale(.62)">${cara(2)}</g><g transform="translate(0 18) scale(.72)">${cara(1)}</g></svg>`;
 const juego=id=>JUEGOS.find(j=>j.id===id);
@@ -340,10 +340,10 @@ function ronda(){
 function plantear(){
  const g=G.juego,rep=G.d.rep,aqui=dentro().length?dentro():lista(),con=rep?aqui.filter(p=>rep[p.id]):aqui,js=con.length?con:aqui;
  if(g==='time'){G.it=Preguntas.foto();G.d={img:G.it.img}}
- if(g==='cerca'){G.it=Preguntas.cerca();G.d={q:G.it.q}}
+ if(g==='cerca'){G.it=Preguntas.cerca(1+Math.round(2*(G.ronda-1)/Math.max(1,rondas()-1)));G.d={q:G.it.q}}
  if(g==='amigo'){const id=rep?G.d.prota:turnoDe('prota',js),n=nomRep(id);G.d={q:Preguntas.amigo().replace(/@/g,()=>n),prota:id}}
  if(g==='reto')G.d={q:Preguntas.reto()};
- if(g==='quien'){const x=Preguntas.quien();G.d={q:x.q||x}}
+ if(g==='quien'){const x=Preguntas.quien();G.d={q:x.q||x,m:x.m||''}}
  if(g==='bicho'){G.d={pal:Preguntas.bicho(),bicho:turnoDe('bicho',js),empieza:nomRep(js[Math.floor(Math.random()*js.length)].id)}}
  if(g==='dibujo')G.d=Dibujo.plantea(js);
  if(rep)G.d.rep=rep;
@@ -417,7 +417,7 @@ function porDesempatar(){
   if(g.filter(y=>y.js.some(vivo)).length>1)return{p,ent:g.map(y=>y.id),noms:g.map(y=>y.n),ids:g.flatMap(y=>y.js.map(j=>j.id))};g.forEach(y=>G.des[y.id]=0)}
  return null}
 function desempate(g){
- G.desem=g;G.juego='cerca';G.k=azar(4);G.resp={};G.it=Preguntas.cerca();G.d={q:G.it.q};G.nota='';G.n=g.ids.length;G.tot=segDe('cerca');G.hasta=Date.now()+G.tot*1000;
+ G.desem=g;G.juego='cerca';G.k=azar(4);G.resp={};G.it=Preguntas.cerca(2);G.d={q:G.it.q};G.nota='';G.n=g.ids.length;G.tot=segDe('cerca');G.hasta=Date.now()+G.tot*1000;
  music('tension');fase('jugar');sello('¡Desempate!');fanfare();
 }
 /* gana la cifra más cercana; por equipos, la mejor de cada equipo. El primer puesto se lleva un turrón de oro */
@@ -426,6 +426,8 @@ function desempatar(l){
  const mx=Math.max(...cl.map(x)),w=mx>-1e15?cl.filter(e=>x(e)===mx):[];G.d.por={};
  if(w.length!==1){G.nota='Nadie rompe el empate: compartís puesto.';return{}}
  const o=l.find(o=>o.x===mx&&w[0].js.some(p=>p.id===o.id));G.d.por[o.id]='Gana el desempate';G.nota=w[0].n+' gana el desempate.';return D.p===1?{[o.id]:1}:{}}
+/* cuánto cuesta la pregunta: en cada juego van de menos a más */
+const NIVEL=['','<b>Para calentar.</b> ','<b>Esta ya tiene miga.</b> ','<b>Para valientes.</b> '];
 const ORD=['','primer','segundo','tercer'];
 /* podio: tercero, segundo, redoble y ganador */
 function podio(){
@@ -451,6 +453,8 @@ function fichas(){
  if(f.dataset.k!==G.k+G.fase||f.h!==h){f.dataset.k=G.k+G.fase;f.h=h;f.innerHTML=h}/* sin repintar en balde: el «+3» solo salta una vez */
 }
 const marcaEq=()=>porEquipos()&&!G.final?`<span class="meq">${equipos().map(e=>`<b style="--c:${e.c}">${e.n} <i>${e.s}</i></b>`).join('')}</span>`:'';
+/* a quien sale elegido en solitario le cae un encargo de viva voz: sin turrones */
+const encargo=()=>{const d=G.d,v=Object.values(d.votos||{}),mx=Math.max(0,...v),i=Object.keys(d.votos||{}).filter(k=>d.votos[k]===mx),x=i.length===1&&mx>1&&votable(i[0]);return G.juego==='quien'&&d.m&&x?`<p class="q2 encargo"><b>Encargo para ${esc(x.n)}:</b> ${esc(d.m)}</p>`:''};
 const cab=(t,x)=>G.desem&&!x?cab('Desempate','Por el '+ORD[G.desem.p]+' puesto'):`<div class="ghead"><h2>${esc(t)}</h2>${x?'':marcaEq()}<span class="note">${x||(G.final?'<b class="dobles">Última ronda: turrones dobles</b>':`Ronda ${G.ronda} de ${rondas()}`)}</span></div>`;
 const pie=t=>`<div class="pie">${t}${textoSeguir()?`<button class="btn big red" data-t="sig">${esc(textoSeguir())}</button>`:''}</div>`;
 const reloj=()=>`<div class="timer"><div class="tnum" id="tnum">${quedan()}</div><div class="tbar"><i id="tbar" style="width:${quedan()/(G.tot||segDe(G.juego))*100}%"></i></div></div>`;
@@ -492,7 +496,7 @@ function pintar(){
  if(f==='jugar'){
   let c='';
   if(g.id==='time')c=`<div class="tgw"><img src="${esc(d.img)}" alt="Foto: ¿dónde y cuándo se hizo?"></div>`;
-  if(g.id==='cerca'||g.id==='quien')c=`<div class="card"><div class="q">${esc(d.q)}</div><p class="note">${G.desem?'Solo contestan '+esc(G.desem.noms.join(', ').replace(/, ([^,]*)$/,' y $1')):g.id==='cerca'?'Escribid vuestra cifra en el móvil':'Votad en secreto desde el móvil'}</p></div>`;
+  if(g.id==='cerca'||g.id==='quien')c=`<div class="card"><div class="q">${esc(d.q)}</div><p class="note">${G.desem?'Solo contestan '+esc(G.desem.noms.join(', ').replace(/, ([^,]*)$/,' y $1')):g.id==='cerca'?(NIVEL[G.it.nv]||'')+'Escribid vuestra cifra en el móvil':'Votad en secreto desde el móvil'}</p></div>`;
   if(g.id==='amigo'){const p=G.j[d.prota]||lista()[0];c=`<div class="card"><div class="prota">${caraDe(p)}<span>${repre(p.id)?'Representa a '+esc(p.n):'Protagonista de la ronda'}<b>${esc(nomRep(p.id))}</b></span></div><div class="q">${esc(d.q)}</div><p class="note">${esc(nomRep(p.id))} contesta la verdad. El resto, lo que creéis que dirá.</p></div>`}
   if(g.id==='reto')c=`<div class="card"><p class="note">Escribid 5…</p><div class="ans">${esc(d.q)}</div><p class="note">Lo que repita otro no cuenta</p></div>`;
   if(g.id==='bicho')c=`<div class="card"><div class="q">${d.rep?'Que cada representante mire la palabra en su móvil. ¡Solo él o ella!':'Mirad vuestra palabra en el móvil. ¡Que nadie la vea!'}</div><p class="q2">Empieza <b>${esc(d.empieza)}</b> y seguís hacia la derecha: una pista cada uno, en voz alta.</p></div>`;
@@ -505,7 +509,7 @@ function pintar(){
   let c='';const tap=f==='suspense',ent=o=>Object.entries(o),v=x=>x===1?'1 voto':x+' votos';
   if(g.id==='time'){const r=ent(d.res);if(!tap)r.sort((a,b)=>b[1].x-a[1].x);c=`<div class="revt ${tap?'tapado':''}"><div><div class="tgw"><img src="${esc(d.img)}" alt=""></div><div class="ans" ${tap?'':'id="cuenta"'}>${tap?'¿?':G.it.a}</div><p class="q2">${tap?intriga():esc(G.it.q)}</p>${tap?'':`<p class="cred">Foto: ${esc(G.it.c)} · Wikimedia Commons</p>${apretado()?deEquipos()?'<p class="q2">Cobra el equipo que más se acerca</p>':'<p class="q2">Cobran todos: cuanto más cerca, más turrones</p>':''}`}</div><div class="${r.length>5?'muchas':''}">${revealMap(G.it,d.res)}<div class="filas">${r.slice(0,16).map(([i,r],k)=>fila(i,tap?r.y:`${r.y} · ${fmt(r.km)}\u00a0km`,tap,k)).join('')}</div></div></div>`}
   if(g.id==='cerca'){const r=ent(d.res).sort((a,b)=>tap?a[1]-b[1]:Math.abs(a[1]-G.it.a)-Math.abs(b[1]-G.it.a));c=`<div class="card"><div class="q2">${esc(d.q)}</div><div class="ans" ${tap?'':'id="cuenta"'}>${tap?'¿?':d.sol}</div>${!tap&&G.it.n?`<p class="note">${esc(G.it.n)}</p>`:''}<div class="filas">${r.slice(0,16).map(([i,v],k)=>fila(i,fmt(v),tap,k)).join('')}</div></div>`}
-  if(g.id==='quien'||g.id==='bicho'){const r=ent(d.votos).sort((a,b)=>b[1]-a[1]);c=`<div class="card"><div class="q2">${g.id==='quien'?esc(d.q):tap?'¿A quién habéis señalado?':'La palabra era «'+esc(d.pal)+'»'}</div><div class="ans m" ${tap?'id="intriga"':''}>${tap?intriga():esc(d.sol)}</div><div class="filas">${r.slice(0,16).map(([i,x],k)=>tap&&g.id==='quien'?`<div class="fl anonimo" style="--c:var(--ink);--i:${k}"><b>¿Quién?</b><span>${v(x)}</span></div>`:fila(i,v(x),1,k)).join('')}</div>${tap?'':cobros()}</div>`}
+  if(g.id==='quien'||g.id==='bicho'){const r=ent(d.votos).sort((a,b)=>b[1]-a[1]);c=`<div class="card"><div class="q2">${g.id==='quien'?esc(d.q):tap?'¿A quién habéis señalado?':'La palabra era «'+esc(d.pal)+'»'}</div><div class="ans m" ${tap?'id="intriga"':''}>${tap?intriga():esc(d.sol)}</div><div class="filas">${r.slice(0,16).map(([i,x],k)=>tap&&g.id==='quien'?`<div class="fl anonimo" style="--c:var(--ink);--i:${k}"><b>¿Quién?</b><span>${v(x)}</span></div>`:fila(i,v(x),1,k)).join('')}</div>${tap?'':encargo()+cobros()}</div>`}
   if(g.id==='amigo')c=`<div class="card"><div class="q2">${esc(d.q)}</div><div class="ans m">${esc(d.verdad||'')}</div><div class="filas">${(d.op||[]).map((o,k)=>fila(o.id,o.tx,0,k)).join('')}</div>${cobros()}</div>`;
   if(g.id==='reto')c=`<div class="card"><div class="q2">${esc(d.q)}</div><div class="filas">${(d.op||[]).slice().sort((a,b)=>validas(b)-validas(a)).map((o,k)=>fila(o.id,validas(o)===1?'1 válida':validas(o)+' válidas',0,k)).join('')}</div></div>`;
   if(g.id==='dibujo')c=Dibujo.galeria();
