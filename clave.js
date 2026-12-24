@@ -54,7 +54,7 @@ const memoria=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v==
 const leer=(k)=>{try{return JSON.parse(memoria(k))}catch(e){return null}};
 const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const buenaCara=f=>/^@([1-9]|1[0-6])$/.test(f);
-const busto=(f,c)=>`<span class="busto ${c||''}"><img src="img/corto/g${f.slice(1)}.webp" alt=""></span>`;
+const busto=(f,c)=>`<span class="busto ${c||''}"><img src="img/corto/g${f.slice(1)}.webp?c=2" alt=""></span>`;
 const despierta=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 const sinRed='<section class="papel solo"><h2>No se puede conectar</h2><p>Abre la web con https, en Chrome o Safari, y revisa internet.</p></section>';
