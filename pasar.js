@@ -43,7 +43,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.c
    Antes de plantear se guarda cómo estaba la partida y, desde ahí, a quién le toca cada papel. Al cambiar se vuelve a ese
    punto y se plantea otra vez, con los mismos papeles y sin turrones. Lo ya visto lo apunta cada juego, fuera de G. */
 /* con el rosco ya acabado, o en la trola sin nadie que cuente, no queda nada que cambiar */
-const cambiable=()=>EN_RONDA.includes(G.fase)&&G.fase!=='elegir'&&!(G.juego==='trola'&&!G.j[G.d.prota])&&!(G.juego==='rosco'&&G.d.est==='fin');
+const cambiable=()=>Isla.cambiable()||EN_RONDA.includes(G.fase)&&G.fase!=='elegir'&&!(G.juego==='trola'&&!G.j[G.d.prota])&&!(G.juego==='rosco'&&G.d.est==='fin');
 const NO_VUELVE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','k','resp','isla','prt','vez'];
 let cambiando=false,repite=[];
 function apuntaVez(){
@@ -55,7 +55,7 @@ function apuntaVez(){
  plantear=()=>{apuntaVez();plantea0()};
  cambiarId=(v,n)=>{const z=G.vez;if(z){const q=x=>x===v?n:x;z.s=z.s.split('"'+v+'"').join('"'+n+'"');z.t=z.t.map(q);z.van=z.van.map(q)}cambia0(v,n)}}
 function cambiar(){
- if(!cambiable()){toast('Ahora no hay nada que cambiar');return}
+ if(Isla.cambia())return;if(!cambiable()){toast('Ahora no hay nada que cambiar');return}
  clearTimeout(cierre);cierre=0;clearTimeout(tPaso);toast('Va otra: esta no cuenta');
  if(G.desem){desempate(G.desem);return}
  if(Cara.va()){Cara.cambia();return}

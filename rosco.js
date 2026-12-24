@@ -429,7 +429,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  const rondas=()=>!G.ronda||!G.rr?G.rr=calcula():G.rr;
  const cuenta0=()=>G.rep.rosco||(G.rep.rosco={});
  const menos=(l,k)=>{const c=cuenta0();return mezcla(l).sort((a,b)=>(c[k(a)]||0)-(c[k(b)]||0))};
- function bandos(js){
+ function bandos(js){const is=Isla.grupos();if(is)return is;
   if(js.length<2)js=lista();/* si solo queda un móvil despierto, cuentan todos */
   if(porEquipos()){const q=equipos().filter(e=>e.js.some(p=>js.includes(p))),e=menos(q.length>1?q:equipos(),e=>'e'+e.i).slice(0,2);if(e.length>1)return e.map(e=>({k:['e'+e.i],ids:e.js.map(p=>p.id),e:e.i,n:e.n,c:e.c}))}
   const l=menos(js,p=>p.id),t=unMovil()?1:Math.max(1,Math.min(4,Math.floor((js.length-1)/2))),x=mezcla(l.slice(0,t*2));

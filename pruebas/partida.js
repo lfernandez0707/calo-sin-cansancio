@@ -32,6 +32,7 @@ class Sala{
  vigila(){
   this.robots.forEach(r=>r.mueve());const G=this.G;if(!G)return;if(G.fase==='isla'&&G.isla.paso==='rueda'&&this.ti!==G.isla.num){this.ti=G.isla.num;this.tiros=(this.tiros||0)+1}const c=G.fase+G.k,ahora=Date.now(),u=this.fases.at(-1);
   if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
+   if(G.fase==='reveal')this.pts={...G.d.pts};if(G.fase==='isla'&&G.isla.paso==='orden')(this.notas=this.notas||[]).push([G.isla.hechos.at(-1),G.isla.orden.map(o=>o.id+':'+o.dados.length).join(' '),this.pts||{}]);
    if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}/3`);
    if(G.fase==='reveal'&&!G.prueba){const x=G.d.res||G.d.votos||{};this.rondas.push({des:!!G.desem,juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:G.juego==='busca'?G.d.sale.length:this.n-this.ausentes.size/* en el desempate solo contestan los empatados */,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
@@ -94,6 +95,7 @@ class Sala{
   if(G.fase==='podio'&&G.paso>2){await pausa(1500);const s=q('.col').length+q('.resto span').length;if(s!==this.n)this.falla(`en el podio salen ${s} de ${this.n}`);cabe();this.miradas.podio=1}}
  async revisaIsla(G){
   const s=G.isla;comprueba(s&&s.gana&&s.f.find(f=>f.id===s.gana).pos===s.n,this.id+': una ficha llega a la cima en '+s.r+' rondas');comprueba(!this.fases.some(f=>['ruleta','gira','tabla'].includes(f.fase)),this.id+': no salen la ruleta ni la tabla');
+  if(this.op.vistos)this.notas.forEach(([j,o,p])=>{comprueba(Object.keys(p).length>0,`${this.id}: ${j} da turrones`);apunta('   '+j+' '+JSON.stringify(p)+' → '+o)});
   comprueba(this.tiros>3,this.id+': los móviles tiran el dado ('+this.tiros+' veces)');const cojas=this.rondas.filter(r=>r.resp<r.presentes);if(!this.op.irregular)comprueba(!cojas.length,this.id+': todas las respuestas llegan a la tele'+(cojas.length?' — faltan en '+cojas.map(r=>r.juego+' '+r.resp+'/'+r.presentes):''));
   const igual=r=>r.E&&r.E.fase==='podio'&&r.q('.ism')&&r.E.isla.fs.every(f=>s.f.find(x=>x.id===f.id).pos===f.s);await hasta(()=>this.robots.every(igual),12000);comprueba(this.robots.every(igual),this.id+': los móviles acaban en el podio con las mismas casillas');
   this.robots.forEach(r=>r.avisos.forEach(a=>comprueba(false,r.nombre+' '+a)))}
@@ -586,6 +588,8 @@ const CASOS={
   comprueba(new Set(vistos).size===2,'los dos duelos son de juegos distintos: '+vistos);
   await en(['turno']);const a=I().orden[I().i].id;cae("{t:'contra'}");await hasta(()=>s.G.juego==='trola'&&s.G.fase==='jugar',30000,'empieza ¿Verdad o trola?');comprueba('e'+s.G.j[s.G.d.prota].e===a,'uno contra todos: cuenta alguien de la ficha que ha caído');
   comprueba(await hasta(()=>s.G.fase==='isla',200000),'y al acabar se vuelve a la isla');apunta('  '+JSON.stringify(I().c));comprueba(I().paso!=='contrafin'||I().c.ella||I().c.caza.length,'con votos, sale quién avanza')}},
+ 'isla-nuevos1':{t:'La isla con los juegos nuevos, por equipos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['crono','porc','precio','linea','pesa'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);ajustar('eq','2');emitir()"}},
+ 'isla-nuevos2':{t:'La isla con los juegos nuevos, sueltos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['todo','bomba','letras','cuela','rosco'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'isla-real':{t:'La isla por los servidores reales, una ficha por persona',red:{red:'real'},n:3,op:{isla:1,irregular:true,antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(3);pintar();emitir()"}},
  crono:{t:'El cronómetro ciego: mide el móvil, salir a medias, recargar la tele y el móvil, y nada da pistas',n:4,op:{antes:"G.cfg.juegos=['crono'];emitir()",juegos:['crono']},async eventos(s){
   const G=()=>s.G,dedo=(r,q)=>{const b=r.q(q);if(!b)return false;b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));return true};

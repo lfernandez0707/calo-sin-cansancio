@@ -37,12 +37,12 @@ const Isla=(()=>{
      ''         no sale en la isla
     Los de cara a cara que no estén aquí entran solos en los duelos si son de dos bandos (res: equipos o repartir). */
  const TABLA={
-  cerca:'todos',time:'todos',reto:'todos',dibujo:'todos',quien:'todos',
+  cerca:'todos',time:'todos',reto:'todos',dibujo:'todos',quien:'todos',crono:'todos',porc:'todos',precio:'todos',linea:'todos',pesa:'todos',todo:'todos',bomba:'todos',letras:'todos',cuela:'todos',
   busca:'equipos',/* sin equipos, alguien hace de juez y no compite */
-  maletin:'duelo',c_maletines:'duelo',c_robar:'duelo',c_sinreir:'duelo',c_suena:'duelo',c_torre:'duelo',c_mimica:'duelo',c_anuncio:'duelo',c_doblaje:'duelo',c_palabra:'duelo',
+  rosco:'duelo',maletin:'duelo',c_maletines:'duelo',c_robar:'duelo',c_sinreir:'duelo',c_suena:'duelo',c_torre:'duelo',c_mimica:'duelo',c_anuncio:'duelo',c_doblaje:'duelo',c_palabra:'duelo',
   c_espejo:'duelo',c_cancion:'duelo',c_objeto:'duelo',c_labios:'duelo',c_quiensoy:'duelo',c_cinco:'duelo',c_telepatia:'duelo',
   trola:'contra',
-  bicho:'',/* caer en la casilla delataría quién es el impostor */ subasta:'',/* no son dos bandos ni da puesto */ c_mentiroso:''/* es de tres contra el público */};
+  bicho:'',/* caer en la casilla delataría quién es el impostor */ encuesta:'',/* en una sola ronda juega un bando y los demás solo roban */ subasta:'',/* no son dos bandos ni da puesto */ c_mentiroso:''/* es de tres contra el público */};
  const carta1=j=>Cara.es(j.id)&&JuegosCara.find(x=>'c_'+x.id===j.id);
  const tipo=j=>j.isla!==undefined?j.isla:TABLA[j.id]!==undefined?TABLA[j.id]:carta1(j)&&['equipos','repartir'].includes(carta1(j).res)?'duelo':'';
  const personas=id=>unMovil()?((G.j[id]||{}).m||[]).map(m=>m.i):suyos(id).filter(vivo).map(p=>p.id);
@@ -77,7 +77,12 @@ const Isla=(()=>{
   const q=f[Math.floor(rnd()*f.length)],jug=i=>cu.jug[i]||0,eq=d.map(id=>Sorteo.baraja(personas(id)).sort((a,b)=>jug(a)-jug(b)).slice(0,+q[0])),van=eq.flat();
   return{f:q,eq,resto:Sorteo.reparteResto(G.isla.f.flatMap(x=>personas(x.id)).filter(i=>!van.includes(i)),cu),nom:d.map(i=>quien(i).n),col:d.map(i=>quien(i).c)}}
  /* El maletín: una persona de cada ficha, y a suertes quién mira y quién decide */
- function pareja(){const d=duelistas();if(!d)return null;const l=d.map(i=>elige(i)).map((x,k)=>x?x.id:(suyos(d[k])[0]||{}).id);if(!l[0]||!l[1])return null;return rnd()<.5?l:l.reverse()}
+ function pareja(){const d=duelistas(),s=G.isla;if(!d)return null;
+  /* al cambiar por otra siguen las mismas dos personas */
+  if(s.par&&s.par.n===s.num&&s.par.l.every(i=>G.j[i]&&vivo(G.j[i])))return s.par.l.slice();const r=pareja1(d);s.par=r&&{n:s.num,l:r.slice()};return r}
+ function pareja1(d){const l=d.map(i=>elige(i)).map((x,k)=>x?x.id:(suyos(d[k])[0]||{}).id);if(!l[0]||!l[1])return null;return rnd()<.5?l:l.reverse()}
+ /* El rosco: los dos bandos */
+ const grupos=()=>{const d=duelistas();return d&&d.map(i=>{const x=quien(i);return{k:[i],ids:x.js.map(p=>p.id),...(deEquipos()&&!unMovil()?{e:+i.slice(1)}:{}),n:x.n,c:x.c}})};
  /* ¿Verdad o trola?: cuenta alguien de la ficha que ha caído */
  const cuentan=p=>!va()||G.isla.paso!=='contra'||fichaDe(p)===I.actual(G.isla);
  /* quién ha ganado el duelo: la ficha que haya cobrado más entre quienes jugaban */
@@ -173,7 +178,7 @@ const Isla=(()=>{
  function late(){
   if(!va()||eligiendo||['sala','podio'].includes(G.fase))return;const s=G.isla;
   /* se ha ido una de las dos fichas del duelo, o la que contaba: el juego se deja ahí */
-  const cambia=pon();if(s.mini&&!['duelo','contra'].includes(s.paso)&&!aqui()){s.mini='';dejarRonda();if(s.f.length<2){podio();return}if(s.paso==='turno')tirador();entra();return}
+  const cambia=pon();if(s.mini&&!['duelo','contra'].includes(s.paso)&&!aqui()){if(G.prueba)Probar.fin();s.mini='';dejarRonda();if(s.f.length<2){podio();return}if(s.paso==='turno')tirador();entra();return}
   if(cambia&&aqui()){if(s.f.length<2){podio();return}if(s.paso==='turno'&&(!s.tir||!suyos(I.actual(s)).some(p=>p.id===s.tir.id)))s.tir=elige(I.actual(s));pinta();emitir()}
   if(!aqui())return;
   if((s.paso==='turno'||s.paso==='reto')&&s.tir&&!(G.j[s.tir.id]&&vivo(G.j[s.tir.id]))){s.tir=elige(I.actual(s),s.tir.id);s.num++;pinta();emitir()}
@@ -188,6 +193,9 @@ const Isla=(()=>{
   if((m.a==='a0'||m.a==='a1')&&s.paso==='apuesta'){const f=fichaDe(p);if(!s.apu[f]||s.apu[f].id!==p.id||s.resp[f])return;s.resp[f]=m.a==='a0'?I.actual(s):s.c.con;tick();pinta();emitir();if(Object.keys(s.apu).every(i=>s.resp[i]||!s.apu[i]||!vivo(G.j[s.apu[i].id]||{visto:0}))){const n=s.num;setTimeout(()=>{if(aqui()&&G.isla.num===n)avanza()},700)}return}
   if(m.a==='cifra'&&s.paso==='duelo'){const f=fichaDe(p);if(!s.duo[f]||s.duo[f].id!==p.id||typeof m.v!=='number'||!isFinite(m.v)||s.resp[f]!==undefined)return;s.resp[f]=m.v;tick();pinta();emitir();cierraDuelo();return}
   if(m.a==='repite'&&p.id===capitan()&&I.puedeRepetir(s)){I.repite(s);otraVez()}}
+ /* «Cambiar por otra», en el atajo y en el duelo a una cifra: otra pregunta para las mismas personas, sin límite y sin perder nada */
+ const cambiable=()=>aqui()&&!eligiendo&&['reto','duelo'].includes(G.isla.paso)&&!!G.isla.preg;
+ function cambia(){if(!cambiable())return false;const s=G.isla,q=s.preg.q;for(let i=0;i<6&&s.preg.q===q;i++)s.preg=pregunta();s.resp={};s.num++;demora=null;toast('Va otra: esta no cuenta');tick();pinta();emitir();return true}
  const otraVez=()=>{tirador(1);G.isla.resp={};ruido('turno');pinta();emitir()};
  /* lo que dicen el botón grande de la tele, el mando del móvil y «pasar». null = no es cosa nuestra */
  function seguir(){
@@ -308,7 +316,7 @@ const Isla=(()=>{
  function lado(){
   const s=G.isla,p=s.paso,b=seguir(),t=s.tir,x=quien(I.actual(s)||s.f[0].id);let c='';
   if(!['mapa','orden','cima'].includes(p)){const o=s.orden[s.i]||{dados:[]};c=`<div class="istu" style="--c:${x.c}">${redonda(I.actual(s),'gr')}<h3>${esc(x.n)}</h3>${p==='turno'?`<p>${t?t.n===x.n?'¡Te toca!':`Tira <b>${esc(t.n)}</b>`:'Tira la tele'}</p>`:''}<div class="isds">${tipos(s.otra?[6]:o.dados)}</div></div>`}
-  return `<h2>${p==='cima'?'¡Cima!':'Ronda '+s.r}</h2>${c}${puestos()}<div class="isbo">${b?`<button class="btn ${p==='mapa'||p==='orden'||p==='cima'?'big red':'ghost sm'}" data-t="sig">${esc(b)}</button>`:''}<button class="btn sm ghost" data-is="adm">Ajustar</button>${p==='mapa'?`<button class="btn sm ghost" data-t="gente">${Gentes()}</button>`:''}</div>`}
+  return `<h2>${p==='cima'?'¡Cima!':'Ronda '+s.r}</h2>${c}${puestos()}<div class="isbo">${b?`<button class="btn ${p==='mapa'||p==='orden'||p==='cima'?'big red':'ghost sm'}" data-t="sig">${esc(b)}</button>`:''}${cambiable()?'<button class="btn sm ghost" data-is="otra">Cambiar por otra</button>':''}<button class="btn sm ghost" data-is="adm">Ajustar</button>${p==='mapa'?`<button class="btn sm ghost" data-t="gente">${Gentes()}</button>`:''}</div>`}
  const cuenta=()=>fin?`<div class="isre"><i style="animation-duration:${SEG()/prisa}ms;animation-delay:-${Math.max(0,Math.round(SEG()/prisa-(fin-Date.now())))}ms"></i></div>`:'';
  function cartel(){
   const s=G.isla,p=s.paso,c=s.c||{};
@@ -344,7 +352,7 @@ const Isla=(()=>{
  if(typeof document!=='undefined')document.addEventListener('click',e=>{
   if(aqui()&&!eligiendo&&e.target.closest('.ismar')&&['rueda','anda','cae','casilla'].includes(G.isla.paso)){avanza();return}/* tocar el mapa salta la animación */
   const b=e.target.closest('[data-is]');if(!b||!aqui()||eligiendo)return;A();const k=b.dataset.is,s=G.isla,x=$('isadm');
-  if(k==='adm'){adm(1);return}
+  if(k==='otra'){cambia();return}if(k==='adm'){adm(1);return}
   if(k==='cierra')x.close();
   if(k==='repite'&&I.puedeRepetir(s)){I.repite(s);x.close();otraVez()}
   if(k==='pasa'){x.close();pasaTurno()}
@@ -355,7 +363,7 @@ const Isla=(()=>{
  function paraMovil(){
   const s=G.isla;if(!['isla','podio'].includes(G.fase))return{num:0};const c=s.c||{},p=s.paso,[a,b]=p==='casilla'?letrero():['',''];
   const app=p==='apuesta',l2=[I.actual(s),c.con];
-  return{num:s.num,paso:p,n:s.n,r:s.r,a:['mapa','orden','cima'].includes(p)?'':I.actual(s),t:s.tir?{id:s.tir.id,n:s.tir.n}:null,fs:clasifica().map(x=>({id:x.id,n:x.n,c:x.c,s:x.s,p:I.puesto(s,x.id)})),de:Object.fromEntries(lista().map(x=>[x.id,fichaDe(x)])),
+  return{num:s.num,paso:p,camb:cambiable()?1:0,n:s.n,r:s.r,a:['mapa','orden','cima'].includes(p)?'':I.actual(s),t:s.tir?{id:s.tir.id,n:s.tir.n}:null,fs:clasifica().map(x=>({id:x.id,n:x.n,c:x.c,s:x.s,p:I.puesto(s,x.id)})),de:Object.fromEntries(lista().map(x=>[x.id,fichaDe(x)])),
    dados:p==='orden'?s.orden.map(o=>[o.id,o.dados]):p==='turno'?s.otra?[6]:(s.orden[s.i]||{}).dados:p==='rueda'?s.sale:0,tx:[a,b],rep:I.puedeRepetir(s)?1:0,
    ...(p==='reto'||p==='duelo'?{q:s.preg.q,v:p==='reto'?s.preg.v:0}:{}),...(p==='duelo'?{duo:Object.fromEntries(Object.keys(s.duo).map(i=>[i,(s.duo[i]||{}).id||''])),ok:Object.keys(s.resp)}:{}),...(p==='duelofin'||p==='premio'?{g:c.gana}:{}),...(app?{duo:Object.fromEntries(Object.keys(s.apu).map(i=>[i,(s.apu[i]||{}).id||''])),par:l2.map(i=>[quien(i).n,quien(i).c]),ok:Object.keys(s.resp)}:{}),...(p==='premio'?{pr:(s.pre||{}).id,rv:quien(I.rival(s)).n}:{}),...(p==='contrafin'?{g:c.ella?I.actual(s):'',cz:c.caza}:{}),...(p==='retofin'?{g:c.ok}:{})}}
  const cifra={q:'',v:''};let mando1=null,vib=0;/* lo enviado se repite hasta que la tele pasa de paso */
@@ -395,5 +403,5 @@ const Isla=(()=>{
  const enSala=()=>opciones('isla',[[0,'Ruleta'],[1,'La isla']],G.cfg.isla?1:0);
  const resumen1=()=>`${NOMBRE}: ${I.TAMANO[G.cfg.dur]} casillas, unos ${{corta:25,normal:45,larga:70}[G.cfg.dur]} min`;
  const rotulo=()=>G.isla.mini?G.isla.paso==='contra'?'Uno contra todos':'Duelo en la isla':`Ronda ${G.isla.r} en la isla`;
- return{on,va,vuelve,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien}
+ return{on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien}
 })();
