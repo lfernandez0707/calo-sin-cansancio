@@ -99,7 +99,7 @@ const CASOS={
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, todos los juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['trola','bicho']}},
- equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta']}},
+ equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','trola','reto','quien','busca','subasta','crono']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  dibujo:{t:'El retrato robot: recargar un móvil a medio dibujo, no pulsar Enviar y recargar la tele al votar',n:4,op:{antes:"G.cfg.juegos=['dibujo'];emitir()",juegos:['dibujo']},async eventos(s){
   const [r,z,h]=s.robots.filter(x=>x.M.id!==s.G.orden[0]);/* el mando tiene que seguir jugando */r.quieto=z.quieto=true;await enFase(s,'jugar');
@@ -308,6 +308,28 @@ const CASOS={
   const t=Date.now();let mal=0;while(Date.now()-t<15000){if(!await hasta(alDia,6000))mal++;await pausa(500)}comprueba(!mal,'y no se descuelga ninguno en 15 s');
   red.servidor(1,true);apunta('vuelve el servidor 2')}},
  'caido-real':{t:'Un servidor real y otro caído',red:{red:'real',caidos:[0]},n:3,op:{juegos:['cerca','reto']}},
+ crono:{t:'El cronómetro ciego: mide el móvil, salir a medias, recargar la tele y el móvil, y nada da pistas',n:4,op:{antes:"G.cfg.juegos=['crono'];emitir()",juegos:['crono']},async eventos(s){
+  const G=()=>s.G,dedo=(r,q)=>{const b=r.q(q);if(!b)return false;b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));return true};
+  s.robots.forEach(r=>r.quieto=true);lee(s.tele,'seguir()');await enFase(s,'ruleta');lee(s.tele,'seguir()');await enFase(s,'cartel');lee(s.tele,'seguir()');await enFase(s,'jugar');const [a,b,c,d]=s.robots;
+  await hasta(()=>s.robots.every(r=>r.q('[data-crono=ya]')),6000,'los cuatro ven Empezar');
+  comprueba(!s.tele.contentDocument.querySelector('#tnum')&&!lee(s.tele,'MUS.cur')&&s.robots.every(r=>!r.q('.mt')),'ni reloj ni música: nada marca el tiempo');
+  /* a: la red se retrasa y no influye. b: sale de la aplicación y repite. c: recarga y repite. d: sale dos veces */
+  const t=performance.now();dedo(a,'[data-crono=ya]');dedo(b,'[data-crono=ya]');dedo(c,'[data-crono=ya]');dedo(d,'[data-crono=ya]');await pausa(400);dedo(a,'[data-crono=para]');comprueba(!!a.q('[data-crono=para]'),'un doble toque no para el reloj');
+  await pausa(1500);const num=a.q('#crnn').textContent;comprueba(/^[12],\d\d$/.test(num),'antes de 3 s se ven los números ('+num+')');
+  const sale=r=>lee(r.marco,"Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))");
+  sale(b);sale(d);comprueba(!!b.q('[data-crono=ya]')&&/cort/.test(b.q('.crnm').textContent),'al salir a medias se puede repetir');
+  c.marco.contentWindow.__vieja=1;c.marco.contentWindow.location.reload();await hasta(()=>!c.marco.contentWindow.__vieja&&c.q('[data-crono=ya]'),15000);comprueba(/cort/.test(c.q('.crnm').textContent),'al recargar a medias también');
+  dedo(d,'[data-crono=ya]');await pausa(900);sale(d);comprueba(await hasta(()=>G().resp[d.M.id],5000)&&G().resp[d.M.id].x===1&&!d.q('[data-crono]'),'a la segunda ya no hay más intentos');
+  comprueba(a.q('#crnn').textContent==='?,??','a partir de 3 s no se ven');
+  /* la tele se recarga con intentos en marcha */
+  await s.recargaTele();const viejo=lee(a.marco,'redM.decir');lee(a.marco,'window.__d=redM.decir;redM.decir=o=>setTimeout(()=>window.__d(o),1500);0');
+  await pausa(Math.max(0,9300-(performance.now()-t)));dedo(a,'[data-crono=para]');const real=performance.now()-t;
+  const vis=a.marco.contentDocument.querySelector('#mvcuerpo').textContent;comprueba(!/\d,\d/.test(vis),'el móvil no dice la marca hasta el final');
+  comprueba(await hasta(()=>G().resp[a.M.id],9000)&&Math.abs(G().resp[a.M.id].ms-real)<60,`con 1,5 s de retraso en la red la marca es la del móvil (${(G().resp[a.M.id]||{}).ms} ms, ${Math.round(real)} medidos)`);lee(a.marco,'redM.decir=window.__d;0');
+  dedo(b,'[data-crono=ya]');dedo(c,'[data-crono=ya]');await pausa(8000);dedo(b,'[data-crono=para]');await pausa(3300);dedo(c,'[data-crono=para]');
+  await enFase(s,'suspense');comprueba(!JSON.stringify(a.E.d).includes('res'),'en el suspense las marcas no llegan a los móviles');
+  await enFase(s,'reveal');const p=G().d.pts,q=i=>p[i.M.id]||0;comprueba(q(a)>q(b)&&q(b)>0&&!q(c)&&!q(d),`cobra más quien más se acerca y nada quien se pasa o no tiene marca (${[a,b,c,d].map(q)})`);
+  s.robots.forEach(r=>r.quieto=false)}},
  cara:{t:'Cara a cara en la ruleta: el mando lleva el reloj y marca quién gana; recargar la tele y quien juega se va',n:6,op:{irregular:true,antes:"G.cfg.juegos=['c_suena','c_cinco'];emitir()",juegos:['c_suena','c_cinco']},async eventos(s){
   const G=()=>s.G,tele=q=>s.tele.contentDocument.querySelector(q),de=id=>s.robots.find(r=>r.M&&r.M.id===id);
   await enFase(s,'jugar');s.pausada=true;comprueba(await hasta(()=>s.robots.every(r=>/Mirad a la tele/.test((r.q('#mvcuerpo')||{}).textContent)),6000),'los móviles dicen «Mirad a la tele»');
