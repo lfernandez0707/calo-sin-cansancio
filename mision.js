@@ -150,7 +150,7 @@ function oir(m){
  if(m.ya)emite()}
 async function enlazar(){if(red||!est.codigo)return;
  try{red=await conectar(SALA(est.codigo),true,oir,()=>{refresca();emite()})}catch(e){toast('Este navegador no puede abrir la sala de móviles');return}
- if(!latiendo){latiendo=true;setInterval(()=>{yaEmite();refresca()},3000);setInterval(()=>red.renovar(agentes().some(presente)?20000:1e9),10000)}emite()}
+ if(!latiendo){latiendo=true;setInterval(()=>{yaEmite();refresca()},3000);let n=0;/* un servidor puede tener el enlace abierto y no entregar nada; rehacerlo a menudo cortaría los que tardan en entrar */setInterval(()=>{if(agentes().some(presente))red.renovar(20000);else if(++n%3===0)red.renovar(60000)},25000)}emite()}
 const enlaceSala=()=>(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?WEB:location.href.split(/[?#]/)[0])+'#'+est.codigo;
 
 const mandos=()=>`<p class="row mandos">${est.fase==='cena'?'<button class="btn red" id="recuento">Empezar el recuento</button>'+boton('nombres','Nombres'):''}${est.fase==='fin'?boton('lista','Ver todas las misiones')+boton('atras','Corregir la última'):''}${boton('nuevo','Empezar de nuevo',!agentes().length)}<a class="btn sm ghost" href="index.html">Al juego</a></p>`;
@@ -225,7 +225,7 @@ async function abreTele(roba){
 async function despierta(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 
 /* ================= MÓVIL ================= */
-let E=null,D='',C='',yo=null,ultT=0,nace=Date.now(),elige='',coge=null,viendo=false,pilla=false,renueva=0,ultH=0,oculta=0,uniendo=false;
+let E=null,D='',C='',yo=null,ultT=0,nace=Date.now(),elige='',coge=null,viendo=false,pilla=false,renueva=0,ultH=0,oculta=0,mirado=Date.now(),cada=12000,uniendo=false;
 const nom=p=>esc(E&&E.nom[p]||yo&&yo.nom[p]||''),mia=()=>MIS[yo.m[yo.cam?1:0]],guardaYo=()=>guarda('calo-mision-yo',yo),oyendo=()=>!!ultT&&Date.now()-ultT<9000;
 const olvida=()=>{yo=null;pilla=false;elige='';try{localStorage.removeItem('calo-mision-yo')}catch(e){}};
 function abreMovil(c){
@@ -236,9 +236,9 @@ function abreMovil(c){
 function pOtra(){$('app').innerHTML=`<section class="hoja mov"><h2>Ya tenías una misión</h2><p>Este móvil guarda la misión de <b>${nom(yo.p)}</b> de otra sala.</p><button class="btn red" data-trae="1">Traerla a esta tele</button><button class="btn ghost" data-trae="0">Empezar con una nueva</button></section>`}
 function sigueMovil(){pintaM();unir();
  setInterval(()=>{const t=Date.now();if(document.hidden){if(red&&oculta&&t-oculta>45000){red.fin();red=null}return}
-  if(!red)return void unir();const callada=yo&&!oyendo();/* en la cena la tele no está: se llama de vez en cuando y sin avisos */
-  if(t-ultH>(callada?9000:2400))hola();if(t-(ultT||nace)>9000&&t-renueva>(callada?45000:12000)){renueva=t;red.renovar(8000)}if(!viendo)pintaM()},2500);
- const vuelve=()=>{if(document.hidden){oculta=Date.now();return}oculta=0;if(red){red.renovar(6000);hola(1)}else unir();pintaM()};document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});addEventListener('online',vuelve)}
+  if(!red)return void unir();const callada=yo&&t-Math.max(ultT,mirado)>120000;/* en la cena la tele no está: a los dos minutos sin oírla se llama solo de vez en cuando */
+  if(t-ultH>(callada?9000:2400))hola();if(t-Math.max(ultT,mirado)>9000&&t-renueva>(callada?60000:cada)){renueva=t;cada=Math.min(30000,cada*1.5);red.renovar(8000)}else if(oyendo()){cada=12000;if(t-renueva>25000){renueva=t;red.renovar(20000)}}if(!viendo)pintaM()},2500);
+ const vuelve=()=>{if(document.hidden){oculta=Date.now();return}oculta=0;mirado=Date.now();if(red){red.renovar(6000);hola(1)}else unir();pintaM()};document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});addEventListener('online',vuelve)}
 async function unir(){if(red||uniendo)return;uniendo=true;try{red=await conectar(SALA(C),false,oirM,v=>{if(v)hola(1)})}catch(e){if(!yo)$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Abre el enlace en Chrome o Safari, con https.</p></section>'}uniendo=false}
 function hola(ya){if(!red)return;ultH=Date.now();red.decir(yo?{t:'hola',d:D,ya:ya?1:0,j:yo.j,p:yo.p,niv:yo.niv,m:yo.m,cam:yo.cam,est:yo.est,por:yo.por,s:yo.s,trae:yo.trae?1:undefined}:{t:'hola',d:D,ya:ya||!E?1:0,j:E?E.j:0,...(coge||{})})}
 /* cada cambio lleva un número mayor: la tele se queda con el último y se repite hasta que lo devuelve */
