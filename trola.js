@@ -48,14 +48,15 @@ const Trola=(()=>{
  const libre=p=>{const f=G.trp||[];return unMovil()?(p.m||[]).some(m=>!f.includes(m.i)):!f.includes(p.id)};
  function rondaT(){
   const r=G.hechos.length+'-'+G.ronda;if(G.ronda===1&&G.trr!==r)G.trq={};
-  if(G.trr!==r){G.trr=r;G.trp=[]}else if(G.tre!==undefined&&G.trq[G.tre])G.trq[G.tre]--;/* han quitado a quien contaba: sigue la misma ronda */
+  if(G.trr!==r){G.trr=r;G.trp=[];toca(1);return}
+  if(G.tre!==undefined&&G.trq[G.tre])G.trq[G.tre]--;/* han quitado a quien contaba: sigue la misma ronda */
   toca()}
- function toca(){
+ function toca(nueva){
   const antes=G.d.prota,js=(dentro().length?dentro():lista()).filter(libre);G.k=azar(4);G.resp={};G.d={};G.hasta=0;G.turno=null;
   if(!js.length){G.d={paso:'fin',votos:{},sol:'Nadie quiere contar nada'};repartir({});return}
   let l=js;G.rep.cuenta=G.rep.cuenta||{};
   if(unMovil()&&js.some(p=>p.id===antes))l=js.filter(p=>p.id===antes);/* pasa una persona: cuenta otra de su equipo */
-  if(porEquipos()){const c=p=>G.trq[p.e]||0,m=Math.min(...js.map(c));l=js.filter(p=>c(p)===m)}
+  if(porEquipos()){const c=p=>G.trq[p.e]||0,m=Math.min(...js.map(c));mio=nueva?[]:js.filter(p=>p.e===G.tre);l=mio.length?mio:js.filter(p=>c(p)===m)}/* si pasa o se va, sigue su equipo */
   const id=turnoDe('cuenta',l);G.tre=G.j[id].e;if(porEquipos())G.trq[G.tre]=(G.trq[G.tre]||0)+1;
   if(unMovil()){music('ambiente');elegir([id],{prota:id});return}
   G.d={prota:id};plantea()}

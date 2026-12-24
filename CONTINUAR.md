@@ -19,6 +19,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 ## Archivos
 - `tele.js` la tele y las fases · `movil.js` el móvil · `red.js` la conexión (MQTT cifrado con el código de sala) · `reglas.js` los puntos · `comun.js` lo compartido · `inicio.js` la portada.
 - `dibujo.js` y `dibujo.css`: «El retrato robot» entero (lienzo, galería, votos y consignas); la tele y el móvil solo lo llaman en unas líneas. Los dibujos se quedan en la tele (`G.dib`) y nunca van en `G.d`, que se manda cada tres segundos.
+- `trola.js` y `trola.css`: «¿Verdad o trola?» entero (temas, arranques, turnos y pantallas). Sustituye a «¿Cuánto me conoces?» (`amigo`), que ya no está en `JUEGOS`; su código en `tele.js`, `movil.js` y `reglas.js` ha quedado sin uso y se puede quitar. El papel lo sortea y lo guarda el móvil de quien cuenta: la tele solo lo recibe con los votos cerrados. No lo pongas nunca en `G`, que va a todos los móviles.
 - `preguntas.js`, `datos.js`, `mundo.js`: preguntas y fotos.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
 - `corto.css` y `corto.js`: el estilo de dibujo animado de 1930. `corto.css` se carga el último y manda sobre los demás; los ajustes de aspecto van ahí.
@@ -33,7 +34,8 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
     node pruebas/ejecutar.mjs quince
     node pruebas/fotos.mjs quince ../fotos
 
-- Casos: doce, dibujo, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- `node pruebas/ejecutar.mjs turnos` comprueba en segundos los turnos y el sorteo de «¿Verdad o trola?».
+- Casos: doce, dibujo, trola, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
 - Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
 - `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
 
