@@ -1,0 +1,37 @@
+/* El precio justo: pantallas de la tele y del móvil. Se carga antes de corto.css */
+.prdib{font-family:'Segoe UI Emoji','Noto Color Emoji','Apple Color Emoji',sans-serif;font-weight:400;-webkit-text-stroke:0;text-shadow:none;line-height:1.15}
+/* tele */
+.card.pr{align-content:center;gap:.5em}.card.pr p{margin:0}
+.entele .pr .prtit{font:400 calc(var(--z)*1.7em)/1.1 var(--tit);color:var(--red)}
+.prcosas{display:flex;align-items:stretch;justify-content:center;gap:.8em;width:100%}
+.prcosa{position:relative;display:grid;justify-items:center;align-content:start;gap:.1em;flex:0 1 15em;min-width:0;text-align:center}
+.entele .prcosa .prdib{font-size:calc(var(--z)*min(8vw,14vh))}.entele .n1 .prcosa{flex-basis:auto}.entele .n1 .prdib{font-size:calc(var(--z)*min(13vw,23vh))}
+.prcosa b{font:400 calc(var(--z,1)*1.25em)/1.1 var(--tit);overflow-wrap:break-word;max-width:100%}.entele .n1 .prcosa b{font-size:calc(var(--z)*min(4.2vw,7.4vh))}
+.prcosa small{font-size:calc(var(--z,1)*1.05em);line-height:1.15;color:var(--mut)}.entele .n1 .prcosa small{font-size:calc(var(--z)*1.4em)}
+.entele .duelo .prcosa{flex-basis:19em}.entele .duelo .prcosa b{font-size:calc(var(--z)*1.7em)}.entele .duelo .prcosa .prdib{font-size:calc(var(--z)*min(10vw,18vh))}
+.pro{align-self:center;font:400 calc(var(--z,1)*2.2em)/1 var(--guion);color:var(--red)}
+.entele .pr .q2 b{color:var(--red)}.entele .prsitio{font-size:calc(max(.8,var(--z))*1.15em);line-height:1.2;color:var(--mut)}
+.pretq{font:400 calc(var(--z,1)*1.4em)/1.1 var(--tit);color:var(--ink);background:var(--yel);border:3px solid var(--ink);border-radius:10px;padding:.08em .5em;margin-top:.15em;white-space:nowrap}
+/* cómo ha ido: el precio sube y adelanta a la gente */
+.prres{display:grid;justify-items:center;gap:.25em;width:100%}.prres .q2 .prdib{font-size:1.5em;vertical-align:-.12em}
+.entele .centro .prres .ans{font-size:calc(var(--z)*min(7vw,11.5vh));line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.entele .mini .prcosa .prdib{font-size:calc(var(--z)*min(4vw,7vh))}.entele .mini .prcosa b{font-size:calc(var(--z)*1em)}.mini .prcosa small{display:none}.entele .mini .pretq{font-size:calc(var(--z)*1.05em)}
+.pr.mucha .fl em{display:none}.entele .mucha .mini .prcosa{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:.4em}.entele .mucha .mini .prcosa b{grid-row:2;grid-column:1/3}.entele .mucha .mini .prcosa .prdib{font-size:calc(var(--z)*min(3.4vw,6vh))}
+.pr .fl{transition:opacity .25s,filter .25s}.susp .pr .fl.atras{opacity:.45;filter:saturate(.35)}
+.susp .pr .fl.pasa span{text-decoration:line-through;text-decoration-thickness:.12em}.susp .pr .fl.pasa{filter:saturate(.35)}
+.susp .pr .fl.pasa::after{content:'¡Se pasa!';font:400 .85em var(--tit);color:var(--red);background:var(--cr);border:2px solid var(--ink);border-radius:8px;padding:0 .35em;white-space:nowrap}
+.susp .pr .fl.cerca{outline:5px solid var(--yel);opacity:1;filter:none}
+.prlado{display:grid;justify-items:center;align-content:start;gap:.5em;flex:1 1 0;min-width:0}
+.entele .duelo.fin .prlado .prcosa{width:100%}.duelo.fin .bien .pretq{background:var(--red);color:var(--cr);transform:scale(1.12)}.duelo .pretq{transition:transform .3s;font-size:calc(var(--z,1)*2em)}
+.prvs{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em}.prv{background:var(--c);color:var(--cr);border:3px solid var(--ink);border-radius:12px;padding:.05em .5em;font-weight:800;font-size:calc(max(.75,var(--z,1))*1em)}.prv u{text-decoration:none;color:var(--ink);background:var(--yel);border-radius:8px;padding:0 .3em}
+/* móvil */
+.enmovil .prsm{margin:.1em 0 .3em;font-size:.9em;color:var(--mut)}
+.enmovil .prl{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.3em}.enmovil .prl li{display:flex;align-items:center;gap:.6em;text-align:left}.enmovil .prl .prdib{font-size:2em;flex:none}.enmovil .prl.n1 .prdib{font-size:3em}
+.enmovil .prl b{display:block;font-size:1.1em;line-height:1.15}.enmovil .prl small{display:block;color:var(--mut);line-height:1.2}
+.enmovil .prl:not(.n1){grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em .5em}.enmovil .prl:not(.n1) li{gap:.35em}.enmovil .prl:not(.n1) .prdib{font-size:1.55em}.enmovil .prl:not(.n1) b{font-size:.98em}.enmovil .prl:not(.n1) small{font-size:.82em}
+.prx{display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);gap:.3em;align-items:start}.prx.una{grid-template-columns:minmax(0,1fr)}
+.prx label{display:grid;gap:.1em;justify-items:center;margin:0}.prx .tin{width:100%;text-align:center;font-size:1.9em;padding:.2em;margin:0}.prx>b{font:400 2.4em/1.3 var(--tit)}
+.prq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3em;margin:-.3em 0 0}.prq button{min-height:44px;padding:0;border:3px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:800 1.05em var(--txt)}
+.prds{display:grid;gap:.7em}.prds button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.7em;align-items:center;text-align:left;padding:.6em .8em;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);min-height:6.2em}
+.prds .prdib{grid-row:1/3;font-size:3em}.prds b{font:400 1.25em/1.1 var(--tit);align-self:end}.prds small{font-size:.95em;align-self:start;line-height:1.2}.prds button[aria-pressed=true]{background:var(--yel)}
+@media (prefers-reduced-motion:reduce){.pr .fl,.duelo .pretq{transition:none}}

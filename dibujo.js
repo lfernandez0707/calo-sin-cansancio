@@ -44,7 +44,7 @@ const Dibujo=(()=>{
 
  /* ================= TELE ================= */
  function plantea(js){
-  G.dib=[];G.rep.dib=G.rep.dib||{};const gente=unMovil()?js.flatMap(p=>(p.m||[]).map(m=>({id:m.i,n:m.n,f:m.f,c:p.c}))):js,id=turnoDe('dib',gente),p=gente.find(x=>x.id===id);
+  G.dib=[];G.rep.dib=G.rep.dib||{};const gente=personas(js),id=turnoDe('dib',gente),p=gente.find(x=>x.id===id);
   return{q:`Dibuja a ${p.n} ${idea()}`,mod:{f:p.f,c:p.c}}}
  const recibe=v=>lee(v)?v:null;
  /* se acaba de dibujar: se barajan y a votar. Al acabar de votar, cobra cada autor por sus votos */

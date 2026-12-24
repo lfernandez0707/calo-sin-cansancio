@@ -1,0 +1,18 @@
+/* El cronómetro ciego. Se carga antes de corto.css; todo empieza por crn */
+.crnd{display:block;overflow:visible;width:100%;height:100%}
+.crnx{display:grid;place-items:center}.dm .crnx{width:min(52vw,230px)}
+.card.crnc{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;text-align:center}.crnc .crnd{width:auto;height:calc(var(--z)*40vh);flex:none}.crnc p{margin:0}
+.entele .crnc .ans{font-size:calc(var(--z)*17vh);line-height:1.05;font-variant-numeric:tabular-nums}
+.crnf .densas .fl em{margin-left:.45em}
+/* mientras se cuenta, nada se mueve, ni en la tele ni en los móviles, tampoco en los que ya han parado: cualquier vaivén serviría de metrónomo.
+   Los ::before van sueltos: dentro de :is() el navegador no los admite */
+body.entele:has(.crnt),body.entele:has(.crnt)::before,body.entele:has(.crnt)::after,body.entele:has(.crnt) *,body.entele:has(.crnt) *::before,body.entele:has(.crnt) *::after,body.enmovil:has(.crnm,.crnz),body.enmovil:has(.crnm,.crnz)::before,body.enmovil:has(.crnm,.crnz)::after,body.enmovil:has(.crnm,.crnz) *,body.enmovil:has(.crnm,.crnz) *::before,body.enmovil:has(.crnm,.crnz) *::after{animation:none!important}body.entele:has(.crnt) #actor{display:none}
+/* suspense: de uno en uno */
+.crns .fl{animation:crnsale .3s steps(4,jump-none) both!important;animation-delay:calc(.5s + var(--i)*var(--cada))!important}.crns .crnq{animation-delay:0s!important}
+@keyframes crnsale{from{opacity:0;transform:translateY(40%) scale(.9)}to{opacity:1;transform:none}}
+/* móvil */
+.crnm{display:grid;justify-items:center;gap:8px;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.crnm h2{margin:0}.crnm h2 b{font-weight:400;color:var(--ink);white-space:nowrap}.crnm p{margin:0;min-height:2.6em}
+.crnn{font:400 min(19vw,84px)/1 var(--tit);color:var(--ink);font-variant-numeric:tabular-nums;min-height:1em}.crnn.ciego{opacity:.35}
+.crnb{width:min(74vw,40vh,320px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);background:radial-gradient(circle at 36% 28%,#ffffff55,#0000 42%),#1f6f78;box-shadow:0 10px 0 var(--ink);color:#fff6dc;font:400 min(9vw,40px)/1.1 var(--tit);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;touch-action:none;cursor:pointer;margin-bottom:10px}
+.crnb.va{background:radial-gradient(circle at 36% 28%,#ffffff55,#0000 42%),#c8281c}.crnb:active{transform:translateY(7px);box-shadow:0 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.crns .fl{animation:none!important}}
