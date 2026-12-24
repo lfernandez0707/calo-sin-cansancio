@@ -93,11 +93,12 @@ function oir(m){
   if(!p){const fu=G.fuera[m.id];if(fu&&fu.veto||G.orden.length>=16||!m.n)return;
    if(fu){delete G.fuera[m.id];fu.p.visto=Date.now();if(porEquipos())fu.p.e=equipoCorto();G.j[m.id]=fu.p;G.orden.push(m.id);nivelar(m.id);if(G.fase==='sala')pintar();else{fichas();toast(fu.p.n+' ha vuelto')}panel();emitir();return}
    let n=String(m.n).trim().slice(0,14)||'Sin nombre',b=n,i=2;while(lista().some(x=>x.n.toLowerCase()===n.toLowerCase()))n=b.slice(0,11)+' '+i++;
-   const usados=lista().map(x=>x.c),e=porEquipos()?equipoCorto():0,s=entrada(e);G.j[m.id]={id:m.id,n,c:COLORES.find(c=>!usados.includes(c))||COLORES[G.orden.length%COLORES.length],f:G.orden.length%4,s,e,visto:Date.now()};G.orden.push(m.id);nivelar(m.id);ding();
+   const usados=lista().map(x=>x.c),e=porEquipos()?equipoCorto():0,s=entrada(e);G.j[m.id]={id:m.id,n,c:COLORES.find(c=>!usados.includes(c))||COLORES[G.orden.length%COLORES.length],f:Retrato.vale(m.f)?m.f:G.orden.length%4,s,e,visto:Date.now()};G.orden.push(m.id);nivelar(m.id);ding();
    if(G.fase==='sala')pintar();else{fichas();toast(n+' se une a la partida'+(s?' con '+(s===1?'1 turrón':s+' turrones'):''))}panel();emitir();
   }else{const off=!vivo(p);p.visto=Date.now();if(off||m.ya)emitir();if(off)fichas()}
   return}
  if(!p)return;p.visto=Date.now();
+ if(m.t==='cara'&&Retrato.vale(m.f)&&p.f!==m.f){p.f=m.f;if(G.fase==='sala')pintar();else fichas();emitir();return}
  if(m.t==='adios'&&G.fase==='sala'){delete G.j[m.id];G.orden=G.orden.filter(x=>x!==m.id);pintar();emitir();return}
  if(m.t==='r'&&m.k===G.k&&(G.fase==='jugar'||G.fase==='votar'))responder(p,m.v);
  if(m.t==='otra'&&m.id===capitan()&&m.k===G.k)otra();

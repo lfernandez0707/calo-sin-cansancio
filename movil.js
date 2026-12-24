@@ -16,7 +16,7 @@ async function abrirMovil(codigo){
  addEventListener('online',vuelve);addEventListener('offline',marca);
 }
 let wl=null;async function despierta(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-const hola=ya=>redM&&redM.decir({t:'hola',id:M.id,n:M.n,ya:ya||!E?1:0});
+const hola=ya=>redM&&redM.decir({t:'hola',id:M.id,n:M.n,f:memo('cara')||undefined,ya:ya||!E?1:0});
 /* lo escrito y lo enviado se guardan en el móvil: sobreviven a una recarga */
 const mvGuarda=()=>{if(M&&E)memo('est-'+M.codigo,JSON.stringify({k:E.k,f:E.fase,bor,env,pend}))};
 function mvOlvida(codigo){try{Object.keys(localStorage).filter(k=>k.startsWith('calo-est-')&&k!=='calo-est-'+codigo).forEach(k=>localStorage.removeItem(k))}catch(e){}}
@@ -115,9 +115,9 @@ function mvPon(id,html,clave){
 function pintarM(){
  if(!M.dentro){if(mvMarco('puerta',`<section class="hoja mov puerta"><h1>${cut('El cuñado sabelotodo')}</h1><div class="salac"><span>Sala</span><div class="codigo" role="text" aria-label="${esc([...M.codigo].join(' '))}">${[...M.codigo].map(c=>`<b>${esc(c)}</b>`).join('')}</div></div><p class="estado" id="mvsala" role="status"></p><form id="pnom" novalidate><label for="nom">¿Cómo te llamas?</label><input id="nom" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nomerr" value="${esc(M.n)}"><div class="fallo" id="nomerr" role="alert"></div><button class="btn big red">Entrar en la partida</button></form><button class="btn ghost" data-m="sal">Usar otro código</button></section>`))$('pnom').onsubmit=e=>{e.preventDefault();ACM.entra()};mvPuerta();return}
  const p=yo();if(!p){mvMarco('espera'+!!M.llena,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
- const f=E.fase,g=E.juego,d=E.d;let h='',clave='';
+ const f=E.fase,g=E.juego,d=E.d;let h='',clave='';if(f!=='sala')Taller.cierra();
  mvMarco('juego','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div><div id="mvmando"></div></section>');
- if(f==='sala')h=espera('¡Estás dentro!','Busca tu retrato en la tele.')+(E.cap===M.id&&!E.sig?'<p class="note">Llevas el mando. En cuanto entre alguien más, podrás empezar.</p>':'')+'<button class="btn ghost" data-m="sal">Salir de la sala</button>';
+ if(f==='sala')h=espera('¡Estás dentro!','Busca tu retrato en la tele.')+(E.cap===M.id&&!E.sig?'<p class="note">Llevas el mando. En cuanto entre alguien más, podrás empezar.</p>':'')+`<div class="mia">${caraSVG(p.f,p.c)}</div><button class="btn ${typeof p.f==='string'?'':'red'}" data-m="cara">${typeof p.f==='string'?'Cambiar mi caricatura':'Elegir mi caricatura'}</button>`+'<button class="btn ghost" data-m="sal">Salir de la sala</button>';
  if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.');
  if(f==='gira')h=espera('Girando…','¿Qué tocará?');
  if(f==='cartel')h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.');
@@ -168,6 +168,7 @@ const ACM={
   if(mvRepe(n)){$('nom').focus();return}M.nuevo=true;mvEntra()},
  recupera(b){const x=E.js.find(p=>p.id===b.dataset.id);if(!x||x.on)return;M.id=x.id;M.n=x.n;mvEntra()},
  sal(){const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
+ cara(){const p=E.js.find(x=>x.id===M.id);if(p)Taller.abre(typeof p.f==='string'?p.f:memo('cara'),p.c,c=>{memo('cara',c);mvDice({t:'cara',id:M.id,f:c})})},
  sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
  otra(b){if(!mvDice({t:'otra',id:M.id,k:E.k}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500)},
  corrige(){edita=true;if(E.juego==='time'&&env&&!bor.p){bor.p={lat:env.v.lat,lon:env.v.lon};bor.y=env.v.y}pintarM();const i=document.querySelector('#cif,#txt,#r0');if(i)i.focus()},

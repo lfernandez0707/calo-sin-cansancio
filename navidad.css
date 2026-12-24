@@ -10,3 +10,18 @@ body::after{content:'';position:fixed;inset:-300px 0 0;z-index:-1;pointer-events
 .fi.off{opacity:1;color:#75684f;border-color:#75684f;filter:grayscale(.8)}
 .fi.off b,.fi.off span{opacity:.8}
 .podium h2{text-wrap:balance}
+
+/* taller de caricaturas */
+.mia .cara{display:block;height:9.5em;margin:0 auto}
+#taller{width:min(100vw,34rem);height:100dvh;max-width:none;max-height:none;margin:auto;padding:.6em .8em calc(.8em + env(safe-area-inset-bottom));box-sizing:border-box;border:0;background:#e6d8b2;color:var(--ink);font:inherit}
+#taller[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.5em}
+#taller::backdrop{background:#221c15cc}
+.tlv .cara{display:block;height:min(26dvh,13em);margin:auto}
+.tlt{display:flex;gap:.4em;overflow-x:auto;padding:.2em .1em .5em}
+.tlt button{flex:none;min-height:44px;padding:.3em .8em;border:2px solid var(--ink);background:#f3ead2;color:inherit;font:inherit;cursor:pointer}
+.tlt button[aria-pressed=true]{background:var(--ink);color:#f3ead2}
+.tlo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:.5em;overflow-y:auto;padding:.2em}
+.tlo button{display:grid;justify-items:center;padding:.3em;border:2px solid #221c1555;background:#f3ead2;color:inherit;font:inherit;font-size:.85em;line-height:1.15;cursor:pointer}
+.tlo button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.tlo .cara{width:100%;height:5.5em}
+.tlb{display:grid;grid-template-columns:auto 1fr;gap:.6em}
