@@ -22,6 +22,8 @@ class Robot{
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
   const otra=ms=>{this.t0=ahora;this.espera=ms;this.intentos++};
+  if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
+   if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok)return;const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
@@ -50,16 +52,16 @@ class Robot{
   color();traza([[.42,.42]]);traza([[.58,.42]]);traza(Array.from({length:20},(_,i)=>[.38+i*.0125,.6+.07*Math.sin(i/19*3.14)]));
   color();for(let k=0;k<3;k++)traza(Array.from({length:12},()=>[.2+R()*.6,R()*.25]));return true}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
+  if(g==='trola')return uno(['verdad','trola']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
-  if(g==='cerca')return Math.floor(Math.random()*300);if(g==='amigo')return uno(['Pizza','pizzas','El mar']);return['Pera','uvas','Plátano '+this.nombre,'melón']}
+  if(g==='cerca')return Math.floor(Math.random()*300);return['Pera','uvas','Plátano '+this.nombre,'melón']}
  contesta(E,M){
   const v=this.valor(E,M),g=E.juego;((this.dicho=this.dicho||{})[E.k]=this.dicho[E.k]||[]).push(v);
   if(E.fase==='votar'||g==='quien')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='cerca')return this.pon('#cif',v)&&envia();
-  if(g==='amigo')return this.pon('#txt',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
   if(g==='dibujo')return this.dibuja()&&envia();
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
