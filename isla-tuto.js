@@ -9,7 +9,7 @@ const Tuto=(()=>{
   titulo:[1,9,()=>'¡Llegad al <b>árbol</b> antes que nadie!','mar'],
   juego:[2,7,()=>'Cada ronda, un <b>minijuego</b>. ¡Jugáis todos!','rojo'],
   podio:[5,7,()=>'Quien gana tira antes ¡y con <b>más dados</b>!','oro'],
-  dado:[3,7.5,()=>'Toca el <b>dado</b> en tu móvil… ¡y a saltar!','verde'],
+  dado:[3,8,()=>'Toca el <b>dado</b> en tu móvil… ¡y a saltar!','verde'],
   casillas:[6,10,()=>'Donde caes, <b>¡pasa algo!</b>','oro'],
   especiales:[4,10,()=>'Y estas son las <b>especiales</b>.','rojo'],
   barco:[1,6.5,()=>'De isla en isla se va <b>en barco</b>.','mar'],
@@ -25,7 +25,7 @@ const Tuto=(()=>{
   titulo:x=>`<div class="tui n${x.islas.length}">${x.islas.map((k,i)=>`<div style="--d:${3+i*.5}s">${pic('isla-'+k+'-lejos')}</div>`).join('')}</div><div class="tuf">${caras(x,x.caras.length).map((c,i)=>`<div style="--i:${i}">${c}</div>`).join('')}</div>`,
   juego:x=>{const l=x.juegos,N=14,e=l[N%l.length];return`<div class="tutir"><div style="--n:${N}">${veces(N+2,i=>`<div class="${i===N?'ele':''}">${x.dibujo(i===N?e:l[i%l.length])}</div>`)}</div></div><div class="tuf bajo">${caras(x,x.caras.length).map((c,i)=>`<div style="--i:${i}">${c}</div>`).join('')}</div>`},
   podio:x=>`<div class="tup">${[1,0,2,3].filter(i=>i<x.caras.length).map(i=>`<div class="p${i+1}" style="--d:${.7+[.0,.9,1.8,2.7][i]}s"><div class="di">${x.dados(i)}</div>${x.caras[i]}<b>${i+1}º</b></div>`).join('')}</div>`,
-  dado:x=>`<div class="tum"><div>${x.dado(5)}<b>¡Tirar!</b></div></div><div class="tud">${x.dado(5)}</div><div class="tuc">${losa(6,i=>i||'')}<div class="tfi"><div>${x.caras[0]}</div></div></div>`,
+  dado:x=>`<div class="tum"><div>${x.dado(5)}<b>¡Tirar!</b></div></div><div class="tud">${IslaFx.cubo(5,6,'',0,1650)}</div><div class="tuc">${losa(6,i=>i||'')}<div class="tfi"><div>${x.caras[0]}</div></div></div>`,
   casillas:x=>vin('avanza',0,losa(4)+`<div class="tfi">${x.caras[0]}</div>${veces(3,i=>`<s style="--i:${i}"></s>`)}`,x)+vin('retrocede',1,losa(4)+`<div class="tfi">${x.caras[1%x.caras.length]}</div>`,x)
    +vin('otra',2,`<div class="d1">${x.dado(3)}</div><div class="d2">${x.dado(6)}</div>`,x)+vin('cambio',3,losa(4)+`<div class="tfi">${x.caras[0]}</div><div class="tfj">${x.caras[1%x.caras.length]}</div>`,x),
   especiales:x=>vin('duelo',0,`<div class="tfi">${x.caras[0]}</div><div class="tfj">${x.caras[1%x.caras.length]}</div><em>¡contra!</em><i class="ap">¿Quién gana? Acertar da ${x.apuesta}</i>`,x)
@@ -38,7 +38,7 @@ const Tuto=(()=>{
   titulo:t=>{[392,494,587,784,587,784].forEach((f,i)=>t(.25+i*.17,()=>tone(f,.2,'triangle',.2)));t(3,()=>ding())},
   juego:t=>{for(let i=1;i<14;i++)t(.8+2.4*(i/14)**1.8,()=>hit(0,.22,.04,1500));t(3.4,fanfare)},
   podio:t=>[2,1,0,3].forEach((_,i)=>t(1.1+i*.9,()=>{hit(0,.6,.12,500);tone(330+i*110,.2,'triangle',.18)})),
-  dado:t=>{t(1.3,()=>tone(660,.1,'square',.08));t(1.6,()=>IslaFx.suenaDado());for(let i=0;i<5;i++)t(3.15+i*.5,()=>tone(392+i*66,.12,'triangle',.2))},
+  dado:t=>{t(1.3,()=>tone(660,.1,'square',.08));t(1.65,()=>IslaFx.suenaDado());for(let i=0;i<5;i++)t(3.75+i*.5,()=>tone(392+i*66,.12,'triangle',.2))},
   casillas:t=>{t(1.9,ding);t(3.8,()=>{tone(330,.2,'triangle',.2);tone(247,.35,'triangle',.2,.15)});t(5.7,ding);t(7.6,()=>{tone(523,.15,'triangle',.18);tone(784,.15,'triangle',.18,.12)})},
   especiales:t=>{t(1.7,()=>hit(0,.8,.25,900));t(3.8,ding);t(5.7,()=>[659,784,988,1319].forEach((f,i)=>tone(f,.16,'triangle',.16,i*.09)));t(7.4,()=>tone(294,.3,'triangle',.2))},
   barco:t=>{t(.4,()=>hit(0,.3,.9,500));[523,659,784].forEach((f,i)=>t(1+i*.16,()=>tone(f,.35,'triangle',.16)))},
