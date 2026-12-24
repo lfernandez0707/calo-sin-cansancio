@@ -1,0 +1,30 @@
+/* El retrato robot: lienzo del móvil y galería de la tele. Se carga antes de corto.css */
+.dbs{display:block;width:100%;height:100%}
+/* móvil */
+.dbl{width:min(100%,58vh);width:min(100%,58dvh);aspect-ratio:1;margin:0 auto;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:#fffaf0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.dbl .dbs{pointer-events:none}
+.mov .dbp h2{font-size:23px;line-height:1.12}
+.dbh{display:grid;gap:8px}.dbh~.manda{position:static}.dbh~.fallo{margin:0;text-align:center}
+.dbc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.dbo{display:grid;grid-template-columns:repeat(3,44px) minmax(0,1.2fr) minmax(0,1fr);gap:6px}.dbh .dbo button:nth-child(n+4){font:800 16px/1 var(--txt)}
+.dbh .dbc button,.dbh .dbo button{min-height:44px;padding:0;border:3px solid var(--ink);border-radius:12px;background:var(--cr);color:var(--ink);font:400 16px var(--tit)}.dbh button:disabled{opacity:.45}
+.dbh .dbc button{background:var(--c);font:800 11px/1 var(--txt);letter-spacing:-.02em}
+.dbo i{display:block;width:var(--g);height:var(--g);margin:auto;border-radius:50%;background:var(--ink)}
+.dbh [aria-pressed=true]{outline:4px solid var(--yel);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--cr)}.dbh .dbo [aria-pressed=true]{background:var(--yel)}
+.dbv{width:min(70vw,260px);aspect-ratio:1;border:4px solid var(--ink);border-radius:14px;overflow:hidden}
+.dbn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dbn button{min-height:76px;padding:4px 0;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink)}.dbn b{display:block;font:400 34px/1 var(--tit)}.dbn small{font-size:14px}.dbn button:disabled{opacity:.5;border-style:dashed}.dbn [aria-pressed=true]{background:var(--yel)}
+@media (orientation:landscape) and (max-height:500px){.enmovil #mvcuerpo:has(.dbl){grid-template-columns:auto minmax(0,1fr);align-items:start}.enmovil .dbl{width:76vh;grid-area:1/1/6/2}.enmovil #mvcuerpo:has(.dbl)>:not(.dbl){grid-column:2}.dbn{grid-template-columns:repeat(8,minmax(0,1fr))}}
+/* tele */
+.dbq .mod .cara{height:calc(var(--z)*22vh)}
+.dbt{display:grid;justify-items:center;gap:.35em;width:100%}.dbt p{margin:0;text-align:center}.entele .centro .dbt .q2{font-size:1.25em;line-height:1.1}
+.lema{font:400 1.5em/1.1 var(--tit);color:var(--red)}
+.dbg{display:grid;grid-template-columns:repeat(var(--co),auto);justify-content:center;gap:.45em .6em}
+.dbg figure{position:relative;margin:0;width:min(var(--an),calc(var(--z)*var(--al)));animation:entra .5s calc(var(--i)*60ms) steps(6) backwards}
+.dbg .dbs{aspect-ratio:1;height:auto;border:4px solid var(--ink);border-radius:12px}
+.dbg .nu{position:absolute;left:-.25em;top:-.2em;min-width:1.5em;padding:0 .2em;text-align:center;font:400 1.35em/1.4 var(--tit);background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:999px}
+.dbr{display:flex;justify-content:center;align-items:center;gap:1.6em}
+.dbg figcaption{display:grid;justify-items:center;line-height:1.1;margin-top:.15em;font-size:.95em}.dbg figcaption b{max-width:100%;font:400 1.1em/1.1 var(--tit);color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbg figcaption i{font:400 1em var(--tit);color:var(--red)}
+.dbg figcaption span{white-space:nowrap}.mini figcaption{font-size:.74em}.mini .nu{font-size:1em}
+.dbg.uno figcaption{font-size:1.35em}.dbg .gana .dbs{border-color:var(--red);box-shadow:0 0 0 5px var(--yel)}
+@media (prefers-reduced-motion:reduce){.dbg figure{animation:none}}

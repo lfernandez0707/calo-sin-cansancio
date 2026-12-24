@@ -41,7 +41,16 @@ class Robot{
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
   return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+ /* garabatos con el dedo: un óvalo, dos ojos y un par de rayas */
+ dibuja(sin){
+  const s=this.q('#dbl');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView,R=Math.random;
+  const traza=l=>{const ev=(t,[x,y])=>s.dispatchEvent(new w.PointerEvent(t,{bubbles:true,cancelable:true,pointerId:5,clientX:r.left+r.width*x,clientY:r.top+r.height*y}));ev('pointerdown',l[0]);l.slice(1).forEach(p=>ev('pointermove',p));if(!sin)ev('pointerup',l[l.length-1])};
+  const a=.2+R()*.12,b=.24+R()*.12,color=()=>this.toca(`[data-m=dbc][data-i="${Math.floor(R()*7)}"]`);
+  color();traza(Array.from({length:60},(_,i)=>[.5+a*Math.cos(i/59*6.3),.5+b*Math.sin(i/59*6.3)]));if(sin)return true;
+  color();traza([[.42,.42]]);traza([[.58,.42]]);traza(Array.from({length:20},(_,i)=>[.38+i*.0125,.6+.07*Math.sin(i/19*3.14)]));
+  color();for(let k=0;k<3;k++)traza(Array.from({length:12},()=>[.2+R()*.6,R()*.25]));return true}
  valor(E,M){const g=E.juego,otros=E.js.filter(p=>p.id!==M.id);
+  if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
   if(g==='cerca')return Math.floor(Math.random()*300);if(g==='amigo')return uno(['Pizza','pizzas','El mar']);return['Pera','uvas','Plátano '+this.nombre,'melón']}
@@ -52,6 +61,7 @@ class Robot{
   if(g==='cerca')return this.pon('#cif',v)&&envia();
   if(g==='amigo')return this.pon('#txt',v)&&envia();
   if(g==='reto'){v.forEach((x,i)=>this.pon('#r'+i,x));return envia()}
+  if(g==='dibujo')return this.dibuja()&&envia();
   if(g==='time'){const s=this.q('#mvmapa .mvm');if(!s)return false;s.scrollIntoView({block:'center'});const r=s.getBoundingClientRect(),w=s.ownerDocument.defaultView;
    const o={bubbles:true,pointerId:7,clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.3+Math.random()*.4)};
    s.dispatchEvent(new w.PointerEvent('pointerdown',o));s.dispatchEvent(new w.PointerEvent('pointerup',o));

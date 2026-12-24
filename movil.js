@@ -142,6 +142,7 @@ function pintarM(){
   else if((env||p.ok)&&!edita){h=mvEnviada();clave='enviada'+!!pend+JSON.stringify(env&&env.v)}
   else{h=mvFormulario();clave='form'+edita+(f==='votar'||g==='quien'?mvVotables(true).map(x=>x.id):'')}
   clave+=E.k+f}
+ if(g==='dibujo'&&(f==='jugar'||f==='votar'))[h,clave]=Dibujo.movil(p);
  if(f==='juicio'){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" ${o.id===M.id?'disabled':''}><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
@@ -153,6 +154,7 @@ function pintarM(){
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
+ Dibujo.monta();
  mvPon('mvmando',arma?'':mando());mvMira();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }
