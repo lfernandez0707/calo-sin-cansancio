@@ -559,7 +559,7 @@ cerca:TEMAS(`
 2|¿En qué año salió «All I Want for Christmas Is You», de Mariah Carey?|1994
 2|¿En qué año se estrenó «El Grinch», la de Jim Carrey?|2000
 2|¿Cuántos regalos suman los del villancico inglés: uno el primer día, uno y dos el segundo, y así doce días?|364|Casi uno por cada día del año
-3|¿Cuántos metros medía el muñeco de nieve más alto, uno que hicieron en Estados Unidos?|37|Aproximado. Era una señora y se llamaba Olympia
+3|¿Cuántos metros medía Olympia, una muñeca de nieve gigante que hicieron en Estados Unidos?|37|Aproximado. Como un edificio de doce pisos
 3|¿En qué año tocaron unos astronautas «Jingle Bells» en el espacio?|1965|Con una armónica y cascabeles colados en la nave
 3|¿En qué año pararon la guerra unos soldados para celebrar juntos la Navidad?|1914|En las trincheras de la Primera Guerra Mundial
 3|¿En qué año se cantó por primera vez «Noche de paz», en Austria?|1818
