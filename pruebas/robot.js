@@ -22,6 +22,12 @@ class Robot{
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
   const otra=ms=>{this.t0=ahora;this.espera=ms;this.intentos++};
+  /* El impostor: mirar lo suyo, dar la pista cuando toca y, si le pillan, escribir la palabra */
+  if(E.fase==='jugar'&&E.juego==='bicho'&&!yo.ok){
+   if(E.d.sub==='mira'){this.toca('[data-m=imok]')||this.toca('[data-m=ver]');return otra(500)}
+   if(E.d.sub==='pistas'){if(this.q('[data-m=imya]'))this.toca('[data-m=imya]');return otra(350)}
+   if(E.d.sub==='ultima'){if(this.pon('#txt',this.adivina||'nada'))this.toca('[data-m=impostor]');return otra(2000)}}
+  if(E.fase==='jugar'&&E.juego==='bicho'&&E.d.sub!=='debate')return;
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
@@ -67,6 +73,7 @@ class Robot{
   if(g==='busca')return 1;
   if(g==='maletin')return M.id===E.d.mira?{t:'0a1b2c3d',m:1}:M.id===E.d.decide?{o:uno(['mio','cambio']),ya:1}:uno(['mira','decide']);
   if(g==='dibujo')return E.fase==='votar'?uno(E.d.lam.filter(s=>s!==lee(this.marco,'Dibujo.clave(M.id,E.k)'))):'01AAAAEEEE';
+  if(E.fase==='votar'&&this.vota)return this.vota();
   if(E.fase==='votar')return uno(otros).id;if(g==='quien')return E.uno?uno(E.js.flatMap(p=>p.m)).i:uno(E.js).id;
   if(g==='time')return{lat:Math.random()*100-40,lon:Math.random()*300-150,y:1940+Math.floor(Math.random()*70)};
   if(g==='cerca')return Math.floor(Math.random()*300);return['Pera','uvas','Plátano '+this.nombre,'melón']}

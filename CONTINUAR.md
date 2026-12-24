@@ -21,6 +21,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `pasar.js`: el botón de pasar de la tele (siguiente, saltar ronda, saltar juego) y el mando que se designa en «Jugadores». Vale para cualquier juego que use las fases de siempre y `cerrar()`.
 - `dibujo.js` y `dibujo.css`: «El retrato robot» entero (lienzo, galería, votos y consignas); la tele y el móvil solo lo llaman en unas líneas. Los dibujos se quedan en la tele (`G.dib`) y nunca van en `G.d`, que se manda cada tres segundos.
 - `juegos.js`: el apartado «Juegos» de la sala, donde se marca qué entra en la ruleta. Sale de `JUEGOS`; un juego nuevo aparece solo y en su `push` puede llevar `grupo` (`movil` o `persona`), `que` (una línea) y `tono` (`rapido`, `risa`, `mueve`, para las mezclas). Las páginas propias se apuntan en `APARTE`. Se recuerda lo desmarcado, en `calo-juegos`.
+- `impostor.js` e `impostor.css`: «El impostor», el antiguo bicho raro; conserva el id `bicho`. Lleva sus palabras, los turnos y los puntos. Los pasos van en `G.d.sub`. Lo secreto queda en `G.imp`, en la tele, y a cada móvil le llega lo suyo cifrado solo para él: nunca lo pongas en `G.d`.
 - `clave.html`, `clave.js` y `clave.css`: «El soplo», palabras por equipos, en su propia página y con su propia sala. `amigo.html`, `amigo.js` y `amigo.css`: ruleta del amigo invisible. Se abren desde la portada y llevan su propio `?v=`: al cambiarlas hay que subirlo también ahí.
 - `trola.js` y `trola.css`: «¿Verdad o trola?» entero (temas, arranques, turnos y pantallas). Sustituye a «¿Cuánto me conoces?» (`amigo`), que ya no está en `JUEGOS`; su código en `tele.js`, `movil.js` y `reglas.js` ha quedado sin uso y se puede quitar. El papel lo sortea y lo guarda el móvil de quien cuenta: la tele solo lo recibe con los votos cerrados. No lo pongas nunca en `G`, que va a todos los móviles.
 - `busca.js` y `busca.css`: «Busca y trae» entero (encargos, quién sale, juez, puntos y pantallas). Usa las fases `jugar`, `juicio` y `reveal`, sin añadir ninguna.
@@ -41,7 +42,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
     node pruebas/fotos.mjs quince ../fotos
 
 - `node pruebas/ejecutar.mjs turnos` comprueba en segundos los turnos y el sorteo de «¿Verdad o trola?».
-- Casos: doce, dibujo, trola, busca, buscaeq, maletin, subasta, subastaeq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
+- Casos: doce, dibujo, trola, busca, buscaeq, maletin, subasta, subastaeq, impostor, impostor8, impostor-eq, dos, recarga, ida, desorden, caido, dossalas, quince, equipos, equipos2, equipos8, equipos-real (usa los servidores de verdad), version, real.
 - Como mucho tres casos a la vez, y `quince` y `doce` con poca compañía: si el ordenador va cargado, fallan por lentitud.
 - `fotos.mjs` guarda una foto de la tele y de un móvil en cada pantalla. Es la forma rápida de revisar el aspecto con 15 jugadores.
 
@@ -59,5 +60,4 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.
-- En «El bicho raro», quién es el bicho viaja a todos los móviles, aunque no se enseñe. Convendría mandarlo solo al suyo.
 - Probar el estilo nuevo en una tele, una tablet y varios móviles de verdad.

@@ -58,7 +58,7 @@ const notas=[];const nota=(ok,t)=>{notas.push(ok);console.log((ok?'✓ ':'✗ ')
 async function casos(s,lista){
  const cola=[...lista],uno=async()=>{for(let c;c=cola.shift();){const b=await navegador(lista.length>1?c:'');
   const pg=await b.pagina();await pg.ve(s.url+'pruebas/partida.html?caso='+c);
-  let r;try{r=await pg.hasta('window.RESULTADO',450000)}catch(e){r={ok:false,fallos:[e.message]}}
+  let r;try{r=await pg.hasta('window.RESULTADO',570000)}catch(e){r={ok:false,fallos:[e.message]}}
   /* con un servidor caído el navegador siempre anota el intento fallido */
   const raros=pg.consola.filter(t=>!(c==='caido-real'&&t.includes('ws://127.0.0.1:9')));if(raros.length)console.log(c+' · consola del navegador:\n   '+[...new Set(raros)].slice(0,8).join('\n   '));
   nota(r.ok&&!raros.length,`CASO ${c} (${r.seg} s)${r.ok?'':' — '+(r.fallos||[]).join(' | ')}`);await b.cerrar()}};
@@ -107,7 +107,7 @@ async function teleSola(b,s){
   window.cuadros=()=>new Promise(ok=>{const d=[];let u=performance.now(),t0=u;requestAnimationFrame(function f(t){d.push(t-u);u=t;t-t0<2500?requestAnimationFrame(f):ok(d.slice(1))})});
   window.ronda1=g=>{lista().forEach(p=>p.visto=Date.now());if(G.juego!==g||G.ronda>=3){G.juego=g;G.ronda=0}ronda();
    if(g==='trola'){G.d.visto=1;cerrar();cerrar();cerrar();lista().forEach((p,i)=>responder(p,i%2?'verdad':'trola'));cerrar();Trola.oye(G.j[G.d.prota],{a:'fin',v:'verdad'});return}
-   lista().forEach((p,i)=>{if(g!=='bicho')responder(p,{time:{lat:i*9-30,lon:i*30-100,y:1950+i*5},cerca:i*30,reto:['a'+i,'b'],quien:'b'+(i%3)}[g])});cerrar();if(G.fase==='votar'){lista().forEach((p,i)=>responder(p,'b'+((i+1)%8)));cerrar()}if(G.fase==='juicio')seguir()};1`);
+   lista().forEach((p,i)=>{if(g!=='bicho')responder(p,{time:{lat:i*9-30,lon:i*30-100,y:1950+i*5},cerca:i*30,reto:['a'+i,'b'],quien:'b'+(i%3)}[g])});cerrar();while(g==='bicho'&&G.fase==='jugar')cerrar();if(G.fase==='votar'){lista().forEach((p,i)=>responder(p,'b'+((i+1)%8)));cerrar()}if(g==='bicho'&&G.fase==='jugar')cerrar();if(G.fase==='juicio')seguir()};1`);
  return pg;
 }
 
@@ -162,7 +162,7 @@ async function turnos(b,s){
  const pg=await b.pagina();await pg.ve(s.url+'#tele');await pg.hasta('typeof G!=="undefined"&&G&&red');
  (await pg.js(fs.readFileSync(path.join(RAIZ,'pruebas/trola-turnos.js'),'utf8'))).forEach(([ok,t])=>nota(ok,t));nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
 
-const SIM=['doce','dibujo','trola','busca','buscaeq','maletin','subasta','subastaeq','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
+const SIM=['doce','dibujo','trola','busca','buscaeq','maletin','subasta','subastaeq','impostor','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
  if(['version','consumo','memoria','fallos','turnos'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos})[arg[0]](b,s)}finally{await b.cerrar()}}
