@@ -97,6 +97,7 @@ const CASOS={
  completa:{t:'3 jugadores, seis juegos, servidores reales',red:{red:'real'},n:3},
  dos:{t:'2 jugadores',n:2},
  equipos:{t:'3 equipos con un móvil cada uno, seis juegos',n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
+ 'equipos-real':{t:'3 equipos con un móvil cada uno, servidores reales',red:{red:'real'},n:3,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['amigo','bicho']}},
  equipos2:{t:'2 equipos con un móvil cada uno',n:2,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1,juegos:['time','cerca','amigo','reto','quien']}},
  equipos8:{t:'8 equipos con un móvil cada uno',n:8,op:{antes:'G.cfg.eq=1;pintar();emitir()',uno:1}},
  doce:{t:'12 jugadores, seis juegos',n:12},
