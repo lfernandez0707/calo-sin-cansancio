@@ -441,10 +441,8 @@ cerca:TEMAS(`
 3|¿Cuántos huevos puede poner una abeja reina en un solo día de primavera?|1500|Aproximado
 #el cuerpo
 1|¿Cuántos dientes de leche tiene un niño cuando le han salido todos?|20
-1|¿Cuántos dientes tiene una persona adulta, con las muelas del juicio?|32
 1|¿Cuántos centímetros mide la lengua de una persona, contando lo que no se ve?|10|Aproximado. Podéis comprobarlo, pero sin regla
 2|¿Cuántos huesos hay en una mano?|27
-2|¿Cuántos huesos tiene el cuerpo de una persona adulta?|206|Al nacer son unos 270: luego muchos se unen
 2|¿Cuántos centímetros medía Robert Wadlow, la persona más alta de la historia?|272
 2|¿Cuántos años vivió Jeanne Calment, la persona más longeva de la historia?|122
 3|¿Cuántos años le duró el hipo a Charles Osborne, el hombre del récord?|68|Se le quitó en 1990
@@ -456,7 +454,6 @@ cerca:TEMAS(`
 2|Si diez personas brindan todas con todas, ¿cuántos choques de copas hay?|45
 3|Si ocho personas se dan dos besos, todas con todas, ¿cuántos besos suenan?|56|Hay 28 parejas, a dos besos cada una
 2|¿En qué año nació el Chupa Chups?|1958|Es un invento español. El logo lo diseñó Dalí
-3|¿En qué año salió a la venta la Nutella?|1964
 3|¿En qué año abrió Botín, el restaurante de Madrid que tiene el récord del más antiguo del mundo?|1725
 2|¿En qué año abrió el primer McDonald's de España, en la Gran Vía de Madrid?|1981
 #juegos y palabras
@@ -465,99 +462,133 @@ cerca:TEMAS(`
 1|¿Cuántas letras tiene la palabra «esternocleidomastoideo»?|22|Es un músculo del cuello
 1|¿Cuántas letras tiene la palabra «supercalifragilisticoespialidoso»?|32
 1|¿Cuántas casillas tiene el juego de la oca?|63
-2|¿Cuántas casillas tiene el tablero del Monopoly?|40
 2|¿Cuántas casillas numeradas tiene el parchís de toda la vida?|68
-2|¿Cuántas teclas tiene un piano?|88|52 blancas y 36 negras
 3|¿Cuántos puntos suman todas las fichas de un dominó?|168
 3|¿De cuántos millones de maneras se pueden encajar seis piezas iguales de Lego, de ocho botones?|915|915.103.765, para ser exactos
 3|¿Cuántas letras tiene el pueblo con el nombre más largo de Europa, en Gales?|58|Es Llanfairpwllgwyngyll… y sigue
 3|¿Cuántos movimientos bastan para resolver cualquier cubo de Rubik, si lo haces perfecto?|20
 #deporte
-1|¿Cuántos jugadores tiene un equipo de quidditch, el deporte de Harry Potter?|7
 1|¿Cuántos años tenía Lamine Yamal cuando debutó con el primer equipo del Barça?|15
 1|¿A cuántos centímetros del suelo está el aro de baloncesto?|305|Diez pies justos
 2|¿En qué minuto marcó Iniesta el gol que ganó el Mundial de 2010?|116|En la prórroga, contra Países Bajos
 2|¿Cuántos goles le metió España a Malta en el famoso partido de 1983?|12|Fue un 12 a 1
-2|¿Cuántas veces ganó Rafa Nadal el Roland Garros?|14
 2|¿Cuántos años tenía Nadia Comaneci cuando le dieron el primer 10 de la gimnasia olímpica?|14|El marcador no sabía poner un 10 y puso 1,00
 2|¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245|Más alto que una puerta
-2|¿Cuántos Tours de Francia seguidos ganó Miguel Induráin?|5
 2|¿Cuántos puntos metió Wilt Chamberlain en un solo partido de la NBA?|100
 3|¿Cuántos goles hubo en el partido de fútbol con más goles de la historia, en Madagascar?|149|Se los metieron en propia puerta, como protesta
 3|¿Cuántas horas duró el partido de tenis más largo de la historia?|11|11 horas y 5 minutos, repartidos en tres días
 3|¿Cuántos años tardó Shizo Kanakuri en acabar la maratón que empezó en 1912?|54|Paró, se volvió a casa y le invitaron a terminarla en 1967
-3|¿Cuántos goles marcó Messi en 2012, el año de su récord?|91
 #España
 1|¿Cuántas islas habitadas tiene Canarias?|8|La octava es La Graciosa
-1|¿Cuántas provincias tiene España?|50
 2|¿Cuántos metros se corren en un encierro de San Fermín?|875
 2|¿Cuántos metros mide el Teide?|3715
 2|¿Cuántas pesetas eran un euro?|166.386
 2|¿Cuántos episodios tiene «Verano azul»?|19
-2|¿En qué año empezó a emitir Televisión Española?|1956
 2|¿En qué año salió de la fábrica el primer Seat 600?|1957
 2|¿En qué año empezó a circular el primer AVE, de Madrid a Sevilla?|1992
 3|¿Cuántas rampas hay que subir para llegar a lo alto de la Giralda?|35|Anchas y sin escaleras, para poder subir a caballo
-3|¿Cuántos arcos tiene el acueducto de Segovia?|167
 3|¿Cuántas torres dibujó Gaudí para la Sagrada Familia?|18
 3|¿Cuántos capítulos tiene «Don Quijote de la Mancha», sumando las dos partes?|126|52 en la primera y 74 en la segunda
-3|¿En qué año se inauguró el metro de Madrid?|1919
 #cine y tele
 1|¿Cuántos centímetros mide Pikachu?|40
 1|¿Qué número tiene Pikachu en la Pokédex?|25
 1|¿Cuántas gemas del infinito busca Thanos en las películas de Marvel?|6
 1|¿Cuántas películas de Harry Potter hay?|8|Y siete libros: el último se partió en dos
 1|¿Cuántos años duerme la Bella Durmiente en el cuento?|100
-1|¿En qué año se estrenó «Frozen»?|2013
 2|¿Cuántos años tenía Yoda, el de «Star Wars»?|900
 2|¿Cuántos episodios tiene «Heidi», la de dibujos?|52
-2|¿Cuántos Óscar ganó «Titanic»?|11
-2|¿En qué año se estrenó «El rey león», la de dibujos?|1994
 2|¿En qué año empezó «Los Simpson»?|1989|El primer episodio fue uno de Navidad
-3|¿Cuántos episodios tiene «Friends»?|236
-3|¿Cuántos episodios tiene «Dragon Ball», la primera serie?|153
-3|¿En qué año se estrenó «Blancanieves», la de dibujos de Disney?|1937
 #música
-1|¿En qué año salió «Despacito»?|2017
 2|¿Cuántas semanas estuvo «Macarena» de número uno en Estados Unidos?|14
-2|¿En qué año salió el «Aserejé» de Las Ketchup?|2002
-2|¿En qué año publicó Serrat «Mediterráneo»?|1971
 2|¿En qué año tocaron los Beatles en la plaza de toros de Las Ventas?|1965
 3|¿Cuántos segundos dura «Bohemian Rhapsody», de Queen?|355|5 minutos y 55 segundos
-3|¿Cuántos minutos dura el videoclip de «Thriller», el de los zombis de Michael Jackson?|14
 3|¿En qué año cantó Massiel el «La, la, la»?|1968|Y ganó Eurovisión
 #ahora y antes
 1|¿Cuántos jugadores caben como máximo en una partida de Fortnite Battle Royale?|100
 1|¿Cuántas letras cabían como máximo en un tuit al principio?|140
-1|¿En qué año salió el primer iPhone?|2007
 2|¿Cuántos segundos dura el primer vídeo que se subió a YouTube?|19|Sale un chico en el zoo, delante de los elefantes
 2|¿Cuántos gramos pesaba el Nokia 3310?|133
 2|¿Cuántas horas tardaba en cargarse el primer móvil que se vendió?|10|Aproximado. Y daba para media hora de charla
 2|¿Cuántos segundos duró el primer vuelo en avión de los hermanos Wright?|12
-2|¿En qué año salió a la venta la Game Boy?|1989
 3|¿En qué año se envió el primer SMS de la historia?|1992|Decía «Feliz Navidad», en inglés
 3|¿En qué año se hizo la primera llamada desde un móvil por la calle?|1973|En Nueva York
 #el mundo
-1|¿Cuántas estrellas tiene la bandera de la Unión Europea?|12
 1|¿En qué año pisó la Luna una persona por primera vez?|1969
 2|¿Cuántos amaneceres se ven en un día desde la Estación Espacial Internacional?|16|Aproximado: da una vuelta a la Tierra cada hora y media
 2|¿Cuántas horas dura un día en Júpiter?|10|Aproximado
 2|¿Cuántas bolas de golf golpeó un astronauta en la Luna?|2|Fue Alan Shepard
-2|¿Cuántos metros mide el Burj Khalifa, el edificio más alto de Dubái?|828
 2|¿Cuántos metros mide la Estatua de la Libertad, con pedestal y antorcha?|93
-2|¿Cuántos metros mide el Everest?|8849|Aproximado
 3|¿Cuántos minutos duró la guerra más corta de la historia, entre Inglaterra y Zanzíbar?|38|Entre 38 y 45, según quién lo cuente
 3|¿Cuántos años duró la guerra de los Cien Años?|116
 3|¿Cuántos juguetes de baño cayeron de un barco al Pacífico en 1992?|28800|Patos, castores, tortugas y ranas. Fueron saliendo por playas de medio mundo
 3|¿Cuántos escalones tiene la Torre Eiffel, de abajo arriba del todo?|1665
 3|¿Cuántos minutos tardó en hundirse el Titanic desde que chocó?|160|Dos horas y cuarenta minutos
+#¿en serio?
+1|¿Cuántos segundos dura cada cabezada de un pingüino barbijo?|4|Da más de diez mil al día, sin dejar de vigilar el huevo
+1|¿Cuántos habitantes tenía en 2010 Monowi, un pueblo de Estados Unidos?|1|Elsie: la alcaldesa, la bibliotecaria y la tesorera
+1|¿Cuántas manzanas pesa Hello Kitty, según sus creadores?|3|Y de alta mide cinco manzanas
+1|¿Cuántos años tenía la niña a la que se le ocurrió el nombre de Plutón?|11|Se llamaba Venetia y se lo propuso a su abuelo desayunando
+1|De cada cien gramos de pepino, ¿cuántos son agua?|95|Es casi un vaso con cáscara
+2|¿Cuántos meses dura la memoria de un pez de colores, como poco?|3|Lo de los tres segundos es mentira
+2|¿Cuántos segundos dura el récord del vuelo de pasajeros más corto del mundo, entre dos islas escocesas?|53|Se tarda más en encontrar el cinturón
+2|¿Cuántos planetas como la Tierra caben en fila entre la Tierra y la Luna?|30|Casi todo el mundo la imagina mucho más cerca
+2|¿Cuántos planetas como la Tierra caben en fila de lado a lado del Sol?|109
+2|¿Cuántos grados puede girar la cabeza un búho?|270|Tres cuartos de vuelta. No lo intentéis
+2|¿Cuántos centímetros puede crecer la Torre Eiffel en verano?|15|Aproximado. El hierro se estira con el calor
+2|¿En qué año nació la tortuga Jonathan, el animal de tierra más viejo que se conoce?|1832|Aproximado. Es más vieja que el teléfono y que la bombilla
+2|¿Cuántos años llevaba en pie la Gran Pirámide cuando nació Cleopatra?|2500|Aproximado. Cleopatra nació más cerca de nosotros que de las pirámides
+2|¿Cuántas toneladas pesa una nube blanca normal, de un kilómetro de lado?|500|Aproximado. Como unos cien elefantes, y ahí flotando
+3|¿Cuántos años vive, como poco, el tiburón de Groenlandia más viejo que se ha estudiado?|272|Quizá pasaba de los 390
+3|¿Cuántas veces por minuto puede latir el corazón de un colibrí?|1260|Más de veinte latidos por segundo
+3|¿En qué año se fundó Nintendo?|1889|Hacía barajas de cartas. Es del mismo año que la Torre Eiffel
+3|¿Cuántos árboles hay en el mundo por cada persona?|370|Aproximado: unos tres billones de árboles entre todos
+#a pensar
+1|¿Cuántos animales de cada clase metió Moisés en el arca?|0|El del arca era Noé
+1|¿Cuántos meses del año tienen 28 días?|12|Todos. Casi todos tienen, además, alguno más
+1|En una carrera adelantas a quien va en segundo lugar. ¿En qué puesto te quedas?|2|El primero sigue delante
+1|¿Cuántas veces se escribe la cifra 9 contando del 1 al 100?|20|El 99 tiene dos
+1|¿Cuántos trozos salen, como mucho, de una tarta con tres cortes rectos?|8|El tercero, tumbado, a media altura. Probadlo con el postre
+1|Un nenúfar dobla su tamaño cada día y tapa el lago en 30 días. ¿Qué día tapaba la mitad?|29|Al día siguiente se dobla y ya está
+2|Un ladrillo pesa un kilo más medio ladrillo. ¿Cuántos kilos pesa el ladrillo?|2|Medio ladrillo es un kilo
+2|En un torneo con 64 equipos, quien pierde se va a casa. ¿Cuántos partidos hacen falta para tener campeón?|63|Cada partido elimina a uno, y hay que eliminar a 63
+2|¿Cuántas veces al día se ponen una encima de otra las dos agujas del reloj?|22|No son 24: la pequeña también se mueve
+2|¿Cuántas personas hacen falta para que lo más probable sea que dos cumplan años el mismo día?|23|¿Coincide alguien en esta mesa?
+2|¿Cuántos años son mil millones de segundos?|32|Casi: 31 y ocho meses. Un millón son solo once días y medio
+3|¿Cuántas veces habría que doblar un papel para que su grosor llegara a la Luna?|42|Cada vez es el doble. Lo malo es que con siete u ocho ya no hay quien lo doble
+3|¿Cuántos cuadrados hay en un tablero de ajedrez, contando los de todos los tamaños?|204|64 pequeños, 49 de dos por dos, y así hasta el tablero entero
 #Navidad
+1|¿Cuántos duendes gamberros bajan de las montañas de Islandia, uno cada noche, antes de Navidad?|13|Uno se llama Portazos y otro, Roba Salchichas
+1|¿Cuántas veces sale la palabra «Navidad» en la letra original de «Jingle Bells»?|0|Va de una carrera en trineo. De la Navidad, ni pío
+1|¿Cuántos platos distintos manda la tradición en la cena de Nochebuena en Polonia?|12|Y dejan un sitio puesto, por si aparece alguien
+1|Melchor, Gaspar y Baltasar caminan junto a sus tres camellos. ¿Cuántas piernas y patas hay en total?|18|Doce de camello y seis de rey
+1|¿Cuántas patas suman los nueve renos de Papá Noel, contando a Rodolfo?|36
+1|En un belén hay diez pastores. El gato los tira a todos menos tres. ¿Cuántos quedan de pie?|3|A todos menos tres. El gato, tan tranquilo
+1|En una caja a oscuras hay diez bolas rojas y diez doradas. ¿Cuántas sacas para tener seguro dos del mismo color?|3|La tercera repite color a la fuerza
+1|¿Cuántos años tarda en crecer un abeto de Navidad como los de casa?|7|Aproximado. Algunos necesitan quince
+1|¿Cuántas horas antes que en la Península empieza el Año Nuevo en Nueva Zelanda?|12|Cuando aquí es mediodía de Nochebuena, allí ya es Navidad
+1|Si 16 personas se hacen un regalo todas a todas, ¿cuántos paquetes hay bajo el árbol?|240|Por eso existe el amigo invisible
+2|Han puesto 60 cabras de paja gigantes en Gävle, Suecia, una por Navidad. ¿Cuántas han acabado rotas o quemadas?|41|Y eso que les pusieron cámaras y vigilantes
+2|Si cinco primos envuelven cinco regalos en cinco minutos, ¿cuántos minutos tardan cien primos en envolver cien?|5|Cada primo tarda cinco minutos en el suyo
+2|Un caracol trepa a un árbol de Navidad de 10 metros. Sube 3 de día y resbala 2 de noche. ¿Qué día llega arriba?|8|El octavo día sube tres, llega y ya no resbala
+2|¿Cuántas bombillas llevaba el primer árbol de Navidad con luz eléctrica?|80|En 1882. Eran del tamaño de una nuez
+2|¿Cuántos años tardó «All I Want for Christmas Is You» en ser número uno en Estados Unidos?|25|Salió en 1994 y lo logró en 2019
+2|¿Cuántas semanas tardó Dickens en escribir «Cuento de Navidad», el del señor Scrooge?|6|Se publicó un 19 de diciembre y en Nochebuena ya no quedaban
+2|¿Cuántos metros mide san José en el belén gigante de Alicante?|18|Son las figuras de belén más altas del mundo
+2|¿Cuántos minutos dura «Cena para uno», una comedia que se repite cada Nochevieja en la tele alemana?|18|Se grabó en 1963 y la ponen en inglés
+2|¿Cuántos metros mide el árbol de Navidad de luces que encienden en la ladera de un monte en Gubbio, Italia?|650|Como dos torres Eiffel, una encima de otra
+2|¿En qué año dejó Marisa Naranjo a media España sin uvas por un lío con los cuartos?|1989|Dijo que empezaban las campanadas, y eran los cuartos
+2|¿En qué año hicieron Martes y Trece lo de la empanadilla de Móstoles?|1985|En el especial de Nochevieja
+3|¿Cuántos metros medía el árbol de Navidad cortado más alto de la historia, en Seattle?|65|En 1950. Le pusieron luces para avisar a los aviones
+3|¿Cuántas horas pasan desde que estrena el año el primer lugar habitado del mundo hasta que lo estrena el último?|25|El primero es una isla que se llama Kiritimati: «Navidad»
+3|¿Cuántos millones de copias se han vendido de «White Christmas», cantada por Bing Crosby?|50|Es el disco sencillo más vendido de la historia
+3|¿Cuántos millones de cristalitos lleva la estrella del árbol del Rockefeller Center, en Nueva York?|3|Repartidos en 70 puntas
+3|¿En qué año empezó en Oaxaca, México, el concurso navideño de figuras talladas en rábanos?|1897|Hacen belenes enteros de rábano
+3|¿Desde qué año ve media Suecia los mismos dibujos del Pato Donald cada Nochebuena?|1960|A las tres de la tarde se para el país
+3|¿En qué año pasaron la Nochebuena tres astronautas dando vueltas a la Luna?|1968|Los vio por la tele una de cada cuatro personas del mundo
+3|¿En qué año salió por primera vez en la tele el calvo de la Lotería?|1998
+3|¿En qué año se puso el primer árbol de Navidad de Madrid?|1870|La costumbre la trajo una princesa rusa, Sofía Troubetzkoy
 1|¿Cuántos renos tiran del trineo de Papá Noel, contando a Rudolph?|9
 1|¿Cuántas ventanitas tiene un calendario de Adviento que acaba en Nochebuena?|24
-1|¿Cuántas noches pasan de Nochebuena a la noche de Reyes?|12
-1|¿En qué año se estrenó «Solo en casa»?|1990
-2|¿En qué año salió «All I Want for Christmas Is You», de Mariah Carey?|1994
-2|¿En qué año se estrenó «El Grinch», la de Jim Carrey?|2000
 2|¿Cuántos regalos suman los del villancico inglés: uno el primer día, uno y dos el segundo, y así doce días?|364|Casi uno por cada día del año
 3|¿Cuántos metros medía Olympia, una muñeca de nieve gigante que hicieron en Estados Unidos?|37|Aproximado. Como un edificio de doce pisos
 3|¿En qué año tocaron unos astronautas «Jingle Bells» en el espacio?|1965|Con una armónica y cascabeles colados en la nave
@@ -569,10 +600,8 @@ quien:TEMAS(`
 #mesa
 ¿Quién diría «yo no quiero postre» y luego sacaría su cuchara para probar el tuyo?|Que confiese a quién se lo hizo la última vez.
 ¿Quién convertiría tres sobras de la nevera en una cena de restaurante?|Que invente ahora mismo un plato con turrón y aceitunas.
-¿Quién pediría en un restaurante chino unas croquetas?|Que diga qué pide siempre, sin mirar la carta.
 ¿Quién se levantaría de madrugada a por un trozo de la tarta de mañana?|Que cuente su mejor asalto nocturno a la nevera.
 ¿Quién echaría sal al café pensando que es azúcar y se lo bebería sin decir nada?|Que ponga la cara que pondría con el primer sorbo.
-¿Quién haría la tortilla de patatas más grande del barrio?|Con cebolla o sin cebolla: que se moje.
 ¿Quién se quedaría vigilando la última croqueta sin atreverse a cogerla?|Que señale a quien se la quitaría.
 ¿Quién diría «está buenísimo» con un plato que le ha salido raro al cocinero?|Que lo diga ahora, con mucha convicción.
 ¿Quién llevaría un táper a una boda, por si sobra algo?|Que diga qué se llevaría de la mesa de hoy.
@@ -589,19 +618,15 @@ quien:TEMAS(`
 ¿Quién guardaría un cable sin saber de qué es, por si acaso?|Que diga el trasto más raro que guarda.
 ¿Quién oiría un ruido por la noche e iría a mirar con una zapatilla en la mano?|Que enseñe cómo cogería la zapatilla.
 ¿Quién convencería a una planta medio seca de que vuelva a crecer?|Que le dedique unas palabras de ánimo a la planta.
-¿Quién bajaría la basura en pijama y se encontraría a todo el vecindario?|Que describa el pijama.
 ¿Quién tendría en casa una habitación secreta detrás de una estantería?|Que diga qué habría dentro.
-¿Quién llamaría a tres personas para que le ayuden a cazar una mosca?|Que elija a sus dos ayudantes.
 #viajes
 ¿Quién llegaría al aeropuerto cuatro horas antes, con bocadillos para todos?|Que diga de qué serían los bocadillos.
 ¿Quién se subiría al tren equivocado y acabaría pasándoselo mejor que nadie?|Que cuente la vez que más lejos acabó sin querer.
-¿Quién preguntaría una dirección y acabaría invitado a comer?|Que diga con quién hizo amistad en la cola de algo.
 ¿Quién metería en la maleta un paraguas, un bañador y un abrigo para dos días?|Que diga lo más inútil que ha llevado de viaje.
 ¿Quién pondría la mejor música para un viaje en coche de seis horas?|Que tararee la primera canción.
 ¿Quién se perdería en un laberinto de setos y diría que lo está disfrutando?|Que señale la salida con total seguridad.
 ¿Quién volvería de vacaciones hablando con el acento del sitio?|Que diga «feliz Navidad» con el acento que quiera.
 ¿Quién aguantaría más tiempo en una isla desierta con solo una cuchara?|Que explique para qué usaría la cuchara.
-¿Quién haría amistad con un pulpo buceando?|Que le ponga nombre al pulpo.
 ¿Quién montaría la tienda de campaña al revés y dormiría tan a gusto?|Que cuente la peor noche de camping, o la mejor.
 ¿Quién sacaría una foto de cada comida del viaje y ninguna del monumento?|Que enseñe la última foto de comida de su móvil.
 ¿Quién preguntaría «¿falta mucho?» antes de salir del garaje?|Que lo pregunte con la voz de cuando tenía cinco años.
@@ -613,19 +638,15 @@ quien:TEMAS(`
 ¿Quién se haría famoso por un vídeo bailando con la fregona?|Que haga el primer paso del baile.
 ¿Quién discutiría con el GPS y además tendría razón?|Que dé la orden: «en la rotonda…».
 ¿Quién ganaría a un niño de doce años a su videojuego favorito?|Que rete a alguien de la mesa, para después de cenar.
-¿Quién usaría la linterna del móvil para buscar el móvil?|Que diga dónde lo encontró la última vez.
 ¿Quién tendría la contraseña más larga del mundo y la olvidaría a los dos minutos?|Que diga qué es lo último que se le ha olvidado.
-¿Quién pondría un emoji que no pega nada en el momento más serio?|Que imite con la cara su emoji favorito.
 #de pequeños y de mayores
 ¿Quién convencería a toda la clase de que el examen era otro día?|Que cuente su mejor travesura del cole, si se puede contar.
 ¿Quién ganaría un concurso de saltar a la comba, ahora mismo?|Que dé tres saltos con una comba invisible.
-¿Quién se colaría en un parque de bolas aunque ya no tenga edad?|Que diga a qué atracción se subiría otra vez.
 ¿Quién le contaría un cuento a un niño y se dormiría antes que el niño?|Que empiece un cuento: «Érase una vez un polvorón…».
 ¿Quién haría los mejores disfraces con una sábana y dos pinzas?|Que cuente su disfraz más recordado.
 ¿Quién aprendería a montar en monopatín a los ochenta años?|Que ponga postura de monopatín sin levantarse.
 ¿Quién organizaría la mejor guerra de almohadas?|Que elija a su equipo de tres personas.
 ¿Quién se sabría enteras las canciones de dibujos de cuando era pequeño?|Que cante la primera frase de una.
-¿Quién convencería a los demás de que inventó un juego que ya existía?|Que explique las reglas en una frase.
 ¿Quién coleccionaría algo rarísimo, como sobres de azúcar?|Que cuente qué coleccionaba, o qué colecciona.
 ¿Quién ganaría al escondite en esta casa?|Que mire a su alrededor y elija escondite.
 #imagina
@@ -641,23 +662,61 @@ quien:TEMAS(`
 ¿Quién doblaría la voz de un burro en una película de dibujos?|Que nos deje oír una muestra.
 ¿Quién sería detective y resolvería el caso por pura casualidad?|Que diga quién se ha comido el último polvorón.
 ¿Quién haría reír a un guardia de esos que no pueden moverse?|Que lo intente con quien tiene enfrente.
-¿Quién sería el mejor presentador de un telediario de buenas noticias?|Que dé la noticia de esta cena.
 ¿Quién lanzaría un penalti a las nubes y lo celebraría igual?|Que celebre un gol, sin levantar mucho la voz.
-¿Quién convencería a un pingüino de que se venga a cenar?|Que diga qué le pondría en el plato.
 ¿Quién adoptaría una cabra y le pondría nombre de persona?|Que diga el nombre.
+#a debate
+¿Quién pediría la revancha aunque haya ganado?|Que pida la revancha de lo que quiera.
+¿Quién ganaría una discusión sin tener ni idea del tema?|Que defienda durante diez segundos que los peces tienen frío.
+¿Quién se colaría en una foto de unos desconocidos y saldría el mejor?|Que pose como en esa foto.
+¿Quién devolvería un favor que nadie recuerda haberle hecho?|Que dé las gracias a alguien por algo pequeño.
+¿Quién sabría volver a casa desde cualquier sitio, sin móvil?|Que señale el norte. Después lo miráis en el móvil.
+¿Quién se reiría en el peor momento posible?|Que aguante diez segundos sin reírse mientras le miráis.
+¿Quién guardaría mejor un secreto… durante una hora?|Que diga cuánto aguantó el último, sin contarlo.
+¿Quién diría «yo controlo» justo antes del desastre?|Que cuente su último «yo controlo».
+¿Quién se haría amigo del taxista antes del primer semáforo?|Que empiece la conversación.
+¿Quién leería las instrucciones de un juego en voz alta, enteras y con notas a pie de página?|Que explique el parchís en cinco palabras.
+¿Quién tendría un plan B, un plan C y un paraguas?|Que diga el plan B si se va la luz ahora mismo.
+¿Quién daría la vuelta por no reconocer que se ha pasado la salida?|Que ponga una excusa digna.
+#si pasara
+¿Quién sobreviviría en una novela de misterio hasta la última página?|Que acuse a alguien, sin pruebas y con mucha seguridad.
+¿Quién sería el primero en hacerse amigo de un robot y el primero en discutir con él?|Que hable como un robot en su próximo turno.
+¿Quién abriría un museo de cosas que no sirven, y tendría visitas?|Que diga cuál sería la pieza estrella.
+¿Quién acabaría siendo rey o reina de un país pequeñito por una confusión?|Que dicte su primera ley.
+¿Quién encontraría un tesoro y perdería el mapa de vuelta?|Que diga dónde escondería un tesoro en esta casa.
+¿Quién ganaría un combate de miradas a una gallina?|Que rete a quien tiene enfrente. Pierde quien parpadee.
+¿Quién le daría conversación a una estatua viviente hasta que contestara?|Que haga de estatua hasta contar cinco.
+¿Quién haría una entrada triunfal y se tropezaría con la alfombra?|Que haga la entrada triunfal, sin la alfombra.
+¿Quién vendería arena en el desierto y daría garantía?|Que venda la servilleta que tiene delante.
+¿Quién se despertaría en la Edad Media y a los dos días ya tendría apodo?|Que elija su apodo medieval.
+#de toda la vida
+¿Quién se sabe de memoria un número de teléfono de hace treinta años?|Que diga uno, si se acuerda. Las tres primeras cifras bastan.
+¿Quién ganaría un concurso de tararear sintonías de la tele?|Que tararee una. A ver quién la acierta antes.
+¿Quién contaría siempre la misma historia, y siempre un poco mejor?|Que la cuente en una frase. Seguro que os suena.
+¿Quién arreglaría una tele antigua con un golpe bien dado?|Que enseñe el golpe, en el aire.
 #Navidad
+¿Quién convencería a toda la mesa de repetir postre y luego diría que está lleno?|Que convenza a la persona de al lado con una sola frase.
+¿Quién se pondría a cortar jamón «como los profesionales» y sacaría tacos?|Que explique la técnica con mucha autoridad.
+¿Quién llegaría a la cena con un táper vacío y muy buena intención?|Que diga qué plato se llevaría.
+¿Quién guardaría la figurita del roscón y no diría nada hasta el postre del año que viene?|Que ponga ahora mismo cara de no haber sido.
+¿Quién contaría los segundos entre campanada y campanada para comer uvas con método?|Que enseñe el método, con uvas invisibles.
+¿Quién cantaría los números del Gordo mejor que los niños de San Ildefonso?|Que cante su número de la suerte.
+¿Quién envolvería un balón y le quedaría con forma de patata?|Que explique cómo se envuelve un balón.
+¿Quién lloraría con un anuncio de Navidad y diría que es por la cebolla?|Que cuente el último anuncio que le llegó.
+¿Quién se subiría a la carroza equivocada de la cabalgata y acabaría saludando?|Que salude como si llevara dos horas en la carroza.
+¿Quién propondría «una partidita corta» a la una de la madrugada?|Que elija el juego y a su primera víctima.
+¿Quién pondría villancicos en octubre sin ninguna vergüenza?|Que diga cuál pondría primero.
+¿Quién montaría un belén con más atascos que una ciudad?|Que diga a quién pondría de guardia de tráfico.
+¿Quién se comería el turrón duro sin miedo por sus dientes?|Que haga el ruido del turrón al partirse.
+¿Quién acabaría la noche con el gorro, el espumillón y el matasuegras a la vez?|Que se ponga algo en la cabeza hasta la siguiente ronda.
 ¿Quién cantaría un villancico inventándose la mitad de la letra?|Que cante una frase, aunque sea inventada.
 ¿Quién pondría un dinosaurio en el belén y diría que siempre ha estado ahí?|Que diga qué figura añadiría.
 ¿Quién llegaría a la última campanada con ocho uvas en la boca?|Que diga su truco para las uvas.
 ¿Quién adivinaría un regalo solo con agitar la caja?|Que cuente el regalo que menos se esperaba.
 ¿Quién se quedaría hablando media hora en la puerta después de despedirse?|Que ensaye una despedida rápida. Hay cinco segundos.
-¿Quién haría el muñeco de nieve más raro del parque?|Que diga qué le pondría de nariz.
-¿Quién convencería a un camello para que le lleve al trabajo o al cole?|Que ponga nombre al camello.
 ¿Quién llevaría con más orgullo un jersey de renos con luces?|Que desfile hasta la puerta o que salude como una estrella.
 ¿Quién abriría los turrones «solo para ver si han salido buenos»?|Que diga cuál es el mejor, sin dudar.
 ¿Quién desenredaría las luces del árbol y acabaría con ellas puestas?|Que pose como un árbol durante tres segundos.
 ¿Quién haría trampas al bingo familiar y lo confesaría de la risa?|Que cante un número con mucho misterio.
-¿Quién bailaría en Nochevieja hasta que apaguen la música?|Que elija la canción para después de este juego.
 ¿Quién esconde mejor el último polvorón para que nadie lo encuentre?|Que mire a los ojos a la mesa y diga «yo no he sido».
 ¿Quién sería el paje real perfecto en una cabalgata?|Que lance un caramelo invisible.
 ¿Quién tocaría una botella de anís con una cuchara mejor que nadie?|Que marque el ritmo en la mesa y le seguimos.
@@ -790,32 +849,24 @@ cosas que se arreglan con cinta adhesiva
 cosas que hay en una nevera y nadie se come
 cosas que se hacen cuando se va la luz
 cosas que se hacen en pijama
-cosas que se enchufan
 cosas que caben en una mano
 #comida
 cosas que se comen con las manos
 cosas que se mojan en leche o en café
-cosas que lleva un bocadillo
 cosas que crujen al comerlas
 comidas que manchan muchísimo
-ingredientes de una pizza
-cosas que se comen con cuchara
 comidas que huelen de lejos
-sabores de helado
 comidas que se comen en la calle
 cosas que se comen en un cumpleaños
-tapas
 #mundo animal y calle
 animales más pequeños que una mano
 animales que dan miedo a los mayores
-animales de granja
 animales que salen en películas de dibujos
 sonidos que hacen los animales
 cosas que vuelan
 cosas que hay en un parque
 cosas que se ven desde la ventanilla de un tren
 cosas que hacen mucho ruido
-cosas que se llevan a la playa
 cosas que pesan más que tú
 deportes en los que no hace falta una pelota
 #cine, tele y música
@@ -827,8 +878,6 @@ canciones para un viaje en coche
 cantantes que conoce hasta tu abuela
 programas de la tele, de ahora o de antes
 series de la tele, de ahora o de antes
-superhéroes
-instrumentos musicales
 animales famosos del cine, la tele o los cuentos
 dibujos animados, de ahora o de antes
 #antes y ahora
@@ -840,16 +889,56 @@ cosas que hacíamos antes de tener móvil
 cosas que se hacen con un móvil, además de llamar
 palabras que dicen los jóvenes
 palabras que dicen los abuelos
-oficios que lleven uniforme
 cosas que tendrá una casa del futuro
 cosas que has aprendido fuera del colegio
 nombres de persona de toda la vida
+#dos veces buenas
+cosas que tienen dientes y no muerden
+cosas que tienen patas y no andan
+cosas que tienen ojos y no ven
+cosas que se rompen sin tocarlas
+cosas que suben y bajan
+cosas que cuanto más se usan, más gastadas están
+cosas que se abren sin llave
+cosas que se pueden perder y no se pueden tocar
+cosas que solo se usan una vez
+cosas que llevan agua y no son bebida
+cosas que son mejores al día siguiente
+cosas que se hacen con los ojos cerrados
+cosas que se dicen en voz baja
+#con guasa
+cosas que un gato piensa de ti
+mentiras que se dicen por educación
+cosas que se dicen al perro y no a las personas
+cosas que harías si midieras diez centímetros
+motivos para volver a casa a los dos minutos de salir
+cosas que no se deben hacer en un ascensor
+trabajos que no existían hace cincuenta años
+ruidos que hace un coche viejo
+cosas que se dicen mientras se busca aparcamiento
+cosas que un pirata llevaría en la mochila del cole
+titulares de periódico sobre esta cena
+nombres para un robot que friega
+excusas de un portero al que le han metido diez goles
 #Navidad
+cosas que diría la mula del belén si hablara
+cosas que no caben en un calcetín
+cosas que se dicen cuando el regalo no gusta
+cosas que haría un reno el 7 de enero
+maneras de decir que no quieres más turrón
+cosas que se pueden meter en un roscón, además de la figurita
+cosas que hace un camello mientras los Reyes descansan
+cosas que se caen al suelo en una cena con niños
+nombres para un pavo que se ha librado de la cena
+frases que se oyen cuando se monta el árbol
+cosas que se quedan enredadas con las luces del árbol
+cosas que se hacen con el papel de regalo usado
+sonidos de la Nochevieja
+cosas que se encuentran al recoger la mesa de Nochebuena
 cosas que se oyen en una cena de Nochebuena
 figuras de un belén
 adornos de un árbol de Navidad
 dulces de Navidad
-villancicos
 cosas que se hacen el día de Reyes
 frases que se dicen al abrir un regalo
 regalos que no se pueden envolver
