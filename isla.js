@@ -79,7 +79,8 @@ const Isla=(()=>{
  /* El maletín: una persona de cada ficha, y a suertes quién mira y quién decide */
  function pareja(){const d=duelistas(),s=G.isla;if(!d)return null;
   /* al cambiar por otra siguen las mismas dos personas */
-  if(s.par&&s.par.n===s.num&&s.par.l.every(i=>G.j[i]&&vivo(G.j[i])))return s.par.l.slice();const r=pareja1(d);s.par=r&&{n:s.num,l:r.slice()};return r}
+  if(s.par&&s.par.n===s.num&&s.par.l.every(i=>G.j[i]&&vivo(G.j[i])))return s.par.l.slice();/* en una ronda de prueba no se gasta el turno de nadie */
+  const ya=JSON.stringify(s.ya),r=pareja1(d);if(G.prueba)s.ya=JSON.parse(ya);else s.par=r&&{n:s.num,l:r.slice()};return r}
  function pareja1(d){const l=d.map(i=>elige(i)).map((x,k)=>x?x.id:(suyos(d[k])[0]||{}).id);if(!l[0]||!l[1])return null;return rnd()<.5?l:l.reverse()}
  /* El rosco: los dos bandos */
  const grupos=()=>{const d=duelistas();return d&&d.map(i=>{const x=quien(i);return{k:[i],ids:x.js.map(p=>p.id),...(deEquipos()&&!unMovil()?{e:+i.slice(1)}:{}),n:x.n,c:x.c}})};
