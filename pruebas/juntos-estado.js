@@ -83,6 +83,10 @@
  /* un móvil por equipo */
  nueva(4,0,'sala');junta([0,1]);mote(0,'Los Reyes');ajustar('eq',1);ok(J(0).n==='Los Reyes'&&J(0).listo,'al pasar a un móvil por equipo, el mote es el nombre del equipo');mote(0,'Pavos');mote(2,'Los Zorros');ok(J(0).n==='Pavos'&&J(2).n==='Los Zorros','y cualquiera cambia el suyo');mote(2,'pavos');ok(J(2).n==='Los Zorros','sin repetir');
  ajustar('eq',0);ok(J(0).n==='Pavos'&&J(2).n==='Carla'&&J(2).f==='@3'&&sano(),'al volver, el grupo sigue con su mote y cada uno con su nombre');
+ nueva(4,0,'ruleta');junta([0,1]);G.fase='gira';Juntos.late();G.fase='cartel';ok(!J(0).pm,'si empieza el juego sin contestar, no se vuelve a preguntar');
+ nueva(4,0,'sala');junta([0,1]);mote(0,'Pavos');ajustar('eq',1);ajustar('eq',0);mote(0,'Renos');ajustar('eq',1);ok(J(0).n==='Renos','otra vez a un móvil por equipo: el último mote ('+J(0).n+')');ajustar('eq',0);mote(0,'');ajustar('eq',1);ok(J(0).n==='Ana y Berto','o los nombres, si se quitó ('+J(0).n+')');
+ oir({t:'equipo',id:'b0',n:'Zorros',m:J(0).m,cp:J(0).cp,listo:1});ajustar('eq',0);ok(J(0).n==='Zorros','y el nombre puesto al formar el equipo también se conserva ('+J(0).n+')');
+ ajustar('eq',1);oir({t:'equipo',id:'b2',n:'ZÓRROS',m:[{i:'@3',n:'Carla',f:'@3'}],cp:'@3',listo:1});ok(J(2).n!=='ZÓRROS','al formar equipo tampoco se repite con tildes');
  /* basura */
  nueva(3);for(const m of[{t:'junta',id:'b0'},{t:'junta',id:'b0',ids:'b1',nu:5},{t:'junta',id:'b0',ids:[null,{}],nu:[null,5,{i:'@9',n:'<b>',f:'<x>'}],rep:7},{t:'junta',id:'nadie',ids:['b0','b1']},{t:'lleva',id:'b0'},{t:'lleva',id:'nadie'},{t:'separa',id:'b0'}])oir(m);ok(lista().length===3&&sano()&&!J(0).g,'los mensajes raros no hacen nada');
  /* azar: muchas órdenes seguidas y siempre queda todo en su sitio */
