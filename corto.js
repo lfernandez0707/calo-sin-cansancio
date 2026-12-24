@@ -10,7 +10,10 @@ const Corto=(()=>{
   app.querySelectorAll('img,svg,canvas,button,input,textarea,.map,.fl,.fi,.barra,.silla,.blk,.timer,.codigo b').forEach(e=>mete(e.getBoundingClientRect()));
   /* el número de cada regla se dibuja con CSS y no sale como texto */app.querySelectorAll('.pasos li').forEach(e=>{const r=e.getBoundingClientRect();g.selectNodeContents(e);mete(new DOMRect(r.left,r.top,g.getBoundingClientRect().left-r.left,r.height))});const f=document.getElementById('llena');if(f&&!f.hidden)mete(f.getBoundingClientRect());return l};
  const libre=(l,x,y,w,h)=>x>=0&&y>=0&&x+w<=innerWidth&&!l.some(r=>r.left<x+w&&r.right>x&&r.top<y+h&&r.bottom>y);
- function sitio(){const c=caja();if(!c||c.hidden)return false;const s=document.querySelector('#app .hoja,#app .podium,#app section');if(!s)return false;
+ function sitio(){const c=caja();if(!c||c.hidden)return false;
+  /* mientras las reglas estén entrando no se sabe qué hueco queda: en una tele lenta pueden tardar */
+  if([...document.querySelectorAll('.pasos li')].some(e=>e.getAnimations&&e.getAnimations().some(a=>a.playState!=='finished'))){c.classList.add('fuera');busca();return false}
+  const s=document.querySelector('#app .hoja,#app .podium,#app section');if(!s)return false;
   const R=s.getBoundingClientRect(),l=ocupado(),B=Math.min(R.bottom,innerHeight)-innerHeight*.022,q=c.querySelector('q');
   for(const al of [.46,.38,.31,.25]){const h=innerHeight*al,w=h*(c.dataset.p==='senala'||c.dataset.p==='susto'||c.dataset.p==='baila'?.98:.78),paso=innerWidth*.02;
    for(let x=R.right-w-innerWidth*.018;x>=R.left+innerWidth*.015;x-=paso)if(libre(l,x,B-h,w,h)){
