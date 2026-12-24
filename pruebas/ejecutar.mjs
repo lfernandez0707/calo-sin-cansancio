@@ -165,7 +165,7 @@ async function turnos(b,s,f='trola-turnos.js'){
 
 const encuestas=(b,s)=>turnos(b,s,'encuesta-reglas.js');
 
-const SIM=['doce','dibujo','linea','trola','encuesta','busca','buscaeq','maletin','todo','subasta','subastaeq','rosco','roscoeq','roscodos','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
+const SIM=['doce','dibujo','linea','trola','encuesta','busca','buscaeq','maletin','todo','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
  if(['version','consumo','memoria','fallos','turnos','encuestas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas})[arg[0]](b,s)}finally{await b.cerrar()}}
