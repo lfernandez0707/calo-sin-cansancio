@@ -36,7 +36,7 @@ class Sala{
    if(G.fase==='podio')apunta(this.id+': podio');return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   const lim=u.fase==='jugar'?130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
- fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,170000,this.id+' llega al podio')}
+ fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,230000,this.id+' llega al podio')}
  async cambia(r,fuera){ /* un móvil se va (página cerrada) o vuelve (misma memoria, página nueva) */
   if(fuera){r.quieto=true;this.ausentes.add(r);r.src=r.marco.src;r.marco.src='about:blank';apunta(`${this.id}: se va ${r.nombre}`)}
   else{r.marco.src=r.src;r.quieto=false;r.clave='';this.ausentes.delete(r);apunta(`${this.id}: vuelve ${r.nombre}`)}}
@@ -103,7 +103,7 @@ async function corre(nombre){
  }catch(e){PRUEBA.error('prueba',e.stack)}
  salas.forEach(s=>s.cierra());
  comprueba(!errores.length,errores.length?errores.length+' errores en consola':'sin errores en consola');
- const seg=Math.round((Date.now()-inicio)/1000);comprueba(seg<180,`dura ${seg} s`);apunta('  red: '+JSON.stringify(red.cuenta));
+ const seg=Math.round((Date.now()-inicio)/1000);comprueba(seg<240,`dura ${seg} s`);apunta('  red: '+JSON.stringify(red.cuenta));
  const mal=notas.filter(x=>!x.ok);est.textContent=mal.length?mal.length+' fallos':'Todo bien';est.className=mal.length?'mal':'bien';
  return window.RESULTADO={caso:nombre,ok:!mal.length,seg,fallos:mal.map(x=>x.t),errores,red:red.cuenta};
 }

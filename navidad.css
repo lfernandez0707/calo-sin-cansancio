@@ -7,3 +7,6 @@ body::after{content:'';position:fixed;inset:-300px 0 0;z-index:-1;pointer-events
 #llena{z-index:13}
 .home{margin-top:clamp(18px,2.6vw,36px)!important}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
+.fi.off{opacity:1;color:#75684f;border-color:#75684f;filter:grayscale(.8)}
+.fi.off b,.fi.off span{opacity:.8}
+.podium h2{text-wrap:balance}
