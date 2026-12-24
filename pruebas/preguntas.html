@@ -23,12 +23,17 @@ const llave=(k,q)=>{q=q.q||q;const m=k==='amigo'&&/^([^:]*@:) (.*)\?$/.exec(q);r
  /* cuando se acaba un tipo, sigue dando preguntas */
  caja.d={};P=carga();let ok=true;for(let i=0;i<c.reto.total+500;i++)if(!P.reto())ok=false;di(ok,'reto sigue después de agotarse');
  /* almacenamiento casi lleno: no falla, no repite en la sesión y conserva lo último al recargar */
- caja.d={otra:'x'.repeat(20000),'calo-fotos-2':JSON.stringify([{id:'w1',img:'a/b',a:1950,c:'x'}])};caja.tope=32000;P=carga();const s=new Set(),l=[];let rep=0;
+ caja.d={otra:'x'.repeat(20000),'calo-fotos-3':JSON.stringify([{id:'w1',img:'a/b',a:1950,c:'x'}])};caja.tope=32000;P=carga();const s=new Set(),l=[];let rep=0;
  for(let i=0;i<2500;i++){const y=P.cerca().q;if(s.has(y))rep++;s.add(y);l.push(y)}
  const g=(JSON.parse(caja.d['calo-vistas']||'{}').cerca||[]).length;P=carga();const ult=new Set(l.slice(-g));let r2=0;for(let i=0;i<200;i++)if(ult.has(P.cerca().q))r2++;
  di(!rep&&!r2&&g>100&&caja.d.otra.length===20000,`almacenamiento lleno: repetidas ${rep}, guardadas ${g}, repetidas al recargar entre las guardadas ${r2}`);
  caja.tope=0;caja.d={};P=carga();di(TIPOS.every(k=>P[k]()),'sin poder guardar nada, sigue funcionando');caja.tope=5e6;
- for(const x of ['null','[]','{"cerca":7}','{"cerca":[1,null]}','no es json','"a"']){caja.d={'calo-vistas':x,'calo-familia':x,'calo-fotos-2':x};let bien=true;try{P=carga();bien=TIPOS.every(k=>P[k]())&&!!P.foto()}catch(e){bien=false}di(bien,'historial estropeado: '+x)}
+ for(const x of ['null','[]','{"cerca":7}','{"cerca":[1,null]}','no es json','"a"']){caja.d={'calo-vistas':x,'calo-familia':x,'calo-fotos-3':x};let bien=true;try{P=carga();bien=TIPOS.every(k=>P[k]())&&!!P.foto()}catch(e){bien=false}di(bien,'historial estropeado: '+x)}
+ /* fotos: sin repetir y mitad en color, mitad en blanco y negro mientras haya de las dos */
+ caja.d={};P=carga();const F=P.fotos(),nb=F.filter(f=>!f.col).length,sal=[];for(let i=0;i<F.length;i++){if(i%20===19)P=carga();sal.push(P.foto())}
+ const mit=sal.slice(0,2*Math.min(nb,F.length-nb)-6),bn=mit.filter(f=>!f.col).length;
+ di(new Set(sal.map(f=>f.id)).size===F.length&&Math.abs(bn-mit.length/2)<=3,`fotos: ${F.length} distintas · ${bn} en blanco y negro entre las ${mit.length} primeras`);
+ di(F.every(f=>f.q&&f.c&&f.img&&f.a>1900&&f.a<2027&&Math.abs(f.lat)<90&&Math.abs(f.lon)<=180&&(f.col===0||f.col===1)),'fotos: todas con lugar, año, autor y licencia');
  caja.d={};P=carga();window.P=P;for(const k of TIPOS){const b=document.createElement('button');b.textContent='20 de '+k;b.onclick=()=>{$id('m').textContent=Array.from({length:20},()=>{const q=P[k]();return q.q?q.q+' → '+q.a+(q.n?' ('+q.n+')':''):q}).join('\n')};$id('b').append(b)}
  const b=document.createElement('button');b.textContent='Una foto';b.onclick=()=>{const f=P.foto(),i=new Image();i.src=/^http/.test(f.img)?f.img:'../'+f.img;i.title=i.alt=`${f.q}, ${f.a}. ${f.c}`;$id('f').prepend(i)};$id('b').append(b);
  document.title='Pruebas: '+document.querySelectorAll('li.mal').length+' fallos'})();
