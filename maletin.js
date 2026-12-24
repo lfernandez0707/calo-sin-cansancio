@@ -50,7 +50,8 @@ const Maletin=(()=>{
   d.cambia=o&&o.o==='cambio'?1:0;d.gana=ganador(G.mal.con,d.cambia);d.votos=ap;d.res={[d.decide]:o?o.o:''};
   const n=r=>quien(r).n;d.sol='¡Premio para '+n(d.gana)+'!';
   d.fin=!o?n('decide')+' no ha decidido: cada uno con el suyo.':d.gana==='mira'?n('mira')+' se sale con la suya.':n('decide')+' ha elegido bien.';
-  repartir(puntos({mira:d.mira,decide:d.decide},d.gana,ap,d.oro))}
+  /* si nadie ha tocado nada, nadie cobra por azar */
+  const nadie=!Object.keys(R).length;if(nadie)d.fin='Nadie ha jugado: sin turrones.';repartir(nadie?{}:puntos({mira:d.mira,decide:d.decide},d.gana,ap,d.oro))}
  const intriga=()=>G.paso>1?'Y dentro hay…':G.d.cambia?quien('decide').n+' dice: ¡cambio!':(G.d.res||{})[G.d.decide]?quien('decide').n+' se queda el suyo':quien('decide').n+' no se decide: no hay cambio';
  function tele(){
   const d=G.d,f=G.fase,abre=f==='reveal',susp=f==='suspense',pts=d.pts||{};
