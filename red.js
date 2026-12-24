@@ -14,7 +14,7 @@ async function conectar(codigo,esTele,alRecibir,alCambiar){
  const tema='calosc/'+Array.from(new Uint8Array(await h('calo-tema-'+codigo)).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('');
  const oigo=tema+(esTele?'/m':'/t'),digo=tema+(esTele?'/t':'/m'),vistos=new Set();
  const casi=ms=>ms*(.75+Math.random()*.5);/* con azar, para que 16 móviles no vuelvan todos a la vez */
- let acabado=false,contesta=0,conLatido=false,ultimo=Date.now(),despierto=0;
+ let acabado=false,contesta=0,conLatido=false,ultimo=Date.now(),despierto=0,conTele=Date.now();/* conTele: última vez que algún enlace iba y volvía */
  /* un hueco por servidor. s.sub: desde cuándo está suscrito; s.viejo: el enlace anterior, que sigue sirviendo hasta que entra el nuevo */
  const cs=SERVIDORES.map(()=>null),nombre=SERVIDORES.map(()=>0),caidas=SERVIDORES.map(()=>0),mudas=SERVIDORES.map(()=>0),piden=SERVIDORES.map(()=>0);
  const enlaces=()=>cs.flatMap(s=>s?s.viejo?[s,s.viejo]:[s]:[]);
@@ -37,20 +37,23 @@ async function conectar(codigo,esTele,alRecibir,alCambiar){
    if(m._l){
     if(esTele){const nuevo=!s.oye.has(m.d);if(typeof m.d==='string'&&m.d.length<20&&(s.oye.size<80||!nuevo))s.oye.set(m.d,t);if(Array.isArray(m.e))m.e.forEach(x=>{if(x in piden)piden[x]=t});
      /* al que llega se le contesta enseguida */if(nuevo&&!contesta)contesta=setTimeout(()=>{contesta=0;enlaces().forEach(late)},250)}
-    else{conLatido=true;if(Array.isArray(m.o)&&m.o.includes(s.id)){s.bien=t;mudas[i]=0}}
+    else{conLatido=true;if(Array.isArray(m.o)&&m.o.includes(s.id)){s.bien=conTele=t;mudas[i]=0}}
     return}
-   if(!conLatido)s.bien=t;/* tele con la versión anterior, sin latido */
+   if(!conLatido)s.bien=conTele=t;/* tele con la versión anterior, sin latido */
    if(vistos.has(m._))return;vistos.add(m._);if(vistos.size>800)vistos.delete(vistos.values().next().value);alRecibir(m)}catch(e){if(!(e instanceof DOMException))console.error(e)}});
  };
  cs.forEach((_,i)=>abrir(i));
  const vigila=()=>{
   if(acabado)return;const t=Date.now();if(t-ultimo>5000)despierto=t;/* el móvil estaba dormido: se le da tiempo a oír antes de juzgar */ultimo=t;const solo=!vivo();
+  /* sin ningún enlace bueno y con la tele oída hace poco, se busca deprisa: cada 4 s los primeros 45 s y cada 8 s
+     hasta los 2 minutos. Después, la tele estará cerrada y se vuelve a la espera larga */
+  const falta=t-conTele,prisa=cs.some(x=>x.sub&&t-x.bien<MUDO)||falta>120000?0:falta<45000?4000:8000;
   cs.forEach((s,i)=>{
    if(s.muerto){if(solo&&s.vuelve-t>2500)s.vuelve=t+casi(1500);else if(t>=s.vuelve)abrir(i);return}
    if(!s.sub){if(t-s.nace>INTENTO+3000)cae(s);return}
    if(esTele){if(t-Math.max(s.sub,s.oido,despierto)>MUDO_TELE*1.5**Math.min(3,mudas[i])&&t-piden[i]<MUDO&&cs.some(x=>x!==s&&x.sub&&t-x.oido<MUDO)){mudas[i]++;abrir(i)}else if(t-s.oido<MUDO)mudas[i]=0;return}
    /* a un enlace nuevo la tele le contesta enseguida: si no, mal nodo. Cada fallo seguido alarga la espera (puede que la tele esté cerrada) */
-   if(t-Math.max(s.sub,s.bien,despierto)>(s.azar=s.azar||casi(1))*Math.min(60000,(s.bien?MUDO:NUEVO)*1.5**mudas[i])){mudas[i]++;abrir(i)}});
+   if(t-Math.max(s.sub,s.bien,despierto)>(s.azar=s.azar||casi(1))*(prisa?s.bien?MUDO:prisa:Math.min(60000,(s.bien?MUDO:NUEVO)*1.5**mudas[i]))){mudas[i]++;abrir(i)}});
  };
  const reloj=setInterval(vigila,500),pulso=setInterval(()=>enlaces().forEach(late),LATIDO);
  /* Al desbloquear el móvil un enlace puede parecer vivo y estar muerto: se rehacen los que llevan `ms` sin oír nada.
