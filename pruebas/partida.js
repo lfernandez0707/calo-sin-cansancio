@@ -123,7 +123,7 @@ const CASOS={
   const mira=setInterval(()=>{const G=s.G;if(!G||G.juego!=='trola'||!['jugar','votar'].includes(G.fase))return;miradas++;
    const mal=/"(verdad|trola)"|"era"/,c=s.robots.find(r=>r.M&&r.M.id===G.d.prota),a=c&&lee(c.marco,'(JSON.parse(memo("trola")||"{}")).arr');
    for(const [q,o] of [['la tele',G],...s.robots.filter(r=>r!==c&&r.E&&r.E.k===G.k&&['jugar','votar'].includes(r.E.fase)).map(r=>[r.nombre,r.E])]){const t=limpia(o);if(mal.test(t)||a&&t.includes(a.slice(0,30)))fugas.add(q+' en '+G.d.paso)}},60);
-  const paso=(p,mas)=>enFase(s,p==='voto'||p==='abre'?'votar':'jugar',G=>G.d.paso===p&&(!mas||mas(G))),cuenta=()=>s.robots.find(r=>r.M.id===s.G.d.prota),papel=r=>JSON.parse(lee(r.marco,'memo("trola")')||'{}');
+  const paso=(p,mas)=>enFase(s,p==='voto'||p==='abre'?'votar':'jugar',G=>G.d.paso===p&&(!mas||mas(G))),cuenta=()=>s.robots.find(r=>r.M&&r.M.id===s.G.d.prota),papel=r=>JSON.parse(lee(r.marco,'memo("trola")')||'{}');
   const quietos=v=>s.robots.forEach(r=>{if(!s.ausentes.has(r))r.quieto=v}),reloj=n=>lee(s.tele,`G.hasta=Date.now()+${n};emitir()`),hanContado=[];
   const lleva=async(r,sel)=>{comprueba(await hasta(()=>r.toca(sel),8000),'aparece '+sel)};
   /* ronda 1: recargar el móvil de quien cuenta, y la tele al votar */
