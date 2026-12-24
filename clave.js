@@ -118,7 +118,7 @@ async function arrancar(g){
  G={...nueva(),...g};await toma(G.codigo);try{sessionStorage.setItem(GUARDA,G.codigo)}catch(e){}
  lista().forEach(p=>p.visto=Date.now());despierta();guardar();
  try{red=await conectar('soplo-'+G.codigo,true,oir,()=>{pintar();emitir()})}catch(e){poner(sinRed);return}
- pintar();let n=0;setInterval(()=>{if(++n%3===0)emitir();pintar()},1000);
+ pintar();let n=0;setInterval(()=>{if(++n%3===0)emitir();if(n%25===0&&lista().some(vivo))red.renovar(20000);pintar()},1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()});
 }
 /* lo que ven todos los móviles. Los colores sin destapar no salen de aquí hasta que acaba la partida */
@@ -250,6 +250,8 @@ async function abrirMovil(codigo){
  pintaM();if(M.dentro)despierta();
  try{if(!M.id||!M.priv)await identidad();M.r=await conectar('soplo-'+codigo,false,oirM,v=>{M.red=v;if(v)hola(1);avisoM()})}catch(e){poner(sinRed);return}
  setInterval(()=>{hola();reenvia();const t=Date.now();if(t-(M.oido||M.ini)>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);M.r.renovar(8000)}avisoM()},2500);
+ /* un servidor puede tener el enlace abierto y no entregar nada: si lleva 20 s mudo y el otro funciona, se rehace */
+ setInterval(()=>{if(M.dentro&&Date.now()-M.oido<9000)M.r.renovar(20000)},25000);
  const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);hola(1);reenvia();despierta();avisoM()};
  document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});addEventListener('online',vuelve);addEventListener('offline',avisoM)}
 const hola=ya=>{if(M.r&&M.dentro)M.r.decir({t:'hola',id:M.id,f:M.f,n:M.n,pub:M.pub,ya:ya||!E?1:0})};
