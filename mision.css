@@ -1,0 +1,28 @@
+/* Misión secreta. Se carga después de amigo.css, que pone la base de esta página y de la ruleta */
+.msala .dos{margin:1.2vh 0;gap:2.4vw}.msala .qrbox :is(img,canvas){width:min(32vh,60vw)}.msala .dir{margin:1vh 0 0;font-size:.72em;text-align:center;max-width:36vh;overflow-wrap:anywhere}.msala .dir b{font-size:1.5em;color:var(--red)}
+.amg .reglas{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:1.1vh}.amg .reglas li{display:block;position:relative;padding-left:2.3em;white-space:normal;font-weight:600;font-size:1.08em;line-height:1.22}
+.reglas li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:0;display:grid;place-items:center;width:1.6em;height:1.6em;font:400 .95em var(--tit);color:var(--cr);background:var(--red);border:3px solid var(--ink);border-radius:50%}.reglas li:nth-child(even)::before{background:var(--teal)}
+.amg .reglas li b{all:unset;font-weight:800;color:var(--red);background:none!important}
+.msala .status{margin:0 0 .6vh;font-weight:800;text-align:left}
+.mgente{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.7vh .7vw;margin-bottom:1vh}.mgente li{display:block}.mgente li>*{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 .3em;width:100%;min-height:2.9em;padding:.15em .3em;border:2px dashed #1b120c66;border-radius:12px;background:none;font:800 .8em/1.05 var(--txt);color:var(--ink);text-align:left}
+.mgente .busto{grid-row:1/3;height:2.6em}.mgente li>div .busto{opacity:.4}.mgente li>div span{opacity:.65;grid-row:1/3}.mgente span{overflow-wrap:anywhere;font-size:.93em}.mgente .busto{height:2.3em}.mgente small{font-size:.78em;font-weight:600}
+.mgente .con{border:3px solid var(--ink);background:#fffdf2;cursor:pointer}.mgente .on{background:var(--yel)}
+.msala .mandos .red{font:400 1.15em var(--tit)}
+/* la revelación */
+.mreve .gran{font-size:min(13vh,calc(62vw/var(--l)))}.mreve .nota{margin:0;font:400 1.5em var(--guion)}.mreve .quien .busto{animation:asiente 1.4s steps(5) infinite alternate;transform-origin:50% 100%}
+.sobre{position:relative;width:min(38vh,70vw);aspect-ratio:1.6;margin:2.5vh 0;border:5px solid var(--ink);border-radius:14px;background:linear-gradient(to bottom right,#0000 49.3%,var(--ink) 49.4% 50.6%,#0000 50.7%) 0 0/50% 58% no-repeat,linear-gradient(to bottom left,#0000 49.3%,var(--ink) 49.4% 50.6%,#0000 50.7%) 100% 0/50% 58% no-repeat,#e8d19c;box-shadow:0 7px 0 var(--ink);display:grid;place-items:end center;animation:mece 1.5s steps(9) infinite alternate}
+.sobre b{margin-bottom:.35em;padding:0 .4em;border:4px solid var(--red);border-radius:8px;color:var(--red);font:400 1.25em/1.3 var(--tit);transform:rotate(-5deg);background:#f4e5bf}
+.telegrama{margin:1.2vh 0;padding:.6em .8em;border:4px solid var(--ink);border-radius:18px;background:#fffdf2;box-shadow:0 6px 0 var(--ink);font:800 min(2.7vw,5.2vh)/1.18 var(--txt);animation:golpe .6s steps(8) both}
+.sellazo{margin:.6vh 0;font:400 min(4.4vw,8.4vh)/1.1 var(--tit);color:var(--yel);-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;text-shadow:.04em .07em 0 var(--ink);animation:golpe .6s steps(8) both}.sellazo.no{color:#d8c79c}.sellazo.pi{color:#ff5a3c}
+.mreve .q2{margin:1vh 0}.fallos .btn{font-size:.92em}
+.podioa .muchos .busto{height:7vh}.podioa .muchos figcaption{font-size:.6em}
+.mlista ul{list-style:none;margin:1.5vh 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7vh 1vw;text-align:left}.mlista li{display:flex;gap:.5em;align-items:center;border:2px solid var(--ink);border-radius:12px;background:#fffdf2;padding:.15em .5em;font-size:.8em;line-height:1.15}.mlista li.si{background:var(--yel)}.mlista li.pi{background:#ffc9b3}.mlista .busto{height:2.7em}.mlista span{display:block}.mlista b{font-weight:800}.amg .mlista h1{font-size:min(3.4vw,5.6vh)}.mlista ul{margin:.8vh 0;gap:.55vh 1vw}.mlista li{font-size:.74em}.mlista .row{margin:0}.finalm .lado ol li.lider span{color:var(--red)!important}
+/* el móvil */
+.mmov .mov{display:flex;flex-direction:column;gap:12px}.mmov .mov>*{margin:0}.mmov .mov .btn{margin:0 0 6px;width:100%}.mmov .mov h2{font-size:27px;line-height:1.1}.amov.mmov .mc{margin:0}.mmov .solo .busto{height:26vh}
+.papel{display:grid;place-items:center;min-height:142px;padding:12px;border:4px solid var(--ink);border-radius:18px;text-align:center;font:400 27px/1.15 var(--tit);color:var(--red);background:repeating-linear-gradient(-45deg,#e8d19c 0 14px,#f4e5bf 14px 28px);-webkit-user-select:none;user-select:none}
+.papel.ve{font:800 21px/1.22 var(--txt);color:var(--ink);background:#fffdf2}
+#mira{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;font-size:20px;padding-inline:.4em}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par .btn{font-size:17px;padding-inline:.3em;min-height:56px}.mmov details{font-size:16px}.mmov summary{font-weight:800;min-height:32px;cursor:pointer}.mmov details p{margin:4px 0}
+.mmov .guardada{font-size:14px;line-height:1.25}.tuyam{padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fffdf2;font-weight:800}
+@media (max-width:860px){.mgente{grid-template-columns:repeat(2,minmax(0,1fr))}.mlista ul{grid-template-columns:1fr}.mreve .gran{font-size:12vw}.telegrama{font-size:22px}.sellazo{font-size:8vw}.msala .qrbox{margin:auto}.msala .dir{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.sobre,.telegrama,.sellazo,.mreve .quien .busto{animation:none}}
