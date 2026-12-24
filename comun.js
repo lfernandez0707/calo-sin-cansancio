@@ -7,15 +7,24 @@ let toastT;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
 
 let ac;
-function A(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
-function tone(f,d,type,vol,at){const a=A();if(!a||S.muted)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+/* salida común: un volumen para la música y otro para los efectos, y un tope suave que evita la saturación */
+const fuerza=v=>v===undefined?1:(v/.8)**2;
+function maestro(a){
+ const m=a.createGain(),e=a.createGain(),p=a.createGain(),w=a.createWaveShaper(),c=new Float32Array(4097);
+ for(let i=0;i<c.length;i++){const x=(i-2048)/1024,y=Math.abs(x);c[i]=Math.sign(x)*(y<.6?y:.6+.33*Math.tanh((y-.6)/.33))}
+ w.curve=c;p.gain.value=.5;m.gain.value=fuerza(S.vm);e.gain.value=fuerza(S.ve);m.connect(p);e.connect(p);p.connect(w);w.connect(a.destination);
+ a.musica=m;a.efectos=e;a.tope=w;return{musica:m,efectos:e}}
+function A(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();maestro(ac)}if(ac.state!=='running'&&ac.state!=='closed'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}return ac}catch(e){return null}}
+/* los efectos se afinan con el acorde que esté tocando la banda */
+const afinado=(f,at)=>{try{return Banda.afina(f,at)}catch(e){return f}};
+function tone(f,d,type,vol,at){const a=A();if(!a||S.muted)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=afinado(f,at);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.efectos);o.onended=()=>g.disconnect();o.start(t);o.stop(t+d+.05)}
 let nbuf;
-function hit(at,vol,len,freq){const a=A();if(!a||S.muted)return;if(!nbuf){nbuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t=a.currentTime+at,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nbuf;f.type='bandpass';f.frequency.value=freq||1800;f.Q.value=.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+(len||.08));s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random()*.5);s.stop(t+(len||.08)+.02)}
+function hit(at,vol,len,freq){const a=A();if(!a||S.muted)return;if(!nbuf){nbuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t=a.currentTime+at,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nbuf;s.loop=true;f.type='bandpass';f.frequency.value=freq||1800;f.Q.value=.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+(len||.08));s.connect(f).connect(g).connect(a.efectos);s.onended=()=>{f.disconnect();g.disconnect()};s.start(t,Math.random()*.5);s.stop(t+(len||.08)+.02)}
 function drumroll(sec){for(let t=0;t<sec;t+=.045)hit(t,.12+.5*(t/sec),.07,1500);hit(sec,.9,1.2,3500);tone(98,.5,'sine',.5,sec)}
 function fanfare(){[523,659,784,1047].forEach((f,i)=>{tone(f,.35,'square',.08,i*.13);tone(f,.4,'triangle',.18,i*.13)});tone(1047,1,'triangle',.22,.55);tone(1319,1,'triangle',.15,.55)}
 const ding=()=>{tone(1319,.25,'triangle',.25);tone(1760,.5,'triangle',.2,.1)};
 const tick=()=>tone(880,.08,'square',.08);
-const buzz=()=>{tone(140,.7,'sawtooth',.25);tone(147,.7,'sawtooth',.2)};
+const buzz=()=>{let r=0;try{r=Banda.raiz()}catch(e){}r=r||140;tone(r,.7,'sawtooth',.25);tone(r*1.05,.7,'sawtooth',.2)};
 
 const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(n){cv.width=innerWidth;cv.height=innerHeight;const cols=['#f3ead2','#e0d2ae','#a8261c','#221c15','#cbbb92','#28506e'];for(let i=0;i<(n||260);i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*6,vy:2+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:8+Math.random()*10,h:5+Math.random()*7,c:cols[i%cols.length]});if(!raf)raf=requestAnimationFrame(step)}
