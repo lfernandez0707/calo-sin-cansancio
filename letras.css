@@ -10,7 +10,7 @@
 @keyframes ltsale{0%{transform:scaleX(0);background:#f0b428}55%{transform:scale(1.18,1.12);background:#f0b428}100%{transform:none}}
 .ltab{display:grid;grid-auto-flow:column;grid-auto-columns:auto;align-items:center;justify-content:center;gap:2.5vw;width:100%;min-height:calc(var(--z)*14vh)}
 .ltq{display:flex;align-items:center;gap:1vw;min-width:0}.ltq .cara{height:calc(var(--z)*14vh);width:auto;flex:none}
-.ltz .lema{font:400 calc(var(--z)*4.6vh)/1.1 var(--tit);color:var(--red);overflow-wrap:anywhere}.ltab:has(.ltro) .ltq{width:40vw}.entele .centro .ltz .note{font-size:calc(var(--z)*2.9vh)}.ltz .row{margin-top:.5em}
+.ltz .lema{font:400 calc(var(--z)*4.6vh)/1.1 var(--tit);color:var(--red);overflow-wrap:anywhere}.ltab:has(.ltro) .ltq{width:40vw}.entele .centro .ltz .note{font-size:calc(var(--z)*3.9vh);line-height:1.1}.ltq:not(:has(.cara)),.mov .ltmp~p{text-align:center}.ltz .row{margin-top:.5em}
 /* una tira que corre bajo un puntero */
 .ltro{--w:calc(var(--z)*17vh);position:relative;width:calc(var(--w)*2.9);height:calc(var(--z)*11vh);overflow:hidden;border:4px solid var(--ink);border-radius:14px;background:var(--ink)}
 .lttira{display:flex;height:100%;transform:translateX(calc(var(--w)*(.95 - var(--a))))}
