@@ -93,6 +93,7 @@ const familia=()=>{if(!FAM){try{FAM=JSON.parse(localStorage.getItem('calo-famili
 function apuntaFam(f,n,deEnlace){if(!Personajes.vale(f)||!n||familia().fijo&&!deEnlace||familia()[f]===n)return;familia()[f]=n;try{localStorage.setItem('calo-familia',JSON.stringify(FAM))}catch(e){}}
 /* nombres del enlace privado: 16 separados por comas, en el orden de los personajes, en base64url */
 function ponFamilia(b){try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',');if(l.length!==Personajes.LISTA.length)throw 0;familia().fijo=1;l.forEach((n,i)=>apuntaFam('@'+(i+1),n.trim().slice(0,14),1));toast('La familia ya está en esta tele')}catch(e){toast('Ese enlace de la familia está incompleto')}}
+function olvidaFam(f,n){if(familia().fijo||familia()[f]!==n)return;delete familia()[f];try{localStorage.setItem('calo-familia',JSON.stringify(FAM))}catch(e){}}
 let eligiendo=false,enMarcha=false;
 async function abrirTele(){
  let g=null,oferta=null;try{g=JSON.parse(sessionStorage.getItem(CLAVE))}catch(e){}
@@ -202,7 +203,7 @@ function oir(m){
  if(!p)return;p.visto=Date.now();
  if(m.t==='equipo'){if(unMovil()&&(G.fase==='sala'||!lleno(p)))formar(p,m);return}
  if(m.t==='repre'){if(G.fase==='elegir'&&m.k===G.k)elegido(p,m.i);return}
- if(m.t==='cara'&&!unMovil()&&caraOk(m.f,m.id)&&p.f!==m.f){p.f=m.f;apuntaFam(m.f,p.n);if(G.fase==='sala')pintar();else fichas();emitir();return}
+ if(m.t==='cara'&&!unMovil()&&caraOk(m.f,m.id)&&p.f!==m.f){olvidaFam(p.f,p.n);p.f=m.f;apuntaFam(m.f,p.n);if(G.fase==='sala')pintar();else fichas();emitir();return}
  if(m.t==='adios'&&G.fase==='sala'){delete G.j[m.id];G.orden=G.orden.filter(x=>x!==m.id);pintar();emitir();return}
  if(m.t==='r'&&m.k===G.k&&(G.fase==='jugar'||G.fase==='votar'))responder(p,m.v);
  if(m.t==='otra'&&m.id===capitan()&&m.k===G.k)otra();
@@ -302,12 +303,20 @@ function quitar(id){
  if(G.desem&&G.fase==='jugar'){G.desem.ids=G.desem.ids.filter(i=>i!==id);if(new Set(G.desem.ids.map(i=>porEquipos()?G.j[i].e:i)).size<2){podio();return}}
  if(G.fase!=='gira')pintar();emitir();if(G.fase==='jugar'||G.fase==='votar')comprobar();if(G.fase==='elegir')comprobarRep();
 }
+/* al pasar a «un móvil por equipo» se guarda quién era cada uno; al volver, recupera su nombre y su personaje.
+   El nombre del equipo ya formado también se guarda, por si vuelven a ese modo */
+function cambiaModo(era){
+ if(!era)lista().forEach(p=>{p.yo={n:p.n,f:p.f};const c=(p.m||[]).find(m=>m.i===p.cp);if(c&&p.eqn){p.n=p.eqn;p.f=c.f}});
+ else lista().forEach(p=>{if((p.m||[]).length)p.eqn=p.n;if(p.yo){p.n=p.yo.n;p.f=p.yo.f;delete p.yo}else if(Personajes.vale(p.f))p.f=G.orden.indexOf(p.id)%8});
+ lista().forEach((p,i,l)=>{const b=p.n;let j=2;while(l.slice(0,i).some(x=>x.n.toLowerCase()===p.n.toLowerCase()))p.n=b.slice(0,11)+' '+j++});
+}
 function ajustar(k,v){
- const c=G.cfg;if(G.fase!=='sala')return;
+ const c=G.cfg,era=unMovil();if(G.fase!=='sala')return;
  if(k==='juego'){const q=c.juegos.includes(v)?c.juegos.filter(j=>j!==v):[...c.juegos,v];if(!q.length){toast('Deja al menos un juego');return}c.juegos=q}
  if(k==='dur')c.dur=v;if(k==='ritmo')c.ritmo=v;
  if(k==='eq'){c.eq=+v;if(c.eq>1)barajar()}
  if(k==='todo'){G.cfg=cfgNormal()}
+ if(unMovil()!==era)cambiaModo(era);
  tick();pintar();panel();emitir();
 }
 function girar(){
