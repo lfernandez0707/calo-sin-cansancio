@@ -51,7 +51,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 /* el título y los botones no encogen; las reglas ocupan lo que quede: tele.js ajusta --z hasta que caben y, si ni así, se desplazan */
 .titj{font-size:calc(var(--z,1)*min(4.6vw,8.4vh))}
 .cartel{grid-template-rows:minmax(0,1fr);--z:1}.cartel>div:last-child{display:flex;flex-direction:column;justify-content:center;min-height:0;height:100%}
-.cartel :is(.titj,.pie){flex:none}.cartel .pasos{position:relative;flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;margin:.7em 0;font-size:calc(var(--z)*1em)}.cartel .pie{margin-top:.2em}.cartel .ill{max-height:100%;min-height:0}
+.cartel :is(.titj,.pie){flex:none}.cartel .pasos{position:relative;flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;margin:.7em 0;font-size:calc(var(--z)*1em)}.cartel .pie{margin-top:.2em}.cartel .ill{align-self:stretch;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:center}.cartel .ill>*{max-height:100%;object-fit:contain}
 /* centro: --z lo ajusta tele.js para que todo quepa */
 .centro{position:relative;--z:1}
 .entele .juego{padding-bottom:2.6vh;grid-template-rows:auto minmax(0,1fr) auto}
