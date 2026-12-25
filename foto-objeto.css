@@ -1,0 +1,7 @@
+/* fotos de los objetos: van donde iba el dibujo y crecen con él */
+.fobj{display:inline-block;vertical-align:middle;height:1.3em;width:auto;max-width:min(2.1em,100%);object-fit:contain;background:#fff;border:max(3px,.018em) solid var(--ink);border-radius:max(10px,.07em);box-shadow:0 .02em .06em #0004}
+.enmovil .fobj{height:auto;width:1.7em;max-height:1.7em;border-width:2px;border-radius:8px}
+.prres .q2 .fobj{border-width:3px}
+/* un solo producto: la foto a la izquierda, grande, y el nombre al lado */
+.entele .n1 .prcosa:has(.fobj){grid-template-columns:auto minmax(0,auto);column-gap:1.4em;align-content:center;align-items:center;text-align:left;justify-items:start}.entele .n1 .prcosa:has(.fobj) .prdib{grid-row:1/3}.entele .n1 .prcosa:has(.fobj) b{align-self:end}.entele .n1 .prcosa:has(.fobj) small{align-self:start}
+.entele .n1:not(.mini) .fobj{height:1.75em;max-width:2.7em}
