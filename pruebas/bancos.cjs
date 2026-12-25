@@ -22,7 +22,7 @@ const res=[];
  unicas([...l,...BANK.cerca,...BANK.facil,...BANK.navidad.cerca].map(x=>x.q),'cerca');res.push(`cerca ${l.length} (${[1,2,3].map(nv).join('/')})`)}
 /* ---- todo a una ---- */
 {const l=filas('todo.js','PREGUNTAS=`');
- l.forEach(x=>{A.equal(x.length,6,x.join('|'));const[n,q,...o]=x;A('123'.includes(n)&&n.length===1,q);limpio(q,110,'todo');pregunta(q,'todo');o.forEach(t=>limpio(t,46,'todo, opción'));A.equal(new Set(o.map(llana)).size,4,'todo, opciones iguales: '+q)});
+ l.forEach(x=>{A.equal(x.length,6,x.join('|'));const[n,q,...o]=x;A('123'.includes(n)&&n.length===1,q);limpio(q,110,'todo');pregunta(q,'todo');o.forEach(t=>limpio(t,46,'todo, opción'));A.equal(new Set(o.map(llana)).size,4,'todo, opciones iguales: '+q);A(!/[^\s«»¿?]{19}/.test(q),'todo, una palabra no cabe en el móvil: '+q)});
  [1,2,3].forEach(k=>A(l.filter(x=>+x[0]===k).length>=28,'todo, pocas del nivel '+k));unicas(l.map(x=>x[1]),'todo');res.push(`todo ${l.length}`)}
 /* ---- qué pesa más ---- */
 {const l=filas('pesa.js','const P=`'),T={};

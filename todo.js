@@ -63,7 +63,6 @@ const Todo=(()=>{
 1|¿En qué isla nació Napoleón?|En Córcega|En Elba|En Santa Elena|En Sicilia
 1|¿De qué país viene la costumbre de poner un árbol de Navidad en casa?|De Alemania|De Noruega|De Finlandia|De Estados Unidos
 1|¿Qué villancico es una canción que nació en inglés?|El tamborilero|Campana sobre campana|Los peces en el río|Hacia Belén va una burra
-1|¿A qué tiene miedo quien sufre hipopotomonstrosesquipedaliofobia?|A las palabras largas|A los hipopótamos|A los monstruos|A los exámenes
 1|¿Dónde se inventó el juego del ajedrez?|En la India|En Persia|En China|En Grecia
 1|¿De qué país es típica la tarta Selva Negra?|De Alemania|De Austria|De Suiza|De Hungría
 2|¿Cuál de estas ciudades queda más al norte?|París|Montreal|Toronto|Nueva York
