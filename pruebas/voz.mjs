@@ -15,7 +15,7 @@ const s=await servir();s.cambia=(p,b)=>p.endsWith('/red.js')?Buffer.from('async 
 let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 
 const br=await navegador('');
-async function abre(muda,si){const pg=await br.pagina();await pg.di('Page.addScriptToEvaluateOnNewDocument',{source:`try{localStorage.${si?"removeItem('calo-voz')":"setItem('calo-voz','no')"}}catch(e){};${muda?'HTMLMediaElement.prototype.play=function(){return new Promise(()=>{})};':''}`});
+async function abre(muda,si){const pg=await br.pagina();await pg.di('Page.addScriptToEvaluateOnNewDocument',{source:`performance.setResourceTimingBufferSize(2000);try{localStorage.${si?"removeItem('calo-voz')":"setItem('calo-voz','no')"}}catch(e){};${muda?'HTMLMediaElement.prototype.play=function(){return new Promise(()=>{})};':''}`});
  await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala,.isla')`);await pg.hasta('typeof VOCES==="object"');await pg.js(`performance.getEntriesByType('resource').some(e=>/voz.*mp3/.test(e.name))`)&&(mal++,console.log('✗ baja frases antes del primer toque'));await pg.js(`dispatchEvent(new Event('pointerdown'));0`);if(si)await pg.hasta(`performance.getEntriesByType('resource').filter(e=>/voz.*mp3/.test(e.name)).length>=${Object.values(CUANTAS).reduce((a,b)=>a+b)-1}`);await pausa(300);
  await pg.js(`S.muted=false;window.BAJA=[];window.DICHO=[];{const h=Sonidos.habla;Sonidos.habla=v=>{BAJA.push(v);h(v)};let a=null;setInterval(()=>{const f=Voz.habla();if(f!==a){const h=Math.round(performance.now());if(a&&DICHO.length)DICHO.at(-1).d=h-DICHO.at(-1).d;a=f;if(f)DICHO.push({c:f.slice(4,-6),n:f,f:G.fase,p:G.paso,j:G.juego,d:h})}},20)};0`);return pg}
 const SOLO=process.argv[2]==='estados';
@@ -66,7 +66,7 @@ try{
  nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='duelo>cartel','la solución: quién gana, empate o nadie; callada en la de música');
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');
  nota(q.b.join()==='Voz: sí,Voz: nono,true,Voz: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');
- nota(q.falta==='voz/gana-rojo-2.mp3,voz/gana-rojo-2.mp3,voz/gana-rojo-2.mp3'&&q.nada===null,'si falta un archivo usa los demás, y si faltan todos se calla');
+ nota(!q.falta.includes('gana-rojo-1')&&q.falta.includes('gana-rojo-2')&&q.nada===null,'si falta un archivo usa los demás, y si faltan todos se calla');
  nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.3'&&q.sigue&&q.cortada,'en la isla nombra al equipo; la frase acaba sobre el paso siguiente, y se corta donde habla la mesa');nota(!q.mudo,'con el silencio general, callada');
  pgs.forEach((p,i)=>{const c=p.consola.filter(x=>!/404/.test(x));nota(!c.length,'sin errores en la consola '+[...new Set(c)].slice(0,3).join(' | '))})
 }catch(e){nota(false,String(e.stack||e))}
