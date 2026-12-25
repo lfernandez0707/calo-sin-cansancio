@@ -101,7 +101,7 @@ const Juntos=(()=>{
   if(m.t==='lleva'){if(c&&releva(c.a,m.id)){Equipos.asienta();toast('Ahora contesta '+nomT(m.id));if(G.fase!=='gira')pintar();panel();emitir()}return true}
   if(m.t==='mote'&&typeof m.n==='string'){const g=grupoDe(m.id);if(g){const t=m.eq?moteEq(g.e,m.n):mote(g,m.n);if(t)toast(t)}return true}
   if(m.t==='adios'&&G.fase==='sala'){if(!adios(m.id))return false;pinta();return true}
-  if(m.t==='cara'&&p&&p.g){const x=mia(p);if(caraOk(m.f,m.id)&&x&&x.f!==m.f){olvidaFam(x.f,x.n);x.f=m.f;x.i=Personajes.vale(m.f)?m.f:'x'+azar(4);apuntaFam(m.f,x.n);pon(p);Equipos.asienta();if(G.fase==='sala')pintar();else fichas();emitir()}return true}
+  if(m.t==='cara'&&m.f!==undefined&&p&&p.g){/* con «a» es de Cara a cara: quién ha ganado */const x=mia(p);if(caraOk(m.f,m.id)&&x&&x.f!==m.f){olvidaFam(x.f,x.n);x.f=m.f;x.i=Personajes.vale(m.f)?m.f:'x'+azar(4);apuntaFam(m.f,x.n);pon(p);Equipos.asienta();if(G.fase==='sala')pintar();else fichas();emitir()}return true}
   return !p&&!!c}
  /* una vez por segundo: si se apaga el móvil que representa, sigue otro del grupo */
  /* quien acaba de volver espera seis segundos: si la que se ha quedado muda es la tele, el que representa saluda enseguida y no se le quita */

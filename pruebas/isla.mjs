@@ -80,7 +80,7 @@ try{
    /* rota */
    mesa(6,2);seguir();const sale={};let g=0;while(G.fase!=='podio'&&g++<3000){if(G.fase==='isla'&&G.isla.paso==='turno'&&!G.isla.otra){const k=G.isla.tir.id;sale[k]=(sale[k]||0)+1}empuja()}if(Object.keys(sale).length<5)mal.push('no rota: '+JSON.stringify(sale));
    /* llega gente */
-   mesa(3,0);seguir();oir({t:'hola',id:'nuevo',n:'Tardón',ses:'q'});G.j.nuevo.visto+=9e8;latido();if(G.isla.f.length!==4)mal.push('quien llega no tiene ficha');oir({t:'hola',id:'nuevo2',n:'Tardona',ses:'q'});G.j.nuevo2.visto+=9e8;latido();if(G.isla.f.length!==4||!G.isla.con.nuevo2)mal.push('la quinta persona no acompaña a nadie');g=0;while(G.fase!=='podio'&&g++<3000)empuja();if(G.fase!=='podio')mal.push('se atasca con gente nueva');
+   mesa(3,0);seguir();oir({t:'hola',id:'nuevo',n:'Tardón',ses:'q'});G.j.nuevo.visto+=9e8;latido();if(G.isla.f.length!==4)mal.push('quien llega no tiene ficha');oir({t:'hola',id:'nuevo2',n:'Tardona',ses:'q'});G.j.nuevo2.visto+=9e8;latido();if(G.isla.f.length!==4||lista().length!==4||!lista().some(p=>p.g&&p.g.some(m=>m.n==='Tardona'&&m.t==='nuevo2')))mal.push('la quinta persona no entra en un equipo');g=0;while(G.fase!=='podio'&&g++<3000)empuja();if(G.fase!=='podio')mal.push('se atasca con gente nueva');
    /* cambia de móvil */
    mesa(4,0);seguir();hasta('turno');const q=G.isla.tir.id,np=G.isla.f.length;cambiarId(q,'otroid');if(G.isla.tir.id!=='otroid'||!G.isla.f.some(f=>f.id==='otroid')||JSON.stringify(G.isla).includes('"'+q+'"'))mal.push('cambiar de móvil pierde la ficha');
    /* saltar */
