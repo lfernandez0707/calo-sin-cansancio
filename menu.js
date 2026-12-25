@@ -17,7 +17,7 @@ const leer=k=>{try{return JSON.parse(memoria(k))}catch(e){return null}};
 const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const buenaCara=f=>/^@[1-9]\d?$/.test(f)&&+f.slice(1)<=AFORO;
 const busto=(f,c)=>`<span class="busto ${c||''}"><img src="img/corto/g${f.slice(1)}.webp?c=3" alt=""></span>`;
-const despierta=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};
+const despierta=()=>Vuelta.enciende();
 const plural=(n,a,b)=>n+' '+(n===1?a:b),coma=(x,d=2)=>x.toFixed(d).replace('.',',');
 const sinRed='<section class="papel solo"><h2>No se puede conectar</h2><p>Abre la web con https, en Chrome o Safari, y revisa internet.</p></section>';
 const letrero=c=>`<p class="cod" aria-label="Código ${c}">${[...c].map(l=>`<b>${l}</b>`).join('')}</p>`;
@@ -116,7 +116,7 @@ async function abrirMovil(codigo){
  try{M.r=await conectar('menu-'+codigo,false,oirM,v=>{M.red=v;if(v)manda(1);avisoM()})}catch(e){poner(sinRed);return}
  setInterval(()=>{manda();const t=Date.now();if(t-(M.oido||M.ini)>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);M.r.renovar(8000)}avisoM()},2500);
  setInterval(()=>{if(M.f&&Date.now()-M.oido<9000)M.r.renovar(20000)},25000);
- const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);manda(1);avisoM()};
+ const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);manda(1);avisoM()};document.addEventListener('resume',vuelve);despierta();
  document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});addEventListener('online',vuelve);addEventListener('offline',avisoM)}
 /* siempre va la papeleta entera: si un mensaje se pierde, el siguiente lo arregla */
 const manda=ya=>{if(M.r&&M.f)M.r.decir({t:'voto',id:M.id,f:M.f,n:M.n,v:M.v,k:M.k,fin:M.fin,ya:ya||!E?1:0})};
@@ -129,6 +129,7 @@ function oirM(m){
  if(m.t!=='e'||m.v<=M.e)return;M.e=m.v;M.oido=Date.now();M.cada=12000;E=m;
  if(m.fuera.includes(M.id)){const d=M.f;limpia();if(d)toast('Te han quitado de la lista. Puedes volver a entrar.')}
  else if(M.f&&!mio()){const x=m.js.find(p=>p.f===M.f);if(x&&(x.fin||x.on)){limpia();toast('Esa persona ya está votando con otro móvil')}else manda(1)}
+ if(mio())Vuelta.apunta('menu',M.codigo,M.n,M.f);
  pintaM();avisoM()}
 const cabeza=()=>`<header class="yo e0">${busto(M.f)}<b>${esc(M.n)}</b><span>${hechos(M.v)} de ${NP}</span></header>`;
 function vistaEntra(){
@@ -150,12 +151,12 @@ function pulsaM(e){
  if(m==='no'){M.v[i]=M.v[i]===0?null:0;vibra(15);cambia()}
  if(m==='envia'){const f=M.v.indexOf(null);if(f>=0){const x=$('p'+f);x.scrollIntoView({block:'center',behavior:'smooth'});x.classList.add('mira');return}M.fin=1;cambia();manda(1);scrollTo(0,0)}
  if(m==='edita'){M.fin=0;cambia();scrollTo(0,0)}
- if(m==='nosoy'){if(M.r)M.r.decir({t:'adios',id:M.id,f:M.f});limpia();pintaM();scrollTo(0,0)}
+ if(m==='nosoy'){if(M.r)M.r.decir({t:'adios',id:M.id,f:M.f});limpia();Vuelta.olvida('menu');pintaM();scrollTo(0,0)}
  if(m==='otro'){limpia();pintaM();scrollTo(0,0)}}
 
 /* ================= ENTRADA ================= */
 function portada(){
- document.body.className='';poner(`<section class="papel solo portada">${guir}<h1>Puntuar el menú</h1><p class="grande">La mesa de la Iaia Mari, con estrellas.</p><button class="bt rojo gran" id="crea">Abrir en la tele</button><form id="une"><label for="cod">¿Ya está en la tele? Escribe las 4 letras</label><div class="fila"><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="bt gran">Entrar</button></div></form></section>`);
+ document.body.className='';poner(`<section class="papel solo portada">${guir}<h1>Puntuar el menú</h1><p class="grande">La mesa de la Iaia Mari, con estrellas.</p>${(x=>x&&memoria('menu-yo-'+x.c)?`<a class="bt rojo gran" href="#${x.c}">Volver a mis notas · eres ${esc(x.n)}</a>`:'')(Vuelta.ultima('menu'))}<button class="bt rojo gran" id="crea">Abrir en la tele</button><form id="une"><label for="cod">¿Ya está en la tele? Escribe las 4 letras</label><div class="fila"><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="bt gran">Entrar</button></div></form></section>`);
  $('crea').onclick=()=>{A();history.replaceState(null,'','#tele');abrirTele()};
  $('cod').oninput=e=>{const c=codigoDe(e.target.value);if(c!==e.target.value)e.target.value=c};
  $('une').onsubmit=e=>{e.preventDefault();const c=codigoDe($('cod').value);if(c.length<4){toast('Son 4 letras');return}location.hash=c}}

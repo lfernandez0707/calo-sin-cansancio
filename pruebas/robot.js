@@ -56,6 +56,8 @@ class Robot{
    if(yo.ok)return;const dedo=q=>{const b=this.q(q);if(b)b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));return !!b};
    if(this.q('[data-crono=ya]')){dedo('[data-crono=ya]');this.respuestas++;return otra(this.sala.op.prisa?900+Math.random()*1500:E.d.obj*10-1800+Math.random()*2400)}
    dedo('[data-crono=para]');return otra(1500)}
+  if(E.fase==='jugar'&&E.juego==='quieto'){/* espera al cuñado y pulsa; de vez en cuando pica */
+   if(yo.ok)return;const e=this.q('.qtb .qte'),s=e&&e.dataset.s;if(e&&s!=='cuenta'&&(s==='cunado'||s&&Math.random()<.03)){const b=this.q('[data-quieto]');b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));this.respuestas++}return otra(180+Math.random()*250)}
   if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;const v=this.contesta(E,M);
@@ -116,6 +118,8 @@ class Robot{
   if(g==='trola')return uno(['verdad','trola']);
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
+  if(g==='quieto')return{f:''};
+  if(g==='asoma')return{i:Math.random()<.7?lee(this.sala.tele,'G.it.a'):Math.floor(Math.random()*4),ms:5000};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
   if(g==='pesa')return uno([0,1]);
@@ -136,6 +140,7 @@ class Robot{
   if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
   if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
   if(g==='pesa')return this.toca(`[data-m=petoca][data-i="${v}"]`);
+  if(g==='asoma')return this.toca(`[data-m=asoma][data-i="${v.i}"]`);
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');
   if(g==='precio'){if(E.d.m==='duelo')return this.toca(`[data-m=prtoca][data-i="${v}"]`);const c=Math.round(v*100)%100;return this.pon('#pre',Math.floor(v))&&(E.d.u!=='€'||this.pon('#prc',String(c).padStart(2,'0')))&&envia()}

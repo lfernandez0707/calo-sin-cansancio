@@ -23,7 +23,7 @@ const Rondas=(()=>{
   if(j.minMoviles===undefined)Object.defineProperty(j,'minMoviles',{enumerable:true,configurable:true,get:()=>t.minMoviles||(j.moviles==='todos'?MUCHOS:0)});
   if(j.rondas===undefined)j.rondas=t.rondas||(j.grupo==='persona'?1:3)});
  /* los de acercarse o contestar rápido: tres rondas seguidas, y de una a otra se pasa solo */
- const RAPIDO=['time','cerca','reto','porc','precio','crono','pesa','linea','todo','quien'];
+ const RAPIDO=['time','cerca','reto','porc','precio','crono','pesa','linea','todo','quien','quieto','asoma'];
 
  /* ---- cuántas ---- */
  function de(id){
@@ -72,7 +72,7 @@ const Rondas=(()=>{
   return `<div class="rdt ${sigue?'':'fin'}"><b>${esc(t)}</b><ol aria-label="Marcador del juego, en ${que}">${ver.map(o=>`<li class="${!sigue&&(mx||o.y)&&top.includes(o)?'gana':''}" style="--c:${o.c}"><span>${esc(o.n)}</span><i>${o.x}</i></li>`).join('')}${l.length>ver.length?`<li class="mas">+${l.length-ver.length}</li>`:''}</ol><small>${que}</small>${sigue&&auto1()?`<u style="animation-duration:${dur()}ms;animation-delay:-${Math.max(0,Date.now()-t0)}ms"></u>`:''}</div>`}
 
  /* ---- entre ronda y ronda pasa solo: da tiempo a leer la solución y no hay que estar pulsando ---- */
- const SEG={time:15,precio:12,linea:13,quien:12,reto:13},dur=()=>Math.round((SEG[G.juego]||11)*1000*Math.max(.8,RITMO[G.cfg.ritmo].x));
+ const SEG={time:15,precio:12,linea:13,quien:12,reto:13,quieto:8,asoma:9},dur=()=>Math.round((SEG[G.juego]||11)*1000*Math.max(.8,RITMO[G.cfg.ritmo].x));
  let tA=0,kA='',t0=0;
  const auto1=()=>G.fase==='reveal'&&!G.prueba&&!G.desem&&RAPIDO.includes(G.juego)&&otra();
  function auto(){
