@@ -53,7 +53,7 @@ const Quieto=(()=>{
  let cuadro=0;
  function anda(){
   cancelAnimationFrame(cuadro);const f=()=>{
-   if(!va())return;const e=document.querySelector('#app .qte');if(e&&!G.pausa){const t=Compas.tele(),s=ve(G.d,t),antes=e.dataset.s;
+   if(!va())return;const e=document.querySelector('.qth .qte');if(e&&!G.pausa){const t=Compas.tele(),s=ve(G.d,t),antes=e.dataset.s;
     /* suena igual salga lo que salga: el oído no puede adelantarse a la vista */
     if(pon(e,s,t)&&s!=='cuenta'&&s){hit(0,.5,.09,900);tone(300,.14,'square',.1);tone(520,.16,'square',.1,.07)}
     else if(s==='cuenta'&&e.dataset.n!==e.lastElementChild.textContent){e.dataset.n=e.lastElementChild.textContent;tone(392,.12,'triangle',.18)}
