@@ -596,7 +596,7 @@ function panel(abre){
  if(!d.open)d.showModal();
 }
 /* pantallas donde la tele se lee bajando (la misma condición está en sala.css y tele.css). Un portátil al 150 % mide 853×480: es bajito, pero apaisado, y ahí todo tiene que caber sin bajar */
-const ESTRECHA='(max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:439px)';
+const ESTRECHA='(max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px)';
 /* la letra del centro, tan grande como quepa entera */
 function encaja(){
  const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||matchMedia(ESTRECHA).matches)return;

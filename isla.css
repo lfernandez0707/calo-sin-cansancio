@@ -41,7 +41,7 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .isdos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.isdos .btn{padding:.9em .2em;font-size:24px}
 .isap{display:grid;gap:4px}.isap .btn{width:100%;padding:.75em .4em;font-size:22px}
 .ism{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;padding:6px 12px;border:4px solid var(--ink);border-radius:18px;background:var(--c);color:var(--cr);font:800 18px/1.1 var(--txt)}.ism b{font:400 28px var(--tit)}.isds.gr .isd{width:92px;height:92px}
-@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:439px){.entele .isla{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#islad{font-size:14px}}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.entele .isla{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#islad{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.isla *{animation-duration:.01s!important;animation-iteration-count:1!important}.isre i{animation-duration:inherit}}
 /* cómo se juega: cuatro pantallas y la hoja del «?» */
 .isg2{display:flex;justify-content:center;gap:.7em;margin-top:.6em}.isg2>div{display:flex;align-items:center;gap:.25em;padding:.35em .6em;border:4px solid var(--ink);border-radius:18px;background:var(--cr)}.isg2 b{flex:none;font:400 1.5em var(--tit)}.isg2 .isd{flex:none;width:2.9em;height:2.9em}

@@ -10,7 +10,7 @@
 .bum .cara{height:2em;width:auto}.bum button{min-height:44px;font:800 .85em/1 var(--txt);color:var(--ink);background:#fffaf0;border:3px solid var(--ink);border-radius:999px;padding:.3em .7em;white-space:nowrap;cursor:pointer}
 .bum [data-b=ori][aria-pressed=true]{background:var(--yel)}.bum .no{opacity:.72}.bum .no b{text-decoration:line-through}.bum [data-b=vale][aria-pressed=false]{background:var(--red);color:#fff}
 .bum:has(>:nth-child(9)){font-size:.76em}.bum:has(>:nth-child(9)) .cara{display:none}.bum:has(>:nth-child(9))>div{gap:.25em;padding:.1em .3em}.bum:has(>:nth-child(9)) button{padding:.3em .5em}.bum:has(>:nth-child(9)) button span{display:none}.bum:has(>:nth-child(9)) button[data-b=ori]{font-size:1.15em}.bum:has(>:nth-child(13)){gap:.2em .5em}.bum:has(>:nth-child(13)) button{min-height:min(44px,5.2vh)}.bum:has(>:nth-child(17)) button{min-height:min(40px,3.9vh);padding-block:.1em}.bum:has(>:nth-child(17))>div{padding-block:0;border-width:3px}
-@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:439px){.bum{grid-template-columns:repeat(2,minmax(0,auto))}}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.bum{grid-template-columns:repeat(2,minmax(0,auto))}}
 .bul:has(>:nth-child(17)){font-size:.66em;gap:.25em .4em}.bul:has(>:nth-child(17)) button{min-height:min(44px,5.4vh)}
 /* móvil */
 .mov .btn.big.butengo{width:100%;min-height:min(26vh,190px);font-size:min(12vw,54px)!important;line-height:1.05;border-radius:36px!important;padding-inline:.2em}
