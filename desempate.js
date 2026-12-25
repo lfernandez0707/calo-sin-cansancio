@@ -46,6 +46,7 @@ const Desempate=(()=>{
    const ya=t>=g.tir.length,orden=ya?g.orden:g.ids;
    return `<section style="--n:${g.ids.length}">${g.p?`<h3>${puestoT(g.p,g.p>1&&g.p+g.ids.length-1===n)}</h3>`:''}<div>${orden.map((id,i)=>{const x=mira(id,cl),tira=!ya&&t>=0&&g.tir[t][id],v=g.tir.slice(0,Math.max(0,ya?g.tir.length:t+1)).reduce((a,q)=>q[id]||a,0);
     return `<figure class="${ya&&!i?'gana':''} ${!ya&&t>0&&!tira?'fuera':''}" style="--c:${x.c};--i:${i};--k:${Math.max(1,(x.cs.match(/<(svg|img)/g)||[]).length)}"><span class="cs">${x.cs}</span><b>${esc(x.n)}</b><div class="dsd">${tira?IslaFx.cubo(tira,6,'',k++):v?cara6(v):'<i>?</i>'}</div><strong>${ya?g.p?g.p+i+'.º':i?'':'¡Gana!':''}&nbsp;</strong></figure>`}).join('')}</div></section>`}).join('')}</div>${t<0?'<p>Un dado por cabeza: quien más saque queda por delante.</p>':''}</div>`;
+  IslaFx.ajusta(e,'h2,h3,figure b');
   /* si con muchos empatados no cupiera, se encoge entero */
   const c=e.firstElementChild,z=Math.min(1,innerHeight*.96/c.offsetHeight,innerWidth*.98/c.offsetWidth);if(z<1)c.style.transform=`scale(${z})`}
  const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};

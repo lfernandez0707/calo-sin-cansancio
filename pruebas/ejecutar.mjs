@@ -8,7 +8,7 @@
    node pruebas/ejecutar.mjs encuestas       La encuesta: banco, agrupar, bandos, robo y secretos, sin móviles
    node pruebas/ejecutar.mjs cuelas          Cuela la trola: banco, votos, turrones y equipos, sin móviles
    node pruebas/ejecutar.mjs pruebas         botón «Probar»: todos los juegos, sin móviles; la partida queda como estaba
-   node pruebas/ejecutar.mjs mandos          el mando de la tele en todos los juegos, sin móviles. Y mandos-isla, mandos-recarga y mandos-turnos 0, 2 y 1 (equipos), que se pueden lanzar a la vez
+   node pruebas/ejecutar.mjs mandos          el mando de la tele en todos los juegos, sin móviles. Y mandos-isla, mandos-recarga, y mandos-turnos y mandos-fases 0, 2 y 1 (equipos), que se pueden lanzar a la vez
    node pruebas/ejecutar.mjs memoria         memoria de la tele en 120 rondas
    node pruebas/ejecutar.mjs fallos          fallos conocidos del juego: ¿siguen ahí? */
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import zlib from 'node:zlib';
@@ -172,7 +172,7 @@ async function turnos(b,s,f='trola-turnos.js',antes=''){
 const encuestas=(b,s)=>turnos(b,s,'encuesta-reglas.js');
 
 const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
-const pruebas=(b,s)=>turnos(b,s,'probar.js'),mandos=(b,s)=>turnos(b,s,'mando.js'),mandosIsla=(b,s)=>turnos(b,s,'mando-isla.js'),mandosTurnos=(b,s)=>turnos(b,s,'mando-turnos.js',`window.MODO1=${+(process.argv[3]||0)};window.PARTE=${+(process.argv[4]||0)}`);
+const pruebas=(b,s)=>turnos(b,s,'probar.js'),mandos=(b,s)=>turnos(b,s,'mando.js'),mandosIsla=(b,s)=>turnos(b,s,'mando-isla.js'),mandosTurnos=(b,s)=>turnos(b,s,'mando-turnos.js',`window.MODO1=${+(process.argv[3]||0)};window.PARTE=${+(process.argv[4]||0)};window.FASES=${arg[0]==='mandos-fases'?1:0}`);
 /* recargar la tele con el panel abierto, y con la partida parada y el panel cerrado */
 async function mandosRecarga(b,s){
  const pg=await b.pagina(),carga=async()=>{await pg.ve('about:blank');await pg.ve(s.url+'#tele');await pg.hasta('typeof G!=="undefined"&&G&&red&&enMarcha')};await carga();
@@ -187,7 +187,7 @@ async function mandosRecarga(b,s){
 const SIM=['doce','probar','mando','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','precio','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
- if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado','pruebas','mandos','mandos-isla','mandos-turnos','mandos-recarga'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos,pruebas,mandos,'mandos-isla':mandosIsla,'mandos-turnos':mandosTurnos,'mandos-recarga':mandosRecarga})[arg[0]](b,s)}finally{await b.cerrar()}}
+ if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado','pruebas','mandos','mandos-isla','mandos-turnos','mandos-fases','mandos-recarga'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos,pruebas,mandos,'mandos-isla':mandosIsla,'mandos-turnos':mandosTurnos,'mandos-fases':mandosTurnos,'mandos-recarga':mandosRecarga})[arg[0]](b,s)}finally{await b.cerrar()}}
  else await casos(s,arg[0]==='real'?['completa','caido-real']:arg.length?arg:SIM);
 }catch(e){nota(false,e.stack)}
 s.cerrar();

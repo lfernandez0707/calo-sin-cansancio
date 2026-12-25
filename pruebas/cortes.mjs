@@ -167,7 +167,7 @@ const PARTES={
    ['tabla con '+N,`mesa(${N});irTabla()`],['tabla con 8',`mesa(8);irTabla()`],['tabla con 3',`mesa(3);irTabla()`],['tabla de 4 equipos',`mesa(${N},4);irTabla()`],['tabla de 6 móviles de equipo',`mesa(6,1,3);irTabla()`],
    ['podio con '+N,`mesa(${N});G.fin=1;G.fase='podio';G.paso=3`],['podio con 2',`mesa(2);G.fin=1;G.fase='podio';G.paso=3`],['podio de equipos',`mesa(6,1,3);G.fin=1;G.fase='podio';G.paso=3`],['podio con empate',`mesa(${N});lista().forEach((p,i)=>p.s=i<4?20:5);G.fin=1;G.fase='podio';G.paso=3`]])
    await m.intenta(n,async()=>{await m.js(p+';pintar()');await m.mide(n)});
-  await m.js(`mesa(${N});pintar();abrirPanel('ajustes')`);await m.mide('panel de juegos');await m.js(`$('pand').close();abrirPanel('gente')`);await m.mide('panel de jugadores');await m.js(`$('pand').close();cartel('cerca');ronda();pasarPanel()`);await m.mide('ventana de pasar');await m.js(`pasaSeguro=true;pasarPanel()`);await m.mide('ventana de saltar el juego');
+  await m.js(`mesa(${N});pintar();abrirPanel('ajustes')`);await m.mide('panel de juegos');await m.js(`$('pand').close();abrirPanel('gente')`);await m.mide('panel de jugadores');await m.js(`$('pand').close();cartel('cerca');ronda();Mando.abre()`);await m.mide('ventana de pasar');
   await m.js(`$('dpasa').close();aModos()`);await m.mide('ventana de salir');await m.js(`document.querySelector('dialog[open]').close();mesa(${N});ofrecer({t:Date.now()-6e5})`);await m.mide('ventana de seguir la partida')},
  async carteles(m,n,de){
   await abreTele(m);const l=trozo(n,de,await m.pg.js('JUEGOS.map(j=>j.id)')),N=await m.pg.js('TOPE');
