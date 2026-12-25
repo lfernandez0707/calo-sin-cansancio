@@ -11,7 +11,7 @@ const s=await servir();s.cambia=(p,b)=>p.endsWith('/red.js')?Buffer.from('async 
 const br=await navegador(''),pg=await br.pagina();let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const talla=(w,h)=>pg.di('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});
 const foto=async n=>{const{data}=await pg.di('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,n+'.png'),Buffer.from(data,'base64'))};
-const abre=async()=>{await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala,.isla')`);await pg.js(MESA)};
+const abre=async()=>{await pg.ve('about:blank');await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala,.isla')`);await pg.js(MESA)};
 /* mide cada texto en cada fotograma: para las animaciones y las adelanta de 80 en 80 ms */
 const MIDE=`const PASO=80;window.mide=(raiz,T,entra=[])=>{const mal={},W=innerWidth,H=innerHeight,op=e=>{let o=1;for(;e&&e!==document.documentElement;e=e.parentElement){const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none')return 0;o*=+c.opacity}return o};
   const R=[...document.querySelectorAll(raiz)],an=document.getAnimations().filter(a=>a.effect&&a.effect.target&&R.some(r=>r.contains(a.effect.target)||a.effect.target.contains(r)));an.forEach(a=>a.pause());
