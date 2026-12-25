@@ -24,7 +24,7 @@ function aModos(){
  if(G.fase==='sala')return va();
  const d=document.createElement('dialog');d.innerHTML='<h2>¿Salir al menú?</h2><p>Se acaba esta partida y los turrones no se guardan. Nadie tiene que volver a entrar.</p><div class="row"><button class="btn ghost" data-o="no" autofocus>Seguir jugando</button><button class="btn red" data-o="si">Salir al menú</button></div>';
  document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>{const b=e.target.closest('[data-o]');if(b){d.close();if(b.dataset.o==='si')va()}};d.showModal()}
-const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:MODO.eq||0,isla:0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
+const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,pe:MODO.eq?1:0,isla:0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
 const CLAVE='calo-sala';
 let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -37,13 +37,14 @@ const vivo=p=>Date.now()-p.visto<14000;
    el capitán en p.cp y quienes ya han representado en p.ya. En G.d.rep va el representante de cada equipo */
 const unMovil=()=>G.cfg.eq===1;
 const lleno=p=>!unMovil()||!!(p.listo&&p.m&&p.m.length);
-const sinFormar=()=>lista().filter(p=>vivo(p)&&!lleno(p));
+const sinFormar=()=>Equipos.faltas();/* equipos a los que les falta un móvil */
 /* las personas una a una: para votar o dibujar a alguien. Con un móvil por equipo o jugando juntos, un jugador son varias */
 const susGentes=p=>(unMovil()?p.m:p.g)||[];
 const personas=l=>(l||lista()).flatMap(p=>unMovil()||p.g?susGentes(p).map(m=>({id:m.i,n:m.n,f:m.f,c:p.c,p:p.id})):[p]);
-const gentes=n=>unMovil()?n===1?'equipo':'equipos':n===1?'jugador':'jugadores',Gentes=()=>unMovil()?'Equipos':'Jugadores';
+const gentes=n=>unMovil()?n===1?'equipo':'equipos':n===1?'jugador':'jugadores',Gentes=()=>'Jugadores';
 const minDe=j=>unMovil()&&(j.id==='quien'||j.id==='encuesta')?2:j.min;
-const deEquipos=()=>unMovil()||porEquipos();
+/* «solo cobra el equipo que más se acerque» es para cuando casi todos van en equipo; con mucha gente suelta y una pareja, cobran todos por orden */
+const deEquipos=()=>porEquipos()||unMovil()&&(l=>!l.some(p=>p.g)||l.filter(p=>p.g&&p.g.length>1).length*2>=l.length)(lista());
 const pasosDe=g=>deEquipos()&&g.eqp?g.eqp:unMovil()?g.eq||g.pasos.map(t=>t.replace('jugadores','equipos')):g.pasos;
 function persona(id){for(const p of lista()){const m=susGentes(p).find(m=>m.i===id);if(m)return{...m,c:p.c}}return null}
 const votable=id=>G.juego!=='quien'?G.j[id]:persona(id)||(unMovil()||(G.j[id]||{}).g?null:G.j[id]);
@@ -97,10 +98,10 @@ function entrada(e){const l=lista();if(!l.length||G.fase==='sala')return 0;const
 const juegan=()=>G.juego==='busca'?Busca.salen():dentro().filter(p=>(!G.desem||G.desem.ids.includes(p.id))&&!(G.juego==='trola'&&G.d.prota===p.id)&&(G.juego!=='bicho'||Impostor.juega(p))&&(G.juego!=='encuesta'||Encuesta.juega(p))&&(G.juego!=='cuela'||Cuela.juega(p)));/* quien cuenta no vota */
 const puedeCambiar=()=>G.fase==='jugar'&&!['trola','maletin','crono','bomba'].includes(G.juego)&&G.juego!=='rosco'&&G.juego!=='letras'&&G.juego!=='pesa'&&(G.juego!=='bicho'||G.d.sub==='mira')&&!G.desem&&(Cara.va()?(G.d.paso||'')[0]==='s':G.juego==='subasta'?G.cambios<6&&!G.d.prota:G.cambios<2&&Object.keys(G.resp).length*2<Math.max(1,G.n||lista().length));
 const quedan=()=>G.hasta?Math.max(0,Math.ceil((G.hasta-(G.pausa||Date.now()))/1000)):0;/* G.pausa: desde cuándo está parado, en mando.js */
-const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[b%24]).join(''),fase:'sala',j:{},orden:[],hechos:[],ord:{},pos:{},ronda:0,k:'0',resp:{},d:{},n:0,tot:0,v:0,...reparto(),cfg:cfgNormal(),fuera:{},paso:0,final:false,nota:'',ant:null,mov:{},con:{},deja:{}});
+const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[b%24]).join(''),fase:'sala',j:{},orden:[],hechos:[],ord:{},pos:{},ronda:0,k:'0',resp:{},d:{},n:0,tot:0,v:0,...reparto(),cfg:cfgNormal(),fuera:{},paso:0,final:false,nota:'',ant:null,mov:{},con:{},deja:{},sin:[]});
 /* la familia: un personaje solo lo lleva una persona, la primera que lo coge, aunque se quede sin conexión.
    La tele recuerda en este navegador cómo se llama cada uno, para la próxima partida */
-const caraOk=(f,id)=>Retrato.vale(f)||!unMovil()&&Personajes.vale(f)&&!Juntos.usaCara(f,id);
+const caraOk=(f,id)=>Retrato.vale(f)||Personajes.vale(f)&&!Juntos.usaCara(f,id);
 let FAM=null;
 const familia=()=>{if(!FAM)FAM=leeFamilia();return FAM};
 /* fijo: los nombres vienen del enlace privado y ya no los cambia nadie desde un móvil */
@@ -120,9 +121,9 @@ async function abrirTele(){setTimeout(()=>Iconos.precarga(),2500);
  if(G.fase==='gira')G.fase='ruleta';if(G.fase==='podio')G.paso=3;eligiendo=Mando.recarga(oferta)||!!oferta;lista().forEach(p=>p.visto=Date.now());
  despierta();Preguntas.preparar();cargarMusica().then(()=>{if(!MUS.cur&&!Crono.callada())music(G.fase==='jugar'?'tension':'ambiente')});
  const cambia=VUELVE&&g&&!oferta&&G.fase==='sala';VUELVE=false;
- if(cambia){const {dur,ritmo,eq}=G.cfg;G.cfg={...cfgNormal(),dur,ritmo,eq}}
+ if(cambia){const {dur,ritmo,eq}=G.cfg;G.cfg={...cfgNormal(),dur,ritmo,eq:eq>1?0:eq};Equipos.asienta()}
  if(!await enlazar())return;
- if(cambia){marcha();if(G.cfg.eq!==(MODO.eq||0))ajustar('eq',MODO.eq||0);emitir();return}
+ if(cambia){marcha();emitir();if(MODO.eq&&lista().length>1)Equipos.abre();return}
  if(oferta)ofrecer(oferta);else marcha();
 }
 async function enlazar(){try{red=await conectar(G.codigo,true,oir,()=>{pintarRed();emitir()});return true}catch(e){$('app').innerHTML='<section class="hoja"><h2>No se puede conectar</h2><p>Abre la web con https y revisa internet.</p></section>';return false}}
@@ -156,7 +157,7 @@ let latidos=0,rueda='';
 const enRueda=()=>disponibles().map(j=>j.id).join();
 function latido(){
  if(eligiendo){if(++latidos%3===0){emitir();fichas()}return}/* parada desde el mando: se sigue saludando a los móviles */
- Impostor.late();Isla.late();Bomba.late();Juntos.late();
+ Impostor.late();Isla.late();Bomba.late();Juntos.late();Equipos.late();
  latidos++;const s=quedan();if(G.fase==='ruleta'&&rueda!==enRueda())pintar();
  if(G.hasta){const n=$('tnum');if(n){n.textContent=s;n.classList.toggle('low',s<=5);$('tbar').style.width=s/(G.tot||segDe(G.juego))*100+'%'}
   if(s<=5&&s>0&&!Crono.callada()&&!Pesa.espera())Sonidos.pon('tictac');
@@ -171,11 +172,11 @@ function sello(t){const d=document.createElement('div');d.className='timeup';d.i
 const secreto=()=>G.fase==='suspense'||(G.fase==='podio'&&G.paso<3);
 const faseMovil=()=>secreto()?'juicio':G.fase;
 function emitir(){
- if(!red)return;G.v=Math.max(G.v+1,Date.now());guardar();const g=G.juego&&juego(G.juego);
+ Equipos.pinta();if(!red)return;G.v=Math.max(G.v+1,Date.now());guardar();const g=G.juego&&juego(G.juego);
  const eq=porEquipos()?equipos():[],cl=G.fase==='podio'&&!secreto()?clasif():[],mia=p=>cl.find(x=>x.js.includes(p));
  if(G.juego==='busca')G.d.sen=Busca.sentados();
  if(G.juego==='todo')Todo.pon();
- red.decir({t:'e',v:G.v,fase:faseMovil(),juego:G.juego,nombre:g?g.name:'',k:G.k,ronda:G.ronda,seg:quedan(),cap:capitan(),d:secreto()?{q:G.d.q}:G.d,isla:Isla.va()?Isla.paraMovil():undefined,susp:secreto()?1:0,rondas:rondas(),llena:G.orden.length>=AFORO?1:0,final:G.final?1:0,uno:unMovil()?1:0,eq:eq.map(e=>({i:e.i,n:e.n,c:e.c,s:e.s})),mq:Object.keys(G.meq||{}).map(Number),
+ red.decir({t:'e',v:G.v,fase:faseMovil(),juego:G.juego,nombre:g?g.name:'',k:G.k,ronda:G.ronda,seg:quedan(),cap:capitan(),d:secreto()?{q:G.d.q}:G.d,jun:Equipos.puede()?1:0,pe:G.cfg.pe?1:0,isla:Isla.va()?Isla.paraMovil():undefined,susp:secreto()?1:0,rondas:rondas(),llena:G.orden.length>=AFORO?1:0,final:G.final?1:0,uno:unMovil()?1:0,eq:eq.map(e=>({i:e.i,n:e.n,c:e.c,s:e.s})),mq:Object.keys(G.meq||{}).map(Number),
   pau:G.pausa?1:0,prueba:Probar.paraMovil(),camb:puedeCambiar()?1:0,des:G.desem?1:0,/* en el desempate, quien no juega figura como contestado */
   otros:Juntos.con(),fam:familia(),js:lista().map(p=>{const x=mia(p);return {id:p.id,n:p.n,c:p.c,f:p.f,ses:p.ses,s:x&&!Isla.va()?x.s:p.s,pos:x?puestoEn(cl,x):0,si:p.s,e:p.e,...(unMovil()?{m:p.m||[],cp:p.cp||'',listo:p.listo?1:0,ya:p.ya||[]}:{}),...(p.g?{g:p.g,mo:p.mote||'',pm:p.pm?1:0}:{}),racha:p.racha||0,on:vivo(p),ok:G.resp[p.id]!==undefined||!!G.desem&&!G.desem.ids.includes(p.id)}}),sig:G.fase==='juicio'?'':textoSeguir(),sal:['ronda','juego'].filter(puedeSaltar)});
 }
@@ -207,7 +208,7 @@ function repasaId(v,n){
    Solo se da el sitio de alguien ausente. Si el nombre está conectado, se espera a saber si es
    la misma persona cambiando de navegador (deja de saludar) u otra que se llama igual */
 function recuperar(id,nombre){
- const igual=p=>(unMovil()||!p.g)&&p.n.toLowerCase()===nombre.toLowerCase();/* a un grupo se vuelve por el nombre de cada uno, no por el mote */
+ const igual=p=>!p.g&&p.n.toLowerCase()===nombre.toLowerCase();/* a un grupo se vuelve por el nombre de cada uno, no por el mote */
  const f=Object.keys(G.fuera).find(i=>!G.fuera[i].veto&&igual(G.fuera[i].p));
  if(f&&G.orden.length<AFORO){const x=G.fuera[f];delete G.fuera[f];cambiarId(f,id);x.p.id=id;G.fuera[id]=x;return false}
  const p=lista().find(igual);if(!p){delete dudas[id];return false}
@@ -223,22 +224,21 @@ function oir(m){
    if(!G.fuera[m.id]&&recuperar(m.id,nom))return;
    if(G.orden.length>=AFORO){const t=avisos[m.id];if(!t)toast('La sala está llena: '+nom+' no cabe. Son '+AFORO+' como mucho.');if(!t||Date.now()-t>2500){avisos[m.id]=Date.now();emitir()}return}
    const fu=G.fuera[m.id];
-   if(fu){delete G.fuera[m.id];fu.p.visto=Date.now();fu.p.ses=m.ses;if(porEquipos())fu.p.e=equipoCorto();if(!unMovil()&&Personajes.vale(fu.p.f)&&!caraOk(fu.p.f,m.id))fu.p.f=G.orden.length%8;if(fu.p.m){fu.p.m=fu.p.m.filter(x=>!persona(x.i));if(!fu.p.m.length)fu.p.listo=false}Juntos.vuelve(fu.p);G.j[m.id]=fu.p;G.orden.push(m.id);nivelar(m.id);refresca();if(G.fase!=='sala')toast(fu.p.n+' ha vuelto');panel();emitir();return}
+   if(fu){delete G.fuera[m.id];fu.p.visto=Date.now();fu.p.ses=m.ses;if(porEquipos())fu.p.e=equipoCorto();if(!fu.p.g&&Personajes.vale(fu.p.f)&&!caraOk(fu.p.f,m.id))fu.p.f=G.orden.length%8;Juntos.vuelve(fu.p);G.j[m.id]=fu.p;G.orden.push(m.id);nivelar(m.id);Equipos.asienta();refresca();if(G.fase!=='sala')toast(fu.p.n+' ha vuelto');panel();emitir();return}
    let n=nom,b=n,i=2;while(Juntos.usaNombre(n))n=b.slice(0,11)+' '+i++;
-   const usados=lista().map(x=>x.c),e=porEquipos()?equipoCorto():0,dj=Juntos.deja(n),s=dj?dj.s:entrada(e);G.j[m.id]={id:m.id,n,gan:dj?dj.gan:0,c:COLORES.find(c=>!usados.includes(c))||COLORES[G.orden.length%COLORES.length],f:caraOk(m.f,m.id)?m.f:G.orden.length%8,s,e,ses:m.ses,visto:Date.now()};if(G.j[m.id].f===m.f)apuntaFam(m.f,nom);G.orden.push(m.id);nivelar(m.id);ding();
+   const usados=lista().map(x=>x.c),e=porEquipos()?equipoCorto():0,dj=Juntos.deja(n),s=dj?dj.s:entrada(e);G.j[m.id]={id:m.id,n,gan:dj?dj.gan:0,c:COLORES.find(c=>!usados.includes(c))||COLORES[G.orden.length%COLORES.length],f:caraOk(m.f,m.id)?m.f:G.orden.length%8,s,e,ses:m.ses,visto:Date.now()};if(G.j[m.id].f===m.f)apuntaFam(m.f,nom);G.orden.push(m.id);nivelar(m.id);Equipos.asienta();ding();
    refresca();if(G.fase!=='sala'){toast(n+' se une a la partida'+(s?' con '+(s===1?'1 turrón':s+' turrones'):''))}panel();emitir();
   }else{const off=!vivo(p);p.visto=Date.now();if(off||m.ya)emitir();if(off)fichas()}
   return}
  if(!p)return;p.visto=Date.now();
  if(G.juego==='busca'&&Busca.oye(p,m))return;
- if(m.t==='equipo'){if(unMovil()&&(G.fase==='sala'||!lleno(p)))formar(p,m);return}
  if(m.t==='repre'){if(G.fase==='elegir'&&m.k===G.k)elegido(p,m.i);return}
- if(m.t==='cara'&&!unMovil()&&caraOk(m.f,m.id)&&p.f!==m.f){olvidaFam(p.f,p.n);p.f=m.f;apuntaFam(m.f,p.n);if(G.fase==='sala')pintar();else fichas();emitir();return}
- if(m.t==='adios'&&G.fase==='sala'){delete G.j[m.id];G.orden=G.orden.filter(x=>x!==m.id);pintar();emitir();return}
+ if(m.t==='cara'&&caraOk(m.f,m.id)&&p.f!==m.f){olvidaFam(p.f,p.n);p.f=m.f;apuntaFam(m.f,p.n);Equipos.asienta();if(G.fase==='sala')pintar();else fichas();emitir();return}
+ if(m.t==='adios'&&G.fase==='sala'){delete G.j[m.id];G.orden=G.orden.filter(x=>x!==m.id);Equipos.asienta();Equipos.olvida();pintar();emitir();return}
  if(m.t==='sec'||m.t==='turno'){Impostor.oye(p,m);return}
  if(m.t==='r'&&m.k===G.k&&(G.fase==='jugar'||G.fase==='votar'))responder(p,m.v);
  if(m.t==='otra'&&m.id===capitan()&&m.k===G.k)otra();
- if(m.t==='sig'&&m.id===capitan()&&m.k===G.k&&m.fase===faseMovil()&&(m.p||'')===(Isla.pasoM()||G.fase==='jugar'&&G.d.paso||'')&&G.fase!=='juicio'){A();seguir()}/* en el juicio manda el jurado */
+ if(m.t==='sig'&&m.id===capitan()&&!Equipos.abierta()&&m.k===G.k&&m.fase===faseMovil()&&(m.p||'')===(Isla.pasoM()||G.fase==='jugar'&&G.d.paso||'')&&G.fase!=='juicio'){A();seguir()}/* en el juicio manda el jurado */
  if(m.t==='salta'&&m.id===capitan()&&m.k===G.k&&m.fase===faseMovil()){A();saltar(m.q==='juego'?'juego':'ronda')}
  if(m.t==='trola'&&m.k===G.k)Trola.oye(p,m);
  if(m.t==='enc')Encuesta.oye(p,m);
@@ -259,15 +259,6 @@ function marcar(id,i,v){
  if(G.juego==='quien'){Rondas.manoMarca(id,v);return}
  const a=(G.d.op||[]).find(o=>o.id===id);if(!a||(i!==undefined&&!(a.items&&a.items[i])))return;if(i===undefined)a.si=v;else a.items[i].no=v;juicioTele();emitir()}
 function nuevoJuez(){if(Cara.va()||G.juego==='quien')return capitan();if(G.juego==='busca')return Busca.nuevo();if(G.juego==='subasta')return Subasta.juez();if(G.juego==='rosco')return Rosco.juez();const p=G.j[G.d.prota];if(G.juego==='amigo'&&p&&vivo(p))return p.id;if(G.turno&&G.turno.rol==='juez')devolver();return turnoDe('juez',dentro().length?dentro():lista())}
-/* el capitán forma su equipo desde el móvil. Un personaje solo puede ir en un equipo: el primero que lo coge */
-function formar(p,m){
- if(!Array.isArray(m.m))return;const ya=new Set(lista().filter(q=>q!==p).flatMap(q=>(q.m||[]).map(x=>x.i))),antes=JSON.stringify([p.n,p.m,p.cp,p.listo]),estaba=p.listo;
- p.m=m.m.slice(0,POREQUIPO).filter(x=>x&&/^[@x][0-9a-f]{1,12}$/.test(x.i)&&!ya.has(x.i)&&ya.add(x.i)&&(Personajes.vale(x.f)||Retrato.vale(x.f))).map(x=>({i:x.i,n:String(x.n||'').trim().slice(0,14),f:x.f}));
- const c=p.m.find(x=>x.i===m.cp)||p.m[0],n=Juntos.corta(m.n,14);p.cp=c?c.i:'';if(c)p.f=c.f;p.listo=!!m.listo&&!!c&&p.m.every(x=>x.n);
- if(n&&n!==p.n&&!Juntos.cogido(n,lista(),[],p.id)){p.n=n;if(p.g)p.mote=n}
- if(antes===JSON.stringify([p.n,p.m,p.cp,p.listo]))return;
- if(p.listo&&!estaba){p.m.forEach(x=>apuntaFam(x.i,x.n));ding();if(G.fase!=='sala')toast(p.n+' ya tiene equipo')}refresca();emitir();
-}
 /* ---- representante: antes de la ronda, quien haga falta elige en su móvil ---- */
 const porElegir=()=>(G.d.elige||[]).filter(i=>G.j[i]&&!G.d.rep[i]);
 function elegir(ids,mas){
@@ -349,8 +340,9 @@ function limpiar(){
  G.hechos=[];G.ant=null;G.mov={};G.final=false;G.nota='';G.juego='';G.ronda=0;G.d={};G.resp={};G.k=azar(4);Object.assign(G,reparto());
 }
 function empezar(){
+ Equipos.asienta();
  if(lista().length<2){toast('Hacen falta al menos 2 '+gentes());return}
- if(unMovil()&&(sinFormar().length||dentro().length<2)){const p=sinFormar()[0];toast(p?p.n+' todavía no ha formado su equipo':'Hacen falta dos equipos con su gente');return}
+ if(sinFormar().length||unMovil()&&dentro().length<2){const p=sinFormar()[0];toast(p?'A «'+p.n+'» le falta un móvil':'Hacen falta dos equipos con móvil');Equipos.abre();return}
  if(Isla.on()&&!Isla.cabe())return;
  if(!Isla.on()&&!elegibles(presentes()).length){toast('Con '+presentes()+' '+gentes()+' hay que elegir algún juego más');return}
  if(porEquipos()&&equipos().length<2){toast('Hace falta gente en dos equipos');return}
@@ -358,7 +350,7 @@ function empezar(){
 }
 /* otra partida con la misma gente y los mismos ajustes; quien se fue puede volver solo con abrir su móvil */
 function revancha(){
- if(dentro().length>1){const fuera=lista().filter(p=>!vivo(p)).map(p=>p.id);fuera.forEach(i=>delete G.j[i]);G.orden=G.orden.filter(i=>G.j[i])}
+ if(dentro().length>1){const fuera=lista().filter(p=>!vivo(p)&&!p.g).map(p=>p.id);fuera.forEach(i=>delete G.j[i]);G.orden=G.orden.filter(i=>G.j[i])}
  if(porEquipos()&&equipos().length<2)barajar();
  if(Isla.on()||elegibles(presentes()).length)empezar();else aSala();
 }
@@ -368,7 +360,7 @@ function quitar(id){
  const p=G.j[id],d=G.d;if(!p)return;if(G.fase!=='sala'&&lista().length<=2){toast('Sois 2: si se va uno, no hay partida');return}
  G.fuera[id]={p,veto:vivo(p)};delete G.j[id];G.orden=G.orden.filter(i=>i!==id);delete G.resp[id];
  ['pts','res','votos'].forEach(c=>{if(d[c])delete d[c][id]});if(d.op)d.op=d.op.filter(o=>o.id!==id);if(d.juez===id)d.juez=G.fase==='juicio'?nuevoJuez():'';
- toast(p.n+' sale de la partida');Isla.late();
+ toast(p.n+' sale de la partida');Equipos.asienta();Equipos.olvida();Isla.late();
  if(d.elige)d.elige=d.elige.filter(i=>i!==id);
  Cuela.quita(id);
  Letras.quita(id);if(Subasta.quita(id)||Rosco.quita(id)||Cara.quita()||Bomba.quita(id)||Encuesta.quita(id))return;
@@ -377,20 +369,12 @@ function quitar(id){
  if(G.desem&&G.fase==='jugar'){G.desem.ids=G.desem.ids.filter(i=>i!==id);if(new Set(G.desem.ids.map(i=>porEquipos()?G.j[i].e:i)).size<2){podio();return}}
  if(G.fase!=='gira')pintar();emitir();if(G.fase==='jugar'||G.fase==='votar')comprobar();if(G.fase==='elegir')comprobarRep();
 }
-/* al pasar a «un móvil por equipo» se guarda quién era cada uno; al volver, recupera su nombre y su personaje.
-   El nombre del equipo ya formado también se guarda, por si vuelven a ese modo */
-function cambiaModo(era){
- if(!era)lista().forEach(p=>{p.yo={n:p.n,f:p.f};const c=(p.m||[]).find(m=>m.i===p.cp);if(c&&p.eqn){p.n=p.eqn;p.f=c.f}else Juntos.aEquipo(p)});
- else lista().forEach(p=>{if((p.m||[]).length)p.eqn=p.n;if(p.yo){p.n=p.yo.n;p.f=p.yo.f;delete p.yo;Juntos.pon(p)}else if(Personajes.vale(p.f))p.f=G.orden.indexOf(p.id)%8});
- lista().forEach((p,i,l)=>{const b=p.n;let j=2;while(l.slice(0,i).some(x=>x.n.toLowerCase()===p.n.toLowerCase()))p.n=Juntos.corta(b,11)+' '+j++});
-}
 function ajustar(k,v){
- const c=G.cfg,era=unMovil();if(G.fase!=='sala')return;
+ const c=G.cfg;if(G.fase!=='sala')return;
  if(k==='juego')Juegos.cambia(v);if(k==='mezcla')Juegos.mezcla(v);
  if(k==='imp')c.imp=+v;if(k==='rosco')c.rosco=+v;
  if(k==='isla')c.isla=+v;if(k==='dur')c.dur=v;if(k==='ritmo')c.ritmo=v;
- if(k==='eq'){c.eq=+v;if(c.eq>1)barajar()}
- if(unMovil()!==era)cambiaModo(era);
+ if(k==='eq'){c.eq=+v;if(c.eq>1)barajar();else Equipos.asienta()}/* ya no hay botón: solo lo usan las pruebas de equipos de varios jugadores */
  tick();pintar();panel();emitir();
 }
 /* qué casilla sale: más o menos un juego en persona por cada dos con móvil, y nunca dos en persona seguidos mientras queden de los otros.
@@ -583,18 +567,17 @@ const pie=t=>`<div class="pie">${t}${textoSeguir()?`<button class="btn big red" 
 const reloj=()=>`<div class="timer"><div class="tnum" id="tnum">${quedan()}</div><div class="tbar"><i id="tbar" style="width:${quedan()/(G.tot||segDe(G.juego))*100}%"></i></div></div>`;
 /* sala: ajustes a la vista y panel con el resto */
 const opciones=(k,o,v)=>`<div class="seg" role="group">${o.map(([id,t])=>`<button data-aj="${k}:${id}" class="${String(v)===String(id)?'on':''}" aria-pressed="${String(v)===String(id)}">${t}</button>`).join('')}</div>`;
-const deDur=()=>opciones('dur',Object.entries(DURACION).map(([i,o])=>[i,o.t]),G.cfg.dur),deEq=()=>opciones('eq',[[0,'Sin equipos'],[2,'2'],[3,'3'],[4,'4'],[1,'Un móvil por equipo']],G.cfg.eq);
+const deDur=()=>opciones('dur',Object.entries(DURACION).map(([i,o])=>[i,o.t]),G.cfg.dur);
 function resumen(){if(Isla.on())return Isla.resumen();const n=lista().length,l=elegibles(n<2?9:n),j=Math.min(l.length,DURACION[G.cfg.dur].j);if(!j)return 'Con '+n+' '+gentes(n)+' no hay juegos elegidos';
  const s=l.reduce((a,g)=>a+(segDe(g.id)*.6+25+(g.mas||0))*Rondas.de(g.id),0)/l.length,m=Math.max(5,Math.round(j*(35+s)/300)*5);return `${j===1?'1 juego':j+' juegos'}, unos ${m} min`}
 const mesaEq=()=>`<div class="eqs" style="--n:${G.cfg.eq}">${EQUIPOS.slice(0,G.cfg.eq).map((e,i)=>`<div class="eq" style="--c:${e.c}"><h3><button data-j="moteq" data-i="${i}" title="Cambiar el mote del equipo">${esc(e.n)}</button></h3>${lista().filter(p=>p.e===i).map(p=>`<button data-h="equipo" data-id="${esc(p.id)}" title="Cambiar de equipo">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></button>`).join('')||'<p class="note">Vacío</p>'}</div>`).join('')}</div>`;
-/* sala con un móvil por equipo: la gente de cada equipo, con su capitán */
-const mesaUno=()=>{const l=lista();return `<div class="eqs unos ${l.length>4?'prietos':''}" style="--n:${l.length>4?2:1};--r:${l.length>4?Math.ceil(l.length/2):Math.max(2,l.length)}">${l.map(p=>`<div class="eq ${vivo(p)?'':'off'}" style="--c:${p.c}"><h3 class="${p.n.length>10?'largo':''}">${esc(p.n)}</h3>${(p.m||[]).length?`<div class="gen">${p.m.map(m=>`<div class="${m.i===p.cp?'cap':''}">${caraSVG(m.f,p.c)}<b>${esc(m.n||'…')}</b>${m.i===p.cp?'<i>Capitán</i>':''}</div>`).join('')}</div>`:''}${lleno(p)?'':'<p class="note">Formando el equipo en su móvil…</p>'}</div>`).join('')}</div>`};
 let panelDe='';
 function abrirPanel(q){panelDe=q;panel(1)}
 function panel(abre){
+ Equipos.pinta();
  let d=$('pand');if(!d){if(!abre)return;d=document.createElement('dialog');d.id='pand';document.body.appendChild(d)}if(!abre&&!d.open)return;if(abre)Juntos.cierra();
  const fuera=Object.values(G.fuera).filter(x=>x.veto);
- const jp=panelDe==='gente'&&Juntos.panel();Filtro.pon(d,jp?jp:panelDe==='gente'?`<h2>${Gentes()}</h2><div class="suma"><div id="qr2"></div><p><b>¿Falta alguien?</b> Que escanee este código, o que entre con <b>${esc(G.codigo)}</b>. Puede sumarse a media partida.</p></div>${lista().length?`<p><label>Lleva el mando desde su móvil: <select id="elmando"><option value="">El primero que entró</option>${lista().map(p=>`<option value="${esc(p.id)}" ${G.cap===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label></p>`:''}<p>${porEquipos()?'Toca el equipo de alguien para cambiarlo. ':''}Quita a quien se haya ido. Si vuelve a abrir su móvil, recupera su sitio y sus turrones. Quien siga conectado se queda fuera hasta que lo readmitas.</p>${Juntos.filaEq()}<ul>${lista().map(p=>`<li ${p.g?'class="gru"':''}>${caraSVG(p.f,p.c)}<b>${esc(p.mote&&!unMovil()?p.n:Juntos.completo(p))}${Juntos.quienes(p)}</b><span>${vivo(p)?'Conectado':'Se ha ido'}</span>${Juntos.enFila(p)}${porEquipos()?`<button class="btn sm" style="--b:${EQUIPOS[p.e].c};background:${EQUIPOS[p.e].c}" data-h="equipo" data-id="${esc(p.id)}" aria-label="Cambiar de equipo a ${esc(p.n)}">${esc(EQUIPOS[p.e].n)}</button>`:''}<button class="btn sm ${vivo(p)?'ghost':'red'}" data-h="quitar" data-id="${esc(p.id)}" aria-label="Quitar a ${esc(p.n)}">Quitar</button></li>`).join('')||'<li>Todavía no ha entrado nadie.</li>'}${fuera.map(x=>`<li class="veto">${caraSVG(x.p.f,x.p.c)}<b>${esc(x.p.n)}</b><span>Fuera</span><button class="btn sm" data-h="volver" data-id="${esc(x.p.id)}" aria-label="Readmitir a ${esc(x.p.n)}">Readmitir</button></li>`).join('')}</ul><div class="row">${Juntos.boton()}${porEquipos()?'<button class="btn ghost" data-h="baraja">Barajar equipos</button>':''}<button class="btn" data-h="fin">Listo</button></div>`
+ Filtro.pon(d,panelDe==='gente'?`<h2>${Gentes()}</h2><div class="suma"><div id="qr2"></div><p><b>¿Falta alguien?</b> Que escanee este código, o que entre con <b>${esc(G.codigo)}</b>. Puede sumarse a media partida.</p></div>${lista().length?`<p><label>Lleva el mando desde su móvil: <select id="elmando"><option value="">El primero que entró</option>${lista().map(p=>`<option value="${esc(p.id)}" ${G.cap===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label></p>`:''}<p>${porEquipos()?'Toca el equipo de alguien para cambiarlo. ':''}Quita a quien se haya ido. Si vuelve a abrir su móvil, recupera su sitio y sus turrones. Quien siga conectado se queda fuera hasta que lo readmitas.</p>${Juntos.filaEq()}<ul>${lista().map(p=>`<li ${p.g?'class="gru"':''}>${caraSVG(p.f,p.c)}<b>${esc(p.n)}${p.g?`<small class="quis">${esc(Juntos.y(p.g.map(m=>m.n)))}</small>`:''}</b><span>${vivo(p)?'Conectado':Equipos.sinMovil(p)?'Sin móvil':'Se ha ido'}</span>${porEquipos()?`<button class="btn sm" style="--b:${EQUIPOS[p.e].c};background:${EQUIPOS[p.e].c}" data-h="equipo" data-id="${esc(p.id)}" aria-label="Cambiar de equipo a ${esc(p.n)}">${esc(EQUIPOS[p.e].n)}</button>`:''}<button class="btn sm ${vivo(p)?'ghost':'red'}" data-h="quitar" data-id="${esc(p.id)}" aria-label="Quitar a ${esc(p.n)}">Quitar</button></li>`).join('')||'<li>Todavía no ha entrado nadie.</li>'}${fuera.map(x=>`<li class="veto">${caraSVG(x.p.f,x.p.c)}<b>${esc(x.p.n)}</b><span>Fuera</span><button class="btn sm" data-h="volver" data-id="${esc(x.p.id)}" aria-label="Readmitir a ${esc(x.p.n)}">Readmitir</button></li>`).join('')}</ul><div class="row">${Equipos.puede()?'<button class="btn" data-t="equipos">¿Quién juega con quién?</button>':''}${porEquipos()?'<button class="btn ghost" data-h="baraja">Barajar equipos</button>':''}<button class="btn" data-h="fin">Listo</button></div>`
   :Juegos.panel());
  if($('qr2'))new QRCode($('qr2'),{text:enlace(),width:220,height:220,colorDark:'#221c15',colorLight:'#ffffff'});
  if(!d.open)d.showModal();
@@ -613,7 +596,7 @@ function pintar(){
  if(G.fase==='isla'){Isla.pinta();return}
  const a=$('app'),f=G.fase,g=G.juego&&juego(G.juego),d=G.d,n=i=>esc((G.j[i]||{}).n||'');let h='';
  if(f==='sala')h=`<section class="hoja sala"><h1>${cut('El cuñado sabelotodo')}</h1><div class="salag"><div class="entra"><div class="qrbox" id="qr"></div><div><p class="q">Escanead con el móvil</p><p class="note">o entrad en <b>${esc(enlace().split('#')[0].replace(/^https?:\/\//,'').replace(/index\.html$/,''))}</b> y poned este código</p><div class="codigo" aria-label="${G.codigo}">${[...G.codigo].map(c=>`<b>${c}</b>`).join('')}</div><p class="status" id="red"></p></div></div>
-  <div><div class="mesat"><h2>${lista().length?unMovil()?lista().length+' '+gentes(lista().length):personas().length+' en la mesa':'Esperando a la familia'}</h2>${porEquipos()&&lista().length>1?'<button class="btn sm ghost" data-h="baraja">Barajar equipos</button>':''}</div>${unMovil()&&lista().length?mesaUno():porEquipos()&&lista().length?mesaEq():`<div class="mesa ${lista().length>9?'llena':''} ${lista().length>16?'repleta':''}">${lista().map(p=>`<div class="silla" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b>${Juntos.quienes(p)}</div>`).join('')||`<p class="note vacia">${unMovil()?'Escanead con un solo móvil por equipo: el del capitán.':'Según entréis, vuestro retrato saldrá aquí.'}</p>`}</div>`}</div></div><div class="ajus"><button class="btn sm teal" data-t="modos">◀ Menú</button>${Isla.enSala()}${deDur()}${deEq()}<button class="btn sm ghost" data-t="ajustes">Elegir juegos</button><span class="note">${resumen()}</span></div>${pie(`<span class="note">${lista().length<2?'<b>Hacen falta 2 '+gentes()+' para empezar.</b>':unMovil()?sinFormar().length?'Falta que '+esc(sinFormar().map(p=>p.n).join(', ').replace(/, ([^,]*)$/,' y $1'))+' forme su equipo.':lista().length<3?'Con 3 equipos o más se abren todos los juegos.':'El primer equipo en entrar lleva el mando.':porEquipos()?'Tocad un nombre para cambiarlo de equipo, y el del equipo para ponerle un mote.'+(desiguales()?' Con menos gente, los turrones cuentan en proporción.':''):lista().length<3?'Con 3 o más se abren todos los juegos.':'El primero en entrar lleva el mando en su móvil.'}</span>${lista().length?'<button class="btn sm ghost" data-t="gente">'+Gentes()+'</button>':''}<button class="btn sm ghost" data-mus="1">Música</button>`)}</section>`;
+  <div><div class="mesat"><h2>${lista().length?personas().length+' en la mesa'+(unMovil()?', '+lista().filter(p=>p.g).length+(lista().filter(p=>p.g).length===1?' equipo':' equipos'):''):'Esperando a la familia'}</h2>${porEquipos()&&lista().length>1?'<button class="btn sm ghost" data-h="baraja">Barajar equipos</button>':''}</div>${unMovil()&&lista().length?Equipos.mesa():porEquipos()&&lista().length?mesaEq():`<div class="mesa ${lista().length>9?'llena':''} ${lista().length>16?'repleta':''}">${lista().map(p=>`<div class="silla" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b>${Juntos.quienes(p)}</div>`).join('')||`<p class="note vacia">Según entréis, vuestro retrato saldrá aquí.</p>`}</div>`}</div></div><div class="ajus"><button class="btn sm teal" data-t="modos">◀ Menú</button>${Isla.enSala()}${deDur()}<button class="btn sm red" data-t="equipos">¿Quién juega con quién?</button><button class="btn sm ghost" data-t="ajustes">Elegir juegos</button><span class="note">${resumen()}</span></div>${pie(`<span class="note">${lista().length<2?'<b>'+(unMovil()?'Hacen falta 2 equipos para empezar.':G.sin.length?'Falta otro móvil para empezar.':'Hacen falta 2 móviles para empezar.')+'</b>':Equipos.aviso()?'<b>'+Equipos.aviso()+'</b>':unMovil()?lista().length<3?'Con 3 equipos o más se abren todos los juegos.':'El primer equipo en entrar lleva el mando.':porEquipos()?'Tocad un nombre para cambiarlo de equipo, y el del equipo para ponerle un mote.'+(desiguales()?' Con menos gente, los turrones cuentan en proporción.':''):lista().length<3?'Con 3 o más se abren todos los juegos.':'El primero en entrar lleva el mando en su móvil.'}</span>${lista().length?'<button class="btn sm ghost" data-t="gente">'+Gentes()+'</button>':''}<button class="btn sm ghost" data-mus="1">Música</button>`)}</section>`;
  if(f==='ruleta'||f==='gira'){const l=disponibles();rueda=enRueda();h=`<section class="hoja rul"><div class="wheelbox">${l.length?`<svg class="pointer" viewBox="0 0 40 46"><path d="M4 3h32l-4 18-12 24L8 21Z" fill="#a8261c" stroke="#221c15" stroke-width="3" stroke-linejoin="round"/></svg><div class="wheel" id="wheel" style="transform:rotate(${giro}deg)">${wheelSVG(l)}</div>`:''}</div><div><h2>La ruleta de la suerte</h2><p class="q2">${(q=>q===1?'Último juego: la ronda final vale doble':'Quedan '+q+' juegos')(Math.min(l.length,DURACION[G.cfg.dur].j-G.hechos.length))}</p><button class="btn big red" id="spinbtn" data-t="sig">${esc(textoSeguir())}</button><p class="note">También ${(G.j[capitan()]||{}).g?'pueden':'puede'} girarla ${n(capitan())} desde su móvil.</p><p class="row"><button class="btn sm ghost" data-mus="1">Música</button><button class="btn sm ghost" data-t="gente">${Gentes()}</button>${G.hechos.length?'<button class="btn sm ghost" data-t="fin">Acabar e ir al podio</button>':''}</p></div></section>`}
  if(f==='cartel')h=`<section class="hoja cartel"><div class="ill">${DIB[g.id]()}</div><div><div class="titj">${cut(g.name)}</div>${Juegos.aforo(g,1)}<ol class="pasos">${pasosDe(g).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${pie('<button class="btn sm ghost" data-t="gente">'+Gentes()+'</button>'+Probar.boton())}</div></section>`;
  if(f==='elegir'){const uno=d.elige.length===1;h=`<section class="hoja juego">${cab(g.name)}<div class="centro"><div class="card"><div class="q">${uno?'¿Quién representa a '+n(d.elige[0])+'?':'¿Quién representa a cada equipo?'}</div><div class="reps ${d.elige.length>4?'muchos':''}">${d.elige.map(i=>{const p=G.j[i],m=repre(i);return p?`<div class="${m?'ya':''}" style="--c:${p.c}">${m?caraSVG(m.f,p.c):'<span class="inc">?</span>'}<b>${esc(m?m.n:'Eligiendo…')}</b>${uno?'':`<i>${esc(p.n)}</i>`}</div>`:''}).join('')}</div><p class="note">${porElegir().length?'Elegid en el móvil del equipo':g.id==='bicho'||g.id==='trola'?'¡Que coja el móvil, y que nadie más mire!':'¡Todo listo!'}</p></div></div>${G.hasta?reloj():''}</section>`}

@@ -32,7 +32,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.c
    punto y se plantea otra vez, con los mismos papeles y sin turrones. Lo ya visto lo apunta cada juego, fuera de G. */
 /* con el rosco ya acabado, o en la trola sin nadie que cuente, no queda nada que cambiar */
 const cambiable=()=>Isla.cambiable()||EN_RONDA.includes(G.fase)&&G.fase!=='elegir'&&!(G.juego==='trola'&&!G.j[G.d.prota])&&!(G.juego==='rosco'&&G.d.est==='fin');
-const NO_VUELVE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','k','resp','isla','prt','vez','md','pausa'];
+const NO_VUELVE=['codigo','j','orden','fuera','con','deja','sin','eqp','meq','cfg','cap','v','k','resp','isla','prt','vez','md','pausa'];
 let cambiando=false,repite=[];
 function apuntaVez(){
  if(!cambiando)repite=[];const o={};Object.keys(G).forEach(c=>{if(!NO_VUELVE.includes(c))o[c]=G[c]});G.vez={s:JSON.stringify(o),t:[],van:G.orden.slice()}}
