@@ -118,5 +118,12 @@
   for(let k=0;k<40&&!mal;k++){const c=R(11),a=R(8),l=todos(),i=l[R(l.length)],q=lista()[R(lista().length)];h.push(c+':'+i+'>'+(q&&q.id));
    if(c<3)Equipos.mover([i,l[R(l.length)]],q.id);else if(c===3)Equipos.mover([i],'nuevo');else if(c===4)Equipos.mover([i],'solo');else if(c===5)oir({t:'lleva',id:'b'+a});else if(c===6)hola(a);else if(c===7)Equipos.azar(2+R(4));else if(c===8)Equipos.deshaz();else if(c===9)va(a,q.id,q.n);else if(q&&!Equipos.sinMovil(q)){q.visto=0;Juntos.late();q.visto=Date.now()}
    const t=todos(),tel=lista().flatMap(p=>Equipos.gente(p)).filter(m=>m.t).map(m=>m.t);emitir();const fs=lista().filter(p=>p.g).map(p=>p.fe);if(!sano()||fs.some(n=>!FotoEq.vale(n))||new Set(fs).size!==fs.length||t.length!==12||new Set(t).size!==12||tel.length!==8||new Set(tel).size!==8)mal=h.join(' ')+' → '+t.length+' personas, '+tel.length+' móviles, eq '+G.cfg.eq}}ok(!mal,'6000 órdenes al azar sin perder ni repetir a nadie, con y sin móvil '+mal);
+ /* un móvil, en esta misma página, al que los estados le llegan en un orden dado */
+ {const llega=()=>{emitir();oirM({...JSON.parse(JSON.stringify(ult)),v:ultV+1})},abierta=()=>!!M.jt&&!!document.querySelector('[data-m="qva"]');nueva(4);Equipos.junta(['b0','b3'],[],'b0');
+  M={codigo:G.codigo,id:'b1',n:N[1],quien:'',dentro:true,ses:'s1',ini:Date.now(),redT:Date.now(),red:true,renueva:0,cada:12000};redM={vivo:()=>true,decir(){}};ultV=0;
+  llega();ok(abierta(),'a quien va suelto le sale sola «¿En qué equipo vas?»');
+  Equipos.mover([Equipos.gente(J(1))[0].i],'b0');llega();ok(!G.j.b1&&G.con.b1&&!abierta(),'si la tele lo mete en un equipo y queda de reserva, se cierra');
+  ACM.qabre();ok(abierta(),'y si la abre después a propósito');llega();ok(abierta(),'no se le cierra con el siguiente estado');
+  M=E=redM=null;pintar()}
  }catch(e){ok(0,'se corta tras lo anterior: '+e.message+' · aviso «'+$('toast').textContent+'» · '+JSON.stringify(lista().map(p=>[p.id,p.n,p.s])))}
  return o})()
