@@ -55,13 +55,13 @@ const MIDE=`window.MIDE=TEX=>{
    if(s.position==='fixed')break;if(s.position==='absolute'){sal=p.offsetParent;busca=!!sal&&sal!==p.parentElement}}
   return q?{q,n}:null};
  const pinta=e=>{if(!ve(e))return null;for(let p=e;p&&p!==cu;p=p.parentElement){const s=cs(p);if(/^(IMG|CANVAS|INPUT|SELECT)$/.test(p.tagName)||s.backgroundImage!=='none'||num((s.backgroundColor.match(/[\\d.]+\\)$/)||['1'])[0])>.2&&s.backgroundColor!=='rgba(0, 0, 0, 0)'||num(s.borderTopWidth)>1)return p;if(p.id)break}return null};
- const tapa=(e,pts)=>{let n=0,q=null;for(const[x,y]of pts){if(x<0||y<0||x>=W||y>=H)continue;const h=document.elementFromPoint(x,y);if(!h||h===e||e.contains(h)||h.contains(e)||h===raiz||h.matches('.fi>i'))continue;
+ const tapa=(e,pts)=>{let n=0,q=null;for(const[x,y]of pts){if(x<0||y<0||x>=W||y>=H)continue;const h=document.elementFromPoint(x,y);if(!h||h===e||e.contains(h)||h.contains(e)||h===raiz||h.matches('.fi>i')||h.matches('.edad')&&e.matches('.quita'))continue;
    /* un dibujo o un hueco transparente de otra caja no tapan nada */
    let com=h;while(com&&!com.contains(e))com=com.parentElement;const p=pinta(h);if(!p||p===com||p.contains(e)||e.closest('button,a')&&p.closest('button,a')===e.closest('button,a'))continue;n++;q=p}
   return n?{n,q}:null};
  const base=D||cu,bot=[...base.querySelectorAll('button,a[href],input:not([type=hidden]):not([type=checkbox]),select,summary')].filter(e=>e.offsetWidth&&ve(e)&&!e.closest('#toast'));
  const tex=[],w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT),g=document.createRange();
- while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e||e.closest('script,style,#toast,#mvoz,option,title,noscript')||e.closest('svg')&&!e.closest('.wheel,.wheelbox svg'))continue;if(e.closest('.wheel,.lttira')||!ve(e))continue;
+ while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e||e.closest('script,style,#toast,#mvoz,option,title,noscript')||e.closest('svg')&&!e.closest('.wheel,.wheelbox svg'))continue;if(e.closest('.hist>*')&&e.closest('.hist>*').offsetTop>=e.closest('.hist').offsetTop+e.closest('.hist').offsetHeight-2)continue;if(e.closest('.wheel,.lttira')||!ve(e))continue;
   g.selectNodeContents(w.currentNode);const rs=[...g.getClientRects()].filter(r=>r.width>1&&r.height>2);if(!rs.length)continue;const f=num(cs(e).fontSize);
   /* la caja de la letra es más alta que la tinta */tex.push({e,f,rs:rs.map(r=>{const k=Math.max(0,(r.height-f*.8)/2);return new DOMRect(r.left+1,r.top+k,Math.max(1,r.width-2),Math.max(2,r.height-2*k))})})}
  const s0=[scrollX,scrollY],mira=(e,rects,que,tope,otra)=>{

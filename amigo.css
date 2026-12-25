@@ -57,7 +57,7 @@
 .podioa .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.podioa .cs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4vh .6vw}
 .podioa figure{margin:0;display:grid;justify-items:center}.podioa .busto{height:22vh}.podioa .varios .busto{height:11vh}
 .podioa figcaption,.nada{font:400 1.05em/1.15 var(--tit);color:var(--cr);-webkit-text-stroke:.24em var(--ink);paint-order:stroke fill;text-align:center;overflow-wrap:anywhere}.varios figcaption{font-size:.75em}.nada{font-size:2em;align-self:center}
-.podioa .col{--c:var(--teal)}.podioa .p1{--c:var(--red)}.podioa .p3{--c:#e09a1c}.podioa .blk{border:5px solid var(--ink);border-bottom-width:0;border-radius:18px 18px 0 0;color:var(--cr);text-align:center;height:24vh;font-weight:800;padding-top:.3em}.podioa .p1 .blk{height:38vh}.podioa .p3 .blk{height:15vh}
+.podioa .col{--c:var(--teal)}.podioa .p1{--c:var(--red)}.podioa .p3{--c:#e09a1c}.podioa .blk{border:5px solid var(--ink);border-bottom-width:0;border-radius:18px 18px 0 0;color:var(--cr);text-align:center;height:24vh;min-height:max-content;font-weight:800;padding-top:.3em}.podioa .p1 .blk{height:38vh}.podioa .p3 .blk{height:15vh}
 .podioa .blk b{display:block;font:400 min(9vh,5vw)/1 var(--tit);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}
 #seguro:has(.caras,.rondas){max-width:min(94vw,1100px);width:100%}#seguro{max-height:94vh}#seguro .busto{height:min(13vh,5em)}.rondas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:.4em;margin:1em 0}.rondas .btn{font-family:var(--txt);font-weight:800;margin:0}
 /* ---- mejor regalo y premios ---- */

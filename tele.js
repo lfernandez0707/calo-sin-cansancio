@@ -584,12 +584,16 @@ function panel(abre){
 }
 /* la letra del centro, tan grande como quepa entera */
 function encaja(){
- const c=document.querySelector('.centro');if(!c||innerWidth<=860)return;
- const cabe=()=>{const k=c.firstElementChild;if(!k)return true;
+ const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||innerWidth<=860)return;
+ const cabe=()=>{if(ps){const u=ps.lastElementChild,o=ps.parentNode;return u.offsetTop+u.offsetHeight<=ps.clientHeight+1&&[...o.children].reduce((s,x)=>s+x.offsetHeight,0)<=o.clientHeight}
+  const k=c.firstElementChild;if(!k)return true;
   if(c.classList.contains('tabla'))return [...c.children].every(x=>x.offsetTop>=-1&&x.offsetTop+x.offsetHeight<=c.clientHeight+1&&x.scrollHeight<=x.clientHeight+3);
   const e=k.classList.contains('card')?k:c;return [...(e===k?k.children:k.classList.contains('revt')?k.children:[k])].every(x=>(e===k?x.offsetTop>=4&&x.offsetTop+x.offsetHeight<=k.clientHeight-4:x.offsetHeight<=c.clientHeight))};
- let z=1.3;c.style.setProperty('--z',z);while(z>.45&&!cabe()){z-=.05;c.style.setProperty('--z',z.toFixed(2))}
+ /* de .45 a 1.3 de cinco en cinco centésimas, partiendo por la mitad: cinco medidas en vez de dieciocho */
+ const pon=i=>c.style.setProperty('--z',(.45+i*.05).toFixed(2));let a=0,b=ps?13:17;while(a<b){const m=(a+b+1)>>1;pon(m);if(cabe())a=m;else b=m-1}pon(a);
 }
+/* una foto o una letra que llegan tarde cambian lo que ocupa todo */
+document.addEventListener('load',e=>{if(e.target.closest&&e.target.closest('.entele :is(.centro,.cartel)'))encaja()},true);if(document.fonts)document.fonts.ready.then(encaja);
 /* en una copia local el móvil no puede llegar a «localhost»: el QR lleva a la web publicada, que se entiende con esta tele */
 const WEB='https://lfernandez0707.github.io/calo-sin-cansancio/',enlace=()=>(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?WEB:location.href.split('#')[0])+'#'+G.codigo;
 function pintar(){
