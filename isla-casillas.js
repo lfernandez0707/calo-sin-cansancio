@@ -5,10 +5,10 @@
 const Casillas=(()=>{
  const I=IslaMotor,veces=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),cas=n=>n===1?'1 casilla':n+' casillas',M=I.MAQUINA;
  const TIT={juntos:'El trineo compartido',doble:'Doble o nada',nevada:'La nevada',trueque:'El trueque',cepo:'La trampa',cinta:'Cinta rápida',maquina:'Máquina de regalos'};
- const LEY={juntos:`Eliges otro equipo y avanzáis ${I.JUNTOS} los dos`,doble:'Te plantas o tiras: par, repites avance; impar, al principio del turno',nevada:'La ronda siguiente, un solo dado normal para todos',trueque:'Cambias tu próximo dado de premio con quien elijas',
+ const LEY={juntos:`Eliges equipo y avanzáis ${I.JUNTOS} los dos`,doble:'Te plantas o tiras: par, repites avance; impar, vuelves atrás',nevada:'La ronda siguiente, un solo dado normal para todos',trueque:'Cambias tu próximo dado de premio con quien elijas',
   cepo:`Se esconde más adelante: el primero que caiga, atrás ${I.CEPO}`,cinta:'Te lleva a la siguiente casilla especial',maquina:`Tres cajas: avanza ${M.mas}, atrás ${-M.menos} o repite tirada`};
  const COL={juntos:'#b8432f',doble:'#24344d',nevada:'#5aa9c9',trueque:'#96651c',cepo:'#54632b',pillado:'#54632b',cinta:'#d9681d',maquina:'#a3346b'};
- const cepo='<path d="M-10 4 -7-4-4 2-1-6 2 2 5-4 9 4" fill="none" stroke-width="3"/><path d="M-11 6H11" fill="none"/>';
+ const cepo='<path d="M-11-4Q-10 9 0 9T11-4L7.500 2 4-4 0 3-4-4-7.500 2Z" fill="#fff6dc" stroke-width="1.600"/><path d="M-4-9H4" fill="none" stroke-width="2.600"/><circle cy="-9" r="2.600" fill="#fff6dc" stroke="none"/>';
  const ICO={
   juntos:'<path d="M-9 3H8M-6 3v5M5 3v5M-11 8H9q4 0 3-5" fill="none" stroke-width="2.800"/><g fill="#fff6dc" stroke="none"><circle cx="-5" cy="-6" r="3.200"/><circle cx="3.500" cy="-6" r="3.200"/><path d="M-9 2a4 4 0 0 1 8 0ZM-.5 2a4 4 0 0 1 8 0Z"/></g>',
   doble:'<rect x="-11" y="-7" width="11" height="14" rx="3" fill="#fff6dc" stroke="none"/><g fill="#1b120c" stroke="none"><circle cx="-8" cy="-3.500" r="1.700"/><circle cx="-3" cy="3.500" r="1.700"/></g><path d="M4-5 11 5M11-5 4 5" fill="none" stroke-width="3"/>',
@@ -35,13 +35,13 @@ const Casillas=(()=>{
  const siempre=c=>c.t==='pillado'||c.t==='nevada'||['trueque','cepo','juntos'].includes(c.t)&&!c.ops&&!c.pon;
 
  /* ---- elegir, en la tele. x: {yo, tira, op:[{id,n,c,cara}], cuenta} ---- */
- const caja=(i,k='',c='')=>`<div class="clca c${i} ${c}" style="--i:${i}"><i class="lo"></i><i class="cu"></i><i class="ta"></i><b>${i+1}</b>${k?`<strong>${k}</strong>`:''}</div>`;
- const QUE={mas:'+'+M.mas,menos:'−'+-M.menos,otra:'¡Otra vez!'};
+ const caja=(i,k='',c='')=>`<div class="clca c${i} ${c}" style="--i:${i}"><i class="lo"></i><i class="cu"></i><i class="tp"></i><b>${i+1}</b>${k?`<strong>${k}</strong>`:''}</div>`;
+ const QUE={mas:'+'+M.mas,menos:'−'+-M.menos,otra:'Repite'};
  const PREG={juntos:'¿A quién sube al trineo?',trueque:'¿Con quién cambia el dado de premio?',doble:'¿Se planta o tira?',maquina:'¿Qué caja abre?'};
  function elige(c,x){
   const gente=()=>`<div class="clge">${x.op.map((o,i)=>`<div style="--c:${o.c};--i:${i}">${o.cara}<b>${esc(o.n)}</b></div>`).join('')}</div>`;
   const cu=c.t==='juntos'?`<div class="cltr"><div class="pa">${x.yo.cara}<u>?</u></div>${trineo()}</div>${gente()}<p>Los dos avanzan ${I.JUNTOS}.</p>`
-   :c.t==='trueque'?gente()+'<p>Es el de la próxima ronda, saque quien saque lo que saque.</p>'
+   :c.t==='trueque'?gente()+'<p>Vale para la próxima ronda, salga el que salga.</p>'
    :c.t==='doble'?`<div class="cldo"><div><b>Par</b><span>avanza ${c.q}</span></div><div class="no"><b>Impar</b><span>${c.ini?`vuelve a la casilla ${c.ini}`:'vuelve a la salida'}</span></div></div>`
    :`<div class="clcs">${veces(3,i=>caja(i))}</div><p>Avanza ${M.mas}, atrás ${-M.menos}${c.cajas.includes('otra')?' o repite tirada':''}.</p>`;
   return `<div class="iscar ancho clel cl-${c.t}"><h2>${PREG[c.t]}</h2>${cu}<p>${x.tira?`Lo elige <b>${esc(x.tira)}</b> en su móvil.`:'No hay nadie para elegir.'}</p>${x.cuenta}</div>`}
@@ -50,12 +50,12 @@ const Casillas=(()=>{
  function elegido(c,x){
   if(c.t==='trueque')return `<div class="iscar clel cl-trueque"><h2>¡Trato hecho!</h2><div class="cltq"><div>${x.yo.cara}</div><i>⇄</i><div>${x.con.cara}</div></div><p>En la próxima ronda, ${esc(x.yo.n)} y ${esc(x.con.n)} cambian su dado de premio.</p></div>`;
   if(c.t==='doble'){const par=!(c.d%2);return `<div class="iscar clel cl-doble ${par?'si':'no'}"><div class="isti">${IslaFx.cubo(c.d,6,'',0)}</div><h2 class="clre">${par?`¡Par! Avanza ${c.q}`:c.ini?`Impar: a la casilla ${c.ini}`:'Impar: a la salida'}</h2></div>`}
-  const k=c.cajas[+c.el];return `<div class="iscar clel cl-maquina ya k-${k}"><div class="clcs">${c.cajas.map((q,i)=>caja(i,QUE[q],i===+c.el?'esta':'otra')).join('')}</div><h2 class="clre">${{mas:`¡Avanza ${M.mas}!`,menos:`Carbón: atrás ${-M.menos}`,otra:'¡Tira otra vez!'}[k]}</h2></div>`}
+  const k=c.cajas[+c.el];return `<div class="iscar clel cl-maquina ya k-${k}"><div class="clcs">${c.cajas.map((q,i)=>caja(i,QUE[q],i===+c.el?'clsi':'clno')).join('')}</div><h2 class="clre">${{mas:`¡Avanza ${M.mas}!`,menos:`Carbón: atrás ${-M.menos}`,otra:'¡Tira otra vez!'}[k]}</h2></div>`}
 
  /* ---- la nieve sobre el mapa, mientras dure ---- */
  function nieve(si){
   const m=document.querySelector('.ismar');if(!m)return;let e=document.getElementById('clni');if(!si){if(e)e.remove();return}if(e&&e.parentNode===m)return;if(e)e.remove();
-  e=document.createElement('div');e.id='clni';e.setAttribute('aria-hidden','true');e.innerHTML=veces(34,i=>`<i style="left:${(i*37+11)%100}%;--t:${(4.5+i*7%5).toFixed(1)}s;--d:-${(i*1.37%9).toFixed(1)}s;--z:${(.5+i*3%7*.16).toFixed(2)};--x:${(i%2?1:-1)*(2+i%4)}em"></i>`);m.append(e)}
+  e=document.createElement('div');e.id='clni';e.setAttribute('aria-hidden','true');e.innerHTML=veces(70,i=>`<i style="left:${(i*37+11)%100}%;--t:${(4.5+i*7%5).toFixed(1)}s;--d:-${(i*1.37%9).toFixed(1)}s;--z:${(.7+i*3%7*.2).toFixed(2)};--x:${(i%2?1:-1)*(2+i%4)}em"></i>`);m.append(e)}
 
  /* ---- cómo suena. Devuelve si es cosa de aquí ---- */
  function suena(p,s){
@@ -91,7 +91,7 @@ const Casillas=(()=>{
  /* ================= TUTORIAL ================= */
  const tuto={
   juntos:x=>`<div class="clts">${trineo()}<div class="tfi">${x.caras[0]}</div><div class="tfj">${x.caras[1%x.caras.length]}</div></div>`,
-  doble:x=>`<div class="d1">${x.dado(4)}</div><i class="ap clap">Par: ¡otra vez! Impar: atrás</i>`,
+  doble:x=>`<div class="d1">${x.dado(4)}</div><i class="ap clap">¿Par o impar?</i>`,
   nevada:x=>`<div class="d2 cln1">${x.dado(3)}</div>${veces(9,i=>`<s class="clco" style="left:${8+i*11}%;--d2:${i*.23%1}s"></s>`)}`,
   trueque:x=>`<div class="clt1">${x.dados(0)}</div><div class="clt2">${x.dados(1)}</div>`,
   cepo:x=>`<svg class="clce" viewBox="-14 -10 28 20" aria-hidden="true"><g stroke="#1b120c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">${cepo}</g></svg><div class="tfi">${x.caras[0]}</div>`,
