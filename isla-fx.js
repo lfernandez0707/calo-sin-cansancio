@@ -151,6 +151,8 @@ const IslaFx=(()=>{
  /* ---- el cartel de madera de cada zona, con su detalle ---- */
  const DET={
   gaviotas:()=>veces(5,i=>`<svg class="fxga" style="--i:${i};top:${8+i*9}%" viewBox="0 0 60 24"><path d="M2 14Q15-2 30 14 45-2 58 14" fill="none" stroke="#1b120c" stroke-width="9" stroke-linecap="round"/><path d="M2 14Q15-2 30 14 45-2 58 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`),
+  regalos:()=>`<div class="fxre">${veces(9,i=>`<i style="--k:${i};--c:${['#c8281c','#f0b428','#1f6f78'][i%3]};--l:${['#f0b428','#c8281c','#fff6dc'][i%3]};--h:${2.6+i*7%4*.45}em"></i>`)}</div>`,
+  engranes:()=>veces(5,i=>`<svg class="fxen" style="--i:${i};left:${[-3,13,42,60,75][i]}%;top:${[4,30,-7,24,-4][i]}%;width:${[11,6,8,6.5,10][i]}em" viewBox="-50 -50 100 100"><g stroke="#1b120c" stroke-width="4" stroke-linejoin="round" fill="${i%2?'#c98d3a':'#f0b428'}">${veces(10,k=>`<path d="M-7-46H7L9-34H-9Z" transform="rotate(${k*36})"/>`)}<circle r="36"/><circle r="24" fill="#5a3a2a"/><path d="M-4-30H4V30H-4ZM-30-4V4H30V-4Z"/><circle r="9"/></g></svg>`),
   copos:()=>veces(16,i=>`<i class="fxco" style="left:${3+i*6.1}%;--i:${i%5};--s:${.5+i%4*.22}em"></i>`),
   luces:()=>`<div class="fxlu">${veces(16,i=>`<i style="--i:${i};--h:${Math.sin(i/15*Math.PI*3)**2*2.2}em;background:${['#ff5a3c','#f0b428','#8fd0c8','#7fc25a'][i%4]}"></i>`)}</div>`};
  const zona=(n,d,toca)=>escena('fxzon'+(n.length>11?' largo':''),`${(DET[d]||DET.luces)()}<div class="fxma"><b>${esc(n)}</b></div>`,1500,toca);
@@ -159,7 +161,7 @@ const IslaFx=(()=>{
  const pic=(n,c)=>`<img class="${c}" src="img/corto/isla-${n}.webp" alt="">`;
  const prepara=l=>{['arbol',...(l.length>1?['mar','olas','velero',...l.slice(1).map(x=>x+'-lejos')]:[])].forEach(n=>new Image().src=`img/corto/isla-${n}.webp`)};
  function barco(x,destino,larga,toca,id){
-  if(!escena('fxbar'+(larga?'':' corto'),`${pic('mar','fxmar')}${pic('olas','fxol o1')}${pic(id+'-lejos','fxlej')}<div class="fxna"><div>${pic('velero','')}${x.cara}</div></div>${pic('olas','fxol o2')}<div class="fxma"><b>${esc(destino)}</b></div>`,larga?3000:1000,toca))return false;
+  if(!escena('fxbar'+(larga?'':' corto')+(id==='b'?' noche':'')+(destino.length>14?' largo':''),`${pic('mar','fxmar')}${pic('olas','fxol o1')}${pic(id+'-lejos','fxlej')}<div class="fxna"><div>${pic('velero','')}${x.cara}</div></div>${pic('olas','fxol o2')}<div class="fxma"><b>${esc(destino)}</b></div>`,larga?3000:1000,toca))return false;
   if(larga){[523,659,784].forEach((f,i)=>tone(f,.35,'triangle',.16,.3+i*.16));hit(1.7/vel,.35,.9,500)}else hit(0,.3,.5,600);return true}
 
  /* ---- la cima. p(x,y): de % del dibujo a píxeles de la pantalla ----
