@@ -49,7 +49,7 @@ const Pulsador=(()=>{
   const c=G.hechos.length+'-'+G.codigo,h=G.pult&&G.pult.c===c?G.pult:G.pult={c,l:[]};const T=Object.keys(PULSA);let l=T.filter(t=>!h.l.includes(t));if(!l.length){h.l=[];l=T}
   const t=!h.l.length?'cancion':mezcla(l)[0];h.l.push(t);return t}
  /* el rosco: todas las letras; en los duelos de la isla, nueve de las corrientes. La definición, de rosco.js */
- const letra=(l,no)=>{const x=Rosco.definicion(l,false,no);return{l,c:x.c,q:x.q,r:x.s[0],o:x.s.slice(1).join(', ')}};
+ const letra=(l,no)=>{const x=Rosco.definicion(l,false,no);return{l,c:x.c,q:x.q,r:x.s[0].replace(/^./,c=>c.toUpperCase()),o:x.s.slice(1).join(', ')}};
  function planteaRosco(){
   calla();G.it=null;G.ros=null;G.hasta=0;G.tot=0;const g=Isla.grupos(),L=[...Rosco.LETRAS],ls=g?mezcla(L.filter(x=>!'KÑWXY'.includes(x))).slice(0,9).sort((a,b)=>L.indexOf(a)-L.indexOf(b)):L,no=[];
   G.pul={l:ls.map(l=>{const x=letra(l,no);no.push(x.q);return x}),x:null,pos:0,q:0,c:{},t:0,queda:0};
@@ -137,20 +137,20 @@ const Pulsador=(()=>{
  /* ---- el rosco en la tele: una letra, del color de quien la acierta ---- */
  function anillo(){
   const d=G.d,L=[...d.ls],n=L.length,R=84,r=n>12?8.4:15,fin=G.fase==='reveal';
-  return `<svg class="pra" viewBox="-6 -6 212 212" role="img" aria-label="${d.hist.filter(h=>h.b).length} letras acertadas de ${n}">${L.map((c,i)=>{const a=i/n*Math.PI*2-Math.PI/2,x=100+R*Math.cos(a),y=100+R*Math.sin(a),h=d.hist[i],ya=!fin&&i===d.n,q=ya?r*1.3:r;return `<g class="${h?h.b?'si':'no':ya?'ya':''}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" ${h&&h.b?`style="fill:${h.c}"`:''}/><text x="${x.toFixed(1)}" y="${(y+q*.42).toFixed(1)}" font-size="${(q*1.25).toFixed(1)}">${c}</text></g>`}).join('')}<text class="prl" x="100" y="128">${fin?'':L[d.n]||''}</text></svg>`}
+  return `<svg class="rza" viewBox="-6 -6 212 212" role="img" aria-label="${d.hist.filter(h=>h.b).length} letras acertadas de ${n}">${L.map((c,i)=>{const a=i/n*Math.PI*2-Math.PI/2,x=100+R*Math.cos(a),y=100+R*Math.sin(a),h=d.hist[i],ya=!fin&&i===d.n,q=ya?r*1.3:r;return `<g class="${h?h.b?'si':'no':ya?'ya':''}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" ${h&&h.b?`style="fill:${h.c}"`:''}/><text x="${x.toFixed(1)}" y="${(y+q*.42).toFixed(1)}" font-size="${(q*1.25).toFixed(1)}">${c}</text></g>`}).join('')}<text class="rzl" x="100" y="128">${fin?'':L[d.n]||''}</text></svg>`}
  function teleRosco(){
   const d=G.d,s=d.paso;let c='',pie='';
   if(s==='listo')c=`<p class="q2">${d.re?'¡Rebote!':d.n?'Siguiente letra':'¡Atentos!'}</p><div class="ans m">${d.re?'Siguen los demás':'Con la '+d.ls[d.n]}</div>${d.n||d.re?'':'<p class="note">El primero que pulse contesta en voz alta.</p>'}`;
-  if(s==='suena'){c=`<p class="prp">${esc(d.pi)}</p><p class="puq">${esc(d.q)}</p>`;pie='<span class="note">Sin móvil: tocad el nombre de quien levante la mano.</span>'+mirar()}
-  if(s==='pulsado'){c=`<p class="prp">${esc(d.pi)}</p><p class="prq">${esc(G.pul.x.q)}</p><div class="ans m" style="color:${d.tc}">${esc(d.tn)}</div><p class="q2">${d.ver?`Era: <b>${esc(d.ver)}</b>`:d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':(d.quien?esc(d.quien)+': ':'')+'¡Dilo en voz alta!'}</p>`;
+  if(s==='suena'){c=`<p class="rzp">${esc(d.pi)}</p><p class="puq">${esc(d.q)}</p>`;pie=mirar()}
+  if(s==='pulsado'){c=`<p class="rzp">${esc(d.pi)}</p><p class="rzq">${esc(G.pul.x.q)}</p><div class="ans m" style="color:${d.tc}">${esc(d.tn)}</div><p class="q2">${d.ver?`Era: <b>${esc(d.ver)}</b>`:d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':(d.quien?esc(d.quien)+': ':'')+'¡Dilo en voz alta!'}</p>`;
    pie=`<div class="puj">${boton('si','✓ Ha acertado <kbd>A</kbd>','big red')}${boton('no','✗ No <kbd>N</kbd>','big')}</div>${mirar()}`}
   if(s==='sabido')c=`<p class="q2">${d.gana?`¡Sí! Letra para <b>${esc(d.tn)}</b>`:'Nadie. Era…'}</p><div class="ans m">${esc(d.sol)}</div>${d.o?`<p class="note">También vale: ${esc(d.o)}</p>`:''}`;
-  return hoja(`<div class="pro">${anillo()}<div class="prc">${c}</div></div>`,pie,s)}
+  return hoja(`<div class="rzo">${anillo()}<div class="rzc">${c}</div></div>`,pie,s)}
  function finRosco(){
-  const d=G.d,l=bandos().map(b=>({b,x:d.ac[b.id]||0})).sort((a,b)=>b.x-a.x).slice(0,8);
-  return `<div class="card puf"><div class="pro">${anillo()}<div class="prc"><div class="ans m">${esc(d.sol)}</div><ol class="prm">${l.map(({b,x})=>{const n=(d.pts||{})[b.js[0].id];return `<li style="--c:${b.c}"><i>${x}</i><b>${esc(b.n)}</b><span>${n?'+'+n:''}</span></li>`}).join('')}</ol></div></div></div>`}
+  const d=G.d,l=bandos().map(b=>({b,x:d.ac[b.id]||0})).sort((a,b)=>b.x-a.x).slice(0,6);
+  return `<div class="card puf"><div class="rzo">${anillo()}<div class="rzc"><div class="ans m">${esc(d.sol)}</div><ol class="rzm">${l.map(({b,x})=>{const n=(d.pts||{})[b.js[0].id];return `<li style="--c:${b.c}"><i>${x}</i><b>${esc(b.n)}</b><span>${n?'+'+n:''}</span></li>`}).join('')}</ol></div></div></div>`}
  /* quien arbitra desde la tele y no la sabe: se ve solo mientras se aprieta. No viaja a los móviles */
- const mirar=()=>`<button class="btn sm ghost" data-puv>Ver la respuesta (apretando)</button>`;
+ const mirar=()=>`<button class="btn sm ghost" data-puv>Ver la respuesta: apretad</button>`;
  const tapa=()=>{const e=$('puver');if(e)e.remove()};
  const destapa=()=>{if(typeof G==='undefined'||!G||!jugando()||!['suena','pulsado'].includes(G.d.paso))return;tapa();const e=document.createElement('div');e.id='puver';e.textContent=G.pul.x.r;document.body.append(e)};
  document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-puv]')){e.preventDefault();destapa()}});
