@@ -137,7 +137,7 @@ const Isla=(()=>{
  /* ---- avanzar un paso ---- */
  const SEG=()=>{const s=G.isla;if(demora&&demora.n===s.num)return demora.ms;return seg0()};
  const seg0=()=>{const s=G.isla,r=RITMO[G.cfg.ritmo].x,t=s.tir&&G.j[s.tir.id]&&vivo(G.j[s.tir.id]);
-  return{mapa:s.guia&&s.guia<escenas()?Tuto.ms(s.guia,{islas:viaje(s.n)}):0,orden:8000,turno:t?20000:2500,rueda:3500,anda:s.anda&&s.anda[0]&&s.anda[0].regalo?300:380,cae:250,casilla:s.c&&s.c.nueva?6500:3900,cambio:2300,reto:t?28000*r:3000,retofin:4200,apuesta:Object.values(s.apu||{}).some(Boolean)?16000*r:1500,duelo:38000*r,duelofin:4200,premio:s.pre&&G.j[s.pre.id]&&vivo(G.j[s.pre.id])?14000:2500,contrafin:5200,cima:quieto()?3600:6600}[s.paso]||0};
+  return{mapa:s.guia&&s.guia<escenas()?Tuto.ms(s.guia,{islas:viaje(s.n)}):0,orden:8000,turno:t?20000:3400,rueda:3500,anda:s.anda&&s.anda[0]&&s.anda[0].regalo?300:380,cae:250,casilla:s.c&&s.c.nueva?6500:3900,cambio:2300,reto:t?28000*r:3000,retofin:4200,apuesta:Object.values(s.apu||{}).some(Boolean)?16000*r:1500,duelo:38000*r,duelofin:4200,premio:s.pre&&G.j[s.pre.id]&&vivo(G.j[s.pre.id])?14000:2500,contrafin:5200,cima:quieto()?3600:6600}[s.paso]||0};
  let reloj=0,visto=-1,fin=0,prisa=1;
  function programa(){
   const s=G.isla;if(eligiendo||visto===s.num)return;visto=s.num;clearTimeout(reloj);const n=s.num,ms=SEG()/prisa;fin=ms?Date.now()+ms:0;if(!ms)return;
@@ -164,7 +164,7 @@ const Isla=(()=>{
   /* a una buena tirada de la cima, la música aprieta */
   if(p==='turno')music(s.f.some(f=>s.n-f.pos<=8)?'tension':'ambiente');
   const mas=novedad(s);demora=null;if(mas)demora={n:s.num,ms:mas+(p==='anda'?0:seg0())};
-  if(!mas&&p==='turno'&&vis.t!==a+s.r){vis.t=a+s.r;IslaFx.turno(xq(a))}
+  if(!mas&&p==='turno'&&vis.t!==a+s.r){vis.t=a+s.r;IslaFx.turno({...xq(a),gente:caras(a).map(([f,c])=>caraSVG(f,c)),tira:s.tir&&s.tir.n,dados:tipos(s.otra?[6]:(s.orden[s.i]||{}).dados)})}
   if(!mas&&p==='casilla'&&s.c.t==='duelo')IslaFx.duelo(xq(a),xq(s.c.con),s.f.filter(f=>f.id!==a&&f.id!==s.c.con).map(f=>xq(f.id)));
   ruido(p);pinta();if(p==='cima'){const x=quien(s.gana),g=x.js.flatMap(q=>unMovil()&&(q.m||[]).length?q.m.map(m=>[m.f,m.n]):[[q.f,q.n]]);IslaFx.victoria({...x,gente:g.map(([f,n])=>[`<span class="isro" style="--c:${x.c}">${caraSVG(f,x.c)}</span>`,n])},aPantalla,salta1)}
   if(p==='anda'||p==='cae')guardar();else emitir()}/* los pasitos no se mandan: el móvil ya dice quién se mueve, y la red va justa */
