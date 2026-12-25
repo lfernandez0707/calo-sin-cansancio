@@ -7,7 +7,7 @@
 .mlq{display:flex;align-items:center;gap:.5em;max-width:100%}.mlq .cara{height:calc(var(--z)*10vh);width:auto;flex:none}.mlq div{min-width:0}
 .mlq b{display:block;font:400 1.5em/1.1 var(--tit);color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlq .largo{font-size:1.12em}.mlq span{display:block;line-height:1.15}
 .entele .mlb{height:calc(var(--z)*29vh);aspect-ratio:240/232}
-.mlv{display:grid;justify-items:center;text-align:center;line-height:1.15}.mlv b{font:400 4.4em/1 var(--tit);color:var(--yel);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}.mlv small{margin-top:.5em;font-size:.85em}
+.entele .juego:has(>.rdt) .mlb{height:calc(var(--z)*23vh)}.mlv{display:grid;justify-items:center;text-align:center;line-height:1.15}.mlv b{font:400 4.4em/1 var(--tit);color:var(--yel);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}.mlv small{margin-top:.5em;font-size:.85em}
 .mla{font-size:.95em;line-height:1.15;max-width:100%}.mla i,.gana .mlq span{font:400 1em var(--tit);color:var(--red)}
 /* cartel */
 .mlm2{display:grid;place-items:center}.dm .mlm2{width:min(58vw,260px)}

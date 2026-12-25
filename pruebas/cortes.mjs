@@ -35,7 +35,7 @@ const RED='async function conectar(c,tele,oye,vivo){window.OYE=oye;setTimeout(()
 
 /* ---------- lo que se mide en cada pantalla ---------- */
 const MIDE=`window.MIDE=TEX=>{
- const W=innerWidth,H=innerHeight,l=[],raiz=document.documentElement,D=[...document.querySelectorAll('dialog[open],[aria-modal=true]:not([hidden]),#tuto:not([hidden]),.mvw.grande')].pop(),cu=document.body,app=document.getElementById('app');
+ const W=innerWidth,H=innerHeight,l=[],raiz=document.documentElement,D=[...document.querySelectorAll('dialog[open],[aria-modal=true]:not([hidden]),#tuto:not([hidden]),#desd,.mvw.grande')].pop(),cu=document.body,app=document.getElementById('app');
  const ES=new Map(),cs=e=>{let s=ES.get(e);if(!s)ES.set(e,s=getComputedStyle(e));return s},num=x=>parseFloat(x)||0;
  const ve=e=>{if(e.checkVisibility&&!e.checkVisibility())return false;for(let p=e;p&&p!==raiz;p=p.parentElement){const s=cs(p);if(s.display==='none'||s.visibility==='hidden'&&p===e||+s.opacity<.05)return false}return cs(e).visibility!=='hidden'};
  const clase=e=>e.closest('.anon')?'rótulo':e.tagName.toLowerCase()+(e.id?'#'+e.id:typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):''),
@@ -168,7 +168,13 @@ const PARTES={
    ['podio con '+N,`mesa(${N});G.fin=1;G.fase='podio';G.paso=3`],['podio con 2',`mesa(2);G.fin=1;G.fase='podio';G.paso=3`],['podio de equipos',`mesa(6,1,3);G.fin=1;G.fase='podio';G.paso=3`],['podio con empate',`mesa(${N});lista().forEach((p,i)=>p.s=i<4?20:5);G.fin=1;G.fase='podio';G.paso=3`]])
    await m.intenta(n,async()=>{await m.js(p+';pintar()');await m.mide(n)});
   await m.js(`mesa(${N});pintar();abrirPanel('ajustes')`);await m.mide('panel de juegos');await m.js(`$('pand').close();abrirPanel('gente')`);await m.mide('panel de jugadores');await m.js(`$('pand').close();cartel('cerca');ronda();Mando.abre()`);await m.mide('ventana de pasar');
-  await m.js(`$('dpasa').close();aModos()`);await m.mide('ventana de salir');await m.js(`document.querySelector('dialog[open]').close();mesa(${N});ofrecer({t:Date.now()-6e5})`);await m.mide('ventana de seguir la partida')},
+  await m.js(`document.querySelector('dialog[open]')?.close()`);await pausa(300);await m.js('aModos()');await m.mide('ventana de salir');await m.js(`document.querySelector('dialog[open]')?.close();mesa(${N});ofrecer({t:Date.now()-6e5})`);await m.mide('ventana de seguir la partida');
+  /* sellos en su golpe más grande (1.28) y avisos largos: que quepan enteros en la ventana */
+  await m.js(`document.querySelector('dialog[open]')?.close();mesa(4);pintar()`);
+  for(const t of TELE){await m.pon(t);const mal=await m.pg.js(`(()=>{const o=[],W=innerWidth,H=innerHeight,cabe=(e,k,t)=>{const g=document.createRange();g.selectNodeContents(e);const r=[...g.getClientRects()],a=Math.min(...r.map(x=>x.left)),b=Math.max(...r.map(x=>x.right)),c=Math.min(...r.map(x=>x.top)),d=Math.max(...r.map(x=>x.bottom));if((b-a)*k>W||(d-c)*k>H||k===1&&(a<0||b>W||c<0||d>H))o.push('«'+t+'» '+Math.round((b-a)*k-W))};
+   for(const t of ['¡Turrones dobles!','¡BUM!','¡Último intento!','¡Robo!','¡A debatir!','¡A votar!','¡Pillados!','¡Pillado!','¡A la carrera!','¡Trato hecho!','¡De prueba!','¡Rosco entero!','¡Tiempo!','¡A por el rosco!','¡Adjudicado!','¡Conseguido!','¡Oooh!','¡A suertes!','¡Últimos 5 segundos!','¡Última!','¡Maletín de oro!','¡Desempate!']){sello(t);const d=[...document.querySelectorAll('.timeup')].pop(),b=d.querySelector('b');b.style.setProperty('animation','none','important');b.style.transform='none';cabe(b,1.28,t);d.remove()}
+   for(const t of ['La sala está llena: Maximiliana MM no cabe. Son 43 como mucho.','Para «El mentiroso entre tres» hacen falta 3 jugadores. Otra tirada.']){toast(t);cabe(document.getElementById('toast'),1,t)}return o.join(', ')})()`);
+   if(mal)faltaron.push(m.parte+' › sellos y avisos fuera a '+t.slice(0,2).join('×')+': '+mal)}},
  async carteles(m,n,de){
   await abreTele(m);const l=trozo(n,de,await m.pg.js('JUEGOS.map(j=>j.id)')),N=await m.pg.js('TOPE');
   for(const id of l)for(const[q,p]of[[N,`mesa(${N})`],[4,'mesa(4)'],['5 móviles de equipo','mesa(5,1,3)']])await m.intenta('cartel de '+id,async()=>{await m.js(`${p};cartel('${id}')`);await m.mide(`cartel de ${id} con ${q}`)});},
