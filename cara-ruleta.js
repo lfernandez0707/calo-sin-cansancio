@@ -182,5 +182,6 @@ const Cara=(()=>{
   turno:()=>{if(!va()||!['jugar','juicio'].includes(G.fase)||letra()==='s'&&G.fase==='jugar')return[];const T=tramos();return T.length>1?[{k:'t',t:'Va el turno',va:G.fase==='juicio'?'':''+tramo(),l:T.map((t,i)=>[''+i,turno(i)])}]:[]},
   pon:(k,i)=>{if(G.fase==='juicio'){G.fase='jugar';G.k=azar(4);['ops','mar','juez'].forEach(c=>delete G.d[c])}otroTramo(+i);fase('jugar')},
   mas:()=>!va()?[]:G.fase==='jugar'?[...(letra()==='s'?[{t:'Volver a sortear',f:otra}]:[]),{t:'Pasar a quién ha ganado',f:juzga}]:G.fase==='juicio'?salidas().filter(o=>!o.p).map(o=>({t:o.t,f:()=>acaba(o.k)})):[]});
- return{es,va,seguir,avanza,plantea,otra,cambia,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
+ const respuesta=()=>jugando()&&J().mazo&&J().tapada&&letra()!=='s'?{r:J().mazo[Reglamento.carta(G.it.tarj,tramo())],o:'',t:J().tarjeta}:null;
+ return{respuesta,es,va,seguir,avanza,plantea,otra,cambia,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
 })();

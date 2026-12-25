@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Respuestas · solo quien administra</title>
+<style>html,body{margin:0;height:100%}body{display:grid;grid-template-rows:auto 1fr auto;background:#1d4a35;color:#f9f1dc;font-family:Georgia,serif;text-align:center}
+header{padding:.6em;font-size:18px;background:#12301f}main{display:grid;place-content:center;gap:.3em;padding:12px}#t{font-size:20px;color:#f0b428;min-height:1.2em}#r{font-size:clamp(28px,9vw,80px);line-height:1.1;font-weight:bold;overflow-wrap:anywhere}#o{font-size:20px}.no #r{font-size:24px;font-weight:normal;opacity:.75}
+footer{padding:.6em;font-size:15px;opacity:.8}</style></head>
+<body class="no"><header id="n">El cuñado sabelotodo</header><main aria-live="polite"><div id="t"></div><div id="r">Esperando al juego…</div><div id="o"></div></main><footer>Dejad esta ventana en el portátil, no en la tele.</footer>
+<script>
+const $=i=>document.getElementById(i),c=new BroadcastChannel('calo-chuleta');let ya=0;
+c.onmessage=e=>{if(e.data==='hola')return;let m;try{m=JSON.parse(e.data)}catch(x){return}ya=1;document.body.className=m.r?'':'no';$('n').textContent=m.n||'El cuñado sabelotodo';$('t').textContent=m.t||'';$('r').textContent=m.r||'Ahora no hay ninguna respuesta que mirar.';$('o').textContent=m.o?'También vale: '+m.o:''};
+c.postMessage('hola');setInterval(()=>{if(!ya)c.postMessage('hola')},1500);
+</script></body></html>

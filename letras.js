@@ -450,4 +450,4 @@ Zapatos junto a la ventana`};
   pon:(k,i)=>{const d=G.d,b=bandoDe(i);if(b<0)return false;d.msg='';d.nu=[];if(d.car){d.b=b;d.tu=i;responde()}else toca(b,i)},
   mas:()=>{const d=G.d,q=que(),n=d&&d.tu&&nom(d.tu);if(!mia()||!n||q==='c'||q==='g')return[];
    return[...(q==='a'||q==='l'?[{t:`Que ${n} resuelva ya`,f:resuelve}]:[]),{t:`Lo ha acertado ${n}`,f:()=>{d.gan=d.tu;fin(d.b,'Resuelve')}},...(q==='r'||q==='j'||q==='v'?[{t:'No era esa',f:()=>q!=='r'?juzga(false):falla('')}]:[])]}};
- return{FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta,llega}})();
+ return{respuesta:()=>mia()&&tapadas().length?{r:G.let.f,o:''}:null,FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta,llega}})();

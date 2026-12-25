@@ -636,4 +636,5 @@ Y n Casa redonda de tela de los pastores de Mongolia=yurta`.trim().split('\n').m
   pon:(k,i)=>{const d=G.d,b=d.b[d.tu];if(k==='jz'){d.juez=i;G.ros.jz[neutral(i)?0:d.tu]=i;ve();return}if(['va','ver'].includes(d.est)&&d.est==='va')b.t=queda();
    if(k==='b'){d.era='';turno(+i);return}b.v=voces(b).findIndex(v=>v.i===i);turno(d.tu,0,true)},
   mas:()=>{const d=G.d,u=d.uv;if(!mia()||G.fase!=='juicio')return[];return[...(['va','ver'].includes(d.est)?[{t:'Dar por buena esta letra',f:()=>marca('o')},{t:'Darla por fallada',f:()=>marca('x')}]:[]),...(u?[{t:`La ${d.ls[u.i]} de antes era ${u.v==='o'?'fallo':'acierto'}`,f:()=>corrige(u.v==='o'?'x':'o')}]:[])]}};
- return{BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();
+ const respuesta=()=>{if(!mia()||G.fase!=='juicio'||!['va','ver'].includes(G.d.est))return null;const l=G.d.ls[G.d.i],x=BANCO.find(b=>b.l===l&&b.q===G.d.df);return x?{r:x.s[0],o:x.s.slice(1).join(', '),t:'Letra '+l}:null};
+ return{respuesta,BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();

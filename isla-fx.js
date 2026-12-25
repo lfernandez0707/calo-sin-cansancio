@@ -141,10 +141,10 @@ const IslaFx=(()=>{
   luego(620,()=>hit(0,.9,.5,2600));return true}
  /* a quién le toca: la banda de su color entra de lado, su gente asoma por detrás y al acabar se recoge hacia el panel, donde se queda puesto.
     x: {n, c, gente:[caraSVG…], tira: quién tira, dados: el HTML de sus dados}. No tapa los toques. TURNO_MS: lo que dura */
- const TURNO_MS=3000;
+ const TURNO_MS=3600;
  function turno(x){
   const g=(x.gente&&x.gente.length?x.gente:[x.cara]).slice(0,8);
-  if(!escena('fxtur',`<i class="fxve"></i><div class="fxtu1" style="--c:${x.c}"><div class="${x.foto?'fxfo':''}">${x.foto||''}<div class="fxge g${g.length}" style="--g:${g.length}">${g.map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</div></div><div class="fxba"><em>Le toca a</em><b>${esc(x.n)}</b></div>${x.dados||x.tira?`<div class="fxpi">${x.tira&&x.tira!==x.n?`<span>Tira <b>${esc(x.tira)}</b></span>`:''}${x.dados?`<span class="fxda">${x.dados}</span>`:''}</div>`:''}</div>`,TURNO_MS,null,true))return false;
+  if(!escena('fxtur',`<i class="fxve"></i><div class="fxtu1" style="--c:${x.c}"><div class="${x.foto?'fxfo':''}">${x.foto||''}<div class="fxge g${g.length}" style="--g:${g.length}">${g.map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</div></div><div class="fxba"><em>Le toca a</em><b>${esc(x.n)}</b></div>${x.dados||x.tira?`<div class="fxpi">${x.tira&&x.tira!==x.n?`<span>Tira <b>${esc(x.tira)}</b></span>`:''}${x.dados?`<span class="fxda">${x.dados}</span>`:''}</div>`:''}</div>${x.antes?`<p class="fxan">${x.antes}</p>`:''}`,TURNO_MS,null,true))return false;
   encoge('.fxba b');
   hit(.05/vel,.5,.25,700);[523,659,784].forEach((f,i)=>luego(330+i*110,()=>tone(f,.22,'triangle',.16)));return true}
 

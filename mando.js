@@ -181,7 +181,7 @@ const Mando=(()=>{
  const extras=()=>{let l=[];try{l=decl().mas&&enRonda()?decl().mas():[]}catch(e){}return(l||[]).filter(Boolean)};
  const PINTA={
   partida(){const s=gira()?'':loQueSigue(),u=lee().at(-1);return `<div class="mdg">${s?B('pasa',s,{c:'red'}):''}${B('otra',Isla.cambiable()?'Cambiar solo la pregunta':'Cambiar solo la pregunta',{c:'teal',no:!cambiable()||G.fase==='reveal'})}
-    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${B('gente',Gentes()+' y código QR',{c:'ghost'})}${unMovil()?B('va','Contesta: '+(G.cfg.va?'varios por equipo':'uno por equipo'),{on:!!G.cfg.va}):''}${B('animar','Animar desde el móvil: '+(Animar.on()?'sí':'no'),{on:Animar.on()})}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
+    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${B('chuleta','Respuestas en otra ventana',{c:'ghost'})}${B('gente',Gentes()+' y código QR',{c:'ghost'})}${unMovil()?B('va','Contesta: '+(G.cfg.va?'varios por equipo':'uno por equipo'),{on:!!G.cfg.va}):''}${B('animar','Animar desde el móvil: '+(Animar.on()?'sí':'no'),{on:Animar.on()})}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
     <p class="note">${G.fase==='jugar'&&G.juego==='bomba'?'La mecha arde en el móvil y no se puede parar desde aquí.':'Una ronda saltada no da turrones.'}</p>`},
   juego(){
    const l=posibles();if(!cambiaJ()||gira())return nada('Ahora no hay ningún minijuego que cambiar.');
@@ -222,7 +222,7 @@ const Mando=(()=>{
   t0:()=>{const a=resta();if(gira()||entero()===false)return;apunta('reloj desde el principio',{inv:['mas',a-resta()]});guardar();emitir();pintaReloj();panel()},
   pasa:()=>hacer('pasar',()=>{pasarYa()},1),otra:()=>hacer('cambiar la pregunta',()=>cambiable()?void cambiar():false,1),repite:()=>hacer('repetir la ronda',repite1,1),
   ronda:()=>hacer('saltar la ronda',()=>{saltar('ronda')},1),corta:()=>hacer('cortar el juego',()=>Rondas.corta(),1),salta:()=>hacer('saltar el juego',()=>{saltar('juego')},1),
-  gente:()=>{sigue();abrirPanel('gente')},noprueba:()=>{sigue();Probar.fin()},
+  chuleta:()=>Chuleta.abre(),gente:()=>{sigue();abrirPanel('gente')},noprueba:()=>{sigue();Probar.fin()},
   gira:()=>hacer('cambiar de minijuego',()=>otroJuego(''),1),j:id=>hacer('cambiar de minijuego',()=>otroJuego(id),1),
   gana:id=>hacer('decir quién gana',()=>decide(id),1),
   anu:i=>{if(enPlazo()){anula(i);apunta('anular a '+nom(i),{inv:['anu',i]});guardar();panel()}else hacer('anular a '+nom(i),()=>anula(i))},

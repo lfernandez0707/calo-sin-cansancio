@@ -150,7 +150,7 @@ const Pulsador=(()=>{
   const d=G.d,l=bandos().map(b=>({b,x:d.ac[b.id]||0})).sort((a,b)=>b.x-a.x).slice(0,6);
   return `<div class="card puf"><div class="rzo">${anillo()}<div class="rzc"><div class="ans m">${esc(d.sol)}</div><ol class="rzm">${l.map(({b,x})=>{const n=(d.pts||{})[b.js[0].id];return `<li style="--c:${b.c}"><i>${x}</i><b>${esc(b.n)}</b><span>${n?'+'+n:''}</span></li>`}).join('')}</ol></div></div></div>`}
  /* quien arbitra desde la tele y no la sabe: se ve solo mientras se aprieta. No viaja a los móviles */
- const mirar=()=>`<button class="btn sm ghost" data-puv>Ver la respuesta: apretad</button>`;
+ const mirar=()=>'';/* de enseñarla se ocupa chuleta.js, para todos los juegos */
  const tapa=()=>{const e=$('puver');if(e)e.remove()};
  const destapa=()=>{if(typeof G==='undefined'||!G||!jugando()||!['suena','pulsado'].includes(G.d.paso))return;tapa();const e=document.createElement('div');e.id='puver';e.textContent=G.pul.x.r;document.body.append(e)};
  document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-puv]')){e.preventDefault();destapa()}});
@@ -213,5 +213,5 @@ const Pulsador=(()=>{
  {const j=juego('rosco'),m=j.mando,p=j.pasos;Object.defineProperties(j,{mando:{configurable:true,get:()=>typeof G!=='undefined'&&G&&va()?MANDO:m},
   pasos:{configurable:true,get:()=>typeof G!=='undefined'&&G&&!conRosco()?p:['Van saliendo las letras, cada una con su definición. Quien la sepa, que pulse en su móvil.','Quien pulsa antes tiene cinco segundos para decirla en voz alta. Quien administra dice si vale, en la tele.','Si falla, rebote: pueden pulsar los demás. Si nadie la acierta, la letra se apaga.','Cada letra se queda del color de quien la acierta. Quien más tenga, 5 turrones; el segundo, 3, y el tercero, 1.']}});
   const r=Rosco.rondas;Rosco.rondas=()=>conRosco()?1:r()}
- return{cambia,conRosco,va,tele,fin,movil,plantea,oye,llega,quita,vence,cierra,avanza,acierta,falla,seguir,pasa,puede:()=>en('listo')&&!G.d.n&&!G.d.re,mueve:()=>activo(),calla,notas}
+ return{respuesta:()=>jugando()&&G.pul&&G.pul.x&&G.d.paso!=='sabido'?{r:G.pul.x.r,o:G.pul.x.o||''}:null,cambia,conRosco,va,tele,fin,movil,plantea,oye,llega,quita,vence,cierra,avanza,acierta,falla,seguir,pasa,puede:()=>en('listo')&&!G.d.n&&!G.d.re,mueve:()=>activo(),calla,notas}
 })();

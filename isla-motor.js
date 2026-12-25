@@ -3,7 +3,8 @@
    st = {n, cas, f:[{id,pos}], r, paso, num, orden:[{id,lugar,dados}], i, ...}. `num` sube en cada paso: con él se descartan mensajes repetidos.
    Pasos: mapa → (minijuego) → orden → turno → rueda → (dobles) → anda → casilla → reto/duelo/contra/sorpresa/(rifa) cambio… → turno del siguiente → mapa. Acaba en cima.
    Controles: en st.ctrl, uno antes de cada barco y otro antes de la cima. Nadie pasa de largo: se para ahí, y en su siguiente turno lo intenta con sus dados
-   (turno → rueda → (dobles) → control). Si lo supera sigue con lo que ha sacado; cada fallo pide un punto menos la vez siguiente. f.ok: los ya superados; f.ay: los fallos.
+   (turno → rueda → (dobles) → control). Si lo supera sigue con lo que ha sacado; cada fallo pide un punto menos la vez siguiente, menos en la cima, que pide siempre lo mismo. f.ok: los ya superados; f.ay: los fallos.
+   La muralla y el engranaje, en cuanto los abre una ficha, quedan abiertos para todas. Si falla el engranaje, retroceden todas.
    Cueva: la casilla «pozo» lleva a un camino aparte. f.cue es la casilla de la cueva y f.pos no cambia: se vuelve por donde se cayó. Dentro no llegan regalos ni duelos.
    Las que se eligen (juntos, doble, trueque, maquina): casilla → elige → (eligefin). En st.c: ops, lo que se puede elegir; el, lo elegido; def, lo que vale si nadie contesta.
    Trampas puestas, en st.tr; trueques de dado pendientes, en st.trq; st.nieve, la ronda en que todos tiran un solo dado normal. Nada de esto deja saltarse un control.
@@ -52,7 +53,7 @@ const IslaMotor=(()=>{
  const actual=st=>(st.orden[st.i]||{}).id;
  /* el control que tiene delante esa ficha en esa casilla, si no lo ha superado; y lo que se le pide */
  const enControl=(st,f,pos=f.pos)=>(st.ctrl||[]).find(k=>k.pos===pos&&!(f.ok||[]).includes(pos));
- const pide=(st,f)=>{const k=enControl(st,f);return k?Math.max(2,PIDE[k.t]-((f.ay||{})[k.pos]||0)):0};
+ const pide=(st,f)=>{const k=enControl(st,f);return!k?0:k.t==='cima'?PIDE.cima:Math.max(2,PIDE[k.t]-((f.ay||{})[k.pos]||0))};
  /* quien llega más allá por un cambio o a mano no tiene que volver a pasar los de atrás */
  const deja=(st,f)=>{(st.ctrl||[]).forEach(k=>{if(k.pos<f.pos&&!(f.ok=f.ok||[]).includes(k.pos))f.ok.push(k.pos)})};
 
@@ -82,22 +83,22 @@ const IslaMotor=(()=>{
  /* después de ver si lo supera: el barco se cruza con lo que ha salido; a la cima se sube de un paso */
  function trasControl(st){
   const k=st.ctl,id=actual(st),f=de(st,id);st.ctl=null;if(!k||!f)return finTurno(st);
-  if(k.ok){(f.ok=f.ok||[]).push(k.pos);st.anda=[{id,q:k.t==='cima'?1:k.tot}];return pon(st,'anda')}
+  if(k.ok){(k.t==='cima'?[f]:st.f).forEach(x=>{if(!(x.ok=x.ok||[]).includes(k.pos))x.ok.push(k.pos)});st.anda=[{id,q:k.t==='cima'?1:k.tot}];return pon(st,'anda')}
   (f.ay=f.ay||{})[k.pos]=(f.ay[k.pos]||0)+1;if(k.t!=='bola')return finTurno(st);
-  /* rueda cuesta abajo con quien falla y con quien pilla por el camino, todos a la vez */
+  /* la cinta se lleva hacia atrás a todas, a la vez */
   const l=[id,...pilla(st)];return mueve(st,Array.from({length:CUESTA*l.length},(_,i)=>({id:l[i%l.length],q:-1})))}
- const pilla=st=>{const f=de(st,actual(st));return f?st.f.filter(x=>x.id!==f.id&&!dentro(x)&&x.pos<f.pos&&x.pos>=f.pos-CUESTA).map(x=>x.id):[]};
+ const pilla=st=>{const f=de(st,actual(st));return f?st.f.filter(x=>x.id!==f.id&&!dentro(x)&&x.pos>0).map(x=>x.id):[]};
  /* un pasito. Los regalos (duelo, sorpresa) no meten a nadie en la cima: para ganar hay que tirar */
  function pasito(st){
   const a=st.anda[0];if(!a)return st;const f=de(st,a.id);if(f&&!!a.cue!==dentro(f))a.q=0;
   /* en la cueva; al salir, lo que sobra se anda ya por el tablero */
   if(f&&a.cue&&a.q){const s=Math.sign(a.q);if(f.cue+s<0)a.q=0;else{f.cue+=s;a.q-=s;if(f.cue>=SALIDA){a.cue=0;a.q+=f.saco?EMPUJON:0;['cue','ct','saco'].forEach(k=>delete f[k]);st.sube=1}}
-   if(!a.q)st.anda.shift();return st.anda.length?pon(st,'anda'):st.ef?finTurno(st):pon(st,'cae')}
+   if(!a.q)st.anda.shift();return pon(st,st.anda.length?'anda':st.ef?'posa':'cae')}
   const s=Math.sign(a.q),tope=a.regalo?st.n-1:st.n;
   if(!f||!a.q||f.pos+s<0||f.pos+s>tope||s>0&&enControl(st,f))a.q=0;else{f.pos+=s;a.q-=s;if(s>0&&enControl(st,f))a.q=0}
   if(f&&f.pos>=st.n){st.anda=[];st.gana=f.id;return pon(st,'cima')}
   if(!a.q)st.anda.shift();if(st.anda.length)return pon(st,'anda');
-  return st.ef?finTurno(st):pon(st,'cae')}
+  return pon(st,st.ef?'posa':'cae')}/* posa: un respiro para ver dónde ha quedado, antes del turno siguiente */
  function finTurno(st){
   if(st.c&&st.c.otra){st.otra=1;st.c=null;return pon(st,'turno')}
   st.otra=0;st.c=st.ctl=null;st.i++;while(st.i<st.orden.length&&!de(st,st.orden[st.i].id))st.i++;
@@ -190,6 +191,7 @@ const IslaMotor=(()=>{
   if(p==='rueda'||p==='dobles')return pon(st,st.ctl?'control':'anda');
   if(p==='control')return trasControl(st);
   if(p==='anda')return pasito(st);
+  if(p==='posa')return finTurno(st);
   if(p==='cae')return cae(st,rnd);
   if(p==='casilla')return efecto(st);
   if(p==='elige')return elegido(st);
@@ -222,9 +224,9 @@ const IslaMotor=(()=>{
   if(!st.ctl){const f=de(st,actual(st)),k=enControl(st,f),p=pide(st,f);copia(st);st.dados=[];st.sale=[];st.dob=0;st.anda=[];st.ef=0;st.c=null;st.sube=st.echa=0;st.ctl={t:k.t,pos:k.pos,pide:p,tot:0}}
   st.ctl.ok=ok?1:0;st.ctl.mano=1;if(ok)st.ctl.tot=Math.max(st.ctl.tot,st.ctl.pide);return pon(st,'control')}
  /* mover a mano; si estaba andando, se queda donde la dejen y sigue el turno siguiente */
- function mover(st,id,d){const f=de(st,id);if(!f||st.paso==='cima')return st;f.pos=Math.max(0,Math.min(st.n-1,f.pos+d));['cue','ct','saco'].forEach(k=>delete f[k]);deja(st,f);if(st.paso==='anda'||st.paso==='cae')return finTurno(st);st.num++;return st}
+ function mover(st,id,d){const f=de(st,id);if(!f||st.paso==='cima')return st;f.pos=Math.max(0,Math.min(st.n-1,f.pos+d));['cue','ct','saco'].forEach(k=>delete f[k]);deja(st,f);if(['anda','cae','posa'].includes(st.paso))return finTurno(st);st.num++;return st}
  /* llega o se va alguien con la partida empezada */
- function mete(st,id){if(de(st,id)||st.f.length>3)return false;st.f.push({id,pos:Math.min(...st.f.map(x=>x.pos),st.n-1)});return true}
+ function mete(st,id){if(de(st,id)||st.f.length>3)return false;const ab=(st.ctrl||[]).filter(k=>k.t!=='cima'&&st.f.some(x=>(x.ok||[]).includes(k.pos))).map(k=>k.pos);st.f.push({id,pos:Math.min(...st.f.map(x=>x.pos),st.n-1),...(ab.length?{ok:ab}:{})});return true}
  function saca1(st,id){
   if(!de(st,id))return st;const suyo=actual(st)===id||st.c&&st.c.con===id,en=!['mapa','juego','orden','cima'].includes(st.paso);
   st.f=st.f.filter(x=>x.id!==id);if(st.trq)st.trq=st.trq.filter(x=>x.a!==id&&x.b!==id);if(st.c&&st.c.ops&&esFicha(st.c))st.c.ops=st.c.ops.filter(x=>x!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
