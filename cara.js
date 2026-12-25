@@ -18,7 +18,7 @@ function leeEstado(){
  if(!['quien','ronda','marca','podio'].includes(est.pant)||est.pant==='ronda'&&!est.ronda||est.pant==='marca'&&!est.hist.length)est.pant='quien';
  S.muted=est.mudo}
 const apunta=()=>guarda('calo-cara',est);
-const nombre=id=>String(fam[id]||'').trim()||'Personaje '+id.slice(1),CARA=id=>`img/corto/g${id.slice(1)}.webp?c=2`,busto=id=>`<img class="busto" src="${CARA(id)}" alt="">`; /* la misma dirección en la precarga y en DIBUJOS de sw-cara.js: si no, sin red no salen */
+const nombre=id=>String(fam[id]||'').trim()||'Personaje '+id.slice(1),CARA=id=>`img/corto/g${id.slice(1)}.webp?c=3`,busto=id=>`<img class="busto" src="${CARA(id)}" alt="">`; /* la misma dirección en la precarga y en DIBUJOS de sw-cara.js: si no, sin red no salen */
 const cuentas=()=>Sorteo.cuentas(est.hist,est.base),activos=()=>JuegosCara.filter(j=>!est.off.includes(j.id)),posibles=()=>activos().filter(j=>Sorteo.caben(j,est.estan.length).length);
 const pon=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 const boton=(id,t,c='sm ghost',x='')=>`<button class="btn ${c}" id="${id}" ${x}>${t}</button>`;
