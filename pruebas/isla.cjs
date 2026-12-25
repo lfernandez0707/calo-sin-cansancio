@@ -1,9 +1,9 @@
-/* La isla del turrón, sin pantalla: node pruebas/isla.cjs [partidas por caso]
+/* La isla del turrón, sin pantalla: node pruebas/isla.cjs [partidas por caso] [reglas|corta|normal|larga]   con lo segundo, solo esa parte: se pueden lanzar a la vez
    Primero, las reglas; después, miles de partidas con el mismo motor que usa la tele, para medir duración y equilibrio. */
 const I=require('../isla-motor.js'),N=+process.argv[2]||4000;let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const semilla=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* segundos de cada paso en la tele, los mismos de isla.js; el minijuego, con sus reglas y su solución */
-const SEG={mapa:6,orden:7,turno:5,rueda:2.6,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,cambio:2.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
+const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,cambio:3,pozo:4.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
 function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(ids,dur,rnd);let t=0,g=0,medio=null;const casillas={};
  while(st.paso!=='cima'){
@@ -20,16 +20,18 @@ function juega(ids,dur,rnd,fuerza={},revisa){
   else I.sigue(st,rnd)}
  return{st,min:t/60,medio,casillas}}
 
+const SOLO=process.argv[3]||'';
 /* ---- reglas ---- */
+if(!SOLO||SOLO==='reglas'){
 {const r=semilla(1);let e='',vistas={};
  try{for(let i=0;i<3000;i++){const ids=['a','b','c','d'].slice(0,2+i%3);const x=juega(ids,['corta','normal','larga'][i%3],r,{},st=>{
    if(st.f.some(f=>!Number.isInteger(f.pos)||f.pos<0||f.pos>st.n))throw Error('fuera del camino');if(JSON.stringify(st).length>9000)throw Error('estado enorme')});
   Object.assign(vistas,x.casillas);if(x.st.f.filter(f=>f.pos===x.st.n).length!==1||I.de(x.st,x.st.gana).pos!==x.st.n)throw Error('cima sin ganador')}}catch(x){e=x.message}
- nota(!e,'3.000 partidas acaban, con una sola ficha en la cima '+e);nota(Object.keys(vistas).length===8,'se pisan las ocho clases de casilla: '+Object.keys(vistas).join(', '))}
-{const r=semilla(2);let ok=true;for(let i=0;i<2000;i++)for(const n of Object.values(I.TAMANO)){const c=I.tablero(n,r);if(c.length!==n+1||I.MEZCLA.some(([t])=>!c.includes(t))||c.slice(1,3).some(x=>x!=='normal')||c[n-1]!=='normal'||c.some((t,k)=>k&&t!=='normal'&&t===c[k-1]))ok=false}
+ nota(!e,'3.000 partidas acaban, con una sola ficha en la cima '+e);nota(Object.keys(vistas).length===I.MEZCLA.length+4,'se pisan todas las clases de casilla, los controles y las de la cueva: '+Object.keys(vistas).join(', '))}
+{const r=semilla(2);let ok=true;for(let i=0;i<2000;i++)for(const n of Object.values(I.TAMANO)){const c=I.tablero(n,r);if(c.length!==n+1||I.MEZCLA.some(([t])=>!c.includes(t))||c.slice(1,3).some(x=>x!=='normal')||c[n-1]!=='normal'||I.controles(n).some(k=>c[k.pos]!=='normal')||c.some((t,k)=>k&&t!=='normal'&&t===c[k-1]))ok=false}
  nota(ok,'6.000 tableros: todas las clases, sin dos iguales seguidas, y la salida y la llegada limpias')}
 {const r=semilla(3),st=I.nueva(['a','b','c','d'],'corta',r);st.f[0].pos=9;st.f[1].pos=4;I.ordena(st,{a:3,b:3,c:5},r);
- nota(st.orden.map(o=>o.id).join('')==='cbad'&&JSON.stringify(st.orden.map(o=>o.dados))==='[[6,4],[6,3],[6,2],[6]]','el puesto da el orden y los dados; el empate, a quien va más abajo');
+ nota(st.orden.map(o=>o.id).join('')==='cbad'&&JSON.stringify(st.orden.map(o=>o.dados))==='[[6,"456"],[6,"23"],[6,"1"],[6]]','el puesto da el orden y los dados; el empate, a quien va más abajo');
  I.ordena(st,null,r);nota(st.orden.every(o=>o.dados.length===1)&&st.orden[3].id==='a','minijuego saltado: todos con el dado normal, y abre quien va último');
  I.sigue(st,r);const pos=JSON.stringify(st.f),n=st.num;I.sigue(st,r);while(['rueda','anda'].includes(st.paso))I.sigue(st,r);I.repite(st);nota(JSON.stringify(st.f)===pos&&st.paso==='turno'&&st.num>n&&st.i===0,'repetir la tirada devuelve las fichas a su sitio');
  I.sigue(st,r);I.sigue(st,r);I.sigue(st,r);const otro=JSON.parse(JSON.stringify(st));nota(JSON.stringify(otro.anda)===JSON.stringify(st.anda)&&st.sale,'lo sorteado viaja en el estado: recargar no cambia la tirada');
@@ -43,9 +45,48 @@ function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(['a','b','c'],'corta',r);st.f.forEach(f=>f.pos=5);st.orden=st.f.map(f=>({id:f.id,dados:[6]}));const c=x=>{st.i=0;st.f.forEach(f=>f.pos=5);st.c={t:'contra'};st.paso='contra';I.resuelve(st,x);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return st.f.map(f=>f.pos).join()};
  nota(c({ella:1})==='9,5,5'&&c({caza:['a','c']})==='5,5,7'&&c(null)==='5,5,5','uno contra todos: engaña y avanza 4, o avanzan 2 quienes le pillan');
  nota(!I.tablero(40,r,['contra']).includes('contra'),'sin juego de uno contra todos, no sale su casilla')}
+{const r=semilla(6),v={},d={si:0,no:0};let ok=true;for(let i=0;i<20000;i++){const st=I.nueva(['a','b','c','d'],'larga',r);I.ordena(st,{a:4,b:3,c:2,d:1},r);st.i=i%4;st.paso='turno';if(i%5===0)st.otra=1;I.sigue(st,r);const e=st.sale[1];if(e)(v[st.i]=v[st.i]||new Set()).add(e);
+  const doble=st.sale.length>1&&st.sale[0]===e;if(doble!==st.dob>0||st.anda[0].q!==st.sale.reduce((a,b)=>a+b,0)+st.dob||st.otra&&st.dob)ok=false;d[doble?'si':'no']++;I.sigue(st,r);if(st.paso!==(doble?'dobles':'anda'))ok=false;if(doble){I.sigue(st,r);if(st.paso!=='anda')ok=false}}
+ nota([0,1,2].map(i=>[...v[i]].sort().join('')).join()==='456,23,1'&&!v[3],'dados de premio: oro 4, 5 o 6; plata 2 o 3; bronce siempre 1; el cuarto, nada');nota(ok&&d.si>500,'con dobles, un dado normal más, una sola vez, y suma')}
+{const r=semilla(7),s={};let ok=true;for(let i=0;i<9000;i++){const n=2+i%3,st=I.nueva(['a','b','c','d'].slice(0,n),'corta',r);st.f.forEach((f,k)=>f.pos=[15,9,22,3][k]);st.orden=st.f.map(f=>({id:f.id,dados:[6]}));st.cas[15]='cambio';st.paso='cae';I.sigue(st,r);const con=st.c.con,q=I.de(st,con).pos;I.sigue(st,r);if(st.paso!==(n>2?'rifa':'cambio'))ok=false;if(n>2){if(I.de(st,'a').pos!==15)ok=false;const v=JSON.parse(JSON.stringify(st));if(v.c.con!==con)ok=false;I.sigue(st,r)}if(I.de(st,'a').pos!==q||I.de(st,con).pos!==15||st.paso!=='cambio')ok=false;if(n===4)s[con]=(s[con]||0)+1}
+ nota(ok&&Object.keys(s).join('')&&['b','c','d'].every(k=>s[k]>850&&s[k]<1150),'cambio: con cualquiera, delante o detrás, a partes iguales, y ya sorteado antes de enseñarse '+JSON.stringify(s))}
+{const r=semilla(8);let e='',par=0;const inten=[];try{for(let i=0;i<4000;i++){const ids=['a','b','c','d'].slice(0,2+i%3);let ult={},en={};juega(ids,['corta','normal','larga'][i%3],r,{},st=>{
+   if(st.paso==='control'){const f=I.de(st,I.actual(st)),k=st.ctl;if(f.pos!==k.pos||k.ok!==(I.total(st)>=k.pide?1:0)||k.pide!==I.pide(st,f))throw Error('control mal');const x=f.id+k.pos;en[x]=(en[x]||0)+1;if(en[x]>6)throw Error('atascada');if(k.ok)inten.push([k.t,en[x]])}
+   if(st.paso==='anda'||st.paso==='rifa'||st.paso==='cambio'||st.paso==='mapa'){st.f.forEach(f=>{const u=ult[f.id];if(u&&u.paso==='anda')st.ctrl.forEach(k=>{if(u.pos<k.pos&&f.pos>k.pos)throw Error('pasa de largo');if(u.pos===k.pos&&f.pos>u.pos&&!(f.ok||[]).includes(k.pos))throw Error('sale sin superarlo')});ult[f.id]={pos:f.pos,paso:st.paso}})}
+   if(st.paso==='cima'&&!(I.de(st,st.gana).ok||[]).includes(st.n-1))throw Error('cima sin control')})}}catch(x){e=x.message}
+ const m=t=>{const l=inten.filter(x=>x[0]===t).map(x=>x[1]);return t+' '+(l.reduce((a,b)=>a+b,0)/l.length).toFixed(2)+' intentos, máximo '+Math.max(...l)};nota(!e,'nadie pasa de largo un control ni se atasca: '+['muralla','bola','cima'].map(m).join('; ')+' '+e)}
+{const r=semilla(9),prueba=(t,dado,ay)=>{const dur=t==='cima'?'corta':t==='bola'?'normal':'larga',st=I.nueva(['a','b','c'],dur,r),k=st.ctrl[0];st.f.forEach((f,i)=>f.pos=k.pos-[0,2,9][i]);if(ay)st.f[0].ay={[k.pos]:ay};st.orden=st.f.map(f=>({id:f.id,dados:[6]}));st.paso='turno';I.tira(st,()=>(dado-.5)/6);I.sigue(st,r);const p=st.paso;I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return p+' '+st.f.map(f=>f.pos-k.pos).join()+' '+I.pide(st,st.f[0])};
+ const v=[prueba('muralla',4),prueba('muralla',5),prueba('muralla',4,1),prueba('bola',3),prueba('bola',4),prueba('cima',5),prueba('cima',6),prueba('cima',5,1)];
+ nota(v.join('|')==='control 0,-2,-9 4|control 5,-2,-9 0|control 4,-2,-9 0|control -3,-5,-9 0|control 4,-2,-9 0|control 0,-2,-9 5|control 1,-2,-9 0|control 1,-2,-9 0','muralla con 5, bola con 4 (si no, rueda 3 con quien pille), cima con 6, y un punto menos por fallo')}
+{let n=0,g={oro:0,plata:0,bronce:0,nada:0};const r=semilla(10);for(const[k,d]of[['oro',[6,'456']],['plata',[6,'23']],['bronce',[6,'1']],['nada',[6]]])for(let i=0;i<8000;i++){const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=39;st.orden=[{id:'a',dados:d}];st.paso='turno';I.tira(st,r);if(st.ctl.ok)g[k]++}
+ console.log('  a la cima al primer intento: '+Object.keys(g).map(k=>k+' '+(g[k]/80).toFixed(0)+' %').join(', '));nota(g.oro>7300&&g.oro>g.plata&&g.plata>g.bronce&&g.bronce>g.nada,'el oro casi asegura la cima')}
+{const r=semilla(11);let e='',caidas=0;const turnos={},fuera=[];try{for(let i=0;i<5000;i++){const ids=['a','b','c','d'].slice(0,2+i%3),den={},don={},enOrden={};juega(ids,['corta','normal','larga'][i%3],r,{},st=>{
+   if(st.paso==='pozo'){const f=I.de(st,I.actual(st));caidas++;den[f.id]=0;don[f.id]=f.pos;if(f.cue!==0||st.cas[f.pos]!=='pozo')throw Error('cae mal')}
+   if(st.paso==='turno'&&I.dentro(I.de(st,I.actual(st))))den[I.actual(st)]++;
+   st.f.forEach(f=>{if(I.dentro(f)&&(f.cue<0||f.cue>=I.SALIDA||st.cas[f.pos]!=='pozo'))throw Error('cueva rara '+f.cue+' '+st.paso)});
+   if(st.paso==='duelo'&&I.dentro(I.de(st,st.c.con)))throw Error('duelo con quien está en la cueva');
+   if(st.paso==='anda'||st.paso==='cae')ids.forEach(k=>{if(den[k]&&!I.dentro(I.de(st,k))){turnos[den[k]]=(turnos[den[k]]||0)+1;if(den[k]>I.TOPE)throw Error('demasiados turnos');den[k]=0}})})}}catch(x){e=x.message}
+ nota(!e&&caidas>1000,'la cueva: se entra y se sale por el pozo, en '+Object.keys(turnos).map(k=>k+' turno'+(k>1?'s':'')+' '+(turnos[k]/Object.values(turnos).reduce((a,b)=>a+b)*100).toFixed(0)+' %').join(', ')+'; '+(caidas/5000).toFixed(2)+' caídas por partida '+e)}
+{const r=semilla(12),st=I.nueva(['a','b','c'],'corta',r),[a,b]=st.f,vivo=q=>{while(st.paso==='anda')I.sigue(st,r);I.sigue(st,r);return q};st.cas=st.cas.map(()=>'normal');st.cas[10]='pozo';a.pos=10;a.cue=0;a.ct=0;b.pos=20;const tira=(d,x)=>{st.orden=st.f.map(f=>({id:f.id,dados:[6]}));st.i=0;st.otra=0;st.paso='turno';I.tira(st,()=>(d-.5)/6);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);I.sigue(st,r);const k=st.c&&st.c.t;if(st.paso==='casilla')I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return k};
+ const v=[tira(5),a.cue,a.saco,tira(1),a.pos,a.cue,a.saco];/* la casilla 5, el trineo; y con un 1, fuera y tres más */
+ a.pos=10;a.cue=0;a.ct=0;v.push(tira(2),a.oro);I.ordena(st,{b:3,c:2,a:1},r);v.push(st.orden[2].id+st.orden[2].dados.join(),a.oro);a.ct=0;a.cue=0;v.push(tira(3),a.cue);
+ st.paso='anda';st.ef=1;st.anda=[{id:'a',q:3,regalo:1}];I.sigue(st,r);v.push(a.pos,a.cue);
+ nota(v.map(x=>x===undefined?'-':x).join('|')==='cvsaco|5|1||13|-|-|cvoro|1|a6,456|-|cvgru|1|10|1','la cueva: trineo, dado de oro, Gruñón, y no llegan regalos dentro: '+v.join('|'))}
+{const r=semilla(13);let e='',n=0,rondas=0;const F=st=>JSON.stringify([st.r,st.i,st.f,st.orden,st.sin||0]),paso=(st)=>{if(st.paso==='mapa')I.ordena(st,{a:r(),b:r(),c:r()},r);else if(st.paso==='reto')I.resuelve(st,r()<.5);else if(st.paso==='duelo')I.resuelve(st,st.c.con);else if(st.paso==='contra')I.resuelve(st,{caza:['a']});else if(st.paso==='apuesta')I.resuelve(st,{});else I.sigue(st,r)};
+ try{for(let i=0;i<1500;i++){const st=I.nueva(['a','b','c'],i%2?'corta':'normal',r),ini=[];let g=0;const tope=20+Math.floor(r()*260);
+   while(st.paso!=='cima'&&g++<tope){if(st.paso==='turno'){const k=st.r+'·'+st.i;if(!ini.length||ini.at(-1).k!==k)ini.push({k,v:F(st)})}paso(st);if(JSON.stringify(st).length>9000)throw Error('estado enorme')}
+   if(st.paso==='cima')continue;const yo=st.r+'·'+st.i;while(ini.length&&ini.at(-1).k===yo)ini.pop();const r0=st.r;
+   for(let z=0;z<3&&ini.length;z++){const x=ini.pop(),num=st.num;if(!I.puedeAntes(st))throw Error('no deja volver');I.turnoAntes(st);if(st.paso!=='turno'||st.num<=num||F(st)!==x.v)throw Error('no vuelve igual: '+F(st)+' / '+x.v);n++;if(st.r<r0)rondas++}
+   if(i%3===0){I.saca(st,'b');if((st.hist||[]).some(h=>JSON.stringify(h).includes('"b"')&&h.orden[h.i].id==='b'))throw Error('historial de quien se fue')}
+   g=0;while(st.paso!=='cima'){if(g++>9000)throw Error('se atasca en '+st.paso);paso(st);if(st.paso==='turno'&&g%97===0&&g<400)I.turnoAntes(st)}}}catch(x){e=x.message}
+ nota(!e&&rondas>200,`volver al turno anterior: ${n} vueltas, ${rondas} a otra ronda, y la partida sigue `+e)}
+{const r=semilla(14),v=[];for(const[p,ok]of[['turno',1],['turno',0],['rueda',1],['control',0]]){const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=39;st.orden=[{id:'a',dados:[6]},{id:'b',dados:[6]}];st.paso='turno';if(p!=='turno')I.tira(st,r);if(p==='control')I.sigue(st,r);I.decide(st,ok);const a=st.paso;while(['control','anda'].includes(st.paso))I.sigue(st,r);v.push(a+st.paso+I.pide(st,st.f[0]))}
+ const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=9;st.orden=[{id:'a',dados:[6]},{id:'b',dados:[6]}];st.c={t:'reto'};st.paso='reto';I.decide(st,1);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);v.push(st.f[0].pos);v.push(I.puedeDecidir(st),I.decide(st,1)===st&&st.paso);
+ nota(v.join()==='controlcima0,controlturno5,controlcima0,controlturno5,13,false,turno','dar por superado o fallado un control o el atajo: '+v.join())}
+}
 /* ---- medidas ---- */
 const pct=(l,p)=>l[Math.floor(l.length*p)],r=semilla(77);
-for(const dur of['corta','normal','larga'])for(const n of[2,3,4]){
+for(const dur of['corta','normal','larga'].filter(d=>!SOLO||SOLO===d))for(const n of[2,3,4]){
  const ids=['a','b','c','d'].slice(0,n),m=[],ro=[],gana={},g2={a:0};let lider=0,ult=0;
  for(let i=0;i<N;i++){const x=juega(ids,dur,r);m.push(x.min);ro.push(x.st.r);gana[x.st.gana]=(gana[x.st.gana]||0)+1;const mx=Math.max(...x.medio.map(f=>f.pos)),mn=Math.min(...x.medio.map(f=>f.pos)),q=x.medio.find(f=>f.id===x.st.gana);if(q.pos===mx)lider++;else if(q.pos===mn)ult++;
   const y=juega(ids,dur,r,{a:.35});if(y.st.gana==='a')g2.a++}
