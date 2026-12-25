@@ -163,6 +163,8 @@ function pintarM(){
  if(g==='cuela'&&(f==='jugar'||f==='votar'))[h,clave]=Cuela.movil(p);
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
  if(g==='crono'&&f==='jugar')[h,clave]=Crono.movil(p);
+ if(g==='quieto'&&f==='jugar')[h,clave]=Quieto.movil(p);
+ if(g==='asoma'&&f==='jugar')[h,clave]=Asoma.movil(p);
  if(g==='bomba'&&f==='jugar')[h,clave]=Bomba.movil();
  if(g==='letras'&&f==='jugar')[h,clave]=Letras.movil();
  if(g==='pesa'&&f==='jugar')[h,clave]=Pesa.movil();
@@ -178,6 +180,8 @@ function pintarM(){
  if(f==='juicio'&&g==='cuela')h=espera('¿Quién ha picado?','Mira la tele.',6);
  if(f==='reveal'&&g==='trola')h+=Trola.pie();
  if(f==='reveal'&&g==='crono')h+=Crono.pie();
+ if(f==='reveal'&&g==='quieto')h+=Quieto.pie();
+ if(f==='reveal'&&g==='asoma')h+=Asoma.pie();
  if(f==='reveal'&&g==='linea')h+=Linea.pie();
  if(f==='reveal'&&g==='encuesta')h+=Encuesta.pie();
  if(f==='reveal'&&g==='porc')h+=Porc.pie(M.id);
