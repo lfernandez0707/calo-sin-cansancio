@@ -44,5 +44,15 @@ const Retos=(()=>{
   else{hit(d,.7,.18,320);if(k.t==='bola')hit(d+.1,.5,1.5,240);setTimeout(buzz,d*1000+250)}}
  /* en el tablero, el obstáculo junto a su casilla */
  const enMapa=(t,p,R)=>{const h=R*p.e*2.5,w=h*({muralla:1,bola:.86,cima:1.42}[t]);return `<image class="rtob" href="img/corto/isla-${t==='cima'?'verja':t}.webp" x="${(p.x-w/2).toFixed(1)}" y="${(p.y-h*1.12).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`};
- return{enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa}
+ /* ---- la cueva del Gruñón de la Navidad: un topo con orejeras que no soporta los villancicos ----
+    CAM: el centro de cada casilla, de la caída (0) a la escalera, sobre isla-cueva.webp a 1600×1200 */
+ const CAM=[[11,44.5,1.1],[14.5,61.5,1.2],[34,75.5,1.3],[56.5,70,1.25],[61.5,53,1.1],[69,38,1],[88,37.5,1]].map(([x,y,e])=>({x:x*16,y:y*12,e}));
+ const cueva=(casillas,W,H)=>`<div class="iscam"><img class="isfon" src="img/corto/isla-cueva.webp" alt=""><svg class="ismapa" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="La cueva del Gruñón de la Navidad"><defs><clipPath id="iscir"><circle r="25"/></clipPath></defs><image class="rtgr" href="img/corto/isla-grunon.webp" x="500" y="225" width="298" height="380"/><g transform="translate(800 80)" stroke="#1b120c" stroke-width="6" stroke-linejoin="round"><path d="M-450-42h900l-26 42 26 42h-900l26-42Z" fill="#fff6dc"/><text y="13" class="isnu" stroke="none" style="font-size:35px">La cueva del Gruñón de la Navidad</text></g><g id="ispro"></g>${casillas}<text x="1408" y="560" class="isnu rtsa">SALIDA</text><g id="isfic"></g></svg></div>`;
+ const grunon=()=>`<img class="rtgi" src="img/corto/isla-grunon.webp" alt="">`;
+ /* sus casillas: los premios se explican siempre, que dan algo para después */
+ const enCueva=(t,I)=>({cvoro:['¡Un dado de oro!','Estaba entre los trastos. Se guarda para la próxima tirada en que haga falta.'],cvsaco:['Un trineo viejo',`Todavía corre: al salir, avanza ${I.EMPUJON} casillas más.`],cvgru:['¡Silencio!',`El Gruñón no quiere oír ni un villancico: atrás ${I.GRUNON}.`]}[t]);
+ const pozo=x=>`<div class="rtes rtpz">${veces(7,i=>`<i style="--i:${i}"></i>`)}${ficha(x,'yo')}<div class="rtti"><h2>¡Al pozo!</h2><p>${esc(x.n)} cae a la cueva del Gruñón de la Navidad.</p></div></div>`;
+ const cae=()=>{for(let i=0;i<9;i++)tone(880*2**(-i/5),.16,'triangle',.16,.5+i*.17);hit(2.15,.9,.3,260)};
+ const echa=()=>`<div class="rtec">${grunon()}<b>¡Fuera de mi cueva!</b></div>`;
+ return{enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
 })();

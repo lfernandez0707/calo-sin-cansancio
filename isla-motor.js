@@ -4,6 +4,7 @@
    Pasos: mapa → (minijuego) → orden → turno → rueda → (dobles) → anda → casilla → reto/duelo/contra/sorpresa/(rifa) cambio… → turno del siguiente → mapa. Acaba en cima.
    Controles: en st.ctrl, uno antes de cada barco y otro antes de la cima. Nadie pasa de largo: se para ahí, y en su siguiente turno lo intenta con sus dados
    (turno → rueda → (dobles) → control). Si lo supera sigue con lo que ha sacado; cada fallo pide un punto menos la vez siguiente. f.ok: los ya superados; f.ay: los fallos.
+   Cueva: la casilla «pozo» lleva a un camino aparte. f.cue es la casilla de la cueva y f.pos no cambia: se vuelve por donde se cayó. Dentro no llegan regalos ni duelos.
    Duelo: casilla → apuesta (quien mira) → duelo (se juega) → duelofin → premio (avanza o roba). Uno contra todos: casilla → contra (se juega) → contrafin.
    Todo sorteo se guarda en st antes de enseñarse: al recargar la tele no se vuelve a sortear.
    Una casilla a la que se llega por el efecto de otra no hace nada, y «tira otra vez» sale una sola vez por turno: no hay cadenas sin fin. */
@@ -17,8 +18,11 @@ const IslaMotor=(()=>{
  /* los controles: lo que hay que sumar, y cuánto hace rodar la bola */
  const PIDE={muralla:5,bola:4,cima:6},CUESTA=3;
  const controles=n=>{const k=Math.max(1,Math.round(n/POR));return Array.from({length:k},(_,v)=>({pos:v<k-1?POR*(v+1)-1:n-1,t:v===k-1?'cima':(k-v)%2?'muralla':'bola'}))};
+ /* la cueva: qué hay en cada casilla; la salida va detrás de la última. A la tercera tirada se sale sí o sí */
+ const CUEVA=['normal','normal','cvoro','cvgru','normal','cvsaco'],SALIDA=CUEVA.length,TOPE=3,EMPUJON=3,GRUNON=2;
+ const dentro=f=>!!f&&f.cue!==undefined;
  /* reparto de casillas, por cada diez. Lo demás son normales */
- const REPARTO=[['avanza',1.5],['retrocede',.8],['duelo',.8],['contra',.25],['otra',.9],['cambio',.6],['reto',1.1],['sorpresa',1.4]];
+ const REPARTO=[['avanza',1.5],['retrocede',.8],['duelo',.8],['contra',.25],['otra',.9],['cambio',.6],['reto',1.1],['sorpresa',1.4],['pozo',.35]];
  const al=(rnd,n)=>Math.floor(rnd()*n),clon=x=>JSON.parse(JSON.stringify(x));
 
  /* el camino: de la 0 (la playa) a la n (la cima). Las tres primeras y la última antes de la cima son normales */
@@ -46,6 +50,8 @@ const IslaMotor=(()=>{
  function ordena(st,res,rnd){
   const hay=!!res&&Object.keys(res).length>0,x=id=>hay&&res[id]!==undefined?res[id]:-Infinity;
   st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&EXTRA[i]?[NORMAL,EXTRA[i]]:[NORMAL]}));
+  /* el dado de oro de la cueva se guarda hasta que hace falta */
+  st.orden.forEach(o=>{const f=de(st,o.id);if(f.oro&&o.dados[1]!==EXTRA[0]){o.dados=[NORMAL,EXTRA[0]];o.cue=1;delete f.oro}});
   st.i=0;st.otra=0;st.sin=hay?0:1;delete st.antes;return pon(st,'orden')}
  const echa=(d,rnd)=>{const c=caras(d);return c[al(rnd,c.length)]},total=st=>st.sale.reduce((a,b)=>a+b,0)+(st.dob||0);
  /* la copia para «repetir la tirada»: una sola, sin copias dentro */
@@ -53,8 +59,10 @@ const IslaMotor=(()=>{
   if(st.paso!=='turno')return st;const {antes,...lim}=st;st.antes=JSON.stringify(lim);
   const d=st.otra?[NORMAL]:st.orden[st.i].dados;st.dados=d;st.sale=d.map(c=>echa(c,rnd));
   /* con dobles, un dado normal más. Se sortea ya, aunque se enseñe después; en «tira otra vez» hay un solo dado y no puede repetirse */
-  st.dob=st.sale.length>1&&st.sale[0]===st.sale[1]?echa(NORMAL,rnd):0;st.anda=[{id:actual(st),q:total(st)}];st.ef=0;st.c=null;st.ctl=null;
-  const f=de(st,actual(st)),k=enControl(st,f);if(k){const p=pide(st,f);st.anda=[];st.ctl={t:k.t,pos:k.pos,pide:p,tot:total(st),ok:total(st)>=p?1:0}}
+  st.dob=st.sale.length>1&&st.sale[0]===st.sale[1]?echa(NORMAL,rnd):0;st.anda=[{id:actual(st),q:total(st)}];st.ef=0;st.c=null;st.ctl=null;st.sube=st.echa=0;
+  const f=de(st,actual(st)),k=enControl(st,f);
+  if(dentro(f)){const a=st.anda[0];a.cue=1;f.ct=(f.ct||0)+1;if(f.ct>=TOPE&&f.cue+a.q<SALIDA){a.q=SALIDA-f.cue;st.echa=1}return pon(st,'rueda')}
+  if(k){const p=pide(st,f);st.anda=[];st.ctl={t:k.t,pos:k.pos,pide:p,tot:total(st),ok:total(st)>=p?1:0}}
   return pon(st,'rueda')}
  /* después de ver si lo supera: el barco se cruza con lo que ha salido; a la cima se sube de un paso */
  function trasControl(st){
@@ -63,10 +71,14 @@ const IslaMotor=(()=>{
   (f.ay=f.ay||{})[k.pos]=(f.ay[k.pos]||0)+1;if(k.t!=='bola')return finTurno(st);
   /* rueda cuesta abajo con quien falla y con quien pilla por el camino, todos a la vez */
   const l=[id,...pilla(st)];return mueve(st,Array.from({length:CUESTA*l.length},(_,i)=>({id:l[i%l.length],q:-1})))}
- const pilla=st=>{const f=de(st,actual(st));return f?st.f.filter(x=>x.id!==f.id&&x.pos<f.pos&&x.pos>=f.pos-CUESTA).map(x=>x.id):[]};
+ const pilla=st=>{const f=de(st,actual(st));return f?st.f.filter(x=>x.id!==f.id&&!dentro(x)&&x.pos<f.pos&&x.pos>=f.pos-CUESTA).map(x=>x.id):[]};
  /* un pasito. Los regalos (duelo, sorpresa) no meten a nadie en la cima: para ganar hay que tirar */
  function pasito(st){
-  const a=st.anda[0];if(!a)return st;const f=de(st,a.id),s=Math.sign(a.q),tope=a.regalo?st.n-1:st.n;
+  const a=st.anda[0];if(!a)return st;const f=de(st,a.id);if(f&&!!a.cue!==dentro(f))a.q=0;
+  /* en la cueva; al salir, lo que sobra se anda ya por el tablero */
+  if(f&&a.cue&&a.q){const s=Math.sign(a.q);if(f.cue+s<0)a.q=0;else{f.cue+=s;a.q-=s;if(f.cue>=SALIDA){a.cue=0;a.q+=f.saco?EMPUJON:0;['cue','ct','saco'].forEach(k=>delete f[k]);st.sube=1}}
+   if(!a.q)st.anda.shift();return st.anda.length?pon(st,'anda'):st.ef?finTurno(st):pon(st,'cae')}
+  const s=Math.sign(a.q),tope=a.regalo?st.n-1:st.n;
   if(!f||!a.q||f.pos+s<0||f.pos+s>tope||s>0&&enControl(st,f))a.q=0;else{f.pos+=s;a.q-=s;if(s>0&&enControl(st,f))a.q=0}
   if(f&&f.pos>=st.n){st.anda=[];st.gana=f.id;return pon(st,'cima')}
   if(!a.q)st.anda.shift();if(st.anda.length)return pon(st,'anda');
@@ -75,7 +87,7 @@ const IslaMotor=(()=>{
   if(st.c&&st.c.otra){st.otra=1;st.c=null;return pon(st,'turno')}
   st.otra=0;st.c=st.ctl=null;st.i++;while(st.i<st.orden.length&&!de(st,st.orden[st.i].id))st.i++;
   if(st.i>=st.orden.length){st.r++;return pon(st,'mapa')}return pon(st,'turno')}
- const mueve=(st,l)=>{st.anda=l.filter(a=>a.q&&de(st,a.id));st.ef=1;return st.anda.length?pon(st,'anda'):finTurno(st)};
+ const mueve=(st,l)=>{st.anda=l.filter(a=>a.q&&de(st,a.id)&&!!a.cue===dentro(de(st,a.id)));st.ef=1;return st.anda.length?pon(st,'anda'):finTurno(st)};
 
  /* sorpresas: vale(st,f) dice cuándo pueden salir y hace(st,f) qué movimientos traen. Cuanto más abajo, mejores */
  const ultima=(st,f)=>st.f.every(x=>x.pos>=f.pos)&&st.f.some(x=>x.pos>f.pos),primera=(st,f)=>st.f.every(x=>x.pos<=f.pos);
@@ -89,23 +101,27 @@ const IslaMotor=(()=>{
  function saca(st,f,rnd){const l=Object.keys(SORPRESAS).map(k=>[k,SORPRESAS[k].peso(st,f)]).filter(x=>x[1]);let z=rnd()*l.reduce((a,x)=>a+x[1],0);for(const[k,p]of l)if((z-=p)<0)return k;return l[0][0]}
  /* al caer se decide ya todo lo que va a pasar, y se enseña antes de hacerlo */
  function cae(st,rnd){
-  const id=actual(st),f=de(st,id);if(!f)return finTurno(st);let t=st.cas[f.pos];
-  const otras=st.f.filter(x=>x.id!==id),k=enControl(st,f);if(k)t='control';const c={t};if(k)c.k=k.t;
+  const id=actual(st),f=de(st,id);if(!f)return finTurno(st);let t=dentro(f)?CUEVA[f.cue]:st.cas[f.pos];if(t==='pozo'&&st.sube)return finTurno(st);/* acaba de salir por ahí */
+  const otras=st.f.filter(x=>x.id!==id),k=enControl(st,f);if(k)t='control';const c={t};if(k)c.k=k.t;if(t==='cvgru')c.q=-GRUNON;
   if(t==='normal'||t==='salida'||t==='otra'&&st.otra)return finTurno(st);
   if(t==='avanza')c.q=AVANZA[0]+al(rnd,AVANZA[1]-AVANZA[0]+1);if(t==='retrocede')c.q=-ATRAS[0]-al(rnd,ATRAS[1]-ATRAS[0]+1);if(t==='otra')c.otra=1;
   /* el cambio: con cualquiera, vaya delante o detrás. Se sortea aquí; el dado de la «rifa» solo lo enseña */
   if(t==='cambio'){if(!otras.length)return finTurno(st);c.con=otras[al(rnd,otras.length)].id}
-  if(t==='duelo'){if(!otras.length)return finTurno(st);/* contra quien va por delante, si hay alguien; si no, contra quien más cerca le sigue */
+  if(t==='duelo'){const otras=st.f.filter(x=>x.id!==id&&!dentro(x));if(!otras.length)return finTurno(st);/* contra quien va por delante, si hay alguien; si no, contra quien más cerca le sigue */
    const d=otras.filter(x=>x.pos>=f.pos).sort((a,b)=>b.pos-a.pos)[0]||otras.sort((a,b)=>b.pos-a.pos)[0];c.con=d.id}
   if(t==='sorpresa')c.k=saca(st,f,rnd);
   st.c=c;return pon(st,'casilla')}
- function permuta(st){const f=de(st,actual(st)),o=de(st,st.c.con);if(!f||!o)return finTurno(st);[f.pos,o.pos]=[o.pos,f.pos];deja(st,f);deja(st,o);return pon(st,'cambio')}
+ function permuta(st){const f=de(st,actual(st)),o=de(st,st.c.con);if(!f||!o)return finTurno(st);['pos','cue','ct','saco'].forEach(k=>{const v=f[k];f[k]=o[k];o[k]=v;[f,o].forEach(x=>{if(x[k]===undefined)delete x[k]})});deja(st,f);deja(st,o);return pon(st,'cambio')}
  /* después de leer la casilla */
  function efecto(st){
   const c=st.c,id=actual(st),f=de(st,id);if(!c||!f)return finTurno(st);
   if(c.t==='avanza')return mueve(st,[{id,q:c.q,regalo:1}]);
   if(c.t==='retrocede')return mueve(st,[{id,q:c.q}]);
   if(c.t==='cambio')return!de(st,c.con)?finTurno(st):st.f.length>2?pon(st,'rifa'):permuta(st);
+  if(c.t==='pozo'){f.cue=f.ct=0;return pon(st,'pozo')}
+  if(c.t==='cvoro'){f.oro=1;return finTurno(st)}
+  if(c.t==='cvsaco'){f.saco=1;return finTurno(st)}
+  if(c.t==='cvgru')return mueve(st,[{id,q:c.q,cue:1}]);
   if(c.t==='duelo')return!de(st,c.con)?finTurno(st):pon(st,st.f.length>2?'apuesta':'duelo');
   if(c.t==='contra')return pon(st,'contra');
   if(c.t==='reto')return pon(st,'reto');
@@ -118,7 +134,7 @@ const IslaMotor=(()=>{
   if(st.paso==='duelo'){st.c.gana=de(st,x)?x:'';return pon(st,'duelofin')}
   if(st.paso==='apuesta'){st.c.ap=x||{};return pon(st,'duelo')}
   if(st.paso==='premio')return cobra(st,x==='roba');
-  if(st.paso==='contra'){st.c.ella=x&&x.ella?1:0;st.c.caza=(x&&x.caza||[]).filter(i=>de(st,i)&&i!==actual(st));return pon(st,'contrafin')}return st}
+  if(st.paso==='contra'){st.c.ella=x&&x.ella?1:0;st.c.caza=(x&&x.caza||[]).filter(i=>de(st,i)&&!dentro(de(st,i))&&i!==actual(st));return pon(st,'contrafin')}return st}
  const rival=st=>st.c.gana===actual(st)?st.c.con:actual(st);
  /* a quien va en la salida o casi no se le roba */
  const puedeRobar=st=>{const f=de(st,rival(st));return !!f&&f.pos>=ROBO};
@@ -134,7 +150,7 @@ const IslaMotor=(()=>{
   if(p==='cae')return cae(st,rnd);
   if(p==='casilla')return efecto(st);
   if(p==='rifa')return permuta(st);
-  if(p==='cambio')return finTurno(st);
+  if(p==='cambio'||p==='pozo')return finTurno(st);
   if(p==='retofin')return st.c.ok?mueve(st,[{id:actual(st),q:PREMIO_RETO,regalo:1}]):finTurno(st);
   if(p==='duelofin')return!st.c.gana?finTurno(st):puedeRobar(st)?pon(st,'premio'):cobra(st,false);
   if(p==='premio')return cobra(st,false);
@@ -145,7 +161,7 @@ const IslaMotor=(()=>{
  const puedeRepetir=st=>!!st.antes&&st.paso!=='cima'&&st.paso!=='juego';
  function repite(st){if(!puedeRepetir(st))return st;const num=st.num,v=JSON.parse(st.antes),f=v.f.filter(x=>de(st,x.id));st.f.forEach(x=>{if(!f.some(y=>y.id===x.id))f.push({...x})});Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,v,{f,num});return pon(st,'turno')}
  /* mover a mano; si estaba andando, se queda donde la dejen y sigue el turno siguiente */
- function mover(st,id,d){const f=de(st,id);if(!f||st.paso==='cima')return st;f.pos=Math.max(0,Math.min(st.n-1,f.pos+d));deja(st,f);if(st.paso==='anda'||st.paso==='cae')return finTurno(st);st.num++;return st}
+ function mover(st,id,d){const f=de(st,id);if(!f||st.paso==='cima')return st;f.pos=Math.max(0,Math.min(st.n-1,f.pos+d));['cue','ct','saco'].forEach(k=>delete f[k]);deja(st,f);if(st.paso==='anda'||st.paso==='cae')return finTurno(st);st.num++;return st}
  /* llega o se va alguien con la partida empezada */
  function mete(st,id){if(de(st,id)||st.f.length>3)return false;st.f.push({id,pos:Math.min(...st.f.map(x=>x.pos),st.n-1)});return true}
  function saca1(st,id){
@@ -153,6 +169,6 @@ const IslaMotor=(()=>{
   st.f=st.f.filter(x=>x.id!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
   if(en&&suyo){st.c=null;return finTurno(st)}/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
- return{TAMANO,controles,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,mover,mete,saca:saca1,clon};
+ return{TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;

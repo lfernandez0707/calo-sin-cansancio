@@ -1,9 +1,9 @@
-/* La isla del turrón, sin pantalla: node pruebas/isla.cjs [partidas por caso]
+/* La isla del turrón, sin pantalla: node pruebas/isla.cjs [partidas por caso] [reglas|corta|normal|larga]   con lo segundo, solo esa parte: se pueden lanzar a la vez
    Primero, las reglas; después, miles de partidas con el mismo motor que usa la tele, para medir duración y equilibrio. */
 const I=require('../isla-motor.js'),N=+process.argv[2]||4000;let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const semilla=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* segundos de cada paso en la tele, los mismos de isla.js; el minijuego, con sus reglas y su solución */
-const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,cambio:2.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
+const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,cambio:3,pozo:4.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
 function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(ids,dur,rnd);let t=0,g=0,medio=null;const casillas={};
  while(st.paso!=='cima'){
@@ -20,12 +20,14 @@ function juega(ids,dur,rnd,fuerza={},revisa){
   else I.sigue(st,rnd)}
  return{st,min:t/60,medio,casillas}}
 
+const SOLO=process.argv[3]||'';
 /* ---- reglas ---- */
+if(!SOLO||SOLO==='reglas'){
 {const r=semilla(1);let e='',vistas={};
  try{for(let i=0;i<3000;i++){const ids=['a','b','c','d'].slice(0,2+i%3);const x=juega(ids,['corta','normal','larga'][i%3],r,{},st=>{
    if(st.f.some(f=>!Number.isInteger(f.pos)||f.pos<0||f.pos>st.n))throw Error('fuera del camino');if(JSON.stringify(st).length>9000)throw Error('estado enorme')});
   Object.assign(vistas,x.casillas);if(x.st.f.filter(f=>f.pos===x.st.n).length!==1||I.de(x.st,x.st.gana).pos!==x.st.n)throw Error('cima sin ganador')}}catch(x){e=x.message}
- nota(!e,'3.000 partidas acaban, con una sola ficha en la cima '+e);nota(Object.keys(vistas).length===I.MEZCLA.length+1,'se pisan todas las clases de casilla y los controles: '+Object.keys(vistas).join(', '))}
+ nota(!e,'3.000 partidas acaban, con una sola ficha en la cima '+e);nota(Object.keys(vistas).length===I.MEZCLA.length+4,'se pisan todas las clases de casilla, los controles y las de la cueva: '+Object.keys(vistas).join(', '))}
 {const r=semilla(2);let ok=true;for(let i=0;i<2000;i++)for(const n of Object.values(I.TAMANO)){const c=I.tablero(n,r);if(c.length!==n+1||I.MEZCLA.some(([t])=>!c.includes(t))||c.slice(1,3).some(x=>x!=='normal')||c[n-1]!=='normal'||I.controles(n).some(k=>c[k.pos]!=='normal')||c.some((t,k)=>k&&t!=='normal'&&t===c[k-1]))ok=false}
  nota(ok,'6.000 tableros: todas las clases, sin dos iguales seguidas, y la salida y la llegada limpias')}
 {const r=semilla(3),st=I.nueva(['a','b','c','d'],'corta',r);st.f[0].pos=9;st.f[1].pos=4;I.ordena(st,{a:3,b:3,c:5},r);
@@ -58,9 +60,22 @@ function juega(ids,dur,rnd,fuerza={},revisa){
  nota(v.join('|')==='control 0,-2,-9 4|control 5,-2,-9 0|control 4,-2,-9 0|control -3,-5,-9 0|control 4,-2,-9 0|control 0,-2,-9 5|control 1,-2,-9 0|control 1,-2,-9 0','muralla con 5, bola con 4 (si no, rueda 3 con quien pille), cima con 6, y un punto menos por fallo')}
 {let n=0,g={oro:0,plata:0,bronce:0,nada:0};const r=semilla(10);for(const[k,d]of[['oro',[6,'456']],['plata',[6,'23']],['bronce',[6,'1']],['nada',[6]]])for(let i=0;i<8000;i++){const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=39;st.orden=[{id:'a',dados:d}];st.paso='turno';I.tira(st,r);if(st.ctl.ok)g[k]++}
  console.log('  a la cima al primer intento: '+Object.keys(g).map(k=>k+' '+(g[k]/80).toFixed(0)+' %').join(', '));nota(g.oro>7300&&g.oro>g.plata&&g.plata>g.bronce&&g.bronce>g.nada,'el oro casi asegura la cima')}
+{const r=semilla(11);let e='',caidas=0;const turnos={},fuera=[];try{for(let i=0;i<5000;i++){const ids=['a','b','c','d'].slice(0,2+i%3),den={},don={},enOrden={};juega(ids,['corta','normal','larga'][i%3],r,{},st=>{
+   if(st.paso==='pozo'){const f=I.de(st,I.actual(st));caidas++;den[f.id]=0;don[f.id]=f.pos;if(f.cue!==0||st.cas[f.pos]!=='pozo')throw Error('cae mal')}
+   if(st.paso==='turno'&&I.dentro(I.de(st,I.actual(st))))den[I.actual(st)]++;
+   st.f.forEach(f=>{if(I.dentro(f)&&(f.cue<0||f.cue>=I.SALIDA||st.cas[f.pos]!=='pozo'))throw Error('cueva rara '+f.cue+' '+st.paso)});
+   if(st.paso==='duelo'&&I.dentro(I.de(st,st.c.con)))throw Error('duelo con quien está en la cueva');
+   if(st.paso==='anda'||st.paso==='cae')ids.forEach(k=>{if(den[k]&&!I.dentro(I.de(st,k))){turnos[den[k]]=(turnos[den[k]]||0)+1;if(den[k]>I.TOPE)throw Error('demasiados turnos');den[k]=0}})})}}catch(x){e=x.message}
+ nota(!e&&caidas>1000,'la cueva: se entra y se sale por el pozo, en '+Object.keys(turnos).map(k=>k+' turno'+(k>1?'s':'')+' '+(turnos[k]/Object.values(turnos).reduce((a,b)=>a+b)*100).toFixed(0)+' %').join(', ')+'; '+(caidas/5000).toFixed(2)+' caídas por partida '+e)}
+{const r=semilla(12),st=I.nueva(['a','b','c'],'corta',r),[a,b]=st.f,vivo=q=>{while(st.paso==='anda')I.sigue(st,r);I.sigue(st,r);return q};st.cas=st.cas.map(()=>'normal');st.cas[10]='pozo';a.pos=10;a.cue=0;a.ct=0;b.pos=20;const tira=(d,x)=>{st.orden=st.f.map(f=>({id:f.id,dados:[6]}));st.i=0;st.otra=0;st.paso='turno';I.tira(st,()=>(d-.5)/6);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);I.sigue(st,r);const k=st.c&&st.c.t;if(st.paso==='casilla')I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return k};
+ const v=[tira(5),a.cue,a.saco,tira(1),a.pos,a.cue,a.saco];/* la casilla 5, el trineo; y con un 1, fuera y tres más */
+ a.pos=10;a.cue=0;a.ct=0;v.push(tira(2),a.oro);I.ordena(st,{b:3,c:2,a:1},r);v.push(st.orden[2].id+st.orden[2].dados.join(),a.oro);a.ct=0;a.cue=0;v.push(tira(3),a.cue);
+ st.paso='anda';st.ef=1;st.anda=[{id:'a',q:3,regalo:1}];I.sigue(st,r);v.push(a.pos,a.cue);
+ nota(v.map(x=>x===undefined?'-':x).join('|')==='cvsaco|5|1||13|-|-|cvoro|1|a6,456|-|cvgru|1|10|1','la cueva: trineo, dado de oro, Gruñón, y no llegan regalos dentro: '+v.join('|'))}
+}
 /* ---- medidas ---- */
 const pct=(l,p)=>l[Math.floor(l.length*p)],r=semilla(77);
-for(const dur of['corta','normal','larga'])for(const n of[2,3,4]){
+for(const dur of['corta','normal','larga'].filter(d=>!SOLO||SOLO===d))for(const n of[2,3,4]){
  const ids=['a','b','c','d'].slice(0,n),m=[],ro=[],gana={},g2={a:0};let lider=0,ult=0;
  for(let i=0;i<N;i++){const x=juega(ids,dur,r);m.push(x.min);ro.push(x.st.r);gana[x.st.gana]=(gana[x.st.gana]||0)+1;const mx=Math.max(...x.medio.map(f=>f.pos)),mn=Math.min(...x.medio.map(f=>f.pos)),q=x.medio.find(f=>f.id===x.st.gana);if(q.pos===mx)lider++;else if(q.pos===mn)ult++;
   const y=juega(ids,dur,r,{a:.35});if(y.st.gana==='a')g2.a++}
