@@ -8,7 +8,7 @@ const Tuto=(()=>{
  const ESC={
   titulo:[1,9,()=>'¡Llegad al <b>árbol</b> antes que nadie!','mar'],
   juego:[2,7,()=>'Cada ronda, un <b>minijuego</b>. ¡Jugáis todos!','rojo'],
-  podio:[5,7,()=>'Quien gana tira antes ¡y con <b>mejor dado</b>!','oro'],
+  podio:[5,7,()=>'¡Más <b>puntos</b>, mejor <b>dado</b>! Y luego, a cero.','oro'],
   dado:[3,8,()=>'Toca el <b>dado</b> en tu móvil… ¡y a saltar!','verde'],
   casillas:[6,10,()=>'Donde caes, <b>¡pasa algo!</b>','oro'],
   especiales:[4,10,()=>'Y estas son las <b>especiales</b>.','rojo'],

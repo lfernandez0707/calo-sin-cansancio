@@ -148,7 +148,7 @@ const Isla=(()=>{
   if(ano)v=a+s*(8+Math.floor(rnd()*28));else if(Number.isInteger(a)&&Math.abs(a)<12)v=Math.max(0,a+s*(1+Math.floor(rnd()*3)));
   else{v=a*(s>0?1.35+rnd()*.7:.45+rnd()*.3);const e=10**(Math.floor(Math.log10(Math.abs(v)||1))-1);v=Math.round(v/e)*e;v=+v.toFixed(3)}
   if(ano&&v>new Date().getFullYear())v=a-10;return v===a?a+(Number.isInteger(a)?1:.5):v}
- function pregunta(){const x=Preguntas.cerca(1);return{q:x.q,a:x.a,n:x.n||'',v:falsa(x.a,x.q)}}
+ function pregunta(){const x=Preguntas.cerca(2);return{q:x.q,a:x.a,n:x.n||'',v:falsa(x.a,x.q)}}
 
  /* la del atajo: cuatro respuestas, {q,op,a,n}. Las da trampa.js; si no está, sale una de cifras con cuatro opciones */
  function conTrampa(){
@@ -361,7 +361,7 @@ const Isla=(()=>{
  /* la hoja del «?», igual en la tele y en el móvil. No toca la partida: el reloj y los turnos siguen */
  function ayuda(){
   let e=$('isayu');if(!e){e=document.createElement('dialog');e.id='isayu';document.body.append(e);e.addEventListener('click',x=>{const b=x.target.closest('[data-ay]');if(x.target===e||b)e.close();if(b&&b.dataset.ay&&aqui())Tuto.repasa(paraTuto(),()=>{if(aqui()){visto=-1;programa()}})})}
-  e.innerHTML=`<h2>${NOMBRE}</h2><ol><li>Gana quien llegue antes al árbol de la cima.</li><li>Cada ronda empieza con un minijuego. Quien mejor lo hace tira antes y con mejor dado. Con dobles, un dado más.${premios()}</li><li>Se tira desde el móvil y la ficha avanza lo que salga.</li><li>Antes de cada barco y de la cima hay que parar y superar un reto con los dados. Si no sale, la vez siguiente pide uno menos.</li><li>La casilla donde caes hace algo:</li></ol>${leyenda()}<div class="ayb">${typeof G!=='undefined'&&aqui()&&!eligiendo?'<button class="btn" data-ay="tuto">Ver el tutorial</button>':''}<button class="btn red" data-ay>Volver al juego</button></div>`;
+  e.innerHTML=`<h2>${NOMBRE}</h2><ol><li>Gana quien llegue antes al árbol de la cima.</li><li>Cada ronda empieza con un minijuego. Los puntos solo valen para ese minijuego: quien mejor lo hace tira antes y con mejor dado. Con dobles, un dado más.${premios()}</li><li>Se tira desde el móvil y la ficha avanza lo que salga.</li><li>Antes de cada barco y de la cima hay que parar y superar un reto con los dados. Si no sale, la vez siguiente pide uno menos.</li><li>La casilla donde caes hace algo:</li></ol>${leyenda()}<div class="ayb">${typeof G!=='undefined'&&aqui()&&!eligiendo?'<button class="btn" data-ay="tuto">Ver el tutorial</button>':''}<button class="btn red" data-ay>Volver al juego</button></div>`;
   if(!e.open)e.showModal();e.scrollTop=0}
  function botonAyuda(si){
   let b=$('isq');if(!b){if(!si)return;b=document.createElement('button');b.id='isq';b.textContent='?';b.setAttribute('aria-label','Cómo se juega a la isla');b.addEventListener('click',e=>{e.stopPropagation();ayuda()});document.body.append(b)}
@@ -502,5 +502,22 @@ const Isla=(()=>{
  /* los minutos, de pruebas/isla.cjs con cuatro fichas */
  const resumen1=()=>`Carrera hasta la cima, con dado y minijuegos. Corta, unos 20 min; normal, 45; larga, 65`;
  const rotulo=()=>G.isla.mini?G.isla.paso==='contra'?'Uno contra todos':'Duelo en la isla':rondas()>1?`Ronda ${G.ronda} de ${rondas()}`:`Ronda ${G.isla.r} en la isla`;
- return{turnoAntes,decide,puedeAntes,puedeDecidir,on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,sigue(){if(!aqui())return;visto=-1;pinta()},prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien,fichaDe,mando:deMando}
+ /* ================= EN LA ISLA NO HAY TURRONES =================
+    Los textos de los juegos dicen «cobráis 5 turrones» y aquí son puntos del minijuego. Se cambia en un solo sitio, según aparecen en la página,
+    y vale para la tele, los móviles, los avisos y el mando. No se tocan los nombres propios (La isla del turrón) ni lo que venga de una
+    pregunta o haya escrito alguien, que está en G.d. */
+ const TU=/turrones|\b(?:1|un)\s+turrón\b/i,TUS=/turrones|\b(1|un)(\s+)turrón\b/gi;
+ const enIsla=()=>typeof G!=='undefined'&&G?va()||G.fase==='sala'&&!!G.cfg.isla:typeof E!=='undefined'&&!!E&&!!E.isla;
+ function ajenos(o,l,k){if(typeof o==='string'){if(TU.test(o)&&!['fin','por','nota'].includes(k))l.push(o)}else if(o&&typeof o==='object')Object.keys(o).forEach(i=>ajenos(o[i],l,k==='por'?k:i));return l}
+ function puntos(t,no=[]){
+  const q=no.find(x=>t.includes(x));if(q){const i=t.indexOf(q);return puntos(t.slice(0,i),no)+q+puntos(t.slice(i+q.length),no)}
+  return t.replace(TUS,(m,n,e)=>n?n+e+'punto':m[0]==='T'?'Puntos':'puntos')}
+ function limpia(n,no){
+  if(n.nodeType===3){if(!TU.test(n.data)||n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))return;const x=puntos(n.data,no());if(x!==n.data)n.data=x;return}
+  if(n.nodeType!==1||!TU.test(n.textContent))return;const w=document.createTreeWalker(n,4);while(w.nextNode())limpia(w.currentNode,no)}
+ function vigila(){
+  new MutationObserver(l=>{if(!enIsla())return;let v;const no=()=>v||(v=ajenos((typeof G!=='undefined'&&G||E).d,[]));
+   l.forEach(m=>{if(m.type==='characterData')limpia(m.target,no);else m.addedNodes.forEach(n=>limpia(n,no))})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+ if(typeof document!=='undefined'&&document.body&&typeof MutationObserver!=='undefined')vigila();
+return{puntos,turnoAntes,decide,puedeAntes,puedeDecidir,on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,sigue(){if(!aqui())return;visto=-1;pinta()},prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien,fichaDe,mando:deMando}
 })();
