@@ -83,3 +83,4 @@ figcaption small{display:block;font:800 .8em var(--txt)}
 /* con más de 16 personas */
 @media (min-width:861px){.lado ol:has(li:nth-child(17)){grid-template-rows:repeat(11,auto);font-size:.78em}.final:not(.tabla) ol:has(li:nth-child(17)){grid-template-rows:repeat(6,auto);gap:.6vh 1.4vw}.final:not(.tabla) ol:has(li:nth-child(17)) .busto{height:7vh}.tabla ol:has(li:nth-child(19)){grid-template-rows:repeat(8,auto);gap:.2vh 3vw;font-size:.8em}
 .caras:has(>:nth-child(17)) .busto{height:min(12vh,5em)}.caras:has(>:nth-child(17)){gap:1vh .8vw;margin:1vh 0}}
+/* dos cifras dentro del círculo */ .amg ol li:nth-child(n+10) b{font-size:.62em;width:2.13em;height:2.13em}

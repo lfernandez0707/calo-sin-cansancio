@@ -64,7 +64,7 @@ function cara(k){
  return base+ex}
 /* la familia, desde @1 y por orden: el único sitio donde van los nombres. Si en este navegador se han corregido a mano o con el enlace, mandan esos.
    Para sumar a alguien: su nombre al final, su línea en HECHOS (retrato.js), su dibujo img/corto/gN.webp y el número de sw-cara.js y mision-sw.js */
-const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arantxa','Alfonso','Iaia Mari','Iaio Gerardo','Ignacio','Ares','Estela','Nacho'];
+const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arantxa','Alfonso','Iaia Mari','Iaio Gerardo','Ignacio','Ares','Estela','Nacho','Carmen','Blanca'];
 /* cuántos caben en una sala, y cuántos en un equipo que comparte móvil */
 const AFORO=NOMBRES.length,POREQUIPO=12;
 function leeFamilia(){let o=null;try{o=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}if(!(o&&typeof o==='object'&&o.fijo))o={fijo:1,hasta:0};
