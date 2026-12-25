@@ -37,7 +37,7 @@ const Retos=(()=>{
   cima:x=>`<div class="ve"><div class="v1"></div><div class="v2"></div></div>${ficha(x.yo,'yo')}`};
  /* paso: turno, rueda, dobles o control. x: {pide, tot, ok, yo, con, cuesta, dados} */
  const control=(paso,t,x)=>{const k=CON[t],fin=paso==='control',cl=!fin?paso:x.ok?'si':'no',mas=t==='bola'&&fin&&!x.ok?`Rueda ${x.cuesta} casillas${x.con.length?' y se lleva a '+x.con.map(y=>esc(y.n)).join(' y a '):''}.`:'';
-  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+t,'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?`<p>Ha sumado <b>${x.tot}</b>.</p>`:`<p>${mas} La próxima vez, con <b>${Math.max(2,x.pide-1)}</b> basta.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
+  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+t,'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?x.tot?`<p>Ha sumado <b>${x.tot}</b>.</p>`:'':`<p>${mas} La próxima vez, con <b>${Math.max(2,x.pide-1)}</b> basta.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
  const llega=(t,p)=>[CON[t].n,`${CON[t].q} En su próximo turno, con ${p} o más.`];
  function suena(k){if(!k)return;const d=k.t==='muralla'?.85:.7;tone(196,.2,'triangle',.16);
   if(k.ok){hit(d,.9,.45,k.t==='cima'?2600:700);if(k.t!=='cima')hit(d+.18,.5,.4,1100);setTimeout(fanfare,d*1000+350)}

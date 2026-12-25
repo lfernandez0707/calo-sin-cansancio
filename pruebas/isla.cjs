@@ -72,6 +72,17 @@ if(!SOLO||SOLO==='reglas'){
  a.pos=10;a.cue=0;a.ct=0;v.push(tira(2),a.oro);I.ordena(st,{b:3,c:2,a:1},r);v.push(st.orden[2].id+st.orden[2].dados.join(),a.oro);a.ct=0;a.cue=0;v.push(tira(3),a.cue);
  st.paso='anda';st.ef=1;st.anda=[{id:'a',q:3,regalo:1}];I.sigue(st,r);v.push(a.pos,a.cue);
  nota(v.map(x=>x===undefined?'-':x).join('|')==='cvsaco|5|1||13|-|-|cvoro|1|a6,456|-|cvgru|1|10|1','la cueva: trineo, dado de oro, Gruñón, y no llegan regalos dentro: '+v.join('|'))}
+{const r=semilla(13);let e='',n=0,rondas=0;const F=st=>JSON.stringify([st.r,st.i,st.f,st.orden,st.sin||0]),paso=(st)=>{if(st.paso==='mapa')I.ordena(st,{a:r(),b:r(),c:r()},r);else if(st.paso==='reto')I.resuelve(st,r()<.5);else if(st.paso==='duelo')I.resuelve(st,st.c.con);else if(st.paso==='contra')I.resuelve(st,{caza:['a']});else if(st.paso==='apuesta')I.resuelve(st,{});else I.sigue(st,r)};
+ try{for(let i=0;i<1500;i++){const st=I.nueva(['a','b','c'],i%2?'corta':'normal',r),ini=[];let g=0;const tope=20+Math.floor(r()*260);
+   while(st.paso!=='cima'&&g++<tope){if(st.paso==='turno'){const k=st.r+'·'+st.i;if(!ini.length||ini.at(-1).k!==k)ini.push({k,v:F(st)})}paso(st);if(JSON.stringify(st).length>9000)throw Error('estado enorme')}
+   if(st.paso==='cima')continue;const yo=st.r+'·'+st.i;while(ini.length&&ini.at(-1).k===yo)ini.pop();const r0=st.r;
+   for(let z=0;z<3&&ini.length;z++){const x=ini.pop(),num=st.num;if(!I.puedeAntes(st))throw Error('no deja volver');I.turnoAntes(st);if(st.paso!=='turno'||st.num<=num||F(st)!==x.v)throw Error('no vuelve igual: '+F(st)+' / '+x.v);n++;if(st.r<r0)rondas++}
+   if(i%3===0){I.saca(st,'b');if((st.hist||[]).some(h=>JSON.stringify(h).includes('"b"')&&h.orden[h.i].id==='b'))throw Error('historial de quien se fue')}
+   g=0;while(st.paso!=='cima'){if(g++>9000)throw Error('se atasca en '+st.paso);paso(st);if(st.paso==='turno'&&g%97===0&&g<400)I.turnoAntes(st)}}}catch(x){e=x.message}
+ nota(!e&&rondas>200,`volver al turno anterior: ${n} vueltas, ${rondas} a otra ronda, y la partida sigue `+e)}
+{const r=semilla(14),v=[];for(const[p,ok]of[['turno',1],['turno',0],['rueda',1],['control',0]]){const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=39;st.orden=[{id:'a',dados:[6]},{id:'b',dados:[6]}];st.paso='turno';if(p!=='turno')I.tira(st,r);if(p==='control')I.sigue(st,r);I.decide(st,ok);const a=st.paso;while(['control','anda'].includes(st.paso))I.sigue(st,r);v.push(a+st.paso+I.pide(st,st.f[0]))}
+ const st=I.nueva(['a','b'],'corta',r);st.f[0].pos=9;st.orden=[{id:'a',dados:[6]},{id:'b',dados:[6]}];st.c={t:'reto'};st.paso='reto';I.decide(st,1);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);v.push(st.f[0].pos);v.push(I.puedeDecidir(st),I.decide(st,1)===st&&st.paso);
+ nota(v.join()==='controlcima0,controlturno5,controlcima0,controlturno5,13,false,turno','dar por superado o fallado un control o el atajo: '+v.join())}
 }
 /* ---- medidas ---- */
 const pct=(l,p)=>l[Math.floor(l.length*p)],r=semilla(77);
