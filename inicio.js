@@ -17,7 +17,7 @@ function portada(aviso){
  $('app').innerHTML=`<section class="hoja portal"><h1>${cut('El cuñado sabelotodo')}</h1>
  <div class="pjs">${PORTADA.map(([u,n,c,q,d],k)=>{const w=u.at&&u!=='mini';return `<${w?`a href="${u}"`:`button id="${['crea','libre','mini'][k]}"${u==='mini'?'':' data-abre'}`} class="pj"><i>${dib(d)}</i><span><b>${n}</b><small>${c}</small><em>${q}</em></span></${w?'a':'button'}>`}).join('')}</div>
  <div class="ppie">${mia?`<a class="secre mia" href="mision.html#${mia}">${sobre()}<span><b>Mi misión</b><small>Que no la vea nadie</small></span></a>`:''}<form id="une" novalidate><label for="cod">¿Ya hay partida? <span>Escribe las 4 letras de la tele</span></label><div class="row"><input id="cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD" aria-describedby="coderr"><button class="btn">Entrar</button></div><p class="fallo" id="coderr" role="alert"></p></form>
- <a class="secre antes" href="mision.html">${sobre()}<span><b>Misiones secretas</b><small>Repartidlas antes de cenar</small></span></a></div></section>`;
+ <a class="secre antes" href="mision.html">${sobre()}<span><b>Misiones secretas</b><small>Repartidlas antes de empezar</small></span></a></div></section>`;
  $('crea').onclick=()=>abrirSala(PORTADA[0][0]);$('libre').onclick=()=>abrirSala(PORTADA[1][0]);$('mini').onclick=catalogo;
  /* en la tele, el mando empieza sobre la partida; en un móvil no se abre el teclado ni se marca nada */
  if(!aviso&&innerWidth>900&&!matchMedia('(pointer:coarse) and (hover:none)').matches)$('crea').focus({preventScroll:true});
