@@ -1,7 +1,7 @@
 /* ================= VOZ: el cuñado presenta (solo en la tele) =================
    Frases grabadas: voz/<clave>-<n>.mp3, con n desde 1. voz/frases.js dice cuántas hay: const VOCES={clave:cuántas}. De serie, sí: se quita en «Música».
-   Mira la partida cinco veces por segundo y no toca nada de ella. Nada espera por la voz: si no arranca en un segundo, si falta
-   el archivo o si la pantalla cambia, se calla y el juego sigue igual. Nunca dice nombres de personas ni una respuesta. */
+   Mira la partida cinco veces por segundo y no toca nada de ella. Nada espera por la voz: si no arranca en un segundo o falta
+   el archivo, se calla y el juego sigue igual. Si la pantalla cambia, la frase acaba encima, salvo que toque decir otra cosa o callarse. Nunca dice nombres de personas ni una respuesta. */
 const Voz=(()=>{
  const GUARDADA='calo-voz',ARRANCA=1000,TOPE=12000,BAJA=.3,V=((document.currentScript||{}).src||'').split('?')[1]||'';
  let si=true;try{si=localStorage.getItem(GUARDADA)!=='no'}catch(e){}
@@ -33,12 +33,12 @@ const Voz=(()=>{
  function acaba(c){if(cur!==c)return;cur=null;clearTimeout(c.r);try{c.a.pause();c.a.removeAttribute('src')}catch(e){}if(c.baja)musica(1)}
  const corta=()=>cur&&acaba(cur);
  function di(claves){try{
-  corta();const x=saca(claves);if(!x)return false;const a=new Audio(bajado[x]||x),c=cur={a,x};a.volume=Math.max(0,Math.min(1,(S.ve===undefined?.8:S.ve)*1.25));
+  const x=saca(claves);if(!x)return false;corta();const a=new Audio(bajado[x]||x),c=cur={a,x,k:antes};a.volume=Math.max(0,Math.min(1,(S.ve===undefined?.8:S.ve)*1.25));
   a.onplaying=()=>{if(cur!==c||c.baja)return;clearTimeout(c.r);c.r=setTimeout(()=>acaba(c),TOPE);c.baja=1;musica(BAJA)};
   a.onended=()=>acaba(c);a.onerror=()=>{if(cur===c)acaba(c)};c.r=setTimeout(()=>acaba(c),ARRANCA);
   const p=a.play();if(p&&p.catch)p.catch(()=>acaba(c));return true}catch(e){corta();return false}}
 
- /* ---- qué toca decir: [identificador, espera en ms, claves por orden de preferencia] ---- */
+ /* ---- qué toca decir: [identificador, espera en ms, claves por orden de preferencia, 1 si no debe cortar la frase de antes] ---- */
  const dichas=new Set();
  function gana(){
   const d=G.d||{},pts=d.pts;if(!pts||G.desem||G.juego==='todo'&&!d.fin||ESCUCHA.test(G.juego))return null;if(SIN_NOMBRE.includes(G.juego))return['sinNombre'];
@@ -52,33 +52,37 @@ const Voz=(()=>{
   const f=G.fase,s=G.isla,r=[G.juego,G.ronda,G.k].join('|');
   if(f==='ruleta'&&!G.hechos.length||f==='isla'&&s&&s.paso==='mapa'&&!s.hechos.length)return['hola',900,['hola']];
   if(f==='isla'&&s){const a=(s.orden&&s.orden[s.i]||{}).id||'';
-   if(s.paso==='turno'&&a)return desde()>8000?['espera'+s.num,8000,aveces('espera')]:['turno'+s.num,600,con('turno',Isla.quien(a))];
-   if(s.paso==='rueda')return['tirar'+s.num,150,aveces('tirar')];
+   if(s.paso==='turno'&&a)return desde()>8000?['espera'+s.num,8000,aveces('espera'),1]:['turno'+s.num,600,con('turno',Isla.quien(a))];
+   if(s.paso==='rueda')return['tirar'+s.num,150,aveces('tirar'),1];
+   if(s.paso==='casilla'&&s.c)return['casilla'+s.num,300,['casilla-'+s.c.t]];if(s.paso==='cima')return['cima'+s.num,900,['cima']];
    if(s.paso==='retofin')return['reto'+s.num,900,aveces(s.c&&s.c.ok?'acierto':'fallo')];return null}
-  if(f==='cartel')return['cartel'+G.juego+G.hechos.length,500,['cartel']];
+  if(f==='gira')return['ruleta'+G.hechos.length,500,aveces('ruleta'),1];
+  if(f==='cartel')return['cartel'+G.juego+G.hechos.length,500,[/^c_/.test(G.juego)?'duelo':'juego-'+G.juego,'cartel']];
   if(f==='jugar'&&!G.desem){if(G.final&&FINAL.includes(G.juego)&&!dichas.has('final'+r))return['final'+r,900,['final']];
-   if(ESPERA.includes(G.juego)&&G.hasta&&G.tot>=20&&Date.now()>G.hasta-G.tot*450&&G.hasta-Date.now()>7000&&dentro().some(p=>G.resp[p.id]===undefined))return['tarda'+r,3000,aveces('espera')]}
+   if(ESPERA.includes(G.juego)&&G.hasta&&G.tot>=20&&Date.now()>G.hasta-G.tot*450&&G.hasta-Date.now()>7000&&dentro().some(p=>G.resp[p.id]===undefined))return['tarda'+r,3000,aveces('espera'),1]}
   if(f==='tabla')return['tabla'+G.juego+G.hechos.length,1300,cola];
   if(f==='reveal')return['gana'+r,1900,gana];
   if(f==='podio'&&G.paso===3)return['podio',1700,podio];return null}
 
- /* la pantalla ha cambiado si cambia algo de esto: se corta la frase */
+ /* dónde no puede quedar sonando la frase de antes: donde la mesa habla, escucha o cuenta */
+ const calla=()=>{const f=G.fase;return['sala','votar','juicio'].includes(f)||f==='jugar'&&!FINAL.includes(G.juego)||f==='reveal'&&ESCUCHA.test(G.juego)};
+ /* la pantalla ha cambiado si cambia algo de esto */
  const clave=()=>{const s=G.isla||{};return[G.codigo,G.fase,G.juego,G.ronda,G.k,G.paso,G.fase==='isla'?s.num+s.paso:'',G.desem?1:0].join('|')};
- let antes='',t0=0;const desde=()=>Date.now()-t0;
+ let antes='',t0=0,tr=0;const desde=()=>Date.now()-t0;
  function mira(){try{
   if(!enTele()||typeof G==='undefined'||!G)return;pide();if(!si)return;
-  const k=clave();if(k!==antes){antes=k;t0=Date.now();corta();if(G.fase==='sala')dichas.clear()}
-  if(S.muted||G.pausa||eligiendo){corta();return}if(cur)return;
+  const k=clave();if(k!==antes){antes=k;t0=tr=Date.now();if(calla())corta();if(G.fase==='sala')dichas.clear()}
+  if(S.muted||G.pausa||eligiendo){corta();return}if(cur&&cur.k===k)return;
   /* con la ruleta de minijuegos girando encima, el cartel aún no se ve */
-  if(G.fase==='cartel'&&IslaFx.hay()){t0=Date.now();return}
-  const m=toca();if(!m||dichas.has(m[0])||desde()<m[1])return;if(m[0]==='podio')dichas.clear();dichas.add(m[0]);
+  if(G.fase==='cartel'&&IslaFx.hay()){t0=Date.now();const id='ruleta'+G.hechos.length;if(t0-tr>400&&!dichas.has(id)){dichas.add(id);const q=!cur&&aveces('ruleta')();if(q)di(q)}return}
+  const m=toca();if(!m||dichas.has(m[0])||desde()<m[1])return;if(m[0]==='podio')dichas.clear();dichas.add(m[0]);if(cur&&m[3])return;
   const q=typeof m[2]==='function'?m[2]():m[2];if(q)di(q)}catch(e){corta()}}
  setInterval(mira,200);
 
  /* ---- el botón, junto al del sonido: solo si hay frases ---- */
  const boton=()=>enTele()&&hay()?`<button class="btn ghost" data-x="voz" aria-pressed="${si}">Voz: ${si?'sí':'no'}</button>`:'';
  function cambia(){si=!si;try{localStorage.setItem(GUARDADA,si?'si':'no')}catch(e){}corta();if(!si)return;
-  tocada=true;baja();try{antes=clave();t0=Date.now();const m=toca();if(m)dichas.add(m[0]);dichas.add('hola')}catch(e){}if(!S.muted)di(['hola'])}
+  tocada=true;baja();try{antes=clave();t0=tr=Date.now();const m=toca();if(m)dichas.add(m[0]);dichas.add('hola')}catch(e){}if(!S.muted)di(['hola'])}
  addEventListener('pagehide',corta);
  return{boton,cambia,corta,saca,toca,habla:()=>cur&&cur.x}
 })();
