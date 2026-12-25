@@ -53,4 +53,4 @@ dialog.fotos{box-sizing:border-box;width:min(96vw,1120px);max-height:94vh;overfl
 @media (max-width:860px){.fot{grid-template-columns:repeat(3,1fr);gap:8px}dialog.fotos{padding:12px}}
 /* título y «Volver» fijos; en la tele caben todos sin mover nada */
 dialog.fotos[open]{display:flex;flex-direction:column;overflow:hidden}dialog.fotos>*{flex:none}dialog.fotos .fot{flex:0 1 auto;min-height:0;overflow-y:auto;padding:6px;overscroll-behavior:contain}dialog.fotos .btn{align-self:center}
-@media (min-width:861px){dialog.fotos{width:min(96vw,166vh);max-width:none;max-height:96vh}.fot{grid-template-columns:repeat(9,1fr);gap:1vh}.fot button{aspect-ratio:auto;height:14.2vh;padding:.5vh;border-radius:14px}}
+@media (min-width:861px){dialog.fotos{width:min(96vw,166vh);max-width:none;max-height:96vh}.fot{grid-template-columns:repeat(9,1fr);gap:1vh}.fot button{aspect-ratio:auto;height:12.6vh;padding:.4vh;border-radius:14px}}
