@@ -7,7 +7,7 @@
 const Isla=(()=>{
  const I=IslaMotor,rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
  const on=()=>typeof G!=='undefined'&&!!G&&!!G.cfg.isla,va=()=>typeof G!=='undefined'&&!!G&&!!G.isla,aqui=()=>va()&&G.fase==='isla';
- const NOMBRE='La isla del turrón',DADO=['','oro','plata','bronce'];
+ const NOMBRE='La isla del turrón';
 
  /* ================= FICHAS ================= */
  const suelto=()=>!porEquipos();
@@ -118,7 +118,7 @@ const Isla=(()=>{
  /* ================= LA PARTIDA ================= */
  function empieza(){
   const ids=porEquipos()?equipos().map(e=>'e'+e.i):lista().map(p=>p.id).slice(0,4);
-  G.isla={...I.nueva(ids,G.cfg.dur,rnd,lista1('contra').length?[]:['contra']),con:{},hechos:[],ya:{},resp:{},vistas:[],guia:guiada===G.codigo?0:1};guiada=G.codigo;entra();if(!G.isla.guia)sello('¡Todos a la isla!')}
+  G.isla={...I.nueva(ids,G.cfg.dur,rnd,[...(lista1('contra').length?[]:['contra']),...(Casillas.hay.fab?[]:Casillas.FAB)]),con:{},hechos:[],ya:{},resp:{},vistas:[],guia:guiada===G.codigo?0:1};guiada=G.codigo;entra();if(!G.isla.guia)sello('¡Todos a la isla!')}
  let guiada='';/* la explicación sale en la primera partida de cada sala; en las siguientes está el «?» */
  function entra(){G.hasta=0;G.juego='';G.d={};G.resp={};G.final=false;G.turno=null;G.k=azar(4);fase('isla')}
  /* ---- empates: los decide el dado (desempate.js). Se aplica y se guarda ya; se enseña al entrar en el paso siguiente ---- */
@@ -241,6 +241,8 @@ const Isla=(()=>{
   {id:'a',n:'El puerto',zonas:[{desde:0,hasta:12,nombre:'La playa',det:'gaviotas'},{desde:13,hasta:25,nombre:'El mercadillo',det:'luces'},{desde:26,hasta:39,nombre:'El faro',det:'gaviotas'}],cam:[[23.5,82.3],[26.6,80.4],[31.1,78.3],[36.5,77.1],[42.6,76.1],[49.5,75.2],[56.5,74.3],[62.5,72.9],[68.0,71.2],[73.0,69.0],[77.2,66.6],[80.2,63.7],[81.8,60.7],[81.7,57.5],[80.2,54.5],[77.6,52.6],[73.7,51.2],[68.4,50.1],[62.2,49.3],[56.0,49.0],[49.5,48.7],[43.0,47.9],[36.9,46.5],[31.7,44.5],[27.6,41.9],[24.8,39.0],[23.5,36.1],[24.4,33.2],[27.0,30.8],[30.8,29.3],[35.7,28.4],[41.3,28.2],[47.2,28.4],[53.2,28.7],[58.8,28.7],[63.4,27.5],[67.5,25.9],[71.8,24.3],[74.9,23.1]]},
   {id:'b',n:'La feria',zonas:[{desde:0,hasta:11,nombre:'El bosque',det:'copos'},{desde:12,hasta:26,nombre:'La feria',det:'luces'},{desde:27,hasta:39,nombre:'Los renos',det:'copos'}],cam:[[24.6,82.0],[28.3,79.3],[33.4,76.4],[39.0,74.9],[44.9,74.0],[50.7,73.3],[56.5,72.7],[62.4,71.7],[68.0,70.3],[72.7,68.3],[76.5,66.0],[79.3,63.0],[80.9,59.8],[81.1,56.7],[80.0,53.9],[77.5,52.0],[73.7,50.5],[68.4,49.6],[62.2,49.0],[56.0,48.7],[49.5,48.4],[43.0,47.7],[36.9,46.5],[31.7,44.5],[27.6,41.9],[24.8,39.0],[23.5,36.1],[24.4,33.2],[27.0,30.8],[30.8,29.1],[35.7,28.0],[41.3,27.8],[47.2,28.0],[53.2,28.5],[58.8,28.7],[63.4,27.6],[67.5,26.2],[71.8,24.6],[74.9,23.4]]},
   {id:'m',n:'La montaña',meta:1,zonas:[{desde:0,hasta:9,nombre:'La playa',det:'gaviotas'},{desde:10,hasta:21,nombre:'El pueblo de turrón',det:'luces'},{desde:22,hasta:32,nombre:'El bosque nevado',det:'copos'},{desde:33,hasta:40,nombre:'La cima',det:'copos'}],cam:[[25.6,80.0],[28.1,77.6],[31.7,75.0],[36.1,73.9],[40.9,73.3],[45.9,73.3],[50.9,73.2],[55.8,72.4],[60.8,71.3],[65.9,69.7],[70.7,67.7],[75.0,65.2],[78.5,62.4],[80.7,59.3],[81.7,56.1],[81.7,53.0],[80.6,50.5],[78.6,49.1],[76.1,48.8],[73.1,49.8],[70.0,51.6],[66.9,53.7],[63.6,55.8],[59.6,57.4],[55.1,58.6],[50.2,59.1],[45.2,59.0],[40.1,58.0],[35.3,56.5],[30.8,54.7],[26.8,52.4],[23.4,49.3],[20.8,45.9],[19.5,42.7],[19.4,39.7],[20.6,37.1],[22.8,35.2],[25.9,34.4],[29.6,34.6],[33.7,36.0],[38.1,37.8],[43.0,39.3],[48.0,40.3],[53.1,40.1],[57.9,38.9],[62.0,36.8],[65.0,34.0],[66.5,30.9],[66.7,27.8],[65.7,24.9],[63.9,22.3],[61.6,20.2],[59.1,18.5],[56.6,17.4],[53.7,16.8],[49.0,17.0],[44.5,17.8],[41.6,19.3],[39.8,21.4],[39.2,23.6],[39.7,25.9],[41.3,28.0],[43.8,29.3],[47.2,28.4],[50.1,27.0]]}];
+ /* la cinta y la máquina llegan con la fábrica: mientras la segunda isla no lo sea, no salen */
+ Casillas.hay.fab=/fábrica/i.test((ISLAS.find(o=>o.id==='b')||{}).n||'');
  const W=1600,H=1200,ESC=y=>.62+.38*Math.min(1,Math.max(0,(y/H-.15)/.62)),r1=n=>+n.toFixed(1);
  const cuantas=n=>Math.min(ISLAS.length,Math.max(1,Math.round(n/40))),deN=n=>Math.ceil(n/cuantas(n)),islaDe=(p,n)=>Math.min(cuantas(n)-1,Math.floor(p/deN(n)));
  const viaje=n=>ISLAS.slice(-cuantas(n));
@@ -327,7 +329,7 @@ const Isla=(()=>{
  /* ---- dados ---- */
  const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  const dado=(v,t='',cl='')=>`<svg class="isd ${t} ${cl}" viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="11" width="86" height="86" rx="20" class="so"/><rect x="7" y="5" width="86" height="86" rx="20" class="ca"/><g class="pu">${(PIPS[v]||[]).map(i=>`<circle cx="${26+i%3*24}" cy="${24+Math.floor(i/3)*24}" r="9.500"/>`).join('')}</g>${v?'':'<text x="50" y="66">?</text>'}</svg>`;
- const metal=d=>DADO[I.EXTRA.indexOf(d)+1]||'',tipos=l=>(l||[]).map(c=>Retos.dadito(c,metal(c))).join('');
+ const metal=d=>I.METAL[d]||'',tipos=l=>(l||[]).map(c=>Retos.dadito(c,metal(c))).join('');
  const nomDado=o=>o.tr&&!o.cue?`Cambiado con ${nom(o.tr)}`:o.cue?'Dado normal y el de oro de la cueva':o.dados.length>1?`Dado normal y de ${metal(o.dados[1])}: ${Retos.enum(I.caras(o.dados[1]))}`:'Dado normal';
 
  /* ---- qué dice cada casilla ---- */
@@ -349,11 +351,14 @@ const Isla=(()=>{
  /* ================= CÓMO SE JUEGA: un corto al empezar, y el botón «?» =================
     El corto está en isla-tuto.js. La escena va en G.isla.guia (0 = no hay), así que aguanta una recarga; pasan solas, menos la última */
  const hayContra=()=>typeof E!=='undefined'&&E&&E.isla?!E.isla.sc:!va()||G.isla.cas.includes('contra');
- const hayFab=()=>Casillas.hayFabrica(typeof E!=='undefined'&&E&&E.isla?E.isla.n||0:va()?G.isla.n:80);
+ const hayFab=()=>Casillas.hay.fab&&Casillas.hayFabrica(typeof E!=='undefined'&&E&&E.isla?E.isla.n||0:va()?G.isla.n:80);
  const leyenda=()=>`<div class="isle8">${Object.keys(TIT).filter(k=>(k!=='contra'||hayContra())&&(!Casillas.FAB.includes(k)||hayFab())).map(k=>`<p>${insignia(k)}<b>${TIT[k]}</b><small>${LEY[k]}</small></p>`).join('')}</div>`;
- const premios=()=>`<div class="isg2">${[1,2,3,4].map((n,i)=>`<div style="--i:${i}"><b>${n}º</b>${tipos(I.EXTRA[i]?[I.NORMAL,I.EXTRA[i]]:[I.NORMAL])}</div>`).join('')}</div>`;
+ /* cuántas fichas juegan; el móvil no tiene G */
+ const cuantasF=()=>va()?G.isla.f.length:typeof E!=='undefined'&&E&&E.isla&&E.isla.nf||4;
+ const dadosDe=i=>{const e=I.extra(i,cuantasF());return e?[I.NORMAL,e]:[I.NORMAL]};
+ const premios=()=>`<div class="isg2">${[1,2,3,4].slice(0,cuantasF()).map((n,i)=>`<div style="--i:${i}"><b>${n}º</b>${tipos(dadosDe(i))}</div>`).join('')}</div>`;
  /* lo que el corto necesita saber de esta partida */
- const paraTuto=()=>{const s=G.isla;return{caras:s.f.map(f=>redonda(f.id)),islas:viaje(s.n).map(v=>v.id),juegos:juegos(),dibujo:j=>`<div>${IslaFx.dib(j.id)}</div><b>${esc(j.name)}</b>`,dados:i=>tipos(I.EXTRA[i]?[I.NORMAL,I.EXTRA[i]]:[I.NORMAL]),dado,insignia,tit:TIT,ley:LEY,apuesta:I.APUESTA,contra:s.cas.includes('contra')}};
+ const paraTuto=()=>{const s=G.isla;return{caras:s.f.map(f=>redonda(f.id)),islas:viaje(s.n).map(v=>v.id),juegos:juegos(),dibujo:j=>`<div>${IslaFx.dib(j.id)}</div><b>${esc(j.name)}</b>`,dados:i=>tipos(dadosDe(i)),dado,insignia,tit:TIT,ley:LEY,apuesta:I.APUESTA,contra:s.cas.includes('contra')}};
  const escenas=()=>Tuto.cuantas({islas:viaje(G.isla.n)}),hayGuia=()=>aqui()&&!eligiendo&&G.isla.paso==='mapa'&&G.isla.guia>0;
  let resto=0;
  /* parar el corto para también su reloj, que es el de programa() */
@@ -461,9 +466,9 @@ const Isla=(()=>{
 
  /* ================= MÓVIL ================= */
  function paraMovil(){
-  const s=G.isla;if(!['isla','podio'].includes(G.fase))return{num:0,n:G.isla.n,sc:G.isla.cas.includes('contra')?0:1};const c=s.c||{},p=s.paso,[a,b]=p==='casilla'?letrero():['',''];
+  const s=G.isla;if(!['isla','podio'].includes(G.fase))return{num:0,n:G.isla.n,nf:G.isla.f.length,sc:G.isla.cas.includes('contra')?0:1};const c=s.c||{},p=s.paso,[a,b]=p==='casilla'?letrero():['',''];
   const app=p==='apuesta',l2=[I.actual(s),c.con];
-  return{num:s.num,des:Desempate.toca(s.num)?1:0,sc:s.cas.includes('contra')?0:1,gu:p==='mapa'&&s.guia||0,...(p==='mapa'&&s.tres?{tr:IslaElige.paraMovil(s.tres)}:{}),paso:p,camb:cambiable()?1:0,n:s.n,r:s.r,a:['mapa','orden','cima'].includes(p)?'':I.actual(s),t:s.tir?{id:s.tir.id,n:s.tir.n}:null,fs:clasifica().map(x=>({id:x.id,n:x.n,c:x.c,s:x.s,p:I.puesto(s,x.id),...(I.dentro(I.de(s,x.id))?{cv:1}:{})})),de:Object.fromEntries(lista().map(x=>[x.id,fichaDe(x)])),
+  return{num:s.num,nf:s.f.length,des:Desempate.toca(s.num)?1:0,sc:s.cas.includes('contra')?0:1,gu:p==='mapa'&&s.guia||0,...(p==='mapa'&&s.tres?{tr:IslaElige.paraMovil(s.tres)}:{}),paso:p,camb:cambiable()?1:0,n:s.n,r:s.r,a:['mapa','orden','cima'].includes(p)?'':I.actual(s),t:s.tir?{id:s.tir.id,n:s.tir.n}:null,fs:clasifica().map(x=>({id:x.id,n:x.n,c:x.c,s:x.s,p:I.puesto(s,x.id),...(I.dentro(I.de(s,x.id))?{cv:1}:{})})),de:Object.fromEntries(lista().map(x=>[x.id,fichaDe(x)])),
    dados:p==='orden'?s.orden.map(o=>[o.id,o.dados]):p==='turno'?s.otra?[6]:(s.orden[s.i]||{}).dados:p==='rueda'?s.sale:p==='dobles'?[s.dob]:0,ds:p==='rueda'?s.dados:p==='dobles'?[6]:0,tx:[a,b],...(p==='turno'&&I.de(s,I.actual(s))&&I.pide(s,I.de(s,I.actual(s)))?{pi:I.pide(s,I.de(s,I.actual(s)))}:{}),...(p==='control'&&s.ctl?{g:s.ctl.ok,pi:s.ctl.pide}:{}),rep:I.puedeRepetir(s)?1:0,
    ...(p==='reto'||p==='duelo'?{q:s.preg.q}:{}),...(p==='reto'?{op:s.preg.op}:{}),...(p==='duelo'?{duo:Object.fromEntries(Object.keys(s.duo).map(i=>[i,(s.duo[i]||{}).id||''])),ok:Object.keys(s.resp)}:{}),...(p==='duelofin'||p==='premio'?{g:c.gana}:{}),...(app?{duo:Object.fromEntries(Object.keys(s.apu).map(i=>[i,(s.apu[i]||{}).id||''])),par:l2.map(i=>[quien(i).n,quien(i).c]),ok:Object.keys(s.resp)}:{}),...Casillas.paraMovil(s,quien),...(p==='premio'?{pr:(s.pre||{}).id,rv:quien(I.rival(s)).n}:{}),...(p==='contrafin'?{g:c.ella?I.actual(s):'',cz:c.caza}:{}),...(p==='retofin'?{g:c.ok}:{}),...(p==='cambio'?{g:c.con}:{})}}
  const cifra={q:'',v:''};let mando1=null,vib=0;/* lo enviado se repite hasta que la tele pasa de paso */

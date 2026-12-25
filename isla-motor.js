@@ -12,7 +12,10 @@
    Una casilla a la que se llega por el efecto de otra no hace nada, y «tira otra vez» sale una sola vez por turno: no hay cadenas sin fin. */
 const IslaMotor=(()=>{
  const TAMANO={corta:40,normal:80,larga:120},POR=40/* casillas de cada isla: la última y la primera, muelles, van limpias */;
- const NORMAL=6,EXTRA=['456','23','1',0];/* el dado de más según el puesto, con sus caras: oro, plata, bronce y nada */
+ /* el dado de más según el puesto, con sus caras: oro, plata, bronce y nada. El último nunca lleva premio: con dos, solo el oro;
+    con tres, el oro y una plata hasta el 3; de cuatro en adelante, los tres */
+ const NORMAL=6,EXTRA=['123456','1234','12',0],PLATA3='123',METAL={'123456':'oro','1234':'plata','123':'plata','12':'bronce'};
+ const extra=(i,k)=>i>=k-1?0:k===3&&i===1?PLATA3:EXTRA[i]||0;
  const caras=d=>d===NORMAL?[1,2,3,4,5,6]:[...String(d)].map(Number),maximo=d=>Math.max(...caras(d)),minimo=d=>Math.min(...caras(d));
  /* lo que mueven las casillas y las sorpresas. La explicación del juego sale de aquí */
  const AVANZA=[2,3],ATRAS=[1,2],MUEVE={aguinaldo:3,ronda:2,brindis:3,resbalon:2};
@@ -38,7 +41,7 @@ const IslaMotor=(()=>{
   const paso=libres.length/l.length;l.forEach((t,k)=>{let i=Math.min(libres.length-1,Math.floor(k*paso+rnd()*paso));cas[libres[i]]=t});
   for(let i=4;i<n-1;i++)if(cas[i]!=='normal'&&cas[i]===cas[i-1])cas[i]='normal';
   /* las de la fábrica, que es la isla anterior a la montaña: ocupan sitio de las que solo empujan */
-  const fab=Math.round(n/POR)-2;if(fab>=0){const l=FABRICA.flatMap(([t,k])=>Array(k).fill(t)),h=libres.filter(i=>Math.floor(i/POR)===fab),paso=h.length/l.length;
+  const fab=Math.round(n/POR)-2;if(fab>=0&&!sin.includes('cinta')){const l=FABRICA.flatMap(([t,k])=>Array(k).fill(t)),h=libres.filter(i=>Math.floor(i/POR)===fab),paso=h.length/l.length;
    ['cinta','maquina','cinta','maquina'].forEach((t,k)=>{const v=h.filter((i,j)=>Math.floor(j/paso)===k),m=v.filter(i=>['normal','avanza','retrocede'].includes(cas[i])),q=m.length?m:v;cas[q[al(rnd,q.length)]]=t})}
   /* al menos una de cada */
   MEZCLA.forEach(([t])=>{if(cas.includes(t))return;const h=libres.filter(i=>cas[i]==='normal'&&cas[i-1]!==t&&cas[i+1]!==t);if(h.length)cas[h[al(rnd,h.length)]]=t});
@@ -57,7 +60,7 @@ const IslaMotor=(()=>{
  function ordena(st,res,rnd){
   const hay=!!res&&Object.keys(res).length>0,x=id=>hay&&res[id]!==undefined?res[id]:-Infinity;
   const nev=st.nev=st.nieve===st.r?1:0;/* nieva: un dado normal para todos, y lo guardado espera */
-  st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&!nev&&EXTRA[i]?[NORMAL,EXTRA[i]]:[NORMAL]}));
+  st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&!nev&&extra(i,st.f.length)?[NORMAL,extra(i,st.f.length)]:[NORMAL]}));
   /* los trueques: cada uno con el dado de premio del otro, tire cuando tire */
   if(hay&&!nev){(st.trq||[]).forEach(({a,b})=>{const x=st.orden.find(o=>o.id===a),y=st.orden.find(o=>o.id===b);if(x&&y){[x.dados,y.dados]=[y.dados,x.dados];x.tr=b;y.tr=a}});delete st.trq}
   /* el dado de oro de la cueva se guarda hasta que hace falta */
@@ -229,6 +232,6 @@ const IslaMotor=(()=>{
   st.hist=(st.hist||[]).filter(h=>h.orden[h.i].id!==id);st.hist.forEach(h=>{h.f=h.f.filter(x=>x.id!==id);if(h.r===st.r&&!(en&&actual(st)===id)){const k=h.orden.findIndex(o=>o.id===id);if(k>=0){h.orden.splice(k,1);if(k<h.i)h.i--}}});
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
   if(en&&suyo){st.c=null;return finTurno(st)}/* se ha ido el último a quien podía elegir */if(st.paso==='elige'&&!st.c.ops.length)return finTurno(st);/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
- return{JUNTOS,CEPO,MAQUINA,esFicha,puedeAnular,anula,TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,mover,mete,saca:saca1,clon};
+ return{JUNTOS,CEPO,MAQUINA,esFicha,puedeAnular,anula,TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,METAL,extra,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;

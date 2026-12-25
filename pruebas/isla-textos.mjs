@@ -26,13 +26,13 @@ const MIDE=`const PASO=80;window.mide=(raiz,T,entra=[])=>{const mal={},W=innerWi
 const L=['Wenceslao Gómz','Maximiliana MM','MMMMMMMMMMMMMM','Concepción Mar'];
 for(const t of TALLAS.length?TALLAS:['1920x1080','1536x864','1366x768','1280x720']){try{
  const[w,h]=t.split('x').map(Number);await talla(w,h);await abre();await pg.js(MIDE);const peores=[];
- await pg.js(`mesa(4,0);${JSON.stringify(L)}.forEach((n,i)=>G.j['j'+i].n=n);G.cfg.dur='larga';seguir();G.isla.guia=0;Isla.prisa(.0001);IslaFx.quita();G.isla.f.forEach((f,i)=>f.pos=[17,9,4,26][i]);G.isla.orden=G.isla.f.map(f=>({id:f.id,dados:[6,'456']}));G.isla.i=0;G.isla.num++;Isla.pinta();
+ await pg.js(`mesa(4,0);${JSON.stringify(L)}.forEach((n,i)=>G.j['j'+i].n=n);G.cfg.dur='larga';seguir();G.isla.guia=0;Isla.prisa(.0001);IslaFx.quita();G.isla.f.forEach((f,i)=>f.pos=[17,9,4,26][i]);G.isla.orden=G.isla.f.map(f=>({id:f.id,dados:[6,'123456']}));G.isla.i=0;G.isla.num++;Isla.pinta();
   window.X=i=>({...Isla.quien(G.isla.f[i].id),id:G.isla.f[i].id,cara:'<span class="isro" style="--c:'+Isla.quien(G.isla.f[i].id).c+'">'+caraSVG('@'+(i+1),'#a00')+'</span>'});
   window.EN=h=>{IslaFx.quita();const c=$('iscar');c.className='';c.k='';c.innerHTML=h;IslaFx.ajusta(c)};window.ST=(p,x)=>{IslaFx.quita();const s=G.isla;Object.assign(s,{c:null,ctl:null,preg:null,tres:null},x,{paso:p});s.num++;Isla.pinta()};0`);await pg.js('document.fonts.ready.then(()=>1)');await pausa(300);
  const ve=async(n,pon,raiz,T,entra)=>{await pg.js(`document.querySelectorAll('.timeup,#iris').forEach(e=>e.remove());(()=>{${pon}})();0`);await pausa(40);const l=await pg.js(`mide(${JSON.stringify(raiz)},${T},${JSON.stringify(entra||[])})`);if(l.length){peores.push(n);console.log('  '+t+' '+n+': '+l.join(' | '))}if(dir&&(l.length||w===1366))await foto('t-'+n+'-'+w)};
- await ve('turno',`ST('turno',{tir:{id:'j2',n:'MMMMMMMMMMMMMM'},i:2})||(IslaFx.turno({...X(2),gente:['@1','@2','@3'].map(f=>caraSVG(f,'#a00')),tira:'Maximiliana MM',dados:IslaFx.plano(6)+IslaFx.plano('456',undefined,'oro')}))`,'#isfx',3000,['.fxtu1']);
- await ve('rueda',`ST('rueda',{dados:[6,'456'],sale:[6,6],ds:[6]})`,'#iscar',2600);
- await ve('dobles',`ST('dobles',{dados:[6,'456'],sale:[6,6],dob:6})`,'#iscar',2600);
+ await ve('turno',`ST('turno',{tir:{id:'j2',n:'MMMMMMMMMMMMMM'},i:2})||(IslaFx.turno({...X(2),gente:['@1','@2','@3'].map(f=>caraSVG(f,'#a00')),tira:'Maximiliana MM',dados:IslaFx.plano(6)+IslaFx.plano('123456',undefined,'oro')}))`,'#isfx',3000,['.fxtu1']);
+ await ve('rueda',`ST('rueda',{dados:[6,'123456'],sale:[6,6],ds:[6]})`,'#iscar',2600);
+ await ve('dobles',`ST('dobles',{dados:[6,'123456'],sale:[6,6],dob:6})`,'#iscar',2600);
  for(const k of['muralla','bola','cima'])for(const[p,x]of[['turno','pide:9'],['rueda','pide:9,dados:IslaFx.cubo(6,6)+IslaFx.cubo(6,"456","oro",1)+\'<b class="tot fxt">12</b>\''],['dobles','pide:9,dados:Retos.dobles({sale:[6,6],dados:[6,"456"],dob:6,f:[]},()=>"")'],['control','ok:1,tot:18,pide:9'],['control','ok:0,tot:3,pide:9,cuesta:4']])await ve('control-'+k+'-'+p+(x[3]==='1'&&p==='control'?'-si':''),`EN(Retos.control('${p}','${k}',{yo:X(0),con:[X(1),X(2),X(3)],...{${x}}}))`,'#iscar',3500);
  await ve('pozo',`EN(Retos.pozo(X(2)))`,'#iscar',2600);await ve('echa',`EN(Retos.echa())`,'#iscar',800);
  for(const i of[1,2,3])await ve('rifa-'+i,`EN(Retos.rifa(X(2===${i}?0:2),[0,1,2,3].filter(k=>k!==(2===${i}?0:2)).map(X),X(${i}).id));Retos.gira([X(${i})],X(${i}).id,9999)`,'#iscar',1000);

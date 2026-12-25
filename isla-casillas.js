@@ -97,5 +97,5 @@ const Casillas=(()=>{
   cepo:x=>`<svg class="clce" viewBox="-14 -10 28 20" aria-hidden="true"><g stroke="#1b120c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">${cepo}</g></svg><div class="tfi">${x.caras[0]}</div>`,
   cinta:x=>`<div class="clba"></div><div class="tfi">${x.caras[0]}</div>`,
   maquina:()=>`<div class="clcs">${veces(3,i=>caja(i))}</div>`};
- return{TIT,LEY,COL,ICO,mia,hayFabrica,FAB:['cinta','maquina'],letrero,siempre,elige,elegido,nieve,suena,paraMovil,movil,espera,tuto}
+ return{hay:{fab:false}/* lo pone isla.js */,TIT,LEY,COL,ICO,mia,hayFabrica,FAB:['cinta','maquina'],letrero,siempre,elige,elegido,nieve,suena,paraMovil,movil,espera,tuto}
 })();

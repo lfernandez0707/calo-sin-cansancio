@@ -17,7 +17,7 @@ const Tuto=(()=>{
   fabrica:[3,7,()=>'Y en la <b>fábrica</b>, dos más.','rojo'],
   barco:[1,6.5,()=>'De isla en isla se va <b>en barco</b>.','mar'],
   final:[7,7,()=>'Gana quien llega <b>antes</b>. <b>¡A jugar!</b>','noche']};
- const lista=x=>Object.keys(ESC).filter(k=>!['barco','fabrica'].includes(k)||x.islas.length>1);
+ const lista=x=>Object.keys(ESC).filter(k=>!['barco','fabrica'].includes(k)||x.islas.length>1&&(k==='barco'||Casillas.hay.fab));
  const ms=(i,x)=>1000*(ESC[lista(x)[i-1]]||[0,7])[1];
  const caras=(x,n)=>Array.from({length:n},(_,i)=>x.caras[i%x.caras.length]);
 
