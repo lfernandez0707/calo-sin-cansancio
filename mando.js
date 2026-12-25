@@ -13,7 +13,7 @@
      recalcula:'cerrar', 'votar' o 'juicio'   al anular o dar por válida una respuesta ya cobrada, los puntos salen enteros de volver a llamar a
        cerrar() (en esa fase) o a puntuarJuicio(). O una función (R,validas,anuladas) que devuelve los puntos sin doblar, o null si ha llamado a repartir()
      valida:1                 esa función ya sabe qué hacer con las que se dan por válidas; si no, cobran como la mejor
-     rehace:1                 anular en la votación quita también lo que hizo antes, y hay que repartir otra vez
+     rehace:1                 a quien se anula se le quita también lo que gana por su papel o por lo que hizo antes: se rehace la cuenta
      propia:1                 las respuestas que se corrigen son las que queden en G.resp al revelar, no las de la última vez que se contestó
      dice:id=>texto           lo que se enseña de cada uno al corregir, si no son turrones
      contestan:()=>[ids]      quién tiene que contestar, si no es todo el mundo; [] si en este juego no se contesta */

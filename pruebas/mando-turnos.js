@@ -13,7 +13,7 @@
    else if(g==='bicho'&&G.fase==='votar')responder(p,d.orden[(d.orden.indexOf(p.id)+1)%d.orden.length]);else if(g==='maletin'&&p.id!==d.mira&&p.id!==d.decide)responder(p,i%2?'mira':'decide');else if(g==='maletin')G.resp[d.decide]={o:i%2?'mio':'cambio',ya:0};
    else if(g==='rosco'&&G.fase==='jugar')responder(p,''+i%2);else if(g==='subasta')responder(p,G.fase==='votar'?i%2?'si':'no':i===1?{p:d.rt.mn}:'paso');
    else if(g==='busca')Busca.recibe&&responder(p,1);else if(RES[g])responder(p,RES[g](i))}catch(e){}})};
- /* PARTE: 1 o 2, la mitad de los juegos; 0, todos */const LJ=JUEGOS.filter((_,i)=>!window.PARTE||i%2===PARTE-1),t00=Date.now();
+ /* PARTE: 1 o 2, la mitad de los juegos; 0, todos; 3, seis veces los que reparten papeles a suertes (solo mandos-fases) */const LJ=window.PARTE===3?[...Array(6)].flatMap(()=>JUEGOS.filter(j=>['maletin','bicho','trola','rosco','subasta','busca','dibujo','cuela','encuesta'].includes(j.id))):JUEGOS.filter((_,i)=>!window.PARTE||i%2===PARTE-1),t00=Date.now();
  const mal=[],no=(j,t)=>{if(mal.length<25)mal.push(j+': '+t)},base=(p,i)=>7+i*3;let nT=0,nR=0,con=new Set();
  const firma=()=>JSON.stringify(Mando.turnos().map(x=>[x.k,x.va]));
  /* ---- turnos: en cada momento de la ronda se da el turno a cada una de las opciones ---- */
@@ -70,8 +70,8 @@
  if(window.FASES){
   for(const j of LJ)for(const q of[0,2])try{await fases1(j,q)}catch(e){no(j.id,'fases: '+(e.stack||e).toString().slice(0,250))}
   di(!mal.length&&nF>10,`anular a media ronda: ${nF} casos en ${con.size} juegos (${[...con].join(' ')})${mal.length?'\n     '+mal.join('\n     '):''}`);mal.length=0;
-  for(const j of LJ)try{await prueba1(j)}catch(e){no(j.id,'prueba: '+(e.stack||e).toString().slice(0,250))}
-  di(!mal.length&&nP>10,`el mando dentro de «Probar»: ${nP} juegos, y todo vuelve como estaba${mal.length?'\n     '+mal.join('\n     '):''}`);mal.length=0;
+  for(const j of new Set(LJ))try{await prueba1(j)}catch(e){no(j.id,'prueba: '+(e.stack||e).toString().slice(0,250))}
+  di(!mal.length&&nP>(window.PARTE===3?6:10),`el mando dentro de «Probar»: ${nP} juegos, y todo vuelve como estaba${mal.length?'\n     '+mal.join('\n     '):''}`);mal.length=0;
   /* caducidad */
   const cobra=()=>{responde();clearTimeout(cierre);cierre=0;cerrar();clearTimeout(tPaso);revelar();clearTimeout(tPaso)},marc=()=>JSON.stringify(lista().map(p=>p.s)),ult=()=>(Mando.pila().at(-1)||{t:''}).t;
   cartel('cerca');ronda();M('otra');if(G.pausa)Mando.sigue();const u1=ult();cobra();seguir();const s1=marc();di(u1&&!Mando.pila().length&&G.ronda===2,'una copia caduca al cobrar la ronda: deshacer no se lleva los turrones');Mando.abre();Mando.haz.deshace();di(marc()===s1&&G.ronda===2,'y pulsar «Deshacer» no hace nada');Mando.sigue();
