@@ -135,7 +135,7 @@ const Juntos=(()=>{
   if(!redM.vivo()||orden.n&&Date.now()-orden.t<1500)return;orden.n++;orden.t=Date.now();redM.decir(orden.o)}
  setInterval(()=>{if(M&&orden)manda()},500);
  /* llega el estado y este móvil no representa a nadie */
- function otro(){M.nuevo=false;M.sin=0;M.paso='';M.acompana=1;pend=env=null;edita=false;if(!puedeM())M.jt=null;const g=miGrupo();if(g&&g.g)M.n=yoSoy(g).n;pintarM();marca()}
+ function otro(){M.nuevo=false;M.sin=0;M.paso='';M.acompana=1;pend=env=null;edita=false;if(!puedeM())M.jt=null;if(M.jt&&M.jt.sola){M.jt=null;M.eligio=1}/* ya tiene equipo: no hace falta preguntarle */const g=miGrupo();if(g&&g.g)M.n=yoSoy(g).n;pintarM();marca()}
  function moteM(p){pideMote({t:'Nombre del equipo',de:y(p.g.map(m=>m.n)),ahora:p.mo||'',max:MOTEQ,quitar:'Usar nuestros nombres',vale:n=>!cogido(n,E.js,nomEq(),p.id),
   pon:n=>{pide({t:'mote',n},()=>{const g=miGrupo();return !g||(n?g.n===n:!g.mo)});pintarM()}})}
  /* la tele manda solo los equipos con gente; los demás, por su nombre de siempre */
