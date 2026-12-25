@@ -3,7 +3,7 @@
 body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px);max-width:none;box-sizing:border-box}body[data-fase=isla] :is(#actor,#fichas){display:none}
 .ismar{position:relative;min-width:0;border:5px solid var(--ink);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#5fb7b5,#2b8791 75%)}
 .iscen,.iscam,.isfon,.ismapa{position:absolute;inset:0;width:100%;height:100%}.isfon{object-fit:cover}.iscam{transform-origin:0 0;transition:transform .55s ease-in-out}.iscen.cruza{animation:iscruza .8s ease-out}@keyframes iscruza{from{opacity:0;transform:scale(1.06)}}
-.isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.sua{fill:#7a5a2a}.isnp{font-size:16px;fill:var(--cr);paint-order:stroke;stroke:#1b120c!important;stroke-width:3px!important}
+.isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.sua{fill:#3a2412}.isnp{font-size:16px;fill:var(--cr);paint-order:stroke;stroke:#1b120c!important;stroke-width:3px!important}
 .ispe *{stroke:#1b120c;stroke-width:7.5px}.isf.fuera{display:none}
 #ispro{fill:#fff3a8;stroke:#f0b428;stroke-width:5;animation:ispro 1s ease-in-out infinite alternate}@keyframes ispro{from{opacity:.35}to{opacity:.95}}
 .isbri{animation:isbri 5s ease-in-out infinite;opacity:0}@keyframes isbri{0%,55%,100%{opacity:0;transform:translateX(-8px)}75%{opacity:.75;transform:translateX(8px)}}
@@ -58,6 +58,6 @@ body.entele.conisq.conisq.conisq :is(.ghead,.fecha){padding-right:122px}body.ent
 .isla:has(#iscar.turno) .istu{animation:istoca .7s ease-in-out infinite alternate}@keyframes istoca{from{box-shadow:0 7px 0 var(--ink),0 0 0 3px var(--yel)}to{box-shadow:0 7px 0 var(--ink),0 0 0 7px var(--yel)}}
 /* sin nadie jugando, el marcador se lee desde el sofá */
 #islad:not(:has(.istu)) .ispu{gap:.5em}#islad:not(:has(.istu)) .ispu li{font-size:1.45em;padding-block:.22em}
-#iscar.premio p b{font-size:1em}/* .premio es también una clase de sala.css */.istu .isro.gr{width:4.9em;height:4.9em}.istu .isds .isd{width:3.5em;height:3.5em}.istu.largo h3{font-size:1.25em}.istu.largo .isro.gr{width:4.4em;height:4.4em}.istu.largo .isds .isd{width:3.3em;height:3.3em}
+#iscar.premio p b{font-size:1em}/* .premio es también una clase de sala.css */.istu .isro.gr{width:4.9em;height:4.9em}.istu .isds .isd{width:3.5em;height:3.5em}.istu.largo h3{font-size:1.25em}.istu.largo .isro.gr{width:3.6em;height:3.6em}.istu.largo .isds .isd{width:3.3em;height:3.3em}
 #isayu .ayb{display:flex;flex-wrap:wrap;justify-content:center;gap:.8em;margin-top:.8em}#isayu .ayb .btn{margin:0}
 .isgum .espera{min-height:0;margin:0;padding:8px 0 0}.isgum .mvpose{height:min(28vh,200px);width:auto;margin:0 auto}.isgum .btn{width:100%;margin-top:6px}

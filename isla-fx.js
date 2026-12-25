@@ -112,11 +112,11 @@ const IslaFx=(()=>{
  /* l: todos los que podían salir; j: el que ha salido, ya sorteado. Las tarjetas pasan deprisa, se van frenando, dudan entre dos y la elegida cae al centro.
     Con dos posibles, la luz salta de una a otra; con uno solo no hay ruleta. Se puede llamar otra vez en el mismo turno: lo anterior se corta entero */
  function sorteo(l,j,titulo,corto){
-  l=[...new Map([...l,j].map(x=>[x.id,x])).values()];const cab=`<h2>${esc(titulo)}</h2>`,fin=`<i class="fxfl"></i><strong>${esc(j.name)}</strong>`,golpe=T=>{encoge('strong');luego(T*.79,()=>hit(0,.35,.12,500));luego(T*.82,()=>{hit(0,.7,.2,900);fanfare()})};
+  l=[...new Map([...l,j].map(x=>[x.id,x])).values()];const cab=`<h2>${esc(titulo)}</h2>`,fin=`<i class="fxfl"></i><strong>${esc(j.name)}</strong>`,golpe=T=>{encoge('h2');encoge('strong');luego(T*.79,()=>hit(0,.35,.12,500));luego(T*.82,()=>{hit(0,.7,.2,900);fanfare()})};
   if(l.length<3){
    const T=l.length>1?3900:2300;if(Math.random()<.5)l.reverse();const e=l.findIndex(x=>x.id===j.id);
-   if(!escena('fxsor fxpoc'+(l.length>1?'':' solo'),`${cab}<div class="fxven">${l.map((x,i)=>carta(x).replace('fxc','fxc '+(i===e?'ele':'otra'))).join('')}</div>${fin}`,T))return false;
-   if(l.length>1){const c=[...document.querySelectorAll('#isfx .fxc')],N=9;for(let i=0;i<N;i++)luego(250+(T*.74-250)*(i/(N-1))**1.7,()=>{c.forEach((x,k)=>x.classList.toggle('luz',(N-1-i)%2?k!==e:k===e));hit(0,.2+i*.02,.05,1500-i*70)})}
+   if(!escena('fxsor fxpoc'+(l.length>1?'':' solo'),`${cab}<div class="fxven">${l.map((x,i)=>carta(x).replace('fxc','fxc '+(i===e?'ele':'fxotr'))).join('')}</div>${fin}`,T))return false;
+   if(l.length>1){const c=[...document.querySelectorAll('#isfx .fxc')],N=9;for(let i=0;i<N;i++)luego(250+(T*.74-250)*(i/(N-1))**1.7,()=>{c.forEach((x,k)=>x.classList.toggle('fxluz',(N-1-i)%2?k!==e:k===e));hit(0,.2+i*.02,.05,1500-i*70)})}
    golpe(T);return true}
   /* tarda siempre lo mismo; pasan por lo menos todos */
   const N=Math.max(corto?18:28,l.length+4),T=corto?4300:6900,fila=tira(l,j,N);

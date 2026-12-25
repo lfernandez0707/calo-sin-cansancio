@@ -39,7 +39,7 @@ try{
   nota(!r.mal.length,'4000 tiras: pasan todos, barajados y sin repetir seguido. Veces que pasa cada uno: '+JSON.stringify(r.v)+' '+r.mal.join(' | '));
   /* uno y dos posibles, y girar otra vez a mitad: solo queda la segunda y solo suena una fanfarria */
   const q=await pg.js(`(async()=>{const mal=[],e=n=>new Promise(r=>setTimeout(r,n)),l=JUEGOS.slice(0,15),de=()=>[...document.querySelectorAll('#isfx .fxc')].length;let f=0;const F=fanfare;fanfare=()=>{f++};
-   IslaFx.velocidad(5);IslaFx.sorteo(l.slice(0,1),l[0],'x');if(de()!==1||document.querySelector('.fxrod'))mal.push('con uno finge ruleta');IslaFx.sorteo(l.slice(0,2),l[1],'x');if(de()!==2||document.querySelector('.fxrod'))mal.push('con dos finge ruleta');await e(700);const luz=[...document.querySelectorAll('.fxc.luz')];if(luz.length!==1||!luz[0].classList.contains('ele'))mal.push('la luz no acaba en la que sale');
+   IslaFx.velocidad(5);IslaFx.sorteo(l.slice(0,1),l[0],'x');if(de()!==1||document.querySelector('.fxrod'))mal.push('con uno finge ruleta');IslaFx.sorteo(l.slice(0,2),l[1],'x');if(de()!==2||document.querySelector('.fxrod'))mal.push('con dos finge ruleta');await e(700);const luz=[...document.querySelectorAll('.fxc.fxluz')];if(luz.length!==1||!luz[0].classList.contains('ele'))mal.push('la luz no acaba en la que sale');
    f=0;IslaFx.sorteo(l,l[2],'x');await e(700);IslaFx.sorteo(l,l[5],'x');if(document.querySelectorAll('#isfx').length!==1)mal.push('dos escenas');if(document.querySelector('#isfx strong').textContent!==l[5].name)mal.push('queda la vieja');await e(1250);if(f!==1)mal.push('fanfarrias: '+f);await e(400);if(IslaFx.hay())mal.push('no se quita');
    f=0;IslaFx.sorteo(l,l[2],'x');await e(200);document.querySelector('#isfx').click();await e(1400);if(f)mal.push('tras saltarla suena');IslaFx.velocidad(1);fanfare=F;return mal})()`);
   nota(!q.length,'con uno o dos no hay tira, y girar otra vez corta lo anterior '+q.join(' | '))}
@@ -69,7 +69,14 @@ try{
   await P(`s.paso='duelo';${Q}s.c={t:'duelo',con:s.f[3].id};s.duo={[s.f[0].id]:{id:'j0',n:'Ana',f:'@1',c:'#c8281c'},[s.f[3].id]:{id:'j3',n:'Wenceslao Gómz',f:'@4',c:'#1d4a8a'}};s.resp={}`);await saca('12-duelo');
   await P(`s.paso='premio';s.c={t:'duelo',con:s.f[3].id,gana:s.f[0].id,ap:{[s.f[1].id]:s.f[0].id}};s.pre={id:'j0',n:'Ana'};s.preg=null`);await saca('13-premio');
   await P(`s.n=40;s.cas=s.cas.slice(0,40).concat('cima');s.f.forEach((f,i)=>f.pos=[5,5,5,5][i]);s.paso='turno'`);await saca('14-juntas');
-  await isla1(4,0,`Isla.prisa(.001);${D}s.paso='casilla';s.c={t:'duelo',con:s.f[2].id};IslaFx.duelo(...[0,2].map(i=>({...Isla.quien(s.f[i].id),cara:document.querySelectorAll('.ispu .isro')[i].outerHTML})),[]);0`);await saca('15-duelo-caras',0,1500)}
+  await isla1(4,0,`Isla.prisa(.001);${D}s.paso='casilla';s.c={t:'duelo',con:s.f[2].id};IslaFx.duelo(...[0,2].map(i=>({...Isla.quien(s.f[i].id),cara:document.querySelectorAll('.ispu .isro')[i].outerHTML})),[]);0`);await saca('15-duelo-caras',0,1500);
+  /* nombres largos: el panel fijo con todos los botones, y un duelo de verdad con su ruleta */
+  const L=['Wenceslao Gómz','Maximiliana MM','Concepción Mar','MMMMMMMMMMMMMM'];
+  for(const eq of[0,1]){const pon=ex=>isla1(4,eq,`Isla.prisa(.001);${JSON.stringify(eq?['Los de la mesa del fondo',...L.slice(1)]:L)}.forEach((n,i)=>G.j['j'+i].n=n);${D}s.tir={id:'j0',n:'Wenceslao Gómz',f:'@1',c:'#c8281c'};${ex};s.num++;Isla.pinta()`,'[4]');
+   await pon(`s.paso='turno'`);await saca('16-largo-turno-'+(eq?'movil':'sueltos'));await pon(`s.paso='reto';${Q}s.c={t:'reto'}`);await saca('17-largo-reto-'+(eq?'movil':'sueltos'))}
+  await isla1(4,0,`Isla.prisa(.001);${JSON.stringify(L)}.forEach((n,i)=>G.j['j'+i].n=n);${D}s.paso='cae';s.cas[17]='duelo';Isla.avanza()`);await saca('18-duelo-pasan',0,500);await saca('19-duelo-sale',0,1700);
+  await pg.js(`IslaFx.quita();while(G.fase==='isla')Isla.avanza();0`);const cu=await pg.js(`document.querySelectorAll('#isfx .fxrod .fxc').length`);nota(cu>18,t+' la ruleta del duelo, con '+cu+' tarjetas');await saca('20-ruleta-duelo',0,900);await saca('21-ruleta-duelo-cae',0,3900);
+  for(const k of[1,2]){await pg.js(`IslaFx.quita();IslaFx.sorteo(JUEGOS.slice(0,${k}),JUEGOS[0],'El minijuego de la ronda');0`);if(k===2)await saca('22-dos',1500);await pausa(k===1?1500:1750);await saca(k===1?'23-uno-cae':'24-dos-cae',0,k===1?2050:3500)}}
 }catch(e){nota(false,'se para: '+(e.stack||e))}
 nota(!pg.consola.length,'sin errores en la consola '+[...new Set(pg.consola)].slice(0,4).join(' | '));
 await br.cerrar();s.cerrar();console.log(mal?mal+' fallos':'Todo bien');process.exit(mal?1:0);
