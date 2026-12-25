@@ -28,8 +28,9 @@ try{
  if(va(1))for(const[w,h]of TAM){await tam(pg,w,h);await mira(pg,'panel Juegos '+w,'#pand .jgs>*',41);await foto(pg,'panel-'+w);await pg.js(`document.querySelector('.jgs.aparte').scrollIntoView()`);await pausa(150);await foto(pg,'panel-'+w+'-fin')}
  if(va(2)){await pg.js(`$('pand').close()`);const ids=await pg.js(`JUEGOS.map(j=>j.id)`);
  for(const[i,id]of ids.entries()){const[w,h]=TAM[i%3];await tam(pg,w,h);await pg.js(`G.juego='${id}';G.hechos=['${id}'];G.ronda=1;G.k=azar(4);G.resp={};G.d={};G.n=6;G.fase='cartel';pintar();emitir();clearTimeout(tPaso);0`);await mira(pg,`cartel ${id} ${w}`,'.cartel .ill',1);if(i%7<3)await foto(pg,`cartel-${id}-${w}`)}
- /* el sorteo de la isla, a mitad y al acabar */
- await tam(pg,1280,720);await pg.js(`G.cfg.isla=1;IslaFx.sorteo(JUEGOS,JUEGOS.find(j=>j.id==='rosco'),'Sale…');0`);await pausa(500);await foto(pg,'isla-sorteo-1');const n=await pg.js(`document.querySelectorAll('.fxc').length`);if(n){await mira(pg,'sorteo de la isla','.fxc>div',10);for(let i=2;i<6;i++){await foto(pg,'isla-sorteo-'+i);await pausa(1100)}}else nota(false,'el sorteo de la isla no sale');
+ /* el sorteo de la isla: se para la animación en tres momentos y se mira cada uno */
+ await tam(pg,1280,720);await pausa(1500);await pg.js(`G.cfg.isla=1;IslaFx.sorteo(JUEGOS,JUEGOS.find(j=>j.id==='rosco'),'Sale…');window.para=x=>document.getAnimations().forEach(a=>{if(a.effect.target&&a.effect.target.closest('#isfx')){a.pause();a.currentTime=x}});para(700)`);const n=await pg.js(`document.querySelectorAll('.fxc').length`);
+ if(n){await mira(pg,'sorteo de la isla','.fxc>div',10);for(const x of[700,3500,6400]){await pg.js(`IslaFx.hay()||IslaFx.sorteo(JUEGOS,JUEGOS.find(j=>j.id==='rosco'),'Sale…');para(${x})`);await pausa(150);await foto(pg,'isla-sorteo-'+x)}}else nota(false,'el sorteo de la isla no sale');
  /* el móvil */
  await mv.ve(s.url+'#ABCD');await mv.hasta(`typeof M!=='undefined'&&M&&!!redM`);await mv.js(`clearInterval(window.hola);0`);
  for(const[w,h]of[[390,844],[360,640]])for(const id of['bomba','linea','c_mimica','bicho']){await tam(mv,w,h,true);await pg.js(`G.cfg.isla=0;G.juego='${id}';G.k=azar(4);G.fase='cartel';pintar();emitir();0`);await pausa(200);const e=await pg.js('JSON.stringify(ULT)');
