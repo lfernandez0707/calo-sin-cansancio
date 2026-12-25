@@ -575,7 +575,7 @@ const CASOS={
  roscopul:{t:'El rosco con pulsador: las 27 letras, recargando la tele y un móvil',n:4,tope:520,op:{antes:"G.cfg.juegos=['rosco'];G.cfg.ritmo='rapido';emitir()",juegos:['rosco'],irregular:true},async eventos(s){
   await hasta(()=>s.G.fase==='jugar'&&s.G.d.n>=2,60000,'tercera letra');const n=s.G.d.n,h=JSON.stringify(s.G.d.hist.slice(0,2));await s.recargaTele();comprueba(s.G.d.n>=n&&JSON.stringify(s.G.d.hist.slice(0,2))===h,'la tele se recarga y conserva las letras');
   const r=s.robots[1];r.marco.contentWindow.__vieja=1;r.marco.contentWindow.location.reload();comprueba(await hasta(()=>!r.marco.contentWindow.__vieja&&r.q('.pub'),15000),'el móvil recargado vuelve al rosco');
-  for(let i=0;i<44&&s.G.fase!=='reveal';i++){await pausa(10000);if(i%4===3)apunta(s.id+': letra '+(s.G.d.n+1)+' '+s.G.d.paso)}comprueba(s.G.d.hist.length===27,'han salido las 27 letras')}},
+  await hasta(()=>s.G.fase==='reveal',400000,'fase reveal');comprueba(s.G.d.hist.length===27,'han salido las 27 letras')}},
  precio:{t:'El precio justo: el precio no sale antes de tiempo, comas y céntimos, recargas, pasarse todos y alguien que se va',n:4,op:{antes:"G.cfg.juegos=['precio'];emitir()",juegos:['precio'],irregular:true},async eventos(s){
   const T=c=>lee(s.tele,c),id=r=>r.M.id;
   /* los puntos, sueltos */
