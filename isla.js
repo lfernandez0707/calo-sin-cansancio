@@ -37,11 +37,12 @@ const Isla=(()=>{
      ''         no sale en la isla
     Los de cara a cara que no estén aquí entran solos en los duelos si son de dos bandos (res: equipos o repartir). */
  const TABLA={
-  cerca:'todos',time:'todos',reto:'todos',dibujo:'todos',quien:'todos',crono:'todos',porc:'todos',precio:'todos',linea:'todos',pesa:'todos',todo:'todos',bomba:'todos',letras:'todos',cuela:'todos',
+  cerca:'todos',time:'todos',reto:'todos',crono:'todos',porc:'todos',precio:'todos',linea:'todos',pesa:'todos',todo:'todos',bomba:'todos',letras:'todos',
   busca:'equipos',/* sin equipos, alguien hace de juez y no compite */
-  rosco:'duelo',maletin:'duelo',c_maletines:'duelo',c_robar:'duelo',c_sinreir:'duelo',c_suena:'duelo',c_torre:'duelo',c_mimica:'duelo',c_anuncio:'duelo',c_doblaje:'duelo',c_palabra:'duelo',
-  c_espejo:'duelo',c_cancion:'duelo',c_objeto:'duelo',c_labios:'duelo',c_quiensoy:'duelo',c_cinco:'duelo',c_telepatia:'duelo',
-  trola:'contra',
+  rosco:'duelo',maletin:'duelo',c_maletines:'duelo',c_robar:'duelo',c_sinreir:'duelo',c_suena:'duelo',c_torre:'duelo',c_mimica:'duelo',
+  c_quiensoy:'duelo',c_cinco:'duelo',c_telepatia:'duelo',
+  /* fuera de la isla, por ser cuestión de gustos o de convencer: aquí solo hay juegos en los que se acierta o se falla. Sin «trola» no hay casilla de uno contra todos */
+  quien:'',dibujo:'',cuela:'',trola:'',c_anuncio:'',c_doblaje:'',c_palabra:'',c_espejo:'',c_cancion:'',c_objeto:'',c_labios:'',
   bicho:'',/* caer en la casilla delataría quién es el impostor */ encuesta:'',/* en una sola ronda juega un bando y los demás solo roban */ subasta:'',/* no son dos bandos ni da puesto */ c_mentiroso:''/* es de tres contra el público */};
  const carta1=j=>Cara.es(j.id)&&JuegosCara.find(x=>'c_'+x.id===j.id);
  const tipo=j=>j.isla!==undefined?j.isla:TABLA[j.id]!==undefined?TABLA[j.id]:carta1(j)&&['equipos','repartir'].includes(carta1(j).res)?'duelo':'';
