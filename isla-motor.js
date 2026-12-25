@@ -166,7 +166,7 @@ const IslaMotor=(()=>{
  const previos=st=>(st.hist||[]).filter(h=>(h.r!==st.r||h.i!==st.i)&&h.orden[h.i]&&de(st,h.orden[h.i].id));
  const puedeAntes=st=>!['cima','juego'].includes(st.paso)&&previos(st).length>0;
  function turnoAntes(st){
-  if(!puedeAntes(st))return st;const h=previos(st).at(-1),v=clon(h);st.hist=st.hist.slice(0,st.hist.indexOf(h));
+  if(!puedeAntes(st))return false;const h=previos(st).at(-1),v=clon(h);st.hist=st.hist.slice(0,st.hist.indexOf(h));
   st.f=[...v.f.filter(x=>de(st,x.id)),...st.f.filter(x=>!v.f.some(y=>y.id===x.id))];Object.assign(st,{r:v.r,i:v.i,orden:v.orden,sin:v.sin,otra:0,c:null,ctl:null,anda:[],ef:0,echa:0,sube:0});delete st.antes;delete st.gana;return pon(st,'turno')}
  /* dar por superado (ok) o fallado un reto: la pregunta del atajo, o el control de quien tira, haya tirado ya o no. Después sigue solo, como si hubiera salido así */
  const suCtl=st=>{const f=de(st,actual(st));return f&&!dentro(f)&&['turno','rueda','dobles','control'].includes(st.paso)?st.ctl||enControl(st,f)||null:null};

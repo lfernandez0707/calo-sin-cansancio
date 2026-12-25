@@ -56,5 +56,7 @@ const Retos=(()=>{
  const echa=()=>`<div class="rtec">${grunon()}<b>¡Fuera de mi cueva!</b></div>`;
  /* ---- las cuatro respuestas del atajo, en la tele. fin: ya se enseña cuál era; r: la que han dicho ---- */
  const opciones=(q,fin,r)=>`<div class="rtop">${q.op.map((o,i)=>`<div class="${fin?i===q.a?'bien':i===r?'mal':'otra':''}"><i>${'ABCD'[i]}</i><b>${esc(o)}</b></div>`).join('')}</div>`;
- return{opciones,enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
+ /* las imágenes de esta partida, al empezar y sin prisa: la escena no puede salir en blanco */
+ const prepara=ctrl=>[...(ctrl||[]).flatMap(k=>['f-'+k.t,k.t==='cima'?'verja':k.t]),'cueva','grunon'].forEach(n=>{new Image().src=`img/corto/isla-${n}.webp`});
+ return{prepara,opciones,enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
 })();
