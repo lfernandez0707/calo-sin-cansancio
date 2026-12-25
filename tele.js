@@ -15,7 +15,7 @@ const DURACION={corta:{t:'Corta',j:3,r:2},normal:{t:'Normal',j:9,r:3},larga:{t:'
 const RITMO={rapido:{t:'Deprisa',x:.7},normal:{t:'Normal',x:1},calma:{t:'Con calma',x:1.5}};
 /* n es el mote del equipo si lo tiene (G.meq); se cambia con Juntos.moteEq. Es texto de la gente: siempre con esc() */
 const EQUIPOS=[['Portada','#a8261c'],['Sucesos','#28506e'],['Deportes','#50612f'],['Cultura','#8f4a12']].map(([b,c],i)=>({get n(){return G&&G.meq&&G.meq[i]||b},c}));
-/* lo que se ha tocado en la portada: {eq:2} por equipos, {juego:id} un juego suelto. Vale para la sala nueva, también tras «Empezar otra» */
+/* lo que se ha tocado en la portada: {eq:2,isla:1} la isla, por equipos; {juego:id} un juego suelto. Vale para la sala nueva, también tras «Empezar otra» */
 let MODO={},VUELVE=false;
 /* volver a la portada sin perder a nadie: la sala queda guardada y la siguiente elección la abre con el mismo código */
 function aModos(){
@@ -24,7 +24,7 @@ function aModos(){
  if(G.fase==='sala')return va();
  const d=document.createElement('dialog');d.innerHTML='<h2>¿Salir al menú?</h2><p>Se acaba esta partida y los turrones no se guardan. Nadie tiene que volver a entrar.</p><div class="row"><button class="btn ghost" data-o="no" autofocus>Seguir jugando</button><button class="btn red" data-o="si">Salir al menú</button></div>';
  document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>{const b=e.target.closest('[data-o]');if(b){d.close();if(b.dataset.o==='si')va()}};d.showModal()}
-const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,pe:MODO.eq?1:0,isla:0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
+const cfgNormal=()=>({dur:'normal',ritmo:'normal',eq:0,pe:MODO.eq?1:0,isla:MODO.isla?1:0,juegos:MODO.juego?[MODO.juego]:Juegos.recordados(),...(MODO.juego?{solo:true}:{})});
 const CLAVE='calo-sala';
 let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
