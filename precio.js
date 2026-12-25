@@ -108,8 +108,7 @@ p|🚇|Un billete sencillo de metro|Un solo viaje|3|Madrid, 1970
 p|☕|Un café en el bar|Justo antes del euro|140|Madrid, 2001
 p|📰|El periódico|Justo antes del euro|150|España, 2001
 p|🎬|Una entrada de cine|Justo antes del euro|825|España, 2001
-p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001
-p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):'',t:TIENDA[c]||''}});
+p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):'',t:TIENDA[c]||''}});
  const VISTOS='calo-precios',CESTAS={c:['La cesta de la compra',4],j:['La carta a los Reyes',3],h:['Cosas de casa',3],e:['La vuelta al cole',3]};
  const al=l=>l[Math.floor(Math.random()*l.length)],mezcla=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
  const miles=t=>t.replace(/\B(?=(\d{3})+$)/g,'.'),cifra=(v,u)=>u==='€'?(([e,c])=>miles(e)+','+c)(Number(v).toFixed(2).split('.')):miles(String(Math.round(v)));

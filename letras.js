@@ -9,26 +9,14 @@
 const Letras=(()=>{
  /* ---- frases ---- sin signos, palabras de 12 letras como mucho y que quepan en 4 filas de 14. Las comprueba pruebas/letras.cjs */
  const FRASES={
- 'Refrán':`Más vale tarde que nunca
-A caballo regalado no le mires el diente
-Más vale pájaro en mano que ciento volando
-Quien mucho abarca poco aprieta
-No por mucho madrugar amanece más temprano
-A quien madruga Dios le ayuda
-Perro ladrador poco mordedor
-En boca cerrada no entran moscas
+ 'Refrán':`Quien mucho abarca poco aprieta
 Dime con quién andas y te diré quién eres
-Ojos que no ven corazón que no siente
-Al mal tiempo buena cara
 Cría cuervos y te sacarán los ojos
-De tal palo tal astilla
 En casa del herrero cuchillo de palo
 Quien tiene un amigo tiene un tesoro
 Agua que no has de beber déjala correr
 A falta de pan buenas son tortas
 El que la sigue la consigue
-Cuando el río suena agua lleva
-Donde caben dos caben tres
 Quien ríe el último ríe mejor
 A palabras necias oídos sordos
 No es oro todo lo que reluce
@@ -36,36 +24,59 @@ Más sabe el diablo por viejo que por diablo
 Hasta el cuarenta de mayo no te quites el sayo
 En abril aguas mil
 Zapatero a tus zapatos
-Barriga llena corazón contento`,
- 'Dicho':`Estar en las nubes
-Meter la pata hasta el fondo
+Barriga llena corazón contento
+Cuando el gato no está los ratones bailan
+A perro flaco todo son pulgas
+Quien fue a Sevilla perdió su silla
+Nunca llueve a gusto de todos
+De noche todos los gatos son pardos
+Quien no llora no mama
+Una golondrina no hace verano
+Nadie es profeta en su tierra
+El hábito no hace al monje
+A otro perro con ese hueso
+Cada oveja con su pareja
+Las cuentas claras y el chocolate espeso
+Año de nieves año de bienes
+Vísteme despacio que tengo prisa
+El que parte y reparte se lleva la mejor parte
+Al pan pan y al vino vino`,
+ 'Dicho':`Meter la pata hasta el fondo
 Tirar la casa por la ventana
-Ponerse las botas
-Estar como una cabra
 Dar gato por liebre
 Buscarle tres pies al gato
 Tener la sartén por el mango
 Quedarse de piedra
 Hablar por los codos
 Costar un ojo de la cara
-Dormir como un tronco
 Empezar la casa por el tejado
 Estar entre la espada y la pared
 Irse por los cerros de Úbeda
 No tener pelos en la lengua
 Ahogarse en un vaso de agua
-Llover a cántaros
 Echar leña al fuego
 Pedir peras al olmo
-Tomar el pelo
-Ser pan comido`,
- 'Película':`Solo en casa
-El rey león
-La vida es bella
+Marear la perdiz
+Ser más raro que un perro verde
+Estar como unas castañuelas
+Tener más cara que espalda
+Meterse en camisa de once varas
+Poner el grito en el cielo
+No ver tres en un burro
+Quedarse con la miel en los labios
+Matar dos pájaros de un tiro
+Estar a partir un piñón
+Buscar una aguja en un pajar
+Salir el tiro por la culata
+Llegar y besar el santo
+Ir de punta en blanco
+Pasar la noche en blanco
+Tener un as en la manga
+Echar una cana al aire`,
+ 'Película':`La vida es bella
 Lo que el viento se llevó
 Regreso al futuro
 Parque Jurásico
-Buscando a Nemo
 La guerra de las galaxias
 El señor de los anillos
 Cantando bajo la lluvia
@@ -79,7 +90,18 @@ Blancanieves y los siete enanitos
 La bella y la bestia
 El libro de la selva
 En busca del arca perdida
-Atrapado en el tiempo`,
+Atrapado en el tiempo
+Con faldas y a lo loco
+El bueno el feo y el malo
+La ventana indiscreta
+Cuatro bodas y un funeral
+Memorias de África
+El puente sobre el río Kwai
+Los santos inocentes
+Amanece que no es poco
+Bailando con lobos
+El silencio de los corderos
+Mujeres al borde de un ataque de nervios`,
  'Villancico':`Noche de paz
 Campana sobre campana
 Los peces en el río
@@ -92,32 +114,34 @@ Ay del chiquirritín
 Ya vienen los Reyes
 Dime Niño de quién eres
 El burrito sabanero`,
- 'Comida':`Tortilla de patatas
-Jamón serrano
-Paella valenciana
+ 'Comida':`Paella valenciana
 Turrón de Jijona
 Turrón de chocolate
 Langostinos con mayonesa
 Cordero al horno
 Croquetas de la abuela
-Churros con chocolate
 Pulpo a la gallega
-Arroz con leche
 Ensaladilla rusa
 Cocido madrileño
 Gazpacho andaluz
 Huevos fritos con patatas
 Macarrones con tomate
-Sopa de fideos
 Polvorones y mazapanes
 Las doce uvas de la suerte
 Pan con tomate
 Lentejas con chorizo
-Roscón de Reyes con nata`,
- 'Lugar':`La Puerta del Sol
-La Sagrada Familia
+Roscón de Reyes con nata
+Migas con chorizo y uvas
+Callos a la madrileña
+Berenjenas con miel
+Bacalao al pil pil
+Patatas a la importancia
+Boquerones en vinagre
+Rabo de toro estofado
+Huevos rotos con jamón
+Pescadito frito con limón`,
+ 'Lugar':`La Sagrada Familia
 La Alhambra de Granada
-La torre Eiffel
 La estatua de la Libertad
 La torre inclinada de Pisa
 Santiago de Compostela
@@ -133,7 +157,17 @@ El Camino de Santiago
 La casa de los abuelos
 El Polo Norte
 Las cataratas del Niágara
-La playa en agosto`,
+La playa en agosto
+La sala de espera del dentista
+El camarote de los hermanos Marx
+La fosa de las Marianas
+El desierto de Tabernas
+El triángulo de las Bermudas
+La playa de la Concha
+Los lagos de Covadonga
+La cueva de Altamira
+El quinto pino
+La isla de Pascua`,
  'En Navidad':`El gordo de la lotería
 La cabalgata de Reyes
 La carta a los Reyes Magos
