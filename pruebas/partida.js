@@ -109,7 +109,7 @@ class Sala{
   const s=G.isla;comprueba(s&&s.gana&&s.f.find(f=>f.id===s.gana).pos===s.n,this.id+': una ficha llega a la cima en '+s.r+' rondas');comprueba(!this.fases.some(f=>['ruleta','gira','tabla'].includes(f.fase)),this.id+': no salen la ruleta ni la tabla');
   if(this.op.vistos)this.notas.forEach(([j,o,p])=>{comprueba(Object.keys(p).length>0,`${this.id}: ${j} da turrones`);apunta('   '+j+' '+JSON.stringify(p)+' → '+o)});
   comprueba(this.tiros>3,this.id+': los móviles tiran el dado ('+this.tiros+' veces)');const cojas=this.rondas.filter(r=>r.resp<r.presentes);if(!this.op.irregular)comprueba(!cojas.length,this.id+': todas las respuestas llegan a la tele'+(cojas.length?' — faltan en '+cojas.map(r=>r.juego+' '+r.resp+'/'+r.presentes):''));
-  const igual=r=>r.E&&r.E.fase==='podio'&&r.q('.ism')&&r.E.isla.fs.every(f=>s.f.find(x=>x.id===f.id).pos===f.s);await hasta(()=>this.robots.every(igual),12000);comprueba(this.robots.every(igual),this.id+': los móviles acaban en el podio con las mismas casillas');
+  const igual=r=>r.E&&r.E.fase==='podio'&&(r.q('.ism')||!G.j[r.M.id]&&G.con[r.M.id])/* los de reserva del equipo solo ven con quién van */&&r.E.isla.fs.every(f=>s.f.find(x=>x.id===f.id).pos===f.s);await hasta(()=>this.robots.every(igual),12000);comprueba(this.robots.every(igual),this.id+': los móviles acaban en el podio con las mismas casillas');
   this.robots.forEach(r=>r.avisos.forEach(a=>comprueba(false,r.nombre+' '+a)))}
  cierra(){clearInterval(this.reloj)}
 }
