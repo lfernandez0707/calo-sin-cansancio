@@ -5,8 +5,8 @@ const sobre=()=>`<svg class="sbr" viewBox="0 0 124 92" aria-hidden="true"><g str
 /* portada: cuatro maneras de jugar. Los juegos, uno a uno, están en «Minijuegos», que sale de Juegos.catalogo() */
 const regalo=()=>dibu('<path d="M34 86h132v92H34Z" fill="#c8281c"/><path d="M24 62h152v30H24Z" fill="#d8402f"/><path d="M88 62h24v116H88Z" fill="#f0b428"/><path d="M100 60C84 20 44 22 50 44c3 13 28 17 50 16 22 1 47-3 50-16 6-22-34-24-50 16Z" fill="#f0b428"/><path d="M66 118v14M134 118v14" stroke-width="9"/><path d="M80 146q20 18 40 0" stroke-width="5"/>');
 const PORTADA=[
- [{eq:2},'Pelea por equipos','Con móviles','Repartíos como queráis: basta un móvil por equipo.','amigo'],
- [{},'Todos contra todos','Con móviles','Cada uno con su móvil y sin piedad. Si falta alguno, juntaos.','pose7'],
+ [{eq:2,isla:1},'La isla del turrón','Por equipos','Tirad el dado y llegad los primeros a la cima. Basta un móvil por equipo.','isla-m-lejos'],
+ [{},'Todos contra todos','Con móviles','La ruleta de juegos. Cada uno con su móvil, o por equipos: se hacen en la sala.','pose7'],
  ['mini','Minijuegos','Uno suelto','Aquí están todos los juegos. Elegid uno y a jugar.','time'],
  ['amigo.html','El regalo del amigo invisible','Para los regalos','El orden de los regalos y quién ha hecho cada uno.',()=>Iconos.de('amigo-invisible',regalo)]];
 /* abre la sala tal como se ha pedido en la portada; en la sala se puede cambiar */

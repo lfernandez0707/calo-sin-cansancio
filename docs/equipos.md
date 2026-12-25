@@ -23,3 +23,7 @@ Eliges quién eres y ves los equipos: «Entrar en este», «Crear equipo» o «V
 - Un equipo es una entrada de `G.j` con `p.g` (su gente: `{i,n,f,t}`, `t` es su móvil). Quien va solo no tiene `p.g`. Los otros móviles, en `G.con`. Quien está apuntado sin móvil ni equipo, en `G.sin`.
 - `Equipos.asienta()` saca de ahí lo que leen los juegos: `G.cfg.eq` (0 si no hay equipos, 1 si hay alguno), `p.m`, `p.cp`, `p.listo`, `p.n` y `p.f`. No se escriben en otro sitio.
 - `G.cfg.eq` de 2 a 4 (equipos de varios jugadores) ya no se puede elegir. Su código sigue para las pruebas de cada juego.
+
+## Al azar
+
+«Al azar» mete a una persona en el equipo con menos gente (a suertes si hay empate) sin mover a nadie más. Lo pide su móvil o se hace en la tele con alguien elegido; «Repartir al azar» lo hace con todos los que están sin equipo. Siempre decide la tele. Si aún no hay equipos, el móvil espera a que la tele reparta.

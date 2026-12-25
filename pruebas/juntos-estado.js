@@ -101,6 +101,11 @@
  G.fase='tabla';pintar();ok($('app').textContent.includes('Los "A" & B'),'sale en la clasificación');G=JSON.parse(JSON.stringify(G));ok(EQUIPOS[0].n==='Los "A" & B','se conserva al recargar');mote(2,'',{eq:1});ok(EQUIPOS[0].n==='Portada','y se puede quitar');
  /* basura */
  nueva(4);{Juntos.junta(['b0','b1'],[],'b0');const f=JSON.stringify(G.j.b0.g);ok(Juntos.oye({t:'cara',id:'b0',k:G.k,a:'g0'})===false&&JSON.stringify(G.j.b0.g)===f,'marcar quién gana en Cara a cara desde el móvil de un equipo no se confunde con cambiar de cara')}
+ nueva(8);{Equipos.junta(['b0','b1','b2'],[],'b0');Equipos.junta(['b3','b4'],[],'b3');const x=JSON.stringify(G.j.b0.g);
+  oir({t:'va',id:'b5',a:'azar',r:'z1'});oir({t:'va',id:'b5',a:'azar',r:'z1'});ok(G.j.b3.g.length===3&&G.j.b0.g.length===3&&JSON.stringify(G.j.b0.g)===x&&sano(),'«Al azar» desde el móvil: al equipo con menos gente, una sola vez');
+  oir({t:'va',id:'b6',a:'azar',r:'z2'});oir({t:'va',id:'b7',a:'azar',r:'z3'});ok(lista().length===2&&lista().every(p=>p.g.length===4)&&sano(),'dos a la vez no descuadran los equipos');
+  Equipos.deshaz();Equipos.deshaz();const y=JSON.stringify([G.j.b0.g,G.j.b3.g]);Equipos.apunta([{i:'@11',n:'Rosa',f:'@11'}]);ok(!Equipos.suerte()&&lista().length===2&&!G.sin.length&&lista().reduce((a,p)=>a+p.g.length,0)===9&&JSON.stringify([G.j.b0.g.slice(0,3),G.j.b3.g.slice(0,3)])===y&&sano(),'la tele reparte solo a quien no tiene equipo');
+  nueva(3);oir({t:'va',id:'b0',a:'azar'});ok(lista().length===3&&!G.j.b0.g,'sin equipos, «Al azar» no hace nada raro')}
  nueva(4);{const m={t:'va',id:'b0',a:'nuevo',r:'aa'};oir(m);const p=G.j.b0;va(1,'b0',p.n);oir(m);ok(p.g.length===2&&lista().length===3&&G.j.b0===p&&sano(),'una orden repetida por la red solo vale una vez');oir({...m,r:'bb'});ok(p.g.length===1&&lista().length===4&&sano(),'y otra nueva, sí')}
  nueva(3);for(const m of[{t:'va',id:'b0'},{t:'va',id:'b0',a:5},{t:'va',id:'b0',a:{}},{t:'va',id:'b0',a:'b1'},{t:'va',id:'b0',a:'nadie',n:null},{t:'va',id:'nadie',a:'nuevo'},{t:'equipo',id:'b0',n:'x',m:[1]},{t:'junta',id:'b0',ids:['b1']},{t:'lleva',id:'b0'},{t:'lleva',id:'nadie'},{t:'separa',id:'b0'}])oir(m);ok(lista().length===3&&sano()&&!J(0).g,'los mensajes raros no hacen nada');
  /* azar: muchas órdenes seguidas y siempre queda todo en su sitio */
