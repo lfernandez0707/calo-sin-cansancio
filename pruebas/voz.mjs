@@ -43,7 +43,7 @@ try{
  console.log('  dice: '+sí.dicho.map(d=>d.f+' '+d.c+' ('+d.d+' ms)').join(', '));
  const cl=sí.dicho.map(d=>d.c);nota(['hola','final'].every(c=>cl.includes(c))&&cl.filter(c=>/^(cartel|juego-)/.test(c)).length===2&&/^podios?$/.test(cl.at(-1))&&sí.dicho.at(-1).f==='podio'&&sí.dicho.filter(d=>d.f==='reveal').length===sí.log.filter(l=>l[0].startsWith('reveal')).length,'habla al empezar, en los carteles, en la última ronda, en cada solución y en el podio');
  nota(Object.keys(CUANTAS).every(c=>{const l=sí.dicho.filter(d=>d.c===c).map(d=>d.n);return l.every((n,i)=>i%CUANTAS[c]===0||!l.slice(i-i%CUANTAS[c],i).includes(n))}),'no repite hasta gastar la lista');
- nota(sí.baja.includes(.3)&&sí.baja.at(-1)===1,'baja la música al hablar y la deja como estaba');nota(muda.dicho.length>3&&!muda.baja.length&&muda.dicho.every(d=>d.d<1200),'si no arranca, se deja al segundo y la música ni se toca ('+muda.dicho.length+' intentos)');
+ nota(sí.baja.includes(.2)&&sí.baja.at(-1)===1,'baja la música al hablar y la deja como estaba');nota(muda.dicho.length>3&&!muda.baja.length&&muda.dicho.every(d=>d.d<1200),'si no arranca, se deja al segundo y la música ni se toca ('+muda.dicho.length+' intentos)');
  }/* lo que no sale en esa partida */
  await pgs[1].di('Page.bringToFront');/* detrás, el navegador frena los relojes */const q=await pgs[1].js(`(async()=>{const e=n=>new Promise(r=>setTimeout(r,n)),o={};${MESA};S.muted=false;/* la mesa pone el silencio */
   /* qué diría en cada estado, sin pintarlo */
@@ -74,7 +74,7 @@ try{
   o.falta=[1,2,3].map(()=>Voz.saca(['gana-rojo'])).join();o.nada=Voz.saca(['nadie','no-existe']);
   /* la isla de verdad: el turno, tirar, y cortar al cambiar */
   mesa(4,2);seguir();G.isla.guia=0;IslaFx.quita();const s=G.isla;s.orden=s.f.map(f=>({id:f.id,dados:[6]}));s.i=1;s.paso='turno';s.num++;Voz.corta();DICHO.length=0;BAJA.length=0;Isla.tras();await e(1300);o.turno=DICHO.map(d=>d.c).join();o.baja=BAJA.join();
-  s.paso='mapa';s.num++;await e(260);o.sigue=!!Voz.habla();G.fase='juicio';await e(260);o.cortada=Voz.habla()===null&&BAJA.join()==='0.3,1';G.fase='isla';s.paso='turno';
+  s.paso='mapa';s.num++;await e(260);o.sigue=!!Voz.habla();G.d={...(G.d||{}),op:(G.d||{}).op||[]};G.fase='juicio';await e(260);o.cortada=Voz.habla()===null&&BAJA.join()==='0.2,1';G.fase='isla';s.paso='turno';
   await e(500);S.muted=true;s.num++;await e(1100);o.mudo=Voz.habla();S.muted=false;return o})()`);
  console.log('  '+JSON.stringify(q));
  nota(!q.callados.length&&!q.otras.length&&q.final==='final'&&!q.normal,'mientras se juega solo habla en la última ronda de los de mirar y tocar');
@@ -89,7 +89,7 @@ try{
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');
  nota(q.b.join()==='Comentarios: sí,Comentarios: nono,true,Comentarios: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');
  nota(!q.falta.includes('gana-rojo-1')&&q.falta.includes('gana-rojo-2')&&q.nada===null,'si falta un archivo usa los demás, y si faltan todos se calla');
- nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.3'&&q.sigue&&q.cortada,'en la isla nombra al equipo; la frase acaba sobre el paso siguiente, y se corta donde habla la mesa');nota(!q.mudo,'con el silencio general, callada');
+ nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.2'&&q.sigue&&q.cortada,'en la isla nombra al equipo; la frase acaba sobre el paso siguiente, y se corta donde habla la mesa');nota(!q.mudo,'con el silencio general, callada');
  pgs.forEach((p,i)=>{const c=p.consola.filter(x=>!/404/.test(x));nota(!c.length,'sin errores en la consola '+[...new Set(c)].slice(0,3).join(' | '))})
 }catch(e){nota(false,String(e.stack||e))}
 await br.cerrar();s.cerrar();console.log(mal?mal+' MAL':'TODO BIEN');process.exit(mal?1:0);

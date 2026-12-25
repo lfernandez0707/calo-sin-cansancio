@@ -5,7 +5,7 @@
    quien está jugando con su personaje (p<N>-…, con N su puesto en NOMBRES), y nunca donde un nombre pueda ser la solución.
    Mientras se juega, solo para meter prisa a quien tarda (p<N>-tarda). */
 const Voz=(()=>{
- const GUARDADA='calo-voz',ARRANCA=1000,TOPE=12000,BAJA=.3,V=((document.currentScript||{}).src||'').split('?')[1]||'';
+ const GUARDADA='calo-voz',ARRANCA=1000,TOPE=12000,BAJA=.2,V=((document.currentScript||{}).src||'').split('?')[1]||'';
  let si=true;try{si=localStorage.getItem(GUARDADA)!=='no'}catch(e){}
  /* el color que lleva pintado el equipo: los seis primeros de COLORES y los de EQUIPOS. Con otro color, la frase sin color */
  const TINTES=['rojo','azul','verde','marron','morado','turquesa'],color=x=>{if(!porEquipos()&&!(x.js[0]||{}).g)return '';const c=String(x.c).toLowerCase(),i=COLORES.findIndex(k=>k.toLowerCase()===c),e=EQUIPOS.findIndex(k=>k.c.toLowerCase()===c);return TINTES[i]||TINTES[e]||''};
@@ -52,12 +52,18 @@ const Voz=(()=>{
 
  /* ---- una frase cada vez ---- */
  let cur=null;const musica=v=>{try{Sonidos.habla(v)}catch(e){}};
- function acaba(c){if(cur!==c)return;cur=null;clearTimeout(c.r);try{c.a.pause();c.a.removeAttribute('src')}catch(e){}if(c.baja)musica(1)}
- const corta=()=>cur&&acaba(cur),fuerte=()=>Math.max(0,Math.min(1,(S.vv===undefined?.8:S.vv)*1.25)),nivel=()=>{if(cur)cur.a.volume=fuerte()};
+ function acaba(c){if(cur!==c)return;cur=null;clearTimeout(c.r);try{c.a.pause();c.a.removeAttribute('src');if(c.g)c.g.disconnect()}catch(e){}if(c.baja)musica(1)}
+ const corta=()=>cur&&acaba(cur),fuerte=()=>Math.max(0,Math.min(1,(S.vv===undefined?.8:S.vv)*1.25)),nivel=()=>{if(!cur)return;if(cur.g)cur.g.gain.value=gana1();else cur.a.volume=fuerte()};
+ /* las grabaciones a tope se quedaban cortas en la tele: pasan por un amplificador con limitador, que sube la voz sin que raspe.
+    El 80 % de siempre suena unos 3,5 dB más fuerte que antes y el 100 %, unos 5. Sin él, como antes */
+ const gana1=()=>1.3*Math.pow((S.vv===undefined?.8:S.vv)/.8,2.56);let lim=null;
+ function limita(c){const l=c.createDynamicsCompressor();l.threshold.value=-6;l.knee.value=3;l.ratio.value=20;l.attack.value=.002;l.release.value=.12;return l}
+ function enchufa(c){try{const x=typeof A==='function'&&A();if(!x||x.state!=='running')return;if(!lim||lim.context!==x){lim=limita(x);lim.connect(x.destination)}
+  const g=x.createGain();g.gain.value=gana1();const n=x.createMediaElementSource(c.a);n.connect(g);g.connect(lim);c.g=g;c.a.volume=1}catch(e){}}
  /* al mover el volumen se oye una, si no está hablando */
  const prueba=()=>{if(si&&!cur&&!S.muted)di(['hola'])};
  function di(claves){try{
-  const x=saca(claves);if(!x)return false;corta();const a=new Audio(bajado[x]||x),c=cur={a,x,k:antes};a.volume=fuerte();
+  const x=saca(claves);if(!x)return false;corta();const a=new Audio(bajado[x]||x),c=cur={a,x,k:antes};a.volume=fuerte();enchufa(c);
   a.onplaying=()=>{if(cur!==c||c.baja)return;clearTimeout(c.r);c.r=setTimeout(()=>acaba(c),TOPE);c.baja=1;musica(BAJA)};
   a.onended=()=>acaba(c);a.onerror=()=>{if(cur===c)acaba(c)};c.r=setTimeout(()=>acaba(c),ARRANCA);
   const p=a.play();if(p&&p.catch)p.catch(()=>acaba(c));return true}catch(e){corta();return false}}
