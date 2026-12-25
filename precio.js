@@ -206,4 +206,6 @@ p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().spli
   eqp:['Escribid en el móvil cuánto cuesta. ¡Sin pasaros!','Solo cobra el equipo que más se acerque sin pasarse: 5 turrones.','Si os pasáis todos, 2 para quien menos se pase.',ULT]});
  CON_SUSPENSE.push('precio');
  DIB.precio=()=>dibu(`<path d="M100 40C84 14 128 6 124 30" stroke-width="5"/><g transform="rotate(-10 100 110)"><path d="M58 62 100 34l42 28v112H58Z" fill="#f0b428"/><circle cx="100" cy="62" r="8" fill="#f3ead2"/><path d="M122 98c-24-14-46 0-46 22s24 36 46 20M66 114h38M66 128h34" stroke="#a8261c" stroke-width="9"/></g><path d="M24 74 38 82M18 108h16M26 142l14-8M176 66l-14 10M184 100h-16M178 136l-14-8" stroke-width="5"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{P,reglas,plantea,recibe,cierra,sube,tele,fin,form,dice,pie,din}})();

@@ -384,4 +384,11 @@ Zapatos junto a la ventana`};
  const PASOS=q=>[`Quien tenga el turno gira el rodillo en su móvil y elige una consonante. ${q}`,'Las letras que salgan suman al bote. Cada vocal cuesta 50. El carbón lo deja a cero.','Resolver da de 3 a 7 turrones: 3, y uno más por cada 150 del bote. Con bote y sin resolver, 1.','Las rondas pares van a la carrera: las letras salen solas y resuelve quien pulse antes. De 3 a 7: más cuantas menos se vean.'];
  JUEGOS.push({id:'letras',min:2,seg:100,mas:15,name:'El panel de letras',wl:['El panel','de letras'],color:'#1f6f78',grupo:'movil',que:'Pide letras y adivina la frase tapada',tono:['risa'],pasos:PASOS('Si sois 5 o más, vais por bandos y cobráis todos.'),eqp:PASOS('Cobra todo el equipo.')});
  DIB.letras=()=>{const c=(x,y,l,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-28" width="46" height="56" rx="5" fill="${l?'#f9f1dc':'#1f6f78'}"/>${l?`<text y="16" text-anchor="middle" font-size="44" font-family="Chango,sans-serif" fill="#c8281c" stroke="none">${l}</text>`:'<path d="M-9-8 9 10M9-8-9 10" stroke="#f0b428" stroke-width="6"/>'}</g>`;return dibu(`<path d="M12 40h176v128H12Z" fill="#8f4a12"/>${c(46,74,'P',-4)}${c(100,72,'',2)}${c(154,75,'V',5)}${c(46,134,'',3)}${c(100,136,'Ñ',-3)}${c(154,133,'',-2)}<path d="M40 168v20M160 168v20" stroke-width="8"/>`)};
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>[],bandos:()=>G.d.ba&&G.d.ba.filter(b=>b.ids.length).map(b=>({n:(b.m?'los ':'')+b.n,c:b.c,ids:b.ids})),
+  turno:()=>mia()?[{k:'tu',t:'Le toca a',va:que()==='c'?'':G.d.tu,l:G.d.ba.flatMap(b=>b.ids).filter(i=>G.j[i]).map(i=>[i,nom(i)])}]:[],
+  /* si ya van a la carrera, tener el turno es poder resolver */
+  pon:(k,i)=>{const d=G.d,b=bandoDe(i);if(b<0)return false;d.msg='';d.nu=[];if(d.car){d.b=b;d.tu=i;resuelve()}else toca(b,i)},
+  mas:()=>{const d=G.d,q=que(),n=d&&d.tu&&nom(d.tu);if(!mia()||!n||q==='c'||q==='g')return[];
+   return[...(q==='a'||q==='l'?[{t:`Que ${n} resuelva ya`,f:resuelve}]:[]),{t:`Lo ha acertado ${n}`,f:()=>{d.gan=d.tu;fin(d.b,'Resuelve')}},...(q==='r'||q==='j'?[{t:'No era esa',f:()=>q==='j'?juzga(false):falla('')}]:[])]}};
  return{FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta}})();

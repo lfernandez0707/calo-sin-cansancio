@@ -306,5 +306,14 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
   eq:['Cada equipo contesta en su móvil unas preguntas cortas, una respuesta por persona. Nadie sabrá quién ha puesto qué.','Un equipo adivina lo más dicho. Los huecos se rellenan con respuestas «de la casa», que son nuestras.','Cada acierto da 1 turrón al equipo, hasta 5.','A los tres fallos hay robo: los demás equipos escriben una que falte y quien acierta gana 3 turrones.']});
  /* urna con papeletas y una lupa que cotillea */
  DIB.encuesta=()=>dibu(`<path d="M34 92h132l-10 88H44Z" fill="#0f7a68"/><path d="M26 74h148v24H26Z" fill="#f0b428"/><path d="M74 82h52v8H74Z" fill="#221c15"/><path d="m78 84-8-58 46-8 10 64Z" fill="#fff6dc"/><path d="M82 38l28-5M85 52l28-5M88 66l16-3" stroke-width="3"/><circle cx="80" cy="130" r="10" fill="#fff"/><circle cx="116" cy="130" r="10" fill="#fff"/><g fill="#221c15" stroke="none"><circle cx="83" cy="128" r="5"/><circle cx="119" cy="128" r="5"/></g><path d="M78 150q20 18 42 0" fill="#c8281c"/><circle cx="154" cy="42" r="22" fill="#bfe0e6"/><path d="m170 58 18 20" stroke-width="9"/><path d="M144 36q4-8 12-8" stroke-width="3"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>juega()&&['escribe','robo'].includes(G.d.paso)?juegan().map(p=>p.id):[],bandos:()=>{if(!G.d.bn)return[];const B=bandos();return B.map(b=>({n:b.n.replace(/^Los /,'los ').replace(/^Equipo /,'el equipo '),c:b.c,ids:b.js.map(p=>p.id)}))},
+  turno:()=>juega()&&G.d.paso==='panel'?[{k:'va',t:'Contesta',va:G.d.va,l:G.d.bn.ids.filter(i=>G.j[i]).map(i=>[i,G.j[i].n])},{k:'bn',t:'Juega el panel',va:G.d.bn.id,l:bandos().map(b=>[b.id,b.n])}]:[],
+  pon:(k,i)=>{const d=G.d,I=G.enc.int;
+   if(k==='bn'){const b=bandos().find(b=>b.id===i);if(!b)return false;const S=G.enc.sal;S[d.bn.id]=Math.max(0,(S[d.bn.id]||0)-1);S[b.id]=(S[b.id]||0)+1;d.bn={id:b.id,n:b.n,c:b.c,ids:b.js.map(p=>p.id)};delete d.ult;siguiente();return}
+   const p=G.j[i],m=unMovil()&&p.m&&p.m.length?p.m[(I[i]||0)%p.m.length].n:p.n;I[i]=(I[i]||0)+1;d.va=i;d.per=m;d.turno++;pon(SEG.panel);fase('votar')},
+  mas:()=>{const d=G.d,u=d.ult;if(!juega()||!['panel','robo'].includes(d.paso)||!u||u.rep)return[];
+   return u.ok?[{t:'La última no valía',f:()=>{if(u.i>=0)G.enc.pan.P[u.i].vis=0;d.ac=Math.max(0,d.ac-1);d.f++;d.ult={tx:u.tx,de:u.de,ok:0};saca();siguiente()}}]
+    :[{t:'Dar por buena la última',f:()=>{d.f=Math.max(0,d.f-1);d.ac++;d.mal=d.mal.filter(x=>x!==u.tx);d.ult={tx:u.tx||'La última',de:u.de,ok:1,i:-1};d.paso='panel';G.resp={};siguiente()}}]}};
  return{BANCO,clave,agrupa,busca,plantea,cierra,recibe,oye,junta,juega:juegaP,quita,cambiaId,seguir:seguirT,pasar,pronto,espera:quieta,tele,fin,movil,pie}
 })();

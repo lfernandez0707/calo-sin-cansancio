@@ -139,5 +139,7 @@ dormir|¿Qué porcentaje de los encuestados en España se desvela por la noche p
   eqp:['Sale el dato de una encuesta de verdad. Moved la barra del móvil, de 0 a 100. ¡Sin pasaros!','Solo cobra el equipo que más se acerque sin pasarse: 5 turrones.','Si os pasáis todos, 2 para quien menos se pase.','Clavarlo da 2 más.']});
  CON_SUSPENSE.push('porc');const intriga=()=>G.paso>1?'Y el porcentaje es…':'Esto habéis dicho';
  DIB.porc=()=>dibu(`<circle cx="100" cy="100" r="74" fill="#fffaf0"/><path d="M100 100V26a74 74 0 0 1 60 117Z" fill="#c8281c"/><path d="M100 100 160 143A74 74 0 0 1 37 139Z" fill="#f0b428"/><path d="M124 58 76 142" stroke-width="13" stroke="#fffaf0"/><path d="M124 58 76 142" stroke-width="7"/><circle cx="76" cy="74" r="16" fill="#1f6f78" stroke-width="6"/><circle cx="126" cy="126" r="16" fill="#1f6f78" stroke-width="6"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{P,puntos,plantea,recibe,cierra,intriga,tele,fin,form,pie};
 })();

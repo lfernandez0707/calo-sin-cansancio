@@ -226,5 +226,8 @@ hay|🏝️|Islas de Noruega, contando las pequeñas|más de 200.000|🏝️|Isl
  JUEGOS.push({id:'pesa',min:2,seg:10,mas:18,grupo:'movil',que:'¿Un hipopótamo o un coche? Tres parejas seguidas por ronda',tono:['rapido'],name:'¿Qué pesa más?',wl:['¿Qué pesa','más?'],color:'#8a4a1c',
   pasos:['Salen dos cosas. Tocad en el móvil la que pesa más, dura más, corre más…','Tres parejas seguidas por ronda. ¡A ver quién aguanta la racha!',...COBRO]});
  DIB.pesa=()=>dibu(`<path d="M100 40v124M62 172h76" stroke-width="9"/><path d="M28 78 172 50" stroke-width="9"/><circle cx="100" cy="62" r="10" fill="#d3a03c"/><path d="M28 78 8 128h44ZM172 50l-22 50h44Z" fill="#fffaf0"/><path d="M4 128h50q-4 22-25 22T4 128Z" fill="#c8281c"/><path d="M146 100h50q-4 22-25 22t-25-22Z" fill="#1f6f78"/><path d="M12 126q0-22 17-22t18 22Z" fill="#8d8a94"/><circle cx="24" cy="116" r="2.500" fill="#221c15"/><circle cx="35" cy="116" r="2.500" fill="#221c15"/><path d="M158 98q2-20 14-20t13 20Z" fill="#f0b428"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>espera()?[]:juegan().map(p=>p.id),valida:1,
+  recalcula:(R,s,q)=>{const d=G.d;q.forEach(i=>{d.ac[i]=0;d.mr[i]=0});s.forEach(i=>{d.ac[i]=CADENA;d.mr[i]=CADENA});G.fase='jugar';d.paso='ver';d.i=CADENA-1;cierra();return null}};
  return{P,TEMA,CADENA,plantea,recibe,espera,cierra,vence,puntos,tele,fin,movil};
 })();

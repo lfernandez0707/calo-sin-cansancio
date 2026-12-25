@@ -228,5 +228,10 @@ const Todo=(()=>{
   `Al acabar, 100 monedas valen ${t} turrones; 50, la mitad.`]};
  JUEGOS.push({id:'todo',grupo:'movil',que:'Reparte 100 monedas entre las respuestas; lo falso se pierde',tono:['rapido'],min:2,seg:40,mas:8,name:'Todo o nada',wl:['Todo','o nada'],color:'#2b6fb8',get pasos(){return PASOS()},get eq(){return PASOS().map((t,i)=>i?t:t.replace('Cada uno','Cada equipo'))}});
  DIB.todo=()=>dibu(`<path d="M18 112h164v20H18Z" fill="#8a5a2b"/><path d="M42 132v52M158 132v52" stroke-width="8"/><path d="M60 122 78 176M140 122l-18 54" stroke-width="13"/><path d="M60 122 78 176M140 122l-18 54" stroke="#d3a03c" stroke-width="5"/><path d="M62 112h76v20H62Z" fill="#1b120c"/><g fill="#f0b428"><ellipse cx="38" cy="103" rx="17" ry="8"/><ellipse cx="38" cy="92" rx="17" ry="8"/><ellipse cx="38" cy="81" rx="17" ry="8"/><ellipse cx="162" cy="103" rx="17" ry="8"/></g><g fill="#f0b428"><circle cx="100" cy="42" r="26"/><circle cx="78" cy="88" r="13"/><circle cx="122" cy="92" r="13"/><circle cx="100" cy="152" r="12"/></g><circle cx="100" cy="42" r="17" fill="#8a4b22"/><path d="m100 30 4 8 9 1-6.500 6 1.500 9-8-4-8 4 1.500-9L87 39l9-1Z" fill="#f0b428" stroke-width="3"/><path d="M66 26q-6 8-4 20M134 26q6 8 4 20" stroke-width="5"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={valida:1,sinDoble:1,dice:i=>(G.d.queda||{})[i]===undefined?'':G.d.queda[i]+' monedas',
+  /* a media partida lo que se corrige son las monedas; en la última pregunta, los turrones */
+  recalcula:(R,s,q)=>{const d=G.d,t=T(),pts={};if(!d.queda)return{};q.forEach(i=>{d.queda[i]=0;d.pierde[i]=d.mon[i]||0});s.forEach(i=>{d.queda[i]=d.mon[i]||0;d.pierde[i]=0});if(!d.nula)t.hechas--;
+   if(d.fin)lista().forEach(p=>{const n=cambio(d.queda[p.id]||0,d.tope);if(n)pts[p.id]=n});return pts}};
  return{PREGUNTAS,INICIO,RESCATE,cuantas,nivel,vale,cambio,saca,tope,plantea,pon,recibe,oye,cierra,abre,asienta,suena,salda,tele,movil};
 })();

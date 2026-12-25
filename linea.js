@@ -161,5 +161,7 @@ internet|m|2|El primer correo basura=1978;El primer emoticono, :-)=1982;La prime
   eqp:['Salen cuatro cosas. En el móvil, arrastradlas o usad las flechas: arriba la más antigua, abajo la más moderna.','Forman 6 parejas. Con las 6 en orden se cobran 5 turrones, y cada pareja al revés quita 1.','Las cuatro en su sitio dan 2 más: 7 en total. De cada equipo cobra solo el mejor orden.','Si se acaba el tiempo, vale el orden que tengáis, siempre que hayáis movido algo.']});
  CON_SUSPENSE.push('linea');
  DIB.linea=()=>dibu(`<path d="M16 150h160" stroke-width="9"/><path d="m170 134 22 16-22 16Z" fill="#c8281c"/><g fill="#f0b428"><circle cx="36" cy="150" r="10"/><circle cx="82" cy="150" r="10"/><circle cx="128" cy="150" r="10"/></g><path d="M14 72h44v52H14Z" fill="#fffaf0"/><path d="M60 52h44v72H60Z" fill="#9cc3b8"/><path d="M106 32h50v92h-50Z" fill="#f3a48a"/><circle cx="131" cy="66" r="17" fill="#fffaf0"/><path d="M131 55v12l8 6M24 90h24M24 104h16M70 76h24M70 92h24M70 108h14M116 98h30M116 111h20"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{RONDAS,TEMAS,vale,parejas,turrones,sortea,desordena,plantea,recibe,cierra,suspense,tele,final,movil,monta,pie,pon,orden};
 })();
