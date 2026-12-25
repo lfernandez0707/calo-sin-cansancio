@@ -21,7 +21,7 @@
 .ayu{margin:10px 14px;text-align:center;color:var(--ink)}
 .grupo{width:min(640px,100% - 20px);margin:12px auto;padding:20px 16px 8px}.grupo h2{text-align:center;font-size:1.35em;margin-bottom:6px}
 .plato{padding:14px 4px 16px;border-top:3px dashed #1b120c44}.grupo h2+.plato{border-top:0}.plato h3{margin:0;font:400 1.12em/1.15 var(--tit)}.plato p{color:var(--mut);line-height:1.2;margin-top:2px}
-.pone{display:grid;grid-template-columns:repeat(5,1fr) 2.5em;align-items:center;margin:8px 0 6px}.pone button{border:0;background:none;padding:3px;line-height:0;-webkit-tap-highlight-color:#0000}.pone svg{width:100%;max-width:58px;height:auto}.pone button:active svg{transform:scale(1.15)}.pone output{font:400 1.3em/1 var(--tit);text-align:right}
+.pone{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;margin:8px 0 6px}.pone button{border:0;background:none;padding:3px;line-height:0;-webkit-tap-highlight-color:#0000}.pone svg{width:100%;max-width:62px;height:auto}.pone button:active svg{transform:scale(1.15)}.plato output{display:block;height:1.5em;text-align:center;font:400 1.05em/1.3 var(--tit);color:var(--rojo)}
 .nop .pone{opacity:.35}.noc{min-height:44px;padding:.2em 1em;border:3px solid var(--ink);border-radius:999px;background:#0000;font:800 1em var(--txt)}.noc.sel{background:var(--ink);color:var(--papel)}
 .plato.mira:not(.ok){animation:mira 1.6s 2;border-radius:14px}@keyframes mira{50%{background:#f0b42888}}
 .envia{position:sticky;bottom:0;z-index:5;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#1b120ce0 40%);text-align:center}.envia .bt{width:min(100%,460px)}
@@ -29,3 +29,4 @@
 .nosoy{border:0;background:none;color:inherit;text-decoration:underline;padding:6px;min-height:44px;font:inherit;text-shadow:inherit}
 /* sitio para «Menú» y «Sonido», que van fijos en las esquinas */
 .notas .pie{padding:0 9vw}.sala .pie{padding-right:7vw}
+.extra{display:flex;flex-wrap:wrap;gap:0 2em;font-size:1.05em}.extra:empty{display:none}

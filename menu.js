@@ -1,7 +1,7 @@
 /* ================= PUNTUAR EL MENÚ =================
    La tele enseña el código y quién ha votado; cada móvil puntúa los platos con estrellas.
    Las notas de cada uno viajan del móvil a la tele y no se enseñan a nadie: solo sale la media.
-   Voto: 0,5 a 5 · 0 = no lo ha comido (no cuenta) · null = sin contestar */
+   Voto: de 1 a 5 estrellas enteras · 0 = no lo ha comido (no cuenta) · null = sin contestar */
 const MENU=[
  ['Mientras llegan todos',[['Jamón Visto y No Visto','Plato de jamón ibérico'],['Papas «Deja Alguna»','Papas crujientes, en peligro de extinción'],['Quesos de Ir Picando','Tabla de quesos con pasas']]],
  ['Para chuparse los dedos',[['Langostinos de Etiqueta','Langostinos frescos'],['Gambas de Alfombra Roja','Gambas rojas'],['Pequeñas pero Matonas','Tellinas']]],
@@ -38,7 +38,9 @@ function cuentas(votos){
  const orden=(a,b)=>b.m-a.m||b.c-a.c||a.i-b.i;let si=l.filter(p=>p.c>=min).sort(orden),no=l.filter(p=>p.c&&p.c<min).sort(orden);
  if(si.length<3){si=l.filter(p=>p.c).sort(orden);no=[]}
  si.forEach((p,k)=>p.p=k&&Math.abs(si[k-1].m-p.m)<1e-9?si[k-1].p:k+1);
- const t=con.flat().filter(z=>z>0);return{si,no,nada:l.filter(p=>!p.c),gente:con.length,media:t.length?t.reduce((a,b)=>a+b,0)/t.length:0}}
+ /* el que más divide a la mesa: la mayor diferencia entre unos y otros */
+ const dis=p=>{const x=con.map(v=>v[p.i]).filter(z=>z>0);return x.reduce((a,z)=>a+(z-p.m)**2,0)/x.length},lio=si.filter(p=>p.c>2).map(p=>[dis(p),p]).sort((a,b)=>b[0]-a[0])[0];
+ const t=con.flat().filter(z=>z>0);return{lio:lio&&lio[0]>=.5?lio[1]:null,si,no,nada:l.filter(p=>!p.c),gente:con.length,media:t.length?t.reduce((a,b)=>a+b,0)/t.length:0}}
 
 /* ================= TELE ================= */
 let G=null,red=null,seguro=0;
@@ -81,7 +83,9 @@ function vistaRes(){
   return `<section class="papel premio p${G.paso}">${p?`<p class="grande">${PUESTO[k+1]}</p><h1>${esc(p.n)}</h1><p class="que">${esc(p.d)}</p>${estrellas(p.m)}<strong>${coma(p.m)}</strong><p class="nota">${plural(p.c,'persona lo ha puntuado','personas lo han puntuado')}</p>`:`<p class="grande">La mesa de la Iaia Mari</p><h1>¿Cuál ha sido el mejor plato?</h1><p class="que">Han votado ${plural(R.gente,'persona','personas')}.</p>`}
   <div class="pie"><button class="bt rojo gran" data-h="sigue">${!p?(top>2?'El tercer puesto':top>1?'El segundo puesto':'El ganador'):k===2?'El segundo puesto':k===1?'¡El ganador!':'Ver todos los platos'}</button></div></section>`}
  const fila=(p,c='')=>`<li class="${c} ${p.p===1?'uno':''}"><i>${p.p||'–'}</i><span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span>${p.c?`${estrellas(p.m)}<strong>${coma(p.m)}</strong>`:'<em>Nadie lo ha probado</em>'}<u>${p.c?plural(p.c,'voto','votos'):''}</u></li>`;
+ const pr=lista().map(p=>[p.v.filter(x=>x>0).length,p]),mx=Math.max(...pr.map(x=>x[0])),com=pr.filter(x=>x[0]===mx).map(x=>x[1].n);
  return `<section class="papel notas"><header><h1>Las notas del menú</h1><p class="total">Nota de la comida <b>${coma(R.media)}</b> de 5</p></header>
+ <p class="extra">${com.length<4?`<span><b>${com.length>1?'Quienes más han probado':'Quien más ha probado'}:</b> ${esc(com.join(', ').replace(/, ([^,]*)$/,' y $1'))}, ${mx} platos</span>`:''}${R.lio?`<span><b>El que más os divide:</b> ${esc(R.lio.n)}</span>`:''}</p>
  <ol>${R.si.map(p=>fila(p)).join('')}${R.no.map(p=>fila(p,'poco')).join('')}${R.nada.map(p=>fila(p,'poco')).join('')}</ol>
  <div class="pie"><button class="bt" data-h="otra">Ver otra vez el podio</button><button class="bt" data-h="abre">Volver a votar</button><span class="nota">${R.no.length?'Con «–», los platos que ha probado muy poca gente.':`Han votado ${plural(R.gente,'persona','personas')}. «No lo he comido» no cuenta.`}</span></div></section>`}
 function pintar(){
@@ -100,6 +104,7 @@ function pulsaTele(e){
 
 /* ================= MÓVIL ================= */
 let M=null,E=null;
+const DICE=['','No repito','Se deja comer','Rico','Muy rico','¡Para repetir!'];
 const vibra=p=>{try{navigator.vibrate(p)}catch(e){}};
 const guardaM=()=>memoria('menu-yo-'+M.codigo,JSON.stringify({id:M.id,f:M.f,n:M.n,v:M.v,k:M.k,fin:M.fin}));
 const limpia=()=>{Object.assign(M,{id:azar(8),f:'',n:'',v:vacio(),k:0,fin:0});guardaM()};
@@ -130,9 +135,9 @@ function vistaEntra(){
  if(E.fase!=='votar')return '<section class="papel solo"><h1>¡A mirar la tele!</h1><p class="grande">Ya están saliendo los resultados.</p></section>';
  return `<section class="papel solo"><h2>¿Quién eres?</h2>${Filtro.caja('quien')}<div class="gente">${NOMBRES.map((nn,i)=>{const f='@'+(i+1),x=E.js.find(p=>p.f===f),n=x?x.n:E.fam[f]||nn;return `<button data-m="soy" data-f="${f}" data-n="${esc(n)}" ${x&&(x.fin||x.on)?'disabled':''}>${busto(f)}<b>${esc(n)}</b>${x&&x.fin?'<small>Ya ha votado</small>':''}</button>`}).join('')}</div></section>`}
 function plato([n,d],i){const v=M.v[i];
- return `<article class="plato ${v===null?'':'ok'} ${v===0?'nop':''}" id="p${i}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="pone" role="group" aria-label="Estrellas para ${esc(n)}">${[1,2,3,4,5].map(s=>`<button data-m="pon" data-i="${i}" data-s="${s}" data-k="${i}-${s}" aria-label="${plural(s,'estrella','estrellas')}">${estrella(Math.max(0,Math.min(1,(v||0)-s+1)))}</button>`).join('')}<output>${v?coma(v,1):''}</output></div><button class="noc ${v===0?'sel':''}" data-m="no" data-i="${i}" data-k="${i}-no" aria-pressed="${v===0}">${v===0?'✓ ':''}No lo he comido</button></article>`}
+ return `<article class="plato ${v===null?'':'ok'} ${v===0?'nop':''}" id="p${i}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="pone" role="group" aria-label="Estrellas para ${esc(n)}">${[1,2,3,4,5].map(s=>`<button data-m="pon" data-i="${i}" data-s="${s}" data-k="${i}-${s}" aria-label="${plural(s,'estrella','estrellas')}">${estrella(Math.max(0,Math.min(1,(v||0)-s+1)))}</button>`).join('')}</div><output>${v?DICE[Math.ceil(v)]:''}</output><button class="noc ${v===0?'sel':''}" data-m="no" data-i="${i}" data-k="${i}-no" aria-pressed="${v===0}">${v===0?'✓ ':''}No lo he comido</button></article>`}
 function vistaVota(){let i=0;const f=NP-hechos(M.v);
- return `${cabeza()}<p class="ayu">Toca una estrella. <b>Tócala otra vez para quitarle media.</b> <button class="nosoy" data-m="nosoy">No soy ${esc(M.n)}</button></p>${MENU.map(([t,l])=>`<section class="papel grupo"><h2>${t}</h2>${l.map(p=>plato(p,i++)).join('')}</section>`).join('')}<div class="envia"><button class="bt gran ${f?'':'rojo'}" data-m="envia">${f?(f===1?'Falta 1 plato':`Faltan ${f} platos`):'Enviar mis notas'}</button></div>`}
+ return `${cabeza()}<p class="ayu">De 1 a 5 estrellas. <b>Nadie verá tus notas, solo la media.</b> <button class="nosoy" data-m="nosoy">No soy ${esc(M.n)}</button></p>${MENU.map(([t,l])=>`<section class="papel grupo"><h2>${t}</h2>${l.map(p=>plato(p,i++)).join('')}</section>`).join('')}<div class="envia"><button class="bt gran ${f?'':'rojo'}" data-m="envia">${f?(f===1?'Falta 1 plato':`Faltan ${f} platos`):'Enviar mis notas'}</button></div>`}
 function vistaHecho(){const p=mio(),ok=p&&p.fin&&p.k>=M.k,m=Math.max(...M.v),mej=PLATOS.filter((_,i)=>m>0&&M.v[i]===m),abre=!E||E.fase==='votar';
  return `${cabeza()}<section class="papel solo"><h1>${abre?ok?'¡Notas enviadas!':'Enviando…':'¡A mirar la tele!'}</h1><p class="grande">${abre?ok?'Los resultados saldrán en la tele.':'No cierres esta página todavía.':'Ya están saliendo los resultados.'}</p>${mej.length?`<p>${mej.length===1?'Tu favorito':'Tus favoritos'}: <b>${esc(mej.slice(0,3).map(x=>x[0]).join(', '))}${mej.length>3?' y '+(mej.length-3)+' más':''}</b></p>`:''}${abre?`<button class="bt" data-m="edita">Cambiar mis notas</button>${ok?'<button class="bt" data-m="otro">Que vote otra persona con este móvil</button>':''}`:''}</section>`}
 function pintaM(){if(M)poner(!M.f?vistaEntra():M.fin||E&&E.fase!=='votar'?vistaHecho():vistaVota())}
@@ -140,7 +145,7 @@ function pulsaM(e){
  const b=e.target.closest('[data-m]');if(!b)return;A();const m=b.dataset.m,i=+b.dataset.i;
  if(m==='soy'){M.f=b.dataset.f;M.n=b.dataset.n;guardaM();manda(1);pintaM();scrollTo(0,0)}
  if(E&&E.fase!=='votar')return;
- if(m==='pon'){const s=+b.dataset.s;M.v[i]=M.v[i]===s?s-.5:s;vibra(15);cambia()}
+ if(m==='pon'){M.v[i]=+b.dataset.s;vibra(15);cambia()}
  if(m==='no'){M.v[i]=M.v[i]===0?null:0;vibra(15);cambia()}
  if(m==='envia'){const f=M.v.indexOf(null);if(f>=0){const x=$('p'+f);x.scrollIntoView({block:'center',behavior:'smooth'});x.classList.add('mira');return}M.fin=1;cambia();manda(1);scrollTo(0,0)}
  if(m==='edita'){M.fin=0;cambia();scrollTo(0,0)}
