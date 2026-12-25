@@ -249,7 +249,7 @@ const ACM={
  ver(){M.visto=E.k;pintarM()},
  tapa(){M.visto='';pintarM()},
  quien(b){const i=b.dataset.id,n=$('nom'),x=mvLleva(i);M.quien=i;M.dup='';M.quiere=false;mvNombre('');vibra(15);n.value=Personajes.vale(i)&&mvSabe(i)||(Object.values(E.fam||{}).includes(memo('nombre'))?'':memo('nombre')||'');
-  mvFamilia();if(x)mvRepe(x.n);scrollTo(0,0);if(i&&!n.value)n.focus()},
+  mvFamilia();if(x&&(x.on||x.sin))mvRepe(x.n);/* si está dormida, «¡Soy…!» ya la recupera */scrollTo(0,0);if(i&&!n.value)n.focus()},
  entra(){const n=(s=>{let r='';for(const c of s){if(r.length+c.length>14)break;r+=c}return r.trim()})($('nom').value.trim().replace(/\s+/g,' '));/* como la tele (14 unidades), sin partir un emoji: Safari deja escribir más */M.n=n;M.quiere=false;if(!n){mvNombre('Escribe tu nombre para entrar.');$('nom').focus();return}
   if(!E||Date.now()-ultT>15000){if($('mvsala').classList.contains('mal')){mvNombre('Todavía no podemos entrar: mira el aviso de arriba.');return}M.quiere=true;mvNombre('Entrarás en cuanto encontremos la sala…');return}
   if(E.js.length>=AFORO){mvNombre(`La sala está llena: caben ${AFORO} jugadores.`);return}
