@@ -14,13 +14,13 @@ const Equipos=(()=>{
 
  /* ================= LO QUE LEEN LOS JUEGOS ================= */
  function asienta(){
-  if(!G||porEquipos())return;const eq=lista().some(p=>p.g)?1:0;
+  if(G)FotoEq.asigna();if(!G||porEquipos())return;const eq=lista().some(p=>p.g)?1:0;
   if(eq!==G.cfg.eq){if(puede()||G.fase==='sala'){G.cfg.eq=eq;G.eqp=0}else G.eqp=1}/* a media ronda se espera: cambiaría las reglas del juego */
   lista().forEach(p=>{if(G.cfg.eq!==1){delete p.m;delete p.cp;delete p.listo;return}
    const g=gente(p);p.m=g.map(({i,n,f})=>({i,n,f}));p.cp=(g.find(m=>m.t===p.id)||g[0]).i;p.listo=true})}
  /* cada segundo, desde latido() */
  function late(){
-  if(!puede()||porEquipos())return;if(G.eqp)asienta();
+  if(G)FotoEq.asigna();if(!puede()||porEquipos())return;if(G.eqp)asienta();
   /* en la isla, quien entró con las cuatro fichas puestas pasa a un equipo */
   const s=Isla.va()&&G.isla;if(s)for(const p of lista())if(lista().length>ISLA&&!s.f.some(f=>f.id===p.id)){const q=lista().filter(x=>s.f.some(f=>f.id===x.id)).sort((a,b)=>gente(a).length-gente(b).length)[0];if(q&&!p.g){const n=p.n;haz(()=>mover([Juntos.ficha(p).i],q.id));toast(n+' entra en «'+q.n+'»');cambio()}}}
 
@@ -127,7 +127,7 @@ const Equipos=(()=>{
  const cambio=()=>{if(G.fase!=='gira')pintar();panel();emitir();pinta()};
  const chapa=(m,p)=>`<button class="qp ${sel.includes(m.i)?'el':''} ${m.t&&!movilVivo(m.t)?'off':''}" data-q="p" data-i="${esc(m.i)}" aria-pressed="${sel.includes(m.i)}">${caraSVG(m.f,p?p.c:'#574a37')}<b>${esc(m.n)}</b>${m.t?TEL:''}</button>`;
  const quienContesta=p=>{const m=p.g.find(m=>m.t===p.id),n=p.g.filter(m=>m.t).length;return !m?'<em>Falta un móvil</em>':`Contesta ${esc(m.n)}${n>1?` · ${n} móviles`:''}`};
- const tarjeta=p=>`<article class="qe ${sinMovil(p)?'falta':''}" data-eq="${esc(p.id)}" style="--c:${p.c}"><header><button data-q="mote" data-id="${esc(p.id)}" title="Cambiar el nombre">${esc(p.n)}</button><small>${quienContesta(p)}</small></header><div class="qg">${p.g.map(m=>chapa(m,p)).join('')}</div>${sel.length&&!p.g.every(m=>sel.includes(m.i))?`<button class="btn sm red qa" data-q="aqui" data-id="${esc(p.id)}">Aquí</button>`:''}</article>`;
+ const tarjeta=p=>`<article class="qe ${sinMovil(p)?'falta':''}" data-eq="${esc(p.id)}" style="--c:${p.c}"><header><button class="bfe" data-foto="${esc(p.id)}" aria-label="Cambiar la foto del equipo" title="Cambiar la foto">${FotoEq.img(p)}</button><button data-q="mote" data-id="${esc(p.id)}" title="Cambiar el nombre">${esc(p.n)}</button><small>${quienContesta(p)}</small></header><div class="qg">${p.g.map(m=>chapa(m,p)).join('')}</div>${sel.length&&!p.g.every(m=>sel.includes(m.i))?`<button class="btn sm red qa" data-q="aqui" data-id="${esc(p.id)}">Aquí</button>`:''}</article>`;
  const hueco=()=>`<article class="qe qvac" data-eq="nuevo"><header><b>Equipo nuevo</b></header><p>${sel.length?'':'Tocad a alguien y ponedlo aquí'}</p>${sel.length?'<button class="btn sm red qa" data-q="aqui" data-id="nuevo">Aquí</button>':''}</article>`;
  function principal(){
   const l=lista(),eq=l.filter(p=>p.g),solos=l.filter(p=>!p.g),sin=G.sin||[],k0=eq.length+vacias,n=Math.max(2,k0+(k0>2&&k0%2&&!(Isla.on()&&k0>=ISLA)?1:0)),/* siempre hay un hueco a mano si queda sitio */tel=l.reduce((a,p)=>a+(p.g?p.g.filter(m=>m.t).length:1),0),max=Math.min(Isla.on()?ISLA:8,tel);
@@ -198,7 +198,7 @@ const Equipos=(()=>{
  const faltas=()=>lista().filter(sinMovil);
  function mesa(){
   const l=lista(),eq=l.filter(p=>p.g),so=l.filter(p=>!p.g),n=eq.length;
-  return`<div class="qmesa ${n>6?'dos tres':n+(so.length?1:0)>3?'dos':''}" data-t="equipos">${eq.map(p=>`<div class="qme ${vivo(p)?'':'off'}" style="--c:${p.c}"><h3>${esc(p.n)}</h3><div>${p.g.slice(0,CABEN).map(m=>`<span>${caraSVG(m.f,p.c)}<b>${esc(m.n)}</b></span>`).join('')}</div>${sinMovil(p)?'<em>Falta un móvil</em>':''}</div>`).join('')}${so.length?`<div class="qme solos"><h3>${n?'Por su cuenta':'Cada uno por su cuenta'}</h3><div>${so.map(p=>`<span>${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></span>`).join('')}</div></div>`:''}</div>`}
+  return`<div class="qmesa ${n>6?'dos tres':n+(so.length?1:0)>3?'dos':''}" data-t="equipos">${eq.map(p=>`<div class="qme ${vivo(p)?'':'off'}" style="--c:${p.c}"><h3>${FotoEq.img(p)}${esc(p.n)}</h3><div>${p.g.slice(0,CABEN).map(m=>`<span>${caraSVG(m.f,p.c)}<b>${esc(m.n)}</b></span>`).join('')}</div>${sinMovil(p)?'<em>Falta un móvil</em>':''}</div>`).join('')}${so.length?`<div class="qme solos"><h3>${n?'Por su cuenta':'Cada uno por su cuenta'}</h3><div>${so.map(p=>`<span>${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></span>`).join('')}</div></div>`:''}</div>`}
  /* lo que va al pie de la sala. '' si no hay nada que avisar */
  function aviso(){const f=faltas(),s=G.sin||[];return f.length?`A ${esc(Juntos.y(f.map(p=>'«'+p.n+'»')))} le${f.length>1?'s':''} falta un móvil.`:s.length?`${esc(s.length>3?s.length+' personas':Juntos.y(s.map(m=>m.n)))} sin móvil y sin equipo: así no juega${s.length>1?'n':''}.`:''}
 
@@ -209,12 +209,12 @@ const Equipos=(()=>{
  const boton=ya=>E.jun?`<button class="btn ghost" data-m="qabre" ${ya||''}>${E.fase==='sala'?'Cambiar de equipo':'Equipos'}</button>`:'';
  function movil(p){
   const eq=E.js.filter(x=>x.g),ya=Juntos.quieto()?'disabled':'',mio=p.g;
-  return[`<h2>¿En qué equipo vas?</h2>${ya?'<p class="yendo">Un momento…</p>':''}<div class="qml">${eq.map(x=>{const si=x.id===p.id;return`<div class="qmt ${si?'mio':''}" style="--c:${x.c}"><h3>${esc(x.n)}</h3><div class="qmc">${x.g.map(m=>`<span>${caraSVG(m.f,x.c)}<small>${esc(m.n)}</small></span>`).join('')}</div>${si?'<p>Es tu equipo</p>':`<button class="btn red" data-m="qva" data-a="${esc(x.id)}" data-n="${esc(x.n)}" ${ya}>Entrar en este</button>`}</div>`}).join('')||'<p>Todavía no hay equipos. Crea uno y los demás podrán entrar.</p>'}</div>${eq.some(x=>x.id!==p.id)||!eq.length?`<button class="btn big red" data-m="qva" data-a="azar" ${ya}>Al azar</button>`:''}${mio&&mio.length===1?'':`<button class="btn big" data-m="qva" data-a="nuevo" ${ya}>Crear equipo</button>`}<button class="btn big ghost" data-m="qva" data-a="solo" ${ya}>Voy solo</button>${M.jt&&M.jt.sola?'':'<button class="btn ghost" data-m="qcierra">Volver</button>'}`,'arma'+ya+JSON.stringify(eq.map(x=>[x.id,x.n,x.g.map(m=>m.n+m.f)]))+p.id+!!mio]}
+  return[`<h2>¿En qué equipo vas?</h2>${ya?'<p class="yendo">Un momento…</p>':''}<div class="qml">${eq.map(x=>{const si=x.id===p.id;return`<div class="qmt ${si?'mio':''}" style="--c:${x.c}"><h3>${FotoEq.img(x)}${esc(x.n)}</h3><div class="qmc">${x.g.map(m=>`<span>${caraSVG(m.f,x.c)}<small>${esc(m.n)}</small></span>`).join('')}</div>${si?'<p>Es tu equipo</p>':`<button class="btn red" data-m="qva" data-a="${esc(x.id)}" data-n="${esc(x.n)}" ${ya}>Entrar en este</button>`}</div>`}).join('')||'<p>Todavía no hay equipos. Crea uno y los demás podrán entrar.</p>'}</div>${eq.some(x=>x.id!==p.id)||!eq.length?`<button class="btn big red" data-m="qva" data-a="azar" ${ya}>Al azar</button>`:''}${mio&&mio.length===1?'':`<button class="btn big" data-m="qva" data-a="nuevo" ${ya}>Crear equipo</button>`}<button class="btn big ghost" data-m="qva" data-a="solo" ${ya}>Voy solo</button>${M.jt&&M.jt.sola?'':'<button class="btn ghost" data-m="qcierra">Volver</button>'}`,'arma'+ya+JSON.stringify(eq.map(x=>[x.id,x.n,x.g.map(m=>m.n+m.f)]))+p.id+!!mio]}
  /* entre juegos: en la sala, quién va contigo; después, un solo botón */
  function bloque(p){
   if(!E.jun)return '';const ya=Juntos.quieto()?'disabled':'';if(E.fase!=='sala')return`<div class="jun">${boton(ya)}</div>`;
-  return`<div class="jun">${p.g?`<button class="btn ghost" data-m="jmote" ${ya}>Cambiar el nombre del equipo</button>`:''}${p.g||E.pe||E.js.some(x=>x.g)?boton(ya):`<button class="btn" data-m="qabre" ${ya}>Formar equipos</button>`}</div>`+Juntos.botonEq(p)}
- const dentroM=p=>{const o=p.g.filter(m=>m.t).length>1;return`<div class="espera corta"><h2>Vas en «${esc(p.n)}»</h2><p>${p.g.length<2?'Que entren los demás: tu equipo ya sale en sus móviles.':o?'Contestáis todos desde <b>este móvil</b>. Los otros quedan de reserva.':'Contestáis todos desde <b>este móvil</b>.'}</p></div>${mvOrla(p,p.g,(p.g.find(m=>m.t===p.id)||{}).i)}`};
+  return`<div class="jun">${p.g?`<button class="btn ghost" data-m="jmote" ${ya}>Cambiar el nombre del equipo</button>`+FotoEq.boton(p,ya):''}${p.g||E.pe||E.js.some(x=>x.g)?boton(ya):`<button class="btn" data-m="qabre" ${ya}>Formar equipos</button>`}</div>`+Juntos.botonEq(p)}
+ const dentroM=p=>{const o=p.g.filter(m=>m.t).length>1;return`${FotoEq.img(p,'gr')}<div class="espera corta"><h2>Vas en «${esc(p.n)}»</h2><p>${p.g.length<2?'Que entren los demás: tu equipo ya sale en sus móviles.':o?'Contestáis todos desde <b>este móvil</b>. Los otros quedan de reserva.':'Contestáis todos desde <b>este móvil</b>.'}</p></div>${mvOrla(p,p.g,(p.g.find(m=>m.t===p.id)||{}).i)}`};
  Object.assign(ACM,{
   qabre(){M.jt={};pintarM()},qcierra(){M.jt=null;pintarM()},
   qva(b){

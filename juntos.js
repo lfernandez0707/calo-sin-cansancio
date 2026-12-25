@@ -100,6 +100,7 @@ const Juntos=(()=>{
   if(m.t==='va'){const t=Equipos.pide(m);if(t)toast(t);else if(t==='')pinta();return true}
   if(m.t==='lleva'){if(c&&releva(c.a,m.id)){Equipos.asienta();toast('Ahora contesta '+nomT(m.id));if(G.fase!=='gira')pintar();panel();emitir()}return true}
   if(m.t==='mote'&&typeof m.n==='string'){const g=grupoDe(m.id);if(g){const t=m.eq?moteEq(g.e,m.n):mote(g,m.n);if(t)toast(t)}return true}
+  if(m.t==='foto'){const g=grupoDe(m.id),t=g&&FotoEq.cambia(g,m.f);if(t)toast(t);return true}
   if(m.t==='adios'&&G.fase==='sala'){if(!adios(m.id))return false;pinta();return true}
   if(m.t==='cara'&&m.f!==undefined&&p&&p.g){/* con «a» es de Cara a cara: quién ha ganado */const x=mia(p);if(caraOk(m.f,m.id)&&x&&x.f!==m.f){olvidaFam(x.f,x.n);x.f=m.f;x.i=Personajes.vale(m.f)?m.f:'x'+azar(4);apuntaFam(m.f,x.n);pon(p);Equipos.asienta();if(G.fase==='sala')pintar();else fichas();emitir()}return true}
   return !p&&!!c}
@@ -135,21 +136,21 @@ const Juntos=(()=>{
   if(!redM.vivo()||orden.n&&Date.now()-orden.t<1500)return;orden.n++;orden.t=Date.now();redM.decir(orden.o)}
  setInterval(()=>{if(M&&orden)manda()},500);
  /* llega el estado y este móvil no representa a nadie */
- function otro(){M.nuevo=false;M.sin=0;M.paso='';M.acompana=1;pend=env=null;edita=false;if(!puedeM())M.jt=null;const g=miGrupo();if(g&&g.g)M.n=yoSoy(g).n;pintarM();marca()}
+ function otro(){M.nuevo=false;M.sin=0;M.paso='';M.acompana=1;pend=env=null;edita=false;if(!puedeM())M.jt=null;if(M.jt&&M.jt.sola){M.jt=null;M.eligio=1}/* ya tiene equipo: no hace falta preguntarle */const g=miGrupo();if(g&&g.g)M.n=yoSoy(g).n;pintarM();marca()}
  function moteM(p){pideMote({t:'Nombre del equipo',de:y(p.g.map(m=>m.n)),ahora:p.mo||'',max:MOTEQ,quitar:'Usar nuestros nombres',vale:n=>!cogido(n,E.js,nomEq(),p.id),
   pon:n=>{pide({t:'mote',n},()=>{const g=miGrupo();return !g||(n?g.n===n:!g.mo)});pintarM()}})}
  /* la tele manda solo los equipos con gente; los demás, por su nombre de siempre */
  const nomEq=()=>EQUIPOS.map((e,i)=>((E.eq||[]).find(x=>x.i===i)||e).n);
  const deEq=p=>(E.eq||[]).find(x=>x.i===p.e);
  const botonEq=p=>{const e=!E.uno&&deEq(p);return e?`<div class="jun"><button class="btn ghost" data-m="jmoteq" ${orden?'disabled':''}>Mote del equipo «${esc(e.n)}»</button></div>`:''};
- const botonM=(p,ya)=>p.g?`<button class="btn ghost" data-m="jmote" ${ya}>Cambiar el nombre del equipo</button>`:'';
+ const botonM=(p,ya)=>p.g?`<button class="btn ghost" data-m="jmote" ${ya}>Cambiar el nombre del equipo</button>`+FotoEq.boton(p,ya):'';
  function esMio(p){if(M.acompana){M.acompana=0;vibra([60,40,60]);toast('Ahora contestáis desde este móvil')}if(M.jt&&!puedeM()){M.jt=null;toast('Podréis cambiar de equipo antes del próximo juego')}M.n=yoSoy(p).n}
  const los=g=>g.filter(m=>m.t!==M.id);
  function pintaOtro(){
   const p=miGrupo();if(!p||!p.g){mvMarco('conx','<section class="hoja mov">'+espera('Tu equipo está fuera','Pedid a quien lleva la tele que os readmita.')+'<button class="btn ghost" data-m="sal">Salir</button></section>');return}
   const rep=p.g.find(m=>m.t===p.id)||p.g[0],ya=orden?'disabled':'';mvMarco('con','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div></section>');mvPon('mvcab',cabM(p));
   if(M.jt){mvPon('mvcuerpo',...Equipos.movil(p));return}
-  mvPon('mvcuerpo',`<div class="espera corta"><h2>Vas en «${esc(p.n)}»</h2><p>Contesta el móvil de <b>${esc(rep.n)}</b>.</p></div>${mvOrla(p,p.g,rep.i)}<button class="btn big red" data-m="jlleva" ${ya}>Contestar desde este móvil</button>${botonM(p,ya)}${Equipos.boton(ya)}${E.fase==='sala'?'<button class="btn ghost" data-m="sal">Salir de la sala</button>':''}`)}
+  mvPon('mvcuerpo',`${FotoEq.img(p,'gr')}<div class="espera corta"><h2>Vas en «${esc(p.n)}»</h2><p>Contesta el móvil de <b>${esc(rep.n)}</b>.</p></div>${mvOrla(p,p.g,rep.i)}<button class="btn big red" data-m="jlleva" ${ya}>Contestar desde este móvil</button>${botonM(p,ya)}${Equipos.boton(ya)}${E.fase==='sala'?'<button class="btn ghost" data-m="sal">Salir de la sala</button>':''}`)}
  Object.assign(ACM,{
   jmote(){A();const g=miGrupo();if(g&&!orden)moteM(g)},
   jmoteq(){A();const p=yo(),e=p&&deEq(p);if(!e||orden)return;const suyo=E.mq&&E.mq.includes(p.e)?e.n:'';pideMote({t:'Mote del equipo '+e.n,ahora:suyo,max:MOTEQ,quitar:'Sin mote',vale:n=>!cogido(n,E.js,nomEq(),p.e),pon:n=>{pide({t:'mote',eq:1,n},()=>{const q=yo(),x=q&&deEq(q);return !x||(n?x.n===n:!(E.mq||[]).includes(q.e))});pintarM()}})},
