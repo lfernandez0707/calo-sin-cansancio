@@ -487,6 +487,7 @@ const CASOS={
   for(const r of[x,y,z,cap]){await pulsa(r);calma();await pausa(1000);await toca(de(s.G.d.jz),'[data-m=ltno]');await hasta(()=>q()!=='v'||s.G.fase!=='jugar',4000);if(r!==cap)await hasta(()=>q()==='c',6000)}await enFase(s,'reveal',G=>G.ronda===2);comprueba(!Object.keys(s.G.d.pts).length,'fallan todos: la ronda acaba sin turrones');
   /* 3: nadie toca nada */
   await enFase(s,'jugar',G=>G.ronda===3);await hasta(()=>{T('G.let.iv=.3;if(G.let.t>Date.now()+400)G.let.t=Date.now()+200');return s.G.fase!=='jugar'},45000,'nadie pulsa y acaba sola');comprueba(!Object.keys(s.G.d.pts||{}).length,'nadie cobra');s.mudo=0}},
+ letraspuno:{t:'El panel con pulsador y un móvil por equipo',n:3,op:{antes:"G.cfg.juegos=['letras'];pintar();emitir()",uno:1,juegos:['letras']}},
  letraspeq:{t:'El panel con pulsador y dos equipos: falla uno y queda fuera su equipo; acierta otro y cobra entero',n:4,op:{antes:"G.cfg.eq=2;G.cfg.juegos=['letras'];emitir()",juegos:['letras'],irregular:true,eqs:1},async eventos(s){
   const T=c=>lee(s.tele,c),de=id=>s.robots.find(r=>r.M&&r.M.id===id),q=()=>s.G.d.paso[0],eq=r=>s.G.j[r.M.id].e,toca=(r,x)=>hasta(()=>r.toca(x),5000,x+' en '+r.nombre);
   const pulsa=async r=>{await hasta(()=>r.q('[data-m=ltpulsa]:not(:disabled)'),6000);r.toca('[data-m=ltpulsa]');await hasta(()=>s.G.d.tu===r.M.id&&q()==='v',4000,'pulsa '+r.nombre)};
