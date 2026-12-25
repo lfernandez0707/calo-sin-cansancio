@@ -1,0 +1,7 @@
+/* ¿Quién asoma? Se carga antes de corto.css; todo empieza por as */
+.card.ask{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3vw}.ask canvas{flex:none;width:calc(var(--z)*54vh);height:calc(var(--z)*54vh);border:6px solid var(--ink);border-radius:18px;background:#e9d9b4}
+.asx{flex:0 1 42vw;min-width:0}.asx ol{list-style:none;margin:.5em 0 0;padding:0;display:grid;gap:.35em}.asx li{font:400 calc(var(--z)*1.9em)/1.15 var(--tit);padding:.1em .5em;border:4px solid var(--ink);border-radius:14px;background:var(--cr)}
+.asf canvas{width:calc(var(--z)*40vh);height:calc(var(--z)*40vh)}.asf .asx{flex:1 1 50vw}
+/* móvil */
+.asb{display:grid;grid-template-columns:1fr 1fr;gap:12px}.asb button{min-height:min(24vh,170px);padding:.4em;border:5px solid var(--ink);border-radius:20px;background:var(--yel);color:var(--ink);font:400 min(7.4vw,34px)/1.12 var(--tit);overflow-wrap:break-word;touch-action:manipulation}.asb button:active{transform:translateY(4px)}
+.asb button:nth-child(2){background:#9fd0c8}.asb button:nth-child(3){background:#f2b5a4}.asb button:nth-child(4){background:#d9c4e6}

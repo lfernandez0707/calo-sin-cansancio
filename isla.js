@@ -75,6 +75,7 @@ const Isla=(()=>{
    if((g==='cerca'||g==='time')&&d.res&&G.it){const l=js.map(p=>d.res[p.id]).filter(r=>r!==undefined).map(r=>g==='time'?r.x:-Math.abs(r-G.it.a));if(l.length)o[f.id]=Math.max(...l);return}
    /* sin pasarse, y las parejas en orden: aunque por equipos solo cobre el mejor, aquí hace falta el puesto de todos */
    if(d.res&&(g==='porc'||g==='crono'||g==='precio'&&d.m!=='duelo'||g==='linea')){const t=g==='crono'?d.obj:g==='linea'?6:d.a,l=js.map(p=>d.res[p.id]).filter(r=>r!==undefined).map(r=>r<0?-1e12:r>t?-1e9-(r-t):r);if(l.length)o[f.id]=Math.max(...l);return}
+   if(d.ord){const l=js.map(p=>d.ord[p.id]).filter(x=>x!==undefined);if(l.length)o[f.id]=Math.max(...l);return}/* cada juego dice su orden */
    /* de cada equipo sale una persona: vale lo que saque */
    if(g==='busca'){o[f.id]=Math.max(0,...js.map(p=>d.pts[p.id]||0));return}
    const l=js.filter(p=>vivo(p)||d.pts[p.id]);o[f.id]=l.reduce((a,p)=>a+(d.pts[p.id]||0),0)/Math.max(1,l.length)});
