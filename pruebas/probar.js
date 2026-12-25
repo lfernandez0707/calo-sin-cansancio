@@ -23,14 +23,14 @@
  const salidas={'dejarla':()=>Probar.fin(),'desde el móvil':()=>oir({t:'prueba',a:'deja',id:cap(),k:G.k}),'saltar la ronda':()=>saltar('ronda'),'hasta el final':async id=>{const f=await juega(id);if(f!=='reveal')return'no llega a la solución: '+f+' '+(G.d.paso||G.d.est||'');
    if(!lista().every((p,i)=>p.s===7+i*3))return'ha sumado turrones';if(textoSeguir()!=='Volver a las reglas')return'el botón dice '+textoSeguir();seguir()}};
  const equipos0=[0,2,1];
- for(const eq of equipos0){G.fase='sala';ajustar('eq',eq);if(eq===1)lista().forEach((p,i)=>oir({t:'equipo',id:p.id,n:'Eq'+i,listo:1,cp:'@'+(2*i+1),m:[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k)}))}));
+ for(const eq of equipos0){G.fase='sala';if(eq!==1){Equipos.solos();G.sin=[]}ajustar('eq',eq);if(eq===1){/* cada móvil con alguien más */vivos();lista().map(p=>p.id).forEach((id,i)=>{const x='@'+(i+1);Equipos.apunta([{i:x,n:'P'+i,f:x}]);Equipos.mover([x],id)});di(G.cfg.eq===1&&lista().every(p=>p.g.length===2&&p.m.length===2),'equipos de dos con un móvil')}
   const mal=[];let n=0;
   for(const j of JUEGOS)for(const [t,sale] of Object.entries(salidas)){
    if(eq&&t!=='hasta el final')continue;prepara();cartel(j.id);if(faltan())continue;n++;const a=foto();Probar.empieza();
    if(!G.prueba||G.fase==='cartel'){mal.push(j.id+' no empieza');continue}if(G.final)mal.push(j.id+' con turrones dobles');
    let e='';try{e=await sale(j.id)||''}catch(x){e=x.message}const b=foto();if(e||G.fase!=='cartel'||a!==b||G.prueba){let i=0;while(a[i]===b[i]&&i<a.length)i++;mal.push(`${j.id} (${t}) ${e||G.fase} ${a===b?'':a.slice(i-30,i+50)+' ≠ '+b.slice(i-30,i+50)}`);if(G.prueba)Probar.fin()}}
-  di(!mal.length&&n>15,`${['cada uno con su móvil','un móvil por equipo','por equipos'][eq]}: ${n} pruebas dejan la partida como estaba${mal.length?'\n     '+mal.join('\n     '):''}`)}
- G.fase='sala';ajustar('eq',0);
+  di(!mal.length&&n>15,`${['cada uno con su móvil','en equipos','equipos de varios jugadores (forma antigua)'][eq]}: ${n} pruebas dejan la partida como estaba${mal.length?'\n     '+mal.join('\n     '):''}`)}
+ G.fase='sala';ajustar('eq',0);Equipos.solos();G.sin=[];
  /* botones, y lo que viaja al móvil */
  prepara();cartel('cerca');const u=()=>DICE.at(-1);di(u().prueba===2&&document.querySelector('[data-pr=va]').textContent==='Probar','el cartel ofrece «Probar» en la tele y en el móvil');
  oir({t:'prueba',a:'va',id:ID(3),k:G.k});di(!G.prueba,'solo quien lleva el mando puede empezarla');

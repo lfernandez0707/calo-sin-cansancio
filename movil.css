@@ -97,7 +97,7 @@ input[aria-invalid=true]{border-bottom-color:var(--red);background:#fff0e6}
 .espera.corta{padding:3vh 0 1vh}
 .orla{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}.orla>div{width:92px;text-align:center}.orla .cara{height:92px}.orla b{display:block;font:400 18px/1.1 var(--tit);color:var(--c);overflow-wrap:anywhere}.orla i{display:inline-block;background:var(--red);color:var(--cr);font:400 14px/1.5 var(--tit);padding:0 8px;transform:rotate(-2deg)}
 .soy{text-align:center;background:var(--card);border:var(--bd);border-top:12px solid var(--c);padding:16px 12px;animation:suelta .4s}.soy .cara{display:block;margin:auto;height:min(40vh,300px)}.soy span{display:block;font-style:italic;color:var(--mut);font-size:19px;margin-top:8px}.soy b{display:block;font:400 clamp(38px,13vw,58px)/1.05 var(--tit);color:var(--c);overflow-wrap:anywhere}
-.teclado .vais .cara{height:44px}.names .puesto{opacity:.55}
+.teclado .vais .cara{height:44px}.names .puesto{background:#e3d5b0;color:var(--mut)}.names .puesto .cara{opacity:.5}
 .sabido label,.sabido #nom{display:none}
 .soytu{text-align:center;margin-bottom:10px}.soytu .cara{display:block;height:min(26vh,190px);margin:0 auto 8px}.teclado .soytu .cara{height:72px}.teclado .soytu .btn{display:none}
 @media (orientation:landscape) and (max-height:500px){.mov .gal{grid-template-columns:repeat(6,minmax(0,1fr))}.mov .repr{grid-template-columns:repeat(4,minmax(0,1fr))}.vais{grid-template-columns:repeat(2,minmax(0,1fr))}.soy .cara{height:38vh}}

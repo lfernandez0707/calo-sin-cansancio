@@ -94,5 +94,12 @@ const Maletin=(()=>{
  JUEGOS.push({id:'maletin',min:3,seg:60,name:'El maletín',wl:['El','maletín'],color:'#7a4a1c',pasos:['Salen dos con un maletín cada uno: en uno hay premio y en el otro, carbón.','Uno mira el suyo en el móvil y puede mentir. El otro decide si los cambian.','El premio son 5 turrones. En la segunda ronda, el maletín de oro da 10.','Los demás apuestan quién gana: +3.']});
  CON_SUSPENSE.push('maletin');
  DIB.maletin=()=>`<div class="dib mlm2">${maleta('#c8281c','premio')}</div>`;
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={valida:1,bandos:()=>['mira','decide'].filter(r=>G.j[G.d[r]]).map(r=>({n:quien(r).n,c:quien(r).c,ids:[G.d[r]]})),
+  recalcula:(R,s,q)=>{const d=G.d,ap=d.votos||(d.votos={});q.forEach(i=>delete ap[i]);s.forEach(i=>{if(i!==d.mira&&i!==d.decide)ap[i]=d.gana});const p=puntos({mira:d.mira,decide:d.decide},d.gana,ap,d.oro);q.forEach(i=>delete p[i]);return p},
+  turno:()=>{if(G.fase!=='jugar')return[];const du=Isla.duelistas(),l=r=>lista().filter(p=>!du||Isla.fichaDe(p)===Isla.fichaDe(G.j[G.d[r]]||p)).map(p=>[p.id,p.n]);return[{k:'mira',t:'Mira su maletín',va:G.d.mira,l:l('mira')},{k:'decide',t:'Decide',va:G.d.decide,l:l('decide')}]},
+  /* otra pareja: se reparten de nuevo los maletines, que el de antes ya lo ha visto alguien */
+  pon:(k,i)=>{const d=G.d,p=[d.mira,d.decide],n=k==='mira'?0:1,C=G.rep.mal,V=G.rep.mira;if(p[n]===i)return false;if(p[1-n]===i)p.reverse();else p[n]=i;devuelve();p.forEach(x=>C[x]=(C[x]||0)+1);V[p[0]]=(V[p[0]]||0)+1;
+   G.mal={con:ROLES[crypto.getRandomValues(new Uint8Array(1))[0]&1],par:p};G.k=azar(4);G.resp={};G.d={q:d.q,mira:p[0],decide:p[1],oro:d.oro,pr:d.pr,ap:d.ap};G.tot=segDe('maletin');G.hasta=Date.now()+G.tot*1000;fase('jugar')}};
  return{PREMIO,APUESTA,ganador,puntos,pareja,maleta,plantea,devuelve,recibe,trato,cierra,intriga,tele,movil,sale};
 })();

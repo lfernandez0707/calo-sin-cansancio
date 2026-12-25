@@ -11,7 +11,6 @@
 .entele .hoja .btn.big.red:is(:hover,:active){animation:none}
 /* pantalla completa: un icono, para no tapar el juego */
 #llena,.entele #llena{width:48px;padding:0;font-size:0;border-radius:7px;box-shadow:0 4px 0 #0b0805;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9f1dc' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E") 50%/26px no-repeat}
-body.entele:has(#llena:not([hidden])) :is(.ghead,.fecha){padding-right:64px}
 /* la guirnalda cuelga del borde y no tapa el texto al bajar */
 body:not(.entele)::before{position:absolute}
 body::before{animation:luces 2.4s steps(2) infinite}@keyframes luces{50%{filter:brightness(1.28) saturate(1.2)}}

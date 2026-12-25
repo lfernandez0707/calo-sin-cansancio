@@ -9,11 +9,12 @@
 .bum{display:grid;grid-template-columns:repeat(var(--co),minmax(0,auto));justify-content:center;gap:.35em .6em;margin:.35em 0}.bum>div{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:.4em;padding:.12em .4em;background:var(--cr);border:4px solid var(--c);border-radius:16px;text-align:left}
 .bum .cara{height:2em;width:auto}.bum button{min-height:44px;font:800 .85em/1 var(--txt);color:var(--ink);background:#fffaf0;border:3px solid var(--ink);border-radius:999px;padding:.3em .7em;white-space:nowrap;cursor:pointer}
 .bum [data-b=ori][aria-pressed=true]{background:var(--yel)}.bum .no{opacity:.72}.bum .no b{text-decoration:line-through}.bum [data-b=vale][aria-pressed=false]{background:var(--red);color:#fff}
-.bum:has(>:nth-child(9)){font-size:.76em}.bum:has(>:nth-child(9)) .cara{display:none}
+.bum:has(>:nth-child(9)){font-size:.76em}.bum:has(>:nth-child(9)) .cara{display:none}.bum:has(>:nth-child(9))>div{gap:.25em;padding:.1em .3em}.bum:has(>:nth-child(9)) button{padding:.3em .5em}.bum:has(>:nth-child(9)) button span{display:none}.bum:has(>:nth-child(9)) button[data-b=ori]{font-size:1.15em}.bum:has(>:nth-child(13)){gap:.2em .5em}.bum:has(>:nth-child(13)) button{min-height:min(44px,5.4vh)}
+@media (max-width:860px){.bum{grid-template-columns:repeat(2,minmax(0,auto))}}
 /* móvil */
 .mov .btn.big.butengo{width:100%;min-height:min(26vh,190px);font-size:min(12vw,54px)!important;line-height:1.05;border-radius:36px!important;padding-inline:.2em}
 .mov .bup h2{font-size:23px;line-height:1.14;overflow-wrap:normal}
-.mov #mvcuerpo:has([data-m=bsit]) .dib{width:auto;height:min(26vh,230px)}.mov #mvcuerpo:has([data-m=bsit]) .mvpose{height:min(22vh,220px)}
+.mov #mvcuerpo:has([data-m=bsit]) :is(.dib,.cj){width:auto;height:min(26vh,230px)}.mov #mvcuerpo:has([data-m=bsit]) .mvpose{height:min(22vh,220px)}
 .busa{display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px}.busa .cara{height:76px;width:auto}.busa b{font:400 26px/1.1 var(--tit)}
 .busi{width:100%}.busi h3{margin:0 0 8px;font-size:20px;text-align:center}.busi>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .busi button,.buz button{min-height:48px;padding:4px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--cr);color:var(--ink);font:800 17px/1.1 var(--txt)}.busi button:disabled,.buz button:disabled{opacity:.5}

@@ -1,26 +1,28 @@
 /* ================= RULETA DEL AMIGO INVISIBLE =================
    Página suelta: decide en qué orden escoge cada uno. Usa de comun.js el sonido, el confeti y el tictac.
    Los nombres salen de comun.js, o de este navegador (calo-familia) si se han corregido.
-   calo-amigo guarda personajes (@1…@16), no nombres: sal = los que ya han salido, va = el de la tirada en marcha.
+   calo-amigo guarda personajes (@1, @2…), no nombres: sal = los que ya han salido, va = el de la tirada en marcha.
    Con móviles, además, se vota quién ha hecho cada regalo. Todo lo que se ve sale de `est`:
    codigo = sala; sit = {persona: móvil}; voto = ronda abierta {x, k, fase: votar|quien, votos: {persona: {a, s}}};
    hechas = regalos ya abiertos {x, k, real, votos}: real es quien lo hizo y falta si no se ha apuntado;
    mejor = votación del mejor regalo {k, fase: previa|votar|sus|fin, paso, votos}; fin = se ha terminado antes de tiempo;
+   tot = cuántos personajes había al empezar: quien se suma al juego después no entra en una ruleta a medias;
    pant = sala | rev | tabla | podio | ''.
    Los puntos no se guardan: se cuentan de `hechas`, y por eso corregir o deshacer nunca los descuadra. */
 let spinning=false; /* lo mira spinTicks() */
-const TOTAL=16,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1)),COLORES=['#c8281c','#1f6f78','#e09a1c','#2f6b3a','#7a3b6b','#c2571a'];
+const TOTAL=AFORO,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1)),COLORES=['#c8281c','#1f6f78','#e09a1c','#2f6b3a','#7a3b6b','#c2571a'];
 const lee=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'?o:null}catch(e){return null}},guarda=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){toast('Este navegador no deja guardar: no recargues la página')}};
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fam=leeFamilia(),est,giro=0,girando=false,editando=false,abierta=0,lista=[];
 function leeEstado(){const g=lee('calo-amigo')||{},ob=x=>x&&typeof x==='object'?x:null;
- est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],mejor:ob(g.mejor),fin:g.fin?1:0,pant:g.pant||''}}
+ est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],mejor:ob(g.mejor),fin:g.fin?1:0,pant:g.pant||''};
+ est.tot=est.sal.length||est.va||est.hechas.length||est.voto?Math.min(TOTAL,+g.tot||16):TOTAL}
 leeEstado();
-const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=3" alt="">`;
 /* el regalo de esta persona es un extra: sale siempre la primera, lo da a quien quiera y quien lo recibe sigue en la ruleta.
    Tampoco se descarta como autora en las votaciones, porque no gasta el turno de nadie */
 const EXTRA='@14',faltaExtra=()=>!!nombre(EXTRA)&&vivos().length>2&&!est.sal.includes(EXTRA)&&!est.fin;
-const vivos=()=>IDS.filter(nombre),quedan=()=>vivos().filter(id=>!est.sal.includes(id));
+const vivos=()=>IDS.slice(0,est.tot).filter(nombre),quedan=()=>vivos().filter(id=>!est.sal.includes(id));
 /* el último no se guarda: sale solo cuando no queda nadie más */
 const orden=()=>{const o=est.sal.filter(nombre),q=quedan();return q.length===1&&o.length?[...o,q[0]]:o};
 const apunta=()=>{guarda('calo-amigo',est);emite()};
@@ -36,7 +38,7 @@ function disco(l){
  for(let i=0;i<32;i++)c+=`<circle cx="${xy(i*11.25,98.5).replace(' ','" cy="')}" class="lz ${i%2?'o':''}" r="1.7" fill="${i%2?'#f0b428':'#fff6dc'}"/>`;
  return `<svg viewBox="-104 -104 208 208"><circle r="103" fill="#1b120c"/>${p}${t}<circle r="${R}" fill="none" stroke="#1b120c" stroke-width="2.4"/>${c}<circle r="18.5" fill="#1b120c"/><circle r="16.5" fill="#fdf4da"/><clipPath id="cc"><circle r="16.5"/></clipPath><g clip-path="url(#cc)"><image href="img/corto/p1.webp" x="-17" y="-16" width="34" height="35" preserveAspectRatio="xMidYMin meet"/></g></svg>`}
 /* cada nombre, lo más grande que quepa entre el centro y el borde: primero se estrecha la letra y, si no basta, se achica */
-function encaja(){const t=document.querySelectorAll('.nom'),s=Math.min(15,9.8*TOTAL/t.length),HUECO=64;t.forEach(e=>{e.removeAttribute('transform');e.setAttribute('font-size',s);const w=e.getComputedTextLength(),x=Math.min(1,Math.max(.7,HUECO/w));if(w*x>HUECO)e.setAttribute('font-size',s*HUECO/(w*x));if(x<1)e.setAttribute('transform',`scale(${x} 1)`)})}
+function encaja(){const t=document.querySelectorAll('.nom'),s=Math.min(15,9.8*16/t.length),HUECO=64;t.forEach(e=>{e.removeAttribute('transform');e.setAttribute('font-size',s);const w=e.getComputedTextLength(),x=Math.min(1,Math.max(.7,HUECO/w));if(w*x>HUECO)e.setAttribute('font-size',s*HUECO/(w*x));if(x<1)e.setAttribute('transform',`scale(${x} 1)`)})}
 
 const fila=(id,i)=>`<li><b>${i+1}</b>${busto(id)}<span>${esc(nombre(id))}</span></li>`;
 const boton=(id,t,off)=>`<button class="btn sm ghost" id="${id}"${off?' disabled':''}>${t}</button>`;
@@ -52,7 +54,7 @@ function pinta(){
  if(est.pant==='sala')pSala();else if(v)v.fase==='votar'?pVota():pQuien();else if(est.pant==='rev'&&ultima()&&ultima().real)pRev();else if(est.pant==='tabla')pTabla();
  else if(!acabado()||!conMoviles()&&!est.hechas.length)pRuleta();else if(m==='votar')pMejor();else if(m==='sus')pSus();else if(m==='fin')est.pant==='podio'?pPodio():pFin();else pPrevia();
  pon('volver',atras);pon('pasa',pasar);
- pon('atras',deshacer);pon('nuevo',()=>pregunta('¿Empezar de nuevo?','Todos vuelven a la ruleta y se borra '+(est.hechas.length?'el orden, los votos y la clasificación.':'el orden que ha salido.'),'Empezar de nuevo',()=>{Object.assign(est,{sal:[],va:null,voto:null,hechas:[],mejor:null,fin:0,pant:''});apunta();pinta()}));
+ pon('atras',deshacer);pon('nuevo',()=>pregunta('¿Empezar de nuevo?','Todos vuelven a la ruleta y se borra '+(est.hechas.length?'el orden, los votos y la clasificación.':'el orden que ha salido.'),'Empezar de nuevo',()=>{Object.assign(est,{tot:TOTAL,sal:[],va:null,voto:null,hechas:[],mejor:null,fin:0,pant:''});apunta();pinta()}));
  pon('nombres',escribe);pon('movs',abreSala);pon('fallos',corregir);
  const p=document.querySelector('[data-prin]');if(p)p.focus({preventScroll:true});emite()}
 function pExtra(){const n=esc(nombre(EXTRA));
@@ -98,19 +100,19 @@ function deshacer(){if(girando||abierta)return;const l=est.sal.filter(nombre),n=
 /* la lista: una línea por personaje, para que cada nombre conserve su caricatura */
 function escribe(){
  if(girando||abierta)return;editando=true;const hay=vivos().length>1;
- $('app').innerHTML=`<form class="hoja escribe" novalidate><h1>¿Quién entra en la ruleta?</h1><p>Un nombre por línea. Quien no participe, en blanco.</p><div class="lineas">${IDS.map((id,i)=>`<label>${busto(id)}<input maxlength="${LARGO}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="Nombre ${i+1}" value="${esc(nombre(id))}"></label>`).join('')}</div><p class="fallo" id="mal" role="alert"></p><p class="row"><button class="btn red">Guardar la lista</button>${hay&&fam.fijo?'<button type="button" class="btn ghost" id="deja">Dejarla como estaba</button>':''}</p></form>`;
+ $('app').innerHTML=`<form class="hoja escribe" novalidate><h1>¿Quién entra en la ruleta?</h1><p>Un nombre por línea. Quien no participe, en blanco.</p><div class="lineas">${IDS.slice(0,est.tot).map((id,i)=>`<label>${busto(id)}<input maxlength="${LARGO}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="Nombre ${i+1}" value="${esc(nombre(id))}"></label>`).join('')}</div><p class="fallo" id="mal" role="alert"></p><p class="row"><button class="btn red">Guardar la lista</button>${hay&&fam.fijo?'<button type="button" class="btn ghost" id="deja">Dejarla como estaba</button>':''}</p></form>`;
  const f=document.querySelector('.escribe'),c=[...f.querySelectorAll('input')];c[0].focus();
  if($('deja'))$('deja').onclick=pinta;
- c.forEach((e,i)=>{e.onkeydown=k=>{if(k.key==='Enter'&&i<TOTAL-1&&!k.isComposing){k.preventDefault();c[i+1].focus();c[i+1].select()}};
+ c.forEach((e,i)=>{e.onkeydown=k=>{if(k.key==='Enter'&&i<c.length-1&&!k.isComposing){k.preventDefault();c[i+1].focus();c[i+1].select()}};
   /* pegar una lista entera reparte los nombres desde esta línea */
-  e.onpaste=k=>{const l=k.clipboardData.getData('text').split(/\r?\n|,/).map(x=>x.trim());while(l.length&&!l[l.length-1])l.pop();if(l.length<2)return;k.preventDefault();l.slice(0,TOTAL-i).forEach((x,j)=>c[i+j].value=x.slice(0,LARGO))}});
+  e.onpaste=k=>{const l=k.clipboardData.getData('text').split(/\r?\n|,/).map(x=>x.trim());while(l.length&&!l[l.length-1])l.pop();if(l.length<2)return;k.preventDefault();l.slice(0,c.length-i).forEach((x,j)=>c[i+j].value=x.slice(0,LARGO))}});
  f.onsubmit=k=>{k.preventDefault();const v=c.map(e=>e.value.trim()),ll=v.filter(Boolean),rep=ll.find((x,i)=>ll.findIndex(y=>y.toLowerCase()===x.toLowerCase())!==i);
   if(ll.length<2||rep){$('mal').textContent=rep?`${rep} está dos veces: añade algo para distinguirlos.`:'Hacen falta al menos dos nombres.';return}
   ponNombres(v);empieza()}}
-function ponNombres(v){fam=leeFamilia();IDS.forEach((id,i)=>{if(v[i])fam[id]=v[i];else delete fam[id]});fam.fijo=1;guarda('calo-familia',fam)}
+function ponNombres(v){fam=leeFamilia();v.forEach((n,i)=>{if(n)fam[IDS[i]]=n;else delete fam[IDS[i]]});fam.fijo=1;guarda('calo-familia',fam)}
 /* enlace privado #familia=…: el mismo que entiende la tele (ponFamilia). Los nombres se quitan de la dirección */
 function deEnlace(){const b=new URLSearchParams(location.hash.slice(1)).get('familia');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return false;
- try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
+ try{ponNombres(nombresDeEnlace(b));return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
 /* si solo están los nombres de quienes ya han jugado, se enseña la lista para completarla antes de girar */
 function empieza(){const n=vivos().length;if(n<2||n<TOTAL&&!fam.fijo)return escribe();if(est.va&&!nombre(est.va)){est.va=null;apunta()}pinta();if(est.va)parar()}
 /* barra o Intro: el botón principal de cada pantalla; en otro botón o en una casilla hacen lo suyo */
@@ -254,6 +256,7 @@ const candado=roba=>new Promise(ok=>{if(!navigator.locks)return ok(true);let mio
 async function abreTele(roba){
  let mia=false;for(let i=0;i<8&&!(mia=await candado(roba));i++)await new Promise(f=>setTimeout(f,250));
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>La ruleta ya está en otra pestaña</h1><p>Solo una puede llevarla. Si la traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abreTele(true);return}
+ Sonidos.pagina(()=>{const m=est.mejor&&est.mejor.fase;return m==='fin'?'victoria':m==='sus'||est.voto?'intriga':est.pant==='rev'?'resultados':est.pant==='tabla'?'tabla':'regalos'},true);
  leeEstado();deEnlace();fam=leeFamilia();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(CODIGO.test(location.hash))location.reload();else if(location.hash&&!girando&&!abierta&&deEnlace())empieza()});
  enlazar();empieza();if(document.fonts)document.fonts.load('10px Chango').then(encaja,()=>{});despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 async function despierta(){try{await navigator.wakeLock.request('screen')}catch(e){}}
@@ -290,7 +293,7 @@ const puesto=p=>{const s=E.pt[p]||0,v=Object.values(E.pt);return[1+v.filter(x=>x
 const aciertos=n=>n===1?'1 acierto':n+' aciertos';
 function pintaM(){const p=yo();let h;
  if(!E)h='<section class="hoja mov"><h2>Conectando…</h2><p>La tele tiene que estar encendida, con la ruleta abierta.</p></section>';
- else if(!p)h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>${coge?`Entrando como ${nom(coge)}…`:'Toca tu cara para entrar.'}</p><div class="caras">${Object.keys(E.nom).map(q=>{const s=E.sit[q],o=s&&s[1];return `<button data-soy="${q}"${o?' disabled':''}${q===coge?' aria-pressed="true"':''}>${busto(q)}<span>${nom(q)}</span>${s?`<small>${o?'ya está dentro':'sin conexión: seguir aquí'}</small>`:''}</button>`}).join('')}</div></section>`;
+ else if(!p)h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>${coge?`Entrando como ${nom(coge)}…`:'Toca tu cara para entrar.'}</p>${Filtro.caja('quien')}<div class="caras">${Object.keys(E.nom).map(q=>{const s=E.sit[q],o=s&&s[1];return `<button data-soy="${q}"${o?' disabled':''}${q===coge?' aria-pressed="true"':''}>${busto(q)}<span>${nom(q)}</span>${s?`<small>${o?'ya está dentro':'sin conexión: seguir aquí'}</small>`:''}</button>`}).join('')}</div></section>`;
  else{const f=E.fase,r=E.rev;let c;
   if(f==='votar'||f==='quien'){const ops=Object.keys(E.nom).filter(q=>q!==p&&q!==E.x),libre=ops.filter(q=>!E.gas.includes(q)),ack=E.ok[p]||0,mia=mio&&mio.k===E.k&&mio.s>=ack?mio:null,llego=mia&&ack>=mia.s;
    if(p===E.x)c='<h2>¡Es tu regalo!</h2><p>Te toca abrirlo. En esta ronda no votas: los demás intentan adivinar quién te lo ha hecho.</p>';
@@ -306,7 +309,7 @@ function pintaM(){const p=yo();let h;
    c=`<h2>El mejor regalo</h2>${u.length?`<div class="gana">${u.slice(0,4).map(([x,a,,v])=>`<figure>${busto(x)}<figcaption>${nom(x)}${a?`<small>de ${nom(a)}</small>`:''}</figcaption></figure>`).join('')}</div><p>${u.length>1?'Premio compartido: ':''}${u[0][3]} ${u[0][3]===1?'voto':'votos'}${u.length>1?' cada uno':''}.</p>${mio2?`<p>El que has recibido: puesto ${mio2[2]}.</p>`:''}${hice?`<p>El que has hecho: puesto ${hice[2]}.</p>`:''}`:'<p>No se ha votado.</p>'}<h2>Adivinando</h2><p class="q2">${s?`${n===1?emp?'¡Empate en cabeza!':'¡Nadie adivina como tú!':`Puesto ${n}${emp?', con empate':''}.`} ${aciertos(s)}.`:'Ni un acierto. El año que viene, más atención.'}</p>`}
   else c=`<h2>${f==='gira'?'¡Gira la ruleta!':'Mira la tele'}</h2><p>Cuando salga a quién le toca abrir, votarás aquí quién le ha hecho el regalo.</p>`;
   h=`<section class="hoja mov"><header class="mc">${busto(p)}<b>${nom(p)}</b><span>${aciertos(E.pt[p]||0)}</span></header>${c}${f==='espera'||f==='gira'?`<button class="btn sm ghost" data-otro="1">No soy ${nom(p)}</button>`:''}</section>`}
- const a=$('app');if(a.dataset.h!==h){a.dataset.h=h;a.innerHTML=h}}
+ const a=$('app');if(a.dataset.h!==h){a.dataset.h=h;Filtro.pon(a,h)}}
 
 const CODIGO=/^#[A-HJ-NP-Z]{4}$/i;
 if(CODIGO.test(location.hash))abreMovil(location.hash.slice(1).toUpperCase());else abreTele();

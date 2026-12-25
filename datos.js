@@ -80,100 +80,55 @@ const BANK=(()=>{
  const A='Aproximado';
  const BANK={
 cerca:F(`
-¿Cuántos huesos tiene el cuerpo de una persona adulta?|206
-¿Cuántas teclas tiene un piano?|88
-¿Cuántas teclas negras tiene un piano?|36
-¿Cuántos corazones tiene un pulpo?|3
 ¿A cuántos kilómetros está la Luna de la Tierra?|384400|Distancia media, aproximada
-¿Cuántas casillas tiene un tablero de ajedrez?|64
-¿Cuántas piezas hay en total al empezar una partida de ajedrez?|32
-¿Cuántos metros mide el Teide?|3715
 ¿Cuántos kilómetros hay de Madrid a Barcelona por carretera?|620|~
 ¿Cuántas medallas de oro olímpicas ganó Michael Phelps?|23
-¿Cuántos ojos tiene una abeja?|5
-¿Cuántos ojos tienen casi todas las arañas?|8
 ¿Cuántas veces late el corazón en un día?|100000|~
-¿Cuántos escalones hay hasta lo alto de la Torre Eiffel?|1665
 ¿Cuántos litros de sangre tiene una persona adulta?|5|~
 ¿Cuántos huevos pone al año una gallina ponedora?|300|~
-¿Cuántos meses dura el embarazo de una elefanta?|22|~
 ¿Cuántos días dura el embarazo de una gata?|63|~
 ¿Cuántos días tarda en salir un pollito del huevo?|21
-¿Cuántos jugadores hay en el campo en un partido de fútbol, sumando los dos equipos?|22
-¿Cuántas cartas tiene una baraja española sin ochos, nueves ni comodines?|40
-¿Cuántas fichas tiene un dominó?|28
-¿Cuántos puntos suman todas las caras de un dado?|21
-¿Cuántas bolas tiene un bingo español?|90
-¿Cuántas fichas tiene cada color en el parchís?|4
-¿Cuántas casillas tiene el juego de la oca?|63
-¿Cuántas piezas de colores (casillas) se ven en un cubo de Rubik clásico?|54
-¿Cuántos metros mide un maratón?|42195
-¿Cuántos centímetros de diámetro tiene un aro de baloncesto?|45|~
-¿A cuántos centímetros del suelo está el aro de baloncesto?|305
 ¿Cuántos metros de ancho tiene una portería de fútbol?|7.32
 ¿Cuántos gramos pesa como máximo un balón de fútbol reglamentario?|450
 ¿Cuántos metros de largo tiene una pista de tenis?|23.77
-¿Cuántos metros de largo tiene una piscina olímpica?|50
-¿Cuántos Roland Garros ganó Rafa Nadal?|14
 ¿Cuántos torneos de Grand Slam individuales ganó Rafa Nadal?|22
 ¿Cuántos goles marcó Messi en el año 2012, el de su récord?|91
-¿Cuántos segundos tardó Usain Bolt en correr los 100 metros en su récord?|9.58
-¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245
 ¿Cuántos kilómetros por hora puede alcanzar un guepardo?|105|~
 ¿Cuántos kilos pesa un elefante africano macho adulto?|6000|~
 ¿Cuántas toneladas puede pesar una ballena azul?|150|~
 ¿Cuántos centímetros mide de media una jirafa adulta macho?|550|~
-¿Cuántas horas al día duerme un koala?|20|~
 ¿Cuántas horas al día duerme de media un gato?|14|~
 ¿Cuántos años puede vivir un loro grande en cautividad?|60|~
-¿Cuántos dientes tiene una persona adulta, con las muelas del juicio?|32
-¿Cuántos dientes de leche tiene un niño?|20
 ¿Cuántos dientes tiene un perro adulto?|42
 ¿Cuántos músculos tiene el cuerpo humano?|650|~
 ¿Cuántos metros mide el intestino delgado de un adulto?|6|~
-¿Cuántas costillas tiene una persona?|24
 ¿Cuántas veces parpadea una persona en un minuto?|15|~
-¿Cuántas provincias tiene España?|50
 ¿Cuántos países tiene África?|54
-¿Cuántos estados tiene Estados Unidos?|50
-¿Cuántas estrellas tiene la bandera de la Unión Europea?|12
-¿Cuántas franjas tiene la bandera de Estados Unidos?|13
 ¿Cuántos municipios tiene la provincia de Burgos, la que más tiene de España?|371
 ¿Cuántos artículos tiene la Constitución española?|169
-¿Cuántas islas habitadas tiene Canarias, contando La Graciosa?|8
 ¿Cuántos kilómetros de costa tiene España?|7900|~ según el Instituto Geográfico Nacional
 ¿Cuántos kilómetros tiene el Camino de Santiago francés, desde Roncesvalles?|760|~
 ¿Cuántos arcos tiene el acueducto de Segovia?|167
 ¿Cuántos kilómetros por hora alcanza un AVE en servicio normal?|300
 ¿Cuántos minutos tarda la luz del Sol en llegar a la Tierra?|8.3|~
-¿Cuántas lunas tiene Marte?|2
 ¿Cuántos días tarda Mercurio en dar una vuelta al Sol?|88
 ¿Cuántos grados bajo cero se registraron en la Antártida, en el récord oficial de frío?|89|89,2 °C bajo cero, en la base Vostok
 ¿Cuántos grados marcó el récord oficial de calor en España, en La Rambla (Córdoba)?|47.6
 ¿Cuántos kilómetros mide la vuelta a la Tierra por el ecuador?|40075
 ¿Cuántos kilómetros por segundo recorre la luz?|299792|En el vacío
 ¿Cuántos metros de profundidad tiene la fosa de las Marianas?|10935|~
-¿Cuántas personas han pisado la Luna?|12
-¿Cuántos años duró la guerra de los Cien Años?|116
 ¿Cuántos años tenía Tutankamón cuando murió?|18|~
 ¿Cuántas personas iban a bordo del Titanic?|2200|~
 ¿Cuántos Óscar ganó la película «Titanic»?|11
 ¿Cuántos minutos dura la película «Titanic»?|194|~
 ¿Cuántos minutos dura «Lo que el viento se llevó»?|238|Con la obertura y el intermedio, aproximado
 ¿Cuántos episodios tiene «Friends»?|236
-¿Cuántos libros tiene la saga original de Harry Potter?|7
 ¿Cuántos Pokémon había en la primera generación, contando a Mew?|151
-¿Cuántos centímetros mide un Pikachu, según la Pokédex?|40
-¿Cuántos capítulos tiene «Don Quijote de la Mancha», sumando las dos partes?|126
-¿Cuántas letras tiene el abecedario español?|27
 ¿Cuántas sinfonías completó Beethoven?|9
 ¿Cuántos centímetros de alto mide La Gioconda?|77
 ¿Cuántos metros de ancho mide el Guernica?|7.77
-¿Cuántas pesetas eran un euro?|166.386
-¿Cuántas pesetas había que juntar para tener un duro?|5
 ¿Cuántos gramos de azúcar lleva una lata de cola normal?|35
 ¿Cuántos litros de leche hacen falta para un kilo de queso curado?|10|~
-¿Cuántas uvas se comen en Nochevieja?|12
 ¿Cuántos litros gasta una ducha de diez minutos?|100|~, depende del grifo
 ¿Cuántos kilos pesa un piano de cola grande?|500|~
 ¿Cuántos kilos lleva encima el típico butanero con una bombona llena de las naranjas?|26|12,5 de gas más el envase, aproximado
@@ -182,16 +137,10 @@ cerca:F(`
 ¿Cuántos centímetros mide de ancho una vía de tren española tradicional?|166.8
 ¿Cuántos centímetros mide el lado largo de un folio A4?|29.7
 ¿Cuántos pasos da una persona en un kilómetro?|1300|~
-¿Cuántos caracteres como máximo tenía un tuit al principio?|140
-¿Cuántos caracteres tiene un SMS clásico?|160
-¿Cuántas teclas de función (F1, F2 y demás) tiene un teclado normal?|12
 ¿Cuántos centímetros crece el pelo en un año?|15|~
 ¿Cuántos kilómetros puede volar una golondrina al migrar a África?|10000|~
 ¿Cuántos años tiene la Tierra, en millones?|4540|~
 ¿Hace cuántos millones de años se extinguieron los dinosaurios?|66|~
-¿Cuántas patas tiene un cangrejo, contando las pinzas?|10
-¿Cuántos brazos tiene una estrella de mar común?|5
-¿Cuántos estómagos o cavidades tiene el estómago de una vaca?|4
 ¿Cuántos litros de leche da una vaca lechera al día?|28|~
 ¿Cuántos centímetros mide Pau Gasol?|213|~
 ¿Cuántos centímetros mide Leo Messi?|170
@@ -200,16 +149,9 @@ cerca:F(`
 ¿Cuántos centímetros mide LeBron James?|206
 ¿Cuántos centímetros mide Tom Cruise?|170|~
 ¿Cuántos centímetros mide Danny DeVito?|147|~
-¿Cuántos centímetros medía el hombre más alto registrado, Robert Wadlow?|272
-¿Cuántos años vivió Jeanne Calment, la persona más longeva documentada?|122
-¿Cuántas veces ha ganado España Eurovisión?|2
-¿Cuántos Tours de Francia ganó Miguel Induráin?|5
-¿Cuántos mundiales de fútbol masculino tiene Brasil?|5
 ¿Cuántos Mundiales de motociclismo ganó Ángel Nieto?|13|Él decía «12+1»
 ¿Cuántas medallas ganó España en Barcelona 92?|22
-¿Cuántas cuerdas tiene un violín?|4
 ¿Cuántas cuerdas tiene un arpa de concierto?|47
-¿Cuántos metros tiene el recorrido del encierro de San Fermín?|875|~
 ¿Cuántos kilos de tomates se tiran en la Tomatina de Buñol?|130000|~
 ¿Cuántas horas tarda en hacerse un huevo de avestruz cocido?|1.5|~
 ¿Cuántos huevos de gallina equivalen a uno de avestruz?|24|~
@@ -324,25 +266,16 @@ raro:L('un reno|un camello|un pastor|un elfo|un muñeco de nieve|un cuñado|una 
 sitio:L('en un belén|en la cabalgata|en la cena de Nochebuena|en un trineo|en una pista de hielo|en la cola de la Lotería|en las campanadas|en una carroza|en una juguetería|en la mesa de los niños|en el sofá cama|en un árbol de Navidad|en una chimenea|en un coro de villancicos|en un mercadillo navideño|en la foto familiar|en el maletero del coche|en una partida de parchís|en un roscón gigante'),
 /* cifras contrastadas en dos fuentes o de regla conocida: pregunta | cifra | nota */
 cerca:F(`
-¿Cuántas uvas se comen en Nochevieja?|12
-¿Cuántas noches pasan desde Nochebuena hasta la noche de Reyes?|12|Del 24 de diciembre al 5 de enero
-¿Cuántos domingos tiene el Adviento?|4
-¿Cuántas puntas tiene casi siempre un copo de nieve?|6
-¿Qué día de enero se celebran los Reyes?|6
 ¿Cuántos segundos pasan entre una campanada y la siguiente en la Puerta del Sol?|3|~
 ¿Cuántas bolas hay en el bombo grande de la Lotería de Navidad?|100000|Del 00000 al 99999
 ¿Cuántas bolas hay en el bombo pequeño, el de los premios, de la Lotería de Navidad?|1807
 ¿Cuántas bolas de la pedrea hay en la Lotería de Navidad?|1794
 ¿Cuántos gramos pesa una bola de la Lotería de Navidad?|3
 ¿Cuántos milímetros mide una bola de la Lotería de Navidad?|18
-¿Cuántos décimos tiene un billete de la Lotería de Navidad?|10
-¿Qué número fue el Gordo de Navidad de 2026?|11076
 ¿En qué año cantaron por primera vez los niños de San Ildefonso en un sorteo de lotería?|1771
 ¿En qué año cantaron por primera vez las niñas en la Lotería de Navidad?|1984
 ¿Desde qué año sale sin faltar la cabalgata de Reyes de Alcoy, la más antigua de España?|1885|Hay noticias de ella desde 1866
-¿En qué año retransmitió la tele en directo las campanadas por primera vez en España?|1962
 ¿En qué año montó san Francisco el primer belén viviente, en Italia?|1223
-¿En qué año se cantó por primera vez «Noche de paz», en Austria?|1818
 ¿En qué año se publicó «Jingle Bells»?|1857
 ¿En qué año cantó Raphael por primera vez «El tamborilero»?|1965
 ¿En qué año salió la canción «Feliz Navidad», de José Feliciano?|1970
@@ -356,65 +289,10 @@ cerca:F(`
 `).map(x=>{const[q,a,n]=x.split('|');return{q,a:+a,...(n?{n:n.replace('~',A)}:{})}})};
 /* Para que acierte también quien tiene diez años */
 BANK.facil=F(`
-¿Cuántos planetas tiene el sistema solar?|8
-¿Cuántos colores tiene el arcoíris?|7
-¿Cuántos minutos dura un partido de fútbol, sin contar el descuento?|90
-¿Cuántos jugadores de cada equipo hay en el campo en un partido de fútbol?|11
-¿Cuántos jugadores de cada equipo hay en la pista en un partido de baloncesto?|5
-¿Cuántos jugadores de cada equipo hay en la pista en un partido de balonmano, con el portero?|7
-¿Cuántos jugadores de cada equipo hay en la pista en un partido de voleibol?|6
-¿Cuántos aros tiene la bandera olímpica?|5
-¿Cuántas patas tiene una hormiga?|6
-¿Cuántas alas tiene una abeja?|4
-¿Cuántos brazos tiene un pulpo?|8
-¿Cuántas jorobas tiene un dromedario?|1
-¿Cuántas horas tiene una semana?|168
-¿Cuántos minutos tiene un día?|1440
-¿Cuántos segundos tiene una hora?|3600
-¿Cuántas semanas tiene un año?|52|~
-¿Cuántos días tiene un año bisiesto?|366
-¿Cuántos meses tienen 31 días?|7
-¿Cuántos años tiene un siglo?|100
-¿Cuántos lados tiene un hexágono?|6
-¿Cuántas esquinas tiene un cubo?|8
-¿Cuántos grados tiene un círculo entero?|360
-¿A cuántos grados hierve el agua, al nivel del mar?|100
-¿Cuántos centímetros tiene un kilómetro?|100000
-¿Cuántos enanitos acompañan a Blancanieves?|7
-¿Cuántos dálmatas hay en el título de la película de Cruella de Vil?|101
-¿Cuántos ladrones había en el cuento de Alí Babá?|40
-¿Cuántos cabritillos había en el cuento del lobo?|7
-¿Cuántos deseos concede el genio de Aladdín?|3
-¿Cuántas bolas de dragón hay que juntar en «Dragon Ball»?|7
-¿Cuántas tortugas ninja hay?|4
-¿Cuántas casas tiene el colegio Hogwarts?|4
 ¿Cuántos años tiene Bart Simpson?|10
 ¿Cuántos años tiene Lisa Simpson?|8
-¿Cuántos dedos tiene en cada mano Homer Simpson?|4
-¿Cuántas cuerdas tiene una guitarra española?|6
-¿Cuántas líneas tiene un pentagrama?|5
-¿Cuántas casillas tiene un sudoku normal?|81
-¿Cuántas casillas tiene el tres en raya?|9
-¿Cuántos peones tiene cada jugador al empezar una partida de ajedrez?|8
-¿Cuántos puntos tiene la ficha más alta del dominó, el seis doble?|12
-¿Cuántas cartas tiene una baraja francesa, sin comodines?|52
 ¿Cuántas monedas distintas de euro y céntimos hay?|8
-¿Cuántas comunidades autónomas tiene España?|17
-¿Cuántas patas suman tres perros y dos gallinas?|16
-¿Cuántos lados tiene una señal de stop?|8
-¿Cuántas ruedas suman cuatro coches y tres motos?|22
-¿Cuántas letras tiene la palabra «supercalifragilisticoespialidoso»?|32
-¿Cuántas letras tiene la palabra «sabelotodo»?|10
-¿Cuántas vocales tiene la palabra «murciélago»?|5
-¿Cuántos dedos hay en una mesa con diez personas, contando manos y pies?|200
-¿Cuántos ojos hay en una mesa con doce personas?|24
-¿Cuántos años tarda en repetirse un año bisiesto?|4|Casi siempre
 ¿Cuántos metros mide una pista de atletismo por la calle de dentro?|400
-¿Cuántos cartones de una docena hacen falta para guardar 60 huevos?|5
-¿Cuántos cuernos tienen en total cinco unicornios?|5
-¿Cuántos minutos dura una clase de tres cuartos de hora?|45
-¿Cuántas estrellas tiene la bandera de Estados Unidos?|50
-¿Cuántas horas de diferencia hay entre la Península y Canarias?|1
 `).map(x=>{const[q,a,n]=x.split('|');return{q,a:+a,...(n?{n:n.replace('~','Aproximado')}:{})}});
 /* ---- Banco escrito a mano, el que sale primero. Lo de arriba queda de reserva para cuando se acabe ----
    Cada tema va en su apartado, para que no salgan dos del mismo seguidos.
@@ -424,117 +302,144 @@ BANK.nuevo={
 /* cerca: nivel (1 fácil, 3 difícil) | pregunta | cifra | nota. Cada cifra está comprobada en una fuente */
 cerca:TEMAS(`
 #animales
-1|¿Cuántos corazones tiene un pulpo?|3|Y ocho brazos para dar abrazos
 1|¿Cada cuántos días baja del árbol un perezoso de tres dedos para ir al baño?|7|Aproximado: una vez a la semana. No tiene prisa
-1|¿Cuántos ojos tiene una abeja?|5|Dos grandes a los lados y tres pequeños arriba
-1|¿Cuántas horas al día puede dormir un koala?|20|Como máximo, más o menos
-1|¿Cuántos brazos tiene un calamar, sin contar los dos tentáculos largos?|8
-2|¿Cuántas vértebras tiene el cuello de una jirafa?|7|Las mismas que el tuyo, pero bastante más largas
-2|¿Cuántos centímetros mide la lengua de una jirafa?|45|Aproximado. Y es de color negro
+1|¿Cuántos centímetros mide la lengua de una jirafa?|45|Aproximado. Y es de color negro
 2|¿Cuántos kilómetros por hora alcanza un avestruz a la carrera?|70|Aproximado. Nadie corre más con dos patas
-2|¿Cuántos meses dura el embarazo de una elefanta africana?|22|Aproximado
-2|¿Cuántos años esperó el perro Hachiko a su dueño en la estación?|9|Más de nueve, en Tokio. Hoy tiene una estatua
-2|¿Cuántos años vivió Creme Puff, la gata más vieja del mundo?|38|Y tres días
+1|¿Cuántos años vivió Creme Puff, la gata más vieja del mundo?|38|Y tres días
 3|¿Cuántas patas tiene el milpiés con más patas que se ha encontrado?|1306|Vive bajo tierra, en Australia
 3|¿Cuántos meses vivió Mike, un pollo de Estados Unidos, después de quedarse sin cabeza?|18|Le daban de comer con un cuentagotas
 3|¿Cuántos kilos pesaba el corazón de una ballena azul que llegó a la costa?|180|Es el más grande que se conoce
 3|¿Cuántos huevos puede poner una abeja reina en un solo día de primavera?|1500|Aproximado
+3|¿Cuántos kilómetros voló sin parar ni una vez un pájaro de Alaska a Tasmania en 2022?|13560|Once días sin comer, sin dormir en tierra y sin quejarse
+3|¿Cuántos años tenía Ming, una almeja, cuando los científicos contaron los anillos de su concha?|507|Nació antes de que nadie diera la vuelta al mundo
+1|¿Cuántos centímetros medía Stewie, el gato más largo del mundo, del hocico a la punta de la cola?|123|Más que muchos niños de seis años
+1|¿Cuántos centímetros medía Zeus, el perro más alto del mundo, a cuatro patas y hasta los hombros?|112|De pie sobre dos patas pasaba de los dos metros
+2|¿Cuántos juguetes distintos aprendió a reconocer por su nombre Chaser, una perra de Estados Unidos?|1022|Hay quien no se aprende los nombres de sus sobrinos
+1|¿Cuántos huevos puso en un año la gallina del récord mundial?|371|Más de uno al día. Hubo días de dos
+3|¿Cuántas plumas contaron en un cisne, una por una, unos científicos muy pacientes?|25216|Casi todas, en la cabeza y el cuello
+3|¿A cuántos metros de profundidad buceó la ballena que más hondo ha llegado, un zifio?|2992|Casi tres kilómetros, y sin bombona
+3|¿Cuántos minutos aguantó sin respirar un zifio, la ballena del récord?|222|Tres horas y tres cuartos, más o menos
+1|¿Cuántos años vivió Cookie, una cacatúa del zoo de Chicago?|83|Llegó al zoo cuando lo inauguraron, en 1934
+1|¿Cuántos centímetros medía Darius, el conejo más largo del mundo?|129|Había que llevarlo en brazos como a un niño
+2|¿Cuántos centímetros medía Lolong, el cocodrilo más grande que ha vivido en un zoo?|617|Vivía en Filipinas
+2|¿Cuántos centímetros medía Medusa, la serpiente más larga que ha vivido en cautividad?|767|Hacían falta quince personas para sujetarla
 #el cuerpo
-1|¿Cuántos dientes de leche tiene un niño cuando le han salido todos?|20
-1|¿Cuántos centímetros mide la lengua de una persona, contando lo que no se ve?|10|Aproximado. Podéis comprobarlo, pero sin regla
-2|¿Cuántos huesos hay en una mano?|27
-2|¿Cuántos centímetros medía Robert Wadlow, la persona más alta de la historia?|272
-2|¿Cuántos años vivió Jeanne Calment, la persona más longeva de la historia?|122
+1|¿Cuántos centímetros medía Robert Wadlow, la persona más alta de la historia?|272
+1|¿Cuántos años vivió Jeanne Calment, la persona más longeva de la historia?|122
 3|¿Cuántos años le duró el hipo a Charles Osborne, el hombre del récord?|68|Se le quitó en 1990
 3|¿Cuántas horas seguidas aguantó despierto Randy Gardner, un estudiante, en su récord?|264|Once días. No lo probéis en casa
 3|¿Cuántos centímetros medía la melena más larga del mundo, la de Xie Qiuping?|563|5,627 metros. Empezó a dejársela larga en 1973, con 13 años
+2|¿Cuántos centímetros medía de alto la persona adulta más baja de la historia, Chandra Dangi?|55|54,6, para ser exactos. Era de Nepal
+1|¿Cuántos centímetros medían los pies de Robert Wadlow, el hombre más alto de la historia?|47|Le hacían los zapatos a medida, claro
+3|¿Cuántos centímetros sumaban las uñas de las dos manos de Lee Redmond, la mujer que tuvo el récord?|865|Casi treinta años sin cortárselas. Conducía y todo
+3|¿Cuántos días seguidos estuvo estornudando Donna Griffiths, una niña inglesa?|976|Más de dos años y medio con el pañuelo en la mano
+1|¿Cuántas zancadas dio Usain Bolt en los 100 metros de su récord?|41|Los demás suelen dar unas 45
+1|¿Cuántas horas duró el beso más largo del mundo, en Tailandia?|58|No podían despegarse ni para ir al baño
+3|¿Cuántos hijos tuvo una campesina rusa del siglo XVIII, la madre con más hijos según el Guinness?|69|En 27 partos: gemelos, trillizos y cuatrillizos
+3|¿Cuántas horas duró un partido benéfico de fútbol que fue récord del mundo, en Inglaterra en 2016?|108|Más de cuatro días, y unos 1.900 goles
 #la mesa
-1|¿Cuántas uvas hacen falta para que tomen las campanadas 16 personas?|192|12 por cabeza, sin contar las que se caen
-1|Si cenan 14 personas y cada una usa tres platos, ¿cuántos platos hay que fregar?|42|Buen momento para mirar a quien se escaquea
-2|Si diez personas brindan todas con todas, ¿cuántos choques de copas hay?|45
-3|Si ocho personas se dan dos besos, todas con todas, ¿cuántos besos suenan?|56|Hay 28 parejas, a dos besos cada una
 2|¿En qué año nació el Chupa Chups?|1958|Es un invento español. El logo lo diseñó Dalí
 3|¿En qué año abrió Botín, el restaurante de Madrid que tiene el récord del más antiguo del mundo?|1725
 2|¿En qué año abrió el primer McDonald's de España, en la Gran Vía de Madrid?|1981
+3|¿Cuántos metros medía la pizza más larga del mundo, en California en 2017?|1930|Tenían que repartirla andando
+1|¿Cuántas pepitas tiene por fuera una fresa normal?|200|Aproximado. Y cada una es, en realidad, un fruto
+1|¿Cuántos vasos de Coca-Cola se vendían al día, de media, en su primer año?|9|Hoy se venden bastantes más
+2|¿En qué año coló la televisión inglesa que los espaguetis crecen en los árboles?|1957|Hubo quien llamó para pedir un esqueje
 #juegos y palabras
-1|¿Cuántos puntos suman todas las caras de un dado?|21|Las caras opuestas siempre suman 7
-1|¿Cuántos cuadraditos de colores se ven en un cubo de Rubik?|54|Nueve por cada una de las seis caras
-1|¿Cuántas letras tiene la palabra «esternocleidomastoideo»?|22|Es un músculo del cuello
-1|¿Cuántas letras tiene la palabra «supercalifragilisticoespialidoso»?|32
-1|¿Cuántas casillas tiene el juego de la oca?|63
-2|¿Cuántas casillas numeradas tiene el parchís de toda la vida?|68
 3|¿Cuántos puntos suman todas las fichas de un dominó?|168
 3|¿De cuántos millones de maneras se pueden encajar seis piezas iguales de Lego, de ocho botones?|915|915.103.765, para ser exactos
 3|¿Cuántas letras tiene el pueblo con el nombre más largo de Europa, en Gales?|58|Es Llanfairpwllgwyngyll… y sigue
 3|¿Cuántos movimientos bastan para resolver cualquier cubo de Rubik, si lo haces perfecto?|20
+3|¿Cuántas palabras tiene el diccionario de la Real Academia, en la edición de 2014?|93111|Y luego decimos «cosa» para todo
+3|¿Cuántos millones de fichas de dominó tumbaron de una tacada en Holanda en 2009?|4.5|4.491.863. Que nadie estornude
+1|¿Cuántas piezas tiene el Titanic de Lego para mayores?|9090|Montado mide un metro y 35 centímetros
+3|¿Cuántas piezas tenía el puzle con más piezas del mundo, hecho en Vietnam por 1.600 estudiantes?|551232|Imagina que al final falta una
+3|¿Cuántas letras tiene el nombre completo y oficial de Bangkok, en su versión escrita en inglés?|168|Allí la llaman Krung Thep y listo
 #deporte
-1|¿Cuántos años tenía Lamine Yamal cuando debutó con el primer equipo del Barça?|15
-1|¿A cuántos centímetros del suelo está el aro de baloncesto?|305|Diez pies justos
-2|¿En qué minuto marcó Iniesta el gol que ganó el Mundial de 2010?|116|En la prórroga, contra Países Bajos
-2|¿Cuántos goles le metió España a Malta en el famoso partido de 1983?|12|Fue un 12 a 1
-2|¿Cuántos años tenía Nadia Comaneci cuando le dieron el primer 10 de la gimnasia olímpica?|14|El marcador no sabía poner un 10 y puso 1,00
-2|¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245|Más alto que una puerta
+1|¿Cuántos centímetros saltó Javier Sotomayor en su récord de salto de altura?|245|Más alto que una puerta
 2|¿Cuántos puntos metió Wilt Chamberlain en un solo partido de la NBA?|100
 3|¿Cuántos goles hubo en el partido de fútbol con más goles de la historia, en Madagascar?|149|Se los metieron en propia puerta, como protesta
 3|¿Cuántas horas duró el partido de tenis más largo de la historia?|11|11 horas y 5 minutos, repartidos en tres días
 3|¿Cuántos años tardó Shizo Kanakuri en acabar la maratón que empezó en 1912?|54|Paró, se volvió a casa y le invitaron a terminarla en 1967
+2|¿Cuántas semanas seguidas estuvo Rafa Nadal entre los diez mejores del mundo?|912|Desde los 18 años: casi 18 años más
+1|¿Cuántos goles se marcaron en total en el Mundial de fútbol de 2022?|172|Sin contar las tandas de penaltis
+2|¿A los cuántos segundos llegó el gol más rápido de la historia de los Mundiales?|11|Lo marcó el turco Hakan Şükür en 2002
+3|¿Cuántas tarjetas rojas sacó un árbitro en un solo partido en Argentina, en 2011?|36|Expulsó hasta a los suplentes y a los entrenadores
+3|¿Cuántos kilómetros tuvo el primer Tour de Francia, en 1903?|2428|En solo seis etapas. Y sin marchas
+3|¿Cuántos años tenía Oscar Swahn, el medallista olímpico más viejo de la historia?|72|Tirador sueco
+2|¿Cuántos segundos tardó Eric Moussambani, «la Anguila», en nadar 100 metros en los Juegos de Sídney?|113|El campeón tardó 48. Había aprendido a nadar ocho meses antes
+2|¿Cuántos goles le metió Australia a Samoa Americana en 2001, la mayor goleada entre selecciones?|31|El del marcador se perdió y puso 32
+3|¿Cuántas personas pagaron entrada en Maracaná para la final del Mundial de 1950?|173850|Ganó Uruguay y se quedaron todos mudos
 #España
-1|¿Cuántas islas habitadas tiene Canarias?|8|La octava es La Graciosa
-2|¿Cuántos metros se corren en un encierro de San Fermín?|875
-2|¿Cuántos metros mide el Teide?|3715
-2|¿Cuántas pesetas eran un euro?|166.386
+1|¿Cuántos metros se corren en un encierro de San Fermín?|875
 2|¿Cuántos episodios tiene «Verano azul»?|19
-2|¿En qué año salió de la fábrica el primer Seat 600?|1957
-2|¿En qué año empezó a circular el primer AVE, de Madrid a Sevilla?|1992
 3|¿Cuántas rampas hay que subir para llegar a lo alto de la Giralda?|35|Anchas y sin escaleras, para poder subir a caballo
 3|¿Cuántas torres dibujó Gaudí para la Sagrada Familia?|18
 3|¿Cuántos capítulos tiene «Don Quijote de la Mancha», sumando las dos partes?|126|52 en la primera y 74 en la segunda
+3|¿Cuántos municipios hay en España?|8132|Y en todos dicen que su fiesta es la mejor
+2|¿Cuántos escalones hay que subir hasta lo alto del Miguelete, la torre de Valencia?|207
+2|¿Cuántos escalones hay que subir hasta la ermita de San Juan de Gaztelugatxe, en Vizcaya?|241|La tradición manda tocar la campana tres veces y pedir un deseo
+3|¿Cuántas ventanas tiene el monasterio de El Escorial, según la cuenta de siempre?|2673|A ver quién limpia los cristales
+3|¿Cuántos días duró Luis I en el trono, el rey de España que menos reinó?|229|Murió con 17 años. Luego volvió a reinar su padre
+3|¿Cuántos años estuvo Huéscar, un pueblo de Granada, en guerra con Dinamarca sin acordarse?|172|La declararon en 1809. Al darse cuenta, firmaron la paz con una fiesta
+2|¿En qué año se puso el primer semáforo de España, en Madrid?|1926|En la esquina de Alcalá con Gran Vía
+2|¿En qué año se puso la primera piedra de la Sagrada Familia?|1882|Hay obras del baño que también van a ese paso
+2|¿A cuántos metros de altura está Ávila, la capital de provincia más alta de España?|1131|De ahí las chaquetas en agosto
 #cine y tele
-1|¿Cuántos centímetros mide Pikachu?|40
-1|¿Qué número tiene Pikachu en la Pokédex?|25
-1|¿Cuántas gemas del infinito busca Thanos en las películas de Marvel?|6
-1|¿Cuántas películas de Harry Potter hay?|8|Y siete libros: el último se partió en dos
-1|¿Cuántos años duerme la Bella Durmiente en el cuento?|100
-2|¿Cuántos años tenía Yoda, el de «Star Wars»?|900
 2|¿Cuántos episodios tiene «Heidi», la de dibujos?|52
-2|¿En qué año empezó «Los Simpson»?|1989|El primer episodio fue uno de Navidad
+1|¿En qué año empezó «Los Simpson»?|1989|El primer episodio fue uno de Navidad
+2|¿Cuántos episodios tiene «Dragon Ball Z»?|291|Y en la mitad están cogiendo fuerza
+2|¿Cuántos episodios tiene la primera serie de Oliver y Benji?|128|El campo era tan largo que se veía la curva de la Tierra
+3|¿Cuántos millones de manchas dibujaron en total en «101 dálmatas»?|6.5|6.469.952, contando todos los fotogramas
+3|¿Cuántos globos dibujaron por ordenador en la casa de «Up» cuando va flotando?|10297|Para levantar una casa de verdad harían falta millones
+3|¿Cuántos extras salieron en la escena del funeral de «Gandhi»?|300000|Aproximado. La mayoría fue gratis
 #música
 2|¿Cuántas semanas estuvo «Macarena» de número uno en Estados Unidos?|14
-2|¿En qué año tocaron los Beatles en la plaza de toros de Las Ventas?|1965
 3|¿Cuántos segundos dura «Bohemian Rhapsody», de Queen?|355|5 minutos y 55 segundos
-3|¿En qué año cantó Massiel el «La, la, la»?|1968|Y ganó Eurovisión
+3|¿Cuántos segundos de silencio duraba la obra más famosa de John Cage, en la que no se toca ni una nota?|273|Se llama 4′33″. Se paga entrada
+2|¿Cuántas semanas estuvo «Despacito» de número uno en Estados Unidos?|16
+3|¿Cuántos años durará un concierto de órgano que empezó en 2001 en Halberstadt, Alemania?|639|A veces pasan años entre una nota y la siguiente. Y va gente a oírla
+3|¿Cuántos puntos le dieron a Massiel para ganar Eurovisión en 1968?|29|Ganó por uno
+2|¿Cuántos puntos sacó Chanel en Eurovisión 2022?|459|Quedó tercera
+3|¿Cuántos instrumentos hechos por Stradivarius quedan en el mundo?|650|Aproximado. Hizo más de mil
 #ahora y antes
-1|¿Cuántos jugadores caben como máximo en una partida de Fortnite Battle Royale?|100
-1|¿Cuántas letras cabían como máximo en un tuit al principio?|140
-2|¿Cuántos segundos dura el primer vídeo que se subió a YouTube?|19|Sale un chico en el zoo, delante de los elefantes
+1|¿Cuántos segundos dura el primer vídeo que se subió a YouTube?|19|Sale un chico en el zoo, delante de los elefantes
 2|¿Cuántos gramos pesaba el Nokia 3310?|133
 2|¿Cuántas horas tardaba en cargarse el primer móvil que se vendió?|10|Aproximado. Y daba para media hora de charla
-2|¿Cuántos segundos duró el primer vuelo en avión de los hermanos Wright?|12
+1|¿Cuántos segundos duró el primer vuelo en avión de los hermanos Wright?|12
 3|¿En qué año se envió el primer SMS de la historia?|1992|Decía «Feliz Navidad», en inglés
 3|¿En qué año se hizo la primera llamada desde un móvil por la calle?|1973|En Nueva York
+2|¿Cuántos dólares costaba el primer móvil que se puso a la venta, en 1984?|3995|Sin cámara, sin juegos y sin nadie a quien llamar
+3|¿Cuántos kilos pesaba ENIAC, uno de los primeros ordenadores?|27000|Aproximado. Ocupaba una sala entera
+2|¿Cuántos bitcoins pagó un hombre por dos pizzas en 2010?|10000|Hoy darían para comprar la pizzería, la calle y el barrio
+1|¿Cuántos segundos tardaba en guardar una foto la primera cámara digital, de 1975?|23|En una cinta de casete y en blanco y negro
+2|¿A cuántos kilómetros por hora iba el primer conductor multado por correr demasiado, en 1896?|13|Lo persiguió un policía en bicicleta
+3|¿En qué año se hizo el primer selfi, con una cámara de cajón?|1839|Tuvo que estarse quieto varios minutos
+2|¿En qué año se mandó el primer correo basura?|1978|Vendía ordenadores, y se enfadó todo el mundo
+2|¿Cuántos emojis tenía la famosa colección que hizo un japonés para los móviles en 1999?|176|Ahora hay miles, y siempre mandamos los mismos tres
 #el mundo
-1|¿En qué año pisó la Luna una persona por primera vez?|1969
-2|¿Cuántos amaneceres se ven en un día desde la Estación Espacial Internacional?|16|Aproximado: da una vuelta a la Tierra cada hora y media
-2|¿Cuántas horas dura un día en Júpiter?|10|Aproximado
-2|¿Cuántas bolas de golf golpeó un astronauta en la Luna?|2|Fue Alan Shepard
-2|¿Cuántos metros mide la Estatua de la Libertad, con pedestal y antorcha?|93
+1|¿Cuántos amaneceres se ven en un día desde la Estación Espacial Internacional?|16|Aproximado: da una vuelta a la Tierra cada hora y media
+1|¿Cuántos metros mide la Estatua de la Libertad, con pedestal y antorcha?|93
 3|¿Cuántos minutos duró la guerra más corta de la historia, entre Inglaterra y Zanzíbar?|38|Entre 38 y 45, según quién lo cuente
-3|¿Cuántos años duró la guerra de los Cien Años?|116
 3|¿Cuántos juguetes de baño cayeron de un barco al Pacífico en 1992?|28800|Patos, castores, tortugas y ranas. Fueron saliendo por playas de medio mundo
 3|¿Cuántos escalones tiene la Torre Eiffel, de abajo arriba del todo?|1665
 3|¿Cuántos minutos tardó en hundirse el Titanic desde que chocó?|160|Dos horas y cuarenta minutos
+2|¿Cuántas islas tiene Filipinas?|7641
+3|¿Cuántos escalones tiene el Burj Khalifa, el edificio más alto del mundo?|2909|Por si se estropea el ascensor
+2|¿Cuántos años fue rey Luis XIV de Francia?|72|Empezó con cuatro
+2|¿Cuántos kilómetros separan Rusia de Estados Unidos en su punto más cercano, dos islitas?|3.8|En una ya es mañana y en la otra todavía es hoy
+3|¿A cuántos kilómetros de la tierra más próxima está el punto más solitario del océano?|2688|Muchas veces, los humanos más cercanos son los astronautas que pasan por encima
+1|¿Cuántos centímetros mide de ancho la calle más estrecha del mundo, en Alemania?|31|En su punto más estrecho. Después de Navidad, ni lo intentéis
+3|¿En qué año abrió el hotel más antiguo del mundo, en Japón?|705|Lo llevó la misma familia más de cincuenta generaciones
+2|¿Cuántas lenguas se hablan hoy en el mundo?|7000|Aproximado. Y el cuñado se defiende en todas
 #¿en serio?
 1|¿Cuántos segundos dura cada cabezada de un pingüino barbijo?|4|Da más de diez mil al día, sin dejar de vigilar el huevo
-1|¿Cuántos habitantes tenía en 2010 Monowi, un pueblo de Estados Unidos?|1|Elsie: la alcaldesa, la bibliotecaria y la tesorera
-1|¿Cuántas manzanas pesa Hello Kitty, según sus creadores?|3|Y de alta mide cinco manzanas
 1|¿Cuántos años tenía la niña a la que se le ocurrió el nombre de Plutón?|11|Se llamaba Venetia y se lo propuso a su abuelo desayunando
-1|De cada cien gramos de pepino, ¿cuántos son agua?|95|Es casi un vaso con cáscara
 2|¿Cuántos meses dura la memoria de un pez de colores, como poco?|3|Lo de los tres segundos es mentira
 2|¿Cuántos segundos dura el récord del vuelo de pasajeros más corto del mundo, entre dos islas escocesas?|53|Se tarda más en encontrar el cinturón
 2|¿Cuántos planetas como la Tierra caben en fila entre la Tierra y la Luna?|30|Casi todo el mundo la imagina mucho más cerca
 2|¿Cuántos planetas como la Tierra caben en fila de lado a lado del Sol?|109
-2|¿Cuántos grados puede girar la cabeza un búho?|270|Tres cuartos de vuelta. No lo intentéis
-2|¿Cuántos centímetros puede crecer la Torre Eiffel en verano?|15|Aproximado. El hierro se estira con el calor
+1|¿Cuántos centímetros puede crecer la Torre Eiffel en verano?|15|Aproximado. El hierro se estira con el calor
 2|¿En qué año nació la tortuga Jonathan, el animal de tierra más viejo que se conoce?|1832|Aproximado. Es más vieja que el teléfono y que la bombilla
 2|¿Cuántos años llevaba en pie la Gran Pirámide cuando nació Cleopatra?|2500|Aproximado. Cleopatra nació más cerca de nosotros que de las pirámides
 2|¿Cuántas toneladas pesa una nube blanca normal, de un kilómetro de lado?|500|Aproximado. Como unos cien elefantes, y ahí flotando
@@ -542,57 +447,55 @@ cerca:TEMAS(`
 3|¿Cuántas veces por minuto puede latir el corazón de un colibrí?|1260|Más de veinte latidos por segundo
 3|¿En qué año se fundó Nintendo?|1889|Hacía barajas de cartas. Es del mismo año que la Torre Eiffel
 3|¿Cuántos árboles hay en el mundo por cada persona?|370|Aproximado: unos tres billones de árboles entre todos
+2|¿Desde qué año lleva encendida una bombilla en un parque de bomberos de California?|1901|Tiene cámara en directo y la gente la mira
+2|¿Cuántos años tarda Plutón en dar una vuelta al Sol?|248|Desde que lo descubrieron no ha completado ni una
+2|¿Cuántos kilos de piedras trajeron los astronautas de la Luna, entre todos los viajes?|382|El souvenir más caro de la historia
+2|¿Cuántos minutos duró el viaje de Yuri Gagarin, la primera persona en el espacio?|108|Menos que muchas películas
+2|¿Cuántos días seguidos pasó en el espacio el ruso Valeri Poliakov, el récord?|437|Al volver se levantó y fue andando a la silla
+2|¿Desde cuántos metros saltó en paracaídas Felix Baumgartner en 2012?|38969|Cayó más rápido que el sonido
+2|¿Cuántos años vivió en un aeropuerto de París Mehran Nasseri, que tenía un lío de papeles?|18|Dormía en un banco de la terminal 1
+3|¿Cuántos años siguió un soldado japonés en la selva sin creerse que la guerra había terminado?|29|Tuvo que ir su antiguo jefe a decírselo
+2|¿Cuántos días pasó a la deriva en el Pacífico el pescador José Salvador Alvarenga?|438|Comía peces, pájaros y tortugas
+2|¿Cuántos millones de ladrillos tiene el Empire State?|10|Lo hicieron en poco más de un año
+2|¿Cuántas toneladas de pintura se gastan cada vez que pintan la Torre Eiffel?|60|Aproximado. Con brocha y a mano
+3|¿Cuántos grados puede alcanzar el aire al pasar un rayo?|30000|Aproximado. Cinco veces la superficie del Sol
 #a pensar
-1|¿Cuántos animales de cada clase metió Moisés en el arca?|0|El del arca era Noé
-1|¿Cuántos meses del año tienen 28 días?|12|Todos. Casi todos tienen, además, alguno más
-1|En una carrera adelantas a quien va en segundo lugar. ¿En qué puesto te quedas?|2|El primero sigue delante
-1|¿Cuántas veces se escribe la cifra 9 contando del 1 al 100?|20|El 99 tiene dos
-1|¿Cuántos trozos salen, como mucho, de una tarta con tres cortes rectos?|8|El tercero, tumbado, a media altura. Probadlo con el postre
-1|Un nenúfar dobla su tamaño cada día y tapa el lago en 30 días. ¿Qué día tapaba la mitad?|29|Al día siguiente se dobla y ya está
-2|Un ladrillo pesa un kilo más medio ladrillo. ¿Cuántos kilos pesa el ladrillo?|2|Medio ladrillo es un kilo
-2|En un torneo con 64 equipos, quien pierde se va a casa. ¿Cuántos partidos hacen falta para tener campeón?|63|Cada partido elimina a uno, y hay que eliminar a 63
-2|¿Cuántas veces al día se ponen una encima de otra las dos agujas del reloj?|22|No son 24: la pequeña también se mueve
-2|¿Cuántas personas hacen falta para que lo más probable sea que dos cumplan años el mismo día?|23|¿Coincide alguien en esta mesa?
 2|¿Cuántos años son mil millones de segundos?|32|Casi: 31 y ocho meses. Un millón son solo once días y medio
 3|¿Cuántas veces habría que doblar un papel para que su grosor llegara a la Luna?|42|Cada vez es el doble. Lo malo es que con siete u ocho ya no hay quien lo doble
-3|¿Cuántos cuadrados hay en un tablero de ajedrez, contando los de todos los tamaños?|204|64 pequeños, 49 de dos por dos, y así hasta el tablero entero
+2|Si contaras un número por segundo, sin parar ni para dormir, ¿cuántos días tardarías en llegar a un millón?|12|Casi: once días y medio. Para mil millones, 32 años
+1|¿Cuántas veces cabe España dentro de Rusia?|34|Aproximado
+1|¿Cuántos días ha vivido una persona cuando cumple 80 años?|29220|Y unos cuantos, buscando las gafas
+3|¿De cuántas maneras se pueden sentar seis personas en seis sillas?|720|Y siempre hay quien quiere cambiarse
+3|¿Cuántas personas hacen falta para que sea casi seguro, al 99 por ciento, que dos cumplen años el mismo día?|57|Con 23 ya es más probable que sí que que no
+3|¿De cuántas formas se puede juntar un euro con monedas de 1, 2, 5, 10, 20 y 50 céntimos?|4562|Y en el monedero, solo de cobre
 #Navidad
-1|¿Cuántos duendes gamberros bajan de las montañas de Islandia, uno cada noche, antes de Navidad?|13|Uno se llama Portazos y otro, Roba Salchichas
-1|¿Cuántas veces sale la palabra «Navidad» en la letra original de «Jingle Bells»?|0|Va de una carrera en trineo. De la Navidad, ni pío
 1|¿Cuántos platos distintos manda la tradición en la cena de Nochebuena en Polonia?|12|Y dejan un sitio puesto, por si aparece alguien
-1|Melchor, Gaspar y Baltasar caminan junto a sus tres camellos. ¿Cuántas piernas y patas hay en total?|18|Doce de camello y seis de rey
-1|¿Cuántas patas suman los nueve renos de Papá Noel, contando a Rodolfo?|36
-1|En un belén hay diez pastores. El gato los tira a todos menos tres. ¿Cuántos quedan de pie?|3|A todos menos tres. El gato, tan tranquilo
-1|En una caja a oscuras hay diez bolas rojas y diez doradas. ¿Cuántas sacas para tener seguro dos del mismo color?|3|La tercera repite color a la fuerza
 1|¿Cuántos años tarda en crecer un abeto de Navidad como los de casa?|7|Aproximado. Algunos necesitan quince
 1|¿Cuántas horas antes que en la Península empieza el Año Nuevo en Nueva Zelanda?|12|Cuando aquí es mediodía de Nochebuena, allí ya es Navidad
-1|Si 16 personas se escriben una felicitación todas a todas, ¿cuántas felicitaciones hay?|240|Quince cada una. Menos mal que hay grupo de la familia
-2|Si cinco primos pelan cinco mandarinas en cinco minutos, ¿cuántos minutos tardan cien primos en pelar cien?|5|Cada primo tarda cinco minutos en la suya
-2|Un caracol trepa a un árbol de Navidad de 10 metros. Sube 3 de día y resbala 2 de noche. ¿Qué día llega arriba?|8|El octavo día sube tres, llega y ya no resbala
 2|¿Cuántas bombillas llevaba el primer árbol de Navidad con luz eléctrica?|80|En 1882. Eran del tamaño de una nuez
 2|¿Cuántos años tardó «All I Want for Christmas Is You» en ser número uno en Estados Unidos?|25|Salió en 1994 y lo logró en 2019
 2|¿Cuántas semanas tardó Dickens en escribir «Cuento de Navidad», el del señor Scrooge?|6|Se publicó un 19 de diciembre y en Nochebuena ya no quedaban
-2|¿Cuántos metros mide san José en el belén gigante de Alicante?|18|Son las figuras de belén más altas del mundo
+1|¿Cuántos metros mide san José en el belén gigante de Alicante?|18|Son las figuras de belén más altas del mundo
 2|¿Cuántos minutos dura «Cena para uno», una comedia que se repite cada Nochevieja en la tele alemana?|18|Se grabó en 1963 y la ponen en inglés
 2|¿Cuántos metros mide el árbol de Navidad de luces que encienden en la ladera de un monte en Gubbio, Italia?|650|Como dos torres Eiffel, una encima de otra
-2|¿En qué año dejó Marisa Naranjo a media España sin uvas por un lío con los cuartos?|1989|Dijo que empezaban las campanadas, y eran los cuartos
+1|¿En qué año dejó Marisa Naranjo a media España sin uvas por un lío con los cuartos?|1989|Dijo que empezaban las campanadas, y eran los cuartos
 2|¿En qué año hicieron Martes y Trece lo de la empanadilla de Móstoles?|1985|En el especial de Nochevieja
 3|¿Cuántos metros medía el árbol de Navidad cortado más alto de la historia, en Seattle?|65|En 1950. Le pusieron luces para avisar a los aviones
 3|¿Cuántas horas pasan desde que estrena el año el primer lugar habitado del mundo hasta que lo estrena el último?|25|El primero es una isla que se llama Kiritimati: «Navidad»
 3|¿Cuántos millones de copias se han vendido de «White Christmas», cantada por Bing Crosby?|50|Es el disco sencillo más vendido de la historia
 3|¿Cuántos millones de cristalitos lleva la estrella del árbol del Rockefeller Center, en Nueva York?|3|Repartidos en 70 puntas
 3|¿En qué año empezó en Oaxaca, México, el concurso navideño de figuras talladas en rábanos?|1897|Hacen belenes enteros de rábano
-3|¿Desde qué año ve media Suecia los mismos dibujos del Pato Donald cada Nochebuena?|1960|A las tres de la tarde se para el país
 3|¿En qué año pasaron la Nochebuena tres astronautas dando vueltas a la Luna?|1968|Los vio por la tele una de cada cuatro personas del mundo
 3|¿En qué año salió por primera vez en la tele el calvo de la Lotería?|1998
 3|¿En qué año se puso el primer árbol de Navidad de Madrid?|1870|La costumbre la trajo una princesa rusa, Sofía Troubetzkoy
-1|¿Cuántos renos tiran del trineo de Papá Noel, contando a Rudolph?|9
-1|¿Cuántas ventanitas tiene un calendario de Adviento que acaba en Nochebuena?|24
-2|¿Cuántos regalos suman los del villancico inglés: uno el primer día, uno y dos el segundo, y así doce días?|364|Casi uno por cada día del año
 3|¿Cuántos metros medía Olympia, una muñeca de nieve gigante que hicieron en Estados Unidos?|37|Aproximado. Como un edificio de doce pisos
 3|¿En qué año pararon la guerra unos soldados para celebrar juntos la Navidad?|1914|En las trincheras de la Primera Guerra Mundial
-3|¿En qué año se cantó por primera vez «Noche de paz», en Austria?|1818
 3|¿En qué año dio la tele las campanadas por primera vez en España?|1962
+1|¿Cuántos años tardó «Last Christmas», de Wham!, en llegar al número uno en el Reino Unido?|36|Salió en 1984 y lo logró el día de Año Nuevo de 2021
+3|¿Qué número ganó el primer Gordo de Navidad, en 1812?|3604
+3|¿Cuántas semanas seguidas fue «Solo en casa» la película más vista en Estados Unidos?|12|De noviembre a febrero, casi hasta Carnaval
+2|¿En qué año se estrenó el reloj de la Puerta del Sol, el de las campanadas?|1866|Lo regaló un relojero leonés que vivía en Londres
+2|¿Cuántas cartas recibe al año Papá Noel en su oficina de correos de Rovaniemi, en Laponia?|500000|Aproximado. De muchos países
 `,([nv,q,a,n])=>({q,a:+a,nv:+nv,...(n?{n:n.replace('~','Aproximado')}:{})})),
 quien:TEMAS(`
 #mesa
@@ -834,6 +737,13 @@ cosas que harías si fueras invisible una hora
 cosas que le enseñarías a un extraterrestre
 superpoderes que no sirven para nada
 motivos por los que ladra un perro a las tres de la mañana
+cosas que no querrías oírle a un piloto de avión
+frases que arruinan una primera cita
+nombres para un perro muy vago
+cosas que diría un calcetín si hablara
+inventos que hacen falta de una vez
+los peores sitios para echarse una siesta
+cosas que no se deben hacer en una entrevista de trabajo
 #en casa
 cosas que hay debajo de un sofá
 cosas que se pierden siempre en casa
@@ -846,50 +756,49 @@ frases que se dicen al entrar en casa
 cosas que se arreglan con cinta adhesiva
 cosas que hay en una nevera y nadie se come
 cosas que se hacen cuando se va la luz
-cosas que se hacen en pijama
-cosas que caben en una mano
+cosas de casa que solo funcionan con su truco
+sitios de la casa que nadie limpia
+cosas que haces cuando no te ve nadie
+cosas que se compran y no se usan
 #comida
-cosas que se comen con las manos
-cosas que se mojan en leche o en café
-cosas que crujen al comerlas
 comidas que manchan muchísimo
 comidas que huelen de lejos
-comidas que se comen en la calle
-cosas que se comen en un cumpleaños
+comidas con nombre de lugar, como la tortilla francesa
+comidas que tienen agujero
+cosas que están más ricas un poco quemadas
+cosas que no pondrías nunca en una paella
+comidas de color verde que no sean verdura
 #mundo animal y calle
-animales más pequeños que una mano
 animales que dan miedo a los mayores
-animales que salen en películas de dibujos
-sonidos que hacen los animales
-cosas que vuelan
-cosas que hay en un parque
 cosas que se ven desde la ventanilla de un tren
-cosas que hacen mucho ruido
-cosas que pesan más que tú
-deportes en los que no hace falta una pelota
+animales con doble erre en el nombre
+animales que ponen huevos y no vuelan
+animales que sirven para insultar, como «burro»
+señales de tráfico y lo que quieren decir
+cosas que pasan en la cola del supermercado
 #cine, tele y música
-películas de dibujos animados
-personajes de cuentos
-malos de película o de dibujos
 canciones que se sabe todo el mundo
 canciones para un viaje en coche
 cantantes que conoce hasta tu abuela
-programas de la tele, de ahora o de antes
-series de la tele, de ahora o de antes
 animales famosos del cine, la tele o los cuentos
-dibujos animados, de ahora o de antes
+canciones con un nombre de persona en el título
+películas con un número en el título
+famosos con bigote, de ahora o de antes
+grupos de música con un animal o un color en el nombre
+películas que hacen llorar
+personajes que llevan siempre la misma ropa
 #antes y ahora
-juegos de recreo
-juguetes de toda la vida
 cosas que existían cuando los abuelos eran pequeños
 cosas que no existían cuando los abuelos eran pequeños
 cosas que hacíamos antes de tener móvil
-cosas que se hacen con un móvil, además de llamar
 palabras que dicen los jóvenes
 palabras que dicen los abuelos
 cosas que tendrá una casa del futuro
 cosas que has aprendido fuera del colegio
-nombres de persona de toda la vida
+cosas que costaban menos de cien pesetas
+oficios que casi han desaparecido
+palabras que no entiende alguien de ochenta años
+palabras que no entiende alguien de quince años
 #dos veces buenas
 cosas que tienen dientes y no muerden
 cosas que tienen patas y no andan
@@ -904,6 +813,12 @@ cosas que llevan agua y no son bebida
 cosas que son mejores al día siguiente
 cosas que se hacen con los ojos cerrados
 cosas que se dicen en voz baja
+cosas que tienen cuello y no tienen cabeza
+cosas que tienen boca y no hablan
+cosas que tienen hojas y no son plantas
+cosas que tienen cola y no son animales
+cosas que se cortan sin tijeras ni cuchillo
+palabras que significan dos cosas distintas
 #con guasa
 cosas que un gato piensa de ti
 mentiras que se dicen por educación
@@ -918,6 +833,11 @@ cosas que un pirata llevaría en la mochila del cole
 titulares de periódico sobre esta cena
 nombres para un robot que friega
 excusas de un portero al que le han metido diez goles
+cosas que te diría un GPS con mal genio
+cosas que haría un cuñado en la Luna
+normas que pondrías si mandaras en esta casa
+cosas que te diría un espejo sincero
+motivos para discutir con una impresora
 #Navidad
 cosas que diría la mula del belén si hablara
 cosas que no caben en un calcetín
@@ -934,20 +854,18 @@ cosas que se hacen con el papel de regalo usado
 sonidos de la Nochevieja
 cosas que se encuentran al recoger la mesa de Nochebuena
 cosas que se oyen en una cena de Nochebuena
-figuras de un belén
-adornos de un árbol de Navidad
-dulces de Navidad
-cosas que se hacen el día de Reyes
 frases que se dicen al abrir un regalo
 regalos que no se pueden envolver
-regalos que caben en un zapato
 cosas que hace un cuñado en una cena
 temas de los que sabe muchísimo un cuñado
 cosas que se dicen justo después de las uvas
-propósitos de Año Nuevo
-cosas que se ven en una cabalgata
-cosas que lleva puestas un muñeco de nieve
 sitios donde esconder un polvorón
+cosas que piensa el árbol de Navidad en enero
+palabras que riman con «villancico»
+villancicos en los que sale un animal
+palabras navideñas que empiezan por P
+sitios donde aparece purpurina en febrero
+cosas que se rompen siempre en Navidad
 `,x=>x[0]),
 bicho:TEMAS(`
 #planes

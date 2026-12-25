@@ -14,10 +14,12 @@ class Robot{
   if(this.quieto)return;const M=this.M;if(!M)return;
   /* la mitad entra tocando un personaje de la familia; la otra, solo con su nombre */
   if(!M.dentro){const E=this.E;if(!E)return;
-   if(!E.uno&&!M.quien){
+   if(!M.quien){
     this.toca(this.familia?`[data-m=quien][data-id="@${this.sala.robots.indexOf(this)+1}"]`:'[data-m=quien][data-id=otro]');return}
    if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
-  const E=this.E,yo=this.yo;if(!E||!yo)return;if(E.uno&&this.equipo(E,yo))return;
+  const E=this.E,yo=this.yo;if(!E||!yo)return;
+  if(M.jt&&!this.sala.pausada&&this.toca('[data-m=qva][data-a=solo]'))return;/* sale sola «¿En qué equipo vas?» */
+  if(E.uno&&this.equipo(E))return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
@@ -31,7 +33,7 @@ class Robot{
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
   if(E.fase==='isla'){/* tira, contesta y, si lleva el mando, sigue */
-   if(this.q('#iscif')){this.pon('#iscif',Math.floor(Math.random()*300));this.toca('[data-a=cifra]')}else if(!this.toca(uno(this.q('[data-a=a0]')?['[data-a=a0]','[data-a=a1]']:this.q('[data-a=roba]')?['[data-a=roba]','[data-a=avanza]']:['[data-a=mas]','[data-a=menos]']))&&!this.toca('[data-a=tira]')&&E.cap===M.id&&['mapa','orden'].includes(E.isla.paso)&&this.sala.puedeSeguir(E,this))this.toca('[data-m=sig]');return otra(700)}
+   if(this.q('#iscif')){this.pon('#iscif',Math.floor(Math.random()*300));this.toca('[data-a=cifra]')}else if(!this.toca(uno(this.q('[data-a=a0]')?['[data-a=a0]','[data-a=a1]']:this.q('[data-a=roba]')?['[data-a=roba]','[data-a=avanza]']:['[data-a=op0]','[data-a=op1]','[data-a=op2]','[data-a=op3]']))&&!this.toca('[data-a=tira]')&&E.cap===M.id&&['mapa','orden'].includes(E.isla.paso)&&this.sala.puedeSeguir(E,this))this.toca('[data-m=sig]');return otra(700)}
   if(E.juego==='encuesta'&&(E.fase==='jugar'||E.fase==='votar')){/* contesta, adivina en su turno (a veces acierta) y roba */
    if(yo.ok||!this.q('[data-m=encuesta]'))return;const n=E.fase==='jugar'?(E.d.qs||[]).length:0,x=this.dice||(this.sala.G.enc.pan?uno([...this.sala.G.enc.pan.P.map(o=>o.tx),'zapatero','cocodrilo azul','tornillo']):'pan');
    if(n)for(let i=0;i<n;i++)this.pon('#r'+i,uno(['Pan','los turrones','agua','Sol','perros','playa','una tele']));else this.pon('#txt',x);
@@ -63,14 +65,12 @@ class Robot{
   if(this.sala.op.prueba&&E.prueba===2&&this.toca('[data-m=prueba][data-a=va]'))return otra(3000);/* antes de cada juego, una ronda de prueba */
   if(!this.toca('[data-m=sig]')&&this.intentos===2)this.avisos.add('sin botón de seguir en '+E.fase);
   otra(3000)}
- /* un móvil por equipo: forma el suyo, elige representante y destapa la palabra */
- equipo(E,yo){
+ /* en equipos: elige representante y destapa la palabra */
+ equipo(E){
   const t=Date.now();if(t<(this.te||0))return true;const w=ms=>{this.te=t+ms;return true};
-  if(this.q('[data-m=eqlisto]')){for(let i=0;this.q('#pn'+i);i++)this.pon('#pn'+i,this.nombre+' '+(i+1));this.toca('[data-m=eqlisto]');return w(500)}
-  if(this.q('[data-m=nombres]')){const n=this.sala.op.gente||2,l=[...this.marco.contentDocument.querySelectorAll('[data-m=pj]')];if(l.filter(b=>b.classList.contains('el')).length<n)this.toca(uno(l.filter(b=>!b.disabled&&!b.classList.contains('el'))));else this.toca('[data-m=nombres]');return w(150)}
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
-  return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+  return E.fase==='elegir'}
  /* el rosco: apuesta y, si es el juez, marca. Con sala.mudo no hace nada por su cuenta. Solo pasa de letra una vez */
  rosco(E,M,yo,otra){
   if(this.sala.mudo)return otra(300);const d=E.d;

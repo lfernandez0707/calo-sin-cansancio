@@ -18,21 +18,10 @@ Di algo que se hace la mañana de Reyes > abrir regalos/regalos/abrir los regalo
 Di algo que se pone en la mesa en las fiestas > mantel, copas/vasos, velas, platos/vajilla, servilletas, cubiertos/tenedores/cuchillos, flores/centro de mesa/centro, pan, turrón/bandeja de turrones/dulces, vino/cava, camino de mesa
 Di algo que se guarda en un trastero > adornos de Navidad/árbol de Navidad/belén, bicicleta/bici, maletas, ropa/ropa de otra temporada, herramientas/taladro, cajas, juguetes, muebles/sillas, esquís/patines, tienda de campaña, libros/apuntes
 Di algo que se pierde siempre en casa > mando/mando de la tele, llaves, calcetines, móvil/teléfono, gafas, tijeras, bolígrafo/boli, paciencia, cargador, gomas del pelo/coletero, tapas/tapa del táper
-Di algo que se lleva a la playa > toalla, sombrilla, crema/crema solar/protector, bañador/bikini, chanclas, cubo y pala/cubo/pala, nevera/neverita, gafas de sol/gafas, agua/bebida, silla/tumbona, balón/pelota/raquetas, bocadillo/comida
 Di algo que siempre se olvida al hacer la maleta > cepillo de dientes/cepillo, cargador, calcetines, pijama, ropa interior/bragas/calzoncillos, chanclas/zapatillas, bañador, gafas, crema/champú, chaqueta/abrigo, toalla
-Di algo que hay en todas las neveras > leche, huevos, queso, yogures/yogur, agua, mantequilla, tomate/tomates, jamón/embutido, lechuga/verdura, limón, kétchup/mayonesa/mostaza, cerveza/refrescos
-Di algo que se pone en un bocadillo > jamón, queso, tortilla, chorizo, atún, tomate, lomo, salchichón/fuet, calamares, aceite, crema de cacao/chocolate, beicon
-Di un ingrediente de la pizza > queso/mozzarella, tomate, jamón/jamón york, champiñones/setas, piña, aceitunas/olivas, peperoni/chorizo, beicon, atún, cebolla, orégano, masa
-Di algo que se desayuna > tostadas/tostada/pan, leche, café, cereales, galletas, fruta, zumo, magdalenas/bizcocho, cacao/colacao, churros, cruasán/bollo, yogur
-Di una fruta que gusta a casi todos > plátano, fresa, manzana, sandía, naranja/mandarina, uvas, melón, melocotón, pera, cereza, piña, mango
 Di una verdura que los niños dejan en el plato > brócoli, espinacas, acelgas, judías verdes/judías, coliflor, guisantes, berenjena, calabacín, col/coles de Bruselas/repollo, lechuga/ensalada, pimiento, alcachofa
 Di algo que se compra en una feria > algodón de azúcar/algodón, churros, manzana de caramelo/manzana caramelizada, globo/globos, palomitas, fichas/tickets/entradas, patatas fritas/patatas, tómbola/papeletas, peluche, chuches/golosinas, almendras garrapiñadas/garrapiñadas
 Di una atracción de feria > noria, coches de choque/coches, montaña rusa, tren de la bruja/tren, tiovivo/caballitos/carrusel, sillas voladoras/sillas, saltamontes, pasaje del terror/casa del terror, barco pirata/barco, camas elásticas, tómbola
-Di un sabor de helado > chocolate, vainilla, fresa, nata, limón, turrón, stracciatella, menta, coco, café, galleta/cookies, avellana
-Di algo que se hace con huevos > tortilla/tortilla de patatas, huevos fritos/huevo frito/freírlos, bizcocho/tarta, flan, revuelto, huevo duro/cocerlos, mayonesa, natillas, crepes/tortitas, magdalenas, rebozar
-Di algo que se come con cuchara > sopa, yogur, lentejas, helado, puré/crema, natillas/flan, cereales, garbanzos/cocido, gazpacho, arroz con leche, alubias/fabada
-Di algo que se come con las manos > pizza, bocadillo, patatas fritas/patatas, hamburguesa, gambas/marisco, pollo/alitas, pipas/frutos secos, palomitas, fruta/plátano, jamón, aceitunas/olivas, galletas
-Di algo típico de una merienda > bocadillo, galletas, chocolate, fruta, leche/batido, zumo, bizcocho/magdalenas, churros, tostada/pan, yogur, bollo/donut
 Di algo que haya en un cumpleaños > tarta/pastel, globos, velas, regalos, invitados/amigos, piñata, música, chuches/gominolas, canción/cumpleaños feliz, patatas/ganchitos, fotos
 Di algo que se hace cuando llueve > ver una película/ver la tele/película, coger el paraguas/paraguas, quedarse en casa, leer, saltar en los charcos/charcos, jugar a juegos de mesa/juegos de mesa, dormir/siesta, mojarse, recoger la ropa/quitar la ropa tendida, cocinar/hacer un bizcocho, mirar por la ventana
 Di algo que se hace en un viaje largo en coche > cantar, dormir, escuchar música/poner música, preguntar si falta mucho/cuánto falta, parar/hacer una parada, jugar al veo veo/veo veo, comer/merendar/picar, hablar/charlar, mirar por la ventana/ver el paisaje, marearse, mirar el móvil, discutir por el camino
@@ -45,15 +34,8 @@ Di una tarea de casa que nadie quiere hacer > planchar, limpiar el baño/baño/l
 Di algo que se hace con un perro > pasear/sacarlo a pasear/sacarlo, jugar, acariciarlo/acariciar, darle de comer/alimentarlo, bañarlo, tirarle la pelota/pelota, abrazarlo, enseñarle trucos/dar la pata/adiestrar, recoger la caca/caca, llevarlo al veterinario/veterinario, dormir con él/dormir
 Di un nombre típico de perro > Toby, Luna, Max, Rocky, Coco, Bobby, Thor, Lola, Nala, Linda, Pancho, Chispa
 Di un animal que da miedo > araña, serpiente/culebra, tiburón, león, cocodrilo, rata/ratón, avispa, lobo, murciélago, oso, cucaracha, escorpión
-Di un animal de granja > vaca, gallina/gallo, cerdo, oveja, caballo, burro, cabra, conejo, pato, pavo, toro
-Di un animal que vive en el agua > pez/peces, tiburón, delfín, ballena, pulpo, medusa, cangrejo, tortuga, foca, caballito de mar, estrella de mar, pingüino
 Di un animal muy lento > tortuga, caracol, perezoso, oruga/gusano, babosa, koala, estrella de mar, elefante, hipopótamo, pingüino
 Di un animal que haga mucho ruido > perro, gallo, loro, burro, león, cigarra, mono, elefante, gallina, pato, lobo
-Di algo que sea redondo > pelota/balón, rueda, sol, luna, naranja, pizza, moneda, plato, reloj, anillo, bola de Navidad/bola, planeta/Tierra
-Di algo que sea amarillo > sol, plátano, limón, pollito/pollo, girasol, taxi, queso, oro, yema/huevo, maíz, arena
-Di algo que sea verde > hierba/césped, árbol/hojas, lechuga, rana, manzana/pera, pepino/calabacín, semáforo, cactus, guisantes, cocodrilo, aguacate/kiwi, botella
-Di algo que sea rojo > fresa, tomate, sangre, coche de bomberos/bomberos, corazón, semáforo, manzana, rosa, cereza, fuego, pimiento, gorro de Papá Noel
-Di algo que sea blanco > nieve, nube/nubes, leche, papel/folio, azúcar, sal, algodón, oveja, arroz, sábana, dientes, vestido de novia
 Di algo que huela muy bien > flores/rosa, colonia/perfume, pan/pan recién hecho, café, bizcocho/tarta/galletas, ropa limpia, hierba mojada/césped, tierra mojada/lluvia, chocolate, vainilla, jabón/champú, mar
 Di algo que huela fatal > pies/calcetines, basura, queso, caca/pedo, huevo podrido/huevo, cloaca/alcantarilla, pescado, coliflor, sudor/sobaco, zapatos/zapatillas, humo, establo
 Di algo que hace mucho ruido > petardos/fuegos artificiales, trueno/tormenta, moto, aspiradora, taladro/martillo, tambor/batería, avión, sirena/ambulancia, bebé/niños, música/altavoz, secador, despertador/alarma
@@ -75,10 +57,7 @@ Di un superpoder que todos querrían > volar, invisibilidad/ser invisible/hacers
 Di algo que se hace en un parque > columpiarse/columpio/columpios, correr, pasear, jugar/jugar a la pelota/fútbol, tirarse por el tobogán/tobogán, montar en bici/bicicleta, merendar/pícnic, dar de comer a los patos/patos, sentarse en un banco/sentarse, leer, pasear al perro, patinar
 Di algo que se hace en la nieve > muñeco de nieve/muñeco, esquiar/esquí, tirar bolas/bolas de nieve/guerra de bolas, trineo/tirarse en trineo, resbalar/caerse, pasar frío/frío, hacer fotos, hacer un ángel/ángel, snowboard, beber chocolate caliente/chocolate, patinar
 Di algo que se hace en la montaña > andar/caminar/senderismo, acampar, escalar, hacer fotos/fotos, bocadillo/comer un bocadillo/pícnic, buscar setas/setas, esquiar, respirar aire puro/respirar, ver el paisaje/mirar el paisaje, ver animales, perderse, cansarse
-Di una prenda para el frío > bufanda, abrigo/chaquetón, gorro, guantes, jersey, botas, calcetines, chaqueta, camiseta térmica, leotardos/medias, pasamontañas, bata
 Di algo que se rompe con facilidad > vaso/copa, plato, móvil/pantalla, huevo, cristal/ventana, gafas, jarrón, bola de Navidad, juguete, medias, galleta, bombilla
-Di algo que se hace con las manos > aplaudir, escribir, saludar, cocinar, dibujar/pintar, coger cosas/coger, tocar el piano/tocar la guitarra, comer, hacer cosquillas/cosquillas, amasar, coser, dar la mano
-Di algo que se hace con papel > dibujar/dibujo, escribir, avión/avión de papel, barco/barco de papel, envolver regalos/envolver, pajarita/papiroflexia, leer, recortar, limpiarse, carta/escribir una carta, confeti, reciclar
 Di algo que da mucha risa > cosquillas, chistes/chiste, caídas/alguien que se cae/caerse, payaso/payasos, pedo/pedos, película/película de risa, muecas/caras raras, vídeos, bebé/bebés, imitaciones/imitar, disfraz/disfraces, reírse sin querer/risa tonta
 Di algo que da mucha pereza > madrugar/levantarse, planchar, limpiar, hacer deporte/gimnasio, ir a la compra/hacer la compra, estudiar/deberes, salir con frío, lunes/los lunes, fregar, ducharse, ordenar, hacer la maleta
 Di algo que da mucha rabia > perder/perder un juego, los mosquitos/mosquito, golpearse el dedo del pie/dedo pequeño/dedo meñique, que se acabe la batería/batería, atascos/tráfico, que te despierten/despertarse, hacer cola/colas/esperar, mojarse los calcetines/calcetín mojado, que no funcione internet/internet/wifi, perder las llaves, anuncios, que se cuelen
@@ -88,25 +67,38 @@ Di algo que se dice cuando alguien estornuda > Jesús, salud, ponte la chaqueta/
 Di algo que se hace en una boda > bailar, comer, brindar, tirar arroz/arroz, llorar, hacer fotos/fotos, gritar vivan los novios/vivan los novios, tirar el ramo/ramo, cortar la tarta/tarta, casarse/dar el sí/sí quiero, cantar, quitarse los zapatos
 Di una canción que todos bailan en una boda > Paquito el chocolatero/Paquito, Macarena, La conga/conga, Los pajaritos/pajaritos, vals, Bomba, Follow the leader/sigue al líder, Sevillanas, Mi gran noche, YMCA, Bamboleo, Saturday Night
 Di algo que se lleva a una excursión > mochila, bocadillo/comida, agua/cantimplora, gorra, zapatillas/botas, crema/crema solar, chubasquero/paraguas, cámara/móvil, mapa, fruta/frutos secos, chaqueta, tiritas/botiquín
-Di algo que haya en una mochila de colegio > libros/libro, estuche, cuaderno/libreta, bocadillo/almuerzo, lápiz/lápices/bolígrafo, agenda, botella de agua/agua, goma, regla, chándal, migas, flauta
-Di una asignatura del colegio > matemáticas/mates, lengua, inglés, educación física/gimnasia, historia, plástica/dibujo, música, ciencias/naturales/cono, geografía/sociales, religión, recreo
-Di algo que haya en una cocina > nevera/frigorífico, horno, sartén/olla/cazuela, cuchillo/cuchara/tenedor, fregadero, microondas, mesa, platos/vasos, lavavajillas, tostadora, comida, delantal
-Di algo que haya en un cuarto de baño > váter/inodoro, ducha/bañera, lavabo, espejo, toalla, jabón/gel/champú, papel higiénico/papel, cepillo de dientes/pasta de dientes, peine, secador, patito de goma, báscula
-Di un electrodoméstico > lavadora, nevera/frigorífico, microondas, horno, lavavajillas, televisor/tele, aspiradora, tostadora, plancha, secador/secadora, batidora, cafetera, freidora de aire/freidora
-Di algo que lleve ruedas > coche, bicicleta/bici, moto, camión, patinete, patines, autobús, tren, maleta, carro de la compra/carro/carrito, tractor, monopatín
-Di algo que vuele > avión, pájaro, helicóptero, mosca/mosquito, globo, cometa, abeja, mariposa, Superman, cohete, dron, tiempo
 Di un oficio que quieren los niños > futbolista, bombero/bombera, policía, veterinario/veterinaria, astronauta, médico/doctora/doctor, profesor/profesora/maestra, cantante, youtuber, piloto, cocinero/cocinera, bailarina
-Di un deporte que se ve por la tele > fútbol, baloncesto, tenis, Fórmula 1/automovilismo, motos/motociclismo, ciclismo, natación, gimnasia, atletismo, balonmano, patinaje, golf
-Di un instrumento musical > guitarra, piano, tambor/batería, flauta, violín, trompeta, pandereta, zambomba, saxofón, castañuelas, triángulo, acordeón, arpa
-Di un país para ir de vacaciones > Italia, Francia, Portugal, Japón, Estados Unidos/Nueva York, Inglaterra/Londres, Grecia, México, España, Egipto, Noruega/Islandia, Tailandia
-Di una ciudad de España bonita para visitar > Sevilla, Granada, Barcelona, Madrid, San Sebastián, Valencia, Toledo, Córdoba, Salamanca, Santiago/Santiago de Compostela, Segovia, Cádiz
 Di un plato típico de España > paella, tortilla/tortilla de patatas, gazpacho/salmorejo, jamón, cocido, croquetas, fabada, pulpo, patatas bravas/bravas, churros, migas, calamares
-Di una tapa de bar > patatas bravas/bravas, tortilla, croquetas, aceitunas/olivas, calamares, ensaladilla/ensaladilla rusa, jamón, queso, gambas, boquerones, pulpo, pimientos
-Di algo que se echa a una ensalada > tomate, lechuga, aceite, cebolla, atún, sal, aceitunas/olivas, vinagre, maíz, huevo, zanahoria, queso
-Di algo que se bebe muy frío > agua, refresco/cola/coca cola, cerveza, zumo, limonada, horchata, granizado, leche, cava, gazpacho, té/té helado, sangría/tinto de verano
 Di algo que se hace en verano > ir a la playa/playa, bañarse/nadar/piscina, comer helado/helado, dormir la siesta/siesta, viajar/irse de vacaciones, tomar el sol/ponerse moreno, ir al pueblo/pueblo, sudar/pasar calor, salir por la noche/tomar la fresca, barbacoa, leer, ver las estrellas/estrellas
 Di algo que hay en todos los pueblos > iglesia/campanario, plaza, bar, fuente, ayuntamiento, bancos/banco, gatos/perros, fiestas, campo/huerto, frontón, panadería/horno, abuelos/iaios/gente mayor
 Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de lana/lana/jersey, ortiga/ortigas, medusa, pulga/piojos, pimienta, barba, etiqueta/etiqueta de la ropa, wasabi, pimiento/pimiento de Padrón
+Di algo que hace un cuñado en una cena > opinar/dar su opinión/saber de todo, cortar el jamón/jamón, contar chistes/chiste, beber/vino, hablar de fútbol/fútbol, discutir/llevar la contraria, dar consejos/consejo, quedarse dormido/dormirse/siesta, presumir/fardar
+Di algo que se hace cuando no te ve nadie > cantar, bailar, sacarse los mocos/mocos/moco, comer a escondidas/comer, hablar solo/hablar, tirarse un pedo/pedo, poner caras en el espejo/espejo/poner caras, dormir, llorar
+Di algo que no se debe hacer en una primera cita > eructar, mirar el móvil/móvil, hablar del ex/ex, llegar tarde, no pagar/pagar, mentir, sacarse un moco/moco/mocos, llevar a tu madre/madre, dormirse
+Di algo que te despierta por la noche > ronquidos/ronquido/roncar, mosquito/mosquitos, ganas de hacer pis/pis/ir al baño, pesadilla/pesadillas, sed, calor, frío, vecinos/vecino, perro/gato, móvil/mensaje, tormenta/trueno
+Di algo que hace un perro cuando se queda solo > robar comida/comida/comer, subirse al sofá/sofá, romper zapatillas/zapatillas/zapatos, hacerse pis/pis, dormir, beber del váter/váter, revolver la basura/basura, ladrar, llorar/aullar, mirar por la ventana/ventana
+Di algo que se dice al ver a un bebé > qué mono/qué bonito/qué guapo, se parece a su padre/se parece, cuánto pesa/pesa, qué pequeñito/pequeño, cómo se llama/nombre, cuchi cuchi/cuchi, qué ojos/ojos, qué mofletes/mofletes, duerme bien/duerme, me lo como/para comérselo
+Di algo que la gente hace fatal y cree que hace bien > cantar, bailar, conducir, aparcar, cocinar, contar chistes/chistes, hablar inglés/inglés, jugar al fútbol/fútbol, dar consejos/consejos, hacer fotos/fotos
+Di algo que se hace en un ascensor > mirar al suelo/suelo, hablar del tiempo/tiempo, mirarse al espejo/espejo, saludar/decir hola, mirar el móvil/móvil, darle al botón/botón, callarse/silencio, cantar, aguantar la respiración/respirar
+Di algo que no quieres encontrarte en la sopa > pelo, mosca, araña, uña, tirita, cucaracha, diente, gusano, calcetín, dedo
+Di un motivo para discutir en un coche > el camino/perderse/GPS, la música/radio, la velocidad/ir rápido/correr, el aire acondicionado/aire/calor, aparcar/aparcamiento, la ventanilla/ventana, parar a hacer pis/pis/parar, quién conduce/conducir, el asiento/sitio
+Di algo que haría un ladrón muy torpe > tropezar/caerse, dejar huellas/huellas, hacer ruido/ruido, estornudar, dejarse el móvil/móvil, quedarse dormido/dormirse, encender la luz/luz, romper un jarrón/jarrón, quedarse encerrado/encerrarse, llamar al timbre/timbre
+Di algo que se presta y no vuelve nunca > dinero, libro, bolígrafo/boli, mechero, paraguas, jersey/ropa/chaqueta, táper/tupper, azúcar/sal, taladro/herramientas, cargador
+Di un sitio donde la gente se queda dormida > sofá, tren/metro/autobús, cine, clase/colegio, playa, coche, avión, iglesia/misa, sala de espera/médico, oficina/trabajo
+Di algo que llevaría una bruja en el bolso > varita, poción/pociones, sapo/rana, gato, móvil, libro de hechizos/libro/hechizos, manzana envenenada/manzana, escoba, araña/arañas, pintalabios/maquillaje
+Di algo que haría un vampiro en la playa > ponerse a la sombra/sombra/sombrilla, quemarse/arder, echarse crema/crema, morder a alguien/morder/chupar sangre, dormir, esperar a la noche/noche, ponerse gafas de sol/gafas, nadar/bañarse, beber gazpacho/gazpacho/zumo de tomate
+Di algo que pediría un gato en su carta a los Reyes > atún/pescado/sardinas, ratón, caja de cartón/caja, ovillo de lana/lana/ovillo, cojín/cama, leche, que se vaya el perro/perro, rascador, caricias/mimos, pájaro
+Di algo que se rompe cuando vienen visitas > vaso/copa, plato, váter/cisterna, silla, jarrón, silencio, mando/tele, juguete, sofá, lámpara
+Di algo que se compra y no se usa > bicicleta estática/bici estática/bicicleta, libro, vestido/ropa/camisa, zapatos, batidora/freidora, gimnasio/apuntarse al gimnasio, crema/cremas, vela/velas, agenda/cuaderno, videojuego/juego
+Di algo que se hace para no fregar los platos > esconderse, ir al baño/baño, hacerse el dormido/dormir/dormirse, irse/escaparse, decir que te duele algo/me duele/dolor, coger el móvil/móvil, jugar con los niños/niños/jugar, romper un plato/romper, decir que luego lo haces/luego, bajar la basura/basura
+Di algo que llevan siempre los turistas > cámara de fotos/cámara, gorra/sombrero, mochila, sandalias con calcetines/sandalias/chanclas, mapa/plano, riñonera, gafas de sol/gafas, crema solar/crema, palo de selfi/móvil, botella de agua/agua
+Di algo que no sale bien a la primera > aparcar, tortilla de patatas/tortilla, doblar una sábana/sábana, montar un mueble/mueble, conducir, montar en bici/bici, nudo de corbata/corbata, cortar jamón/jamón, patinar, envolver un regalo/regalo, silbar, paella
+Di algo que se dice antes de colgar el teléfono > adiós, hasta luego, venga/venga va, un beso/besos, vale/vale vale, ya hablamos/hablamos, te dejo/te tengo que dejar, cuídate, te quiero, recuerdos/saluda
+Di algo que suena cuando todos duermen > nevera, grifo/gotera, reloj, ronquido/ronquidos, gato, perro, pasos/suelo, puerta, viento, vecinos/vecino, móvil
+Di algo que da vergüenza delante de la familia > bailar, cantar, que enseñen fotos tuyas/fotos/foto, caerse/tropezar, pedo, que pregunten por el novio/novio/novia, eructar, llorar, dar un discurso/discurso, que te besen/besos/beso
+Di algo que la gente se deja en un restaurante > paraguas, móvil, chaqueta/abrigo, propina, bolso, pan/comida, gafas, cartera, llaves, bufanda
+Di algo que haría un pingüino de vacaciones > nadar/bañarse, tomar el sol/sol, comer helado/helado, pescar/pescado, pasar calor/calor, esquiar/nieve, hacerse fotos/fotos, dormir, buscar hielo/hielo, pasear/andar
+Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, bailar, correr, pisar uvas/uvas, nadar, saltar, frenar/conducir, hacer cosquillas/cosquillas, pedalear/bici
 `.trim().split('\n').map(l=>{const [q,r]=l.split(' > ');return{q,r:r.split(', ').map(a=>a.split('/'))}});
  const CASILLAS=6,FALLOS=3,ROBO=3,SEG={escribe:75,panel:25,robo:30},LADOS=[{n:'Los del turrón',c:'#a8261c'},{n:'Los del mazapán',c:'#28506e'}];
 
@@ -313,5 +305,14 @@ Di algo que pica > mosquito, avispa/abeja, guindilla/chile/picante, jersey de la
   eq:['Cada equipo contesta en su móvil unas preguntas cortas, una respuesta por persona. Nadie sabrá quién ha puesto qué.','Un equipo adivina lo más dicho. Los huecos se rellenan con respuestas «de la casa», que son nuestras.','Cada acierto da 1 turrón al equipo, hasta 5.','A los tres fallos hay robo: los demás equipos escriben una que falte y quien acierta gana 3 turrones.']});
  /* urna con papeletas y una lupa que cotillea */
  DIB.encuesta=()=>dibu(`<path d="M34 92h132l-10 88H44Z" fill="#0f7a68"/><path d="M26 74h148v24H26Z" fill="#f0b428"/><path d="M74 82h52v8H74Z" fill="#221c15"/><path d="m78 84-8-58 46-8 10 64Z" fill="#fff6dc"/><path d="M82 38l28-5M85 52l28-5M88 66l16-3" stroke-width="3"/><circle cx="80" cy="130" r="10" fill="#fff"/><circle cx="116" cy="130" r="10" fill="#fff"/><g fill="#221c15" stroke="none"><circle cx="83" cy="128" r="5"/><circle cx="119" cy="128" r="5"/></g><path d="M78 150q20 18 42 0" fill="#c8281c"/><circle cx="154" cy="42" r="22" fill="#bfe0e6"/><path d="m170 58 18 20" stroke-width="9"/><path d="M144 36q4-8 12-8" stroke-width="3"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>juega()&&['escribe','robo'].includes(G.d.paso)?juegan().map(p=>p.id):[],bandos:()=>{if(!G.d.bn)return[];const B=bandos();return B.map(b=>({n:b.n.replace(/^Los /,'los ').replace(/^Equipo /,'el equipo '),c:b.c,ids:b.js.map(p=>p.id)}))},
+  turno:()=>juega()&&G.d.paso==='panel'?[{k:'va',t:'Contesta',va:G.d.va,l:G.d.bn.ids.filter(i=>G.j[i]).map(i=>[i,G.j[i].n])},{k:'bn',t:'Juega el panel',va:G.d.bn.id,l:bandos().map(b=>[b.id,b.n])}]:[],
+  pon:(k,i)=>{const d=G.d,I=G.enc.int;
+   if(k==='bn'){const b=bandos().find(b=>b.id===i);if(!b)return false;const S=G.enc.sal;S[d.bn.id]=Math.max(0,(S[d.bn.id]||0)-1);S[b.id]=(S[b.id]||0)+1;d.bn={id:b.id,n:b.n,c:b.c,ids:b.js.map(p=>p.id)};delete d.ult;siguiente();return}
+   const p=G.j[i],m=unMovil()&&p.m&&p.m.length?p.m[(I[i]||0)%p.m.length].n:p.n;I[i]=(I[i]||0)+1;d.va=i;d.per=m;d.turno++;pon(SEG.panel);fase('votar')},
+  mas:()=>{const d=G.d,u=d.ult;if(!juega()||!['panel','robo'].includes(d.paso)||!u||u.rep)return[];
+   return u.ok?[{t:'La última no valía',f:()=>{if(u.i>=0)G.enc.pan.P[u.i].vis=0;d.ac=Math.max(0,d.ac-1);d.f++;d.ult={tx:u.tx,de:u.de,ok:0};saca();siguiente()}}]
+    :[{t:'Dar por buena la última',f:()=>{d.f=Math.max(0,d.f-1);d.ac++;d.mal=d.mal.filter(x=>x!==u.tx);d.ult={tx:u.tx||'La última',de:u.de,ok:1,i:-1};d.paso='panel';G.resp={};siguiente()}}]}};
  return{BANCO,clave,agrupa,busca,plantea,cierra,recibe,oye,junta,juega:juegaP,quita,cambiaId,seguir:seguirT,pasar,pronto,espera:quieta,tele,fin,movil,pie}
 })();

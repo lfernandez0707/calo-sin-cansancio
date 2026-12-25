@@ -70,5 +70,7 @@ const Crono=(()=>{
   eqp:['En el móvil, pulsad Empezar y parad en el tiempo que pide la tele. Hay un intento por móvil.','A los 3 segundos se apagan los números. Contad por dentro, sin relojes.','Solo cobra quien más se acerque sin pasarse: 5 turrones. A una décima o menos, 2 más.','Quien se pasa no cobra. Si os pasáis todos, 2 para quien menos.']});
  CON_SUSPENSE.push('crono');
  DIB.crono=()=>`<div class="dib crnx">${reloj()}</div>`;
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{OBJ,CLAVA,cifra,centesimas,orden,plantea,callada,recibe,pronto,cierra,suspense,teleJuega,teleFin,movil,pie:pieM,corriendo:()=>!!t0}
 })();
