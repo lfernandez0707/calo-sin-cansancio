@@ -41,6 +41,10 @@ h1,h2,h3,.titj{color:var(--red);-webkit-text-stroke:.022em var(--ink);paint-orde
 @keyframes rayos{0%{opacity:0;transform:scale(.2)}15%,75%{opacity:1}100%{opacity:0;transform:scale(1.15) rotate(26deg)}}
 @keyframes golpe{0%{opacity:0;transform:scale(.1) rotate(-18deg)}28%{opacity:1;transform:scale(1.28,.86) rotate(4deg)}42%{transform:scale(.88,1.16) rotate(-3deg)}58%{transform:scale(1.06,.96)}72%,88%{opacity:1;transform:none}}
 
+/* ---- ventanas que se abren encima: el mismo papel con marco de tinta que los carteles ---- */
+dialog:not(#catal,#isayu,#isadm,#taller,#mvfoto,#seguro){border:5px solid var(--ink);outline:0;border-radius:26px;background:var(--papel),var(--bg);color:var(--ink);box-shadow:inset 0 0 0 4px var(--cr),inset 0 0 0 6px var(--red),0 9px 0 #1b120c99;scrollbar-width:thin;scrollbar-color:var(--ink) #0000}
+dialog:not([id]){max-width:min(92vw,40em);padding:1.3em 1.5em}dialog:not([id]) p{margin:.5em 0 1em}dialog:not([id])::backdrop{background:#1a120bcc}
+
 /* ---- botones de goma ---- */
 .btn{border:4px solid var(--ink)!important;border-radius:999px;padding:.42em 1.25em .5em;box-shadow:inset 0 .22em 0 #ffffff59,inset 0 -.22em 0 #0003,0 6px 0 var(--ink)!important;font-weight:400;margin-bottom:8px;transition:transform .16s steps(3),filter .1s}
 .btn.big{-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;letter-spacing:.02em}

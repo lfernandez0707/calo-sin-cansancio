@@ -1,5 +1,7 @@
 /* ================= ENTRADA ================= */
 const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+/* misión secreta: un sobre lacrado con alguien dentro que espía por la rendija */
+const sobre=()=>`<svg class="sbr" viewBox="0 0 124 92" aria-hidden="true"><g stroke="#1b120c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 34 62 5l54 29v14H8Z" fill="#1b120c"/><g class="ojos" stroke-width="3"><path d="M36 30q14-2 23 6 1 16-11 16-12-1-12-22ZM88 30q-14-2-23 6-1 16 11 16 12-1 12-22Z" fill="#fff6dc"/><path class="nin" d="M48 39v5M74 39v5" stroke-width="8" fill="none"/></g><path d="M8 34v53h108V34L62 66Z" fill="#e8d19c"/><path d="m8 87 40-30M116 87 76 57" fill="none"/></g><g class="lacre"><path d="M62 43c6-4 9 1 13 3s7 4 6 10 4 9 0 14-7 5-11 8-10 0-15-1-8-5-10-10-1-10 2-15 9-4 15-9Z" fill="#c8281c" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><path d="M50 57q3-8 11-8" fill="none" stroke="#ff8a70" stroke-width="3" stroke-linecap="round"/><path d="M56.500 58c1-7 13-6 11 1-1 4-6 4-6 8" fill="none" stroke="#f0b428" stroke-width="4.500" stroke-linecap="round"/><circle cx="61.500" cy="72" r="2.700" fill="#f0b428"/></g></svg>`;
 /* portada: cuatro maneras de jugar. Los juegos, uno a uno, están en «Minijuegos», que sale de Juegos.catalogo() */
 const regalo=()=>dibu('<path d="M34 86h132v92H34Z" fill="#c8281c"/><path d="M24 62h152v30H24Z" fill="#d8402f"/><path d="M88 62h24v116H88Z" fill="#f0b428"/><path d="M100 60C84 20 44 22 50 44c3 13 28 17 50 16 22 1 47-3 50-16 6-22-34-24-50 16Z" fill="#f0b428"/><path d="M66 118v14M134 118v14" stroke-width="9"/><path d="M80 146q20 18 40 0" stroke-width="5"/>');
 const PORTADA=[
@@ -14,8 +16,8 @@ function portada(aviso){
  const mia=miCodigo(),dib=d=>typeof d==='function'?d():`<img src="img/corto/${d}.webp" alt="">`;
  $('app').innerHTML=`<section class="hoja portal"><h1>${cut('El cuñado sabelotodo')}</h1>
  <div class="pjs">${PORTADA.map(([u,n,c,q,d],k)=>{const w=u.at&&u!=='mini';return `<${w?`a href="${u}"`:`button id="${['crea','libre','mini'][k]}"${u==='mini'?'':' data-abre'}`} class="pj"><i>${dib(d)}</i><span><b>${n}</b><small>${c}</small><em>${q}</em></span></${w?'a':'button'}>`}).join('')}</div>
- <div class="ppie">${mia?`<a class="btn mia" href="mision.html#${mia}">Mi misión</a>`:''}<form id="une" novalidate><label for="cod">¿Ya hay partida? <span>Escribe las 4 letras de la tele</span></label><div class="row"><input id="cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD" aria-describedby="coderr"><button class="btn">Entrar</button></div><p class="fallo" id="coderr" role="alert"></p></form>
- <a class="antes" href="mision.html"><b>Antes de cenar:</b> repartid las misiones secretas</a></div></section>`;
+ <div class="ppie">${mia?`<a class="secre mia" href="mision.html#${mia}">${sobre()}<span><b>Mi misión</b><small>Que no la vea nadie</small></span></a>`:''}<form id="une" novalidate><label for="cod">¿Ya hay partida? <span>Escribe las 4 letras de la tele</span></label><div class="row"><input id="cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD" aria-describedby="coderr"><button class="btn">Entrar</button></div><p class="fallo" id="coderr" role="alert"></p></form>
+ <a class="secre antes" href="mision.html">${sobre()}<span><b>Misiones secretas</b><small>Repartidlas antes de cenar</small></span></a></div></section>`;
  $('crea').onclick=()=>abrirSala(PORTADA[0][0]);$('libre').onclick=()=>abrirSala(PORTADA[1][0]);$('mini').onclick=catalogo;
  /* en la tele, el mando empieza sobre la partida; en un móvil no se abre el teclado ni se marca nada */
  if(!aviso&&innerWidth>900&&!matchMedia('(pointer:coarse) and (hover:none)').matches)$('crea').focus({preventScroll:true});
@@ -60,5 +62,5 @@ function entrar(){let h=location.hash.slice(1);if(/^(musica|familia)=/.test(h)){
 addEventListener('hashchange',()=>{if(location.hash!=='#tele'||!G)location.reload()});
 entrar();
 /* si en este móvil hay una misión secreta guardada, una pestañita arriba la abre en otra pestaña: la partida sigue donde estaba */
-function miMision(){const c=miCodigo();if(c)$('app').insertAdjacentHTML('afterend',`<p id="mimision" style="position:absolute;z-index:40;top:0;left:50%;transform:translateX(-50%);margin:0"><a style="display:block;padding:5px 14px 6px;border:3px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;background:var(--yel);color:var(--ink);font:800 14px/1.1 var(--txt);text-decoration:none;white-space:nowrap" target="_blank" rel="noopener" href="mision.html#${c}">Mi misión</a></p>`)}
+function miMision(){const c=miCodigo();if(c)$('app').insertAdjacentHTML('afterend',`<p id="mimision"><a class="secre" target="_blank" rel="noopener" href="mision.html#${c}">${sobre()}<b>Mi misión</b></a></p>`)}
 if(document.body.classList.contains('enmovil'))miMision();
