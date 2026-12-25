@@ -209,7 +209,7 @@ function mvFamilia(){
 function mvPuerta(){
  const e=$('mvsala');if(!e)return;mvFamilia();const t=Date.now(),n=E?E.js.length:0,hay=E&&t-ultT<15000;let c='',x;
  if(!navigator.onLine){c='mal';x='No tienes conexión a internet. Revisa el wifi o los datos.'}
- else if(hay){c='bien';x=n>=AFORO?`Sala encontrada, pero está llena: caben ${AFORO}.`:'✓ Sala encontrada. '+(n?E.uno?n===1?'Hay 1 equipo.':`Hay ${n} equipos.`:n===1?'Hay 1 jugador.':`Hay ${n} jugadores.':`Hay ${n} jugadores.`:'Nadie ha entrado todavía.')}
+ else if(hay){c='bien';x=n>=AFORO?`Sala encontrada, pero está llena: caben ${AFORO}.`:'✓ Sala encontrada. '+(n?n===1?'Hay 1 jugador.':`Hay ${n} jugadores.`:'Nadie ha entrado todavía.')}
  else if(!M.red){if(t-M.ini>12000){c='mal';x='No llegamos al servidor del juego. Prueba a cambiar de wifi a datos.'}else x='Conectando…'}
  else if(E){c='mal';x='La tele no responde. Comprueba que sigue encendida y con la partida abierta.'}
  else if(t-M.redT>10000){c='mal';x=`No encontramos la sala ${M.codigo}. Revisa las letras y que la tele tenga la partida abierta.`}
