@@ -14,9 +14,12 @@ const PORTADA=[
 /* abre la sala tal como se ha pedido en la portada; en la sala se puede cambiar */
 function abrirSala(modo){A();llenar();MODO=modo;try{/* si vienen de «Modos», la sala y su gente siguen; si no, partida nueva */VUELVE=!!sessionStorage.getItem('calo-modos');sessionStorage.removeItem('calo-modos');if(!VUELVE)sessionStorage.removeItem(CLAVE)}catch(e){}history.replaceState(null,'','#tele');abrirTele()}
 const miCodigo=()=>{try{const y=JSON.parse(localStorage.getItem('calo-mision-yo'));return y&&Array.isArray(y.m)&&/^[A-Z]{4}$/.test(y.c)?y.c:''}catch(e){return ''}};
+/* este móvil estaba en una partida: se vuelve con un toque, sin escanear. Solo si guarda todavía su sitio */
+function volver(){let h='';const pon=(x,u,t)=>`<a class="volver" href="${u}#${x.c}">${typeof x.f==='number'||Personajes.vale(x.f)||Retrato.vale(x.f)?caraSVG(x.f,'#f0b428'):''}<span><b>${t}</b><small>Eres ${esc(x.n)} · sala ${x.c}</small></span></a>`;
+ try{const j=Vuelta.ultima('juego'),m=Vuelta.ultima('menu');if(j&&localStorage.getItem('calo-id-'+j.c))h+=pon(j,'','Volver a la partida');if(m&&(!j||m.t>j.t))h+=pon(m,'menu.html','Volver a puntuar el menú')}catch(e){}return h}
 function portada(aviso){
  const mia=miCodigo(),dib=d=>typeof d==='function'?d():`<img src="img/corto/${d}.webp" alt="">`;
- $('app').innerHTML=`<section class="hoja portal"><h1>${cut('El cuñado sabelotodo')}</h1>
+ $('app').innerHTML=`<section class="hoja portal"><h1>${cut('El cuñado sabelotodo')}</h1>${volver()}
  <div class="pjs">${PORTADA.map(([u,n,c,q,d],k)=>{const w=u.at&&u!=='mini';return `<${w?`a href="${u}"`:`button id="${['crea','libre','mini'][k]}"${u==='mini'?'':' data-abre'}`} class="pj"><i>${dib(d)}</i><span><b>${n}</b><small>${c}</small><em>${q}</em></span></${w?'a':'button'}>`}).join('')}</div>
  <div class="ppie">${mia?`<a class="secre mia" href="mision.html#${mia}">${sobre()}<span><b>Mi misión</b><small>Que no la vea nadie</small></span></a>`:''}<form id="une" novalidate><label for="cod">¿Ya hay partida? <span>Escribe las 4 letras de la tele</span></label><div class="row"><input id="cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD" aria-label="Las 4 letras de la tele" aria-describedby="coderr"><button class="btn">Entrar</button></div><p class="fallo" id="coderr" role="alert"></p></form>
  <a class="secre antes" href="menu.html#tele">${platito()}<span><b>Puntuar el menú</b><small>Estrellas para cada plato</small></span></a><a class="secre" href="mision.html">${sobre()}<span><b>Misiones secretas</b><small>Repartidlas antes de empezar</small></span></a></div></section>`;

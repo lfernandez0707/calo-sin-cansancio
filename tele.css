@@ -170,3 +170,5 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 #fichas.muchos:not(.caras) .fi{padding-inline:.3em;gap:.2em}
 #fichas.muchos:not(.caras) .fi span{font-size:.62em;white-space:normal;line-height:1;overflow-wrap:anywhere;text-overflow:clip}
 #fichas.muchos:not(.caras) .fi b{font-size:.85em}
+/* móvil dormido: conserva el sitio y los turrones */
+.fi.off{position:relative}.fi.off::after{content:'zzz';position:absolute;left:.15em;bottom:-.1em;padding:0 .3em;border-radius:.5em;background:#1b120c;color:#fff6dc;font:800 .62em/1.4 var(--txt,Vollkorn,serif);letter-spacing:.08em}
