@@ -163,3 +163,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 /* salir al menú, siempre a mano menos en la sala, que ya lo lleva entre sus botones */
 #salir{position:fixed;left:10px;bottom:8px;z-index:44;padding:.35em .8em;border:3px solid var(--ink);border-radius:12px;background:#1f6f78;color:var(--cr);font:800 clamp(14px,1.1vw,20px) Vollkorn,serif;cursor:pointer}#salir[hidden]{display:none}#salir:focus-visible{outline:4px solid var(--yel)}
 .entele #fichas{box-sizing:border-box;padding-left:max(1vw,var(--izq))}.entele:has(#fichas[hidden]) :is(.hoja,.podium) .pie{padding-left:max(0px,var(--izq) - 3vw)}
+/* mesa muy llena: el nombre entero, en dos líneas si hace falta */
+#fichas.muchos:not(.caras) .fi{padding-inline:.3em;gap:.2em}
+#fichas.muchos:not(.caras) .fi span{font-size:.62em;white-space:normal;line-height:1;overflow-wrap:anywhere;text-overflow:clip}
+#fichas.muchos:not(.caras) .fi b{font-size:.85em}
