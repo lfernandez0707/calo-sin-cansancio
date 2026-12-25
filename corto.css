@@ -197,3 +197,10 @@ body.entele:has(#llena:not([hidden])) .sala h1{padding-inline:70px}
 @media (orientation:landscape) and (max-height:500px){.enmovil:not(.teclado) .manda{position:static}.yr .btn{width:48px}.mov .yr input{font-size:24px;padding-inline:.2em;text-align:center}}
 /* nombre en letra estrecha: junto a la cifra y los turrones, la gorda lo partía */
 .entele .card .filas:not(.densas) .fl b{font-family:var(--txt);font-weight:800}
+/* más de 16 personas: la mesa, los equipos y los resultados se aprietan para que quepan las 22 */
+.mesa.repleta{grid-template-columns:repeat(6,minmax(0,1fr));gap:.3em}.mesa.repleta .silla b{font-size:.68em}.mesa.repleta .cara{height:min(4.6vh,2.1em)}
+.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) button{min-height:min(36px,4.2vh)}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) .cara{height:min(3.9vh,1.6em)}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) button b{font:800 .8em/1 var(--txt)}
+.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(7)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(7)) h3{grid-column:1/-1}
+.entele .eqs[style*="--n:4"]:not(.unos) .eq:has(>button:nth-of-type(5)) button b{font-size:.7em}
+.unos:not(.prietos) .gen:has(>:nth-child(9)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.1em}.unos:not(.prietos) .gen:has(>:nth-child(9)) .cara{height:calc(23vh/var(--r) - 1.7em)}.unos:not(.prietos) .gen:has(>:nth-child(9)) b{font:800 .62em/1.1 var(--txt)}.unos:not(.prietos) .gen:has(>:nth-child(9)) i{bottom:1em}
+.entele .card .filas:not(.densas):has(.fl:nth-child(17)){grid-template-columns:repeat(5,minmax(0,1fr));font-size:min(1.12vw,2vh)}
