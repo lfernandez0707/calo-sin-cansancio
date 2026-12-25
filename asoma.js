@@ -5,8 +5,8 @@
 const Asoma=(()=>{
  const DURA=16000,LIMPIO=14500,MODOS=['pixel','rendija','pixel'];/* al final queda un segundo y medio a la vista */
  const OBJETOS={'amigo-invisible':'Un regalo',bomba:'Una bomba',busca:'Una cesta',c_anuncio:'Un altavoz',c_cancion:'Un micrófono',c_cinco:'Un guante',c_doblaje:'Una claqueta',c_espejo:'Un espejo',c_labios:'Una boca',c_maletines:'Dos maletas',c_mentiroso:'Unos bolos',
-  c_quiensoy:'Una pera',c_robar:'Un saco',c_sinreir:'Un globo',c_suena:'Una olla',c_telepatia:'Un cerebro',bicho:'Un lobo',cerca:'Una diana',clave:'Una llave',crono:'Un cronómetro',cuela:'Una pluma',dibujo:'Un cuadro',isla:'Una isla',maletin:'Un maletín',mision:'Un sobre',pesa:'Una balanza',
-  porc:'Una tarta',precio:'Una etiqueta',quien:'Una urna',reto:'Un despertador',rosco:'Un roscón',subasta:'Un mazo',time:'Una cámara',todo:'Una hucha'};
+  c_quiensoy:'Una pera',c_robar:'Un saco',c_sinreir:'Un globo',c_suena:'Una olla',c_telepatia:'Un cerebro',bicho:'Un lobo',cerca:'Una diana',clave:'Una llave',crono:'Un reloj',cuela:'Una pluma',dibujo:'Un cuadro',isla:'Una isla',maletin:'Un maletín',mision:'Un sobre',pesa:'Una balanza',
+  porc:'Una tarta',precio:'Una etiqueta',quien:'Una urna',rosco:'Un roscón',subasta:'Un mazo',time:'Una cámara',todo:'Una hucha'};
  const marca=ms=>(ms/1000).toFixed(1).replace('.',',')+' s',mezcla=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
  /* los personajes con nombre, y los objetos. No se repite ninguno hasta gastarlos casi todos */
  const VISTOS='calo-asoma',gente=()=>Personajes.LISTA.map((p,i)=>({id:p.id,n:familia()[p.id]||'',s:p.img})).filter(p=>p.n),cosas=()=>Object.entries(OBJETOS).map(([id,n])=>({id,n,s:`img/iconos/${id}.webp`}));
