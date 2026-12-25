@@ -373,7 +373,7 @@ function quitar(id){
 function ajustar(k,v){
  const c=G.cfg;if(G.fase!=='sala')return;
  if(k==='juego')Juegos.cambia(v);if(k==='mezcla')Juegos.mezcla(v);
- if(k==='imp')c.imp=+v;if(k==='rosco')c.rosco=+v;
+ if(k==='imp')c.imp=+v;if(k==='rosco')c.rosco=+v;if(k==='panel')c.panel=+v;
  if(k==='isla')c.isla=+v;if(k==='dur')c.dur=v;if(k==='ritmo')c.ritmo=v;
  if(k==='eq'){c.eq=+v;if(c.eq>1)barajar();else Equipos.asienta()}/* ya no hay botón: solo lo usan las pruebas de equipos de varios jugadores */
  tick();pintar();panel();emitir();

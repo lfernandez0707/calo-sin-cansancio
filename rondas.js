@@ -14,7 +14,7 @@ const Rondas=(()=>{
   quien:{moviles:'equipo'},/* con pocos móviles va a mano alzada: ver abajo */
   bomba:{moviles:'equipo',rondas:3},
   bicho:{moviles:'equipo',minMoviles:4,rondas:2},/* la segunda es la de la palabra parecida */
-  dibujo:{moviles:'todos',rondas:[2,1]},cuela:{moviles:'equipo',rondas:[2,1]},letras:{moviles:'equipo',rondas:[2,1]},maletin:{moviles:'equipo',rondas:[2,1]},subasta:{moviles:'equipo',rondas:3},
+  dibujo:{moviles:'todos',rondas:[2,1]},cuela:{moviles:'equipo',rondas:[2,1]},letras:{moviles:'equipo'},/* sus rondas, en letras.js */maletin:{moviles:'equipo',rondas:[2,1]},subasta:{moviles:'equipo',rondas:3},
   encuesta:{get moviles(){return typeof G!=='undefined'&&G&&unMovil()?'equipo':'todos'},get minMoviles(){return this.moviles==='todos'?MUCHOS:0},rondas:()=>bandos()},/* una por bando, para que adivinen todos. Con un móvil por equipo contesta cada persona */
   trola:{moviles:'equipo'},rosco:{moviles:'equipo'},/* estos dos llevan su cuenta */
   busca:{moviles:'equipo',rondas:1}};

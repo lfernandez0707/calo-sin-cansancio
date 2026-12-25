@@ -33,4 +33,7 @@
 .ltsz{display:grid;place-content:center;width:100%;min-height:min(40vh,300px);border:5px solid var(--ink);border-radius:26px;background:var(--red);color:#fff;font:400 54px/1 var(--tit);box-shadow:0 7px 0 var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none}.ltsz:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}.ltsz:disabled{opacity:.6}
 #ltes{margin:0;min-height:1.3em;text-align:center}
 #mvcuerpo:has(#ltmp){row-gap:10px}#mvcuerpo:has(#ltmp) .btn{margin-bottom:2px}
+/* con pulsador */
+.ltfu{min-height:calc(var(--z)*5vh);align-items:center}.ltfu em{font-style:normal;font-weight:800}.ltfu span{opacity:.7;text-decoration:line-through}
+.ltsol.secreto.tapado{padding:14px 10px}.ltsol.secreto{width:100%;border:0;transform:none;padding:14px 10px;touch-action:manipulation}.ltsol.secreto span{display:block;font:italic 17px var(--txt)}.ltsol.secreto b{font-size:25px;line-height:1.15}
 @media (prefers-reduced-motion:reduce){.ltc.nu,.lttira.corre{animation:none}}
