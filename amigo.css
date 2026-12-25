@@ -20,9 +20,9 @@
 .busto{flex:none;height:2.25em;width:auto;aspect-ratio:184/244;object-fit:cover;object-position:50% 100%}
 .lado ol li:last-child span{color:var(--red)}
 .mandos{margin:1vh 0 0;gap:.3em .4em!important}.amg .mandos .btn{min-height:40px;padding-block:.2em .3em}.mandos .btn{font-family:var(--txt);font-weight:800;font-size:.78em;padding-inline:.65em}.amg .mandos .btn{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
-.final{width:min(1500px,100%);margin:auto;text-align:center}
+.final{width:min(max(1500px,50em),100%);margin:auto;text-align:center}
 .final h1{font-size:min(6vw,11vh)}
-.final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.4vw;font-size:1.06em;text-align:left}
+.final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.2vw;font-size:.98em;text-align:left}
 .final .busto{height:3.7em}.final .row{justify-content:center}
 .escribe{width:min(1200px,100%);margin:auto}
 .lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr;gap:.7vh 2vw;margin:1.5vh 0}
