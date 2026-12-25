@@ -41,7 +41,7 @@ const sinFormar=()=>Equipos.faltas();/* equipos a los que les falta un móvil */
 /* las personas una a una: para votar o dibujar a alguien. Con un móvil por equipo o jugando juntos, un jugador son varias */
 const susGentes=p=>(unMovil()?p.m:p.g)||[];
 const personas=l=>(l||lista()).flatMap(p=>unMovil()||p.g?susGentes(p).map(m=>({id:m.i,n:m.n,f:m.f,c:p.c,p:p.id})):[p]);
-const gentes=n=>unMovil()?n===1?'equipo':'equipos':n===1?'jugador':'jugadores',Gentes=()=>unMovil()?'Equipos':'Jugadores';
+const gentes=n=>unMovil()?n===1?'equipo':'equipos':n===1?'jugador':'jugadores',Gentes=()=>'Jugadores';
 const minDe=j=>unMovil()&&(j.id==='quien'||j.id==='encuesta')?2:j.min;
 /* «solo cobra el equipo que más se acerque» es para cuando casi todos van en equipo; con mucha gente suelta y una pareja, cobran todos por orden */
 const deEquipos=()=>porEquipos()||unMovil()&&(l=>!l.some(p=>p.g)||l.filter(p=>p.g&&p.g.length>1).length*2>=l.length)(lista());
