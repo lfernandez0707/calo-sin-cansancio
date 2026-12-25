@@ -108,7 +108,7 @@ function apuntaFam(f,n,deEnlace){if(!Personajes.vale(f)||!n||familia().fijo&&!de
 function ponFamilia(b){try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',');if(l.length!==Personajes.LISTA.length)throw 0;familia().fijo=1;l.forEach((n,i)=>apuntaFam('@'+(i+1),n.trim().slice(0,14),1));toast('La familia ya está en esta tele')}catch(e){toast('Ese enlace de la familia está incompleto')}}
 function olvidaFam(f,n){if(familia().fijo||familia()[f]!==n)return;delete familia()[f];try{localStorage.setItem('calo-familia',JSON.stringify(FAM))}catch(e){}}
 let eligiendo=false,enMarcha=false;
-async function abrirTele(){
+async function abrirTele(){setTimeout(()=>Iconos.precarga(),2500);
  let g=null,oferta=null;try{g=JSON.parse(sessionStorage.getItem(CLAVE))}catch(e){}
  document.body.classList.add('entele');
  if(g&&g.codigo){

@@ -144,10 +144,10 @@ function animar(){
  anima=setInterval(()=>{n++;l.forEach((b,i)=>{if(b.dataset.ok)return;const ya=n>=fin[i],x=ya?fuera[i]:caras[Sorteo.azar(caras.length)];b.querySelector('img').src=CARA(x);b.querySelector('span').textContent=ya?nombre(x):'¿?';if(ya){b.dataset.ok=1;b.classList.add('cae');tone(520+i*45,.18,'triangle',.2)}});
   if(n%2)hit(0,.18,.04,2200);if(l.every(b=>b.dataset.ok)){clearInterval(anima);anima=0;app.classList.remove('girando');ding()}},85)}
 function paraAnima(){if(!anima)return;clearInterval(anima);anima=0;$('app').classList.remove('girando');pinta()}
-const POSES=8;
+const POSES=8,ICO=j=>(j.mecha?'':'c_')+j.id; /* el dibujo del juego, el mismo que en la ruleta: iconos.js */
 function pReglas(){
  const r=est.ronda,j=JUEGO(r.j),p=Reglamento.pasos(j,r.f);
- $('app').innerHTML=`<section class="hoja reglas">${cabeza(r)}<div class="cuerpo"><ol class="tres">${p.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol><img class="pose" src="img/corto/pose${JuegosCara.indexOf(j)%POSES+1}.webp" alt=""></div>
+ $('app').innerHTML=`<section class="hoja reglas">${cabeza(r)}<div class="cuerpo"><ol class="tres">${p.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>${Iconos.de(ICO(j),()=>`<img class="pose" src="img/corto/pose${JuegosCara.indexOf(j)%POSES+1}.webp" alt="">`,'pose')}</div>
  <ul class="avisos">${j.material?`<li><b>Hace falta</b> ${j.material}.</li>`:''}<li><b>Sentados</b> ${j.sentado}</li><li><b>${r.resto.length?'Quien mira':'Sin jurado'}</b> ${r.resto.length?j.juez:r.f==='todos'?'Decidís entre todos.':'Decidís entre los dos equipos. Si no os ponéis de acuerdo, empate.'}</li></ul>
  <div class="row pie">${prin('vale',j.mecha?'¡Listos! A la bomba':j.mazo?'¡Listos! A la tarjeta':'¡Listos! Al reloj')}${boton('atras','Ver los equipos')}${boton('pasa','Otro juego')}${boton('gente','Quién juega')}</div></section>`;
  pon('vale',()=>{A();if(!r.tarj.length){for(let i=Reglamento.cartas(j,r.f);i--;)r.tarj.push(carta(j));r.turno=r.ti=0;r.resta=tiempos()[0][1]*1000}r.fase='juego';apunta();pinta()});
@@ -221,7 +221,7 @@ async function despierta(){try{await navigator.wakeLock.request('screen')}catch(
 const candado=roba=>new Promise(ok=>{if(!navigator.locks)return ok(true);let mio=false;navigator.locks.request('calo-cara',roba?{steal:true}:{ifAvailable:true},l=>{ok(!!l);if(l){mio=true;return new Promise(()=>{})}}).catch(()=>{if(mio)location.reload();else ok(false)})});
 /* los dibujos y las letras se quedan en memoria: si se va internet, la página sigue entera */
 const DIBUJOS=[];
-function precarga(){for(const u of['img/corto/fondo.webp',...IDS.map(CARA),...Array.from({length:POSES},(_,i)=>`img/corto/pose${i+1}.webp`)]){const i=new Image();i.src=u;DIBUJOS.push(i);if(i.decode)i.decode().catch(()=>{})}
+function precarga(){for(const u of['img/corto/fondo.webp',...IDS.map(CARA),...Array.from({length:POSES},(_,i)=>`img/corto/pose${i+1}.webp`),...JuegosCara.map(j=>`img/iconos/${ICO(j)}.webp`)]){const i=new Image();i.src=u;DIBUJOS.push(i);if(i.decode)i.decode().catch(()=>{})}
  if(document.fonts)for(const f of['20px Chango','700 20px "Oleo Script Swash Caps"','600 20px Vollkorn','800 20px Vollkorn'])document.fonts.load(f,'Aáñ¿¡').catch(()=>{})}
 /* copia para abrirla o recargarla sin internet. En local, solo con ?sw=si */
 function sinRed(){if(!('serviceWorker'in navigator))return;const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),q=new URLSearchParams(location.search).get('sw');
