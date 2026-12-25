@@ -40,7 +40,7 @@ class Robot{
    if(this.toca('[data-m=encuesta]'))this.respuestas++;return otra(1500)}
   if(E.juego==='pesa'&&E.fase==='jugar'&&E.d.paso==='ver')return;
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
-  if(E.juego==='rosco'&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
+  if(E.juego==='rosco'&&!E.d.tipo&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
   if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
