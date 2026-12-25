@@ -26,7 +26,8 @@
  ok(E.busca('dar',[{ks:[K('dar las buenas noches')]}])===-1&&E.busca('mirar',[{ks:[K('mirar por la ventana')]}])===-1,'un verbo suelto no destapa nada');
 
  /* ---- partidas ---- */
- const nueva=(n,eq,dur)=>{G=nuevaPartida();G.cfg.eq=eq;G.cfg.dur=dur||'normal';
+ let tres=0;/* las partidas de arriba, con sus rondas (una por bando); lo demás lleva guion de tres */
+ const nueva=(n,eq,dur)=>{G=nuevaPartida();G.cfg.eq=eq;G.cfg.dur=dur||'normal';if(tres)G.cfg.rondas=3;
   for(let i=0;i<n;i++){oir({t:'hola',id:'b'+i,n:'N'+i});const p=G.j['b'+i];p.e=eq>1?i%eq:0;if(eq===1){p.m=['p','q'].map((x,j)=>({i:'@'+(i*2+j+1),n:x+i,f:'@1'}));p.listo=true}}
   G.hechos=['encuesta'];G.juego='encuesta';G.ronda=0;G.fase='cartel';emitir()};
  const quieta=()=>{clearTimeout(cierre);cierre=0},escribe=f=>{lista().forEach((p,i)=>responder(p,G.d.qs.map((_,q)=>f?f(i,q):'zzz'+i)));quieta();cerrar()};
@@ -58,7 +59,7 @@
  /* dos toques seguidos en «Pasar turno» */
  nueva(4,0);ronda();escribe();seguir();ok(G.d.f===0,'«Pasar turno» no cuenta si el turno acaba de cambiar');G.hasta-=2000;seguir();seguir();ok(G.d.f===1,'y dos toques seguidos son un solo fallo');
  /* pasar en cada paso y no se queda parado nunca */
- nueva(4,0);let pasos=[];for(let i=0;i<40&&G.ronda<3||G.fase!=='reveal'&&i<40;i++){pasos.push(G.fase+(G.d.paso||''));if(!loQueSigue())break;pasarYa()}ok(G.ronda===3&&G.fase==='reveal'&&pasos.includes('votarfin'),'pasando siempre se llega al final: '+[...new Set(pasos)].join(', '));
+ tres=1;nueva(4,0);let pasos=[];for(let i=0;i<40&&G.ronda<3||G.fase!=='reveal'&&i<40;i++){pasos.push(G.fase+(G.d.paso||''));if(!loQueSigue())break;pasarYa()}ok(G.ronda===3&&G.fase==='reveal'&&pasos.includes('votarfin'),'pasando siempre se llega al final: '+[...new Set(pasos)].join(', '));
  /* saltar la ronda escribiendo y en el panel */
  nueva(4,0);ronda();saltar('ronda');ok(G.ronda===2&&G.d.paso==='escribe'&&G.d.qs.length===2,'saltar al escribir: se vuelve a preguntar');escribe();const q2=G.d.q;saltar('ronda');ok(G.ronda===3&&G.d.paso==='panel'&&G.d.q!==q2,'saltar en el panel: sale la siguiente pregunta');saltar('juego');ok(G.fase!=='votar','y se puede saltar el juego');
  /* cambiar preguntas, revancha */
