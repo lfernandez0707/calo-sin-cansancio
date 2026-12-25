@@ -276,7 +276,7 @@ Zapatos junto a la ventana`};
  setInterval(tic,200);
  const vence=()=>{if(!mia())return false;tic();return true};
  /* quien administra: pasar el turno de alguien que se ha dormido, y el panel de pasar */
- const seguir=()=>!G||G.juego!=='letras'||G.desem?null:G.fase==='jugar'&&G.d.paso?('al'.includes(que())?'Pasar el turno':''):G.fase==='reveal'&&G.ronda<rondas()&&!faltan()&&!ultima(G.ronda+1)?'Siguiente frase':null;
+ const seguir=()=>!G||G.juego!=='letras'||G.desem?null:G.fase==='jugar'&&G.d.paso?('al'.includes(que())?'Pasar el turno':''):G.fase==='reveal'&&Rondas.otra()&&!ultima(G.ronda+1)?'Siguiente frase':null;
  const pasar=()=>!mia()?null:{a:'Pasar el turno',l:'Pasar el turno',r:'Darla por fallada',j:'No era esa',c:'Destapar la frase entera'}[que()]||'Seguir';
  function pronto(){if(!mia())return false;if('al'.includes(que()))siguiente();return true}
  function cierra(){if(!mia())return false;const q=que();if('al'.includes(q))siguiente();else if(q==='r')falla('');else if(q==='j')juzga(false);else if(q==='c')fin(-1,'');else{G.let.t=Date.now();tic()}return true}

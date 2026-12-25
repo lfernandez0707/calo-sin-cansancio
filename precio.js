@@ -202,7 +202,7 @@ p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000
   precio(){const v=lee();if(v===null){mvFalla(E.d.u==='€'?'Escribe cuántos euros.':'Escribe cuántas pesetas.',$('pre'));return}manda(v)}});
 
  const ULT='Clavarlo da 2 más. «¿Más caro o más barato?» se toca: acertar da 3. Precios de Eroski y Toys"R"Us, '+CUANDO+'.';
- JUEGOS.push({id:'precio',min:2,seg:35,mas:6,grupo:'movil',que:'Cuánto cuesta algo, o cuánto costaba: sin pasarse',tono:['rapido'],name:'El precio justo',wl:['El precio','justo'],color:'#2f6b3a',
+ JUEGOS.push({id:'precio',min:2,seg:30,mas:6,grupo:'movil',que:'Cuánto cuesta algo, o cuánto costaba: sin pasarse',tono:['rapido'],name:'El precio justo',wl:['El precio','justo'],color:'#2f6b3a',
   pasos:['Escribid en el móvil cuánto cuesta. ¡Sin pasaros!','Quien se pasa no cobra. Los demás, más turrones cuanto más cerca.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1. Si os pasáis todos, 2 para quien menos.',ULT],
   eqp:['Escribid en el móvil cuánto cuesta. ¡Sin pasaros!','Solo cobra el equipo que más se acerque sin pasarse: 5 turrones.','Si os pasáis todos, 2 para quien menos se pase.',ULT]});
  CON_SUSPENSE.push('precio');
