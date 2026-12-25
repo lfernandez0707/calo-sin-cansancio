@@ -10,10 +10,15 @@ const Votos=(()=>{
  const GUSTO=['anuncio','doblaje','palabra','espejo','objeto','cancion'/* aquí, además, alguien levanta la mano */],gusto=id=>GUSTO.includes(String(id).replace(/^c_/,''));
  const tipo=()=>Cara.va()?'cara':['busca','reto','quien'].includes(G.juego)?G.juego:'';
  const va=()=>typeof G!=='undefined'&&!!G&&G.fase==='juicio'&&!!G.d.vt&&!!G.vot;
+ /* quién es público: con un móvil por equipo, los móviles sin nadie jugando; por equipos, antes los de otros equipos que los compañeros */
+ function publico(){
+  const van=G.d.eq.flat();if(unMovil())return dentro().filter(p=>!(p.m||[]).some(m=>van.includes(m.i))).map(p=>p.id);
+  const l=dentro().filter(p=>!van.includes(p.id));if(!porEquipos())return l.map(p=>p.id);
+  const e=van.map(i=>(G.j[i]||{}).e),f=l.filter(p=>!e.includes(p.e));return(f.length?f:l).map(p=>p.id)}
  /* justo antes de fase('juicio'): true si se vota */
  function abre(){
   const t=tipo();if(!sinArb()||!t||!dentro().length)return false;
-  G.vot={};fin=0;Object.assign(G.d,{vt:t,hv:{},juez:''});if(t==='cara'&&gusto(G.juego)){const l=G.d.resto.map(r=>r.id).filter(i=>G.j[i]&&vivo(G.j[i]));if(l.length)G.d.solo=l;else delete G.d.solo}else delete G.d.solo;
+  G.vot={};fin=0;Object.assign(G.d,{vt:t,hv:{},juez:''});if(t==='cara'&&gusto(G.juego)){const l=publico();if(l.length)G.d.solo=l;else delete G.d.solo}else delete G.d.solo;
   G.tot=SEG[t];G.hasta=Date.now()+G.tot*1000;return true}
  const votan=()=>dentro().filter(p=>!G.d.solo||G.d.solo.includes(p.id)),listos=()=>votan().filter(p=>G.vot[p.id]&&G.vot[p.id].f).length;
  let fin=0;

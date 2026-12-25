@@ -34,7 +34,8 @@ const Cara=(()=>{
  /* sin árbitro, donde se vota lo que más gusta tiene que quedar público: si no, cada uno se votaría a sí mismo */
  const conPublico=(j,n)=>!sinArb()||!Votos.gusto(j.id)?j:{...j,formatos:j.formatos.filter(f=>{const x=Array.isArray(f)?f[0]:f;return x==='todos'||x!=='mitades'&&parseInt(x,10)*2<n})};
  const minimo=j=>{let n=2;while(n<16&&!Sorteo.caben(G?conPublico(j,n):j,n).length)n++;return n};
- function min(j){const n=minimo(j);if(!G||!unMovil())return n;const t=lista().reduce((a,p)=>a+(p.m||[]).length,0);return !t||t>=n?2:lista().length+1}
+ /* lo que se vota por gusto pide un tercer equipo que haga de público: con dos, cada uno votaría a los suyos */
+ function min(j){const n=minimo(j),gu=!!G&&sinArb()&&Votos.gusto(j.id);if(gu&&porEquipos()&&new Set(lista().map(p=>p.e)).size<3)return lista().length+1;if(!G||!unMovil())return n;if(gu&&lista().length<3)return 3;const t=lista().reduce((a,p)=>a+(p.m||[]).length,0);return !t||t>=n?2:lista().length+1}
 
  /* ---- sorteo: el de la página suelta. Lo jugado va en G.rep, que ya sabe tratar a quien llega tarde ---- */
  const memoria=()=>G.cara||(G.cara={comp:{},riv:{},juez:{},fuera:{},formatos:[]}),cuentas=()=>({...memoria(),jug:G.rep.cara||(G.rep.cara={})});
@@ -170,7 +171,7 @@ const Cara=(()=>{
   if(E.fase==='juicio'&&E.cap===M.id&&d.ops)return[`<h2>¿Quién ha ganado?</h2>${d.ops.map(o=>`<button class="btn crm" data-m="cara" data-a="${esc(o.k)}" ${o.i===undefined?'':`style="background:${esc(d.col[o.i])}"`}>${esc(o.t)}</button>`).join('')}${d.ops[0]&&d.ops[0].k[1]===':'?'<p class="note">Si han sido varios, marcadlo en la tele.</p>':''}`,clave+d.ops.length];
   const t=E.uno?eq>=0?'Juega alguien de vuestro equipo.':'Esta ronda la miráis.':eq>=0?d.f==='todos'?'Jugáis todos.':d.f==='1c1'?'¡Te toca jugar!':d.f==='trio'?'¡Te toca! Sois tres contra el público.':'¡Te toca! Vas con '+esc(d.nom[eq])+'.':papel?papel.juez?'Eres del jurado: decidís quién gana.':'Eres público: '+esc(papel.rol.toLowerCase())+'.':'';
   /* sin árbitro, el reloj lo lleva cualquiera; quien tiene el mando ya tiene ese botón abajo */
-  if(E.sa&&E.fase==='jugar'&&E.sig&&E.cap!==M.id)return[espera('Mirad a la tele',t,eq>=0?7:1)+`<button class="btn big red" data-m="crsig" data-p="${esc(d.paso)}">${esc(E.sig)}</button><p class="note">Lo puede tocar cualquiera.</p>`,clave+d.paso];
+  if(E.sa&&E.fase==='jugar'&&E.sig&&E.cap!==M.id)return[espera('Mirad a la tele',t+' El botón lo puede tocar cualquiera.',eq>=0?7:1)+`<button class="btn big red" data-m="crsig" data-p="${esc(d.paso)}">${esc(E.sig)}</button>`,clave+d.paso];
   return[espera('Mirad a la tele',t+(E.sa?'':' El móvil no hace falta.'),eq>=0?7:1),clave]}
  let crT=0,crP='';setInterval(()=>{if(typeof M!=='undefined'&&M&&E&&E.d&&crP!==E.k+E.d.paso){crP=E.k+E.d.paso;crT=Date.now()}},150);
  ACM.crsig=b=>{if(Date.now()-crT<900||!mvDice({t:'cara',id:M.id,k:E.k,a:'sig',p:b.dataset.p}))return;vibra(30);b.disabled=true;setTimeout(()=>{b.disabled=false},2000)};

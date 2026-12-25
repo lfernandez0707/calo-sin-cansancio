@@ -861,6 +861,8 @@ const CASOS={
    await enFase(s,'jugar',G=>!G.prueba&&G.hechos.length===n+1);comprueba(s.G.ronda===1&&JSON.stringify([s.G.d.q,s.G.d.cat,s.G.it])!==q,j+': la primera de verdad es la ronda 1 y trae otra pregunta')}}},
  caraeq:{t:'Cara a cara por equipos de varios móviles',n:6,op:{irregular:true,porEq:1,antes:"G.cfg.arb=1;G.cfg.eq=2;G.cfg.juegos=['c_telepatia','c_robar'];emitir()",juegos:['c_telepatia','c_robar']}},
  carauno:{t:'Cara a cara con un móvil por equipo',n:3,op:{irregular:true,uno:1,antes:"G.cfg.arb=1;G.cfg.juegos=['c_labios','c_mentiroso'];pintar();emitir()",juegos:['c_labios','c_mentiroso']}},
+ votoseq:{t:'Sin árbitro, por equipos de varios móviles',n:6,op:{irregular:true,porEq:1,antes:"G.cfg.eq=2;G.cfg.juegos=['c_telepatia','c_robar','busca','reto'];G.cfg.ritmo='rapido';emitir()",juegos:['c_telepatia','c_robar','busca','reto']}},
+ votosuno:{t:'Sin árbitro, con un móvil por equipo',n:3,op:{irregular:true,uno:1,antes:"G.cfg.juegos=['c_labios','c_anuncio','busca'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['c_labios','c_anuncio','busca']}},
  votos:{t:'Sin árbitro: en persona, buscar y el reto, votando con los móviles',n:4,op:{antes:"G.cfg.juegos=['c_torre','busca','reto','c_anuncio'];G.cfg.ritmo='rapido';emitir()",juegos:['c_torre','busca','reto','c_anuncio'],irregular:true}},
  dossalas:{t:'Dos salas a la vez, con los mismos nombres',n:3,salas:2}
 };
