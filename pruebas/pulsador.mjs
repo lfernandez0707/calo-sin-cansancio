@@ -67,7 +67,7 @@ const REGLAS=`(async()=>{const l=[],di=(ok,t)=>l.push([!!ok,t]),pausa=ms=>new Pr
 try{
  fs.mkdirSync(dir,{recursive:true});let era=-1;
  if(filtro.test('reglas')){await pg.ve(s.url+'index.html?reglas#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA);for(const[ok,t]of await pg.js(REGLAS))nota(ok,t);await pg.js('localStorage.clear();sessionStorage.clear();0')}
- if(filtro.test('sonido')){await pg.ve(s.url+'index.html?sonido#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA);for(const[ok,t]of await pg.js(SONIDO))nota(ok,t);await pg.js('localStorage.clear();sessionStorage.clear();0')}
+ if(filtro.test('sonido')){await pg.ve(s.url+'index.html?sonido#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA);for(const[ok,t]of await pg.js(SONIDO))nota(ok,t);await pg.js('Storage.prototype.setItem=()=>{};localStorage.clear();sessionStorage.clear();0')}
  for(const[n,mov,prep,ms]of T){if(!filtro.test(n))continue;
   if(era!==mov||!mov){await pg.di('Emulation.setDeviceMetricsOverride',mov?{width:MW,height:MH,deviceScaleFactor:2,mobile:true}:{width:TW,height:TH,deviceScaleFactor:1,mobile:false});
    if(era!==mov){if(era>=0){await pg.js('Storage.prototype.setItem=()=>{};localStorage.clear();sessionStorage.clear();0')}await pg.ve(s.url+'index.html?'+n+'#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA)}era=mov}
