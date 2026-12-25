@@ -118,7 +118,6 @@ sorpresa|¿De qué origen era la familia de Cleopatra?|Griego|Egipcio|Romano|Per
 sorpresa|¿En qué mes empieza la Oktoberfest de Múnich?|En septiembre|En octubre|En noviembre|En agosto|Así pillan mejor tiempo. Acaba a primeros de octubre
 sorpresa|Con nuestro calendario, ¿en qué mes fue la Revolución de Octubre rusa?|En noviembre|En octubre|En septiembre|En enero|El calendario ruso iba trece días por detrás
 sorpresa|El tiranosaurio vivió más cerca en el tiempo de…|Nosotros|El estegosaurio|El diplodocus|El primer dinosaurio|El estegosaurio llevaba unos 80 millones de años extinguido
-sorpresa|¿Qué tuvo más cerca Cleopatra, en el tiempo?|La llegada a la Luna|La Gran Pirámide|La Gran Esfinge|Los primeros faraones|La Gran Pirámide ya tenía unos 2.500 años
 sorpresa|¿Qué se inventó antes que la cerilla que se rasca?|El mechero|La bombilla|El teléfono|La dinamita|El primer mechero es de 1823, y la cerilla, de unos tres años después
 sorpresa|¿De qué hay más?|Árboles en la Tierra|Estrellas en la Vía Láctea|Personas en el mundo|Coches en el mundo|Unos tres billones de árboles. Estrellas, unos cientos de miles de millones
 sorpresa|¿De qué hay más?|Formas de barajar 52 cartas|Átomos en la Tierra|Granos de arena|Gotas de agua en el mar|Un 8 seguido de 67 cifras. Cada mezcla es casi seguro la primera de la historia
@@ -214,7 +213,7 @@ casa|A finales de junio, ¿por dónde sale el sol en España?|Por el noreste|Por
 casa|Un cubito flota en un vaso lleno hasta el borde. ¿Qué pasa cuando se derrite?|El agua sigue al borde|Se derrama un poco|Se derrama mucho|El agua baja un dedo|Derretido ocupa justo lo que tapaba bajo el agua
 casa|En una barca, en una piscina, tiras el ancla al fondo. ¿Qué hace el nivel del agua?|Baja un poco|Sube un poco|No cambia|Sube y rebosa|En la barca, el ancla aparta su peso en agua; hundida, solo su tamaño
 casa|Un vaso de agua está en una báscula y metes un dedo sin tocar el vaso. ¿Qué marca?|Más|Lo mismo|Menos|Cero|El agua empuja tu dedo hacia arriba y el vaso, hacia abajo
-casa|¿Qué calienta primero el microondas en un plato de lasaña?|Las capas de fuera|El centro|La capa del medio|Todo a la vez|Las ondas entran solo unos pocos centímetros. Por eso el centro sale frío
+casa|¿Qué calienta primero el microondas en un plato de lasaña?|Las capas de fuera|El centro|El aire de dentro|Todo a la vez|Las ondas entran solo unos pocos centímetros. Por eso el centro sale frío
 casa|¿Qué es casi siempre un pimiento verde?|Uno rojo sin madurar|Otra especie|Un pimiento con tinte|Un cruce con pepino|Si lo dejas en la mata, cambia de color y se vuelve dulce
 casa|Echas sal al agua de la pasta. ¿A qué temperatura hierve ahora?|A casi la misma|A bastante menos|A 110 grados|A 120 grados|Con lo que se echa, ni un grado de diferencia. La sal es por el sabor
 casa|Un ventilador se queda encendido en un cuarto cerrado y vacío. ¿Qué le pasa al aire?|Se calienta un poco|Se enfría|Se queda igual|Se enfría y se seca|Refresca a la gente, no al cuarto. Y el motor calienta
