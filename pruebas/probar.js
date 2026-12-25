@@ -17,7 +17,7 @@
    const d=G.d,di0=(M,i,o)=>{if(G.j[i])M.oye(G.j[i],{k:G.k,...o})};
    if(id==='bomba'){di0(Bomba,d.lleva,{v:d.v,a:'boom'});di0(Bomba,d.lleva,{v:G.d.v,a:'quien',q:d.lleva});if(unMovil())Bomba.avanza(true)}
    else if(id==='rosco'&&G.fase==='juicio')di0(Rosco,d.juez,{n:d.n,a:d.est==='listos'?'ya':d.est==='fin'?'paga':'o'});
-   else if(id==='letras'){di0(Letras,d.tu,{n:d.paso,a:'resuelve'});di0(Letras,d.tu,{n:G.d.paso,a:'dice',v:G.let.f})}
+   else if(id==='letras'){if(G.d.pul){const q=G.d.ba.flatMap(b=>b.ids).find(i=>G.j[i]&&!G.d.fu.includes(i));if(G.d.paso[0]==='c'&&q)Letras.oye(G.j[q],{k:G.k,n:G.d.paso,a:'pulsa'});if(G.d.paso[0]==='v')Letras.oye(G.j[G.d.jz]||{},{k:G.k,n:G.d.paso,a:'si'})}else{di0(Letras,d.tu,{n:d.paso,a:'resuelve'});di0(Letras,d.tu,{n:G.d.paso,a:'dice',v:G.let.f})}}
    else pasarYa();if(id==='trola'&&G.d.paso==='abre')Trola.oye(G.j[G.d.prota],{a:'fin',v:'verdad'});await pausa(60)}
   return G.fase}
  const salidas={'dejarla':()=>Probar.fin(),'desde el móvil':()=>oir({t:'prueba',a:'deja',id:cap(),k:G.k}),'saltar la ronda':()=>saltar('ronda'),'hasta el final':async id=>{const f=await juega(id);if(f!=='reveal')return'no llega a la solución: '+f+' '+(G.d.paso||G.d.est||'');

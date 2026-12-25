@@ -151,6 +151,7 @@ const Juntos=(()=>{
   const rep=p.g.find(m=>m.t===p.id)||p.g[0],ya=orden?'disabled':'';mvMarco('con','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div></section>');mvPon('mvcab',cabM(p));
   if(M.jt){mvPon('mvcuerpo',...Equipos.movil(p));return}
   if(Pulsador.mueve()){mvPon('mvcuerpo',...Pulsador.movil());return}/* los de reserva también pulsan */
+  if(E.va&&Varios.otro(p)){mvPon('mvcuerpo',Varios.otro(p));return}
   mvPon('mvcuerpo',`${FotoEq.img(p,'gr')}<div class="espera corta"><h2>Vas en «${esc(p.n)}»</h2><p>Contesta el móvil de <b>${esc(rep.n)}</b>.</p></div>${mvOrla(p,p.g,rep.i)}<button class="btn big red" data-m="jlleva" ${ya}>Contestar desde este móvil</button>${botonM(p,ya)}${Equipos.boton(ya)}${E.fase==='sala'?'<button class="btn ghost" data-m="sal">Salir de la sala</button>':''}`)}
  Object.assign(ACM,{
   jmote(){A();const g=miGrupo();if(g&&!orden)moteM(g)},

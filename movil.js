@@ -46,9 +46,9 @@ function mvReloj(){
 
 /* ---- mensajes de la tele ---- */
 function oirM(m){
- if(m.t==='sec'){Impostor.llega(m);return}
+ if(m.t==='sec'){Impostor.llega(m);return}if(m.t==='lets'){Letras.llega(m);return}
  if(m.t==='pulr'){Pulsador.llega(m);return}
- if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
+ if(m.t!=='e'||m.v<=ultV)return;Varios.llega(m);ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
  const f=m.seg&&!m.pau?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
  const p=yo(),co=Juntos.miCon(),su=p||co;
@@ -189,6 +189,7 @@ function pintarM(){
  if(f==='reveal'&&g==='porc')h+=Porc.pie(M.id);
  if(f==='reveal'&&g==='cuela')h+=Cuela.pie();
  if(f==='reveal'&&g==='precio')h+=Precio.pie(M.id);
+ if(E.va){const x=Varios.pinta(h,clave);if(x)[h,clave]=x}
  if(f==='tabla'||f==='podio'){const pos=E.js.filter(x=>x.s>p.s).length+1;h=mvPose(pos===1?7:pos<=3?1:pos===E.js.length?8:2)+`<div class="puesto" data-foco tabindex="-1"><b>${pos}º</b><p>de ${E.js.length}, con ${p.s} ${p.s===1?'turrón':'turrones'}</p></div>`+(f==='podio'&&pos===1?espera(E.uno?'¡Habéis ganado!':'¡Has ganado!'):'')}
  }
  if(E.isla&&(f==='isla'||f==='podio')&&!arma)[h,clave]=Isla.movil();
