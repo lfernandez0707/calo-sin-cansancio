@@ -36,7 +36,7 @@ const Voz=(()=>{
  ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{if(tocada)return;tocada=true;baja()},true));
  function pide(){if(pedida||!enTele())return;pedida=true;const s=document.createElement('script');s.src='voz/frases.js'+(V?'?'+V:'');s.onload=()=>{const d=document.getElementById('musd');if(d&&d.open&&!d.querySelector('[data-x="voz"]'))panelMusica();baja()};s.onerror=()=>{};document.head.appendChild(s)}
  async function baja(){if(!si||!tocada||!enTele()||!hay())return;if(bajando){otra=true;return}bajando=true;otra=false;const l=Object.keys(cuantas()).filter(k=>{const n=/^p(\d+)-/.exec(k);return!n||gente().includes(+n[1])}).flatMap(de).filter(f=>!bajado[f]);
-  await Promise.all([0,1,2].map(async()=>{while(l.length&&si){const f=l.shift();try{const r=await fetch(f);if(r.ok)bajado[f]=URL.createObjectURL(await r.blob());else falta.add(f)}catch(e){}}}));bajando=false;if(otra)baja()}
+  await Promise.all([0,1,2].map(async()=>{while(l.length&&si){const f=l.shift();try{const r=await fetch(f,{cache:'no-cache'});if(r.ok)bajado[f]=URL.createObjectURL(await r.blob());else falta.add(f)}catch(e){}}}));bajando=false;if(otra)baja()}
 
  /* ---- barajadas: ninguna se repite hasta gastar su lista ---- */
  const bolsa={},ult={};
