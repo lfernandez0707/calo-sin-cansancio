@@ -232,7 +232,7 @@ Zapatos junto a la ventana`};
   fase('jugar')}
  /* cambia de paso. con=1: el reloj se ve en la tele y en los móviles */
  function pas(l,seg,con,fijo){
-  const d=G.d,ms=fijo?seg*1000:x(seg);d.paso=l+(1+ +d.paso.slice(1));G.let.t=Date.now()+ms;G.let.re='';d.qc=consonantes()?1:0;
+  const d=G.d,ms=fijo?seg*1000:x(seg);G.let.t0=Date.now();d.paso=l+(1+ +d.paso.slice(1));G.let.t=Date.now()+ms;G.let.re='';d.qc=consonantes()?1:0;
   G.tot=con?Math.round(ms/1000):1;G.hasta=con?G.let.t:0;ve()}
  const consonantes=()=>{const f=llena0();return tapadas().some(i=>CONS.includes(f[i]))};
  function toca(b,id){const d=G.d,L=G.let;d.b=b;d.tu=id||Reglas.turno(vivos(d.ba[b].ids),G.rep.let,L.ult);L.ult=d.tu;d.ti=0;d.val=0;d.vol=0;pas('a',16,1)}
@@ -292,10 +292,19 @@ Zapatos junto a la ventana`};
    else if(o.din>0){pts[k]=1;P[k]=`Tenía ${o.din} en el bote`}}));
   d.nu=tapadas();d.pan=llena0();d.sol=L.f;d.vb=b;d.msg='';d.tu='';
   G.resp={};lista().forEach(p=>G.resp[p.id]=1);music('ambiente');repartir(pts)}
+ /* gana quien pulsa antes, no quien tiene mejor red: cada móvil dice cuánto tardó desde que vio que se podía, y se espera un poco al resto.
+    Lo que diga no puede bajar más de 800 ms de lo que ha tardado en llegar. OPT: los que han pulsado; mientras, no salen letras */
+ let OPT=null;
+ function opta(p,ms){
+  const t=Date.now(),ha=t-(G.let.t0||t);ms=Math.max(0,ha-800,Math.min(ms,ha));
+  if(!OPT||OPT.n!==G.d.paso||OPT.k!==G.k){OPT={n:G.d.paso,k:G.k,l:[]};setTimeout(decide,250)}if(!OPT.l.some(o=>o.id===p.id))OPT.l.push({id:p.id,ms})}
+ function decide(){
+  const o=OPT;if(!o)return;if(eligiendo){setTimeout(decide,250);return}OPT=null;if(!mia()||G.d.paso!==o.n||G.k!==o.k)return;
+  const x=o.l.sort((a,b)=>a.ms-b.ms).find(x=>G.j[x.id]&&!G.d.fu.includes(x.id)&&bandoDe(x.id)>=0);if(x)oye(G.j[x.id],{n:o.n,a:'pulsa'})}
  /* lo que llega de los móviles: solo vale si se tocó en este paso y le toca a esa persona */
  function oye(p,m){
   if(!mia()||eligiendo||m.n!==G.d.paso)return;const d=G.d,q=que(),v=m.v;
-  if(q==='c'){if(m.a==='pulsa'&&!d.fu.includes(p.id)&&tapadas().length){if(bandoDe(p.id)<0)suma(p);d.b=bandoDe(p.id);d.tu=p.id;A();tone(880,.25,'square',.2);responde()}return}
+  if(q==='c'){if(m.a==='pulsa'&&!d.fu.includes(p.id)&&tapadas().length){if(bandoDe(p.id)<0)suma(p);if(d.pul&&m.ms>=0){opta(p,m.ms);return}d.b=bandoDe(p.id);d.tu=p.id;A();tone(880,.25,'square',.2);responde()}return}
   if(q==='v'&&p.id===d.jz&&m.a==='mira'){ensena(p,m);return}
   if(q==='j'||q==='v'){if(p.id===d.jz&&(m.a==='si'||m.a==='no'))juzga(m.a==='si');return}
   if(p.id!==d.tu)return;
@@ -322,7 +331,7 @@ Zapatos junto a la ventana`};
   if(q==='g')cae();else if(q==='p')L.tras==='car'?carrera(''):siguiente();
   else if(q==='a'||q==='l'){G.hasta=0;buzz();pausa(`${nom(d.tu)} se queda sin tiempo`,1.6)}else if(q==='r')falla('');else if(q==='j')juzga(false);
   else if(q==='v'){if(d.tarde)falla('');else{d.tarde=1;G.hasta=0;L.t=t+VERED*1000;buzz();ve()}}
-  else if(q==='c'){const l=tapadas();if(!l.length){fin(-1,'');return}destapa([l[Math.floor(Math.random()*l.length)]]);tick();L.t=t+x(l.length>1?L.iv:3.5);ve()}}
+  else if(q==='c'){if(OPT&&OPT.n===d.paso)return;const l=tapadas();if(!l.length){fin(-1,'');return}destapa([l[Math.floor(Math.random()*l.length)]]);tick();L.t=t+x(l.length>1?L.iv:3.5);ve()}}
  setInterval(tic,200);
  const vence=()=>{if(!mia())return false;tic();return true};
  /* quien administra: pasar el turno de alguien que se ha dormido, y el panel de pasar */
@@ -371,9 +380,9 @@ Zapatos junto a la ventana`};
 
  /* ================= MÓVIL ================= */
  let Q=null,visto='',cuando=0;/* Q: lo último que se ha tocado y la tele aún no ha contestado */
- const manda1=()=>{Q.t=Date.now();redM.decir({t:'let',id:M.id,k:Q.k,n:Q.n,a:Q.a,v:Q.v})};
+ const manda1=()=>{Q.t=Date.now();redM.decir({t:'let',id:M.id,k:Q.k,n:Q.n,a:Q.a,v:Q.v,ms:Q.ms})};
  const espero=()=>!!Q&&!!E&&Q.k===E.k&&Q.n===E.d.paso;
- function toco(a,v){if(!E||E.juego!=='letras'||espero())return;if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}Q={k:E.k,n:E.d.paso,a,v,ini:Date.now()};vibra(30);manda1();monta()}
+ function toco(a,v){if(!E||E.juego!=='letras'||espero())return;if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}Q={k:E.k,n:E.d.paso,a,v,ini:Date.now(),...(a==='pulsa'?{ms:Date.now()-cuando}:{})};vibra(30);manda1();monta()}
  setInterval(()=>{if(!Q||!M||!E)return;if(!espero()||E.fase!=='jugar'){Q=null;return}const t=Date.now();if(t-Q.ini>9000){Q=null;monta();return}if(t-Q.t>1200&&redM&&redM.vivo())manda1()},300);
  const mio=()=>E.d.ba.find(b=>b.ids.includes(M.id)),nm=i=>(E.js.find(p=>p.id===i)||{}).n||'';
  const mini=()=>filas(E.d.pan,COLS).map(l=>`<div>${l.map(([c])=>c===' '?'<i></i>':`<b class="${c==='_'?'tapa':''}">${c==='_'?'':c}</b>`).join('')}</div>`).join('');
