@@ -36,6 +36,7 @@ cafetera|Cafetera italiana
 canal-suez|El canal de Suez
 caracol|Dientes diminutos de un caracol
 carro-compra|Carro de la compra
+chupa-chups|Chupa Chups
 cocodrilo|Dientes de un cocodrilo del Nilo
 cola-cao|Cola Cao
 coliseo|El Coliseo de Roma
@@ -98,20 +99,24 @@ nancy|Muñeca Nancy
 natillas|Natillas de vainilla
 neptuno|El planeta Neptuno
 nocilla|Nocilla
+operacion|Operación
 oro|Un litro de oro
 papel-higienico|El papel higiénico en paquete
+paraguas|Paraguas plegable
 parchis|Parchís y oca
 patito|Patito de goma
 peladillas|Peladillas
 pelota-golf|Una pelota de golf
 pelota-tenis|El saque de tenis más rápido|Una pelota de tenis
 pinguino|Un pingüino emperador
+pinzas|Pinzas de la ropa
 pipas|Pipas aguasal
 pizarra|Pizarra mágica
 play-doh|Play-Doh
 pluton|Toda la superficie de Plutón
 radio|Radio portátil
 rinoceronte|El embarazo de una rinoceronte
+risk|Risk
 rubik|Cubo de Rubik
 sagrada-familia|La Sagrada Familia, con la torre más alta
 salto-angel|El Salto Ángel, en Venezuela
@@ -123,9 +128,11 @@ secuoya|El árbol más alto del mundo
 simon|Simon
 stonehenge|Una piedra grande de Stonehenge
 sugus|Sugus
+surtidor|Un litro de gasolina
 tabla-planchar|Tabla de planchar
 taj-mahal|El Taj Mahal de la India
 tamagotchi|Tamagotchi
+tele-pequena|Una tele pequeña
 telefono|El teléfono
 telefono-ruedas|Teléfono con cara y ruedas
 tiburon|Los tiburones
