@@ -1,0 +1,33 @@
+# Fotos de los objetos
+
+Todas son libres. Se han recortado, reducido y pasado a WebP. Las marcas son de sus dueños.
+
+- `ajedrez.webp`: [Battle field with chess board.jpg](https://commons.wikimedia.org/wiki/File:Battle_field_with_chess_board.jpg), Carlos Valenzuela, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `avecrem.webp`: [Avecrem pollo de corral](https://world.openfoodfacts.org/product/8410300100010), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `bollycao.webp`: [Bollycao 4 uni](https://world.openfoodfacts.org/product/8410022117921), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `cola-cao.webp`: [Cola Cao Original](https://world.openfoodfacts.org/product/8410014468628), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `conecta-4.webp`: [Connect 4 (8417028000).jpg](https://commons.wikimedia.org/wiki/File:Connect_4_(8417028000).jpg), James Petts from London, England, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `conguitos.webp`: [Original Conguitos](https://world.openfoodfacts.org/product/8410740921893), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `fairy.webp`: [Fairy](https://world.openfoodfacts.org/product/8006540428474), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `fanta.webp`: [Fanta Naranja 2L](https://world.openfoodfacts.org/product/7840058010391), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `galletas-danesas.webp`: [Danish butter cookies](https://world.openfoodfacts.org/product/0077330012218), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `horchata.webp`: [Horchata de chufa](https://world.openfoodfacts.org/product/8480000056733), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `jenga.webp`: [Giant jenga (53384096089) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Giant_jenga_(53384096089)_(cropped).jpg), Erik Cleves Kristensen from San Salvador, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `la-casera.webp`: [La Casera](https://world.openfoodfacts.org/product/0000400548010), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `lacasitos.webp`: [Lacasitos chocolate](https://world.openfoodfacts.org/product/8410740006156), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `lechera.webp`: [La lechera sweetened condensed milk](https://world.openfoodfacts.org/product/0028000634575), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `magdalenas.webp`: [Madalenas redondas](https://world.openfoodfacts.org/product/8410087096384), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `monopoly.webp`: [German Monopoly board in the middle of a game.jpg](https://commons.wikimedia.org/wiki/File:German_Monopoly_board_in_the_middle_of_a_game.jpg), Horst Frank, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- `natillas.webp`: [Natillas Vainilla](https://world.openfoodfacts.org/product/8480000681379), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `nocilla.webp`: [Nocilla](https://world.openfoodfacts.org/product/0450100477453), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `patito.webp`: [1 Yellow rubber duck.jpg](https://commons.wikimedia.org/wiki/File:1_Yellow_rubber_duck.jpg), Pieter de derde, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `pipas.webp`: [Pipas gigantes aguasal](https://world.openfoodfacts.org/product/8480017014047), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `play-doh.webp`: [Orange Play-Doh (2025).jpg](https://commons.wikimedia.org/wiki/File:Orange_Play-Doh_(2025).jpg), OliviaRigby, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- `sardinas.webp`: [Sardinas en aceite de oliva](https://world.openfoodfacts.org/product/8410698072722), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `scrabble.webp`: [Harriet t righter (cropped).jpg](https://commons.wikimedia.org/wiki/File:Harriet_t_righter_(cropped).jpg), Victuallers, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `seat-600.webp`: [At Valencia 2025 459.jpg](https://commons.wikimedia.org/wiki/File:At_Valencia_2025_459.jpg), Photograph by Mike Peel (www.mikepeel.net)., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `simon.webp`: [Simon Electronic Game.jpg](https://commons.wikimedia.org/wiki/File:Simon_Electronic_Game.jpg), Shritwod, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `sugus.webp`: [Sugus](https://world.openfoodfacts.org/product/9556127209037), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `tamagotchi.webp`: [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG), Museum Rotterdam, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `trivial.webp`: [Trivial pursuit classic edition cover.jpg](https://commons.wikimedia.org/wiki/File:Trivial_pursuit_classic_edition_cover.jpg), Unknown, Public domain
+- `turron.webp`: [TOURON de Alicante](https://world.openfoodfacts.org/product/8410152001831), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
