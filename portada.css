@@ -59,3 +59,5 @@
 @media (prefers-reduced-motion:reduce){.pj,.secre{transition:none}.ojos,.nin,.lacre{animation:none}}
 /* ---- panel «Juegos» de la sala: en una tele grande se quedaba estrecho para su letra y cortaba los nombres ---- */
 #pand:has(.jgs){width:min(94vw,max(1080px,60em))}#pand .jgs{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.6em),1fr))}
+/* con «Mi misión» además de las otras dos, en pantallas anchas se quitan las explicaciones de la fila de abajo */
+@media (min-width:861px){.ppie:has(.mia){gap:1vw}.ppie:has(.mia) .secre{font-size:min(1.2vw,2.3vh);padding-right:.8em}.ppie:has(.mia) .secre small{display:none}.ppie:has(.mia) .sbr{width:4em;margin-block:-.5em -.2em}.ppie:has(.mia) #une{flex:none}.ppie:has(.mia) #une label{display:none}}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Puntuar el menú · La mesa de la Iaia Mari</title>
+<meta name="description" content="Cada uno puntúa los platos con su móvil y la tele da los resultados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5e1713">
+<link rel="icon" href="img/icono192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Oswald:wght@600;700&family=Vollkorn:wght@600;800&display=swap" rel="stylesheet">
+<link href="clave.css?v=n1" rel="stylesheet">
+<link href="menu.css?v=n1" rel="stylesheet">
+<style>:root{--menu:calc(26px + max(74px,6vw))}#amodos{position:fixed;left:10px;bottom:8px;z-index:30;padding:.35em .8em;border:3px solid #1b120c;border-radius:12px;background:#1f6f78;color:#fff6dc;font:800 clamp(14px,1.1vw,20px) Vollkorn,serif;text-decoration:none}#amodos:focus-visible{outline:4px solid #f0b428}.enmovil #amodos{display:none}</style>
+</head>
+<body>
+<main id="app"></main>
+<a id="amodos" href="index.html">◀ Menú</a>
+<canvas id="fx"></canvas>
+<div id="aviso" role="status" hidden></div>
+<div id="toast" role="status"></div>
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/qrcode.min.js"></script>
+<script src="comun.js?v=n1"></script>
+<script src="sonidos.js?v=n1"></script>
+<script src="red.js?v=n1"></script>
+<script src="menu.js?v=n1"></script>
+</body>
+</html>
