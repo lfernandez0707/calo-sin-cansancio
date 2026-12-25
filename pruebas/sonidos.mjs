@@ -8,7 +8,7 @@ let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const js=fs.readFileSync(path.join(RAIZ,'sonidos.js'),'utf8'),cre=fs.readFileSync(path.join(RAIZ,'sonidos/CREDITOS.md'),'utf8'),hay=d=>fs.readdirSync(path.join(RAIZ,'sonidos',d)).map(f=>f.replace('.mp3',''));
 const ef=hay('efectos'),mu=hay('musica'),peso=['efectos','musica'].flatMap(d=>hay(d).map(f=>fs.statSync(path.join(RAIZ,'sonidos',d,f+'.mp3')).size)).reduce((x,y)=>x+y,0);
 nota(peso<12e6,`${ef.length} efectos y ${mu.length} temas, ${(peso/1e6).toFixed(1)} MB`);nota([...ef,...mu].every(n=>js.includes(`'${n}'`)&&cre.includes('`'+n+'`')),'cada archivo se usa y está en los créditos '+[...ef,...mu].filter(n=>!js.includes(`'${n}'`)||!cre.includes('`'+n+'`')));
-const s=await servir();let sin='';s.cambia=(p,b)=>sin&&p.includes(sin)?Buffer.from('nada'):p.endsWith('/red.js')?Buffer.from('async function conectar(c,tele,oye,vivo){setTimeout(()=>vivo(true),50);return{decir(){},vivo:()=>true,renovar(){},fin(){}}};const azar=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");'+b.toString().split(/\r?\n/).filter(l=>/^(const|function) (?!azar|conectar)/.test(l)).join('\n')):b;
+const s=await servir();let sin='',lento=0;s.cambia=(p,b)=>{if(lento&&p.includes('/musica/')){const t=Date.now();while(Date.now()-t<lento);}return sin&&p.includes(sin)?Buffer.from('nada'):p.endsWith('/red.js')?Buffer.from('async function conectar(c,tele,oye,vivo){setTimeout(()=>vivo(true),50);return{decir(){},vivo:()=>true,renovar(){},fin(){}}};const azar=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");'+b.toString().split(/\r?\n/).filter(l=>/^(const|function) (?!azar|conectar)/.test(l)).join('\n')):b};
 const br=await navegador(''),pg=await br.pagina(),T=x=>pg.hasta(`Sonidos.ahora().tema==='${x}'&&Sonidos.TEMAS['${x}'].f.includes(Sonidos.ahora().suena)&&Sonidos.ahora().suena`,7000).catch(async()=>'NO: '+JSON.stringify(await pg.js('Sonidos.ahora()')));
 const abre=async()=>{await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(`A();0`)};
 try{
@@ -29,6 +29,7 @@ try{
  await paso(`G.isla.paso='turno'`,'turno','te toca');
  await paso(`G.isla.paso='casilla';G.isla.c={t:'cvoro'}`,'cueva','la cueva');
  await paso(`G.isla.paso='turno';G.isla.c={};music('tension')`,'cima','cerca de la cima');
+ nota(await pg.js(`Sonidos.isla('cima',{f:[],c:{}})===false&&Sonidos.isla('turno',{f:[],c:{}})===true`),'la cima sigue soltando el confeti de isla.js');
  await paso(`G.isla=null;G.fase='podio';music('intro',true)`,'victoria','podio');
  await paso(`music('cueva')`,'cueva','pedir un tema por su nombre');nota(await pg.js(`MUS.cur==='ambiente'`),'por debajo sigue siendo uno de los tres de siempre');
  /* bajada con un efecto, silencio y volumen */
@@ -46,6 +47,8 @@ try{
  pg.consola.length=0;await pg.di('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});await pg.di('Network.clearBrowserCache');await pg.ve(s.url+'pruebas/sonidos.html');await pg.hasta(`document.querySelectorAll('.fila').length>40`);
  await pg.js(`document.querySelector('[data-u="isla"]').click();0`);await pg.hasta(`Sonidos.ahora().suena==='isla'`,8000);await pausa(5000);const q=await pg.js('Sonidos.ahora().seg');nota(q<3,'escuchar la unión: da la vuelta ('+q.toFixed(1)+' s)');
  await pg.js(`document.querySelector('[data-no="turno"]').click();document.querySelector('[data-e="pena-1"]').click();0`);await pausa(700);nota(await pg.js(`Sonidos.fuera().join()==='turno'&&sale.value.includes('turno')&&ahora.textContent==='Suena: el tablero de la isla'&&Sonidos.ahora().efectos===1&&document.documentElement.scrollWidth<=innerWidth`),'descartar, y cabe en el móvil');nota(!pg.consola.length,'la página, sin errores '+pg.consola.slice(0,3));
+ /* red lenta: el segundo tema tarda dos segundos y no puede volver el primero. Y se oye uno descartado */
+ lento=2000;await pg.js(`document.querySelector('[data-m="turno"]').click();0`);await pausa(1500);await pg.hasta(`Sonidos.ahora().suena==='turno'`,6000).then(()=>nota(1,'con la red lenta suena el pedido, aunque esté descartado'),()=>nota(0,'con la red lenta suena otro'));await pausa(1300);nota(await pg.js(`Sonidos.ahora().suena==='turno'`),'y no salta a otro');lento=0;
  if(process.argv[2]){const r=await pg.di('Page.captureScreenshot',{format:'png'});fs.mkdirSync(process.argv[2],{recursive:true});fs.writeFileSync(path.join(process.argv[2],'escucha.png'),Buffer.from(r.data,'base64'))}
 }catch(e){nota(0,e.stack)}finally{await br.cerrar();s.cerrar()}
 console.log(mal?`\n${mal} mal`:'\nTodo bien');process.exit(mal?1:0);

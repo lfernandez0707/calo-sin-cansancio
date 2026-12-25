@@ -51,7 +51,6 @@ Todos son de freesound.org con licencia [CC0 1.0](https://creativecommons.org/pu
 | `empate-2` | FX swanee whistle down.wav | v0idation | https://freesound.org/people/v0idation/sounds/497093/ |
 | `tic-1` | Clock Tick (Tik Tak) Loop | KaosMakinesi | https://freesound.org/people/KaosMakinesi/sounds/403001/ |
 | `tic-2` | Clock Tick (Tik Tak) Loop | KaosMakinesi | https://freesound.org/people/KaosMakinesi/sounds/403001/ |
-| `dado-agita` | Dice Shaking in Hand | Flem0527 | https://freesound.org/people/Flem0527/sounds/629983/ |
 | `dado-1` | Dice.mp3 | Kastenfrosch | https://freesound.org/people/Kastenfrosch/sounds/162456/ |
 | `dado-2` | Dice.mp3 | Kastenfrosch | https://freesound.org/people/Kastenfrosch/sounds/162456/ |
 | `dado-3` | Dice.mp3 | Kastenfrosch | https://freesound.org/people/Kastenfrosch/sounds/162456/ |

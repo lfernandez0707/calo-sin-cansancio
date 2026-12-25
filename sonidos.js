@@ -11,7 +11,7 @@ window.Sonidos=(()=>{
  const EFECTOS={
   victoria:{f:['victoria-1','victoria-2'],b:.25},bien:{f:['bien-1','bien-2','bien-3','bien-4'],b:.45},pena:{f:['pena-1','pena-2','pena-3','pena-4'],b:.3},
   acierto:{f:['acierto-1','acierto-2'],b:.6},campana:{f:['acierto-1'],v:.6},fallo:{f:['fallo-1','fallo-2','fallo-3'],v:.8,b:.55},empate:{f:['empate-1','empate-2'],b:.4},
-  tictac:{f:['tic-1','tic-2'],v:.9},dado:{f:['dado-rueda'],v:1.1},agita:{f:['dado-agita'],v:1.1},avanza:{f:['avanza','avanza-2'],v:.6},
+  tictac:{f:['tic-1','tic-2'],v:.9},dado:{f:['dado-rueda'],v:1.1},avanza:{f:['avanza','avanza-2'],v:.6},
   retrocede:{f:['retrocede-1','retrocede-2'],v:.8,b:.5},cambio:{f:['cambio-1','cambio-2'],v:.8,b:.5},pozo:{f:['pozo-1','pozo-2'],b:.35},
   turno:{f:['turno-1','turno-2'],b:.6},tiempo:{f:['turno-1'],r:.75,v:1.2,b:.4},aplauso:{f:['aplauso-1','aplauso-2','aplauso-3'],v:.8,b:.45},risa:{f:['risa-1','risa-2','risa-3'],v:.8,b:.45}};
  const PIEZAS=['redoble','redoble-fin','dado-1','dado-2','dado-3'];
@@ -23,7 +23,8 @@ window.Sonidos=(()=>{
   cima:{f:['cima'],de:'tension',v:1.1,n:'Cerca de la cima'},resultados:{f:['resultados'],de:'ambiente',v:1,n:'Resultados'},victoria:{f:['victoria'],de:'intro',v:1.2,cero:1,n:'Victoria final'}};
  /* segundos exactos del bucle */
  const LARGO={sala:52.3637,navidad:42.6664,isla:56.6362,turno:26.6666,tranquilo:44.8598,tranquilo2:58.7754,rapido:38.4,rapido2:46.5455,ultimos:28.5717,duelo:33.5057,cueva:22.663,cima:41.9199,resultados:26.6666,victoria:36.3633},REDOBLE=2.08;
- const K=.7;/* las grabaciones de efectos van directas al tope, sin el filtro que suaviza los generados */
+ const K=.45;/* las grabaciones de efectos van directas al tope, sin el filtro que suaviza los generados. El tope dobla lo que entra: .5 es dejarlas igual */
+ const FONDO={ambiente:.48,tension:.6,intro:.83};/* la música queda tan alta como estaba: de fondo, algo más al pensar y más en la intro y el podio */
  const fz=v=>v===undefined?1:(v/.8)**2;
  let fuera=[];const lee0=()=>{try{fuera=JSON.parse(localStorage.getItem('calo-fuera'))||[]}catch(e){fuera=[]}};lee0();
  const vale=l=>{const q=l.filter(n=>!fuera.includes(n));return q};
@@ -66,7 +67,7 @@ window.Sonidos=(()=>{
  /* los generados. Llaman a los de comun.js, que solo prueban con suena(): no hay vuelta sin fin */
  const NOTAS=(l,p,d,v)=>l.forEach((f,i)=>tone(f,d,'triangle',v||.18,i*p));
  const GENERADO={victoria:()=>fanfare(),bien:()=>fanfare(),pena:()=>NOTAS([330,294,262,220],.24,.32),acierto:()=>ding(),campana:()=>ding(),fallo:()=>buzz(),empate:()=>NOTAS([523,659,523],.14,.18),redoble:o=>drumroll(o.seg||1.5),
-  tictac:()=>tone(1200,.12,'square',.12),dado:()=>[0,.3,.58,.78].forEach((t,k)=>hit(t,.55-.13*k,.1,600+k*230)),agita:()=>[0,.12,.24,.36].forEach(t=>hit(t,.25,.05,1400)),avanza:o=>{tone(392*(o.ritmo||1),.11,'triangle',.18);hit(0,.12,.05,900)},
+  tictac:()=>tone(1200,.12,'square',.12),dado:()=>[0,.3,.58,.78].forEach((t,k)=>hit(t,.55-.13*k,.1,600+k*230)),avanza:o=>{tone(392*(o.ritmo||1),.11,'triangle',.18);hit(0,.12,.05,900)},
   retrocede:()=>NOTAS([330,247],.15,.3,.2),cambio:()=>NOTAS([523,784,523],.12,.18),pozo:()=>NOTAS([392,330,262,196,131],.12,.2,.2),turno:()=>tone(660,.12,'triangle',.16),tiempo:()=>buzz(),
   aplauso:()=>{for(let i=0;i<26;i++)hit(i*.07,.16*(1-i/30),.05,1200+Math.random()*900)},risa:()=>NOTAS([523,494,523,494],.12,.1)};
  function pon(nombre,o={}){try{if(suena(nombre,o))return true;const g=GENERADO[nombre];if(g)g(o);return !!g}catch(e){return false}}
@@ -117,18 +118,20 @@ window.Sonidos=(()=>{
   abre(r).then(b=>{if(mia!==vez||!base||S.muted)return;suelta();
    const a=A();if(!a)throw 0;if(!mesa||mesa.context!==a){mesa=a.createGain();mesa.gain.value=nivel;mesa.connect(a.musica||a.destination)}
    const s=a.createBufferSource(),g=a.createGain(),largo=LARGO[n],off=T.cero?0:sitio[n]||0,t0=a.currentTime+.02;s.buffer=b;s.loop=true;s.loopStart=MARGEN;s.loopEnd=MARGEN+largo;
-   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(T.v,t0+(T.cero?.12:.6));s.connect(g).connect(mesa);s.onended=()=>g.disconnect();s.start(t0,MARGEN+off);cur={a,s,g,n,t0,off,largo};
+   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(T.v*FONDO[T.de],t0+(T.cero?.12:.6));s.connect(g).connect(mesa);s.onended=()=>g.disconnect();s.start(t0,MARGEN+off);cur={a,s,g,n,t0,off,largo};
    /* descomprimidos, solo los tres últimos: cada uno ocupa unos 20 MB */
    const i=ultimas.indexOf(r);if(i>=0)ultimas.splice(i,1);ultimas.push(r);while(ultimas.length>3){const x=ultimas.shift();delete audio[x];delete listo[x]}
   }).catch(()=>{if(mia!==vez||!base)return;if(!cur){const f=falla;base=null;puesto='';if(f)f()}})}
  /* cada 0,4 s: ¿ha cambiado el momento? Sin saltar a cada paso: un tema dura al menos cuatro segundos, salvo que corra prisa */
  const PRISA=['ultimos','duelo','victoria','cima'];
- function mira(){aplica();if(!base||S.muted)return;const t=buena(auto());if(t&&t!==puesto&&(Date.now()-desde>4000||PRISA.includes(t)||pedido))cambia()}
+ function mira(){aplica();if(!base||base==='prueba'||S.muted)return;const t=buena(auto());if(t&&t!==puesto&&(Date.now()-desde>4000||PRISA.includes(t)||pedido))cambia()}
  setInterval(()=>{try{mira()}catch(e){}},400);
 
  /* ---- por significado ---- */
  /* al abrir la respuesta: nadie suma, todos igual, última ronda o lo normal */
- function revela(pts,final,n){const v=Object.values(pts||{}).filter(x=>x>0);return pon(!v.length?'pena':final?'victoria':v.length>1&&v.length>=n&&v.every(x=>x===v[0])?'empate':'bien')}
+ const RISAS=/^(trola|cuela|dibujo|busca|subasta|c_)/;/* en estos, detrás, el público ríe o aplaude */
+ function revela(pts,final,n){const v=Object.values(pts||{}).filter(x=>x>0),q=!v.length?'pena':final?'victoria':v.length>1&&v.length>=n&&v.every(x=>x===v[0])?'empate':'bien',r=pon(q);
+  try{if(q==='bien'&&RISAS.test(G.juego))suena(Math.random()<.5?'risa':'aplauso',{en:1.2})}catch(e){}return r}
  /* la isla: true si ese paso ya suena. Lo que no está aquí lo pone isla.js como siempre */
  function isla(p,s){
   const c=s.c||{};
@@ -146,5 +149,5 @@ window.Sonidos=(()=>{
   /* para las pruebas y la página de escucha */
   dispara,abre,ahora:()=>({base,tema:puesto,suena:cur&&cur.n,seg:cur?donde(cur):0,nivel,efectos:vivos.size,listos:Object.keys(listo).length}),
   sola(n,v){para();base='prueba';const mia=vez;return abre('musica/'+n).then(b=>{if(mia!==vez)return;pedido=Object.keys(TEMAS).find(t=>TEMAS[t].f.includes(n));const T=TEMAS[pedido],a=A();if(!mesa||mesa.context!==a){mesa=a.createGain();mesa.connect(a.musica||a.destination)}
-   const s=a.createBufferSource(),g=a.createGain(),off=v?LARGO[n]-v:0;g.gain.value=T.v;s.buffer=b;s.loop=true;s.loopStart=MARGEN;s.loopEnd=MARGEN+LARGO[n];s.connect(g).connect(mesa);s.start(0,MARGEN+off);puesto=pedido;cur={a,s,g,n,t0:a.currentTime,off,largo:LARGO[n]}})}}
+   const s=a.createBufferSource(),g=a.createGain(),off=v?LARGO[n]-v:0;g.gain.value=T.v*FONDO[T.de];s.buffer=b;s.loop=true;s.loopStart=MARGEN;s.loopEnd=MARGEN+LARGO[n];s.connect(g).connect(mesa);s.start(0,MARGEN+off);puesto=pedido;cur={a,s,g,n,t0:a.currentTime,off,largo:LARGO[n]}})}}
 })();
