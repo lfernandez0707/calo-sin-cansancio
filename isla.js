@@ -7,7 +7,7 @@
 const Isla=(()=>{
  const I=IslaMotor,rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
  const on=()=>typeof G!=='undefined'&&!!G&&!!G.cfg.isla,va=()=>typeof G!=='undefined'&&!!G&&!!G.isla,aqui=()=>va()&&G.fase==='isla';
- const NOMBRE='La isla del turrón',DADO=['','oro','plata','bronce'];
+ const NOMBRE='La isla del turrón';
 
  /* ================= FICHAS ================= */
  const suelto=()=>!porEquipos();
@@ -324,7 +324,7 @@ const Isla=(()=>{
  /* ---- dados ---- */
  const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  const dado=(v,t='',cl='')=>`<svg class="isd ${t} ${cl}" viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="11" width="86" height="86" rx="20" class="so"/><rect x="7" y="5" width="86" height="86" rx="20" class="ca"/><g class="pu">${(PIPS[v]||[]).map(i=>`<circle cx="${26+i%3*24}" cy="${24+Math.floor(i/3)*24}" r="9.500"/>`).join('')}</g>${v?'':'<text x="50" y="66">?</text>'}</svg>`;
- const metal=d=>DADO[I.EXTRA.indexOf(d)+1]||'',tipos=l=>(l||[]).map(c=>Retos.dadito(c,metal(c))).join('');
+ const metal=d=>I.METAL[d]||'',tipos=l=>(l||[]).map(c=>Retos.dadito(c,metal(c))).join('');
  const nomDado=o=>o.cue?'Dado normal y el de oro de la cueva':o.dados.length>1?`Dado normal y de ${metal(o.dados[1])}: ${Retos.enum(I.caras(o.dados[1]))}`:'Dado normal';
 
  /* ---- qué dice cada casilla ---- */
