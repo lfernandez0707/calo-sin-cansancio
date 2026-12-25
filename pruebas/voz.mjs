@@ -7,7 +7,7 @@ const a=src.indexOf('async function navegador'),b=src.indexOf('const notas=[]');
 const navegador=new Function('fs','os','path','spawn','pausa','process',src.slice(a,b)+';return navegador')(fs,os,path,spawn,pausa,process);
 /* se hace como si faltaran el archivo de la primera de «gana-rojo» y todos los de «nadie» */
 const LISTA=lee('../voz/frases.js'),HAY=new Function(LISTA+';return VOCES')();/* las que lleven nombre y aún no estén grabadas se inventan: suenan como «turno-1» */
-const DEMAS=Object.fromEntries(Array.from({length:24},(_,i)=>['turno','pulla','gana'].map(k=>['p'+(i+1)+'-'+k,1])).flat().filter(([k])=>!HAY[k])),CUANTAS={...HAY,...DEMAS},SON=path.join(RAIZ,'voz/turno-1.mp3');
+const DEMAS=Object.fromEntries(Array.from({length:24},(_,i)=>['turno','pulla','gana','tarda','falla','ultimo'].map(k=>['p'+(i+1)+'-'+k,1])).flat().filter(([k])=>!HAY[k])),CUANTAS={...HAY,...DEMAS},SON=path.join(RAIZ,'voz/turno-1.mp3');
 const voz=f=>{const m=/^voz.([\w-]+\.\w+)$/.exec(path.relative(RAIZ,f));return m&&m[1]},falta=v=>v==='gana-rojo-1.mp3'||/^nadie/.test(v);
 const finge=f=>/^p\d+-\w+-1\.mp3$/.test(voz(f)||'')&&!fs.existsSync(f)?SON:f;
 const fsV={existsSync:f=>!falta(voz(f))&&fs.existsSync(finge(f)),statSync:f=>fs.statSync(finge(f)),readFileSync:f=>voz(f)==='frases.js'?Buffer.from(LISTA+';Object.assign(VOCES,'+JSON.stringify(DEMAS)+');'):fs.readFileSync(finge(f))};
@@ -56,11 +56,15 @@ try{
   o.gana=ve('cerca','reveal',{pts:{[id[0]]:3}});o.empate=ve('cerca','reveal',{pts:{[id[0]]:3,[id[1]]:3}});o.nadie=ve('cerca','reveal',{pts:{}});o.musica=ve('pulsador','reveal',{pts:{[id[0]]:3}});o.todo=ve('todo','reveal',{pts:{[id[0]]:3}});o.otro=ve('c_torre','cartel');
   /* con nombre: M fija la suerte (0, con nombre; .9, sin él) */
   {const M=Math.random;G=JSON.parse(guarda);const N=G.isla;G.isla=null;const pon=(i,f,n)=>Object.assign(G.j[id[i]],{f,n});pon(0,'@3',NOMBRES[2]);pon(1,'@7',NOMBRES[6]);pon(2,'@9','Otro nombre');pon(3,'x1','Suelto');
-   const g=i=>ve('cerca','reveal',{pts:{[id[i]]:3}}),tu=i=>ve('','isla',{},{isla:{num:901,i:0,orden:[{id:id[i]}],hechos:['x'],paso:'turno',f:[],con:{}}});Math.random=()=>0;
+   const g=i=>ve('cerca','reveal',{pts:{[id[i]]:3}}),tu=i=>ve('','isla',{},{isla:{num:901,i:0,orden:[{id:id[i]}],hechos:['x'],paso:'turno',f:[],con:{}}});Math.random=()=>.45;
    o.gente=Voz.gente().join();o.nom=[g(0),g(1),g(2),g(3),tu(0),tu(2)].join();G.isla=null;o.secreto=['asoma','bicho','quien','amigo','dibujo','c_quiensoy'].filter(j=>/p\\d/.test(ve(j,'reveal',{pts:{[id[0]]:3}})+ve(j,'cartel')+ve(j,'jugar',{},{final:true})));
    o.rul=ve('','ruleta',{},{hechos:['a','b']}).replace(/\\d+/,'N');o.giraN=ve('','gira',{},{hechos:['a','b']}).replace(/\\d+/,'N');Math.random=()=>.9;o.sinSuerte=[g(0),tu(0)].join();G.isla=null;Math.random=M;
    const v=[];for(let i=0;i<8;i++)v.push(Voz.pulla()[0]);o.todos=v.every((x,i)=>!i||x!==v[i-1])&&new Set(v).size===2;G.j[id[1]].visto=0;o.ido=Voz.gente().join();G.j[id[1]].visto=Date.now()+9e8;
-   Math.random=()=>0;G.cfg.eq=2;o.equipos=g(0);G.cfg.eq=1;id.forEach((x,i)=>Object.assign(G.j[x],{listo:1}).m=i?[]:[{i:'@5',n:NOMBRES[4],f:'@5'},{i:'@6',n:NOMBRES[5],f:'@6'}]);o.dentro=Voz.gente().join();o.grupo=/p\\d/.test(g(0));Math.random=M;
+   Math.random=()=>.45;G.cfg.eq=2;o.equipos=g(0);G.cfg.eq=1;id.forEach((x,i)=>Object.assign(G.j[x],{listo:1}).m=i?[]:[{i:'@5',n:NOMBRES[4],f:'@5'},{i:'@6',n:NOMBRES[5],f:'@6'}]);o.dentro=Voz.gente().join();o.grupo=/p\\d/.test(g(0));
+   /* en un equipo de un móvil, cualquiera de su gente: tarda, falla, gana y va último */
+   {const va=f=>{const c={};for(let i=0;i<40;i++){Math.random=()=>i%2?.05:(i%20)/50;const x=f();(x.match(/p\\d+-\\w+/g)||[]).forEach(k=>c[k]=1)}return Object.keys(c).sort().join()};id.forEach((x,i)=>{G.j[x].m=i?[{i:'@9',n:'Otro',f:'@9'}]:[{i:'@5',n:NOMBRES[4],f:'@5'},{i:'@6',n:NOMBRES[5],f:'@6'}];G.j[x].s=i*3});const re=Object.fromEntries(id.map(i=>[i,1]));
+    o.moTarda=va(()=>ve('cerca','jugar',{},{hasta:Date.now()+9000}));o.moFalla=va(()=>ve('cerca','reveal',{pts:{[id[1]]:3}},{resp:re}));o.moGana=va(()=>ve('cerca','reveal',{pts:{[id[0]]:3}},{resp:re}));o.moUltimo=va(()=>ve('cerca','tabla'));
+    o.moNo=va(()=>ve('quien','jugar',{},{hasta:Date.now()+9000})+ve('reto','reveal',{pts:{[id[1]]:3}},{resp:re})+ve('cerca','reveal',{pts:{[id[1]]:3}},{resp:{}}))}Math.random=M;
    /* de verdad: la pulla suena en la ruleta y no llega al juego */
    G=JSON.parse(guarda);G.isla=null;G.cfg.eq=0;pon(0,'@3',NOMBRES[2]);Object.assign(G,{hechos:['a','b','c'],juego:'cerca',fase:'ruleta'});DICHO.length=0;await e(1900);o.suena=DICHO.map(d=>d.c).join();G.fase='jugar';G.hasta=Date.now()+60000;await e(300);o.calla=Voz.habla()===null;G.isla=N}
   G=JSON.parse(guarda);
@@ -76,6 +80,7 @@ try{
  nota(q.gente==='3,7'&&q.nom==='p3-gana>gana,p7-gana>gana,gana,gana,p3-turno>turno,turno'&&q.sinSuerte==='gana,turno'&&q.ido==='3','con nombre, la mitad de las veces y solo a quien está con su personaje; con otro nombre puesto, no');
  nota(!q.secreto.length,'sin nombres donde un nombre es la solución '+q.secreto);nota(q.rul==='pN-pulla'&&q.giraN==='pN-pulla'&&q.todos,'una pulla en la ruleta, sin repetir hasta pasar por todos');
  nota(!/p\d/.test(q.equipos)&&q.dentro==='5,6'&&!q.grupo,'por equipos el turno y quien gana van por color; la pulla vale para los de dentro');nota(q.suena==='p3-pulla'&&q.calla,'la pulla suena y se corta antes de jugar');
+ nota(['Tarda','Falla','Gana','Ultimo'].every(k=>q['mo'+k]===`p5-${k.toLowerCase()},p6-${k.toLowerCase()}`)&&!q.moNo,'en equipo nombra a cualquiera de su gente si tardan, fallan, ganan o van últimos; no donde un nombre sea la solución ni a quien no contestaba');
  nota(q.tarda.join()==='espera,'&&q.isla==='tirar,acierto,fallo,casilla-pozo,cima'&&q.gira==='ruleta'&&q.juego==='juego-cerca>cartel'&&!q.mitad&&q.ultimo==='ultimo'&&q.nohay===null,'si tardan, al tirar, acierto, fallo y el último de la tabla; las cuatro primeras, solo a veces, y sin grabación se calla');
  nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='duelo>cartel','la solución: quién gana, empate o nadie; callada en la de música');
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');

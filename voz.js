@@ -2,7 +2,8 @@
    Frases grabadas: voz/<clave>-<n>.mp3, con n desde 1. voz/frases.js dice cuántas hay: const VOCES={clave:cuántas}. De serie, sí: se quita en «Música».
    Mira la partida cinco veces por segundo y no toca nada de ella. Nada espera por la voz: si no arranca en un segundo o falta
    el archivo, se calla y el juego sigue igual. Si la pantalla cambia, la frase acaba encima, salvo que toque decir otra cosa o callarse. Nunca dice una respuesta. Solo nombra a
-   quien está jugando con su personaje (p<N>-…, con N su puesto en NOMBRES), y nunca mientras se juega ni donde un nombre pueda ser la solución. */
+   quien está jugando con su personaje (p<N>-…, con N su puesto en NOMBRES), y nunca donde un nombre pueda ser la solución.
+   Mientras se juega, solo para meter prisa a quien tarda (p<N>-tarda). */
 const Voz=(()=>{
  const GUARDADA='calo-voz',ARRANCA=1000,TOPE=12000,BAJA=.3,V=((document.currentScript||{}).src||'').split('?')[1]||'';
  let si=true;try{si=localStorage.getItem(GUARDADA)!=='no'}catch(e){}
@@ -21,6 +22,10 @@ const Voz=(()=>{
  const gente=()=>typeof G==='undefined'||!G?[]:[...new Set(personas(dentro()).map(puesto).filter(Boolean))];
  /* sin equipos, la mitad de las veces va delante la frase con su nombre */
  const con1=(k,id,x)=>{const p=G.j[id],n=!porEquipos()&&!unMovil()&&p&&!p.g&&dentro().includes(p)?puesto(p):0;return n&&Math.random()<.5?[`p${n}-${k}`,...con(k,x)]:con(k,x)};
+ /* una frase con nombre por algo que acaba de pasar (tarda, falla, ultimo, gana). l: jugadores; si son equipos, vale cualquiera de su gente, no solo quien lleva el móvil */
+ let nombrado=0;
+ const mote=(k,l)=>{let n=[...new Set(personas((l||[]).filter(Boolean)).map(puesto))].filter(n=>n&&de(`p${n}-${k}`).some(x=>!falta.has(x)));if(n.length>1)n=n.filter(x=>x!==nombrado);if(!n.length)return null;nombrado=n[Math.floor(Math.random()*n.length)];return`p${nombrado}-${k}`};
+ const suya=a=>(Isla.quien(a)||{}).js||[G.j[a]];
  /* una pulla: a alguien de los que están, sin repetir hasta pasar por todos */
  let pullados=new Set(),pullado=0;
  const pullables=()=>gente().filter(n=>de(`p${n}-pulla`).some(x=>!falta.has(x)));
@@ -54,25 +59,30 @@ const Voz=(()=>{
  function gana(){
   const d=G.d||{},pts=d.pts;if(!pts||G.desem||G.juego==='todo'&&!d.fin||ESCUCHA.test(G.juego))return null;if(SIN_NOMBRE.includes(G.juego))return['sinNombre'];
   const l=clasif().map(x=>{const p=x.js.map(j=>pts[j.id]||0);return{f:x,x:porEquipos()?p.reduce((a,b)=>a+b,0)/(p.length||1):Math.max(0,...p)}}),mx=Math.max(0,...l.map(o=>o.x)),w=l.filter(o=>o.x===mx);
+  /* quien ha contestado y se queda a cero, solo en los que contestan todos */
+  if(mx&&FINAL.includes(G.juego)&&Math.random()<.4){const m=mote('falla',l.filter(o=>!o.x).flatMap(o=>o.f.js.filter(p=>G.resp[p.id]!==undefined)));if(m)return[m]}
+  if(mx&&w.length===1&&(porEquipos()||unMovil()||(w[0].f.js[0]||{}).g)&&Math.random()<.4){const m=mote('gana',w[0].f.js);if(m)return[m]}
   return !mx?['nadie']:w.length>1?['empate']:con1('gana',w[0].f.id,w[0].f)}
  function podio(){const l=clasif(),w=l.filter(x=>puestoEn(l,x)===1);return !w.length||!l[0].s?null:w.length>1?['podios']:con('podio',w[0])}
- function cola(){const l=clasif();return l.length>2&&l.at(-1).s<l.at(-2).s?['ultimo']:null}
+ function cola(){const l=clasif();return l.length>1&&l.at(-1).s<l.at(-2).s?[mote('ultimo',l.at(-1).js),l.length>2?'ultimo':''].filter(Boolean):null}
+ /* en la isla, a quien le toca tirar y va el último */
+ const colista=a=>{const l=clasif();return l.length>1&&l.at(-1).id===a&&l.at(-1).s<l.at(-2).s&&Math.random()<.4?mote('ultimo',l.at(-1).js):null}
  /* lo que saldría a cada paso, solo la mitad de las veces, para que no canse */
  const aveces=k=>()=>Math.random()<.5?[k]:null;
  function toca(){
   const f=G.fase,s=G.isla,r=[G.juego,G.ronda,G.k].join('|');
   if(f==='ruleta'&&!G.hechos.length||f==='isla'&&s&&s.paso==='mapa'&&!s.hechos.length)return['hola',900,['hola']];
   if(f==='isla'&&s){const a=(s.orden&&s.orden[s.i]||{}).id||'';
-   if(s.paso==='turno'&&a)return desde()>8000?['espera'+s.num,8000,aveces('espera'),1]:['turno'+s.num,600,()=>con1('turno',a,Isla.quien(a))];
+   if(s.paso==='turno'&&a)return desde()>8000?['espera'+s.num,8000,()=>{const m=mote('tarda',suya(a));return m?[m]:aveces('espera')()},1]:['turno'+s.num,600,()=>{const m=s.hechos.length>1&&colista(a);return m?[m]:con1('turno',a,Isla.quien(a))}];
    if(s.paso==='rueda')return['tirar'+s.num,150,aveces('tirar'),1];
    if(s.paso==='casilla'&&s.c)return['casilla'+s.num,300,['casilla-'+s.c.t]];if(s.paso==='cima')return['cima'+s.num,900,['cima']];
-   if(s.paso==='retofin')return['reto'+s.num,900,aveces(s.c&&s.c.ok?'acierto':'fallo')];return null}
+   if(s.paso==='retofin')return['reto'+s.num,900,()=>{const ok=s.c&&s.c.ok,m=!ok&&a&&Math.random()<.4?mote('falla',suya(a)):null;return m?[m]:aveces(ok?'acierto':'fallo')()}];return null}
   /* una pulla por juego, en la ruleta; en la tabla, si no hay nada que decir del último */
-  const pu='pulla'+G.hechos.length;if((f==='ruleta'||f==='gira')&&!dichas.has(pu)&&pullables().length)return[pu,f==='gira'?500:1200,pulla,2];
+  const pu='pulla'+G.hechos.length;if((f==='ruleta'||f==='gira')&&!dichas.has(pu)&&pullables().length)return[pu,f==='gira'?500:1200,()=>Math.random()<.5?pulla():aveces('ruleta')(),2];
   if(f==='gira')return dichas.has('en'+antes)?null:['ruleta'+G.hechos.length,500,aveces('ruleta'),1];
   if(f==='cartel')return['cartel'+G.juego+G.hechos.length,500,[/^c_/.test(G.juego)?'duelo':'juego-'+G.juego,'cartel']];
   if(f==='jugar'&&!G.desem){if(G.final&&FINAL.includes(G.juego)&&!dichas.has('final'+r))return['final'+r,900,['final']];
-   if(ESPERA.includes(G.juego)&&G.hasta&&G.tot>=20&&Date.now()>G.hasta-G.tot*450&&G.hasta-Date.now()>7000&&dentro().some(p=>G.resp[p.id]===undefined))return['tarda'+r,3000,aveces('espera'),1]}
+   if(ESPERA.includes(G.juego)&&G.hasta&&G.tot>=20&&Date.now()>G.hasta-G.tot*450&&G.hasta-Date.now()>7000&&dentro().some(p=>G.resp[p.id]===undefined))return['tarda'+r,3000,()=>{const m=SIN_NOMBRE.includes(G.juego)?null:mote('tarda',dentro().filter(p=>G.resp[p.id]===undefined));return m&&Math.random()<.7?[m]:aveces('espera')()},1]}
   if(f==='tabla')return['tabla'+G.juego+G.hechos.length,1300,()=>{const c=cola();if(c&&de('ultimo').length||dichas.has(pu)||!pullables().length)return c;dichas.add(pu);return pulla()}];
   if(f==='reveal')return['gana'+r,1900,gana];
   if(f==='podio'&&G.paso===3)return['podio',1700,podio];return null}
@@ -80,7 +90,7 @@ const Voz=(()=>{
  /* dónde no puede quedar sonando la frase de antes: donde la mesa habla, escucha o cuenta */
  const calla=()=>{const f=G.fase;return['sala','votar','juicio'].includes(f)||f==='jugar'&&!FINAL.includes(G.juego)||f==='reveal'&&ESCUCHA.test(G.juego)};
  /* y una con nombre, además, no llega ni a donde se juega ni a los juegos en los que un nombre puede ser la solución */
- const calla1=()=>{const f=G.fase,s=G.isla;return !!cur&&/^voz\/p\d/.test(cur.x)&&(['elegir','jugar','suspense'].includes(f)||['cartel','reveal'].includes(f)&&SIN_NOMBRE.includes(G.juego)||f==='isla'&&!!s&&['reto','duelo','contra'].includes(s.paso))};
+ const calla1=()=>{const f=G.fase,s=G.isla;return !!cur&&/^voz\/p\d/.test(cur.x)&&!(/-tarda-/.test(cur.x)&&G.fase==='jugar')&&(['elegir','jugar','suspense'].includes(f)||['cartel','reveal'].includes(f)&&SIN_NOMBRE.includes(G.juego)||f==='isla'&&!!s&&['reto','duelo','contra'].includes(s.paso))};
  /* la pantalla ha cambiado si cambia algo de esto */
  const clave=()=>{const s=G.isla||{};return[G.codigo,G.fase,G.juego,G.ronda,G.k,G.paso,G.fase==='isla'?s.num+s.paso:'',G.desem?1:0].join('|')};
  let antes='',t0=0,tr=0,van='';const desde=()=>Date.now()-t0;
