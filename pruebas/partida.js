@@ -19,7 +19,7 @@ async function varios1(s){
  const G=()=>s.G,vio={},malas=[];let n=0,k='',falta=0;const t=setInterval(()=>{const g=G();if(!g||!g.va)return;if(g.fase==='jugar'&&lee(s.tele,"document.querySelector('.vafa')"))falta=1;
   if(g.fase!=='reveal'||g.k===k)return;k=g.k;n++;g.va.q.forEach(q=>vio[q.n]=(vio[q.n]||0)+1);const p=g.va.p||{},e=lee(s.tele,'lista().map(p=>[p.id,G.va.q.filter(q=>p.g.some(m=>m.i===q.i)).map(q=>q.id)])');
   e.forEach(([i,q])=>{const l=q.filter(x=>(g.va.cu||[]).includes(x)),m=l.length?Math.round(l.reduce((a,x)=>a+(p[x]||0),0)/l.length)*(g.final?2:1):0;if((g.d.pts[i]||0)!==m)malas.push([g.juego,i,g.d.pts[i],m].join(' '))});if(g.va.x!==2)malas.push('x '+g.va.x)},100);
- if(s.op.juegos.includes('cerca')){await enFase(s,'jugar');await pausa(700);await s.recargaTele();comprueba(!!G().va&&G().va.q.length===6,'al recargar la tele a media pregunta siguen contestando los mismos');
+ if(s.op.juegos.includes('cerca')&&!s.op.isla){await enFase(s,'jugar');await pausa(700);await s.recargaTele();comprueba(!!G().va&&G().va.q.length===6,'al recargar la tele a media pregunta siguen contestando los mismos');
   await enFase(s,'reveal');await enFase(s,'jugar');const r=s.robots.find(r=>G().con[r.M.id]);await s.cambia(r,true);await pausa(25000);await s.cambia(r,false)}
  await hasta(()=>G().fase==='podio',400000);clearInterval(t);comprueba(n>3&&!malas.length,n+' rondas con la media bien '+malas.slice(0,5).join(' | '));comprueba(Object.keys(vio).length===8,'han contestado los ocho: '+JSON.stringify(vio));comprueba(falta,'la tele dice cuántos faltan');}
 class Sala{
@@ -198,6 +198,7 @@ const CASOS={
   await enFase(s,'tabla');comprueba(s.robots.every(r=>!r.M.jt),'y no se lo vuelve a preguntar')}},
  varios:{t:'8 móviles en 3 equipos: contestan dos por equipo y cuenta la media. Se turnan, red mala, recarga de la tele y uno que se va',n:8,tope:420,red:{perdida:.15,duplica:.2},op:{azar:3,irregular:true,antes:"G.cfg.va=1;G.cfg.ritmo='rapido';pintar();emitir()",juegos:['cerca','porc','crono','linea']},eventos:varios1},
  varios2:{t:'8 móviles en 3 equipos, varios por equipo: pesa, precio y foto',n:8,tope:420,op:{azar:3,irregular:true,antes:"G.cfg.va=1;G.cfg.ritmo='rapido';pintar();emitir()",juegos:['pesa','precio','time']},eventos:varios1},
+ 'varios-isla':{t:'8 móviles en 3 equipos, varios por equipo, en la isla',n:8,op:{azar:3,isla:1,irregular:true,antes:"G.cfg.va=1;G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);pintar();emitir()",juegos:['cerca','porc','linea','pesa']},eventos:varios1},
  doceen4:{t:'12 móviles en 4 equipos desde el móvil; llega alguien tarde, otro cambia de equipo, se apaga quien contesta y se recarga la tele',n:12,tope:420,op:{forma:1,juntos:1,irregular:true,antes:'G.cfg.pe=1;pintar();emitir()',juegos:['cerca','quien','porc']},async eventos(s){
   const G=()=>s.G,R=s.robots,id=r=>r.M.id,J=r=>s.jug(r),va=async(r,a)=>{if(!r.q('[data-m=qva]'))await hasta(()=>r.toca('[data-m=qabre]'),8000,'abre los equipos '+r.nombre);await hasta(()=>r.toca(`[data-m=qva][data-a="${a}"]`),10000,r.nombre+' elige')};
   await hasta(()=>R.every(r=>r.yo),20000,'todos en la sala');

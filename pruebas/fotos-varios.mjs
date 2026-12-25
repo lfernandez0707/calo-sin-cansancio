@@ -1,4 +1,4 @@
-/* varios móviles por equipo, en la tele y en el móvil:  node pruebas/fotos-varios.mjs <carpeta> [1920 | 1366] */
+/* varios móviles por equipo, en la tele y en el móvil:  node pruebas/fotos-varios.mjs <carpeta> [1920 | 1366] [juegos, con comas] [15 | 8] */
 import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from'url';
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8');
 const a=src.indexOf('async function navegador'),navegador=new Function('fs','os','path','spawn','pausa','process',src.slice(a,src.indexOf('const notas=[]'))+';return navegador')(fs,os,path,spawn,pausa,process);
@@ -17,12 +17,13 @@ const FUERA="(()=>{const o=[];document.querySelectorAll('.vame,.vame span,.filas
 const toma=async(p,n,ms)=>{await foto(p,n,ms);const x=await t.js(FUERA);nota(!x,n+': todo dentro '+x)};
 const recoge=async(id,n)=>{const e=await t.js('emitir();JSON.stringify(dicho)');await m.js(`(()=>{const m=${e};m.v=Date.now()+Math.random();ultV=0;M.id='${id}';M.dentro=true;M.echado=false;M.mio=true;M.red=true;M.eligio=1;M.ses=(m.otros['${id}']||m.js.find(p=>p.id==='${id}')||{}).ses;M.jt=null;pend=env=null;oirM(m);$('toast').classList.remove('on')})()`);await foto(m,n)};
 const V={cerca:'1000+i*7',porc:'(i*7)%101',precio:"G.d.m==='duelo'?i%2:5+i",linea:"['0123','1032','3210'][i%3]",crono:'({ms:G.d.obj*10-300+i*40})',time:'({lat:40+i,lon:-3+i,y:1950+i*3})',pesa:'i%2'};
-for(const[n,eq]of W===1920?[[15,3]]:[[15,3],[8,4]]){
+const JS=process.argv[4]?process.argv[4].split(','):Object.keys(V),NN=+process.argv[5];
+for(const[n,eq]of(W===1920?[[15,3]]:[[15,3],[8,4]]).filter(x=>!NN||x[0]===NN)){
  await monta(n,eq);await toma(t,`${n}-0-sala`);await t.js('G.cfg.va=0;pintar();0');await toma(t,`${n}-0-sala-uno`);await t.js('G.cfg.va=1;pintar();0');
- for(const g of Object.keys(V)){
+ for(const g of JS){
   await t.js(`G.fase='cartel';G.juego='${g}';G.hechos=['${g}'];G.ronda=0;pintar();0`);if(g==='cerca')await toma(t,`${n}-cartel`);
   await t.js(`window.vivos=()=>{lista().forEach(p=>p.visto=Date.now()+9e6);Object.values(G.con).forEach(c=>c.visto=Date.now()+9e6)};vivos();ronda();window.di=l=>l.forEach(q=>{const i=+parseInt(q.t.slice(0,2),16);oir({t:'r',id:q.t,k:G.k,v:${V[g]}});vivos()});di(G.va.q.slice(0,-3));$('toast').classList.remove('on');0`);await toma(t,`${n}-${g}-1-jugar`,1700);
   if(W===1366&&n===15&&['cerca','linea'].includes(g)){const q=JSON.parse(await t.js('JSON.stringify(G.va.q.map(x=>x.t))'));const co=JSON.parse(await t.js("JSON.stringify(Object.keys(G.con))")),uno=q.slice(-3).find(x=>co.includes(x));await recoge(uno,'m-'+g+'-contesta');const no=co.find(x=>!q.includes(x));if(no)await recoge(no,'m-'+g+'-espera')}
-  await t.js(`di(G.va.q);clearTimeout(cierre);cierre=0;if(G.juego==='pesa')for(let z=0;z<3;z++){if(z)di(G.va.q);clearTimeout(cierre);cierre=0;cerrar();Pesa.vence()}else cerrar();clearTimeout(tPaso);0`);if(g!=='pesa')await foto(t,`${n}-${g}-2-suspense`,900);
+  await t.js(`di(G.va.q);clearTimeout(cierre);cierre=0;if(G.juego==='pesa')for(let z=0;z<3;z++){if(z)di(G.va.q);clearTimeout(cierre);cierre=0;cerrar();Pesa.vence()}else cerrar();clearTimeout(tPaso);0`);console.log('   '+g+' '+await t.js("JSON.stringify([Object.keys(G.d.res||{}).length,Object.keys(G.va.r).length,G.va.q.length,G.fase])"));if(g!=='pesa')await foto(t,`${n}-${g}-2-suspense`,900);
   await t.js("clearTimeout(tPaso);if(G.fase==='suspense')revelar();clearTimeout(tPaso);0");await toma(t,`${n}-${g}-3-final`,g==='pesa'?1200:2300);if(W===1366&&n===15&&g==='cerca'){await recoge((JSON.parse(await t.js("JSON.stringify(G.va.q.map(x=>x.t))")))[1],'m-final')}}}
 const err=[...t.consola,...m.consola];nota(!err.length,'sin errores en consola '+[...new Set(err)].slice(0,4).join(' | '));await b.cerrar();s.cerrar();process.exit(mal?1:0);

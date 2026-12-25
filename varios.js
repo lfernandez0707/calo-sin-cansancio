@@ -67,7 +67,7 @@ const Varios=(()=>{
   if(!act()||G.d.man||dentroM)return f();const J=G.j,p=G.d.pts,x=G.final?2:1;G.j={...J,...gente()};
   if(p&&G.fase==='reveal')G.d.pts={...p,...Object.fromEntries(Object.entries(G.va.p||{}).map(([i,n])=>[i,n*x]))};
   try{f()}finally{G.j=J;if(p)G.d.pts=p}
-  if(G.fase==='reveal'&&p){const l=lista().filter(cuenta),c=document.querySelector('.centro .card .filas'),h=document.createElement('div');h.className='vame';h.style.setProperty('--n',l.length>4?Math.ceil(l.length/2):l.length);
+  if(G.fase==='reveal'&&p){const l=lista().filter(cuenta),c=document.querySelector('.centro .card .filas'),h=document.createElement('div');h.className='vame'+(l.length>3?' vam4':'');h.style.setProperty('--n',l.length>4?Math.ceil(l.length/2):l.length);
    h.innerHTML=l.sort((a,b)=>(p[b.id]||0)-(p[a.id]||0)).map(e=>`<span style="--c:${e.c}"><b>${esc(e.n)}</b><i>${cuenta(e)>1?'Media de '+cuenta(e):'Una respuesta'}</i><strong>+${p[e.id]||0}</strong></span>`).join('');
    if(c)c.before(h);else{const k=document.querySelector('.centro .revt>div')||document.querySelector('.centro .card');if(k)k.append(h)}encaja()}})(pintar);
  const falta=p=>{if(!abierta()||Pesa.espera())return '';const r=resp(),l=suyas(p).filter(s=>r[s.id]===undefined&&viva(s)).length;return l?`<em class="vafa">${l===1?'Falta 1':'Faltan '+l}</em>`:''};
