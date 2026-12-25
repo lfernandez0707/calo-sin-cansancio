@@ -8,7 +8,7 @@
 .rdt>u{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--red);transform-origin:0 0;animation:rdt 11s linear both}@keyframes rdt{from{transform:scaleX(0)}}
 /* para cuántos móviles */
 .afo{display:inline-block;padding:.12em .7em .2em;border:3px solid var(--ink);border-radius:999px;font:800 .95em/1.2 var(--txt);background:#cfe3d2;color:var(--ink);white-space:nowrap}.afo.todos{background:#f0b428}.afo.ninguno{background:#fffaf0}
-.cartel .afo{font-size:min(1.5vw,2.7vh);margin:.35em .6em 0 0}.cartel .afo+.note{display:inline-block;margin:.3em 0 0}
+.cartel .afl{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.2em .7em;margin-top:.35em}.cartel .afo{font-size:min(1.5vw,2.7vh)}.cartel .afo+.note{margin:0}
 #pand .jgs button small.af{color:var(--ink);font-weight:800}#pand .jgs button small.af.corto{color:var(--red)}
 /* en la isla, el rótulo de la ronda deja sitio también al «?» */
 body.entele.conisq:has(#pasar:not([hidden])):has(#llena:not([hidden])) :is(.ghead,.fecha){padding-right:180px}
