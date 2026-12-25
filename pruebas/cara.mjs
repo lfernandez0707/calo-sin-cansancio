@@ -79,7 +79,7 @@ try{
  }
  if(que==='copia'){
   await abre('?sw=si');await pg.hasta(`navigator.serviceWorker.controller&&caches.keys().then(async k=>{for(const n of k)if(n.startsWith('cara:')){const l=await(await caches.open(n)).keys();return l.some(x=>x.url.endsWith('/cara.html'))}})`,30000);
-  const l=await pg.js(`caches.keys().then(async k=>(await(await caches.open(k.find(n=>n.startsWith('cara:')))).keys()).map(x=>x.url))`);nota(l.filter(x=>/g\d+\.webp/.test(x)).length===22,`Copia guardada: ${l.length} archivos, ${l.filter(x=>x.includes('gstatic')).length} de letras`);
+  const l=await pg.js(`caches.keys().then(async k=>(await(await caches.open(k.find(n=>n.startsWith('cara:')))).keys()).map(x=>x.url))`);nota(l.filter(x=>/g\d+\.webp/.test(x)).length===24,`Copia guardada: ${l.length} archivos, ${l.filter(x=>x.includes('gstatic')).length} de letras`);
   await pg.ve(s.url+'index.html?sw=si');await pausa(5000);await pg.ve(s.url+'cara.html');await pg.hasta(`document.querySelector('#juega')`);await pulsa('#juega');await quieta();const antes=await E();
   s.caido=true;await pg.di('Network.clearBrowserCache');await pg.di('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await pg.ve(s.url+'cara.html');await pg.hasta(`document.querySelector('.sorteo')`,15000);nota(JSON.stringify((await E()).ronda.eq)===JSON.stringify(antes.ronda.eq),'Tras pasar por el juego y con el servidor caído, recarga y sigue el mismo sorteo');
