@@ -61,12 +61,12 @@ try{await abre();
  }
  if(que==='puntos'){/* en la isla no se lee «turrones» en ningún sitio, y el marcador empieza de cero */
   nota(await pg.js(`Isla.puntos('Cobráis 5 turrones, o 1 turrón. La isla del turrón. Dar los turrones')==='Cobráis 5 puntos, o 1 punto. La isla del turrón. Dar los puntos'&&Isla.puntos('¿Cuántos turrones? 3 turrones',['¿Cuántos turrones?'])==='¿Cuántos turrones? 3 puntos'`),'el cambio de palabra respeta los nombres propios y las preguntas');
-  const r=await pg.js(`(async()=>{const mal=[],n=[];for(const eq of[0,1])for(const j of Isla.juegos().length?JUEGOS.filter(j=>!Cara.es(j.id)&&!['trola','rosco','busca','subasta','maletin','encuesta','bicho'].includes(j.id)):[]){
+  const r=await pg.js(`(async()=>{const mal=[],n=[];for(const eq of[0,1])for(const j of JUEGOS.filter(j=>!Cara.es(j.id)&&!['trola','rosco','busca','subasta','maletin','encuesta','bicho'].includes(j.id))){
     mesa(4,eq,[2]);seguir();while(G.isla.paso==='mapa')Isla.avanza();lista().forEach(p=>p.s=40);va(j.id,['x',j.id]);G.isla.paso='juego';G.ronda=0;
     const mira=t=>{const x=document.body.innerText.match(/.{0,30}turrones.{0,20}/i);if(x)mal.push(j.id+' '+t+': '+x[0]);if([...document.querySelectorAll('.fi b')].some(b=>+b.textContent>=40))mal.push(j.id+' '+t+' enseña los de antes');if(window.dicho.js.some(p=>p.s>=40))mal.push(j.id+' '+t+' el móvil también')};
     pintar();await 0;await 0;mira('cartel');seguir();pintar();await 0;await 0;mira('juego');ronda1();pintar();emitir();await 0;await 0;mira('solución');
     const f=Rondas.filas();if(j.id!=='todo'&&!eq&&f.some(o=>o.x!==(G.d.pts[o.id]||0)))mal.push(j.id+' el marcador no cuadra con lo cobrado');n.push(j.id);await new Promise(f=>setTimeout(f,0))}return{mal,n:n.length}})()`);
-  nota(r.n>15&&!r.mal.length,'juegos mirados: '+r.n+' '+[...new Set(r.mal)].slice(0,12).join(' | '));
+  nota(r.n>=24&&!r.mal.length,'juegos mirados: '+r.n+' '+[...new Set(r.mal)].slice(0,12).join(' | '));
   const q=await pg.js(`(async()=>{mesa(4,0);seguir();lista().forEach(p=>p.s=40);G.isla.f.forEach((f,i)=>f.pos=5+i);podio();Desempate.salta();G.paso=3;pintar();await 0;await 0;return document.querySelector('.podium').innerText})()`);nota(!/turr[oó]n/i.test(q)&&/casilla/i.test(q)&&!/40/.test(q),'podio con casillas, sin turrones '+q.replace(/\s+/g,' ').slice(0,200));
   nota(await pg.js(`(async()=>{normal(4,0);empezar();lista().forEach(p=>p.s=7);podio();Desempate.salta();G.paso=3;pintar();await 0;return /7 turrones/.test(document.querySelector('.podium').innerText)})()`),'en la partida normal siguen los turrones');
  }
