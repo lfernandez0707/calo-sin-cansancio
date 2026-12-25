@@ -41,7 +41,8 @@ const Voz=(()=>{
  /* ---- barajadas: ninguna se repite hasta gastar su lista ---- */
  const bolsa={},ult={};
  function saca(claves){for(const k of claves){const l=de(k).filter(x=>!falta.has(x));if(!l.length)continue;
-   let b=(bolsa[k]||[]).filter(x=>l.includes(x));if(!b.length){b=l.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b.length>1&&b.at(-1)===ult[k])b.unshift(b.pop())}
+   let b=(bolsa[k]||[]).filter(x=>l.includes(x));if(!b.length&&!bolsa[k]&&/^p\d/.test(k))b=l.slice();/* las que llevan nombre, la primera vuelta de la última grabada a la primera */
+   if(!b.length){b=l.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b.length>1&&b.at(-1)===ult[k])b.unshift(b.pop())}
    const x=ult[k]=b.pop();bolsa[k]=b;return x}return null}
 
  /* ---- una frase cada vez ---- */
