@@ -3,14 +3,14 @@
    Todo son transform y opacity, y con «reducir movimiento» no sale nada.
 
    EL DADO. IslaFx.cubo(v, dado, tipo, i, tarda) devuelve el HTML de un dado que cae rodando y acaba con v arriba. Solo lo enseña: v ya viene sorteado.
-     dado   cuántas caras (6, de 1 a 6) o {color, caras:[…]}:
+     dado   cuántas caras (6, de 1 a 6), sus cifras en un texto ('456' solo saca 4, 5 y 6) o {color, caras:[…]}:
               color  '' o 'normal' (hueso), 'oro', 'plata', 'bronce' o un '#rrggbb', que sirve para el color de un equipo
               caras  de una a seis, en cualquier mezcla. Si son menos de seis se repiten hasta llenar el dado. Cada una es
                        un número     del 1 al 6 con puntos; los demás, escritos
                        un texto      corto, escrito: '+2'
                        un dibujo     {id, cara, c}: cara es lo que da caraSVG(f,c) o la dirección de una imagen, y c el color del fondo
      v      lo que ha salido: el mismo número o texto de la lista, o el id del dibujo
-     tipo   solo si dado es un número: 'oro', 'plata' o 'bronce'
+     tipo   solo si dado no lleva color: 'oro', 'plata' o 'bronce'
      i      qué dado es de los que caen juntos (0, 1, 2…): cada uno sale un poco después · tarda  ms de espera antes de caer
      Ejemplos: cubo(4,6) · cubo(5,{color:'oro',caras:[4,5,6]},'',1) · cubo('e2',{caras:[{id:'e1',cara:caraSVG(f,c),c:'#c8281c'},{id:'e2',…}]})
      El tamaño es el font-size de .fxd (o de quien lo lleve). Tarda DADO_MS+110*i en pararse; IslaFx.suenaDado() pone el ruido a la vez.
@@ -86,7 +86,7 @@ const IslaFx=(()=>{
    const s=c.previousElementSibling;if(s){s.style.transform=`translateX(${(f.x/1.3*100).toFixed(1)}%) scale(${(1/(1+f.h*.5)).toFixed(3)})`;s.style.opacity=(1/(1+f.h*.9)).toFixed(3)}
    if(p>=1)d.ya=true;else quedan=true});
   if(quedan)requestAnimationFrame(cuadro);else dando=false}
- const deCaras=(d,tipo)=>d&&typeof d==='object'?{t:d.color||'',l:d.caras&&d.caras.length?d.caras:[1,2,3,4,5,6]}:{t:tipo||'',l:Array.from({length:Math.max(1,+d||6)},(_,i)=>i+1)};
+ const deCaras=(d,tipo)=>d&&typeof d==='object'?{t:d.color||'',l:d.caras&&d.caras.length?d.caras:[1,2,3,4,5,6]}:typeof d==='string'&&/^[1-9]+$/.test(d)?{t:tipo||'',l:[...d].map(Number)}:{t:tipo||'',l:Array.from({length:Math.max(1,+d||6)},(_,i)=>i+1)};
  const cubo=(v,dado=6,tipo='',i=0,tarda=0)=>{
   const{t,l}=deCaras(dado,tipo),[h,q]=seis(l,v);Object.keys(h).forEach(k=>{const x=h[k];if(x&&typeof x==='object')h[k]={s:fuente(x.cara),c:x.c||''}});Object.values(h).forEach(x=>{if(x&&x.s)trae(x.s)});
   setTimeout(lanzaDados,0);setTimeout(lanzaDados,80);return `<div class="fxd ${TONO[t]?t:''}" style="--i:${i}"><i class="so"></i><canvas class="fxcv" data-d="${esc(JSON.stringify({h,q,t,i:+i,z:+tarda}))}"></canvas>${veces(6,k=>`<u style="--x:${(k-2.5)*1.1}em;--y:${-.3-(k%3)*.45}em"></u>`)}</div>`};

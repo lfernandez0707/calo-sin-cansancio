@@ -20,8 +20,8 @@ try{
  await talla(1280,720);await abre();
  if(que==='todo'||que==='dados'){
   /* cada dado acaba con lo que ha salido arriba, y solo lleva las caras de su lista */
-  const r=await pg.js(`(()=>{const mal=[],T=[[4,6],[2,2,'bronce'],[5,{color:'oro',caras:[4,5,6]}],[3,{color:'plata',caras:[2,3]}],[1,{color:'bronce',caras:[1]}],[6,{color:'normal',caras:[1,2,3,4,5,6]}],['+2',{caras:['+2','+4']}],[8,{caras:[7,8,9,10]}],['e1',{caras:[0,1,2,3].map(i=>({id:'e'+i,cara:caraSVG('@'+(i+1),'#123456'),c:'#c8281c'}))}],[6,{caras:[1,1,1,6,6,1]}]];
-   T.forEach(x=>{const e=document.createElement('div');e.innerHTML=IslaFx.cubo(...x);const d=JSON.parse(e.querySelector('canvas').dataset.d),l=typeof x[1]==='object'?x[1].caras:Array.from({length:x[1]},(_,i)=>i+1),v=d.h[d.q],h=Object.values(d.h);
+  const r=await pg.js(`(()=>{const mal=[],T=[[4,6],[5,'456','oro'],[1,'1','bronce'],[2,2,'bronce'],[5,{color:'oro',caras:[4,5,6]}],[3,{color:'plata',caras:[2,3]}],[1,{color:'bronce',caras:[1]}],[6,{color:'normal',caras:[1,2,3,4,5,6]}],['+2',{caras:['+2','+4']}],[8,{caras:[7,8,9,10]}],['e1',{caras:[0,1,2,3].map(i=>({id:'e'+i,cara:caraSVG('@'+(i+1),'#123456'),c:'#c8281c'}))}],[6,{caras:[1,1,1,6,6,1]}]];
+   T.forEach(x=>{const e=document.createElement('div');e.innerHTML=IslaFx.cubo(...x);const d=JSON.parse(e.querySelector('canvas').dataset.d),l=typeof x[1]==='object'?x[1].caras:typeof x[1]==='string'?[...x[1]].map(Number):Array.from({length:x[1]},(_,i)=>i+1),v=d.h[d.q],h=Object.values(d.h);
     if(h.length!==6)mal.push('no son seis: '+x[0]);if(typeof v==='object'?!v.s.includes('g2.webp'):v!==x[0])mal.push('arriba sale '+JSON.stringify(v)+' y no '+x[0]);if(typeof x[0]==='number'&&!h.every(y=>l.includes(y)))mal.push('caras de más: '+h);if(new Set(h.map(y=>JSON.stringify(y))).size!==Math.min(6,new Set(l.map(y=>y.id||y)).size))mal.push('faltan caras de '+x[0])});return mal})()`);
   nota(!r.length,'el dado admite listas de caras, textos y dibujos, y sale lo sorteado '+r.join(' | '))}
  if(que==='todo'||que==='ruleta'){
