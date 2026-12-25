@@ -151,7 +151,7 @@ const Mando=(()=>{
   const m=md();if(enPlazo()){const c=G.k+G.fase;if(!m.anu||m.anu.c!==c)m.anu={c,q:[]};m.anu.q=m.anu.q.includes(i)?m.anu.q.filter(x=>x!==i):[...m.anu.q,i];return}
   if(!corregible())return false;const r=creaRev();r.s=r.s.filter(x=>x!==i);r.q=r.q.includes(i)?r.q.filter(x=>x!==i):[...r.q,i];recalcula()}
  function valida(i){if(!corregible())return false;const r=creaRev();r.q=r.q.filter(x=>x!==i);r.s=r.s.includes(i)?r.s.filter(x=>x!==i):[...r.s,i];recalcula()}
- cerrar=(f=>()=>{
+ cerrar=(f=>()=>{Varios.llena();
   if(!captura&&G.md)delete G.md.rev;/* lo anulado en una fase anterior (un texto, un dibujo) ya no tiene que ver con esta */
   const a=!captura&&G.md&&G.md.anu;if(a&&a.c===G.k+G.fase&&a.q.length){if(!decl().propia)G.md.rev={k:G.k,R:clon(G.resp),q:a.q.slice(),f:a.q.slice(),s:[],van:(G.d.van||[]).slice()};a.q.forEach(i=>{if(G.juego==='busca')G.d.van=G.d.van.filter(x=>x!==i);delete G.resp[i];if(G.juego==='todo'&&G.todo&&G.todo.bor)delete G.todo.bor[i]});delete G.md.anu}f()})(cerrar);
  const corregible=()=>G.fase==='reveal'&&!!G.d.pts&&!G.d.man&&!G.desem;
@@ -181,7 +181,7 @@ const Mando=(()=>{
  const extras=()=>{let l=[];try{l=decl().mas&&enRonda()?decl().mas():[]}catch(e){}return(l||[]).filter(Boolean)};
  const PINTA={
   partida(){const s=gira()?'':loQueSigue(),u=lee().at(-1);return `<div class="mdg">${s?B('pasa',s,{c:'red'}):''}${B('otra',Isla.cambiable()?'Cambiar solo la pregunta':'Cambiar solo la pregunta',{c:'teal',no:!cambiable()||G.fase==='reveal'})}
-    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${B('gente',Gentes()+' y código QR',{c:'ghost'})}${B('animar','Animar desde el móvil: '+(Animar.on()?'sí':'no'),{on:Animar.on()})}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
+    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${B('gente',Gentes()+' y código QR',{c:'ghost'})}${unMovil()?B('va','Contesta: '+(G.cfg.va?'varios por equipo':'uno por equipo'),{on:!!G.cfg.va}):''}${B('animar','Animar desde el móvil: '+(Animar.on()?'sí':'no'),{on:Animar.on()})}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
     <p class="note">${G.fase==='jugar'&&G.juego==='bomba'?'La mecha arde en el móvil y no se puede parar desde aquí.':'Una ronda saltada no da turrones.'}</p>`},
   juego(){
    const l=posibles();if(!cambiaJ()||gira())return nada('Ahora no hay ningún minijuego que cambiar.');
@@ -218,7 +218,7 @@ const Mando=(()=>{
  const HAZ={
   abre:()=>abierto()?sigue():abre(),sigue,para:dejaParado,ap:k=>{md().ap=k;guardar();panel()},deshace:()=>{if(!gira()){deshace();panel()}},
   t:s=>{if(gira()||mas(+s)===false)return;apunta((s>0?'+':'−')+Math.abs(s)+' s',{inv:['mas',-s]});guardar();emitir();pintaReloj();panel()},
-  animar:()=>{Animar.cambia();guardar();emitir();panel()},
+  va:()=>{G.cfg.va=G.cfg.va?0:1;guardar();emitir();panel()},animar:()=>{Animar.cambia();guardar();emitir();panel()},
   t0:()=>{const a=resta();if(gira()||entero()===false)return;apunta('reloj desde el principio',{inv:['mas',a-resta()]});guardar();emitir();pintaReloj();panel()},
   pasa:()=>hacer('pasar',()=>{pasarYa()},1),otra:()=>hacer('cambiar la pregunta',()=>cambiable()?void cambiar():false,1),repite:()=>hacer('repetir la ronda',repite1,1),
   ronda:()=>hacer('saltar la ronda',()=>{saltar('ronda')},1),corta:()=>hacer('cortar el juego',()=>Rondas.corta(),1),salta:()=>hacer('saltar el juego',()=>{saltar('juego')},1),
