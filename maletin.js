@@ -96,7 +96,7 @@ const Maletin=(()=>{
  DIB.maletin=()=>`<div class="dib mlm2">${maleta('#c8281c','premio')}</div>`;
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={valida:1,bandos:()=>['mira','decide'].filter(r=>G.j[G.d[r]]).map(r=>({n:quien(r).n,c:quien(r).c,ids:[G.d[r]]})),
-  recalcula:(R,s,q)=>{const d=G.d,ap=d.votos||(d.votos={});q.forEach(i=>delete ap[i]);s.forEach(i=>{if(i!==d.mira&&i!==d.decide)ap[i]=d.gana});const p=puntos({mira:d.mira,decide:d.decide},d.gana,ap,d.oro);q.forEach(i=>delete p[i]);return p},
+  recalcula:(R,s,q)=>{const d=G.d;cierra();if(!Object.keys(R).length)return{};const ap=d.votos;s.forEach(i=>{if(i!==d.mira&&i!==d.decide)ap[i]=d.gana});const p=puntos({mira:d.mira,decide:d.decide},d.gana,ap,d.oro);q.forEach(i=>delete p[i]);return p},
   turno:()=>{if(G.fase!=='jugar')return[];const du=Isla.duelistas(),l=r=>lista().filter(p=>!du||Isla.fichaDe(p)===Isla.fichaDe(G.j[G.d[r]]||p)).map(p=>[p.id,p.n]);return[{k:'mira',t:'Mira su maletín',va:G.d.mira,l:l('mira')},{k:'decide',t:'Decide',va:G.d.decide,l:l('decide')}]},
   /* otra pareja: se reparten de nuevo los maletines, que el de antes ya lo ha visto alguien */
   pon:(k,i)=>{const d=G.d,p=[d.mira,d.decide],n=k==='mira'?0:1,C=G.rep.mal,V=G.rep.mira;if(p[n]===i)return false;if(p[1-n]===i)p.reverse();else p[n]=i;devuelve();p.forEach(x=>C[x]=(C[x]||0)+1);V[p[0]]=(V[p[0]]||0)+1;

@@ -116,6 +116,6 @@ const Dibujo=(()=>{
  CON_SUSPENSE.push('dibujo');
  DIB.dibujo=()=>dibu(`<path d="M62 150 40 190M138 150l22 40M100 150v34" stroke-width="9"/><path d="M30 22h140v132H30Z" fill="#d3a03c"/><path d="M42 34h116v108H42Z" fill="#fffaf0"/><circle cx="96" cy="88" r="38" fill="#f2b896"/><path d="M58 78q8-36 40-34t36 34q-16-18-36-14T58 78Z" fill="#c8281c"/><g fill="#221c15" stroke="none"><circle cx="84" cy="86" r="5"/><circle cx="110" cy="86" r="5"/></g><path d="M80 104q16 14 32 0"/><path d="m118 128 48-60 16 13-48 60-20 8Z" fill="#2b6fb8"/><path d="m118 128 16 13-20 8Z" fill="#f3ead2"/>`);
  /* lo que admite el mando de la tele (mando.js) */
- JUEGOS.at(-1).mando={recalcula:(R,s,q)=>{const l=G.dib;G.fase='votar';G.dib=l.filter(o=>!q.includes(o.id));/* sin su dibujo ni su voto */cierra(Object.keys(R));G.dib=l;return null}};
+ JUEGOS.at(-1).mando={rehace:1,recalcula:(R,s,q)=>{const l=G.dib;G.fase='votar';G.dib=l.filter(o=>!q.includes(o.id));/* sin su dibujo ni su voto */cierra(Object.keys(R));G.dib=l;return null}};
  return{MAX,lee,svg,simple,aprieta,escribe,clave,plantea,recibe,cierra,teleDibuja,galeria,teleVota,movil,monta,IDEAS};
 })();

@@ -281,7 +281,7 @@ const Todo=(()=>{
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={valida:1,sinDoble:1,dice:i=>(G.d.queda||{})[i]===undefined?'':G.d.queda[i]+' monedas',
   /* a media partida lo que se corrige son las monedas; en la última pregunta, los turrones */
-  recalcula:(R,s,q)=>{const d=G.d,t=T(),pts={};if(!d.queda)return{};q.forEach(i=>{d.queda[i]=0;d.pierde[i]=d.mon[i]||0});s.forEach(i=>{d.queda[i]=d.mon[i]||0;d.pierde[i]=0});if(!d.nula)t.hechas--;
+  recalcula:(R,s,q)=>{const d=G.d,t=T(),pts={};if(!d.queda)return{};if(!d.nula)Object.keys(R).forEach(i=>{d.pone[i]=R[i];d.queda[i]=R[i][d.buena];d.pierde[i]=(d.mon[i]||0)-d.queda[i]});q.forEach(i=>{d.queda[i]=0;d.pierde[i]=d.mon[i]||0});s.forEach(i=>{d.queda[i]=d.mon[i]||0;d.pierde[i]=0});if(!d.nula)t.hechas--;
    if(d.fin)lista().forEach(p=>{const n=cambio(d.queda[p.id]||0,d.tope);if(n)pts[p.id]=n});return pts}};
  return{PREGUNTAS,INICIO,RESCATE,cuantas,nivel,vale,cambio,saca,tope,plantea,pon,recibe,oye,cierra,abre,asienta,suena,salda,tele,movil};
 })();

@@ -13,12 +13,17 @@
      recalcula:'cerrar', 'votar' o 'juicio'   al anular o dar por válida una respuesta ya cobrada, los puntos salen enteros de volver a llamar a
        cerrar() (en esa fase) o a puntuarJuicio(). O una función (R,validas,anuladas) que devuelve los puntos sin doblar, o null si ha llamado a repartir()
      valida:1                 esa función ya sabe qué hacer con las que se dan por válidas; si no, cobran como la mejor
+     rehace:1                 anular en la votación quita también lo que hizo antes, y hay que repartir otra vez
+     propia:1                 las respuestas que se corrigen son las que queden en G.resp al revelar, no las de la última vez que se contestó
      dice:id=>texto           lo que se enseña de cada uno al corregir, si no son turrones
      contestan:()=>[ids]      quién tiene que contestar, si no es todo el mundo; [] si en este juego no se contesta */
 const Mando=(()=>{
  const md=()=>G.md||(G.md={}),decl=()=>({...DE[G.juego],...((G.juego&&juego(G.juego)||{}).mando||{})});
  /* los que están escritos en tele.js y los que se recalculan solos */
- const DE={time:{recalcula:'cerrar'},cerca:{recalcula:'cerrar'},quien:{recalcula:'cerrar'},reto:{recalcula:'juicio',turno:()=>G.fase==='juicio'?[{k:'jz',t:'Hace de jurado',va:G.d.juez,l:lista().map(p=>[p.id,p.n])}]:[],pon:(k,i)=>{G.d.juez=i;pintar();emitir()}},bicho:Impostor.mando};
+ const DE={time:{recalcula:'cerrar'},cerca:{recalcula:'cerrar'},quien:{recalcula:'cerrar'},reto:{valida:1,recalcula:(R,s)=>{
+   /* como al cerrar: sin las anuladas, lo que solo repetían ellas deja de estar repetido. Se respeta lo que tachó el jurado */
+   const no={},n={};(G.d.op||[]).forEach(o=>o.items.forEach(x=>{if(x.no)no[o.id+x.tx]=1}));Object.values(R).forEach(l=>new Set(l.map(limpio)).forEach(w=>n[w]=(n[w]||0)+1));
+   G.d.op=Object.keys(R).map(id=>{const ya=new Set(),v=s.includes(id);return{id,items:R[id].map(tx=>{const w=limpio(tx),rep=!v&&(n[w]>1||ya.has(w));ya.add(w);return{tx,rep,no:!v&&!!no[id+tx]}})}});if(!G.d.op.length)return{};puntuarJuicio();return null},turno:()=>G.fase==='juicio'?[{k:'jz',t:'Hace de jurado',va:G.d.juez,l:lista().map(p=>[p.id,p.n])}]:[],pon:(k,i)=>{G.d.juez=i;pintar();emitir()}},bicho:Impostor.mando};
  const RONDA=[...EN_RONDA,'reveal'],enRonda=()=>RONDA.includes(G.fase),gira=()=>G.fase==='gira',aqui=()=>Isla.va()&&G.fase==='isla';
  const oculto=()=>!!(G.final||G.desem||G.fase==='podio'&&G.paso<3);
  const abierto=()=>!!($('mando')&&$('mando').open);
@@ -50,21 +55,27 @@ const Mando=(()=>{
  /* ================= EL TIEMPO ================= */
  const conLet=()=>G.juego==='letras'&&G.fase==='jugar'&&G.let&&G.let.t>0,ahora=()=>G.pausa||Date.now();
  const resta=()=>aqui()?Isla.mando.queda()/1000:conLet()?(G.let.t-ahora())/1000:G.hasta?(G.hasta-ahora())/1000:0;
- const claveT=()=>[G.k,G.fase,G.d.paso,G.d.sub,G.d.est,G.d.t,G.d.tu,G.d.turno].join('|');
+ const claveT=()=>[aqui()?G.isla.num:'',G.k,G.fase,G.d.paso,G.d.sub,G.d.est,G.d.t,G.d.tu,G.d.turno].join('|');
  function apuntaT(){if(G.pausa||!G.d)return;const c=claveT(),m=md();if((m.t0||{}).c!==c){const s=conLet()?resta():G.hasta?G.tot:0;if(s>0)m.t0={c,s};else delete m.t0}}
  function mas(s){
   if(aqui())return Isla.mando.mas(s*1000);if(conLet()){const n=Math.max(G.pausa+1000,G.let.t+s*1000);G.let.lim+=n-G.let.t;G.let.t=n;return}
   if(!G.hasta)return false;G.hasta=Math.max(G.pausa+1000,G.hasta+s*1000);G.tot=Math.max(G.tot||0,quedan())}
  function entero(){if(aqui())return Isla.mando.entero();const t=(md().t0||{}).s;if(!t)return false;if(!conLet())G.tot=t;return mas(t-resta())}
 
- /* ================= DESHACER: hasta seis pasos. Lo pequeño, con su contrario; lo demás, con una copia de la partida ================= */
+ /* ================= DESHACER: hasta seis pasos. Lo pequeño, con su contrario; lo demás, con una copia de la partida =================
+    Caduca solo: una copia, en cuanto se cobra una ronda o cambia el turno en la isla sin que lo haga el mando (volver atrás se llevaría lo jugado);
+    el reloj, al pasar a otra cosa, y anular, al acabar esa ronda. Corregir turrones vale siempre */
  const SITIO='calo-mando';let pila=null;
- const lee=()=>{if(!pila){pila=[];try{const x=JSON.parse(sessionStorage.getItem(SITIO));if(x&&x.c===G.codigo)pila=x.l}catch(e){}}return pila};
+ const lee=()=>{if(!pila){pila=[];try{const x=JSON.parse(sessionStorage.getItem(SITIO));if(x&&x.c===G.codigo)pila=x.l}catch(e){}}
+  if(pila.some(x=>!sirve(x)))pila=pila.filter(sirve);return pila};
+ const sirve=x=>!x.inv||x.inv[0]==='pts'||(x.inv[0]==='mas'?x.z===claveT():x.z===G.k+G.fase||['suspense','reveal'].includes(G.fase)&&x.z.startsWith(G.k)&&!!rev()&&rev().q.includes(x.inv[1]));
+ let actua=0;const turnoI=()=>Isla.va()?[G.isla.r,G.isla.i,G.isla.paso==='mapa'].join():'';
+ const caduca=()=>{if(lee().some(x=>x.s)){pila=pila.filter(x=>!x.s);guardaPila()}},miraTurno=()=>{const t=turnoI(),m=md();if(m.tk===t)return;if(!actua&&!G.pausa&&m.tk!==undefined)caduca();m.tk=t};
  const guardaPila=()=>{while(pila.length>6)pila.shift();for(;;){try{sessionStorage.setItem(SITIO,JSON.stringify({c:G.codigo,l:pila}));return}catch(e){if(pila.length<2){try{sessionStorage.removeItem(SITIO)}catch(e){}return}pila.shift()}}};
- const apunta=(t,x)=>{lee().push({t,...x});guardaPila()},olvida=()=>{pila=[];try{sessionStorage.removeItem(SITIO)}catch(e){}};
+ const apunta=(t,x)=>{lee().push({t,...x,...(x.inv?{z:x.inv[0]==='mas'?claveT():G.k+G.fase}:{})});guardaPila()},olvida=()=>{pila=[];try{sessionStorage.removeItem(SITIO)}catch(e){}};
  const copia=()=>JSON.stringify(G);
  function deshace(){
-  const x=lee().pop();if(!x)return;guardaPila();
+  const u=lee().at(-1);if(!u)return;if(u.inv&&u.inv[0]==='anu'&&G.fase==='suspense'){toast('Espera a ver el resultado');return}const x=pila.pop();guardaPila();
   if(x.inv){const[q,a,b]=x.inv;if(q==='mas')mas(a);if(q==='pts'&&G.j[a])turron(a,b);if(q==='anu')anula(a)}
   else{
    clearTimeout(cierre);cierre=0;clearTimeout(tPaso);const era=G,g=JSON.parse(x.s);
@@ -72,18 +83,18 @@ const Mando=(()=>{
    const j={};era.orden.forEach(i=>{const p=era.j[i],q=g.j[i];j[i]=q?{...q,ses:p.ses,visto:p.visto,n:p.n,f:p.f,c:p.c,...(p.g?{g:p.g}:{})}:p});
    const nuevos=era.orden.filter(i=>!g.j[i]);G={...g,j,orden:era.orden,fuera:era.fuera,con:era.con,deja:era.deja,cap:era.cap,cfg:era.cfg,v:era.v,md:{...g.md,ap:(era.md||{}).ap}};
    if(G.isla)G.isla.num=Math.max(G.isla.num,era.isla?era.isla.num:0)+1;if(G.fase==='gira')G.fase='ruleta';if(G.fase==='podio')G.paso=3;
-   if(G.pausa)corre(era.pausa-G.pausa);G.pausa=era.pausa||Date.now();nuevos.forEach(nivelar);if(Isla.va())Isla.mando.refresca();pintar()}
+   if(G.pausa)corre(era.pausa-G.pausa);G.pausa=era.pausa||Date.now();nuevos.forEach(nivelar);md().tk=turnoI();if(Isla.va())Isla.mando.refresca();pintar()}
   toast('Deshecho: '+x.t);emitir()}
 
  /* hace algo con la partida en marcha y la vuelve a parar. cierra: 1, lo que viene hay que verlo, así que se sigue jugando */
  function hacer(t,f,cierra){
-  if(!G.pausa||gira())return;const s=copia();suelta();let ok=true;try{ok=f()}finally{para()}
+  if(!G.pausa||gira())return;const s=copia();let ok=true;actua=1;try{suelta();ok=f()}finally{para();md().tk=turnoI();actua=0}
   if(ok===false){toast('Ahora no se puede');panel();return}apunta(t,{s});if(cierra)sigue();else{panel();emitir()}}
 
  /* ================= DEJAR LA RONDA COMO ANTES DE EMPEZARLA ================= */
  const MARCA=['s','racha','mx','gan','sub','ya'],clon=x=>JSON.parse(JSON.stringify(x));
  /* cómo estaban los turrones antes de cobrar esta ronda, para poder corregir sin cobrar dos veces */
- anotar=(f=>pts=>{md().cob={k:G.k,j:Object.fromEntries(lista().map(p=>[p.id,clon(Object.fromEntries(MARCA.map(c=>[c,p[c]])))])),geq:clon(G.geq||{}),pts:clon(pts)};f(pts)})(anotar);
+ anotar=(f=>pts=>{if(!actua)caduca();md().cob={k:G.k,j:Object.fromEntries(lista().map(p=>[p.id,clon(Object.fromEntries(MARCA.map(c=>[c,p[c]])))])),geq:clon(G.geq||{}),pts:clon(pts)};f(pts)})(anotar);
  function descobra(){const c=md().cob;if(!c||c.k!==G.k)return;lista().forEach(p=>{const x=c.j[p.id];if(x)MARCA.forEach(m=>{if(x[m]===undefined)delete p[m];else p[m]=clon(x[m])})});G.geq=clon(c.geq)}
  function quitaRonda(){
   if(!enRonda())return;if(G.fase==='reveal')descobra();
@@ -106,7 +117,7 @@ const Mando=(()=>{
   if(!cambiaJ())return false;if(G.prueba)Probar.fin();
   if(Isla.va()){if(!aqui())quitaRonda();return Isla.mando.otro(id)}
   const era=enJuego()?G.juego:'';
-  if(era){quitaRonda();if(era==='todo'&&G.todo)Todo.salda();G.hechos.pop();['trr','rt','rr','prt','vez','todo','ros','let','enc','turno'].forEach(c=>delete G[c]);G.turno=null}
+  if(era){quitaRonda();if(era==='todo'&&G.todo&&G.ronda)Todo.salda();G.hechos.pop();['trr','rt','rr','prt','vez','todo','ros','let','enc','turno'].forEach(c=>delete G[c]);G.turno=null}
   G.juego='';G.ronda=0;G.final=false;G.nota='';
   if(!id){md().ex={id:era,n:G.hechos.length};fase('ruleta');girar();return}
   G.juego=id;G.hechos.push(id);G.cambios=0;G.d={};G.resp={};G.it=null;G.k=azar(4);fanfare();fase('cartel')}
@@ -134,27 +145,30 @@ const Mando=(()=>{
  /* ================= RESPUESTAS Y TURRONES ================= */
  const contesta=()=>{const x=decl().contestan;return x?x().map(i=>G.j[i]).filter(Boolean):juegan()};
  const enPlazo=()=>['jugar','votar'].includes(G.fase),anulada=i=>{const a=md().anu;return enPlazo()?!!a&&a.c===G.k+G.fase&&a.q.includes(i):!!rev()&&rev().q.includes(i)};
- const rev=()=>md().rev&&md().rev.k===G.k?md().rev:null;
+ let captura=null;const rev=()=>md().rev&&md().rev.k===G.k?md().rev:null;
  /* mientras se contesta solo se apunta, y se quita al cerrar: si se borrase ya, el móvil la volvería a mandar solo */
  function anula(i){
   const m=md();if(enPlazo()){const c=G.k+G.fase;if(!m.anu||m.anu.c!==c)m.anu={c,q:[]};m.anu.q=m.anu.q.includes(i)?m.anu.q.filter(x=>x!==i):[...m.anu.q,i];return}
   if(!corregible())return false;const r=creaRev();r.s=r.s.filter(x=>x!==i);r.q=r.q.includes(i)?r.q.filter(x=>x!==i):[...r.q,i];recalcula()}
  function valida(i){if(!corregible())return false;const r=creaRev();r.q=r.q.filter(x=>x!==i);r.s=r.s.includes(i)?r.s.filter(x=>x!==i):[...r.s,i];recalcula()}
  cerrar=(f=>()=>{
-  const a=G.md&&G.md.anu;if(a&&a.c===G.k+G.fase&&a.q.length){G.md.rev={k:G.k,R:clon(G.resp),q:a.q.slice(),s:[]};a.q.forEach(i=>{delete G.resp[i];if(G.juego==='todo'&&G.todo&&G.todo.bor)delete G.todo.bor[i]});delete G.md.anu}f()})(cerrar);
+  if(!captura&&G.md)delete G.md.rev;/* lo anulado en una fase anterior (un texto, un dibujo) ya no tiene que ver con esta */
+  const a=!captura&&G.md&&G.md.anu;if(a&&a.c===G.k+G.fase&&a.q.length){if(!decl().propia)G.md.rev={k:G.k,R:clon(G.resp),q:a.q.slice(),f:a.q.slice(),s:[],van:(G.d.van||[]).slice()};a.q.forEach(i=>{if(G.juego==='busca')G.d.van=G.d.van.filter(x=>x!==i);delete G.resp[i];if(G.juego==='todo'&&G.todo&&G.todo.bor)delete G.todo.bor[i]});delete G.md.anu}f()})(cerrar);
  const corregible=()=>G.fase==='reveal'&&!!G.d.pts&&!G.d.man&&!G.desem;
  function creaRev(){const m=md();let r=rev();if(!r)r=m.rev={k:G.k,R:clon(G.resp),q:[],s:[]};if(!r.p0){r.p0=clon((m.cob&&m.cob.k===G.k?m.cob.pts:G.d.pts)||{});r.d0=clon(G.d)}return r}
- let captura=null;repartir=(f=>pts=>{if(captura){captura(pts);return}f(pts)})(repartir);
+ repartir=(f=>pts=>{if(captura){captura(pts);return}f(pts)})(repartir);
  function recalcula(){
   const r=rev(),x=decl(),como=x.recalcula,fn=typeof como==='function',doble=G.final&&!x.sinDoble?2:1,f=G.fase,n=G.nota;let pts=null;descobra();G.d=clon(r.d0);
   if(como){
    const R=G.resp=Object.fromEntries(Object.entries(r.R).filter(([i])=>G.j[i]&&!r.q.includes(i)));
    if(como==='juicio'&&G.d.op)G.d.op=G.d.op.filter(o=>!r.q.includes(o.id)).map(o=>{if(r.s.includes(o.id)){if(o.items)o.items.forEach(z=>{z.no=false;z.rep=false});else o.si=true}return o});
-   captura=p=>pts=p;try{if(fn){const y=como(R,r.s,r.q);if(y)pts=y}else{G.fase=como==='cerrar'?'jugar':como;como==='juicio'?puntuarJuicio():cerrar()}}catch(e){console.error(e)}finally{captura=null;G.fase=f;G.nota=n;clearTimeout(cierre);cierre=0;clearTimeout(tPaso)}
+   captura=p=>pts=p;try{if(fn){const y=como(R,r.s,r.q,r);if(y)pts=y}else{G.fase=como==='cerrar'?'jugar':como;como==='juicio'?puntuarJuicio():cerrar()}}catch(e){console.error(e)}finally{captura=null;G.fase=f;G.nota=n;clearTimeout(cierre);cierre=0;clearTimeout(tPaso)}
    if(pts&&doble>1)Object.keys(pts).forEach(i=>pts[i]*=2)}
   if(!pts){pts=clon(r.p0);r.q.forEach(i=>delete pts[i])}
   if(!x.valida&&!(como==='juicio'&&G.d.op)){const mx=Math.max(3*doble,...Object.values(pts));r.s.forEach(i=>{pts[i]=mx;(G.d.por=G.d.por||{})[i]='Dada por válida'})}
   G.d.val=r.s.slice();G.d.pts=pts;anotar(pts);G.hasta=0;pintar()}
+ /* si anular quita además lo que esa persona había hecho antes (su dibujo, su texto), se rehace la cuenta entera antes de enseñarla */
+ revelar=(f=>()=>{const r=G.fase==='suspense'&&!G.desem&&rev();if(r&&r.q.length&&!r.p0&&decl().rehace){const a=actua;actua=1;try{creaRev();recalcula();descobra()/* se cobra al revelar */}finally{actua=a}}f()})(revelar);
  function turron(i,n){const p=G.j[i],c=md().cob;if(!p)return;n=Math.max(-p.s,n);p.s+=n;if(G.fase==='reveal'&&c&&c.k===G.k&&c.j[i])c.j[i].s+=n;
   if(G.fase==='podio')pintar();else fichas()}
 
@@ -180,7 +194,7 @@ const Mando=(()=>{
    if(!(enPlazo()||corregible()))return nada('Aquí sale quién ha contestado, y al ver el resultado se puede corregir.');
    const f=G.fase==='reveal',l=f?lista():contesta(),r=rev(),calla=!f&&Crono.callada();if(!l.length)return nada('En este juego no se contesta desde el móvil.');
    return `<ul class="mdl ${l.length>6?'dos':''}">${l.map(p=>{const a=anulada(p.id),si=G.resp[p.id]!==undefined||!!(r&&r.R[p.id]!==undefined),v=!!r&&r.s.includes(p.id);
-     return `<li style="--c:${p.c}">${caraDe(p)}<b>${esc(p.n)}</b><span class="${a?'mal':si?'bien':''}">${a?'Anulada':v?'Dada por válida':f?(G.d.pts[p.id]?'+'+G.d.pts[p.id]:decl().dice&&decl().dice(p.id)||'Sin turrones'):calla?'Jugando':si?'Ha contestado':vivo(p)?'Pensando…':'Sin conexión'}</span>${B('anu:'+p.id,a?'No anular':'Anular',{no:!a&&!si&&!f})}${f?B('val:'+p.id,v?'Quitar':'Dar por válida',{on:v}):''}</li>`}).join('')}</ul>${f?'':'<p class="note">Lo que anules se quita al cerrar. No se ve qué ha puesto nadie.</p>'}`},
+     return `<li style="--c:${p.c}">${caraDe(p)}<b>${esc(p.n)}</b><span class="${a?'mal':si?'bien':''}">${a?'Anulada':v?'Dada por válida':f?(G.d.pts[p.id]?'+'+G.d.pts[p.id]:decl().dice&&decl().dice(p.id)||'Sin turrones'):calla?'Jugando':si?'Ha contestado':vivo(p)?'Pensando…':'Sin conexión'}</span>${B('anu:'+p.id,a?'No anular':'Anular',{no:!a&&!si&&!f||f&&a&&!decl().recalcula&&(r.f||[]).includes(p.id)})}${f?B('val:'+p.id,v?'Quitar':'Dar por válida',{on:v}):''}</li>`}).join('')}</ul>${f?'':'<p class="note">Lo que anules se quita al cerrar. No se ve qué ha puesto nadie.</p>'}`},
   fin(){
    const l=decidible()?candidatos():[],o=oculto(),t=!Isla.va()&&!G.prueba&&!G.desem&&G.fase!=='sala';
    return `${l.length?`<div class="mdr"><h3>¿Quién ha ganado?</h3><div class="mdf">${l.map(x=>B('gana:'+x.id,x.n,{h:`<i style="background:${x.c}"></i>${esc(x.n)}`,on:!!G.d.man&&G.d.man.f.includes(x.id)})).join('')}${B('gana:','Empate',{c:'ghost'})}</div></div>`:nada('Durante una ronda, aquí se dice quién ha ganado.')}
@@ -242,7 +256,7 @@ const Mando=(()=>{
   if(e.key!=='m'&&e.key!=='M'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable)return;
   const b=$('pasar'),o=document.querySelector('dialog[open]');if(!G||!b||b.hidden||o&&o.id!=='mando')return;e.preventDefault();A();HAZ.abre()});
  latido=(f=>()=>{f();if(G){apuntaT();if(!eligiendo)apuntaPaso()}})(latido);
- emitir=(f=>()=>{f();if(G&&!eligiendo)apuntaPaso()})(emitir);
+ emitir=(f=>()=>{f();if(!G)return;miraTurno();if(!eligiendo)apuntaPaso()})(emitir);
  limpiar=(f=>()=>{olvida();pasos.length=0;ultimo='';delete G.md;f()})(limpiar);
  quitar=(f=>id=>{const n=lista().length;f(id);if(lista().length!==n){olvida();pasos.length=0}})(quitar);
  cambiarId=(f=>(v,n)=>{f(v,n);if(!/^[0-9a-f]{12,}$/.test(v))return;const c=t=>t.split(v).join(n);if(lee().length){pila=JSON.parse(c(JSON.stringify(pila)));guardaPila()}pasos.forEach(x=>{x.s=c(x.s);x.f=c(x.f)});ultimo=c(ultimo)})(cambiarId);

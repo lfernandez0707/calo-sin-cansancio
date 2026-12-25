@@ -594,7 +594,7 @@ Y n Ejercicio de posturas y calma que nació en la India=yoga`.trim().split('\n'
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={contestan:()=>mia()&&G.fase==='jugar'?lista().filter(p=>neutral(p.id)&&p.id!==G.d.juez).map(p=>p.id):[],bandos:()=>mia()&&G.d.b.map(b=>({n:(b.ids.length>1&&!porEquipos()?'los ':'')+b.n,c:b.c,ids:b.ids})),valida:1,
   /* se corrigen las apuestas; las letras, mientras se juega */
-  recalcula:(R,s,q)=>{const d=G.d;if(d.nula)return{};q.forEach(i=>delete d.res[i]);s.forEach(i=>{if(d.gana>=0&&neutral(i))d.res[i]=String(d.gana)});paga();return null},
+  recalcula:(R,s,q)=>{const d=G.d;if(d.nula)return{};d.res=Object.fromEntries(Object.entries(R).filter(([,v])=>v==='0'||v==='1'));s.forEach(i=>{if(d.gana>=0&&neutral(i))d.res[i]=String(d.gana)});paga();return null},
   turno:()=>{const d=G.d;if(!mia()||G.fase!=='juicio'||d.est==='fin')return[];return[{k:'b',t:'Contesta',va:''+d.tu,l:d.b.map((b,i)=>[''+i,b.n]).filter(([i])=>!acabado(d.b[+i])||+i===d.tu)},{k:'voz',t:'Pone la voz',va:(d.voz||{}).i||'',l:voces(d.b[d.tu]).map(v=>[v.i,v.n])},{k:'jz',t:'Hace de juez',va:d.juez,l:jueces().map(p=>[p.id,p.n])}]},
   pon:(k,i)=>{const d=G.d,b=d.b[d.tu];if(k==='jz'){d.juez=i;G.ros.jz[neutral(i)?0:d.tu]=i;ve();return}if(['va','ver'].includes(d.est)&&d.est==='va')b.t=queda();
    if(k==='b'){d.era='';turno(+i);return}b.v=voces(b).findIndex(v=>v.i===i);turno(d.tu,0,true)},
