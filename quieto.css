@@ -12,7 +12,7 @@
 .qtn{position:absolute;inset:30% 0 auto;text-align:center;font:400 calc(var(--l)*.46)/1 var(--tit);color:#fff6dc;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
 /* tele */
 .card.qtk{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;text-align:center}.qtk .qte{--l:calc(var(--z)*42vh);margin:calc(var(--z)*9vh) 0 0}.qtx{flex:0 1 44vw}.qtx p{margin:.4em 0 0}
-.entele .qtx .ans{font-size:calc(var(--z)*min(11vh,6.4vw));line-height:1.1;white-space:nowrap}body:has(.qth) #actor{display:none}.qtk:has([data-s=cunado]){background:var(--yel)}
+.entele .qtx .ans{font-size:calc(var(--z)*min(10vh,5.7vw));line-height:1.1;white-space:nowrap}body:has(.qth) #actor{display:none}.qtk:has([data-s=cunado]){background:var(--yel)}
 /* móvil: todo el botón es la caja */
 .qtb{display:grid;align-content:center;justify-items:center;gap:6px;width:100%;min-height:min(62vh,560px);padding:54px 8px 14px;border:6px solid var(--ink);border-radius:26px;background:#1f6f78;color:#fff6dc;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .qtb .qte{--l:min(70vw,40vh,360px);pointer-events:none}.qtb strong{font:400 min(11.5vw,9vh,60px)/1.1 var(--tit);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
