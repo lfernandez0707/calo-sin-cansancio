@@ -44,6 +44,10 @@ class Robot{
   if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
+  if(E.fase==='jugar'&&E.juego==='pulsador'){/* pulsa cuando suena; quien administra dice si vale, casi siempre que sí */
+   if(this.q('[data-m=pusi]')){if(E.cap===M.id)this.toca(Math.random()<.7?'[data-m=pusi]':'[data-m=puno]');return otra(900)}
+   const b=E.d.paso==='suena'&&this.q('[data-pul].on');if(!b||(E.d.no||[]).includes(M.id))return otra(200);
+   b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));this.respuestas++;return otra(1500+Math.random()*1500)}
   if(E.fase==='jugar'&&E.juego==='bomba'){/* solo el móvil que hace de bomba: enciende y, al explotar, toca una cara */
    if(E.d.lleva!==M.id)return;lee(this.marco,'Mecha.dura=()=>2500+Math.random()*2500;0');
    if(this.q('[data-m=bbarde]')){this.toca('[data-m=bbarde]');this.respuestas++;return otra(1200)}

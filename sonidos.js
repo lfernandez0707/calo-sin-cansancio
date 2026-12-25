@@ -29,7 +29,7 @@ window.Sonidos=(()=>{
  const CARACTER={time:'tranquilo',cerca:'tranquilo',linea:'tranquilo',porc:'tranquilo',precio:'tranquilo',todo:'tranquilo',pesa:'rapido',reto:'rapido',quien:'risa',dibujo:'dibujar',trola:'engano',cuela:'engano',bicho:'engano',maletin:'intriga',bomba:'intriga',
   busca:'mover',encuesta:'concurso',letras:'concurso',subasta:'concurso',rosco:'concurso',c_mentiroso:'engano',c_robar:'engano',c_maletines:'intriga',c_telepatia:'intriga',c_torre:'mover',c_espejo:'mover',c_cinco:'rapido',c_quiensoy:'tranquilo'};
  /* donde hay que hablar o hacer algo en voz alta, más baja; donde hay que cantar o escuchar, callada */
- const HABLA=/^(rosco|reto|trola|bicho|subasta|c_)/,ESCUCHA=/^c_(cancion|suena)$/;
+ const HABLA=/^(rosco|reto|trola|bicho|subasta|c_)/,ESCUCHA=/^(pulsador|c_(cancion|suena))$/;
  /* segundos exactos del bucle */
  const LARGO={sala:52.3637,navidad:42.6664,isla:56.6362,turno:26.6666,tranquilo:44.8598,tranquilo2:58.7754,rapido:38.4,rapido2:46.5455,ultimos:28.5717,duelo:33.5057,cueva:22.663,cima:41.9199,resultados:26.6666,victoria:36.3633,risa:31.4761,risa2:26.022,engano:44.1468,dibujar:40,mover:45.4053,montana:42.6666,feria:60.3289,intriga:40.421,tabla:41.3795,reto:61.7143,regalos:25.2,espias:56.7283,mision:36.3632,concurso:32.8203},REDOBLE=2.08;
  const K=.45;/* las grabaciones de efectos van directas al tope, sin el filtro que suaviza los generados. El tope dobla lo que entra: .5 es dejarlas igual */
