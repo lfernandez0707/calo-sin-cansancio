@@ -62,7 +62,7 @@ const Varios=(()=>{
  cerrar=(f=>()=>act()?mundo(f):f())(cerrar);
  Pesa.cierra=(f=>()=>act()?mundo(f):f())(Pesa.cierra);
  Pesa.vence=(f=>()=>{if(!act())return f();if(!Pesa.espera())return false;Pesa.cierra();return true})(Pesa.vence);
- {const m=juego('pesa').mando,f=m.recalcula;m.recalcula=(R,s,q,r)=>{if(!act())return f(R,s,q,r);const de=l=>G.va.q.filter(x=>l.includes((deEq(x)||{}).id)).map(x=>x.id);return mundo(()=>f(R,de(s),de(q),r))}}
+ {const m=juego('pesa').mando,f=m.recalcula;m.recalcula=(R,s,q,r)=>{if(!act())return f(R,s,q,r);const de=l=>G.va.q.filter(x=>l.includes((deEq(x)||{}).id)).map(x=>x.id);const a=de(s),c=de(q);return mundo(()=>f(R,a,c,r))}}
  pintar=(f=>()=>{
   if(!act()||G.d.man||dentroM)return f();const J=G.j,p=G.d.pts,x=G.final?2:1;G.j={...J,...gente()};
   if(p&&G.fase==='reveal')G.d.pts={...p,...Object.fromEntries(Object.entries(G.va.p||{}).map(([i,n])=>[i,n*x]))};
