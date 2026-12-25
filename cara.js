@@ -196,7 +196,7 @@ function pMarca(){
  pon('mas',nueva);pon('desh',()=>{const p=est.hist.pop();if(!est.ronda||est.ronda.j!==p.j)est.ronda={j:p.j,f:p.f,eq:p.eq,resto:p.resto,mezcla:true,turno:0,ti:0,resta:0,tarj:[]};est.ronda.fase='gana';marcados=[];est.pant='ronda';apunta();pinta()})}
 function pPodio(){
  const l=clasifica(),hay=l.some(o=>o.s),g=n=>hay?l.filter(o=>o.n===n&&o.s):[],resto=l.filter(o=>!(o.s&&o.n<4)),
- col=n=>{const c=g(n);return `<div class="col p${n}${c.length>1?' varios':''}${c.length>4?' muchos':''}"><div class="cs">${c.map(o=>`<figure>${busto(o.p)}<figcaption>${esc(nombre(o.p))}</figcaption></figure>`).join('')}</div><div class="blk"><b>${n}</b>${c.length?puntos(c[0].s):''}</div></div>`};
+ col=n=>{const c=g(n);return `<div class="col p${n}${c.length>1?' varios':''}${c.length>4?' muchos':''}${c.length>9?' turba':''}"><div class="cs">${c.map(o=>`<figure>${busto(o.p)}<figcaption>${esc(nombre(o.p))}</figcaption></figure>`).join('')}</div><div class="blk"><b>${n}</b>${c.length?puntos(c[0].s):''}</div></div>`};
  $('app').innerHTML=`<section class="podioc"><div class="podioa">${col(2)}${col(1)}${col(3)}</div><div class="hoja lado"><h1>${hay?'El podio':'Aún no hay puntos'}</h1><p>${varios(est.hist.length,'juego jugado','juegos jugados')}</p>${tabla(resto)}<div class="row pie">${prin('vuelve','Seguir jugando')}${boton('gente','Quién juega')}<a class="btn sm ghost" href="index.html">Al juego</a></div></div></section>`;
  pon('vuelve',()=>{if(est.ronda&&est.ronda.fase!=='hecha'){est.pant='ronda';encajaGente();if(est.ronda){apunta();return pinta()}}nueva()});
  if(hay){fanfare();if(!quieto())confetti(260)}}

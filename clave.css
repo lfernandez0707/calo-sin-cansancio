@@ -66,7 +66,7 @@ input::placeholder{font:600 .85em var(--txt);color:#7a6c54;text-transform:none}
 .carta.abierta b{opacity:.88}.carta.cX b{opacity:1}.carta.velo{box-shadow:inset 0 0 0 6px var(--papel)}
 .carta.prop{background:var(--oro);outline:6px solid var(--oro);z-index:1}.carta u{position:absolute;bottom:.1em;left:0;right:0;text-align:center;text-decoration:none;font-size:.85em;line-height:1.2;font-weight:800;white-space:nowrap}.carta.prop b{font-size:min(6.4vh,calc(27.5vw / var(--l)));transform:translateY(-.1em)}
 .carta.nueva{animation:vuelta .7s steps(9) backwards}@keyframes vuelta{0%{transform:rotateY(180deg) scale(1.15);background:var(--papel)}60%{transform:rotateY(0) scale(1.18)}100%{transform:none}}
-.mesa footer{display:flex;gap:1vw;align-items:center;min-height:7.4vh;padding:.3vh 1vw .3vh max(1vw,var(--menu,0px) - 1vw);border:4px solid var(--ink);border-radius:16px;background:var(--papel2)}.hueco{flex:1}
+body:has(#sonidoya) .mesa footer{padding-right:138px}.mesa footer{display:flex;gap:1vw;align-items:center;min-height:7.4vh;padding:.3vh 1vw .3vh max(1vw,var(--menu,0px) - 1vw);border:4px solid var(--ink);border-radius:16px;background:var(--papel2)}.hueco{flex:1}
 .hist{display:flex;flex-flow:row-reverse wrap;justify-content:flex-end;gap:.5vw;overflow:hidden;height:1.5em}/* lo último, primero; lo que no cabe entero, no sale a medias */.hist span{padding:0 .6em;border-radius:999px;color:#fff;background:var(--rojo);white-space:nowrap}.hist .e1{background:var(--azul)}
 
 /* ================= móvil ================= */
