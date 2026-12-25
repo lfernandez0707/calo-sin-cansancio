@@ -2,7 +2,7 @@
    Lo lanza  node pruebas/ejecutar.mjs juntos-estado . Se evalúa en la página de la tele y devuelve [bien, texto]. */
 (()=>{
  const o=[],ok=(c,t)=>o.push([!!c,t]);S.muted=true;red.fin();let ult=null;red={vivo:()=>true,decir(m){if(m.t==='e')ult=m}};
- const N=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pepa','Quim','Rosa','Saúl','Tere','Uxía','Vera'];
+ const N=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pepa','Quim','Rosa','Saúl','Tere','Uxía','Vera','Wanda','Xavi'];
  const hola=(i,x={})=>oir({t:'hola',id:'b'+i,n:N[i],f:'@'+(i+1),ses:'s'+i,...x});
  const nueva=(n,eq=0,f='ruleta')=>{G=nuevaPartida();FAM={};G.cfg.eq=eq;for(let i=0;i<n;i++)hola(i);G.fase=f;emitir()};
  const J=i=>G.j['b'+i],caras=()=>lista().flatMap(p=>[p.f].flat()),sano=()=>{const c=caras().filter(f=>typeof f==='string'),n=lista().flatMap(p=>p.g?p.g.map(m=>m.n):[p.n]);
@@ -34,7 +34,7 @@
  nueva(5);junta([0,1,2,3,4]);ok(lista().length===5,'a media partida no se pueden juntar todos');junta([3,0,1,2]);ok(lista().length===2&&J(3).g.length===4&&G.orden[0]==='b3'&&sano(),'cuatro en uno, y conserva el primer puesto de la fila');
  junta([4,3]);ok(lista().length===2,'dos últimos jugadores no se juntan');
  nueva(5,0,'sala');junta([0,1,2,3,4]);ok(lista().length===1&&J(0).g.length===5&&dentro().length===1,'en la sala sí caben todos, y hace falta alguien más para empezar');
- nueva(22);junta([0,1]);oir({t:'hola',id:'nuevo',n:'Zoe',ses:'z'});ok(lista().length===22,'al juntarse queda un sitio');oir({t:'separa',id:'b0'});ok(lista().length===22&&J(0).g,'sin sitio para separarse, siguen juntos');
+ nueva(AFORO);junta([0,1]);oir({t:'hola',id:'nuevo',n:'Zoe',ses:'z'});ok(lista().length===AFORO,'al juntarse queda un sitio');oir({t:'separa',id:'b0'});ok(lista().length===AFORO&&J(0).g,'sin sitio para separarse, siguen juntos');
  nueva(6);junta([0,1]);junta([2,3]);junta([0,2]);ok(lista().length===3&&J(0).g.length===4&&G.con.b3.a==='b0'&&sano(),'dos grupos se unen en uno');
  /* entrar, irse, quitar */
  nueva(4);junta([0,1]);oir({t:'hola',id:'otro',n:'Berto',f:'@2',ses:'k'});ok(lista().length===4&&G.j.otro&&G.j.otro.n!=='Berto'&&G.j.otro.f!=='@2'&&sano(),'nadie coge el personaje ni el nombre de alguien del grupo');
