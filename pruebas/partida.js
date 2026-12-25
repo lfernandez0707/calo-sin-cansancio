@@ -48,7 +48,7 @@ class Sala{
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
   if(u.fase==='isla'&&u.num!==G.isla.num){u.num=G.isla.num;u.t=ahora}/* cada turno cuenta aparte */
-  const lim=u.juego==='rosco'?300000:u.fase==='jugar'||u.juego==='subasta'||u.juego==='encuesta'?u.juego==='letras'?240000:130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`)}}
+  const lim=u.juego==='rosco'?300000:u.fase==='jugar'||u.juego==='subasta'||u.juego==='encuesta'?u.juego==='letras'?240000:130000:35000;if(ahora-u.t>lim&&!u.mal){u.mal=1;comprueba(false,`${this.id}: atascada en ${u.fase} (${u.juego})`);const r=this.robots.find(r=>r.M&&r.M.id===(lee(this.tele,'capitan()')));if(r)apunta('  quien lleva el mando ve: '+(r.q('#mvcuerpo')||{textContent:'?'}).textContent.slice(0,200)+' · '+JSON.stringify(G.d).slice(0,400))}}
  fin(){return hasta(()=>this.G.fase==='podio'||this.fases.at(-1).mal,540000,this.id+' llega al podio')}
  async cambia(r,fuera){ /* un móvil se va (página cerrada) o vuelve (misma memoria, página nueva) */
   if(fuera){r.quieto=true;this.ausentes.add(r);r.src=r.marco.src;r.marco.src='about:blank';apunta(`${this.id}: se va ${r.nombre}`)}

@@ -167,17 +167,18 @@ const Equipos=(()=>{
   if(q==='fin'){$('equip').close();return}
   pinta()}
  /* arrastrar: con el ratón o con el dedo. Mientras dura no se repinta; al soltar fuera de un equipo no pasa nada */
+ let falta='',hecho='';
  function coge(e){
   const b=e.target.closest('[data-q=p]');if(!b||e.button||arr)return;const i=b.dataset.i;arr={i,x:e.clientX,y:e.clientY,va:false,p:e.pointerId};
   const quita=()=>{removeEventListener('pointermove',mueve);removeEventListener('pointerup',suelta1);removeEventListener('pointercancel',deja);document.querySelectorAll('.qe.sobre,.qs.sobre').forEach(x=>x.classList.remove('sobre'));if(arr&&arr.f)arr.f.remove()};
   const sitio=ev=>{const x=document.elementFromPoint(ev.clientX,ev.clientY);return x&&x.closest('[data-eq]')};
   const mueve=ev=>{if(!arr||ev.pointerId!==arr.p)return;if(!arr.va){if(Math.hypot(ev.clientX-arr.x,ev.clientY-arr.y)<9)return;arr.va=true;const r=b.getBoundingClientRect(),f=b.cloneNode(true);f.removeAttribute('data-q');f.className='qp qvuela';f.style.cssText=`width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(b).fontSize}`;f.style.setProperty('--z',getComputedStyle(b).getPropertyValue('--z'));$('equip').append(f);arr.f=f;arr.d=[arr.x-r.left,arr.y-r.top];arr.l=sel.includes(i)?sel.slice():[i];if(arr.l.length>1)f.insertAdjacentHTML('beforeend',`<i>+${arr.l.length-1}</i>`)}
    ev.preventDefault();arr.f.style.transform=`translate(${ev.clientX-arr.d[0]}px,${ev.clientY-arr.d[1]}px)`;const s=sitio(ev);document.querySelectorAll('.qe,.qs').forEach(x=>x.classList.toggle('sobre',x===s))};
-  const suelta1=ev=>{if(!arr||ev.pointerId!==arr.p)return;const va=arr.va,l=arr.l,s=va&&sitio(ev);quita();arr=null;if(!va)return;const no=x=>{x.stopPropagation();x.preventDefault()};addEventListener('click',no,true);setTimeout(()=>removeEventListener('click',no,true),60);/* soltar no es tocar */if(s)pon(l,s.dataset.eq);else pinta(1)};
+  const suelta1=ev=>{if(!arr||ev.pointerId!==arr.p)return;const va=arr.va,l=arr.l,s=va&&sitio(ev);quita();arr=null;if(!va){/* tras arrastrar con el dedo, el navegador a veces se come el clic del toque siguiente */if(ev.pointerType==='touch'){falta=i;setTimeout(()=>{if(falta===i&&b.isConnected){falta='';hecho=i;setTimeout(()=>hecho='',500);toca(b)}},120)}return}const no=x=>{x.stopPropagation();x.preventDefault()};addEventListener('click',no,true);setTimeout(()=>removeEventListener('click',no,true),60);/* soltar no es tocar */if(s)pon(l,s.dataset.eq);else pinta(1)};
   const deja=()=>{quita();arr=null;pinta(1)};
   addEventListener('pointermove',mueve,{passive:false});addEventListener('pointerup',suelta1);addEventListener('pointercancel',deja)}
  document.addEventListener('click',e=>{
-  if(!G||eligiendo)return;const b=e.target.closest('[data-q]');if(b){A();toca(b);return}
+  if(!G||eligiendo)return;const b=e.target.closest('[data-q]');if(b){A();if(b.dataset.q==='p'){falta='';if(hecho===b.dataset.i){hecho='';return}}toca(b);return}
   if(e.target.closest('[data-t=equipos]')){A();abrirla();return}
   /* con alguien elegido, vale tocar en cualquier parte de la tarjeta */
   const c=sel.length&&e.target.closest('#equip [data-eq]');if(c){A();pon(sel.slice(),c.dataset.eq)}});
