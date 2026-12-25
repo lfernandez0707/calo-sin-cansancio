@@ -10,12 +10,15 @@
      turno:()=>[{k,t,va,l:[[id,nombre]]}]   a quién se le puede dar el turno o un papel ahora: k, cuál; t, cómo se llama; va, quién lo tiene
      pon:(k,id)=>{…}          se lo da a esa persona o bando
      mas:()=>[{t,f}]          acciones propias de este momento
-     recalcula:'cerrar' o 'juicio'   los puntos salen enteros de volver a llamar a cerrar() o a puntuarJuicio()
+     recalcula:'cerrar', 'votar' o 'juicio'   al anular o dar por válida una respuesta ya cobrada, los puntos salen enteros de volver a llamar a
+       cerrar() (en esa fase) o a puntuarJuicio(). O una función (R,validas,anuladas) que devuelve los puntos sin doblar, o null si ha llamado a repartir()
+     valida:1                 esa función ya sabe qué hacer con las que se dan por válidas; si no, cobran como la mejor
+     dice:id=>texto           lo que se enseña de cada uno al corregir, si no son turrones
      contestan:()=>[ids]      quién tiene que contestar, si no es todo el mundo; [] si en este juego no se contesta */
 const Mando=(()=>{
  const md=()=>G.md||(G.md={}),decl=()=>({...DE[G.juego],...((G.juego&&juego(G.juego)||{}).mando||{})});
  /* los que están escritos en tele.js y los que se recalculan solos */
- const DE={time:{recalcula:'cerrar'},cerca:{recalcula:'cerrar'},quien:{recalcula:'cerrar'},reto:{recalcula:'juicio'}};
+ const DE={time:{recalcula:'cerrar'},cerca:{recalcula:'cerrar'},quien:{recalcula:'cerrar'},reto:{recalcula:'juicio',turno:()=>G.fase==='juicio'?[{k:'jz',t:'Hace de jurado',va:G.d.juez,l:lista().map(p=>[p.id,p.n])}]:[],pon:(k,i)=>{G.d.juez=i;pintar();emitir()}},bicho:Impostor.mando};
  const RONDA=[...EN_RONDA,'reveal'],enRonda=()=>RONDA.includes(G.fase),gira=()=>G.fase==='gira',aqui=()=>Isla.va()&&G.fase==='isla';
  const oculto=()=>!!(G.final||G.desem||G.fase==='podio'&&G.paso<3);
  const abierto=()=>!!($('mando')&&$('mando').open);
@@ -119,7 +122,7 @@ const Mando=(()=>{
   if(!decidible())return false;const l=candidatos(),w=l.find(x=>x.id===id);if(id&&!w)return false;
   if(aqui())return Isla.mando.ganaDuelo(id);
   if(G.fase==='reveal')descobra();clearTimeout(cierre);cierre=0;clearTimeout(tPaso);G.hasta=0;music('ambiente');
-  const d=G.d,man={f:w?[w.id]:[],n:w?w.n:'',c:w?w.c:'',v:w&&w.js.length>1?1:0};let pts={};
+  const d=G.d,man={f:w?[w.id]:[],n:w?w.n:'',c:w?w.c:'',v:w&&(w.js.length===1&&w.js[0].g||/^los /i.test(w.n))?1:0};let pts={};
   G.d={q:d.q||'',man,por:{}};if(d.rep)G.d.rep=d.rep;if(d.prota)G.d.prota=d.prota;
   if(G.desem)pts=desempatar(w?[{id:w.js[0].id,x:1}]:[]);else (w?[w]:l).forEach(x=>x.js.forEach(p=>pts[p.id]=(w?5:3)*(G.final?2:1)));
   if(G.juego==='todo')G.d.fin=1;G.d.pts=pts;G.fase='suspense';revelar()}
@@ -139,19 +142,19 @@ const Mando=(()=>{
  function valida(i){if(!corregible())return false;const r=creaRev();r.q=r.q.filter(x=>x!==i);r.s=r.s.includes(i)?r.s.filter(x=>x!==i):[...r.s,i];recalcula()}
  cerrar=(f=>()=>{
   const a=G.md&&G.md.anu;if(a&&a.c===G.k+G.fase&&a.q.length){G.md.rev={k:G.k,R:clon(G.resp),q:a.q.slice(),s:[]};a.q.forEach(i=>{delete G.resp[i];if(G.juego==='todo'&&G.todo&&G.todo.bor)delete G.todo.bor[i]});delete G.md.anu}f()})(cerrar);
- const corregible=()=>G.fase==='reveal'&&!!G.d.pts&&!G.d.man&&!G.desem&&G.juego!=='todo';
- function creaRev(){const m=md();let r=rev();if(!r)r=m.rev={k:G.k,R:clon(G.resp),q:[],s:[]};if(!r.p0){r.p0=clon((m.cob&&m.cob.k===G.k?m.cob.pts:G.d.pts)||{});r.por=clon(G.d.por||{});if(G.d.op)r.op=clon(G.d.op)}return r}
+ const corregible=()=>G.fase==='reveal'&&!!G.d.pts&&!G.d.man&&!G.desem;
+ function creaRev(){const m=md();let r=rev();if(!r)r=m.rev={k:G.k,R:clon(G.resp),q:[],s:[]};if(!r.p0){r.p0=clon((m.cob&&m.cob.k===G.k?m.cob.pts:G.d.pts)||{});r.d0=clon(G.d)}return r}
  let captura=null;repartir=(f=>pts=>{if(captura){captura(pts);return}f(pts)})(repartir);
  function recalcula(){
-  const r=rev(),como=decl().recalcula,x=G.final?2:1;let pts=null;descobra();
+  const r=rev(),x=decl(),como=x.recalcula,fn=typeof como==='function',doble=G.final&&!x.sinDoble?2:1,f=G.fase,n=G.nota;let pts=null;descobra();G.d=clon(r.d0);
   if(como){
-   G.resp=Object.fromEntries(Object.entries(r.R).filter(([i])=>!r.q.includes(i)));
-   if(como==='juicio'&&r.op)G.d.op=clon(r.op).filter(o=>!r.q.includes(o.id)).map(o=>{if(r.s.includes(o.id)){if(o.items)o.items.forEach(z=>{z.no=false;z.rep=false});else o.si=true}return o});
-   const f=G.fase,n=G.nota;captura=p=>pts=p;G.fase=como==='juicio'?'juicio':'jugar';try{como==='juicio'?puntuarJuicio():cerrar()}catch(e){console.error(e)}finally{captura=null;G.fase=f;G.nota=n}
-   if(pts&&x>1)Object.keys(pts).forEach(i=>pts[i]*=2)}
-  if(!pts){pts=clon(r.p0);r.q.forEach(i=>delete pts[i]);G.d.por=clon(r.por)}
-  if(!(como==='juicio'&&r.op)){const mx=Math.max(3*x,...Object.values(pts));r.s.forEach(i=>{pts[i]=mx;(G.d.por=G.d.por||{})[i]='Dada por válida'});G.d.val=r.s.slice()}
-  G.d.pts=pts;anotar(pts);G.hasta=0;pintar()}
+   const R=G.resp=Object.fromEntries(Object.entries(r.R).filter(([i])=>G.j[i]&&!r.q.includes(i)));
+   if(como==='juicio'&&G.d.op)G.d.op=G.d.op.filter(o=>!r.q.includes(o.id)).map(o=>{if(r.s.includes(o.id)){if(o.items)o.items.forEach(z=>{z.no=false;z.rep=false});else o.si=true}return o});
+   captura=p=>pts=p;try{if(fn){const y=como(R,r.s,r.q);if(y)pts=y}else{G.fase=como==='cerrar'?'jugar':como;como==='juicio'?puntuarJuicio():cerrar()}}catch(e){console.error(e)}finally{captura=null;G.fase=f;G.nota=n;clearTimeout(cierre);cierre=0;clearTimeout(tPaso)}
+   if(pts&&doble>1)Object.keys(pts).forEach(i=>pts[i]*=2)}
+  if(!pts){pts=clon(r.p0);r.q.forEach(i=>delete pts[i])}
+  if(!x.valida&&!(como==='juicio'&&G.d.op)){const mx=Math.max(3*doble,...Object.values(pts));r.s.forEach(i=>{pts[i]=mx;(G.d.por=G.d.por||{})[i]='Dada por válida'})}
+  G.d.val=r.s.slice();G.d.pts=pts;anotar(pts);G.hasta=0;pintar()}
  function turron(i,n){const p=G.j[i],c=md().cob;if(!p)return;n=Math.max(-p.s,n);p.s+=n;if(G.fase==='reveal'&&c&&c.k===G.k&&c.j[i])c.j[i].s+=n;
   if(G.fase==='podio')pintar();else fichas()}
 
@@ -175,9 +178,9 @@ const Mando=(()=>{
    return `${h}${e.length||a?`<div class="mdg">${a?B('atras','Volver al turno anterior',{c:'teal'}):''}${e.map((x,i)=>B('mas:'+i,x.t)).join('')}</div>`:''}${h||e.length||a?'':aqui()?nada('Los turnos de la isla están en «La isla».'):nada('En este momento juegan todos a la vez: no hay turnos.')}`},
   resp(){
    if(!(enPlazo()||corregible()))return nada('Aquí sale quién ha contestado, y al ver el resultado se puede corregir.');
-   const f=G.fase==='reveal',l=f?lista():contesta(),r=rev();if(!l.length)return nada('En este juego no se contesta desde el móvil.');
-   return `<ul class="mdl ${l.length>8?'dos':''}">${l.map(p=>{const a=anulada(p.id),si=G.resp[p.id]!==undefined||!!(r&&r.R[p.id]!==undefined),v=!!r&&r.s.includes(p.id);
-     return `<li style="--c:${p.c}">${caraDe(p)}<b>${esc(p.n)}</b><span class="${a?'mal':si?'bien':''}">${a?'Anulada':v?'Dada por válida':f?(G.d.pts[p.id]?'+'+G.d.pts[p.id]:'Sin turrones'):si?'Ha contestado':vivo(p)?'Pensando…':'Sin conexión'}</span>${B('anu:'+p.id,a?'No anular':'Anular',{no:!a&&!si&&!f})}${f?B('val:'+p.id,v?'Quitar':'Dar por válida',{on:v}):''}</li>`}).join('')}</ul>${f?'':'<p class="note">Lo que anules se quita al cerrar. No se ve qué ha puesto nadie.</p>'}`},
+   const f=G.fase==='reveal',l=f?lista():contesta(),r=rev(),calla=!f&&Crono.callada();if(!l.length)return nada('En este juego no se contesta desde el móvil.');
+   return `<ul class="mdl ${l.length>6?'dos':''}">${l.map(p=>{const a=anulada(p.id),si=G.resp[p.id]!==undefined||!!(r&&r.R[p.id]!==undefined),v=!!r&&r.s.includes(p.id);
+     return `<li style="--c:${p.c}">${caraDe(p)}<b>${esc(p.n)}</b><span class="${a?'mal':si?'bien':''}">${a?'Anulada':v?'Dada por válida':f?(G.d.pts[p.id]?'+'+G.d.pts[p.id]:decl().dice&&decl().dice(p.id)||'Sin turrones'):calla?'Jugando':si?'Ha contestado':vivo(p)?'Pensando…':'Sin conexión'}</span>${B('anu:'+p.id,a?'No anular':'Anular',{no:!a&&!si&&!f})}${f?B('val:'+p.id,v?'Quitar':'Dar por válida',{on:v}):''}</li>`}).join('')}</ul>${f?'':'<p class="note">Lo que anules se quita al cerrar. No se ve qué ha puesto nadie.</p>'}`},
   fin(){
    const l=decidible()?candidatos():[],o=oculto(),t=!Isla.va()&&!G.prueba&&!G.desem&&G.fase!=='sala';
    return `${l.length?`<div class="mdr"><h3>¿Quién ha ganado?</h3><div class="mdf">${l.map(x=>B('gana:'+x.id,x.n,{h:`<i style="background:${x.c}"></i>${esc(x.n)}`,on:!!G.d.man&&G.d.man.f.includes(x.id)})).join('')}${B('gana:','Empate',{c:'ghost'})}</div></div>`:nada('Durante una ronda, aquí se dice quién ha ganado.')}
@@ -190,11 +193,10 @@ const Mando=(()=>{
  function panel(nuevo){
   let d=$('mando');if(!d){d=document.createElement('dialog');d.id='mando';d.setAttribute('aria-label','Mando de la partida');document.body.appendChild(d);d.addEventListener('cancel',e=>{e.preventDefault();sigue()})}
   if(!nuevo&&!d.open)return;const l=APS();let ap=md().ap;if(!l.some(x=>x[0]===ap))ap=md().ap='partida';const s=Math.ceil(resta()),u=lee().at(-1),foco=document.activeElement&&d.contains(document.activeElement)?document.activeElement.dataset.md:'',y=(d.querySelector('.mdc')||{}).scrollTop||0,era=d.dataset.ap;
-  d.dataset.ap=ap;d.innerHTML=`<header><h2>El mando</h2><p>${gira()?'La ruleta está girando…':'Partida parada'}</p>${B('para','Dejar parada',{c:'ghost'})}${B('sigue','Seguir jugando',{c:'red'})}</header>
+  d.dataset.ap=ap;d.innerHTML=`<header><h2>El mando</h2><p>${gira()?'La ruleta está girando…':''}</p>${B('deshace',u?'Deshacer: '+u.t:'Nada que deshacer',{c:'ghost',no:!u||gira()})}${B('para','Dejar parada',{c:'ghost'})}${B('sigue','Seguir jugando',{c:'red'})}</header>
    <div class="mdt"><b class="mdnum">${s>0?s+' s':'Sin reloj'}</b>${B('t:-15','−15 s',{no:s<=0})}${B('t:15','+15 s',{no:s<=0})}${B('t:30','+30 s',{no:s<=0})}${B('t0','Reloj desde el principio',{no:s<=0||!aqui()&&!md().t0})}</div>
    <nav role="tablist">${l.map(([k,t])=>`<button role="tab" data-md="ap:${k}" aria-selected="${k===ap}">${t}</button>`).join('')}</nav>
-   <div class="mdc">${PINTA[ap]()}</div>
-   <footer>${B('deshace',u?'Deshacer: '+u.t:'Nada que deshacer',{c:'ghost',no:!u||gira()})}</footer>`;
+   <div class="mdc">${PINTA[ap]()}</div>`;
   if(!d.open){d.showModal();const f=d.querySelector('[data-md=sigue]');if(f)f.focus()}else if(foco){const f=[...d.querySelectorAll('[data-md]')].find(e=>e.dataset.md===foco);if(f&&!f.disabled)f.focus()}
   if(era===ap)d.querySelector('.mdc').scrollTop=y}
 
@@ -244,5 +246,5 @@ const Mando=(()=>{
  limpiar=(f=>()=>{olvida();pasos.length=0;ultimo='';delete G.md;f()})(limpiar);
  quitar=(f=>id=>{const n=lista().length;f(id);if(lista().length!==n){olvida();pasos.length=0}})(quitar);
  cambiarId=(f=>(v,n)=>{f(v,n);if(!/^[0-9a-f]{12,}$/.test(v))return;const c=t=>t.split(v).join(n);if(lee().length){pila=JSON.parse(c(JSON.stringify(pila)));guardaPila()}pasos.forEach(x=>{x.s=c(x.s);x.f=c(x.f)});ultimo=c(ultimo)})(cambiarId);
- return{abre,sigue,para,recarga,alPintar,sinRepetir,pinta,abierto,decl,hacer,candidatos,turnos,extras,posibles,mas,resta,haz:HAZ,pila:lee}
+ return{descobra,abre,sigue,para,recarga,alPintar,sinRepetir,pinta,abierto,decl,hacer,candidatos,turnos,extras,posibles,mas,resta,haz:HAZ,pila:lee}
 })();

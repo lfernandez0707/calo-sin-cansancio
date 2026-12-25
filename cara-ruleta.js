@@ -175,5 +175,11 @@ const Cara=(()=>{
   const c=CASILLA[j.id]||[[j.nombre],COLORES[i%COLORES.length],j.pasos[0]],t=Reglamento.tramos(j,'2c2',2).reduce((a,x)=>a+x.s,0);
   JUEGOS.push({id:PRE+j.id,grupo:'persona',que:c[2],tono:['risa'],name:j.nombre,wl:c[0],color:c[1],seg:t+45,get min(){return min(j)},pasos:[...j.pasos,`${j.material?'Hace falta: '+j.material[0].toLowerCase()+j.material.slice(1)+'. ':''}Ganar da ${GANA} turrones. Quien mira cobra la media.`]});
   DIB[PRE+j.id]=()=>`<img class="cj" src="img/corto/pose${i%8+1}.webp" alt="" width="400" height="400">`});
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.filter(j=>es(j.id)).forEach(j=>j.mando={contestan:()=>[],
+  bandos:()=>{const d=G.d,u=l=>l.map(cobra).filter(Boolean);if(!d.eq)return[];return d.eq.length===2?d.eq.map((e,i)=>({n:d.nom[i].replace(/^Equipo /,'el equipo '),c:d.col[i],ids:u(e)})):d.f==='trio'?[{n:'los tres',c:d.col[0],ids:u(d.eq[0])},{n:'el público',ids:u(d.resto.map(r=>r.id))}]:[]},
+  turno:()=>{if(!va()||!['jugar','juicio'].includes(G.fase)||letra()==='s'&&G.fase==='jugar')return[];const T=tramos();return T.length>1?[{k:'t',t:'Va el turno',va:G.fase==='juicio'?'':''+tramo(),l:T.map((t,i)=>[''+i,turno(i)])}]:[]},
+  pon:(k,i)=>{if(G.fase==='juicio'){G.fase='jugar';G.k=azar(4);['ops','mar','juez'].forEach(c=>delete G.d[c])}otroTramo(+i);fase('jugar')},
+  mas:()=>!va()?[]:G.fase==='jugar'?[...(letra()==='s'?[{t:'Volver a sortear',f:otra}]:[]),{t:'Pasar a quién ha ganado',f:juzga}]:G.fase==='juicio'?salidas().filter(o=>!o.p).map(o=>({t:o.t,f:()=>acaba(o.k)})):[]});
  return{es,va,seguir,avanza,plantea,otra,cambia,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
 })();

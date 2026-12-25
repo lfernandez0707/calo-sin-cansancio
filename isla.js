@@ -68,6 +68,7 @@ const Isla=(()=>{
    /* de cada equipo sale una persona: vale lo que saque */
    if(g==='busca'){o[f.id]=Math.max(0,...js.map(p=>d.pts[p.id]||0));return}
    const l=js.filter(p=>vivo(p)||d.pts[p.id]);o[f.id]=l.reduce((a,p)=>a+(d.pts[p.id]||0),0)/Math.max(1,l.length)});
+  (d.val||[]).forEach(i=>{const f=G.j[i]&&fichaDe(G.j[i]);if(f)o[f]=Infinity});/* dada por válida desde el mando */
   return Object.keys(o).length?o:null}
 
  /* ================= DUELO Y UNO CONTRA TODOS, con los juegos de siempre ================= */
