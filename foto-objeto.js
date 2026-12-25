@@ -36,9 +36,11 @@ cafetera|Cafetera italiana
 canal-suez|El canal de Suez
 caracol|Dientes diminutos de un caracol
 carro-compra|Carro de la compra
+chupa-chups|Chupa Chups
 cocodrilo|Dientes de un cocodrilo del Nilo
 cola-cao|Cola Cao
 coliseo|El Coliseo de Roma
+cometa|Una cometa
 concorde|El Concorde, de Nueva York a Londres, en su récord|El avión Concorde
 condor|Un cóndor de los Andes
 conecta-4|Conecta 4
@@ -92,24 +94,29 @@ microondas|El horno microondas
 mikado|Mikado
 mini|El Mini original
 monopoly|Monopoly|El Monopoly
+muelle|Muelle de colores
 nancy|Muñeca Nancy
 natillas|Natillas de vainilla
 neptuno|El planeta Neptuno
 nocilla|Nocilla
+operacion|Operación
 oro|Un litro de oro
 papel-higienico|El papel higiénico en paquete
+paraguas|Paraguas plegable
 parchis|Parchís y oca
 patito|Patito de goma
 peladillas|Peladillas
 pelota-golf|Una pelota de golf
 pelota-tenis|El saque de tenis más rápido|Una pelota de tenis
 pinguino|Un pingüino emperador
+pinzas|Pinzas de la ropa
 pipas|Pipas aguasal
 pizarra|Pizarra mágica
 play-doh|Play-Doh
 pluton|Toda la superficie de Plutón
 radio|Radio portátil
 rinoceronte|El embarazo de una rinoceronte
+risk|Risk
 rubik|Cubo de Rubik
 sagrada-familia|La Sagrada Familia, con la torre más alta
 salto-angel|El Salto Ángel, en Venezuela
@@ -121,10 +128,13 @@ secuoya|El árbol más alto del mundo
 simon|Simon
 stonehenge|Una piedra grande de Stonehenge
 sugus|Sugus
+surtidor|Un litro de gasolina
 tabla-planchar|Tabla de planchar
 taj-mahal|El Taj Mahal de la India
 tamagotchi|Tamagotchi
+tele-pequena|Una tele pequeña
 telefono|El teléfono
+telefono-ruedas|Teléfono con cara y ruedas
 tiburon|Los tiburones
 tiranosaurio|Un tiranosaurio, hasta la cadera
 titanic|El Titanic
@@ -148,4 +158,4 @@ yegua|El embarazo de una yegua
  /* con el cartel puesto, las del juego que viene */
  const COSAS={precio:()=>Precio.P.map(p=>p.n),pesa:()=>Pesa.P.flatMap(p=>p.l.map(o=>o.n))};
  const prepara=j=>{if(COSAS[j])trae(COSAS[j]())};
- return{LISTA,de,prepara}})();
+ return{LISTA,de,hay:n=>DE.has(n),prepara}})();

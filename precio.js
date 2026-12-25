@@ -124,9 +124,11 @@ p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().spli
  /* ---- qué toca ---- se gastan todos antes de repetir, y al acabarse se guarda la mitad más reciente */
  const memo0=()=>{let m={};try{m=JSON.parse(localStorage.getItem(VISTOS))||{}}catch(e){}return{v:Array.isArray(m.v)?m.v:[],n:+m.n||0,a:+m.a||0}};
  function libres0(M,f,k){const de=P.filter(f);let l=de.filter(p=>!M.v.includes(p.id));if(l.length<k){const ids=de.map(p=>p.id),q=M.v.filter(i=>ids.includes(i)),ult=M.v.slice(-20)/* dos partidas largas: eso no vuelve nunca, aunque falte */,tira=q.slice(0,Math.max(k-l.length,q.length-Math.floor(de.length/2))).filter(i=>!ult.includes(i));M.v=M.v.filter(i=>!tira.includes(i));l=de.filter(p=>!M.v.includes(p.id))}return l}
+ /* de lo que queda por salir, antes lo que tiene foto; si no llega a k, se completa con lo demás */
+ const conFoto=(l,k)=>{const f=l.filter(p=>FotoObj.hay(p.n));return f.length>=k?f:[...f,...mezcla(l.filter(p=>!f.includes(p))).slice(0,k-f.length)]};
  const parecidos=(a,b)=>{const r=Math.max(a.a,b.a)/Math.min(a.a,b.a);return a!==b&&a.t===b.t&&r>=1.06&&r<=3.5};
  function pareja(M){
-  const l=mezcla(libres0(M,p=>!p.an,8));for(const a of l){const b=l.find(b=>parecidos(a,b));if(b)return[a,b]}
+  const li=mezcla(libres0(M,p=>!p.an,8));for(const l of[li.filter(p=>FotoObj.hay(p.n)),li])for(const a of l){const b=l.find(b=>parecidos(a,b));if(b)return[a,b]}
   const a=P[0];return[a,P.find(b=>!b.an&&parecidos(a,b))]}
  /* el tipo se queda fijo en cada ronda aunque se cambie la pregunta o se recargue la tele */
  function tipo(M){
@@ -136,9 +138,9 @@ p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().spli
   const M=memo0(),t=tipo(M),ve=p=>({e:p.e,n:p.n,d:p.d});let l,d;
   if(t.t==='duelo'){l=pareja(M);const mas=Math.random()<.5?1:0,k=(l[0].a>l[1].a)===!!mas?0:1;G.it={a:l[k].a,ok:k,pr:l.map(p=>p.a)};d={t:'¿Más caro o más barato?',mas,q:mas?'¿Cuál es más caro?':'¿Cuál es más barato?'}}
   else if(t.t==='cesta'){
-   const op=Object.keys(CESTAS).map(c=>[c,libres0(M,p=>p.c===c&&p.a<=150,CESTAS[c][1])]),mx=Math.max(...op.map(o=>o[1].length)),[c,li]=al(op.filter(o=>o[1].length>=Math.min(mx,8)));
-   l=mezcla(li).slice(0,CESTAS[c][1]);G.it={a:cent(l.reduce((s,p)=>s+p.a,0)),pr:l.map(p=>p.a)};d={t:'El escaparate',c:CESTAS[c][0],q:'¿Cuánto suma todo?'}}
-  else{l=[al(libres0(M,p=>!!p.an===!!t.a,1))];G.it={a:l[0].a,pr:[l[0].a]};d={t:t.a?'El precio de antes':'El precio',q:'¿Cuánto '+(t.a?'costaba':'cuesta')+'?'}}
+   const op=Object.keys(CESTAS).map(c=>[c,libres0(M,p=>p.c===c&&p.a<=150,CESTAS[c][1])]),mx=Math.max(...op.map(o=>o[1].length)),fo=op.filter(o=>o[1].filter(p=>FotoObj.hay(p.n)).length>=CESTAS[o[0]][1]),[c,li]=al(fo.length?fo:op.filter(o=>o[1].length>=Math.min(mx,8)));
+   l=mezcla(conFoto(li,CESTAS[c][1])).slice(0,CESTAS[c][1]);G.it={a:cent(l.reduce((s,p)=>s+p.a,0)),pr:l.map(p=>p.a)};d={t:'El escaparate',c:CESTAS[c][0],q:'¿Cuánto suma todo?'}}
+  else{l=[al(conFoto(libres0(M,p=>!!p.an===!!t.a,1),1))];G.it={a:l[0].a,pr:[l[0].a]};d={t:t.a?'El precio de antes':'El precio',q:'¿Cuánto '+(t.a?'costaba':'cuesta')+'?'}}
   M.v.push(...l.map(p=>p.id));try{localStorage.setItem(VISTOS,JSON.stringify(M))}catch(e){}
   const an=l[0].an;return{...d,m:t.t,u:an?'pts':'€',s:an?'En '+l[0].s:'Precio en '+l[0].t+', '+CUANDO,it:l.map(ve)}}
  function recibe(p,v){
