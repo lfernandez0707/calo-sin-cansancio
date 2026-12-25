@@ -26,7 +26,7 @@ const IslaMotor=(()=>{
  const JUNTOS=3,CEPO=2,MAQUINA={mas:5,menos:-2,otra:0},FABRICA=[['cinta',2],['maquina',2]];
  const dentro=f=>!!f&&f.cue!==undefined;
  /* reparto de casillas, por cada diez. Lo demás son normales */
- const REPARTO=[['avanza',.8],['retrocede',.4],['duelo',.8],['contra',.25],['otra',.8],['cambio',.5],['reto',.8],['sorpresa',1.1],['pozo',.35],['juntos',.4],['doble',.4],['nevada',.2],['trueque',.3],['cepo',.4]];
+ const REPARTO=[['avanza',1],['retrocede',.4],['duelo',.6],['contra',.25],['otra',.8],['cambio',.5],['reto',.7],['sorpresa',1.1],['pozo',.35],['juntos',.4],['doble',.4],['nevada',.2],['trueque',.3],['cepo',.4]];
  const al=(rnd,n)=>Math.floor(rnd()*n),clon=x=>JSON.parse(JSON.stringify(x));
 
  /* el camino: de la 0 (la playa) a la n (la cima). Las tres primeras y la última antes de la cima son normales */
