@@ -15,7 +15,6 @@ peso|✈️|Un Airbus A380 al despegar, lleno|hasta 575 toneladas|🛰️|La Est
 peso|🔔|La campana del Big Ben|13,7 toneladas|🐘|Un elefante africano macho|unas 6 toneladas
 peso|🏀|Un balón de baloncesto|unos 600 g|⚽|Un balón de fútbol|unos 430 g
 peso|🎾|Una pelota de tenis|unos 58 g|⛳|Una pelota de golf|46 g como mucho
-peso|🪙|Una moneda de 10 céntimos|4,1 g|🏓|Una pelota de ping-pong|2,7 g
 peso|🐳|El cerebro de un cachalote|unos 8 kg|🧠|El cerebro de una persona|unos 1,4 kg
 peso|🏆|La Copa del Mundo de fútbol|6,2 kg|🎬|Un Óscar|3,9 kg
 peso|🥚|Un huevo de avestruz|unos 1.400 g|🏀|Un balón de baloncesto|unos 600 g
@@ -27,9 +26,6 @@ peso|🪐|El planeta Neptuno|17 veces la Tierra|🪐|El planeta Urano|14 veces l
 peso|🍯|Un litro de miel|unos 1,4 kg|💧|Un litro de agua|1 kg
 peso|💧|Un litro de agua|1 kg|🫒|Un litro de aceite de oliva|unos 0,9 kg
 peso|🥇|Un litro de oro|19,3 kg|🔩|Un litro de plomo|11,3 kg
-peso|🐊|Un cocodrilo marino de los grandes|más de 1.000 kg|🦁|Un león macho|unos 190 kg
-peso|🐼|Un oso panda adulto|unos 100 kg|🐺|Un lobo adulto|unos 40 kg
-dura|🗽|Un vuelo de Madrid a Nueva York|unas 8 horas y media|💍|«El retorno del rey», en el cine|3 h 21 min
 dura|💍|«El retorno del rey», en el cine|3 h 21 min|✈️|El Concorde, de Nueva York a Londres, en su récord|2 h 53 min
 dura|🚢|La película «Titanic»|3 h 15 min|🦸|«Vengadores: Endgame»|3 h 1 min
 dura|⚽|Un partido de fútbol, sin descanso ni añadido|90 min|🤠|«Toy Story»|81 min
@@ -50,14 +46,11 @@ dura|🐱|El embarazo de una gata|unos 2 meses|🐰|El embarazo de una coneja|1 
 dura|🐧|Incubar un huevo de pingüino emperador|unos 65 días|🐔|Incubar un huevo de gallina|21 días
 dura|⛪|Construir Notre Dame de París|unos 180 años|⚔️|La guerra de los Cien Años|116 años
 dura|🗼|Construir la Torre Eiffel|unos 2 años|🏙️|Construir el Empire State|poco más de 1 año
-dura|🏛️|Construir El Escorial|21 años|🗼|Construir la Torre Eiffel|unos 2 años
 dura|🎩|«La vuelta al mundo», según Julio Verne|80 días|⛵|El primer viaje de Colón, desde Palos hasta América|70 días
 dura|⛵|La primera vuelta al mundo en barco|casi 3 años|🔴|El viaje de ida a Marte del robot Perseverance|unos 7 meses
 dura|💍|«El retorno del rey», en el cine|3 h 21 min|🛰️|La Estación Espacial en dar una vuelta a la Tierra|1 h 33 min
 dura|🐜|La vida de algunas hormigas reinas|hasta 30 años|🐹|La vida de un hámster dorado|unos 2 años
-dura|🐨|Lo que duerme un koala al día|hasta 20 horas|🦒|Lo que duerme una jirafa al día|unas 4 horas y media
 dura|🌕|La Luna en dar una vuelta a la Tierra|27 días|👨‍🚀|El viaje completo del Apolo 11|8 días
-alto|🏙️|El Empire State, con antena|443 m|🗼|La Torre Eiffel|330 m
 alto|🏙️|El rascacielos Burj Khalifa|828 m|🗼|Dos torres Eiffel, una encima de otra|660 m
 alto|🔺|La Gran Pirámide, cuando se construyó|147 m|🕰️|La torre del Big Ben|96 m
 alto|🗽|La Estatua de la Libertad, sin el pedestal|46 m|⛰️|El Cristo de Río, sin el pedestal|30 m
@@ -67,15 +60,9 @@ alto|🌋|El monte Fuji|3.776 m|🌋|El Teide|3.715 m
 alto|🌋|El Teide|3.715 m|⛰️|El Mulhacén|3.479 m
 alto|🦁|El Kilimanjaro|5.895 m|🏔️|El Mont Blanc|4.806 m
 alto|🔴|El monte Olimpo de Marte|unos 22 km|🏔️|El Everest|8,8 km
-alto|🦒|Una jirafa macho|más de 5 m|🏀|Una canasta de baloncesto|3,05 m
-alto|🏀|Una canasta de baloncesto|3,05 m|🥅|Una portería de fútbol|2,44 m
 largo|🌊|La medusa melena de león más larga que se ha medido|unos 36 m|🐋|La ballena azul más larga|unos 30 m
 largo|🐋|La ballena azul más larga|unos 30 m|🎾|Una pista de tenis|23,8 m
-largo|🏊|Una piscina olímpica|50 m|🏀|Una pista de baloncesto|28 m
 largo|🗼|La Torre Eiffel, tumbada|330 m|🚢|El Titanic|269 m
-largo|🚢|El Titanic|269 m|✈️|El avión de pasajeros más grande, el Airbus A380|73 m
-largo|🐉|Todas las murallas chinas juntas|21.196 km|🚂|El tren Transiberiano, de punta a punta|9.289 km
-largo|🏞️|El río Nilo|más de 6.600 km|🎻|El río Danubio|2.850 km
 largo|🏞️|El río Tajo|1.007 km|🏞️|El río Ebro|930 km
 largo|🏞️|El río Ebro|930 km|🥐|El río Sena|777 km
 largo|🌊|La fosa de las Marianas, hacia abajo|casi 11 km|🏔️|El Everest, hacia arriba|8,8 km
@@ -96,7 +83,6 @@ rapido|🦅|Un halcón peregrino en picado|hasta 390 km/h|🚄|Un AVE|unos 300 k
 rapido|🏸|El volante de bádminton, en su récord|565 km/h|🚄|Un AVE|unos 300 km/h
 rapido|🦒|Una jirafa a la carrera|60 km/h|🏃|Usain Bolt en su mejor momento|44,7 km/h
 rapido|🎢|La montaña rusa Red Force, en Tarragona|180 km/h|🐆|Un guepardo|unos 100 km/h
-rapido|🐦|Un avestruz|70 km/h|🏃|Usain Bolt en su mejor momento|44,7 km/h
 rapido|🏃|Usain Bolt en su mejor momento|44,7 km/h|🐘|Un elefante|25 km/h
 rapido|🛗|El ascensor más rápido de la Torre de Shanghái|74 km/h|🏃|Usain Bolt en su mejor momento|44,7 km/h
 rapido|🔊|El sonido|unos 1.235 km/h|✈️|Un avión Boeing 747|unos 900 km/h
