@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Escuchar los sonidos</title>
+<html lang="es"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Escuchar los sonidos</title>
 <style>
 *{box-sizing:border-box}body{font:17px/1.45 Georgia,serif;max-width:760px;margin:0 auto;padding:16px 14px 150px;background:#f3ead2;color:#221c15}
 h1{font-size:28px;margin:.2em 0}h2{font-size:22px;margin:1.4em 0 .3em;border-bottom:3px solid #221c15}h3{font-size:18px;margin:1em 0 .1em}p{margin:.3em 0}small{color:#5b4c3a;font-size:14px}
@@ -25,15 +25,16 @@ function pinta(){
  +Object.entries(Sonidos.EFECTOS).map(([k,e])=>`<h3>${cap(k)}</h3><p><small>${USO[k]||''}</small></p>`+e.f.map((n,i)=>`<div class="fila${no(n)}"><button class="oir" data-e="${n}" data-k="${k}">▶ ${e.f.length>1?'Toma '+(i+1):'Escuchar'}</button><button data-no="${n}">Fuera</button></div>`).join('')).join('')
  +'<h3>Redoble</h3><p><small>Antes de abrir la respuesta. Dura lo que haga falta</small></p><div class="fila"><button class="oir" data-r="2">▶ Dos segundos</button><button class="oir" data-r=".7">▶ Corto</button></div><h3>Dado que rebota</h3><p><small>Un golpe por cada bote del dado en la pantalla</small></p><div class="fila"><button class="oir" data-d="1">▶ Escuchar</button></div>'
  +'<h2>Los de antes, para comparar</h2><div class="fila"><button class="oir" data-g="fanfare">▶ Fanfarria</button><button class="oir" data-g="buzz">▶ Fallo</button><button class="oir" data-g="drumroll">▶ Redoble</button></div>';
- const l=f(),nom=n=>{for(const[k,t]of Object.entries(Sonidos.TEMAS))if(t.f.includes(n))return'Música, '+t.n.toLowerCase()+(t.f.length>1?', tema '+(t.f.indexOf(n)+1):'');for(const[k,e]of Object.entries(Sonidos.EFECTOS))if(e.f.includes(n))return cap(k)+(e.f.length>1?', toma '+(e.f.indexOf(n)+1):'');return n};
+ const l=f();
  sale.value=l.length?'Fuera:\n'+l.map(n=>`- ${nom(n)} (${n})`).join('\n'):'Me quedo con todos.';cred.innerHTML=Sonidos.CREDITOS}
+function nom(n){for(const[k,t]of Object.entries(Sonidos.TEMAS))if(t.f.includes(n))return'Música, '+t.n.toLowerCase()+(t.f.length>1?', tema '+(t.f.indexOf(n)+1):'');for(const[k,e]of Object.entries(Sonidos.EFECTOS))if(e.f.includes(n))return cap(k)+(e.f.length>1?', toma '+(e.f.indexOf(n)+1):'');return n}
 pinta();
 const aviso=t=>ahora.textContent=t;
 document.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;A();
  if(d.no){Sonidos.descarta(d.no,!f().includes(d.no));const y=scrollY;pinta();scrollTo(0,y);return}
  if(b.id==='para'){Sonidos.para();Sonidos.corta();aviso('Nada sonando');return}
  if(b.id==='copia'){try{await navigator.clipboard.writeText(sale.value);b.textContent='Copiado'}catch(x){sale.focus();sale.select();b.textContent='Selecciona y copia el texto'}setTimeout(()=>b.textContent='Copiar mi elección',2500);return}
- try{if(d.m||d.u){aviso('Cargando…');await Sonidos.sola(d.m||d.u,d.u?4:0);aviso('Suena: '+(b.closest('.fila').previousElementSibling.textContent||''))}
+ try{if(d.m||d.u){aviso('Cargando…');await Sonidos.sola(d.m||d.u,d.u?4:0);aviso('Suena: '+nom(d.m||d.u).replace('Música, ',''))}
  if(d.e){await Sonidos.abre('efectos/'+d.e);const x=Sonidos.EFECTOS[d.k];Sonidos.dispara(d.e,{vol:x.v||1,ritmo:x.r||1})}
  if(d.r){await Promise.all(['redoble','redoble-fin'].map(n=>Sonidos.abre('efectos/'+n)));Sonidos.pon('redoble',{seg:+d.r})}
  if(d.d){await Promise.all([1,2,3].map(n=>Sonidos.abre('efectos/dado-'+n)));Sonidos.toques([.3,.58,.78,.9].map(x=>x*1.4))}
