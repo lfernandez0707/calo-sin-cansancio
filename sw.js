@@ -2,7 +2,8 @@
    - index.html: siempre de la red primero; la copia guardada solo sale si no hay red o tarda demasiado.
    - archivos con ?v=N: de la copia. Al cambiar N son otra dirección y se bajan nuevos.
    - lib/, img/ y manifest (sin ?v=): de la copia, y se renuevan por detrás para la siguiente apertura.
-   - musica/*.bin, pruebas/ y todo lo demás: ni se tocan.
+   - sonidos/efectos/*.mp3: igual, pero solo los pide la tele. La música no se guarda: ocupa mucho y tiene respaldo.
+   - musica/, sonidos/musica/, pruebas/ y todo lo demás: ni se tocan.
    Para apagarlo en un aparato: abrir la web con ?sw=no (y ?sw=si para volver a encenderlo).
    Para apagarlo en todos: publicar este archivo con ACTIVO=false. */
 const ACTIVO=true,MAX_FOTOS=60,ESPERA=6000;
@@ -74,6 +75,7 @@ if(ACTIVO)self.addEventListener('fetch',ev=>{
  if(u.href.startsWith(BASE)){
   const ruta=u.pathname.slice(new URL(BASE).pathname.length);
   if(ruta===''||ruta==='index.html')return ev.respondWith(portada(ev));
+  if(/^sonidos\/efectos\/[\w-]+\.mp3$/.test(ruta))return ev.respondWith(deCopiaYRenueva(ev,u.href));
   if(/^(musica|pruebas)\//.test(ruta)||ruta==='sw.js'||!/\.(js|css|png|jpe?g|svg|webp|webmanifest)$/.test(ruta))return;
   return ev.respondWith(u.searchParams.has('v')?deCopia(u.href,WEB):deCopiaYRenueva(ev,u.href));
  }

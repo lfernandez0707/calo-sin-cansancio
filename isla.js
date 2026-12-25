@@ -194,7 +194,7 @@ const Isla=(()=>{
   ruido(p);pinta();if(p==='cima'){const x=quien(s.gana),g=x.js.flatMap(q=>unMovil()&&(q.m||[]).length?q.m.map(m=>[m.f,m.n]):[[q.f,q.n]]);IslaFx.victoria({...x,gente:g.map(([f,n])=>[`<span class="isro" style="--c:${x.c}">${caraSVG(f,x.c)}</span>`,n])},aPantalla,salta1)}
   if(p==='anda'||p==='cae')guardar();else emitir()}/* los pasitos no se mandan: el móvil ya dice quién se mueve, y la red va justa */
  function ruido(p){
-  const s=G.isla,c=s.c||{};
+  const s=G.isla,c=s.c||{};if(Sonidos.isla(p,s))return;/* lo que tiene grabación */
   if(p==='turno')tone(660,.12,'triangle',.16);
   if(p==='anda'){const f=I.de(s,s.anda[0].id);tone(392*2**((f.pos%12)/12),.11,'triangle',.18);hit(0,.12,.05,900)}
   if(p==='cambio')ding();if(p==='control')Retos.suena(s.ctl);if(p==='pozo')Retos.cae();

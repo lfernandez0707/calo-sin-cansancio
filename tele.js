@@ -159,8 +159,8 @@ function latido(){
  Impostor.late();Isla.late();Bomba.late();Juntos.late();
  latidos++;const s=quedan();if(G.fase==='ruleta'&&rueda!==enRueda())pintar();
  if(G.hasta){const n=$('tnum');if(n){n.textContent=s;n.classList.toggle('low',s<=5);$('tbar').style.width=s/(G.tot||segDe(G.juego))*100+'%'}
-  if(s<=5&&s>0&&!Crono.callada()&&!Pesa.espera())tone(1200,.12,'square',.12);
-  if(s<=0&&!Subasta.vence()&&!Rosco.vence()&&!Letras.vence()&&!Pesa.vence()){G.hasta=0;buzz();if(G.fase==='elegir'){sello('¡A suertes!');sortear()}else{sello('¡Tiempo!');cerrar()}}}
+  if(s<=5&&s>0&&!Crono.callada()&&!Pesa.espera())Sonidos.pon('tictac');
+  if(s<=0&&!Subasta.vence()&&!Rosco.vence()&&!Letras.vence()&&!Pesa.vence()){G.hasta=0;Sonidos.pon('tiempo');if(G.fase==='elegir'){sello('¡A suertes!');sortear()}else{sello('¡Tiempo!');cerrar()}}}
  if(latidos%3===0){emitir();fichas()}
  if(G.fase==='jugar'||G.fase==='votar')comprobar();if(G.fase==='elegir')comprobarRep();
  if(G.fase==='juicio'&&!vivo(G.j[G.d.juez]||{visto:0})&&dentro().length&&Subasta.relevo()&&Rosco.relevo()){G.d.juez=nuevoJuez();pintar();emitir()}/* el juez se ha ido: le toca a otra persona */
@@ -524,7 +524,7 @@ function anotar(pts){
 function revelar(){
  if(G.fase==='reveal')return;const pts=G.d.pts;if(!G.desem)anotar(pts);
  G.hasta=0;fase('reveal');if(G.juego==='todo'&&!G.d.fin){Todo.suena();return}
- if(Object.keys(pts).length){fanfare();papelillos(G.final?300:160)}else buzz();
+ Sonidos.revela(pts,G.final,juegan().length);if(Object.keys(pts).length)papelillos(G.final?300:160);
  const el=$('cuenta');if(el&&!quieto()){const a=G.it.a,de=G.juego==='time'?a-60:0,t0=performance.now(),pinta=v=>el.textContent=G.juego==='time'?v:fmt(v);(function f(t){const q=Math.max(0,Math.min(1,(t-t0)/1600));pinta(Math.round(de+(a-de)*(1-(1-q)**3)));if(q<1&&el.isConnected)requestAnimationFrame(f)})(t0);setTimeout(()=>pinta(a),1700)}
 }
 /* clasificación entre juegos: guarda el puesto anterior para enseñar quién sube */
@@ -563,7 +563,7 @@ function podio(){
 function pasoPodio(n){
  clearTimeout(tPaso);G.paso=n;Desempate.salta();const s=document.querySelector('.podium');
  if(n<3){if(s)s.dataset.paso=n;hit(0,.6,.3,300);tone(90,.4,'sine',.4);if(n===2)drumroll(2.6);tPaso=setTimeout(()=>pasoPodio(n+1),n===2?2700:1900);guardar();return}
- fase('podio');music('intro',true);fanfare();papelillos(320);[1500,3200,5200].forEach(t=>setTimeout(()=>{if(G.fase==='podio')papelillos(180)},t));
+ fase('podio');music('intro',true);Sonidos.pon('victoria');papelillos(320);[1500,3200,5200].forEach(t=>setTimeout(()=>{if(G.fase==='podio')papelillos(180)},t));
 }
 /* ---- pantallas ---- */
 

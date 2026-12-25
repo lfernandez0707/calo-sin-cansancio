@@ -87,3 +87,4 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.
 - Probar el estilo nuevo en una tele, una tablet y varios móviles de verdad.
+- `sonidos.js` y `sonidos/`: los sonidos grabados. `Sonidos.pon('pena')` toca un efecto (los nombres, en `EFECTOS`; con varias tomas no repite la última) y, si la grabación no está, el generado de siempre. `music('ambiente'|'tension'|'intro')` sigue igual en los juegos: qué tema suena lo decide `auto()` según la fase, el juego y el paso de la isla; un juego rápido se apunta en `RAPIDOS`. También se puede pedir uno concreto, `music('duelo')`. Un tema nuevo es un MP3 con 0,1 s de más antes y después del bucle, su largo exacto en `LARGO`, su línea en `TEMAS` y su crédito en `sonidos/CREDITOS.md` y en `CREDITOS`. Se escuchan y se descartan en `pruebas/sonidos.html`; se prueban con `node pruebas/sonidos.mjs`.
