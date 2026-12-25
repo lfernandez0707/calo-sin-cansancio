@@ -13,7 +13,7 @@
 /* móvil */
 .mov .btn.big.butengo{width:100%;min-height:min(26vh,190px);font-size:min(12vw,54px)!important;line-height:1.05;border-radius:36px!important;padding-inline:.2em}
 .mov .bup h2{font-size:23px;line-height:1.14;overflow-wrap:normal}
-.mov #mvcuerpo:has([data-m=bsit]) .dib{width:auto;height:min(26vh,230px)}.mov #mvcuerpo:has([data-m=bsit]) .mvpose{height:min(22vh,220px)}
+.mov #mvcuerpo:has([data-m=bsit]) :is(.dib,.cj){width:auto;height:min(26vh,230px)}.mov #mvcuerpo:has([data-m=bsit]) .mvpose{height:min(22vh,220px)}
 .busa{display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px}.busa .cara{height:76px;width:auto}.busa b{font:400 26px/1.1 var(--tit)}
 .busi{width:100%}.busi h3{margin:0 0 8px;font-size:20px;text-align:center}.busi>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .busi button,.buz button{min-height:48px;padding:4px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--cr);color:var(--ink);font:800 17px/1.1 var(--txt)}.busi button:disabled,.buz button:disabled{opacity:.5}
