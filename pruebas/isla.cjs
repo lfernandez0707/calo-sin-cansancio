@@ -3,7 +3,7 @@
 const I=require('../isla-motor.js'),N=+process.argv[2]||4000;let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const semilla=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* segundos de cada paso en la tele, los mismos de isla.js; el minijuego, con sus reglas y su solución */
-const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,cambio:3,pozo:4.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
+const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:24,retofin:8,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,cambio:3,pozo:4.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
 function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(ids,dur,rnd);let t=0,g=0,medio=null;const casillas={};
  while(st.paso!=='cima'){
