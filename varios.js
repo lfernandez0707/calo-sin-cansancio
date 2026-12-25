@@ -6,7 +6,7 @@
 const Varios=(()=>{
  const JU=['cerca','precio','porc','pesa','linea','crono','time'],TOPE=4;let dentroM=false;
  const movil=t=>G.j[t]||G.con[t],vive=t=>{const x=t&&movil(t);return !!x&&vivo(x)};
- const deEq=s=>lista().find(p=>p.g&&p.g.some(m=>m.i===s.i||m.t===s.t)),quien=s=>{const p=deEq(s);return p&&(p.g.find(m=>m.i===s.i)||p.g.find(m=>m.t===s.t))};
+ const suya=p=>Equipos.gente(p),deEq=s=>lista().find(p=>suya(p).some(m=>m.i===s.i))||lista().find(p=>suya(p).some(m=>m.t===s.t)),quien=s=>{const p=deEq(s),l=p?suya(p):[];return l.find(m=>m.i===s.i)||l.find(m=>m.t===s.t)};
  const viva=s=>{const m=quien(s);return !!m&&vive(m.t)},suyas=p=>G.va.q.filter(s=>deEq(s)===p);
  const act=()=>!!G&&!!G.va&&G.va.j===G.juego&&!G.desem&&unMovil()&&['jugar','suspense','reveal'].includes(G.fase);
  const resp=()=>G.va.k===G.k?G.va.r:{};
@@ -30,14 +30,17 @@ const Varios=(()=>{
  const abierta=()=>act()&&G.fase==='jugar'&&G.va.cer!==G.k;
  /* true: era una respuesta de las de aquí */
  function oye(m){
-  if(m.t!=='r'||!act()||eligiendo)return false;const x=movil(m.id);if(!x)return false;x.visto=Date.now();if(!abierta()||m.k!==G.k)return true;
+  if(m.t!=='r'||!act()||eligiendo)return false;const x=movil(m.id);if(!x)return false;x.visto=Date.now();if(!abierta()||m.k!==G.k)return true;sinc();
   const s=G.va.q.find(s=>(quien(s)||{}).t===m.id);if(!s)return true;const r=lee(s,m.v);if(r===undefined)return true;
   if(G.va.k!==G.k){G.va.k=G.k;G.va.r={}}const nuevo=G.va.r[s.id]===undefined;G.va.r[s.id]=r;if(nuevo&&!Crono.callada())tick();sinc();emitir();fichas();comprobar();return true}
  /* un equipo ha contestado cuando no falta ninguno de los suyos con el móvil encendido */
  function sinc(){
-  const r=resp();lista().forEach(p=>{const l=suyas(p);if(!l.length)return;let h=l.filter(s=>r[s.id]!==undefined);const f=l.filter(s=>r[s.id]===undefined&&viva(s));
+  const r=resp();lista().forEach(p=>{let l=suyas(p);
+   /* tenía los móviles dormidos al plantear, o acaba de entrar: contesta con los que tenga, hasta los que tocan */
+   if(!l.length){suya(p).filter(m=>vive(m.t)).slice(0,G.va.x).forEach(m=>G.va.q.push({id:'v'+G.va.q.length,i:m.i,t:m.t,n:m.n,f:m.f}));l=suyas(p);if(!l.length)return}
+   let h=l.filter(s=>r[s.id]!==undefined);const f=l.filter(s=>r[s.id]===undefined&&viva(s));
    /* se han apagado todos los que contestaban: sigue quien quede */
-   if(!h.length&&!f.length){const m=(p.g||[]).find(m=>vive(m.t));if(m)Object.assign(l[0],{i:m.i,t:m.t,n:m.n,f:m.f});return}
+   if(!h.length&&!f.length){const m=suya(p).find(m=>vive(m.t));if(m)Object.assign(l[0],{i:m.i,t:m.t,n:m.n,f:m.f});return}
    if(h.length&&!f.length)G.resp[p.id]=r[h[0].id];else delete G.resp[p.id]})}
  function late(){if(abierta())sinc()}
  /* se acaba el tiempo: vale lo que haya. Quien tenía el móvil apagado y no contestó no cuenta */

@@ -26,6 +26,9 @@
   nueva(1);juega1('cerca');manda(0,1000);[3,4,5].forEach(i=>manda(i,900));acaba();ok(G.d.pts[ID(0)]===Math.round(G.va.p.v0/3),'quien está y no contesta sí cuenta');
   /* se apaga el que lleva el equipo: otro lo releva a media pregunta */
   nueva(1);juega1('cerca');manda(0,1000);Object.values(G.con).forEach(c=>c.des=0);oir({t:'lleva',id:ID(1)});manda(1,990);manda(2,980);ok(G.resp[ID(1)]!==undefined&&Object.keys(G.va.r).length===3,'el relevo a media pregunta no pierde ni repite respuestas');[3,4,5].forEach(i=>manda(i,900));acaba();ok(G.d.pts[ID(1)]>0&&!G.d.pts[ID(0)],'y cobra el equipo');
+  /* un equipo dormido al plantear que vuelve a media pregunta */
+  for(const [q,gr] of [['un equipo de un móvil',[[0,1],[2,3],[4,5]]],['alguien suelto',[[0,1],[2,3],[4]]]]){nueva(1,gr);if(gr[2].length>1)apaga(5);apaga(4);juega1('cerca');const x=G.va&&G.va.q.length;[0,1,2,3].forEach(i=>manda(i,900));G.j[ID(4)].visto=Date.now();Varios.late();emitir();
+   ok(x===4&&ult.va.q.some(s=>s.t===ID(4))&&G.resp[ID(4)]===undefined&&juegan().some(p=>G.resp[p.id]===undefined),q+' que vuelve a media pregunta: se le espera y sabe que le toca');manda(4,1000);ok(juegan().every(p=>G.resp[p.id]!==undefined),q+': al contestar, se cierra sin agotar el tiempo');acaba();ok(G.d.pts[ID(4)]>=5,q+': y cobra '+JSON.stringify(G.d.pts))}
   /* turnos */
   nueva(1,[[0,1,2,6],[3,4]]);const v={};for(let n=0;n<4;n++){juega1('cerca');G.va.q.forEach(s=>v[s.n]=(v[s.n]||0)+1)}ok(['Ana','Berto','Carla','Gema'].every(n=>v[n]===2)&&v.Dani===4,'si sobran móviles se turnan: '+JSON.stringify(v));
   /* recarga de la tele a media pregunta */
