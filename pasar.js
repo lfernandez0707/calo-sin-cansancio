@@ -46,7 +46,7 @@ function cambiar(){
  if(Isla.cambia())return;if(!cambiable()){toast('Ahora no hay nada que cambiar');return}
  clearTimeout(cierre);cierre=0;clearTimeout(tPaso);toast('Va otra: esta no cuenta');
  if(G.desem){desempate(G.desem);return}
- if(Cara.va()){Cara.cambia();return}
+ if(Cara.va()){Cara.cambia();return}if(Pulsador.cambia())return;
  if(G.juego==='trola'){G.k=azar(4);G.resp={};Trola.plantea();return}/* cuenta la misma persona, con otro papel */
  const d=G.d;
  if(G.juego==='rosco'&&G.fase==='juicio'){/* otra definición de la misma letra: el reloj espera */

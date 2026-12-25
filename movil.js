@@ -167,12 +167,12 @@ function pintarM(){
  if(g==='quieto'&&f==='jugar')[h,clave]=Quieto.movil(p);
  if(g==='asoma'&&f==='jugar')[h,clave]=Asoma.movil(p);
  if(g==='bomba'&&f==='jugar')[h,clave]=Bomba.movil();
- if(g==='pulsador'&&f==='jugar')[h,clave]=Pulsador.movil();
+ if((g==='pulsador'||g==='rosco'&&d.tipo)&&f==='jugar')[h,clave]=Pulsador.movil();
  if(g==='letras'&&f==='jugar')[h,clave]=Letras.movil();
  if(g==='pesa'&&f==='jugar')[h,clave]=Pesa.movil();
  if(Cara.es(g)&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Cara.movil(p);
  if(g==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(f))[h,clave]=Subasta.movil();
- else if(g==='rosco'&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Rosco.movil();
+ else if(g==='rosco'&&!d.tipo&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Rosco.movil();
  else if(f==='juicio'&&g!=='busca'&&!Cara.es(g)){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
   else if(g==='quien')h=Rondas.manoMovil();

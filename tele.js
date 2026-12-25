@@ -630,7 +630,7 @@ function pintar(){
   if(g.id==='porc')c=Porc.tele();
   if(g.id==='subasta')c=Subasta.telePuja();
   if(g.id==='todo')c=Todo.tele();
-  if(g.id==='rosco')c=Rosco.telePuja();
+  if(g.id==='rosco'&&d.b)c=Rosco.telePuja();
   if(g.id==='precio')c=Precio.tele();
   h=`<section class="hoja juego">${cab(g.name)}<div class="centro">${c}</div>${Pesa.espera()?'':reloj()}${G.desem||g.id==='maletin'||g.id==='rosco'||g.id==='pesa'?'':`<button class="btn sm ghost otra" data-t="otra">Cambiar ${g.id==='subasta'?'reto':'pregunta'}</button>`}</section>`}
  if(f==='jugar'&&g.id==='bicho')h=Impostor.teleJuega();
@@ -670,7 +670,7 @@ function pintar(){
   if(g.id==='subasta')c=Subasta.resultado();
   if(g.id==='linea')c=Linea.final(tap);
   if(g.id==='todo')c=Todo.tele();
-  if(g.id==='rosco')c=Rosco.resultado();
+  if(g.id==='rosco'&&d.b)c=Rosco.resultado();
   if(g.id==='letras')c=Letras.resultado();
   if(g.id==='precio')c=Precio.fin(tap);
   if(g.id==='quieto')c=Quieto.fin();
