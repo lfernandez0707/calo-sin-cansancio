@@ -7,7 +7,7 @@
    decidir. Lo que diga no puede bajar más de TOPE de lo que ha tardado en llegar. */
 const Pulsador=(()=>{
  const TANDA=4,ESPERA=250,TOPE=800,SEG=5,GRACIA=3000,PREMIO=[4,2,1],CLAVE='calo-pulsador';
- const TIPO={cancion:['¿Qué canción es?','Suena una melodía',32],peli:['¿Qué película es?','Una película contada a nuestra manera',26],refran:['Acaba el refrán','El principio de un refrán',20],rosco:['El rosco','Una definición por letra',16],quien:['¿Quién es?','Tres pistas, de la más difícil a la más fácil',34],suena:['¿Qué suena?','Un ruido',22]};
+ const TIPO={cancion:['¿Qué canción es?','Suena un trozo de una canción',32],peli:['¿Qué película es?','Una película contada a nuestra manera',26],refran:['Acaba el refrán','El principio de un refrán',20],rosco:['El rosco','Una definición por letra',16],quien:['¿Quién es?','Tres pistas, de la más difícil a la más fácil',34],suena:['¿Qué suena?','Un ruido',22]};
  /* El rosco se juega con este mismo pulsador, salvo que se elija el de dos bandos (G.cfg.rosco). Una letra es una cosa de la tanda */
  const ros=()=>G.juego==='rosco',conRosco=()=>!G.cfg.rosco;
  const va=()=>!!G&&(G.juego==='pulsador'||ros()&&conRosco())&&!G.desem,jugando=()=>va()&&G.fase==='jugar'&&!!G.pul,en=s=>jugando()&&G.d.paso===s;
@@ -29,7 +29,13 @@ const Pulsador=(()=>{
  function propia(k,desde){/* las canciones guardadas en esta tele (musica.js) */
   const o=AU[k];if(!o||S.muted)return null;clearInterval(o.iv);const a=o.a;a.muted=!S.vm;a.volume=Math.min(1,.8*fuerza(S.vm));try{a.currentTime=desde}catch(e){}const p=a.play();if(p)p.catch(()=>{});
   return{fin(){const t=a.currentTime;a.pause();return t}}}
- function suena(){calla();const P=G.pul,x=P.x;if(x.au)voz=propia(x.au,P.pos||0);else if(x.m)voz=toca(x,P.pos||0);else if(x.e)voz=ruido(x)}
+ /* las cantadas (pulsador-canciones.js): el fragmento que ofrece Apple, tal cual, desde sus servidores. Se bajan al empezar la tanda; la que no carga se cambia por otra */
+ const CARGA={},rota=x=>!!(x.u&&CARGA[x.u]&&CARGA[x.u].mal),lista0=x=>!!(x.u&&CARGA[x.u]&&CARGA[x.u].a.readyState>2);
+ function baja(x){if(!x.u||CARGA[x.u]&&!CARGA[x.u].mal)return;const a=new Audio(),o=CARGA[x.u]={a,mal:0};a.preload='auto';a.loop=true;a.onerror=()=>{o.mal=1};a.src='https://audio-ssl.itunes.apple.com/itunes-assets/'+x.u;a.load()}
+ function cantada(x,desde){baja(x);if(S.muted)return null;const a=CARGA[x.u].a;a.volume=Math.min(1,.9*fuerza(Math.max(S.ve??.8,S.vm??0)));try{a.currentTime=desde}catch(e){}const p=a.play();if(p)p.catch(()=>{});return{fin(){const t=a.currentTime;a.pause();return t}}}
+ /* antes de sonar: si no ha cargado, una de las de reserva; y sin conexión, una melodía de las nuestras */
+ function vale(x){if(!x.u||lista0(x))return x;const P=G.pul,i=(P.res||[]).findIndex(lista0);if(i>=0)return P.res.splice(i,1)[0];if(!rota(x)&&navigator.onLine)return x;return mezcla(PULSA.cancion.filter(m=>!P.l.includes(m)))[0]}
+ function suena(){calla();const P=G.pul,x=P.x;if(x.u)voz=cantada(x,P.pos||0);else if(x.au)voz=propia(x.au,P.pos||0);else if(x.m)voz=toca(x,P.pos||0);else if(x.e)voz=ruido(x)}
  const corta=()=>{const oye=!!voz,t=calla();if(oye)G.pul.pos=t};
 
  /* ================= TELE: la tanda ================= */
@@ -41,7 +47,7 @@ const Pulsador=(()=>{
  const mezcla=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
  let mem=null;const leeU=()=>{if(mem)return mem;try{mem=JSON.parse(localStorage.getItem(CLAVE))}catch(e){}return mem=Array.isArray(mem)?mem:[]};
  function coge(t,n){/* sin repetir en esta tele hasta gastarlas */
-  const u=leeU();let l=PULSA[t].filter(x=>!u.includes(x.r));if(l.length<n){const ya=l,s=PULSA[t].map(x=>x.r);mem=u.filter(r=>!s.includes(r));l=[...ya,...mezcla(PULSA[t].filter(x=>!ya.includes(x)))].slice(0,Math.max(n,ya.length))}
+  const u=leeU(),D=t==='cancion'?CANTADAS:PULSA[t];let l=D.filter(x=>!u.includes(x.r));if(l.length<n){const ya=l,s=D.map(x=>x.r);mem=u.filter(r=>!s.includes(r));l=[...ya,...mezcla(D.filter(x=>!ya.includes(x)))].slice(0,Math.max(n,ya.length))}
   l=mezcla(l).slice(0,n);mem=[...leeU(),...l.map(x=>x.r)];try{localStorage.setItem(CLAVE,JSON.stringify(mem))}catch(e){}return l}
  /* de las canciones guardadas en la tele no se sabe el título, salvo que lo diga el archivo: las demás no salen */
  function privadas(){return Object.keys(AU).filter(k=>PISTAS[k]).map(k=>({au:k,r:String(AU[k].n||'').replace(/\.\w+$/,'').replace(/[_-]+/g,' ').trim()})).filter(x=>x.r.length>3&&/[a-záéíóúñ]{3}/i.test(x.r)&&!/^(intro|tensi|suspens|ambient|track|pista|audio|grabaci|recording|whatsapp|aud |ptt)/i.test(x.r))}
@@ -58,16 +64,16 @@ const Pulsador=(()=>{
  function cambia(){if(!jugando()||!ros())return false;if(en('sabido'))return true;const P=G.pul,n=G.d.n;P.l[n]=letra(P.l[n].l,P.l.map(x=>x.q));G.d.n=n-1;P.c={};siguiente(1200);return true}
  function plantea(){
   if(ros()){planteaRosco();return}
-  calla();G.it=null;G.hasta=0;G.tot=0;const t=tipo(),l=coge(t,TANDA);if(t==='cancion'){const p=mezcla(privadas())[0];if(p)l[1+Math.floor(Math.random()*(TANDA-1))]=p}
-  G.pul={l,x:null,pos:0,q:0,c:{},t:0,queda:0};G.d={paso:'listo',v:0,n:-1,de:l.length,tipo:t,tit:TIPO[t][0],ac:{},hist:[],no:[]};music(null);siguiente(3600);if(G.final){sello('¡Turrones dobles!');fanfare()}}
+  calla();G.it=null;G.hasta=0;G.tot=0;const t=tipo(),l=coge(t,TANDA);let res=[];if(t==='cancion'){Object.keys(CARGA).forEach(u=>{CARGA[u].a.pause();delete CARGA[u]});res=mezcla(CANTADAS.filter(x=>!leeU().includes(x.r)&&!l.includes(x))).slice(0,2);[...l,...res].forEach(baja);const p=mezcla(privadas())[0];if(p)l[1+Math.floor(Math.random()*(TANDA-1))]=p}
+  G.pul={l,res,x:null,pos:0,q:0,c:{},t:0,queda:0};G.d={paso:'listo',v:0,n:-1,de:l.length,tipo:t,tit:TIPO[t][0],ac:{},hist:[],no:[]};music(null);siguiente(3600);if(G.final){sello('¡Turrones dobles!');fanfare()}}
  const pon=o=>{Object.assign(G.d,o,{v:G.d.v+1});pintar();emitir()};
  const limpia={tu:'',tn:'',tc:'',quien:'',sol:'',tarde:0,gana:'',ver:''};
  function siguiente(ms){const P=G.pul,n=G.d.n+1;if(n>=P.l.length){paga();return}
   P.x=P.l[n];P.pos=0;P.c={};P.q=ms||(ros()?900:2200+Math.random()*1600);P.queda=0;G.hasta=0;const x=P.x;G.d.no=[];if(ros())G.d.pi=(x.c?'Contiene la ':'Empieza por ')+x.l;if(fase0())pon({...limpia,paso:'listo',n,q:'',pis:[]});else{Object.assign(G.d,limpia,{n,v:G.d.v+1,q:'',pis:[]});fase('jugar')}}
  const fase0=()=>G.fase==='jugar'&&G.d.n>=0;
  const segundos=()=>Math.round(TIPO[G.d.tipo][2]*RITMO[G.cfg.ritmo].x);
- function ya(){const P=G.pul,x=P.x,s=P.queda?Math.max(9,P.queda):segundos();P.c={};P.t=Date.now();P.q=0;G.tot=segundos();G.hasta=Date.now()+s*1000;music(null);
-  const l=Array.isArray(x.q)?x.q:null;pon({...limpia,paso:'suena',q:l?'':x.q||'',pis:l?l.slice(0,Math.max(1,G.d.pis.length)):[],oye:x.m||x.au||x.e?1:0});suena()}
+ function ya(){const P=G.pul;if(!P.queda&&!P.pos&&G.d.tipo==='cancion')P.x=P.l[G.d.n]=vale(P.x);const x=P.x,s=P.queda?Math.max(9,P.queda):segundos();P.c={};P.t=Date.now();P.q=0;G.tot=segundos();G.hasta=Date.now()+s*1000;music(null);
+  const l=Array.isArray(x.q)?x.q:null;pon({...limpia,paso:'suena',q:l?'':x.q||'',pis:l?l.slice(0,Math.max(1,G.d.pis.length)):[],oye:x.u||x.m||x.au||x.e?1:0});suena()}
  /* a quién se le da: el que menos tardó. m: {id,ms} */
  function oye(m){
   if(!jugando()||m.k!==G.k)return;const p=G.j[m.id]||G.con[m.id]&&G.j[G.con[m.id].a];if(!p||G.d.du&&m.a==='pulsa'&&!suyo(bando(p)))return;(G.con[m.id]||p).visto=Date.now();
@@ -101,7 +107,7 @@ const Pulsador=(()=>{
  function reloj1(){
   const t=Date.now(),dt=Math.min(1500,t-(antes||t));antes=t;if(typeof G==='undefined'||!jugando()){if(voz)calla();return}
   if(eligiendo){if(voz)corta();G.pul.t+=dt;return}const P=G.pul,s=G.d.paso;
-  if(s==='suena'&&!voz&&!Object.keys(P.c).length&&G.d.oye&&!S.muted&&t-P.t>400&&(P.x.m||P.x.e||AU[P.x.au]))suena();if(voz&&S.muted)corta();
+  if(s==='suena'&&!voz&&!Object.keys(P.c).length&&G.d.oye&&!S.muted&&t-P.t>400&&(P.x.u||P.x.m||P.x.e||AU[P.x.au]))suena();if(voz&&S.muted)corta();
   if(s==='suena'&&Array.isArray(P.x.q)&&G.hasta){const n=Math.min(P.x.q.length,1+Math.floor((G.tot-quedan())/(G.tot/P.x.q.length)));if(n>G.d.pis.length){G.d.pis=P.x.q.slice(0,n);tick();pintar();emitir()}}
   if(P.q>0){P.q-=dt;if(P.q<=0){P.q=0;if(s==='suena')decide();else if(s==='listo')ya();else if(s==='pulsado'&&G.d.tarde&&!G.d.ver)falla();else if(s==='sabido')siguiente()}}}
  setInterval(reloj1,100);
