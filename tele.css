@@ -1,5 +1,5 @@
 /* Pantalla de la tele: letra grande, nada recortado, suspense y podio. Se carga después de sala.css */
-.entele{font-size:clamp(16px,min(1.75vw,3.1vh),44px)}
+.entele{font-size:clamp(14px,min(1.75vw,3.1vh),44px)}
 .entele .note,.entele .status{font-size:.95em}
 .entele .btn.sm{font-size:.95em}
 .entele .hoja,.entele .podium{padding:2.6vh 3vw}
@@ -27,7 +27,9 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 /* la mesa no pasa de su hueco: las caras encogen antes que pisar los ajustes */
 .salag{grid-template-rows:minmax(0,1fr)}.salag>div:last-child{display:flex;flex-direction:column;min-height:0;max-height:100%}
 .salag .mesa{min-height:0;grid-auto-rows:minmax(0,1fr)}.salag .silla{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}.salag .silla .cara{flex:0 1 auto;min-height:0;max-width:100%}.salag .silla b{flex:none;max-width:100%}
-.mesa.llena:has(.silla:nth-child(17)){grid-template-columns:repeat(5,minmax(0,1fr))}.mesa.llena:has(.silla:nth-child(21)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.mesa.llena:has(.silla:nth-child(17)){grid-template-columns:repeat(5,minmax(0,1fr))}.salag .mesa.llena:has(.silla:nth-child(17)) b{font-size:.68em}.mesa.llena:has(.silla:nth-child(21)){grid-template-columns:repeat(6,minmax(0,1fr))}.salag .mesa.llena:has(.silla:nth-child(21)) b{font-size:.55em}
+/* más de 16: tres filas de fichas, bajitas, para que se lean los nombres */
+#fichas.muchos:has(.fi:nth-child(17)){gap:.18em .4em}#fichas.muchos:has(.fi:nth-child(17)) .fi{padding-block:0;border-width:2px!important}#fichas.muchos:has(.fi:nth-child(17)) .fi b{font-size:.92em}
 .eqs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em;margin-top:.5em;align-items:start}
 .eq h3{background:var(--c);color:var(--cr);padding:.2em .4em;font-size:1.05em;text-align:center}
 .eqs .eq{background:var(--card);border:var(--bd)}.eqs button{display:flex;align-items:center;gap:.3em;width:100%;min-height:min(44px,5.6vh);padding:.05em .3em;border:0;border-top:1px solid var(--line);background:none;text-align:left}
@@ -49,7 +51,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 /* el título y los botones no encogen; las reglas ocupan lo que quede: tele.js ajusta --z hasta que caben y, si ni así, se desplazan */
 .titj{font-size:calc(var(--z,1)*min(4.6vw,8.4vh))}
 .cartel{grid-template-rows:minmax(0,1fr);--z:1}.cartel>div:last-child{display:flex;flex-direction:column;justify-content:center;min-height:0;height:100%}
-.cartel :is(.titj,.pie){flex:none}.cartel .pasos{position:relative;flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;margin:.7em 0;font-size:calc(var(--z)*1em)}.cartel .pie{margin-top:.2em}.cartel .ill{max-height:100%;min-height:0}
+.cartel :is(.titj,.pie){flex:none}.cartel .pasos{position:relative;flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;margin:.7em 0;font-size:calc(var(--z)*1em)}.cartel .pie{margin-top:.2em}.cartel .ill{align-self:stretch;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:center}.cartel .ill>*{max-height:100%;object-fit:contain}
 /* centro: --z lo ajusta tele.js para que todo quepa */
 .centro{position:relative;--z:1}
 .entele .juego{padding-bottom:2.6vh;grid-template-rows:auto minmax(0,1fr) auto}
@@ -58,6 +60,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .entele .card>.note{font-size:calc(max(.8,var(--z))*1.1em);margin:0}
 .centro .filas{font-size:calc(max(.68,var(--z))*1.15em);gap:.35em .5em;margin-top:.3em}
 .fl{padding:.22em .6em}.fl b{white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.entele .centro .filas:has(.fl:nth-child(17)){font-size:calc(max(.5,var(--z))*1.15em)}
 .entele .juego>.centro>.tgw img{max-height:calc(100dvh - 17em)}
 .revt{height:100%}.revt>div{min-height:0}.revt .tgw img{max-height:calc(var(--z)*31vh)}.revt .map{max-height:calc(var(--z)*40vh)}.entele .centro .revt .ans{font-size:calc(var(--z)*min(5.6vw,9.5vh))}.entele .centro .revt .q2{font-size:calc(var(--z)*1.25em)}
 .revt .cred{font-size:max(13px,.62em)}
@@ -104,16 +107,16 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .podium[data-paso="1"],.podium[data-paso="2"],.podium[data-paso="3"]{animation:none}
 .podium[data-paso="3"] h2{animation:sello .45s backwards;color:var(--red)}.podium[data-paso="3"] .c1 .ret{animation:salta .6s .3s 5 alternate ease-in-out}.podium[data-paso="3"] .menc>div{animation:suelta .45s calc(1s + var(--d,0s)) backwards}
 @keyframes salta{to{transform:translateY(-.25em) rotate(-3deg)}}
-.resto{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em 1em;margin:0;font:400 1em/1.25 var(--tit)}
+.resto{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em 1em;margin:0;font:400 1em/1.25 var(--tit)}.podium .resto:has(>:nth-child(14)){font-size:.8em;line-height:1.2}
 .menc{display:flex;justify-content:center;gap:1em}.menc>div{flex:0 1 22em;background:var(--card);border:var(--bd);box-shadow:3px 4px 0 #221c1566;padding:.2em .7em;line-height:1.15;transform:rotate(-.8deg)}.menc>div:nth-child(2){transform:rotate(.7deg);--d:.25s}.menc>div:nth-child(3){--d:.5s}
 .menc span{display:block;font-size:.85em;font-style:italic;color:var(--mut)}.menc b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}
-@media (max-width:860px){.entele #fichas.muchos{grid-template-columns:repeat(6,minmax(0,1fr))}.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.entele #fichas.muchos{grid-template-columns:repeat(6,minmax(0,1fr))}.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
 /* respuestas largas: el nombre arriba y el texto debajo */
 .fl.largo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5em}.fl.largo span{grid-column:1/-1;grid-row:2;text-align:left}
 .hojap .blk{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;justify-content:center;gap:0 .5em;padding-inline:.3em;min-height:max-content}
 .lleno .ret .cara{height:min(10vh,5.2em)}.lleno .pod .c2{padding-top:1vh}.lleno .pod .c3{padding-top:2vh}
 .pod .col{grid-template-columns:100%;justify-content:stretch}
-.lleno .ret .cara{height:min(12vh,6.2em)}@media (max-height:600px){.lleno .ret .cara{height:7vh}.lleno .pod .tn{line-height:1}}
+.lleno .ret .cara{height:min(12vh,6.2em)}@media (max-height:600px){.lleno .ret .cara{height:6vh}.lleno .pod .tn{line-height:1}}@media (max-height:440px){.lleno .menc{display:none}}/* antes el nombre de quien gana que las menciones */
 /* con muchos jugadores, el «+3» tapa un momento la cifra y deja ver el nuevo total */
 .muchos .fi i{top:auto;bottom:.1em;right:.2em;animation:mas 3s .5s both}
 @keyframes mas{0%{transform:rotate(9deg) scale(2.4);opacity:0}10%,85%{transform:none;opacity:1}100%{opacity:0}}
@@ -127,7 +130,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .fl.mia{grid-column:1/-1;outline:3px dashed var(--yel);outline-offset:-1px}.fl.mia button{font:inherit;color:inherit;background:#0003;border:2px solid currentColor;min-height:44px;padding:.1em .5em;margin:.1em 0}
 .muchos .fi{gap:.3em}.muchos .fi span{font-size:.8em}
 /* juicio con mucha gente: el nombre y las respuestas, seguidos */
-.entele .centro .densas{font-size:calc(max(.6,var(--z))*1.15em);gap:.2em .35em;margin-top:0}.card:has(.densas){padding:.3em .5em}.densas .fl{display:block;padding:.12em .45em;line-height:1.12}.densas .fl span{text-align:left;line-height:1.12}.densas .fl b{margin-right:.4em}.densas .fl i{float:right;margin-left:.3em}.densas .fl.mia button{margin:0;min-height:36px;padding:0 .4em}
+.entele .centro .densas{font-size:calc(max(.5,var(--z))*1.15em);gap:.2em .35em;margin-top:0}.card:has(.densas){padding:.3em .5em}.densas .fl{display:block;padding:.12em .45em;line-height:1.12}.densas .fl span{text-align:left;line-height:1.12}.densas .fl b{margin-right:.4em}.densas .fl i{float:right;margin-left:.3em}.densas .fl.mia button{margin:0;min-height:36px;padding:0 .4em}
 /* al volver a abrir la tele */
 #sigue{width:min(92vw,900px);background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(18px,3vh,34px)}#sigue::backdrop{background:#1a120bcc}#sigue h2{font-size:1.9em}#sigue p{margin:.5em 0}#sigue .row{justify-content:flex-end;margin-top:1em}
 

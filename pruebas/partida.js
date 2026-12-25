@@ -109,7 +109,7 @@ class Sala{
   const s=G.isla;comprueba(s&&s.gana&&s.f.find(f=>f.id===s.gana).pos===s.n,this.id+': una ficha llega a la cima en '+s.r+' rondas');comprueba(!this.fases.some(f=>['ruleta','gira','tabla'].includes(f.fase)),this.id+': no salen la ruleta ni la tabla');
   if(this.op.vistos)this.notas.forEach(([j,o,p])=>{comprueba(Object.keys(p).length>0,`${this.id}: ${j} da turrones`);apunta('   '+j+' '+JSON.stringify(p)+' → '+o)});
   comprueba(this.tiros>3,this.id+': los móviles tiran el dado ('+this.tiros+' veces)');const cojas=this.rondas.filter(r=>r.resp<r.presentes);if(!this.op.irregular)comprueba(!cojas.length,this.id+': todas las respuestas llegan a la tele'+(cojas.length?' — faltan en '+cojas.map(r=>r.juego+' '+r.resp+'/'+r.presentes):''));
-  const igual=r=>r.E&&r.E.fase==='podio'&&(r.q('.ism')||r.q('[data-m=jlleva]'))&&r.E.isla.fs.every(f=>s.f.find(x=>x.id===f.id).pos===f.s);await hasta(()=>this.robots.every(igual),12000);comprueba(this.robots.every(igual),this.id+': los móviles acaban en el podio con las mismas casillas');
+  const igual=r=>r.E&&r.E.fase==='podio'&&(r.q('.ism')||!G.j[r.M.id]&&G.con[r.M.id])/* los de reserva del equipo solo ven con quién van */&&r.E.isla.fs.every(f=>s.f.find(x=>x.id===f.id).pos===f.s);await hasta(()=>this.robots.every(igual),12000);comprueba(this.robots.every(igual),this.id+': los móviles acaban en el podio con las mismas casillas');
   this.robots.forEach(r=>r.avisos.forEach(a=>comprueba(false,r.nombre+' '+a)))}
  cierra(){clearInterval(this.reloj)}
 }
@@ -764,7 +764,7 @@ const CASOS={
    await enFase(s,'cartel',G=>G.hechos.length===n+1&&!G.prueba);const a=foto(),j=s.G.juego;await enFase(s,'jugar',G=>!!G.prueba);comprueba(await hasta(sellos,6000),j+': sello de prueba en la tele y en todos los móviles');const q=JSON.stringify([s.G.d.q,s.G.d.cat,s.G.it]);
    if(n===0){await s.recargaTele();comprueba(s.G.prueba&&s.G.fase==='jugar'&&JSON.stringify([s.G.d.q,s.G.d.cat,s.G.it])===q&&await hasta(sellos,8000),'al recargar la tele a media prueba sigue siendo prueba')}
    if(n===1){comprueba(await hasta(()=>s.robots.find(r=>r.toca('[data-m=prueba][data-a=deja]')),8000),j+': se deja a medias desde el móvil')}
-   else{await enFase(s,'reveal',G=>!!G.prueba);if(n===2){await s.recargaTele();comprueba(s.G.prueba&&s.G.fase==='reveal','al recargar la tele con el resultado de la prueba delante, sigue siendo prueba')}}
+   else{await enFase(s,'reveal',G=>!!G.prueba);if(n===2){s.pausada=true;/* que nadie pase de pantalla mientras se recarga */await pausa(300);if(s.G.prueba&&s.G.fase==='reveal'){await s.recargaTele();comprueba(s.G.prueba&&s.G.fase==='reveal','al recargar la tele con el resultado de la prueba delante, sigue siendo prueba ('+s.G.fase+')')}else comprueba(false,'ya habían pasado antes de recargar');s.pausada=false}}
    await enFase(s,'cartel',G=>!G.prueba);const b=foto();comprueba(a===b,j+': turrones, rachas, ronda, papeles y juegos, como antes'+(a===b?'':' — '+a+' / '+b));
    await enFase(s,'jugar',G=>!G.prueba&&G.hechos.length===n+1);comprueba(s.G.ronda===1&&JSON.stringify([s.G.d.q,s.G.d.cat,s.G.it])!==q,j+': la primera de verdad es la ronda 1 y trae otra pregunta')}}},
  caraeq:{t:'Cara a cara por equipos de varios móviles',n:6,op:{irregular:true,porEq:1,antes:"G.cfg.eq=2;G.cfg.juegos=['c_telepatia','c_robar'];emitir()",juegos:['c_telepatia','c_robar']}},

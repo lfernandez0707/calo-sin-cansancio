@@ -5,6 +5,8 @@
    Controles: en st.ctrl, uno antes de cada barco y otro antes de la cima. Nadie pasa de largo: se para ahí, y en su siguiente turno lo intenta con sus dados
    (turno → rueda → (dobles) → control). Si lo supera sigue con lo que ha sacado; cada fallo pide un punto menos la vez siguiente. f.ok: los ya superados; f.ay: los fallos.
    Cueva: la casilla «pozo» lleva a un camino aparte. f.cue es la casilla de la cueva y f.pos no cambia: se vuelve por donde se cayó. Dentro no llegan regalos ni duelos.
+   Las que se eligen (juntos, doble, trueque, maquina): casilla → elige → (eligefin). En st.c: ops, lo que se puede elegir; el, lo elegido; def, lo que vale si nadie contesta.
+   Trampas puestas, en st.tr; trueques de dado pendientes, en st.trq; st.nieve, la ronda en que todos tiran un solo dado normal. Nada de esto deja saltarse un control.
    Duelo: casilla → apuesta (quien mira) → duelo (se juega) → duelofin → premio (avanza o roba). Uno contra todos: casilla → contra (se juega) → contrafin.
    Todo sorteo se guarda en st antes de enseñarse: al recargar la tele no se vuelve a sortear.
    Una casilla a la que se llega por el efecto de otra no hace nada, y «tira otra vez» sale una sola vez por turno: no hay cadenas sin fin. */
@@ -23,9 +25,11 @@ const IslaMotor=(()=>{
  const controles=n=>{const k=Math.max(1,Math.round(n/POR));return Array.from({length:k},(_,v)=>({pos:v<k-1?POR*(v+1)-1:n-1,t:v===k-1?'cima':(k-v)%2?'muralla':'bola'}))};
  /* la cueva: qué hay en cada casilla; la salida va detrás de la última. A la tercera tirada se sale sí o sí */
  const CUEVA=['normal','normal','cvoro','cvgru','normal','cvsaco'],SALIDA=CUEVA.length,TOPE=3,EMPUJON=3,GRUNON=2;
+ /* las casillas nuevas: lo que avanzan los dos del trineo, lo que quita la trampa, y las cajas de la fábrica */
+ const JUNTOS=3,CEPO=2,MAQUINA={mas:5,menos:-2,otra:0},FABRICA=[['cinta',2],['maquina',2]];
  const dentro=f=>!!f&&f.cue!==undefined;
  /* reparto de casillas, por cada diez. Lo demás son normales */
- const REPARTO=[['avanza',1.5],['retrocede',.8],['duelo',.8],['contra',.25],['otra',.9],['cambio',.6],['reto',.8],['sorpresa',1.4],['pozo',.35]];
+ const REPARTO=[['avanza',1],['retrocede',.4],['duelo',.6],['contra',.25],['otra',.8],['cambio',.5],['reto',.7],['sorpresa',1.1],['pozo',.35],['juntos',.4],['doble',.4],['nevada',.2],['trueque',.3],['cepo',.4]];
  const al=(rnd,n)=>Math.floor(rnd()*n),clon=x=>JSON.parse(JSON.stringify(x));
 
  /* el camino: de la 0 (la playa) a la n (la cima). Las tres primeras y la última antes de la cima son normales */
@@ -36,6 +40,9 @@ const IslaMotor=(()=>{
   /* repartidas a lo largo: a cada una le toca su tramo del camino, y nunca dos iguales seguidas */
   const paso=libres.length/l.length;l.forEach((t,k)=>{let i=Math.min(libres.length-1,Math.floor(k*paso+rnd()*paso));cas[libres[i]]=t});
   for(let i=4;i<n-1;i++)if(cas[i]!=='normal'&&cas[i]===cas[i-1])cas[i]='normal';
+  /* las de la fábrica, que es la isla anterior a la montaña: ocupan sitio de las que solo empujan */
+  const fab=Math.round(n/POR)-2;if(fab>=0&&!sin.includes('cinta')){const l=FABRICA.flatMap(([t,k])=>Array(k).fill(t)),h=libres.filter(i=>Math.floor(i/POR)===fab),paso=h.length/l.length;
+   ['cinta','maquina','cinta','maquina'].forEach((t,k)=>{const v=h.filter((i,j)=>Math.floor(j/paso)===k),m=v.filter(i=>['normal','avanza','retrocede'].includes(cas[i])),q=m.length?m:v;cas[q[al(rnd,q.length)]]=t})}
   /* al menos una de cada */
   MEZCLA.forEach(([t])=>{if(cas.includes(t))return;const h=libres.filter(i=>cas[i]==='normal'&&cas[i-1]!==t&&cas[i+1]!==t);if(h.length)cas[h[al(rnd,h.length)]]=t});
   return cas}
@@ -52,14 +59,17 @@ const IslaMotor=(()=>{
  /* res: {ficha: nota del minijuego}; más es mejor. Quien empata tira antes si va más abajo. Sin notas (minijuego saltado), solo el dado normal */
  function ordena(st,res,rnd){
   const hay=!!res&&Object.keys(res).length>0,x=id=>hay&&res[id]!==undefined?res[id]:-Infinity;
-  st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&extra(i,st.f.length)?[NORMAL,extra(i,st.f.length)]:[NORMAL]}));
+  const nev=st.nev=st.nieve===st.r?1:0;/* nieva: un dado normal para todos, y lo guardado espera */
+  st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&!nev&&extra(i,st.f.length)?[NORMAL,extra(i,st.f.length)]:[NORMAL]}));
+  /* los trueques: cada uno con el dado de premio del otro, tire cuando tire */
+  if(hay&&!nev){(st.trq||[]).forEach(({a,b})=>{const x=st.orden.find(o=>o.id===a),y=st.orden.find(o=>o.id===b);if(x&&y){[x.dados,y.dados]=[y.dados,x.dados];x.tr=b;y.tr=a}});delete st.trq}
   /* el dado de oro de la cueva se guarda hasta que hace falta */
-  st.orden.forEach(o=>{const f=de(st,o.id);if(f.oro&&o.dados[1]!==EXTRA[0]){o.dados=[NORMAL,EXTRA[0]];o.cue=1;delete f.oro}});
+  st.orden.forEach(o=>{const f=de(st,o.id);if(f.oro&&!nev&&o.dados[1]!==EXTRA[0]){o.dados=[NORMAL,EXTRA[0]];o.cue=1;delete f.oro}});
   st.i=0;st.otra=0;st.sin=hay?0:1;delete st.antes;return pon(st,'orden')}
  const echa=(d,rnd)=>{const c=caras(d);return c[al(rnd,c.length)]},total=st=>st.sale.reduce((a,b)=>a+b,0)+(st.dob||0);
  /* la copia para «repetir la tirada»: una sola, sin copias dentro. Y el historial de turnos: cómo estaba todo al empezar cada uno, los últimos seis */
  const copia=st=>{const {antes,hist,...lim}=st;st.antes=JSON.stringify(lim);apunta(st)};
- function apunta(st){const h=st.hist=st.hist||[];if(!st.orden[st.i]||h.some(x=>x.r===st.r&&x.i===st.i))return;h.push(clon({r:st.r,i:st.i,f:st.f,orden:st.orden,sin:st.sin||0}));if(h.length>6)h.shift()}
+ function apunta(st){const h=st.hist=st.hist||[];if(!st.orden[st.i]||h.some(x=>x.r===st.r&&x.i===st.i))return;h.push(clon({r:st.r,i:st.i,f:st.f,orden:st.orden,sin:st.sin||0,nev:st.nev||0,...(st.nieve?{nieve:st.nieve}:{}),...(st.tr?{tr:st.tr}:{}),...(st.trq?{trq:st.trq}:{})}));if(h.length>6)h.shift()}
  function tira(st,rnd){
   if(st.paso!=='turno')return st;copia(st);
   const d=st.otra?[NORMAL]:st.orden[st.i].dados;st.dados=d;st.sale=d.map(c=>echa(c,rnd));
@@ -107,7 +117,8 @@ const IslaMotor=(()=>{
  /* al caer se decide ya todo lo que va a pasar, y se enseña antes de hacerlo */
  function cae(st,rnd){
   const id=actual(st),f=de(st,id);if(!f)return finTurno(st);let t=dentro(f)?CUEVA[f.cue]:st.cas[f.pos];if(t==='pozo'&&st.sube)return finTurno(st);/* acaba de salir por ahí */
-  const otras=st.f.filter(x=>x.id!==id),k=enControl(st,f);if(k)t='control';const c={t};if(k)c.k=k.t;if(t==='cvgru')c.q=-GRUNON;
+  const otras=st.f.filter(x=>x.id!==id),k=enControl(st,f),tr=!dentro(f)&&!k&&(st.tr||[]).find(x=>x.pos===f.pos);if(k)t='control';
+  if(tr){st.tr=st.tr.filter(x=>x!==tr);st.c={t:'pillado',q:-CEPO,de:tr.de};return pon(st,'casilla')}const c={t};if(k)c.k=k.t;if(t==='cvgru')c.q=-GRUNON;
   if(t==='normal'||t==='salida'||t==='otra'&&st.otra)return finTurno(st);
   if(t==='avanza')c.q=AVANZA[0]+al(rnd,AVANZA[1]-AVANZA[0]+1);if(t==='retrocede')c.q=-ATRAS[0]-al(rnd,ATRAS[1]-ATRAS[0]+1);if(t==='otra')c.otra=1;
   /* el cambio: con cualquiera, vaya delante o detrás. Se sortea aquí; el dado de la «rifa» solo lo enseña */
@@ -115,6 +126,11 @@ const IslaMotor=(()=>{
   if(t==='duelo'){const otras=st.f.filter(x=>x.id!==id&&!dentro(x));if(!otras.length)return finTurno(st);/* contra quien va por delante, si hay alguien; si no, contra quien más cerca le sigue */
    const d=otras.filter(x=>x.pos>=f.pos).sort((a,b)=>b.pos-a.pos)[0]||otras.sort((a,b)=>b.pos-a.pos)[0];c.con=d.id}
   if(t==='sorpresa')c.k=saca(st,f,rnd);
+  if(t==='juntos'){const l=otras.filter(x=>!dentro(x)).sort((a,b)=>a.pos-b.pos);c.ops=l.map(x=>x.id);c.def=c.ops[0];c.q=JUNTOS}
+  if(t==='doble'){const h=(st.hist||[]).find(h=>h.r===st.r&&h.i===st.i),g=h&&h.f.find(x=>x.id===id);c.ops=['planta','tira'];c.def='planta';c.q=total(st);c.ini=Math.min(f.pos,g?g.pos:Math.max(0,f.pos-c.q));c.d=echa(NORMAL,rnd)}
+  if(t==='trueque'){if(!otras.length||st.nieve===st.r+1)c.q=1;else{c.ops=otras.map(x=>x.id);c.def=(st.orden.find(o=>c.ops.includes(o.id))||{id:c.ops[0]}).id}}
+  if(t==='cepo'){let l=[];for(let i=f.pos+2;i<st.n-1;i++)if(st.cas[i]==='normal'&&i%POR&&!(st.ctrl||[]).some(x=>x.pos===i)&&!(st.tr||[]).some(x=>x.pos===i))l.push(i);l=l.slice(0,6);if(l.length)c.pon=l[al(rnd,l.length)];else c.q=1}
+  if(t==='maquina'){const l=['mas','menos',st.otra?'mas':'otra'];for(let i=2;i;i--){const j=al(rnd,i+1);[l[i],l[j]]=[l[j],l[i]]}c.cajas=l;c.ops=['0','1','2'];c.def='1'}
   st.c=c;return pon(st,'casilla')}
  function permuta(st){const f=de(st,actual(st)),o=de(st,st.c.con);if(!f||!o)return finTurno(st);['pos','cue','ct','saco'].forEach(k=>{const v=f[k];f[k]=o[k];o[k]=v;[f,o].forEach(x=>{if(x[k]===undefined)delete x[k]})});deja(st,f);deja(st,o);return pon(st,'cambio')}
  /* después de leer la casilla */
@@ -127,16 +143,38 @@ const IslaMotor=(()=>{
   if(c.t==='cvoro'){f.oro=1;return finTurno(st)}
   if(c.t==='cvsaco'){f.saco=1;return finTurno(st)}
   if(c.t==='cvgru')return mueve(st,[{id,q:c.q,cue:1}]);
+  if(c.t==='pillado')return mueve(st,[{id,q:c.q}]);
+  /* la cinta lleva a la siguiente que haga algo, y esa sí cuenta: siempre va hacia delante, así que se acaba. Un control la para */
+  if(c.t==='cinta'){let j=f.pos+1;while(j<st.n-1&&st.cas[j]==='normal'&&!enControl(st,f,j))j++;mueve(st,[{id,q:j-f.pos,regalo:1}]);if(st.paso==='anda')st.ef=0;return st}
+  if(c.t==='nevada'){st.nieve=st.r+1;return finTurno(st)}
+  if(c.t==='cepo'&&c.pon){(st.tr=st.tr||[]).push({pos:c.pon,de:id});return finTurno(st)}
+  if(c.ops){c.ops=c.ops.filter(x=>!esFicha(c)||de(st,x));if(c.ops.length>1)return pon(st,'elige');if(c.ops.length)return elegido(st,c.ops[0])}
+  if(['juntos','trueque','cepo'].includes(c.t))return mueve(st,[{id,q:c.q,regalo:1}]);
   if(c.t==='duelo')return!de(st,c.con)?finTurno(st):pon(st,st.f.length>2?'apuesta':'duelo');
   if(c.t==='contra')return pon(st,'contra');
   if(c.t==='reto')return pon(st,'reto');
   if(c.t==='sorpresa')return mueve(st,SORPRESAS[c.k].hace(st,f));
   return finTurno(st)}
- /* reto: sí o no. apuesta: {ficha: a quién}. duelo: ficha que gana, o '' si nadie. premio: 'roba' o 'avanza'.
+ const esFicha=c=>c.t==='juntos'||c.t==='trueque';
+ /* ya se sabe qué se elige. x que no valga, o nada: lo de por defecto */
+ function elegido(st,x){
+  const c=st.c,id=actual(st);if(!c||!c.ops||!c.ops.length)return finTurno(st);if(!c.ops.includes(x)){x=c.ops.includes(c.def)?c.def:c.ops[0];c.solo=1}c.el=x;
+  /* los dos a la vez, casilla a casilla */
+  if(c.t==='juntos'){c.con=x;return mueve(st,Array.from({length:2*JUNTOS},(_,i)=>({id:i%2?x:id,q:1,regalo:1})))}
+  if(c.t==='trueque')(st.trq=st.trq||[]).push({a:id,b:x});
+  if(c.t==='doble'&&x==='planta')return finTurno(st);
+  return pon(st,'eligefin')}
+ function trasElegir(st){
+  const c=st.c,id=actual(st),f=de(st,id);if(!c||!f)return finTurno(st);
+  if(c.t==='doble')return mueve(st,[c.d%2?{id,q:c.ini-f.pos}:{id,q:c.q,regalo:1}]);
+  if(c.t==='maquina'){const k=c.cajas[+c.el];if(k==='otra'){c.otra=1;return finTurno(st)}return mueve(st,[{id,q:MAQUINA[k],...(k==='mas'?{regalo:1}:{})}])}
+  return finTurno(st)}
+ /* reto: sí o no. elige: una de st.c.ops. apuesta: {ficha: a quién}. duelo: ficha que gana, o '' si nadie. premio: 'roba' o 'avanza'.
     contra: {ella:1} si engaña quien ha caído; {caza:[fichas]} si la pillan */
  function resuelve(st,x){
   if(st.paso==='reto'){st.c.ok=x?1:0;return pon(st,'retofin')}
   if(st.paso==='duelo'){st.c.gana=de(st,x)?x:'';return pon(st,'duelofin')}
+  if(st.paso==='elige')return elegido(st,x);
   if(st.paso==='apuesta'){st.c.ap=x||{};return pon(st,'duelo')}
   if(st.paso==='premio')return cobra(st,x==='roba');
   if(st.paso==='contra'){st.c.ella=x&&x.ella?1:0;st.c.caza=(x&&x.caza||[]).filter(i=>de(st,i)&&!dentro(de(st,i))&&i!==actual(st));return pon(st,'contrafin')}return st}
@@ -154,6 +192,8 @@ const IslaMotor=(()=>{
   if(p==='anda')return pasito(st);
   if(p==='cae')return cae(st,rnd);
   if(p==='casilla')return efecto(st);
+  if(p==='elige')return elegido(st);
+  if(p==='eligefin')return trasElegir(st);
   if(p==='rifa')return permuta(st);
   if(p==='cambio'||p==='pozo')return finTurno(st);
   if(p==='retofin')return st.c.ok?mueve(st,[{id:actual(st),q:PREMIO_RETO,regalo:1}]):finTurno(st);
@@ -170,7 +210,10 @@ const IslaMotor=(()=>{
  const puedeAntes=st=>!['cima','juego'].includes(st.paso)&&previos(st).length>0;
  function turnoAntes(st){
   if(!puedeAntes(st))return false;const h=previos(st).at(-1),v=clon(h);st.hist=st.hist.slice(0,st.hist.indexOf(h));
-  st.f=[...v.f.filter(x=>de(st,x.id)),...st.f.filter(x=>!v.f.some(y=>y.id===x.id))];Object.assign(st,{r:v.r,i:v.i,orden:v.orden,sin:v.sin,otra:0,c:null,ctl:null,anda:[],ef:0,echa:0,sube:0});delete st.antes;delete st.gana;return pon(st,'turno')}
+  st.f=[...v.f.filter(x=>de(st,x.id)),...st.f.filter(x=>!v.f.some(y=>y.id===x.id))];['nieve','tr','trq'].forEach(k=>{if(v[k])st[k]=v[k];else delete st[k]});st.nev=v.nev||0;Object.assign(st,{r:v.r,i:v.i,orden:v.orden,sin:v.sin,otra:0,c:null,ctl:null,anda:[],ef:0,echa:0,sube:0});delete st.antes;delete st.gana;return pon(st,'turno')}
+ /* la casilla no cuenta: se queda donde ha caído y sigue el turno siguiente */
+ const puedeAnular=st=>!!st.c&&st.c.t!=='control'&&['casilla','elige','eligefin'].includes(st.paso);
+ function anula(st){if(!puedeAnular(st))return false;if(st.paso==='eligefin'&&st.c.t==='trueque'&&st.trq)st.trq.pop();st.c=null;return finTurno(st)}
  /* dar por superado (ok) o fallado un reto: la pregunta del atajo, o el control de quien tira, haya tirado ya o no. Después sigue solo, como si hubiera salido así */
  const suCtl=st=>{const f=de(st,actual(st));return f&&!dentro(f)&&['turno','rueda','dobles','control'].includes(st.paso)?st.ctl||enControl(st,f)||null:null};
  const puedeDecidir=st=>!!st.c&&['reto','retofin'].includes(st.paso)||!!suCtl(st);
@@ -184,11 +227,11 @@ const IslaMotor=(()=>{
  function mete(st,id){if(de(st,id)||st.f.length>3)return false;st.f.push({id,pos:Math.min(...st.f.map(x=>x.pos),st.n-1)});return true}
  function saca1(st,id){
   if(!de(st,id))return st;const suyo=actual(st)===id||st.c&&st.c.con===id,en=!['mapa','juego','orden','cima'].includes(st.paso);
-  st.f=st.f.filter(x=>x.id!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
+  st.f=st.f.filter(x=>x.id!==id);if(st.trq)st.trq=st.trq.filter(x=>x.a!==id&&x.b!==id);if(st.c&&st.c.ops&&esFicha(st.c))st.c.ops=st.c.ops.filter(x=>x!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
   /* también del historial: sus turnos, y su hueco en el orden de los demás */
   st.hist=(st.hist||[]).filter(h=>h.orden[h.i].id!==id);st.hist.forEach(h=>{h.f=h.f.filter(x=>x.id!==id);if(h.r===st.r&&!(en&&actual(st)===id)){const k=h.orden.findIndex(o=>o.id===id);if(k>=0){h.orden.splice(k,1);if(k<h.i)h.i--}}});
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
-  if(en&&suyo){st.c=null;return finTurno(st)}/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
- return{TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,METAL,extra,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,mover,mete,saca:saca1,clon};
+  if(en&&suyo){st.c=null;return finTurno(st)}/* se ha ido el último a quien podía elegir */if(st.paso==='elige'&&!st.c.ops.length)return finTurno(st);/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
+ return{JUNTOS,CEPO,MAQUINA,esFicha,puedeAnular,anula,TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,METAL,extra,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;

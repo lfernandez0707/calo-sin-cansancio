@@ -35,7 +35,7 @@ const RED='async function conectar(c,tele,oye,vivo){window.OYE=oye;setTimeout(()
 
 /* ---------- lo que se mide en cada pantalla ---------- */
 const MIDE=`window.MIDE=TEX=>{
- const W=innerWidth,H=innerHeight,l=[],raiz=document.documentElement,D=[...document.querySelectorAll('dialog[open],[aria-modal=true]:not([hidden]),.mvw.grande')].pop(),cu=document.body,app=document.getElementById('app');
+ const W=innerWidth,H=innerHeight,l=[],raiz=document.documentElement,D=[...document.querySelectorAll('dialog[open],[aria-modal=true]:not([hidden]),#tuto:not([hidden]),.mvw.grande')].pop(),cu=document.body,app=document.getElementById('app');
  const ES=new Map(),cs=e=>{let s=ES.get(e);if(!s)ES.set(e,s=getComputedStyle(e));return s},num=x=>parseFloat(x)||0;
  const ve=e=>{if(e.checkVisibility&&!e.checkVisibility())return false;for(let p=e;p&&p!==raiz;p=p.parentElement){const s=cs(p);if(s.display==='none'||s.visibility==='hidden'&&p===e||+s.opacity<.05)return false}return cs(e).visibility!=='hidden'};
  const clase=e=>e.closest('.anon')?'rótulo':e.tagName.toLowerCase()+(e.id?'#'+e.id:typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):''),

@@ -3,8 +3,9 @@
      moviles     'todos'    necesita que mucha gente vote o conteste con su móvil · 'equipo' va bien con un móvil por equipo · 'ninguno'
      minMoviles  con menos móviles no tiene gracia: la ruleta y la isla no lo sacan solas (Juegos.cabe)
      rondas      un número, o [en la ruleta, en la isla], o una función. Sin decirlo: 3 con móvil y 1 en persona
-   El marcador del minijuego va en G.mar, y se suma al revelar cada ronda. En la ruleta son los turrones; en la isla, puntos por puesto:
-   uno por cada ficha que se supera en la ronda, porque allí lo que importa es el orden. */
+   El marcador del minijuego va en G.mar, y se suma al revelar cada ronda. En la ruleta son los turrones; en la isla, los mismos
+   números se llaman puntos, empiezan de cero en cada minijuego y solo deciden el puesto. A igualdad de puntos manda G.mar.f: una marca por
+   cada ficha que se supera en la ronda, porque en algunos juegos solo cobra la mejor y allí hace falta el orden de todas. */
 const Rondas=(()=>{
  const MUCHOS=5;/* con menos móviles, una votación no dice nada */
  const bandos=()=>Math.max(2,Math.min(4,porEquipos()?equipos().length:unMovil()?presentes():2));
@@ -30,14 +31,14 @@ const Rondas=(()=>{
   if(!is&&id==='trola')return Trola.rondas();if(!is&&id==='rosco')return Rosco.rondas();
   if(G.cfg.rondas)return G.cfg.rondas;/* solo para las pruebas */
   let r=j.rondas;if(Array.isArray(r))r=r[is?1:0];return typeof r==='function'?r():r}
- const TOPE=7*6e4;
+ const TOPE=7*6e4,PTS=7;/* lo más que da una ronda: 5 y 2 de propina */
  const cuenta=()=>G.hechos.length+'-'+G.juego,mar=()=>G.mar&&G.mar.c===cuenta()?G.mar:null;
  /* se alarga demasiado: no se empieza otra ronda. En el último juego de la noche no, que faltaría la de turrones dobles */
  const larga=()=>{const m=mar();return !!m&&(Isla.va()||!acabado())&&RAPIDO.includes(G.juego)&&G.juego!=='todo'&&Date.now()-m.t>TOPE};
  /* nadie alcanza ya al primero y los demás puestos no están empatados. Solo en la isla: en la ruleta cada ronda reparte turrones */
  function claro(){
   const m=mar();if(!m||!Isla.va()||G.juego==='todo')return false;const l=filas(),q=de(G.juego)-G.ronda;if(l.length<2||!q)return false;
-  return l[0].x-l[1].x>q*(l.length-1)&&new Set(l.map(o=>o.x)).size===l.length}
+  return l[0].x-l[1].x>q*PTS&&new Set(l.map(o=>o.x)).size===l.length}
  /* ¿va otra ronda de este juego? Lo preguntan seguir, los botones y «pasar» */
  const otra=()=>!!G.juego&&G.ronda<rondas()&&!faltan()&&!claro()&&!larga();
 
@@ -47,26 +48,28 @@ const Rondas=(()=>{
  /* desde anotar(), una vez por ronda. En «Probar» no se llega aquí */
  function apunta(pts){
   if(!mar())nueva();const m=G.mar;if(m.r>=G.ronda)return;m.r=G.ronda;m.u={};
-  if(!Isla.va()){lista().forEach(p=>{const n=pts[p.id]||0;m.p[p.id]=(m.p[p.id]||0)+n;if(n)m.u[p.id]=n});return}
-  if(G.isla.mini)return;const n=Isla.notas()||{},v=i=>n[i]===undefined?-Infinity:n[i],ids=G.isla.f.map(f=>f.id);
-  ids.forEach(i=>{const x=ids.filter(k=>v(k)<v(i)).length;m.f[i]=(m.f[i]||0)+x;m.u[i]=x})}
+  lista().forEach(p=>{const n=pts[p.id]||0;m.p[p.id]=(m.p[p.id]||0)+n;if(n)m.u[p.id]=n});
+  if(!Isla.va()||G.isla.mini)return;const n=Isla.notas()||{},v=i=>n[i]===undefined?-Infinity:n[i],ids=G.isla.f.map(f=>f.id);
+  ids.forEach(i=>{const x=ids.filter(k=>v(k)<v(i)).length;m.f[i]=(m.f[i]||0)+x})}
+ /* lo que se enseña junto a cada jugador: en la isla, los puntos de este minijuego; si no, sus turrones */
+ const de1=p=>Isla.va()?mar()&&G.mar.p[p.id]||0:p.s;
  const monedas=()=>G.juego==='todo'&&!!G.todo;
  /* de mejor a peor: [{id,n,c,js,x}] con una fila por ficha, equipo o jugador */
  function filas(){
   const m=mar();if(!m)return[];const cl=clasif(),is=Isla.va(),mx=Math.max(1,...cl.map(x=>x.js.length));
-  const x=o=>monedas()?Math.round(media(o.js.map(p=>G.todo.mon[p.id]||0))):is?m.f[o.id]||0:porEquipos()?Math.round(media(o.js.map(p=>m.p[p.id]||0))*mx):m.p[o.id]||0;
-  const u=o=>monedas()?0:is?m.u[o.id]||0:porEquipos()?Math.round(media(o.js.map(p=>m.u[p.id]||0))*mx):m.u[o.id]||0;
-  return cl.map(o=>({id:o.id,n:o.n,c:o.c,js:o.js,x:x(o),u:u(o)})).sort((a,b)=>b.x-a.x)}
+  const x=o=>monedas()?Math.round(media(o.js.map(p=>G.todo.mon[p.id]||0))):porEquipos()?Math.round(media(o.js.map(p=>m.p[p.id]||0))*mx):m.p[o.id]||0;
+  const u=o=>monedas()?0:porEquipos()?Math.round(media(o.js.map(p=>m.u[p.id]||0))*mx):m.u[o.id]||0;
+  return cl.map(o=>({id:o.id,n:o.n,c:o.c,js:o.js,x:x(o),u:u(o),y:is&&!monedas()?m.f[o.id]||0:0})).sort((a,b)=>b.x-a.x||b.y-a.y)}
  /* para la isla: {ficha: puntos} de lo jugado, o null si no se ha acabado ninguna ronda */
- const notas=()=>mar()&&G.mar.r&&!G.isla.mini?Object.fromEntries(filas().map(o=>[o.id,o.x])):null;
+ const notas=()=>mar()&&G.mar.r&&!G.isla.mini?Object.fromEntries(filas().map(o=>[o.id,o.x*1000+o.y])):null;
  /* la tira que sale bajo la solución: cómo va el juego y, en la última ronda, quién lo gana */
  function tira(){
   const m=mar();if(!m||G.prueba||G.fase!=='reveal'||G.isla&&G.isla.mini||G.desem)return '';const sigue=otra(),R=rondas();if(R<2&&!Isla.va())return '';
-  const l=filas(),mx=l.length?l[0].x:0,top=l.filter(o=>o.x===mx),que=monedas()?'monedas':Isla.va()?'puntos':'turrones',nom=top.map(o=>o.n).join(', ').replace(/, ([^,]*)$/,' y $1');
-  const t=sigue?`Van ${G.ronda} de ${R}`:!mx?'Nadie puntúa':top.length>1?Isla.va()?'Empate: decide el dado':top.length>2||nom.length>24?'Empate arriba':'Empatan '+nom:'¡Gana '+nom+'!';
+  const l=filas(),mx=l.length?l[0].x:0,top=l.filter(o=>o.x===mx&&o.y===l[0].y),que=monedas()?'monedas':Isla.va()?'puntos':'turrones',nom=top.map(o=>o.n).join(', ').replace(/, ([^,]*)$/,' y $1');
+  const t=sigue?`Van ${G.ronda} de ${R}`:!mx&&!(l[0]&&l[0].y)?'Nadie puntúa':top.length>1?Isla.va()?'Empate: decide el dado':top.length>2||nom.length>24?'Empate arriba':'Empatan '+nom:'¡Gana '+nom+'!';
   /* solo los que caben con el nombre entero */
   let hueco=96-t.length*(sigue?1.8:2.3);const ver=l.filter((o,i)=>(hueco-=o.n.length+6)>(i<l.length-1?6:0)||!i);
-  return `<div class="rdt ${sigue?'':'fin'}"><b>${esc(t)}</b><ol aria-label="Marcador del juego, en ${que}">${ver.map(o=>`<li class="${!sigue&&mx&&o.x===mx?'gana':''}" style="--c:${o.c}"><span>${esc(o.n)}</span><i>${o.x}</i></li>`).join('')}${l.length>ver.length?`<li class="mas">+${l.length-ver.length}</li>`:''}</ol><small>${que}</small>${sigue&&auto1()?`<u style="animation-duration:${dur()}ms;animation-delay:-${Math.max(0,Date.now()-t0)}ms"></u>`:''}</div>`}
+  return `<div class="rdt ${sigue?'':'fin'}"><b>${esc(t)}</b><ol aria-label="Marcador del juego, en ${que}">${ver.map(o=>`<li class="${!sigue&&(mx||o.y)&&top.includes(o)?'gana':''}" style="--c:${o.c}"><span>${esc(o.n)}</span><i>${o.x}</i></li>`).join('')}${l.length>ver.length?`<li class="mas">+${l.length-ver.length}</li>`:''}</ol><small>${que}</small>${sigue&&auto1()?`<u style="animation-duration:${dur()}ms;animation-delay:-${Math.max(0,Date.now()-t0)}ms"></u>`:''}</div>`}
 
  /* ---- entre ronda y ronda pasa solo: da tiempo a leer la solución y no hay que estar pulsando ---- */
  const SEG={time:15,precio:12,linea:13,quien:12,reto:13},dur=()=>Math.round((SEG[G.juego]||11)*1000*Math.max(.8,RITMO[G.cfg.ritmo].x));
@@ -99,5 +102,5 @@ const Rondas=(()=>{
  const manoMovil=()=>`<h2>¿A quién habéis señalado?</h2><p class="qm">${esc(E.d.q)}</p>${E.d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}"><span></span><b>${esc(o.n)}</b><i>${o.si?'✓ Sale':''}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mano]');if(b&&typeof G!=='undefined'&&G&&!eligiendo){A();manoMarca(b.dataset.mano)}});
 
- return{TABLA,RAPIDO,MUCHOS,de,otra,nueva,apunta,filas,notas,tira,auto,claro,larga,cortable,corta,aMano,mano,manoCierra,manoMarca,manoPuntua,manoTele,manoFin,manoMovil}
+ return{de1,TABLA,RAPIDO,MUCHOS,de,otra,nueva,apunta,filas,notas,tira,auto,claro,larga,cortable,corta,aMano,mano,manoCierra,manoMarca,manoPuntua,manoTele,manoFin,manoMovil}
 })();

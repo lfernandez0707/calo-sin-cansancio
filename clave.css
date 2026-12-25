@@ -31,7 +31,7 @@ input::placeholder{font:600 .85em var(--txt);color:#7a6c54;text-transform:none}
 .cA{background:var(--rojo)!important;color:#fff!important}.cB{background:var(--azul)!important;color:#fff!important}.cN{background:#d9c69a!important;color:#4c3a22!important}.cX{background:#17110d!important;color:#fff!important}
 
 /* ================= tele ================= */
-.entele{height:100vh;overflow:hidden;font-size:clamp(15px,2.35vh,40px)}
+.entele{height:100vh;overflow:hidden;font-size:clamp(13px,2.35vh,40px)}
 .entele #app{height:100vh;display:flex;padding:1.4vh 1vw}
 .entele .solo{align-self:center}
 .sala{flex:1;display:grid;grid-template-columns:auto 1fr;gap:2vw;padding:2.6vh 2vw}

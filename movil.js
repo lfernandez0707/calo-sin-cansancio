@@ -78,7 +78,9 @@ function mvRepManda(){const p=E&&yo(),r=M.rp;if(p&&r&&E.fase==='elegir'&&r.k===E
 const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return false}redM.decir(o);return true};
 
 /* ---- piezas ---- */
-const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)+Juntos.quienes(p)}</b><span>${p.s} ${p.s===1?'turrón':'turrones'}</span></header>`};
+/* en la isla no hay turrones: la casilla de su ficha y, dentro de un minijuego, los puntos que lleva en él */
+const mvLlevo=p=>{const s=E.isla,f=s&&['isla','podio'].includes(E.fase)&&s.fs.find(x=>x.id===s.de[p.id]);return f?'Casilla '+f.s:p.s+' '+(s?p.s===1?'punto':'puntos':p.s===1?'turrón':'turrones')};
+const cabM=p=>{const m=mvRepDe(p);return `<header class="mc" style="--c:${p.c}">${caraSVG((m||p).f,p.c)}<b>${m?esc(m.n)+' <small>por '+esc(p.n)+'</small>':esc(p.n)+Juntos.quienes(p)}</b><span>${mvLlevo(p)}</span></header>`};
 const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.salta.q:'';if(!l.length)return '';
  if(!q)return '<button class="btn ghost" data-m="salta" data-q="menu">Cambiar o saltar…</button>';
  if(q==='juego')return `<p><b>¿Saltar «${esc(E.nombre)}» entero?</b> Lo ya ganado se conserva.</p><button class="btn red" data-m="saltasi" data-q="juego">Sí, saltar el juego</button><button class="btn ghost" data-m="salta" data-q="">No</button>`;

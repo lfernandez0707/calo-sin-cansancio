@@ -54,3 +54,5 @@ dialog.fotos{box-sizing:border-box;width:min(96vw,1120px);max-height:94vh;overfl
 /* título y «Volver» fijos; en la tele caben todos sin mover nada */
 dialog.fotos[open]{display:flex;flex-direction:column;overflow:hidden}dialog.fotos>*{flex:none}dialog.fotos .fot{flex:0 1 auto;min-height:0;overflow-y:auto;padding:6px;overscroll-behavior:contain}dialog.fotos .btn{align-self:center}
 @media (min-width:861px){dialog.fotos{width:min(96vw,166vh);max-width:none;max-height:96vh}.fot{grid-template-columns:repeat(9,1fr);gap:1vh}.fot button{aspect-ratio:auto;height:12.6vh;padding:.4vh;border-radius:14px}}
+/* cuatro equipos o más: cada equipo, su gente en una sola fila, para que quepan todos sin bajar */
+.qmesa.dos .qme>div{flex-wrap:nowrap;gap:0}.qmesa.dos .qme span{flex:1 1 0;min-width:0}.qmesa.dos .qme b{overflow-wrap:anywhere}

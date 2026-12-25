@@ -202,7 +202,7 @@ const Mando=(()=>{
   isla(){
    const s=G.isla,I=Isla.mando,ro=aqui()&&s.paso!=='cima',ac=IslaMotor.actual(s),tu=I.enTurno();
    return `<ul class="mdl isl">${s.f.map(f=>{const x=Isla.quien(f.id);return `<li style="--c:${x.c}">${x.js[0]?caraDe(x.js[0]):''}<b>${esc(x.n)}</b>${B('is:-1:'+f.id,'−1',{no:!ro||!f.pos})}<output title="Casilla">${f.pos}</output>${B('is:1:'+f.id,'+1',{no:!ro||f.pos>=s.n-1})}${B('ist:'+f.id,f.id===ac&&tu?'Le toca':'Que le toque',{no:!tu,on:f.id===ac&&tu})}</li>`}).join('')}</ul>
-    <div class="mdg">${B('isrep','Repetir la tirada',{c:'teal',no:!I.puedeRepetir()})}${I.antes()?B('isant','Volver al turno anterior',{c:'teal'}):''}${B('ispasa','Pasar el turno',{no:!tu})}${I.reto()?B('isreto:1','Reto superado',{c:'red'})+B('isreto:','Reto fallado'):''}${B('isfin','Acabar la partida aquí',{c:'ghost',no:!aqui()})}</div>
+    <div class="mdg">${B('isrep','Repetir la tirada',{c:'teal',no:!I.puedeRepetir()})}${I.antes()?B('isant','Volver al turno anterior',{c:'teal'}):''}${B('ispasa','Pasar el turno',{no:!tu})}${I.puedeAnular()?B('isanu','Anular la casilla'):''}${I.reto()?B('isreto:1','Reto superado',{c:'red'})+B('isreto:','Reto fallado'):''}${B('isfin','Acabar la partida aquí',{c:'ghost',no:!aqui()})}</div>
     ${aqui()?'':'<p class="note">Durante un minijuego no se mueven las fichas.</p>'}`}};
  function panel(nuevo){
   let d=$('mando');if(!d){d=document.createElement('dialog');d.id='mando';d.setAttribute('aria-label','Mando de la partida');document.body.appendChild(d);d.addEventListener('cancel',e=>{e.preventDefault();sigue()})}
@@ -231,6 +231,7 @@ const Mando=(()=>{
   mas:i=>{const x=extras()[+i];if(x)hacer(x.t.toLowerCase(),x.f,1)},atras:()=>hacer('volver al turno anterior',vuelveTurno,1),
   is:x=>{const[n,...r]=x.split(':'),i=r.join(':');hacer(`${n>0?'+1':'−1'} casilla a ${Isla.quien(i).n}`,()=>Isla.mando.mueve(i,+n))},ist:i=>hacer('elegir a quién le toca',()=>Isla.mando.toca(i),1),
   isrep:()=>hacer('repetir la tirada',()=>Isla.mando.puedeRepetir()?Isla.mando.repite():false,1),isant:()=>hacer('volver al turno anterior',()=>Isla.mando.atras(),1),ispasa:()=>hacer('pasar el turno',()=>Isla.mando.enTurno()?Isla.mando.pasa():false,1),
+  isanu:()=>hacer('anular la casilla',()=>Isla.mando.anula(),1),
   isreto:v=>hacer(v?'reto superado':'reto fallado',()=>Isla.mando.decide(!!v),1),isfin:()=>hacer('acabar la partida',()=>aqui()?void podio():false,1)};
  function pintaReloj(){const n=$('tnum');if(n){n.textContent=quedan();$('tbar').style.width=quedan()/(G.tot||1)*100+'%'}}
 
