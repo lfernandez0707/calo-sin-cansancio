@@ -17,7 +17,7 @@ let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const br=await navegador('');
 async function abre(muda,si){const pg=await br.pagina();await pg.di('Page.addScriptToEvaluateOnNewDocument',{source:`try{localStorage.${si?"removeItem('calo-voz')":"setItem('calo-voz','no')"}}catch(e){};${muda?'HTMLMediaElement.prototype.play=function(){return new Promise(()=>{})};':''}`});
  await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala,.isla')`);await pg.hasta('typeof VOCES==="object"');await pg.js(`performance.getEntriesByType('resource').some(e=>/voz.*mp3/.test(e.name))`)&&(mal++,console.log('✗ baja frases antes del primer toque'));await pg.js(`dispatchEvent(new Event('pointerdown'));0`);if(si)await pg.hasta(`performance.getEntriesByType('resource').filter(e=>/voz.*mp3/.test(e.name)).length>=${Object.values(CUANTAS).reduce((a,b)=>a+b)-1}`);await pausa(300);
- await pg.js(`S.muted=false;window.BAJA=[];window.DICHO=[];{const h=Sonidos.habla;Sonidos.habla=v=>{BAJA.push(v);h(v)};let a=null;setInterval(()=>{const f=Voz.habla();if(f!==a){a=f;if(f)DICHO.push({c:f.slice(4,-6),n:f,f:G.fase,p:G.paso,j:G.juego,d:Math.round(performance.now())});else if(DICHO.length)DICHO.at(-1).d=Math.round(performance.now()-DICHO.at(-1).d)}},20)};0`);return pg}
+ await pg.js(`S.muted=false;window.BAJA=[];window.DICHO=[];{const h=Sonidos.habla;Sonidos.habla=v=>{BAJA.push(v);h(v)};let a=null;setInterval(()=>{const f=Voz.habla();if(f!==a){const h=Math.round(performance.now());if(a&&DICHO.length)DICHO.at(-1).d=h-DICHO.at(-1).d;a=f;if(f)DICHO.push({c:f.slice(4,-6),n:f,f:G.fase,p:G.paso,j:G.juego,d:h})}},20)};0`);return pg}
 const SOLO=process.argv[2]==='estados';
 /* una partida de dos juegos: quien está delante tarda siempre lo mismo; lo que va solo se mide */
 const PARTIDA=`(async()=>{const e=n=>new Promise(r=>setTimeout(r,n)),L=window.LOG=[],t0=performance.now();['Ana','Berto','Carla','Dani'].forEach((n,i)=>oir({t:'hola',id:'b'+i,n}));
@@ -39,7 +39,7 @@ try{
  nota(dif.every(d=>Math.max(...d.slice(1))-Math.min(...d.slice(1))<200),'cada pantalla dura lo mismo (menos de 0,2 s de diferencia)');
  nota(!no.dicho.length&&!no.baja.length,'con «no» ni habla ni toca la música');
  console.log('  dice: '+sí.dicho.map(d=>d.f+' '+d.c+' ('+d.d+' ms)').join(', '));
- const cl=sí.dicho.map(d=>d.c);nota(['hola','cartel','final'].every(c=>cl.includes(c))&&/^podios?$/.test(cl.at(-1))&&sí.dicho.at(-1).f==='podio'&&sí.dicho.filter(d=>d.f==='reveal').length===sí.log.filter(l=>l[0].startsWith('reveal')).length,'habla al empezar, en los carteles, en la última ronda, en cada solución y en el podio');
+ const cl=sí.dicho.map(d=>d.c);nota(['hola','final'].every(c=>cl.includes(c))&&cl.filter(c=>/^(cartel|juego-)/.test(c)).length===2&&/^podios?$/.test(cl.at(-1))&&sí.dicho.at(-1).f==='podio'&&sí.dicho.filter(d=>d.f==='reveal').length===sí.log.filter(l=>l[0].startsWith('reveal')).length,'habla al empezar, en los carteles, en la última ronda, en cada solución y en el podio');
  nota(Object.keys(CUANTAS).every(c=>{const l=sí.dicho.filter(d=>d.c===c).map(d=>d.n);return l.every((n,i)=>i%CUANTAS[c]===0||!l.slice(i-i%CUANTAS[c],i).includes(n))}),'no repite hasta gastar la lista');
  nota(sí.baja.includes(.3)&&sí.baja.at(-1)===1,'baja la música al hablar y la deja como estaba');nota(muda.dicho.length>3&&!muda.baja.length&&muda.dicho.every(d=>d.d<1200),'si no arranca, se deja al segundo y la música ni se toca ('+muda.dicho.length+' intentos)');
  }/* lo que no sale en esa partida */
@@ -48,8 +48,8 @@ try{
   const ve=(j,f,d={},x={})=>{Object.assign(G,{juego:j,fase:f,d,desem:null,final:false,resp:{},hasta:Date.now()+30000,tot:35},x);const m=Voz.toca(),q=m&&(typeof m[2]==='function'?m[2]():m[2]);return q?q.join('>'):''};
   mesa(4,0);G.isla=null;const id=lista().map(p=>p.id),guarda=JSON.stringify(G);
   o.callados=['pulsador','letras','crono','c_telepatia','c_doblaje','rosco','bomba','amigo','bicho','reto','trola','subasta','encuesta','todo'].filter(j=>ve(j,'jugar',{},{final:true})||ve(j,'jugar',{},{hasta:Date.now()+9000}));
-  o.otras=['votar','juicio','elegir','suspense','gira','sala'].filter(f=>ve('cerca',f));
-  o.final=ve('cerca','jugar',{},{final:true});o.normal=ve('cerca','jugar');{const M=Math.random,N=G.isla;Math.random=()=>.1;const tarde={hasta:Date.now()+9000};o.tarda=[ve('cerca','jugar',{},tarde),ve('cerca','jugar',{},{...tarde,resp:Object.fromEntries(id.map(i=>[i,1]))})];const is=(paso,c)=>ve('','isla',{},{isla:{num:900,i:0,orden:[],hechos:['x'],paso,c}});o.isla=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0})].join();Math.random=()=>.9;o.mitad=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0}),ve('cerca','jugar',{},tarde)].join('');Math.random=M;G.isla=N;o.nohay=Voz.saca(['no-existe']);id.forEach((i,k)=>G.j[i].s=9-k);o.ultimo=ve('cerca','tabla')}
+  o.otras=['votar','juicio','elegir','suspense','sala'].filter(f=>ve('cerca',f));
+  o.final=ve('cerca','jugar',{},{final:true});o.normal=ve('cerca','jugar');{const M=Math.random,N=G.isla;Math.random=()=>.1;const tarde={hasta:Date.now()+9000};o.tarda=[ve('cerca','jugar',{},tarde),ve('cerca','jugar',{},{...tarde,resp:Object.fromEntries(id.map(i=>[i,1]))})];o.gira=ve('','gira',{},{hechos:['x']});const is=(paso,c)=>ve('','isla',{},{isla:{num:900,i:0,orden:[],hechos:['x'],paso,c}});o.isla=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0}),is('casilla',{t:'pozo'}),is('cima')].join();o.juego=ve('cerca','cartel');Math.random=()=>.9;o.mitad=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0}),ve('cerca','jugar',{},tarde)].join('');Math.random=M;G.isla=N;o.nohay=Voz.saca(['no-existe']);id.forEach((i,k)=>G.j[i].s=9-k);o.ultimo=ve('cerca','tabla')}
   o.sin=ve('bicho','reveal',{pts:{[id[0]]:3}});
   o.gana=ve('cerca','reveal',{pts:{[id[0]]:3}});o.empate=ve('cerca','reveal',{pts:{[id[0]]:3,[id[1]]:3}});o.nadie=ve('cerca','reveal',{pts:{}});o.musica=ve('pulsador','reveal',{pts:{[id[0]]:3}});o.todo=ve('todo','reveal',{pts:{[id[0]]:3}});o.otro=ve('c_torre','cartel');
   G=JSON.parse(guarda);
@@ -58,16 +58,16 @@ try{
   o.falta=[1,2,3].map(()=>Voz.saca(['gana-rojo'])).join();o.nada=Voz.saca(['nadie','no-existe']);
   /* la isla de verdad: el turno, tirar, y cortar al cambiar */
   mesa(4,2);seguir();G.isla.guia=0;IslaFx.quita();const s=G.isla;s.orden=s.f.map(f=>({id:f.id,dados:[6]}));s.i=1;s.paso='turno';s.num++;Voz.corta();DICHO.length=0;BAJA.length=0;Isla.tras();await e(1300);o.turno=DICHO.map(d=>d.c).join();o.baja=BAJA.join();
-  s.num++;await e(260);o.cortada=Voz.habla()===null&&BAJA.join()==='0.3,1';
+  s.paso='mapa';s.num++;await e(260);o.sigue=!!Voz.habla();G.fase='juicio';await e(260);o.cortada=Voz.habla()===null&&BAJA.join()==='0.3,1';G.fase='isla';s.paso='turno';
   await e(500);S.muted=true;s.num++;await e(1100);o.mudo=Voz.habla();S.muted=false;return o})()`);
  console.log('  '+JSON.stringify(q));
  nota(!q.callados.length&&!q.otras.length&&q.final==='final'&&!q.normal,'mientras se juega solo habla en la última ronda de los de mirar y tocar');
- nota(q.tarda.join()==='espera,'&&q.isla==='tirar,acierto,fallo'&&!q.mitad&&q.ultimo==='ultimo'&&q.nohay===null,'si tardan, al tirar, acierto, fallo y el último de la tabla; las cuatro primeras, solo a veces, y sin grabación se calla');
- nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='cartel','la solución: quién gana, empate o nadie; callada en la de música');
+ nota(q.tarda.join()==='espera,'&&q.isla==='tirar,acierto,fallo,casilla-pozo,cima'&&q.gira==='ruleta'&&q.juego==='juego-cerca>cartel'&&!q.mitad&&q.ultimo==='ultimo'&&q.nohay===null,'si tardan, al tirar, acierto, fallo y el último de la tabla; las cuatro primeras, solo a veces, y sin grabación se calla');
+ nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='duelo>cartel','la solución: quién gana, empate o nadie; callada en la de música');
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');
  nota(q.b.join()==='Voz: sí,Voz: nono,true,Voz: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');
  nota(q.falta==='voz/gana-rojo-2.mp3,voz/gana-rojo-2.mp3,voz/gana-rojo-2.mp3'&&q.nada===null,'si falta un archivo usa los demás, y si faltan todos se calla');
- nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.3'&&q.cortada,'en la isla nombra al equipo, y al avanzar se corta y sube la música');nota(!q.mudo,'con el silencio general, callada');
+ nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.3'&&q.sigue&&q.cortada,'en la isla nombra al equipo; la frase acaba sobre el paso siguiente, y se corta donde habla la mesa');nota(!q.mudo,'con el silencio general, callada');
  pgs.forEach((p,i)=>{const c=p.consola.filter(x=>!/404/.test(x));nota(!c.length,'sin errores en la consola '+[...new Set(c)].slice(0,3).join(' | '))})
 }catch(e){nota(false,String(e.stack||e))}
 await br.cerrar();s.cerrar();console.log(mal?mal+' MAL':'TODO BIEN');process.exit(mal?1:0);
