@@ -52,7 +52,7 @@ const IslaFx=(()=>{
   if(quedan)requestAnimationFrame(cuadro);else dando=false}
  /* tarda: ms de espera antes de caer */
  const cubo=(v,lados=6,tipo='',i=0,tarda=0)=>{setTimeout(lanzaDados,0);setTimeout(lanzaDados,80);return `<div class="fxd ${tipo}" style="--i:${i}"><i class="so"></i><canvas class="fxcv" data-d="${v},${lados},${tipo},${i},${tarda}"></canvas>${veces(6,k=>`<u style="--x:${(k-2.5)*1.1}em;--y:${-.3-(k%3)*.45}em"></u>`)}</div>`};
- function suenaDado(){[1,2,3,4].forEach(k=>hit(TOCA[k]*DT/1000/vel,.55-.13*(k-1),.1,600+k*230));luego(DT+60,ding)}
+ function suenaDado(){if(!Sonidos.toques([1,2,3,4].map(k=>TOCA[k]*DT/1000/vel)))[1,2,3,4].forEach(k=>hit(TOCA[k]*DT/1000/vel,.55-.13*(k-1),.1,600+k*230));luego(DT+60,ding)}
 
  /* ---- el sorteo: las tarjetas pasan deprisa, frenan y la elegida salta al frente ---- */
  const dib=id=>{try{return DIB[id]?DIB[id]():''}catch(e){return''}},carta=j=>`<div class="fxc"><div>${dib(j.id)}</div><b>${esc(j.name)}</b></div>`;

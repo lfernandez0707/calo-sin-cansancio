@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Escuchar los sonidos</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.45 Georgia,serif;max-width:760px;margin:0 auto;padding:16px 14px 150px;background:#f3ead2;color:#221c15}
+h1{font-size:28px;margin:.2em 0}h2{font-size:22px;margin:1.4em 0 .3em;border-bottom:3px solid #221c15}h3{font-size:18px;margin:1em 0 .1em}p{margin:.3em 0}small{color:#5b4c3a;font-size:14px}
+button{font:inherit;min-height:46px;padding:6px 14px;border:2px solid #221c15;border-radius:10px;background:#fffaf0;color:inherit}button:active{transform:translateY(1px)}
+button.va{background:#1d4a35;color:#fff}.fila{display:flex;gap:8px;margin:7px 0;align-items:center}.fila .oir{flex:1;text-align:left;min-width:0}.fila.no .oir{opacity:.45;text-decoration:line-through}.fila [data-no]{flex:0 0 92px}.fila.no [data-no]{background:#a8261c;color:#fff}
+#pie{position:fixed;inset:auto 0 0;background:#221c15;color:#f9f1dc;padding:8px 14px 12px}#pie div{max-width:732px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#pie button{color:#221c15;flex:1}#pie label{flex:1 1 40%;font-size:14px}#pie input{width:100%;height:30px}
+#toast{display:none}textarea{width:100%;height:110px;font:15px/1.4 monospace}</style></head>
+<body><h1>Escuchar los sonidos</h1>
+<p>Toca cada uno para oírlo. Si no te gusta, pulsa «Fuera»: en este aparato deja de sonar en el juego y entra otro en su lugar. Al final, copia tu elección y pásamela para cambiarlo en todos.</p>
+<div id="lista"></div>
+<h2>Tu elección</h2><textarea id="sale" readonly></textarea><p class="fila"><button id="copia">Copiar mi elección</button></p>
+<h2>Créditos</h2><p id="cred"></p>
+<div id="pie"><div><span id="ahora" style="flex:1 1 100%;font-size:15px">Nada sonando</span><label>Música<input type="range" min="0" max="100" value="80" data-v="vm"></label><label>Efectos<input type="range" min="0" max="100" value="80" data-v="ve"></label><button id="para">Parar</button></div></div>
+<div id="toast"></div><canvas id="fx" hidden></canvas>
+<script src="comun.js"></script><script src="banda.js"></script><script src="sonidos.js"></script>
+<script>
+const USO={victoria:'Al ganar la partida, en el podio y al llegar a la cima',bien:'Alguien suma, sale un juego, última ronda',pena:'«Oh, qué pena»: nadie suma o se falla un reto',acierto:'Respuesta buena y casillas de avanzar',campana:'Avisos: alguien entra, contesta o elige',fallo:'Respuesta mala o carbón',empate:'Todos suman lo mismo, o un duelo sin ganador',tictac:'Cada segundo de los cinco últimos',dado:'El dado rodando, de una vez',agita:'El dado en la mano',avanza:'Cada paso de la ficha; va subiendo de tono',retrocede:'Casilla de retroceder',cambio:'Cambio de sitio',pozo:'Caer por el pozo',turno:'A quién le toca',tiempo:'Se acaba el tiempo',aplauso:'Aplausos',risa:'Risas'};
+const seg=n=>Math.round(n)+' s',f=Sonidos.fuera,no=n=>f().includes(n)?' no':'';S.vm=S.ve=.8;
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+function pinta(){
+ lista.innerHTML='<h2>Música</h2>'+Object.entries(Sonidos.TEMAS).map(([k,t])=>`<h3>${t.n}</h3>`+t.f.map((n,i)=>`<div class="fila${no(n)}"><button class="oir" data-m="${n}">▶ ${t.f.length>1?'Tema '+(i+1):'Escuchar'}</button><button data-u="${n}">Unión</button><button data-no="${n}">Fuera</button></div>`).join('')).join('')
+ +'<p><small>«Unión» empieza cuatro segundos antes de que la pieza dé la vuelta, para oír si se nota el salto.</small></p><h2>Efectos</h2>'
+ +Object.entries(Sonidos.EFECTOS).map(([k,e])=>`<h3>${cap(k)}</h3><p><small>${USO[k]||''}</small></p>`+e.f.map((n,i)=>`<div class="fila${no(n)}"><button class="oir" data-e="${n}" data-k="${k}">▶ ${e.f.length>1?'Toma '+(i+1):'Escuchar'}</button><button data-no="${n}">Fuera</button></div>`).join('')).join('')
+ +'<h3>Redoble</h3><p><small>Antes de abrir la respuesta. Dura lo que haga falta</small></p><div class="fila"><button class="oir" data-r="2">▶ Dos segundos</button><button class="oir" data-r=".7">▶ Corto</button></div><h3>Dado que rebota</h3><p><small>Un golpe por cada bote del dado en la pantalla</small></p><div class="fila"><button class="oir" data-d="1">▶ Escuchar</button></div>'
+ +'<h2>Los de antes, para comparar</h2><div class="fila"><button class="oir" data-g="fanfare">▶ Fanfarria</button><button class="oir" data-g="buzz">▶ Fallo</button><button class="oir" data-g="drumroll">▶ Redoble</button></div>';
+ const l=f(),nom=n=>{for(const[k,t]of Object.entries(Sonidos.TEMAS))if(t.f.includes(n))return'Música, '+t.n.toLowerCase()+(t.f.length>1?', tema '+(t.f.indexOf(n)+1):'');for(const[k,e]of Object.entries(Sonidos.EFECTOS))if(e.f.includes(n))return cap(k)+(e.f.length>1?', toma '+(e.f.indexOf(n)+1):'');return n};
+ sale.value=l.length?'Fuera:\n'+l.map(n=>`- ${nom(n)} (${n})`).join('\n'):'Me quedo con todos.';cred.innerHTML=Sonidos.CREDITOS}
+pinta();
+const aviso=t=>ahora.textContent=t;
+document.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;A();
+ if(d.no){Sonidos.descarta(d.no,!f().includes(d.no));const y=scrollY;pinta();scrollTo(0,y);return}
+ if(b.id==='para'){Sonidos.para();Sonidos.corta();aviso('Nada sonando');return}
+ if(b.id==='copia'){try{await navigator.clipboard.writeText(sale.value);b.textContent='Copiado'}catch(x){sale.focus();sale.select();b.textContent='Selecciona y copia el texto'}setTimeout(()=>b.textContent='Copiar mi elección',2500);return}
+ try{if(d.m||d.u){aviso('Cargando…');await Sonidos.sola(d.m||d.u,d.u?4:0);aviso('Suena: '+(b.closest('.fila').previousElementSibling.textContent||''))}
+ if(d.e){await Sonidos.abre('efectos/'+d.e);const x=Sonidos.EFECTOS[d.k];Sonidos.dispara(d.e,{vol:x.v||1,ritmo:x.r||1})}
+ if(d.r){await Promise.all(['redoble','redoble-fin'].map(n=>Sonidos.abre('efectos/'+n)));Sonidos.pon('redoble',{seg:+d.r})}
+ if(d.d){await Promise.all([1,2,3].map(n=>Sonidos.abre('efectos/dado-'+n)));Sonidos.toques([.3,.58,.78,.9].map(x=>x*1.4))}
+ if(d.g){const w=window.Sonidos;window.Sonidos=null;try{({fanfare,buzz:()=>buzz(),drumroll:()=>drumroll(2)})[d.g]()}finally{window.Sonidos=w}}}catch(x){aviso('No se ha podido cargar. Prueba otra vez')}};
+document.oninput=e=>{const k=e.target.dataset.v;if(!k)return;S[k]=e.target.value/100;const a=A();if(k==='vm'&&a)a.musica.gain.setTargetAtTime(fuerza(S.vm),a.currentTime,.04)};
+</script></body></html>
