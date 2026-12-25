@@ -656,6 +656,7 @@ const CASOS={
   comprueba(new Set(vistos).size===2,'los dos duelos son de juegos distintos: '+vistos);
   await en(['turno']);const a=I().orden[I().i].id;cae("{t:'contra'}");await hasta(()=>s.G.juego==='trola'&&s.G.fase==='jugar',30000,'empieza ¿Verdad o trola?');comprueba('e'+s.G.j[s.G.d.prota].e===a,'uno contra todos: cuenta alguien de la ficha que ha caído');
   comprueba(await hasta(()=>s.G.fase==='isla',200000),'y al acabar se vuelve a la isla');apunta('  '+JSON.stringify(I().c));comprueba(I().paso!=='contrafin'||I().c.ella||I().c.caza.length,'con votos, sale quién avanza')}},
+ 'reflejos-eq':{t:'Los juegos de reflejos con un móvil por equipo y mensajes perdidos',n:3,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['quieto','asoma'];pintar();emitir()",juegos:['quieto','asoma']}},
  'isla-reflejos':{t:'La isla con los juegos de reflejos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['quieto','asoma'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'isla-nuevos1':{t:'La isla con los juegos nuevos, por equipos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['crono','porc','precio','linea','pesa'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);ajustar('eq','2');emitir()"}},
  'isla-nuevos2':{t:'La isla con los juegos nuevos, sueltos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['todo','bomba','letras','cuela','rosco'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
@@ -678,7 +679,7 @@ const CASOS={
    T("Mando.abre();Mando.haz.anu('"+b.M.id+"')");await pausa(400);const p2=G().d.pts;comprueba(!p2[b.M.id]&&p2[d.M.id]>=p[d.M.id],'anular a la primera respuesta reparte otra vez '+JSON.stringify(p2));T("Mando.haz.anu('"+b.M.id+"')");await pausa(300);comprueba(G().d.pts[b.M.id]===p[b.M.id],'y quitar la anulación lo deja igual');T('Mando.sigue()')}
   /* cambiar por otra: la misma ronda con otro guion */
   await hasta(()=>G().fase==='jugar'&&G().ronda===2,20000,'la segunda ronda llega sola');const g1=JSON.stringify(G().d.a),k1=G().k;T('cambiar()');await pausa(500);comprueba(G().ronda===2&&G().k!==k1&&JSON.stringify(G().d.a)!==g1&&!Object.keys(G().resp).length,'cambiar por otra: misma ronda, otro guion');
-  s.robots.forEach(r=>r.quieto=false);await enFase(s,'reveal',g=>g.juego==='quieto'&&g.ronda===3);s.robots.forEach(r=>r.quieto=true);
+  s.robots.forEach(r=>r.quieto=false);await enFase(s,'reveal',g=>g.juego==='quieto'&&g.ronda===3);await pausa(2500);s.robots.forEach(r=>r.quieto=true);
   T("clearTimeout(tPaso);G.juego='asoma';G.hechos=['quieto','asoma'];G.ronda=0;G.k=azar(4);G.d={};G.resp={};fase('cartel')");T('seguir()');await enFase(s,'jugar');
   await hasta(()=>s.robots.every(r=>r.q('[data-m=asoma]')),5000,'¿Quién asoma?: los cuatro nombres en cada móvil');const bien=T('G.it.a'),mal=(bien+1)%4;comprueba(!JSON.stringify(a.E).includes(T('G.it.s')),'los móviles no saben cuál es');
   a.toca(`[data-m=asoma][data-i="${bien}"]`);b.toca(`[data-m=asoma][data-i="${mal}"]`);await pausa(1500);await s.recargaTele();comprueba(res(a)&&res(b)&&T('G.it.a')===bien&&!!s.tele.contentDocument.querySelector('#asc'),'recargar la tele a mitad: mismas respuestas y mismo dibujo');

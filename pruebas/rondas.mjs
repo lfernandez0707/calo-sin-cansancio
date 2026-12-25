@@ -47,7 +47,7 @@ try{await abre();
  }
  if(que==='rondas'){
   const r=await pg.js(`(async()=>{const mal=[],l=[];for(const eq of[0,2])for(const j of JUEGOS.filter(j=>!Cara.es(j.id)&&!['trola','rosco','busca','subasta','maletin','encuesta','bicho'].includes(j.id))){
-    normal(6,eq);va(j.id);const s0=lista().map(p=>p.s),v=[];let n=0;do{if(ronda1()!=='reveal'){mal.push(j.id+' no revela: '+G.fase);break}n++;v.push(G.it&&G.it.q||G.d.img||(G.it&&G.it.l?G.it.l.join():JSON.stringify(G.d.c||G.d.it||G.d.q)));
+    normal(6,eq);va(j.id);const s0=lista().map(p=>p.s),v=[];let n=0;do{if(ronda1()!=='reveal'){mal.push(j.id+' no revela: '+G.fase);break}n++;v.push(j.id==='asoma'?G.it.s:G.it&&G.it.q||G.d.img||(G.it&&G.it.l?G.it.l.join():JSON.stringify(G.d.c||G.d.it||G.d.q)));
      if(!document.querySelector('.rdt')&&rondas()>1)mal.push(j.id+' sin marcador');if(n>8)break;await 0}while(Rondas.otra());
     if(n!==rondas())mal.push(j.id+': '+n+' rondas de '+rondas());if(new Set(v).size!==v.length)mal.push(j.id+' repite '+v);
     const f=Rondas.filas();if(j.id!=='todo'&&!eq&&f.some(o=>o.x!==G.j[o.id].s))mal.push(j.id+' el marcador no cuadra');if(!/Gana|Empat|Nadie/.test(document.querySelector('.rdt')?.textContent||'Gana'))mal.push(j.id+' sin ganador');if(!eq)l.push(j.id+' '+n);await new Promise(f=>setTimeout(f,0))}return{mal,l}})()`);

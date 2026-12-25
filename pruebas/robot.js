@@ -115,7 +115,7 @@ class Robot{
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
   if(g==='quieto')return{f:''};
-  if(g==='asoma')return{i:Math.floor(Math.random()*4),ms:5000};
+  if(g==='asoma')return{i:Math.random()<.7?lee(this.sala.tele,'G.it.a'):Math.floor(Math.random()*4),ms:5000};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
   if(g==='pesa')return uno([0,1]);
