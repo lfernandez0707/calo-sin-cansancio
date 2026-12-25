@@ -54,7 +54,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - Buscador de personas: `Filtro`, en `comun.js`. `Filtro.caja('clave')` justo antes de la lista y pintar con `Filtro.pon(sitio,html)`: así no se pierde el teclado al repintar. Pruebas: `node pruebas/personas.mjs <carpeta> juego|paginas|tele [1920|1366|1280]`.
 - `personajes.js`, `retrato.js`: caricaturas. `banda.js`, `musica.js`: la música.
 - `corto.css` y `corto.js`: el estilo de dibujo animado de 1930. `corto.css` se carga el último y manda sobre los demás; los ajustes de aspecto van ahí.
-- `img/corto/`: `portada`, `fondo`, `pose1-8` (el presentador), un dibujo por juego, `g1-g22` (caricaturas; de la 17 a la 22, provisionales) y `p1-p9` (caras para el resto).
+- `img/corto/`: `portada`, `fondo`, `pose1-8` (el presentador), un dibujo por juego, `g1-g22` (caricaturas) y `p1-p9` (caras para el resto).
 - `iconos.js` e `img/iconos/`: un dibujo por juego, el mismo en carteles, catálogo, panel, isla, móvil y «Cara a cara». Cambia `DIB[id]` por la imagen y, si no baja, sale el dibujo de antes. Para un juego nuevo, `pruebas/instruccion-iconos.md`. Se comprueba con `node pruebas/iconos.cjs` y `node pruebas/iconos.mjs <carpeta> [1|2|3] [respaldo]`.
 - `sw.js` y `arranque.js`: la copia para jugar sin conexión.
 
@@ -87,3 +87,4 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.
 - Probar el estilo nuevo en una tele, una tablet y varios móviles de verdad.
+- `sonidos.js` y `sonidos/`: los sonidos grabados. `Sonidos.pon('pena')` toca un efecto (los nombres, en `EFECTOS`; con varias tomas no repite la última) y, si la grabación no está, el generado de siempre. `music('ambiente'|'tension'|'intro')` sigue igual en los juegos: qué tema suena lo decide `auto()` según la fase, el juego y el paso de la isla; un juego rápido se apunta en `RAPIDOS`. También se puede pedir uno concreto, `music('duelo')`. Un tema nuevo es un MP3 con 0,1 s de más antes y después del bucle, su largo exacto en `LARGO`, su línea en `TEMAS` y su crédito en `sonidos/CREDITOS.md` y en `CREDITOS`. Se escuchan y se descartan en `pruebas/sonidos.html`; se prueban con `node pruebas/sonidos.mjs`.

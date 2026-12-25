@@ -103,6 +103,26 @@ class Sala{
 }
 const enFase=(s,f,mas=()=>true)=>hasta(()=>s.G.fase===f&&mas(s.G),160000,'fase '+f);
 const CASOS={
+ mando:{t:'El mando de la tele con móviles: parada, respuestas que llegan tarde, anular, recargar con el panel abierto, cambiar de minijuego y decir quién gana',n:4,tope:200,op:{antes:"G.cfg.juegos=['cerca','linea'];emitir()",juegos:['cerca','linea'],irregular:true},async eventos(s){
+  const T=c=>lee(s.tele,c),M=(k,x='')=>T(`(()=>{if(!Mando.abierto())Mando.abre();Mando.haz[${JSON.stringify(k)}](${JSON.stringify(x)})})()`),G=()=>s.G,todos=q=>s.robots.forEach(r=>r.quieto=q),con=async(f,t)=>comprueba(await hasta(f,9000),t);
+  /* 1: parada, con una respuesta que sale del móvil mientras tanto */
+  await enFase(s,'jugar',g=>g.juego==='cerca');todos(true);const[a,b]=s.robots,ia=a.M.id;await hasta(()=>s.robots.every(r=>r.q('#txt')),8000);T("G.resp={};clearTimeout(cierre);cierre=0;Mando.abre('resp')");const q0=T('quedan()');
+  await con(()=>s.robots.every(r=>r.q('.mvparada')&&!r.marco.contentWindow.eval('fin')),'los móviles dicen que está parada y esconden el reloj');
+  a.quieto=false;await hasta(()=>lee(a.marco,'!!env'),6000);await pausa(2500);a.quieto=true;comprueba(G().resp[ia]===undefined&&T('quedan()')===q0,'con la partida parada no entra nada ni corre el tiempo');
+  T('Mando.sigue()');await con(()=>G().resp[ia]!==undefined&&a.yo.ok&&!a.q('.mvparada'),'al seguir, la respuesta entra sola desde el móvil');
+  /* 2: anulada; el móvil no la cuela otra vez */
+  M('anu',ia);T('Mando.sigue()');s.robots.forEach(r=>r.quieto=r===a);await enFase(s,'reveal');todos(true);s.pausada=true;comprueba(G().d.res[ia]===undefined&&Object.keys(G().d.res).length===3&&!G().d.pts[ia],'la anulada no puntúa y las demás sí');
+  await hasta(()=>s.rondas.length===1,3000,'la ronda apuntada');const m0=JSON.stringify(Object.values(G().j).map(p=>p.s));M('val',ia);await con(()=>a.E.d.pts[ia]>=3&&a.yo.si===G().d.pts[ia],'dada por válida: el móvil ve sus turrones');T('Mando.haz.deshace()');await con(()=>!a.E.d.pts[ia]&&JSON.stringify(Object.values(G().j).map(p=>p.s))===m0,'deshacer lo quita también del móvil');T('Mando.sigue()');
+  /* 3: recargar la tele con el panel abierto */
+  todos(false);s.pausada=false;await enFase(s,'jugar',g=>g.ronda===2);todos(true);s.pausada=true;T("Mando.abre('fin')");const k=G().k,h=T('quedan()');await s.recargaTele();await con(()=>T("Mando.abierto()&&!!G.pausa&&document.querySelector('#mando [aria-selected=true]').textContent==='Resultado'")&&G().k===k&&T('quedan()')===h,'al recargar la tele sigue el panel abierto, en el mismo sitio y con el mismo tiempo');
+  await con(()=>s.robots.every(r=>r.E.pau===1&&r.E.k===k),'y los móviles siguen parados');
+  /* 4: otro minijuego a medias, y volver */
+  const j0=G().juego,otro=j0==='cerca'?'linea':'cerca',s0=JSON.stringify(Object.values(G().j).map(p=>p.s));M('j',otro);await con(()=>s.robots.every(r=>r.E.fase==='cartel'&&r.E.juego===otro&&!r.E.pau),'cambiar de minijuego: todos los móviles ven el cartel del nuevo');
+  M('deshace');T('Mando.sigue()');await con(()=>s.robots.every(r=>r.E.fase==='jugar'&&r.E.juego===j0&&r.E.k===k),'deshacer: vuelven a la ronda que estaban jugando');
+  /* 5: decir quién gana */
+  M('gana',b.M.id);await con(()=>s.robots.every(r=>r.E.fase==='reveal'&&(r.q('.premio .sello')?r===b:r!==b))&&G().d.pts[b.M.id]===5,'decir quién gana: solo su móvil enseña el premio');
+  M('deshace');T('Mando.sigue()');await con(()=>s.robots.every(r=>r.E.fase==='jugar'&&r.E.k===k)&&JSON.stringify(Object.values(G().j).map(p=>p.s))===s0,'y se deshace');
+  s.rondas=s.rondas.filter(r=>!(r.juego===j0&&r.ronda===2));s.fases.pop();todos(false);s.pausada=false}},
  motes:{t:'Motes de los equipos desde el móvil',n:4,tope:240,op:{porEq:1,antes:"G.cfg.eq=2;barajar();pintar();emitir()",juegos:['cerca']},async eventos(s){
   s.pausada=true;const G=()=>s.G,d=()=>s.tele.contentDocument,vm=r=>r.marco.contentDocument.querySelector('dialog.mote'),pon=(v,n)=>{v.querySelector('input').value=n;v.querySelector('[data-mo=pon]').click()},[a,b]=s.robots;await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');
   s.pausada=false;await enFase(s,'ruleta');s.pausada=true;const e=G().j[a.M.id].e,nom=()=>s.tele.contentWindow.eval('EQUIPOS['+e+'].n'),antes=nom();

@@ -6,7 +6,10 @@ let modo='mezcla';try{modo=localStorage.getItem('calo-modo')||'mezcla'}catch(e){
 /* volumen de la música y de los efectos, de 0 a 1; 0,8 es el nivel normal */
 try{const v=JSON.parse(localStorage.getItem('calo-vol'))||{};for(const k of ['vm','ve'])if(v[k]>=0&&v[k]<=1)S[k]=v[k]}catch(e){}
 for(const k of ['vm','ve'])if(S[k]===undefined)S[k]=.8;
-const volCancion=k=>Math.min(1,PISTAS[k].v*fuerza(S.vm));
+/* cuánto baja la música mientras suena un efecto o hay que leer: lo dice sonidos.js. Los temas grabados bajan por su cuenta */
+let bajada=1;
+function bajaMusica(v){bajada=v;if(S.muted||!S.vm)return;if(sonando&&AU[sonando])fundir(sonando,volCancion(sonando),v<1?120:500);if(canal)funde(canal,volGrab(canal.id),v<1?120:500)}
+const volCancion=k=>Math.min(1,PISTAS[k].v*fuerza(S.vm)*bajada);
 function volumen(k,v){S[k]=v;try{localStorage.setItem('calo-vol',JSON.stringify({vm:S.vm,ve:S.ve}))}catch(e){}
  if(ac&&ac.musica)(k==='vm'?ac.musica:ac.efectos).gain.setTargetAtTime(fuerza(v),ac.currentTime,.04);
  if(k==='vm'&&sonando&&AU[sonando]&&!S.muted){const o=AU[sonando];clearInterval(o.iv);o.a.volume=volCancion(sonando);o.a.muted=!v}
@@ -19,13 +22,14 @@ function montar(k,f){quitarAu(k);const a=new Audio(URL.createObjectURL(f.b));a.l
 function quitarAu(k){const o=AU[k];if(!o)return;clearInterval(o.iv);o.a.pause();URL.revokeObjectURL(o.a.src);delete AU[k];if(sonando===k)sonando=null}
 const fundir=(k,a1,ms)=>funde(AU[k],a1,ms);
 function funde(o,a1,ms){const de=o.a.volume,t0=performance.now();clearInterval(o.iv);o.iv=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);o.a.volume=Math.max(0,Math.min(1,de+(a1-de)*q));if(q>=1){clearInterval(o.iv);if(!a1)o.a.pause()}},40)}
-/* La banda: grabaciones de músicos con licencia libre (musica/libres/CREDITOS.txt). Si no se pueden descargar, toca la banda calculada. */
+/* Lo primero son los temas de sonidos.js. Lo de aquí es la reserva, y solo se descarga si aquellos fallan.
+   La banda: grabaciones de músicos con licencia libre (musica/libres/CREDITOS.txt). Si no se pueden descargar, toca la banda calculada. */
 const GRAB={intro:['intro-wenceslas'],tension:['tension-rhodes','tension-ruleta'],ambiente:['ambiente-lounge','ambiente-venecia']},VOLG={intro:.75,tension:.6,ambiente:.64};
 const MUDA='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
 const CAN=[0,1].map(()=>({a:new Audio(MUDA),iv:0,ya:0})),bajadas={},donde={};let canal=null,vez=0;
 const pista=n=>bajadas[n]||(bajadas[n]=fetch('musica/libres/'+n+'.mp3').then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete bajadas[n];throw e}));
-const volGrab=id=>Math.min(1,VOLG[id]*fuerza(S.vm));
-function calla(){vez++;if(!canal)return;const c=canal;canal=null;clearInterval(c.sube);donde[c.id]={i:c.i,t:c.a.currentTime};c.a.onended=null;funde(c,0,700)}
+const volGrab=id=>Math.min(1,VOLG[id]*fuerza(S.vm)*bajada);
+function calla(){vez++;Sonidos.para();if(!canal)return;const c=canal;canal=null;clearInterval(c.sube);donde[c.id]={i:c.i,t:c.a.currentTime};c.a.onended=null;funde(c,0,700)}
 async function graba(id,otra){ // sigue por donde se quedó la última vez
  const mia=vez,d=!otra&&donde[id]||{i:0,t:0},n=GRAB[id];let u;
  try{u=await pista(n[d.i])}catch(e){if(mia===vez){MUS.cur=null;calculada(id,otra)}return}
@@ -33,10 +37,10 @@ async function graba(id,otra){ // sigue por donde se quedó la última vez
  c.a.onended=()=>{if(canal!==c)return;canal=null;clearInterval(c.sube);if(id==='intro'){donde.intro=null;music('ambiente');return}donde[id]={i:(d.i+1)%n.length,t:0};graba(id)};
  const p=c.a.play();if(p)p.catch(()=>{});funde(c,volGrab(id),600);
  if(id==='tension')c.sube=setInterval(()=>{let q=0;try{q=G.hasta&&G.fase==='jugar'?(G.hasta-Date.now())/1000:0}catch(e){}if(q>0&&q<10&&!S.muted)c.a.volume=Math.min(1,volGrab(id)*(1.4-.04*q))},300)} // los últimos segundos, algo más fuerte
-function banda(id,otra){if(id&&id===MUS.cur&&!otra)return;calculada(null);calla();MUS.cur=id||null;if(id&&!S.muted)graba(id,otra)}
+function banda(id,otra){if(id&&id===MUS.cur&&!otra)return;calculada(null);calla();MUS.cur=id||null;if(id&&!S.muted&&!Sonidos.toca(id,()=>graba(id,otra)))graba(id,otra)}
 const tocar=k=>{const p=AU[k].a.play();if(p)p.catch(()=>{})};
 music=function(id,otra){
- if(id&&id===MUS.cur&&!otra)return;
+ id=Sonidos.tema(id);if(id&&id===MUS.cur&&!otra){if(!sonando)Sonidos.mira();return}
  if(id==='intro'||id==='tension')turno++;
  const canta=id&&AU[id]&&tocaCancion(id);
  if(sonando&&AU[sonando]&&(sonando!==id||!canta))fundir(sonando,0,700);sonando=null;
@@ -51,8 +55,8 @@ function desbloquear(e){if(ac||MUS.cur)A();
  if(k===sonando){if(S.muted)continue;if(!o.a.paused){o.ya=1;continue}const p=o.a.play();if(p)p.then(()=>{o.ya=1}).catch(()=>{});continue}
  o.a.muted=true;const p=o.a.play();if(p)p.then(()=>{o.ya=1;if(sonando!==k)o.a.pause();o.a.muted=false}).catch(()=>{o.a.muted=false})}}
 ['touchend','pointerup','click','keydown'].forEach(e=>addEventListener(e,desbloquear,true));
-function silencio(v){S.muted=v;if(!sonando){const c=MUS.cur;MUS.cur=null;banda(c)}if(sonando&&AU[sonando]){clearInterval(AU[sonando].iv);if(v)AU[sonando].a.pause();else{AU[sonando].a.volume=volCancion(sonando);AU[sonando].a.muted=!S.vm;tocar(sonando)}}}
-async function cargarMusica(){if(document.body.classList.contains('entele'))(async()=>{for(const k of ['ambiente','intro','tension'])for(const n of GRAB[k])try{await pista(n)}catch(e){Banda.prepara();return}})();for(const k in PISTAS){if(AU[k])continue;try{const f=await bdOp('readonly',s=>s.get(k));if(f&&!AU[k]){const era=MUS.cur===k;montar(k,f);if(era){MUS.cur=null;music(k)}}}catch(e){}}}
+function silencio(v){S.muted=v;if(v)Sonidos.corta();if(!sonando){const c=MUS.cur;MUS.cur=null;banda(c)}if(sonando&&AU[sonando]){clearInterval(AU[sonando].iv);if(v)AU[sonando].a.pause();else{AU[sonando].a.volume=volCancion(sonando);AU[sonando].a.muted=!S.vm;tocar(sonando)}}}
+async function cargarMusica(){if(document.body.classList.contains('entele'))Sonidos.prepara();for(const k in PISTAS){if(AU[k])continue;try{const f=await bdOp('readonly',s=>s.get(k));if(f&&!AU[k]){const era=MUS.cur===k;montar(k,f);if(era){MUS.cur=null;music(k)}}}catch(e){}}}
 async function ponerPista(k,file){const f={n:file.name,b:file};const era=MUS.cur===k;montar(k,f);if(era){MUS.cur=null;music(k)}try{await bdOp('readwrite',s=>s.put(f,k))}catch(e){toast('Suena ahora, pero no se ha podido guardar en este aparato')}}
 async function repartirPistas(fs,k){
  fs=[...fs].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name));if(!fs.length){toast('Elige archivos de audio');return}
@@ -62,10 +66,10 @@ async function repartirPistas(fs,k){
 }
 function panelMusica(){
  let d=$('musd');if(!d){d=document.createElement('dialog');d.id='musd';document.body.appendChild(d);
-  d.onchange=e=>{if(e.target.dataset.v==='ve')ding();if(e.target.type==='file')repartirPistas(e.target.files,e.target.dataset.k)};
+  d.onchange=e=>{if(e.target.dataset.v==='ve')Sonidos.pon('acierto');if(e.target.type==='file')repartirPistas(e.target.files,e.target.dataset.k)};
   d.oninput=e=>{const k=e.target.dataset.v;if(k){volumen(k,e.target.value/100);e.target.nextElementSibling.textContent=e.target.value+' %'}};
   d.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x==='fin')d.close();if(b.dataset.w){modo=b.dataset.w;try{localStorage.setItem('calo-modo',modo)}catch(x){}turno=modo==='mezcla'?1:0;const c=MUS.cur;MUS.cur=null;music(c);panelMusica()}if(b.dataset.x==='son'){silencio(!S.muted);panelMusica()}if(b.dataset.q){const k=b.dataset.q,era=MUS.cur===k;quitarAu(k);if(era){MUS.cur=null;music(k)}try{await bdOp('readwrite',s=>s.delete(k))}catch(x){}panelMusica()}}}
- d.innerHTML=`<h2>Música</h2><p>Suena una banda de jazz grabada: ambiente tranquilo, misterio para pensar y un villancico para la intro y el podio.</p>${Object.keys(AU).length?`<div class="modos">${Object.keys(MODOS).map(k=>`<button class="btn sm ${modo===k?'':'ghost'}" data-w="${k}" aria-pressed="${modo===k}">${MODOS[k]}</button>`).join('')}</div>`:''}${[['vm','Volumen de la música'],['ve','Volumen de los efectos']].map(([k,t])=>`<label style="display:flex;justify-content:flex-start;gap:12px;margin:4px 0;color:inherit"><span style="flex:0 0 11em">${t}</span><input type="range" min="0" max="100" step="5" value="${Math.round(S[k]*100)}" data-v="${k}" style="position:static;opacity:1;flex:1;min-width:0;width:auto;height:44px;padding:0;border:0;background:none;font-size:16px;accent-color:#a8261c"><output style="flex:0 0 3.4em;text-align:right">${Math.round(S[k]*100)} %</output></label>`).join('')}<p>Elige canciones guardadas en este aparato. Se quedan aquí, no se suben a internet.</p><label class="btn red">Elegir las tres a la vez<input type="file" accept="audio/*,.mp3,.m4a" multiple></label><ul>${Object.keys(PISTAS).map(k=>`<li><div><b>${PISTAS[k].t}</b><span>${AU[k]?esc(AU[k].n):'La banda de jazz'}</span></div>${AU[k]?`<button class="btn sm ghost" data-q="${k}">Quitar</button>`:`<label class="btn sm ghost">Elegir<input type="file" accept="audio/*,.mp3,.m4a" data-k="${k}"></label>`}</li>`).join('')}</ul><p style="font-size:14px">Grabaciones: «Good King Wenceslas», Airmen of Note (dominio público). «Airport Lounge», «Night in Venice», «Dirt Rhodes» y «Deadly Roulette», <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con el volumen y los agudos ajustados.</p><div class="row"><button class="btn ghost" data-x="son">Sonido: ${S.muted?'no':'sí'}</button><button class="btn" data-x="fin">Listo</button></div>`;
+ d.innerHTML=`<h2>Música</h2><p>Suena una banda de los años 30 grabada, con un tema para cada momento: la sala, la isla, los minijuegos, los duelos y el podio.</p>${Object.keys(AU).length?`<div class="modos">${Object.keys(MODOS).map(k=>`<button class="btn sm ${modo===k?'':'ghost'}" data-w="${k}" aria-pressed="${modo===k}">${MODOS[k]}</button>`).join('')}</div>`:''}${[['vm','Volumen de la música'],['ve','Volumen de los efectos']].map(([k,t])=>`<label style="display:flex;justify-content:flex-start;gap:12px;margin:4px 0;color:inherit"><span style="flex:0 0 11em">${t}</span><input type="range" min="0" max="100" step="5" value="${Math.round(S[k]*100)}" data-v="${k}" style="position:static;opacity:1;flex:1;min-width:0;width:auto;height:44px;padding:0;border:0;background:none;font-size:16px;accent-color:#a8261c"><output style="flex:0 0 3.4em;text-align:right">${Math.round(S[k]*100)} %</output></label>`).join('')}<p>Elige canciones guardadas en este aparato. Se quedan aquí, no se suben a internet.</p><label class="btn red">Elegir las tres a la vez<input type="file" accept="audio/*,.mp3,.m4a" multiple></label><ul>${Object.keys(PISTAS).map(k=>`<li><div><b>${PISTAS[k].t}</b><span>${AU[k]?esc(AU[k].n):'La banda de jazz'}</span></div>${AU[k]?`<button class="btn sm ghost" data-q="${k}">Quitar</button>`:`<label class="btn sm ghost">Elegir<input type="file" accept="audio/*,.mp3,.m4a" data-k="${k}"></label>`}</li>`).join('')}</ul><p style="font-size:14px">${Sonidos.CREDITOS} De reserva: «Good King Wenceslas», Airmen of Note (dominio público). «Airport Lounge», «Night in Venice», «Dirt Rhodes» y «Deadly Roulette», <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con el volumen y los agudos ajustados.</p><div class="row"><button class="btn ghost" data-x="son">Sonido: ${S.muted?'no':'sí'}</button><button class="btn" data-x="fin">Listo</button></div>`;
  if(!d.open)d.showModal();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-mus]'))panelMusica()});

@@ -96,7 +96,7 @@ const IslaFx=(()=>{
   const tx=v!==undefined?String(v):n.length===l.length?n[0]===n.at(-1)?''+n[0]:n[0]+'–'+n.at(-1):'?',z=PUN[tx];
   return `<svg class="isd ${TONO[t]?t:''}" viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="11" width="86" height="86" rx="20" fill="#1b120c"/><rect x="7" y="5" width="86" height="86" rx="20" fill="${d&&d.c?esc(d.c):`rgb(${c.join()})`}" stroke="#1b120c" stroke-width="6"/>${d?`<svg x="17" y="9" width="66" height="79" viewBox="0 0 184 244" preserveAspectRatio="xMidYMax slice"><image href="${esc(fuente(d.cara))}" width="184" height="244"/></svg>`
    :z?z.map(i=>`<circle cx="${26+i%3*24}" cy="${24+Math.floor(i/3)*24}" r="${tx==='1'?13:9.5}" style="fill:${pu}"/>`).join(''):`<text x="50" y="${tx.length>2?58:65}" style="font-size:${tx.length>2?28:50}px;fill:${pu}">${esc(tx)}</text>`}</svg>`}
- function suenaDado(){[1,2,3,4].forEach(k=>hit(TOCA[k]*DT/1000/vel,.55-.13*(k-1),.1,600+k*230));luego(DT+60,ding)}
+ function suenaDado(){if(!Sonidos.toques([1,2,3,4].map(k=>TOCA[k]*DT/1000/vel)))[1,2,3,4].forEach(k=>hit(TOCA[k]*DT/1000/vel,.55-.13*(k-1),.1,600+k*230));luego(DT+60,ding)}
 
  /* ---- el sorteo: las tarjetas pasan deprisa, frenan y la elegida salta al frente ---- */
  const dib=id=>{try{return DIB[id]?DIB[id]():''}catch(e){return''}},carta=j=>`<div class="fxc"><div>${dib(j.id)}</div><b>${esc(j.name)}</b></div>`;

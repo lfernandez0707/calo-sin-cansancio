@@ -9,26 +9,14 @@
 const Letras=(()=>{
  /* ---- frases ---- sin signos, palabras de 12 letras como mucho y que quepan en 4 filas de 14. Las comprueba pruebas/letras.cjs */
  const FRASES={
- 'Refrán':`Más vale tarde que nunca
-A caballo regalado no le mires el diente
-Más vale pájaro en mano que ciento volando
-Quien mucho abarca poco aprieta
-No por mucho madrugar amanece más temprano
-A quien madruga Dios le ayuda
-Perro ladrador poco mordedor
-En boca cerrada no entran moscas
+ 'Refrán':`Quien mucho abarca poco aprieta
 Dime con quién andas y te diré quién eres
-Ojos que no ven corazón que no siente
-Al mal tiempo buena cara
 Cría cuervos y te sacarán los ojos
-De tal palo tal astilla
 En casa del herrero cuchillo de palo
 Quien tiene un amigo tiene un tesoro
 Agua que no has de beber déjala correr
 A falta de pan buenas son tortas
 El que la sigue la consigue
-Cuando el río suena agua lleva
-Donde caben dos caben tres
 Quien ríe el último ríe mejor
 A palabras necias oídos sordos
 No es oro todo lo que reluce
@@ -36,36 +24,59 @@ Más sabe el diablo por viejo que por diablo
 Hasta el cuarenta de mayo no te quites el sayo
 En abril aguas mil
 Zapatero a tus zapatos
-Barriga llena corazón contento`,
- 'Dicho':`Estar en las nubes
-Meter la pata hasta el fondo
+Barriga llena corazón contento
+Cuando el gato no está los ratones bailan
+A perro flaco todo son pulgas
+Quien fue a Sevilla perdió su silla
+Nunca llueve a gusto de todos
+De noche todos los gatos son pardos
+Quien no llora no mama
+Una golondrina no hace verano
+Nadie es profeta en su tierra
+El hábito no hace al monje
+A otro perro con ese hueso
+Cada oveja con su pareja
+Las cuentas claras y el chocolate espeso
+Año de nieves año de bienes
+Vísteme despacio que tengo prisa
+El que parte y reparte se lleva la mejor parte
+Al pan pan y al vino vino`,
+ 'Dicho':`Meter la pata hasta el fondo
 Tirar la casa por la ventana
-Ponerse las botas
-Estar como una cabra
 Dar gato por liebre
 Buscarle tres pies al gato
 Tener la sartén por el mango
 Quedarse de piedra
 Hablar por los codos
 Costar un ojo de la cara
-Dormir como un tronco
 Empezar la casa por el tejado
 Estar entre la espada y la pared
 Irse por los cerros de Úbeda
 No tener pelos en la lengua
 Ahogarse en un vaso de agua
-Llover a cántaros
 Echar leña al fuego
 Pedir peras al olmo
-Tomar el pelo
-Ser pan comido`,
- 'Película':`Solo en casa
-El rey león
-La vida es bella
+Marear la perdiz
+Ser más raro que un perro verde
+Estar como unas castañuelas
+Tener más cara que espalda
+Meterse en camisa de once varas
+Poner el grito en el cielo
+No ver tres en un burro
+Quedarse con la miel en los labios
+Matar dos pájaros de un tiro
+Estar a partir un piñón
+Buscar una aguja en un pajar
+Salir el tiro por la culata
+Llegar y besar el santo
+Ir de punta en blanco
+Pasar la noche en blanco
+Tener un as en la manga
+Echar una cana al aire`,
+ 'Película':`La vida es bella
 Lo que el viento se llevó
 Regreso al futuro
 Parque Jurásico
-Buscando a Nemo
 La guerra de las galaxias
 El señor de los anillos
 Cantando bajo la lluvia
@@ -79,7 +90,18 @@ Blancanieves y los siete enanitos
 La bella y la bestia
 El libro de la selva
 En busca del arca perdida
-Atrapado en el tiempo`,
+Atrapado en el tiempo
+Con faldas y a lo loco
+El bueno el feo y el malo
+La ventana indiscreta
+Cuatro bodas y un funeral
+Memorias de África
+El puente sobre el río Kwai
+Los santos inocentes
+Amanece que no es poco
+Bailando con lobos
+El silencio de los corderos
+Mujeres al borde de un ataque de nervios`,
  'Villancico':`Noche de paz
 Campana sobre campana
 Los peces en el río
@@ -92,32 +114,34 @@ Ay del chiquirritín
 Ya vienen los Reyes
 Dime Niño de quién eres
 El burrito sabanero`,
- 'Comida':`Tortilla de patatas
-Jamón serrano
-Paella valenciana
+ 'Comida':`Paella valenciana
 Turrón de Jijona
 Turrón de chocolate
 Langostinos con mayonesa
 Cordero al horno
 Croquetas de la abuela
-Churros con chocolate
 Pulpo a la gallega
-Arroz con leche
 Ensaladilla rusa
 Cocido madrileño
 Gazpacho andaluz
 Huevos fritos con patatas
 Macarrones con tomate
-Sopa de fideos
 Polvorones y mazapanes
 Las doce uvas de la suerte
 Pan con tomate
 Lentejas con chorizo
-Roscón de Reyes con nata`,
- 'Lugar':`La Puerta del Sol
-La Sagrada Familia
+Roscón de Reyes con nata
+Migas con chorizo y uvas
+Callos a la madrileña
+Berenjenas con miel
+Bacalao al pil pil
+Patatas a la importancia
+Boquerones en vinagre
+Rabo de toro estofado
+Huevos rotos con jamón
+Pescadito frito con limón`,
+ 'Lugar':`La Sagrada Familia
 La Alhambra de Granada
-La torre Eiffel
 La estatua de la Libertad
 La torre inclinada de Pisa
 Santiago de Compostela
@@ -133,7 +157,17 @@ El Camino de Santiago
 La casa de los abuelos
 El Polo Norte
 Las cataratas del Niágara
-La playa en agosto`,
+La playa en agosto
+La sala de espera del dentista
+El camarote de los hermanos Marx
+La fosa de las Marianas
+El desierto de Tabernas
+El triángulo de las Bermudas
+La playa de la Concha
+Los lagos de Covadonga
+La cueva de Altamira
+El quinto pino
+La isla de Pascua`,
  'En Navidad':`El gordo de la lotería
 La cabalgata de Reyes
 La carta a los Reyes Magos
@@ -276,7 +310,7 @@ Zapatos junto a la ventana`};
  setInterval(tic,200);
  const vence=()=>{if(!mia())return false;tic();return true};
  /* quien administra: pasar el turno de alguien que se ha dormido, y el panel de pasar */
- const seguir=()=>!G||G.juego!=='letras'||G.desem?null:G.fase==='jugar'&&G.d.paso?('al'.includes(que())?'Pasar el turno':''):G.fase==='reveal'&&G.ronda<rondas()&&!faltan()&&!ultima(G.ronda+1)?'Siguiente frase':null;
+ const seguir=()=>!G||G.juego!=='letras'||G.desem?null:G.fase==='jugar'&&G.d.paso?('al'.includes(que())?'Pasar el turno':''):G.fase==='reveal'&&Rondas.otra()&&!ultima(G.ronda+1)?'Siguiente frase':null;
  const pasar=()=>!mia()?null:{a:'Pasar el turno',l:'Pasar el turno',r:'Darla por fallada',j:'No era esa',c:'Destapar la frase entera'}[que()]||'Seguir';
  function pronto(){if(!mia())return false;if('al'.includes(que()))siguiente();return true}
  function cierra(){if(!mia())return false;const q=que();if('al'.includes(q))siguiente();else if(q==='r')falla('');else if(q==='j')juzga(false);else if(q==='c')fin(-1,'');else{G.let.t=Date.now();tic()}return true}
@@ -350,4 +384,11 @@ Zapatos junto a la ventana`};
  const PASOS=q=>[`Quien tenga el turno gira el rodillo en su móvil y elige una consonante. ${q}`,'Las letras que salgan suman al bote. Cada vocal cuesta 50. El carbón lo deja a cero.','Resolver da de 3 a 7 turrones: 3, y uno más por cada 150 del bote. Con bote y sin resolver, 1.','Las rondas pares van a la carrera: las letras salen solas y resuelve quien pulse antes. De 3 a 7: más cuantas menos se vean.'];
  JUEGOS.push({id:'letras',min:2,seg:100,mas:15,name:'El panel de letras',wl:['El panel','de letras'],color:'#1f6f78',grupo:'movil',que:'Pide letras y adivina la frase tapada',tono:['risa'],pasos:PASOS('Si sois 5 o más, vais por bandos y cobráis todos.'),eqp:PASOS('Cobra todo el equipo.')});
  DIB.letras=()=>{const c=(x,y,l,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-28" width="46" height="56" rx="5" fill="${l?'#f9f1dc':'#1f6f78'}"/>${l?`<text y="16" text-anchor="middle" font-size="44" font-family="Chango,sans-serif" fill="#c8281c" stroke="none">${l}</text>`:'<path d="M-9-8 9 10M9-8-9 10" stroke="#f0b428" stroke-width="6"/>'}</g>`;return dibu(`<path d="M12 40h176v128H12Z" fill="#8f4a12"/>${c(46,74,'P',-4)}${c(100,72,'',2)}${c(154,75,'V',5)}${c(46,134,'',3)}${c(100,136,'Ñ',-3)}${c(154,133,'',-2)}<path d="M40 168v20M160 168v20" stroke-width="8"/>`)};
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>[],bandos:()=>G.d.ba&&G.d.ba.filter(b=>b.ids.length).map(b=>({n:(b.m?'los ':'')+b.n,c:b.c,ids:b.ids})),
+  turno:()=>mia()?[{k:'tu',t:'Le toca a',va:que()==='c'?'':G.d.tu,l:G.d.ba.flatMap(b=>b.ids).filter(i=>G.j[i]).map(i=>[i,nom(i)])}]:[],
+  /* si ya van a la carrera, tener el turno es poder resolver */
+  pon:(k,i)=>{const d=G.d,b=bandoDe(i);if(b<0)return false;d.msg='';d.nu=[];if(d.car){d.b=b;d.tu=i;resuelve()}else toca(b,i)},
+  mas:()=>{const d=G.d,q=que(),n=d&&d.tu&&nom(d.tu);if(!mia()||!n||q==='c'||q==='g')return[];
+   return[...(q==='a'||q==='l'?[{t:`Que ${n} resuelva ya`,f:resuelve}]:[]),{t:`Lo ha acertado ${n}`,f:()=>{d.gan=d.tu;fin(d.b,'Resuelve')}},...(q==='r'||q==='j'?[{t:'No era esa',f:()=>q==='j'?juzga(false):falla('')}]:[])]}};
  return{FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta}})();

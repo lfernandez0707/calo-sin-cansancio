@@ -100,7 +100,7 @@ const MIS=[...FACILES,...DEMAS],VALE=3; /* turrones por misión */
 let spinning=false; /* lo mira spinTicks() */
 const TOTAL=AFORO,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1));
 const lee=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'?o:null}catch(e){return null}},guarda=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){toast('Este navegador no deja guardar: no cierres la página');return false}};
-const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=3" alt="">`;
 const pon=(id,f)=>{const e=$(id);if(e)e.onclick=f},boton=(id,t,off)=>`<button class="btn sm ghost" id="${id}"${off?' disabled':''}>${t}</button>`,turrones=n=>n===1?'1 turrón':n+' turrones';
 /* azar uniforme: se descartan los números que harían más probables a los primeros */
 function sorteo(n){const b=new Uint32Array(1),tope=2**32-2**32%n;do crypto.getRandomValues(b);while(b[0]>=tope);return b[0]%n}

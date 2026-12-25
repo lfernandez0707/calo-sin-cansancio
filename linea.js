@@ -6,85 +6,87 @@ const Linea=(()=>{
  /* tema | para quién es más fácil: i iaios, n nietos, m todos | 1 fácil, 2 media, 3 difícil | cuatro fichas, ya en orden, con su año.
     Las cuatro separadas 3 años o más (5 en las fáciles). Para añadir una ronda, una línea; lo comprueba «pruebas/linea.cjs» */
  const RONDAS=`
-inventos|m|1|El teléfono, patentado por Bell=1876;Primer vuelo a motor de los Wright=1903;Primera llamada desde un móvil de mano=1973;El primer iPhone=2007
-inventos|i|2|La dinamita, patentada por Nobel=1867;La primera radiografía=1895;Primer correo entre dos ordenadores=1971;El primer mensaje de Twitter=2006
 inventos|m|2|Primer cajero automático, en Londres=1967;Primer código de barras en una tienda=1974;Se funda Amazon=1994;Llega Bizum=2016
-inventos|m|1|El Sputnik, primer satélite=1957;El ser humano pisa la Luna=1969;Se lanza el telescopio Hubble=1990;Viaja el primer turista espacial=2001
-inventos|i|2|Primera mujer en el espacio=1963;Primer vuelo del transbordador Columbia=1981;Primer viaje al espacio de Pedro Duque=1998;El Perseverance aterriza en Marte=2021
-inventos|m|2|Fleming descubre la penicilina=1928;Primer trasplante de corazón a una persona=1967;Nace la primera «niña probeta»=1978;Nace la oveja Dolly=1996
 obras|i|2|El metro de Londres=1863;El metro de Madrid=1919;El AVE de Madrid a Sevilla=1992;El AVE de Madrid a Barcelona=2008
-obras|m|1|La Torre Eiffel=1889;El Empire State, en Nueva York=1931;El Guggenheim de Bilbao=1997;El Burj Khalifa, en Dubái=2010
-inventos|i|3|El gramófono, patentado por Berliner=1887;El disco de vinilo de larga duración (LP)=1948;El Walkman de Sony=1979;Los primeros reproductores de DVD=1996
-cine|m|1|Blancanieves y los siete enanitos=1937;La Cenicienta, de Disney=1950;El rey león, de dibujos=1994;Frozen=2013
-cine|m|2|Pinocho, de Disney=1940;El libro de la selva, de dibujos=1967;La sirenita, de dibujos=1989;Vaiana=2016
 cine|m|2|Bambi=1942;Los aristogatos=1970;Aladdín, de dibujos=1992;Encanto=2021
 cine|n|2|Toy Story=1995;Buscando a Nemo=2003;Up=2009;Del revés=2015
 cine|n|3|Monstruos, S.A.=2001;Cars=2006;Brave=2012;Coco=2017
 cine|i|1|Lo que el viento se llevó=1939;Ben-Hur, la de Charlton Heston=1959;Tiburón=1975;Titanic, la de DiCaprio=1997
-cine|i|1|King Kong, la primera=1933;Psicosis=1960;E. T., el extraterrestre=1982;Avatar=2009
-cine|i|2|Cantando bajo la lluvia=1952;Sonrisas y lágrimas=1965;Grease=1978;Mamma Mia!, la película=2008
-cine|i|2|Bienvenido, Mister Marshall=1953;La gran familia=1962;Mujeres al borde de un ataque de nervios=1988;Ocho apellidos vascos=2014
 cine|i|2|Marcelino, pan y vino=1955;Los santos inocentes=1984;Los otros=2001;Campeones=2018
 cine|m|2|La guerra de las galaxias=1977;Los cazafantasmas=1984;Solo en casa=1990;Matrix=1999
 cine|n|2|Mi vecino Totoro, en Japón=1988;El viaje de Chihiro=2001;Gru, mi villano favorito=2010;Super Mario Bros.: la película=2023
-cine|m|2|Superman, la de Christopher Reeve=1978;Batman, la de Tim Burton=1989;Spider-Man, la de Tobey Maguire=2002;Los Vengadores=2012
-cine|m|2|En busca del arca perdida=1981;Forrest Gump=1994;Piratas del Caribe, la primera=2003;Barbie, la película=2023
 cine|m|2|¡Qué bello es vivir!=1946;Gremlins=1984;Pesadilla antes de Navidad=1993;Polar Express=2004
-cine|m|2|Mary Poppins=1964;Dirty Dancing=1987;Gladiator=2000;La La Land=2016
-cine|m|2|Regreso al futuro=1985;Parque Jurásico=1993;La primera de Harry Potter=2001;Interstellar=2014
-canciones|m|1|Rock Around the Clock, de Bill Haley=1954;Yesterday, de los Beatles=1965;El disco Thriller, de Michael Jackson=1982;Despacito, de Luis Fonsi=2017
-canciones|m|2|Mediterráneo, de Serrat=1971;La Macarena, de Los del Río=1993;Aserejé, de Las Ketchup=2002;Malamente, de Rosalía=2018
 canciones|i|2|Un rayo de sol, de Los Diablos=1970;La barbacoa, de Georgie Dann=1994;La bomba, de King África=2000;Bailando, de Enrique Iglesias=2014
-canciones|m|1|Massiel gana Eurovisión con «La, la, la»=1968;Mocedades queda segundo con «Eres tú»=1973;Rosa va a Eurovisión=2002;Chanel queda tercera con «SloMo»=2022
-canciones|m|2|Waterloo, de ABBA=1974;Like a Virgin, de Madonna=1984;Wannabe, de las Spice Girls=1996;Waka Waka, de Shakira=2010
-canciones|m|2|Bohemian Rhapsody, de Queen=1975;Smells Like Teen Spirit, de Nirvana=1991;Crazy in Love, de Beyoncé=2003;Happy, de Pharrell Williams=2013
-canciones|i|2|Imagine, de John Lennon=1971;Every Breath You Take, de The Police=1983;My Heart Will Go On, la de Titanic=1997;Rolling in the Deep, de Adele=2010
 canciones|m|2|Hoy no me puedo levantar, de Mecano=1981;La flaca, de Jarabe de Palo=1996;Antes muerta que sencilla, de María Isabel=2004;Con altura, de Rosalía y J Balvin=2019
 canciones|m|2|Se separan los Beatles=1970;Primer disco de Mecano=1982;Primer disco de Estopa=1999;Debutan los coreanos BTS=2013
-canciones|n|2|Poker Face, de Lady Gaga=2008;Gangnam Style, de PSY=2012;Shape of You, de Ed Sheeran=2017;Flowers, de Miley Cyrus=2023
-canciones|m|2|Jingle Bells=1857;White Christmas, el disco de Bing Crosby=1942;Last Christmas, de Wham!=1984;All I Want for Christmas, de Mariah Carey=1994
-canciones|i|2|Libre, de Nino Bravo=1972;Vivir así es morir de amor, Camilo Sesto=1978;Bailar pegados, de Sergio Dalma=1991;Ave María, de David Bisbal=2002
 juguetes|m|1|La muñeca Barbie=1959;Los clics de Playmobil=1974;El Tamagotchi=1996;La Nintendo Switch=2017
 juguetes|i|3|El Monopoly, de Parker Brothers=1935;El Cluedo=1949;El UNO=1971;Catan=1995
-juguetes|n|1|Pac-Man, el comecocos=1980;La primera Game Boy=1989;La consola Wii=2006;Fortnite=2017
 juguetes|n|2|Pong=1972;Super Mario Bros.=1985;Los Sims=2000;Minecraft, versión completa=2011
-juguetes|n|2|La primera PlayStation=1994;Guitar Hero=2005;Candy Crush Saga=2012;Among Us=2018
 juguetes|i|2|Los coches de Scalextric=1957;La muñeca Nancy, de Famosa=1968;Rubik inventa su cubo=1974;El Furby=1998
 juguetes|m|2|El ladrillo de Lego, como el de hoy=1958;Los primeros juegos de Pokémon, en Japón=1996;El Nintendo DS=2004;Pokémon GO=2016
 historia|m|1|Colón llega a América=1492;Se publica la primera parte del Quijote=1605;El levantamiento del 2 de mayo=1808;Se aprueba la Constitución actual=1978
-historia|m|1|El Mundial de fútbol de Naranjito=1982;La Expo de Sevilla=1992;Los primeros billetes de euro=2002;España gana su primer Mundial de fútbol=2010
-historia|i|2|Sale de fábrica el primer Seat 600=1957;Primeras elecciones tras la dictadura=1977;España entra en la Comunidad Europea=1986;Se casan Felipe y Letizia=2004
-historia|i|2|Las españolas votan por primera vez=1933;Televisión Española empieza a emitir=1956;Los primeros premios Goya=1987;Se apaga la tele analógica en España=2010
 historia|i|2|Primer sorteo de Navidad de la Lotería=1812;Se funda la ONCE=1938;Primera San Silvestre Vallecana=1964;Primer anuncio del calvo de la Lotería=1998
-historia|i|2|Juan Carlos I, proclamado rey=1975;Se casan Carlos y Lady Di=1981;Se casa la infanta Elena=1995;Felipe VI, proclamado rey=2014
-historia|m|1|La toma de la Bastilla=1789;Acaba la Segunda Guerra Mundial=1945;Cae el Muro de Berlín=1989;Obama gana sus primeras elecciones=2008
-historia|m|2|Se hunde el Titanic=1912;Coronan a Isabel II de Inglaterra=1953;El accidente de Chernóbil=1986;Eligen al papa Francisco=2013
-historia|m|2|Se publica Frankenstein=1818;Se publica El principito=1943;Se publica Cien años de soledad=1967;Se publica el primer Harry Potter=1997
 historia|m|2|La primera aventura de Tintín=1929;Nacen Mortadelo y Filemón=1958;Nace la tira de Mafalda=1964;El primer libro del Diario de Greg=2007
-deporte|i|2|Se funda el Real Madrid=1902;Primera Copa de Europa del Madrid=1956;Primera Copa de Europa del Barça=1992;La décima del Madrid=2014
-deporte|m|1|Manolo Santana gana Wimbledon=1966;Indurain gana su primer Tour=1991;Nadal gana su primer Roland Garros=2005;Alcaraz gana su primer US Open=2022
 deporte|m|1|Primeros Juegos Olímpicos modernos=1896;Primer Mundial de fútbol=1930;Los Juegos de Barcelona=1992;Los Juegos de Río de Janeiro=2016
-deporte|i|2|Primer Mundial de motos de Ángel Nieto=1969;Primer Mundial de rallies de Carlos Sainz=1990;Primer Mundial de Fernando Alonso=2005;Primer título de MotoGP de Marc Márquez=2013
 deporte|m|2|Bahamontes gana el Tour=1959;El 12 a 1 de España a Malta=1983;Pau Gasol llega a la NBA=2001;Las chicas ganan el Mundial de fútbol=2023
-deporte|m|2|Primera Eurocopa de España=1964;Butragueño le mete cuatro a Dinamarca=1986;España gana el Mundial de baloncesto=2006;La cuarta Eurocopa de España=2024
-comida|m|2|La Coca-Cola=1886;La Fanta=1940;La Nutella=1964;Red Bull, en Austria=1987
 comida|i|2|El ColaCao llega a las tiendas=1946;El Chupa Chups=1958;El primer McDonald's de España=1981;MasterChef llega a la tele española=2013
 comida|i|3|El Toblerone=1908;Se funda Danone, en Barcelona=1919;El primer Starbucks=1971;Se funda Nespresso=1986
-comida|m|3|Los Corn Flakes de Kellogg=1906;El KitKat=1935;El Kinder Sorpresa=1974;El helado Magnum=1989
-series|m|1|Los Picapiedra=1960;Heidi, los dibujos, en Japón=1974;Los Simpson, como serie=1989;Bob Esponja=1999
 series|i|1|Verano azul=1981;Farmacia de guardia=1991;Aquí no hay quien viva=2003;La casa de papel=2017
-series|i|2|Un, dos, tres… responda otra vez=1972;Médico de familia=1995;Cuéntame cómo pasó=2001;La que se avecina=2007
-series|n|2|Friends=1994;Juego de tronos=2011;Stranger Things=2016;El juego del calamar=2021
 series|i|2|La casa de la pradera=1974;El coche fantástico=1982;Los vigilantes de la playa=1989;Perdidos=2004
-series|m|2|El precio justo, en España=1988;Saber y ganar=1997;La primera Operación Triunfo=2001;El hormiguero=2006
 series|n|2|Los Teletubbies=1997;Pocoyó=2005;La Patrulla Canina=2013;Bluey=2018
 series|m|3|Mazinger Z, la serie, en Japón=1972;Oliver y Benji, en Japón=1983;La serie de Pokémon, en Japón=1997;La serie de Naruto, en Japón=2002
 series|n|3|Lizzie McGuire=2001;Hannah Montana=2006;Violetta=2012;Soy Luna=2016
 internet|m|1|El primer SMS=1992;Facebook=2004;WhatsApp=2009;ChatGPT=2022
-internet|n|2|Windows 95=1995;Wikipedia=2001;YouTube=2005;Instagram=2010
-internet|m|2|El primer ordenador Macintosh=1984;El primer iPod=2001;El primer iPad=2010;Los primeros AirPods=2016
 internet|n|3|Se funda Google=1998;Skype=2003;Spotify, abierto al público=2008;Netflix llega a España=2015
-internet|i|2|El primer PC de IBM=1981;La web se abre al público=1991;La primera wifi con ese nombre=1999;Alexa, el altavoz que habla=2014`.trim().split(/\r?\n/).map(l=>{const [t,q,n,c]=l.split('|');return{t,q,n:+n,c:c.split(';').map(x=>{const [a,b]=x.split('=');return[a,+b]})}});
+internet|i|2|El primer PC de IBM=1981;La web se abre al público=1991;La primera wifi con ese nombre=1999;Alexa, el altavoz que habla=2014
+inventos|m|1|El sello de correos=1840;El primer semáforo, en Londres=1868;La bombilla de Edison=1879;El osito de peluche=1902
+inventos|m|2|La lata de conservas=1810;La cerilla de rascar, a la venta=1827;El abrelatas=1855;El teléfono de Bell=1876
+inventos|m|2|Los vaqueros con remaches de Levi's=1873;El coche de gasolina de Benz, patentado=1886;La aspirina=1899;El avión de los hermanos Wright=1903
+inventos|m|2|El primer horno microondas a la venta=1947;La primera tarjeta Diners Club=1950;El mando de la tele sin cable=1955;La lata que se abre con anilla=1962
+inventos|m|2|El código QR=1994;La palabra «wifi»=1999;El primer iPhone, a la venta=2007;El primer iPad, a la venta=2010
+inventos|m|2|El primer satélite, el Sputnik=1957;Valentina Tereshkova va al espacio=1963;La primera estación espacial=1971;La primera nave que pasa junto a Saturno=1979
+inventos|m|1|La vacuna de la viruela=1796;Una operación con anestesia, en público=1846;Los rayos X=1895;El primer trasplante de corazón=1967
+obras|m|2|Machu Picchu, más o menos=1450;El techo de la Capilla Sixtina, acabado=1512;El Escorial, acabado=1584;El Taj Mahal, acabado=1653
+obras|m|2|La Puerta de Alcalá=1778;El Big Ben empieza a sonar=1859;La Torre Eiffel abre al público=1889;El Cristo de Río=1931
+obras|m|1|El Golden Gate de San Francisco=1937;La Ópera de Sídney=1973;La pirámide del Louvre=1989;El museo Guggenheim de Bilbao=1997
+obras|m|2|Disneyland París=1992;PortAventura=1995;El parque Warner de Madrid=2002;Las «setas» de Sevilla=2011
+cine|m|2|Dumbo, la de dibujos=1941;Peter Pan, de Disney=1953;101 dálmatas, la de dibujos=1961;Robin Hood, de Disney=1973
+cine|m|3|La dama y el vagabundo=1955;Merlín el encantador=1963;Los rescatadores=1977;Oliver y su pandilla=1988
+cine|n|2|Bichos=1998;Los Increíbles=2004;Ratatouille=2007;Luca=2021
+cine|n|2|Shrek=2001;Madagascar=2005;Kung Fu Panda=2008;El gato con botas=2011
+cine|i|2|Rocky=1976;Blade Runner=1982;Top Gun=1986;Pretty Woman=1990
+cine|i|2|El bueno, el feo y el malo=1966;El padrino=1972;Alien=1979;Terminator=1984
+cine|i|2|El verdugo, de Berlanga=1963;El día de la bestia=1995;Torrente, la primera=1998;El laberinto del fauno=2006
+cine|m|2|Los Goonies=1985;Eduardo Manostijeras=1990;Babe, el cerdito valiente=1995;Stuart Little=1999
+cine|n|2|El Grinch, la de Jim Carrey=2000;Elf=2003;Arthur Christmas=2011;Klaus=2019
+canciones|m|2|White Christmas, por Bing Crosby=1942;El tamborilero, por Raphael=1965;Feliz Navidad, de José Feliciano=1970;Last Christmas, de Wham!=1984
+canciones|i|1|Eva María, de Fórmula V=1973;Vamos a la playa, de Righeira=1983;Tractor amarillo, de Zapato Veloz=1992;Opá, yo viazé un corrá=2006
+canciones|i|2|Mi gran noche, de Raphael=1967;Hijo de la Luna, de Mecano=1986;Corazón partío, de Alejandro Sanz=1997;Rosas, de La Oreja de Van Gogh=2003
+canciones|m|1|Satisfaction, de los Rolling=1965;El disco Hotel California, de los Eagles=1976;Billie Jean, de Michael Jackson=1983;Losing My Religion, de R.E.M.=1991
+canciones|n|2|Baby One More Time, de Britney Spears=1998;Hips Don't Lie, de Shakira=2006;Danza Kuduro, de Don Omar=2010;Uptown Funk, de Bruno Mars=2014
+canciones|m|2|Gasolina, de Daddy Yankee=2004;Viva la Vida, de Coldplay=2008;Ai se eu te pego, de Michel Teló=2011;La gozadera, de Gente de Zona=2015
+juguetes|m|3|El Scrabble, ya con ese nombre=1948;El Risk=1957;El Twister=1966;El Conecta 4=1974
+juguetes|m|2|El Simon, el de las luces=1978;El Trivial=1981;El Furby, el que habla=1998;Angry Birds=2009
+juguetes|n|2|La NES de Nintendo, en Japón=1983;La Mega Drive de Sega, en Japón=1988;La PlayStation 2=2000;La Xbox 360=2005
+juguetes|m|1|Space Invaders, los marcianitos=1978;Tetris=1984;Sonic=1991;Tomb Raider=1996
+historia|m|3|Roban la Gioconda del Louvre=1911;Descubren la tumba de Tutankamón=1922;Descubren Plutón=1930;La foto del monstruo del lago Ness=1934
+historia|m|3|Zarpa el Titanic=1912;Acaba la Primera Guerra Mundial=1918;Nace la radio BBC=1922;Lindbergh cruza el Atlántico solo=1927
+historia|i|1|El 23-F=1981;España entra en la Comunidad Europea=1986;La Expo de Sevilla, la de Curro=1992;Se acaba la mili obligatoria=2001
+historia|m|2|Marie Curie gana su primer Nobel=1903;Las españolas votan en unas generales=1933;Una mujer sube al Everest=1975;Margaret Thatcher llega al Gobierno=1979
+historia|m|1|La novela Frankenstein=1818;Moby Dick=1851;Alicia en el país de las maravillas=1865;La novela Drácula=1897
+historia|m|2|El principito, el libro=1943;Charlie y la fábrica de chocolate=1964;La historia interminable=1979;Matilda, el libro=1988
+historia|m|3|El muñeco de Michelin=1898;La vaca que ríe=1921;El toro de Osborne=1956;Los Juegos de Moscú, los del oso Misha=1980
+deporte|i|3|Se funda el Athletic de Bilbao=1898;Se funda el Real Madrid=1902;Se funda el Betis=1907;Se funda el Valencia=1919
+deporte|m|2|La mano de Dios de Maradona=1986;El codazo a Luis Enrique=1994;El cabezazo de Zidane=2006;El mordisco de Suárez a Chiellini=2014
+deporte|i|2|Los siete oros de Mark Spitz=1972;El 10 de Nadia Comaneci=1976;Los cuatro oros de Carl Lewis=1984;El oro de Fermín Cacho=1992
+deporte|i|2|Arantxa gana su primer Roland Garros=1989;Conchita Martínez gana Wimbledon=1994;Carlos Moyá gana Roland Garros=1998;Garbiñe Muguruza gana Roland Garros=2016
+comida|m|3|El kétchup de Heinz=1876;La pizza margarita, según se cuenta=1889;El KitKat, en Inglaterra=1935;La Fanta, en Alemania=1940
+comida|m|1|El primer McDonald's del mundo=1940;Burger King=1954;Telepizza=1987;El primer Starbucks de España=2002
+series|m|1|Los Picapiedra, en Estados Unidos=1960;Scooby-Doo=1969;Los Pitufos, en la tele=1981;Las Tortugas Ninja, en la tele=1987
+series|m|2|La bola de cristal=1984;Médico de familia, en Telecinco=1995;Un paso adelante=2002;Física o Química=2008
+series|i|2|El precio justo, con Joaquín Prat=1988;Lo que necesitas es amor=1993;Saber y ganar, en La 2=1997;El primer Gran Hermano español=2000
+internet|m|2|MSN Messenger=1999;Tuenti=2006;Instagram, la aplicación=2010;TikTok, con su versión china=2016
+internet|m|2|El primer correo basura=1978;El primer emoticono, :-)=1982;La primera cámara web=1991;El primer vídeo de YouTube=2005`.trim().split(/\r?\n/).map(l=>{const [t,q,n,c]=l.split('|');return{t,q,n:+n,c:c.split(';').map(x=>{const [a,b]=x.split('=');return[a,+b]})}});
  const TEMAS={inventos:'Inventos: ¿qué llegó antes?',obras:'Obras: ¿qué se inauguró antes?',cine:'Películas: ¿cuál se estrenó antes?',canciones:'Música: ¿qué sonó antes?',juguetes:'Para jugar: ¿cuál salió antes?',historia:'Historia y cultura: ¿qué pasó antes?',deporte:'Deporte: ¿qué pasó antes?',comida:'De comer y beber: ¿qué llegó antes?',series:'La tele: ¿qué se estrenó antes?',internet:'Móviles e internet: ¿qué llegó antes?'};
 
  /* ---- reglas: de las 6 parejas que forman cuatro fichas, cuántas quedan bien colocadas ---- */
@@ -154,10 +156,12 @@ internet|i|2|El primer PC de IBM=1981;La web se abre al público=1991;La primera
  setInterval(()=>{
   if(!M||!E||!M.dentro||E.juego!=='linea'||E.fase!=='jugar'||!fin||fin-Date.now()>3200||M.autoln===E.k||!bor.toc||env&&(!edita||env.v===orden())||!yo())return;M.autoln=E.k;manda(orden())},250);
 
- JUEGOS.push({id:'linea',min:2,seg:55,name:'La línea del tiempo',wl:['La línea','del tiempo'],color:'#8a5a12',grupo:'movil',que:'Ordenad cuatro cosas, de la más antigua a la más moderna',tono:['rapido'],mas:8,
+ JUEGOS.push({id:'linea',min:2,seg:45,name:'La línea del tiempo',wl:['La línea','del tiempo'],color:'#8a5a12',grupo:'movil',que:'Ordenad cuatro cosas, de la más antigua a la más moderna',tono:['rapido'],mas:8,
   pasos:['Salen cuatro cosas. En el móvil, arrastradlas o usad las flechas: arriba la más antigua, abajo la más moderna.','Forman 6 parejas. Con las 6 en orden cobras 5 turrones, y cada pareja al revés quita 1.','Las cuatro en su sitio dan 2 más: 7 en total. La rapidez no cuenta.','Si se acaba el tiempo, vale el orden que tengas, siempre que hayas movido algo.'],
   eqp:['Salen cuatro cosas. En el móvil, arrastradlas o usad las flechas: arriba la más antigua, abajo la más moderna.','Forman 6 parejas. Con las 6 en orden se cobran 5 turrones, y cada pareja al revés quita 1.','Las cuatro en su sitio dan 2 más: 7 en total. De cada equipo cobra solo el mejor orden.','Si se acaba el tiempo, vale el orden que tengáis, siempre que hayáis movido algo.']});
  CON_SUSPENSE.push('linea');
  DIB.linea=()=>dibu(`<path d="M16 150h160" stroke-width="9"/><path d="m170 134 22 16-22 16Z" fill="#c8281c"/><g fill="#f0b428"><circle cx="36" cy="150" r="10"/><circle cx="82" cy="150" r="10"/><circle cx="128" cy="150" r="10"/></g><path d="M14 72h44v52H14Z" fill="#fffaf0"/><path d="M60 52h44v72H60Z" fill="#9cc3b8"/><path d="M106 32h50v92h-50Z" fill="#f3a48a"/><circle cx="131" cy="66" r="17" fill="#fffaf0"/><path d="M131 55v12l8 6M24 90h24M24 104h16M70 76h24M70 92h24M70 108h14M116 98h30M116 111h20"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{RONDAS,TEMAS,vale,parejas,turrones,sortea,desordena,plantea,recibe,cierra,suspense,tele,final,movil,monta,pie,pon,orden};
 })();

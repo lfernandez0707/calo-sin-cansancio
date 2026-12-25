@@ -108,8 +108,7 @@ p|🚇|Un billete sencillo de metro|Un solo viaje|3|Madrid, 1970
 p|☕|Un café en el bar|Justo antes del euro|140|Madrid, 2001
 p|📰|El periódico|Justo antes del euro|150|España, 2001
 p|🎬|Una entrada de cine|Justo antes del euro|825|España, 2001
-p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001
-p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):'',t:TIENDA[c]||''}});
+p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().split('\n').map(l=>{const [c,e,n,d,a,s]=l.split('|');return{id:n+(s?' '+s:''),c,e,n,d,a:+a,s:s||'',an:s?s.slice(-4):'',t:TIENDA[c]||''}});
  const VISTOS='calo-precios',CESTAS={c:['La cesta de la compra',4],j:['La carta a los Reyes',3],h:['Cosas de casa',3],e:['La vuelta al cole',3]};
  const al=l=>l[Math.floor(Math.random()*l.length)],mezcla=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
  const miles=t=>t.replace(/\B(?=(\d{3})+$)/g,'.'),cifra=(v,u)=>u==='€'?(([e,c])=>miles(e)+','+c)(Number(v).toFixed(2).split('.')):miles(String(Math.round(v)));
@@ -202,9 +201,11 @@ p|🎟️|Un décimo de la Lotería de Navidad|El último sorteo en pesetas|3000
   precio(){const v=lee();if(v===null){mvFalla(E.d.u==='€'?'Escribe cuántos euros.':'Escribe cuántas pesetas.',$('pre'));return}manda(v)}});
 
  const ULT='Clavarlo da 2 más. «¿Más caro o más barato?» se toca: acertar da 3. Precios de Eroski y Toys"R"Us, '+CUANDO+'.';
- JUEGOS.push({id:'precio',min:2,seg:35,mas:6,grupo:'movil',que:'Cuánto cuesta algo, o cuánto costaba: sin pasarse',tono:['rapido'],name:'El precio justo',wl:['El precio','justo'],color:'#2f6b3a',
+ JUEGOS.push({id:'precio',min:2,seg:30,mas:6,grupo:'movil',que:'Cuánto cuesta algo, o cuánto costaba: sin pasarse',tono:['rapido'],name:'El precio justo',wl:['El precio','justo'],color:'#2f6b3a',
   pasos:['Escribid en el móvil cuánto cuesta. ¡Sin pasaros!','Quien se pasa no cobra. Los demás, más turrones cuanto más cerca.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1. Si os pasáis todos, 2 para quien menos.',ULT],
   eqp:['Escribid en el móvil cuánto cuesta. ¡Sin pasaros!','Solo cobra el equipo que más se acerque sin pasarse: 5 turrones.','Si os pasáis todos, 2 para quien menos se pase.',ULT]});
  CON_SUSPENSE.push('precio');
  DIB.precio=()=>dibu(`<path d="M100 40C84 14 128 6 124 30" stroke-width="5"/><g transform="rotate(-10 100 110)"><path d="M58 62 100 34l42 28v112H58Z" fill="#f0b428"/><circle cx="100" cy="62" r="8" fill="#f3ead2"/><path d="M122 98c-24-14-46 0-46 22s24 36 46 20M66 114h38M66 128h34" stroke="#a8261c" stroke-width="9"/></g><path d="M24 74 38 82M18 108h16M26 142l14-8M176 66l-14 10M184 100h-16M178 136l-14-8" stroke-width="5"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{P,reglas,plantea,recibe,cierra,sube,tele,fin,form,dice,pie,din}})();

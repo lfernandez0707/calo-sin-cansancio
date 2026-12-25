@@ -22,7 +22,7 @@ const IslaMotor=(()=>{
  const CUEVA=['normal','normal','cvoro','cvgru','normal','cvsaco'],SALIDA=CUEVA.length,TOPE=3,EMPUJON=3,GRUNON=2;
  const dentro=f=>!!f&&f.cue!==undefined;
  /* reparto de casillas, por cada diez. Lo demás son normales */
- const REPARTO=[['avanza',1.5],['retrocede',.8],['duelo',.8],['contra',.25],['otra',.9],['cambio',.6],['reto',1.1],['sorpresa',1.4],['pozo',.35]];
+ const REPARTO=[['avanza',1.5],['retrocede',.8],['duelo',.8],['contra',.25],['otra',.9],['cambio',.6],['reto',.8],['sorpresa',1.4],['pozo',.35]];
  const al=(rnd,n)=>Math.floor(rnd()*n),clon=x=>JSON.parse(JSON.stringify(x));
 
  /* el camino: de la 0 (la playa) a la n (la cima). Las tres primeras y la última antes de la cima son normales */
