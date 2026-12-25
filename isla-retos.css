@@ -1,0 +1,4 @@
+/* Lo que pasa en el camino de la isla (isla-retos.js). Todo empieza por rt */
+.rtd .bo{fill:#1b120c;stroke:#1b120c;stroke-width:9;stroke-linejoin:round}.isd.rtd .ca{stroke:none;fill:#fffaf0}.isd.rtd .c2{filter:brightness(.88)}.isd.rtd .c3{filter:brightness(.74)}.rtd .ar{fill:none;stroke:#1b120c;stroke-width:3;stroke-linejoin:round}
+.isd.rtd.oro .ca{fill:#f7bf2f}.isd.rtd.plata .ca{fill:#cfd6dc}.isd.rtd.bronce .ca{fill:#d98b4a}
+.rtdo{display:grid;justify-items:center;gap:.6em}.rtdo h2{margin:0;font:400 3.6em/1 var(--tit);color:var(--yel);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;animation:isca .4s steps(6) both}.rtpa{display:flex;gap:.6em}.isti .rtpa .isd{width:min(9vw,16vh)}

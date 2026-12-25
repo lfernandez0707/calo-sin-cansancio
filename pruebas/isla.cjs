@@ -3,7 +3,7 @@
 const I=require('../isla-motor.js'),N=+process.argv[2]||4000;let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
 const semilla=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* segundos de cada paso en la tele, los mismos de isla.js; el minijuego, con sus reglas y su solución */
-const SEG={mapa:6,orden:7,turno:5,rueda:2.6,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,cambio:2.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
+const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,anda:.38,cae:.2,casilla:3.6,reto:16,retofin:3.5,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,cambio:2.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
 function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(ids,dur,rnd);let t=0,g=0,medio=null;const casillas={};
  while(st.paso!=='cima'){
@@ -29,7 +29,7 @@ function juega(ids,dur,rnd,fuerza={},revisa){
 {const r=semilla(2);let ok=true;for(let i=0;i<2000;i++)for(const n of Object.values(I.TAMANO)){const c=I.tablero(n,r);if(c.length!==n+1||I.MEZCLA.some(([t])=>!c.includes(t))||c.slice(1,3).some(x=>x!=='normal')||c[n-1]!=='normal'||c.some((t,k)=>k&&t!=='normal'&&t===c[k-1]))ok=false}
  nota(ok,'6.000 tableros: todas las clases, sin dos iguales seguidas, y la salida y la llegada limpias')}
 {const r=semilla(3),st=I.nueva(['a','b','c','d'],'corta',r);st.f[0].pos=9;st.f[1].pos=4;I.ordena(st,{a:3,b:3,c:5},r);
- nota(st.orden.map(o=>o.id).join('')==='cbad'&&JSON.stringify(st.orden.map(o=>o.dados))==='[[6,4],[6,3],[6,2],[6]]','el puesto da el orden y los dados; el empate, a quien va más abajo');
+ nota(st.orden.map(o=>o.id).join('')==='cbad'&&JSON.stringify(st.orden.map(o=>o.dados))==='[[6,"456"],[6,"23"],[6,"1"],[6]]','el puesto da el orden y los dados; el empate, a quien va más abajo');
  I.ordena(st,null,r);nota(st.orden.every(o=>o.dados.length===1)&&st.orden[3].id==='a','minijuego saltado: todos con el dado normal, y abre quien va último');
  I.sigue(st,r);const pos=JSON.stringify(st.f),n=st.num;I.sigue(st,r);while(['rueda','anda'].includes(st.paso))I.sigue(st,r);I.repite(st);nota(JSON.stringify(st.f)===pos&&st.paso==='turno'&&st.num>n&&st.i===0,'repetir la tirada devuelve las fichas a su sitio');
  I.sigue(st,r);I.sigue(st,r);I.sigue(st,r);const otro=JSON.parse(JSON.stringify(st));nota(JSON.stringify(otro.anda)===JSON.stringify(st.anda)&&st.sale,'lo sorteado viaja en el estado: recargar no cambia la tirada');
@@ -43,6 +43,9 @@ function juega(ids,dur,rnd,fuerza={},revisa){
  const st=I.nueva(['a','b','c'],'corta',r);st.f.forEach(f=>f.pos=5);st.orden=st.f.map(f=>({id:f.id,dados:[6]}));const c=x=>{st.i=0;st.f.forEach(f=>f.pos=5);st.c={t:'contra'};st.paso='contra';I.resuelve(st,x);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return st.f.map(f=>f.pos).join()};
  nota(c({ella:1})==='9,5,5'&&c({caza:['a','c']})==='5,5,7'&&c(null)==='5,5,5','uno contra todos: engaña y avanza 4, o avanzan 2 quienes le pillan');
  nota(!I.tablero(40,r,['contra']).includes('contra'),'sin juego de uno contra todos, no sale su casilla')}
+{const r=semilla(6),v={},d={si:0,no:0};let ok=true;for(let i=0;i<20000;i++){const st=I.nueva(['a','b','c','d'],'larga',r);I.ordena(st,{a:4,b:3,c:2,d:1},r);st.i=i%4;st.paso='turno';if(i%5===0)st.otra=1;I.sigue(st,r);const e=st.sale[1];if(e)(v[st.i]=v[st.i]||new Set()).add(e);
+  const doble=st.sale.length>1&&st.sale[0]===e;if(doble!==st.dob>0||st.anda[0].q!==st.sale.reduce((a,b)=>a+b,0)+st.dob||st.otra&&st.dob)ok=false;d[doble?'si':'no']++;I.sigue(st,r);if(st.paso!==(doble?'dobles':'anda'))ok=false;if(doble){I.sigue(st,r);if(st.paso!=='anda')ok=false}}
+ nota([0,1,2].map(i=>[...v[i]].sort().join('')).join()==='456,23,1'&&!v[3],'dados de premio: oro 4, 5 o 6; plata 2 o 3; bronce siempre 1; el cuarto, nada');nota(ok&&d.si>500,'con dobles, un dado normal más, una sola vez, y suma')}
 /* ---- medidas ---- */
 const pct=(l,p)=>l[Math.floor(l.length*p)],r=semilla(77);
 for(const dur of['corta','normal','larga'])for(const n of[2,3,4]){

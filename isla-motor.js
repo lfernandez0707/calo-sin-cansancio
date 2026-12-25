@@ -1,13 +1,14 @@
 /* ================= LA ISLA DEL TURRÓN: el motor =================
    Funciones puras: ni pantalla ni red. Las usan la tele (isla.js) y la simulación (pruebas/isla.cjs), así que se mide lo mismo que se juega.
    st = {n, cas, f:[{id,pos}], r, paso, num, orden:[{id,lugar,dados}], i, ...}. `num` sube en cada paso: con él se descartan mensajes repetidos.
-   Pasos: mapa → (minijuego) → orden → turno → rueda → anda → casilla → reto/duelo/contra/sorpresa/cambio… → turno del siguiente → mapa. Acaba en cima.
+   Pasos: mapa → (minijuego) → orden → turno → rueda → (dobles) → anda → casilla → reto/duelo/contra/sorpresa/cambio… → turno del siguiente → mapa. Acaba en cima.
    Duelo: casilla → apuesta (quien mira) → duelo (se juega) → duelofin → premio (avanza o roba). Uno contra todos: casilla → contra (se juega) → contrafin.
    Todo sorteo se guarda en st antes de enseñarse: al recargar la tele no se vuelve a sortear.
    Una casilla a la que se llega por el efecto de otra no hace nada, y «tira otra vez» sale una sola vez por turno: no hay cadenas sin fin. */
 const IslaMotor=(()=>{
  const TAMANO={corta:40,normal:80,larga:120},POR=40/* casillas de cada isla: la última y la primera, muelles, van limpias */;
- const NORMAL=6,EXTRA=[4,3,2,0];/* caras del dado de más según el puesto: oro, plata, bronce y nada */
+ const NORMAL=6,EXTRA=['456','23','1',0];/* el dado de más según el puesto, con sus caras: oro, plata, bronce y nada */
+ const caras=d=>d===NORMAL?[1,2,3,4,5,6]:[...String(d)].map(Number),maximo=d=>Math.max(...caras(d)),minimo=d=>Math.min(...caras(d));
  /* lo que mueven las casillas y las sorpresas. La explicación del juego sale de aquí */
  const AVANZA=[2,3],ATRAS=[1,2],MUEVE={aguinaldo:3,ronda:2,brindis:3,resbalon:2};
  const PREMIO_RETO=4,PREMIO_DUELO=3,ROBO=2,APUESTA=1,ENGANO=4,CAZA=2;
@@ -36,10 +37,13 @@ const IslaMotor=(()=>{
   const hay=!!res&&Object.keys(res).length>0,x=id=>hay&&res[id]!==undefined?res[id]:-Infinity;
   st.orden=st.f.map(f=>({f,z:rnd()})).sort((a,b)=>(x(b.f.id)>x(a.f.id)?1:x(b.f.id)<x(a.f.id)?-1:0)||a.f.pos-b.f.pos||a.z-b.z).map(({f},i)=>({id:f.id,lugar:i,dados:hay&&EXTRA[i]?[NORMAL,EXTRA[i]]:[NORMAL]}));
   st.i=0;st.otra=0;st.sin=hay?0:1;delete st.antes;return pon(st,'orden')}
+ const echa=(d,rnd)=>{const c=caras(d);return c[al(rnd,c.length)]},total=st=>st.sale.reduce((a,b)=>a+b,0)+(st.dob||0);
  /* la copia para «repetir la tirada»: una sola, sin copias dentro */
  function tira(st,rnd){
   if(st.paso!=='turno')return st;const {antes,...lim}=st;st.antes=JSON.stringify(lim);
-  const d=st.otra?[NORMAL]:st.orden[st.i].dados;st.dados=d;st.sale=d.map(c=>1+al(rnd,c));st.anda=[{id:actual(st),q:st.sale.reduce((a,b)=>a+b,0)}];st.ef=0;st.c=null;return pon(st,'rueda')}
+  const d=st.otra?[NORMAL]:st.orden[st.i].dados;st.dados=d;st.sale=d.map(c=>echa(c,rnd));
+  /* con dobles, un dado normal más. Se sortea ya, aunque se enseñe después; en «tira otra vez» hay un solo dado y no puede repetirse */
+  st.dob=st.sale.length>1&&st.sale[0]===st.sale[1]?echa(NORMAL,rnd):0;st.anda=[{id:actual(st),q:total(st)}];st.ef=0;st.c=null;return pon(st,'rueda')}
  /* un pasito. Los regalos (duelo, sorpresa) no meten a nadie en la cima: para ganar hay que tirar */
  function pasito(st){
   const a=st.anda[0];if(!a)return st;const f=de(st,a.id),s=Math.sign(a.q),tope=a.regalo?st.n-1:st.n;
@@ -101,7 +105,8 @@ const IslaMotor=(()=>{
   const p=st.paso;
   if(p==='orden')return pon(st,'turno');
   if(p==='turno')return tira(st,rnd);
-  if(p==='rueda')return pon(st,'anda');
+  if(p==='rueda'&&st.dob)return pon(st,'dobles');
+  if(p==='rueda'||p==='dobles')return pon(st,'anda');
   if(p==='anda')return pasito(st);
   if(p==='cae')return cae(st,rnd);
   if(p==='casilla')return efecto(st);
@@ -124,6 +129,6 @@ const IslaMotor=(()=>{
   st.f=st.f.filter(x=>x.id!==id);if(st.anda)st.anda=st.anda.filter(a=>a.id!==id);delete st.antes;
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
   if(en&&suyo){st.c=null;return finTurno(st)}/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
- return{TAMANO,NORMAL,EXTRA,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,mover,mete,saca:saca1,clon};
+ return{TAMANO,NORMAL,EXTRA,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;
