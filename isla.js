@@ -346,9 +346,10 @@ const Isla=(()=>{
     El corto está en isla-tuto.js. La escena va en G.isla.guia (0 = no hay), así que aguanta una recarga; pasan solas, menos la última */
  const hayContra=()=>typeof E!=='undefined'&&E&&E.isla?!E.isla.sc:!va()||G.isla.cas.includes('contra');
  const leyenda=()=>`<div class="isle8">${Object.keys(TIT).filter(k=>k!=='contra'||hayContra()).map(k=>`<p>${insignia(k)}<b>${TIT[k]}</b><small>${LEY[k]}</small></p>`).join('')}</div>`;
- const premios=()=>`<div class="isg2">${[1,2,3,4].map((n,i)=>`<div style="--i:${i}"><b>${n}º</b>${tipos(I.EXTRA[i]?[I.NORMAL,I.EXTRA[i]]:[I.NORMAL])}</div>`).join('')}</div>`;
+ const dadosDe=i=>{const e=I.extra(i,G.isla?G.isla.f.length:4);return e?[I.NORMAL,e]:[I.NORMAL]};
+ const premios=()=>`<div class="isg2">${[1,2,3,4].slice(0,G.isla?G.isla.f.length:4).map((n,i)=>`<div style="--i:${i}"><b>${n}º</b>${tipos(dadosDe(i))}</div>`).join('')}</div>`;
  /* lo que el corto necesita saber de esta partida */
- const paraTuto=()=>{const s=G.isla;return{caras:s.f.map(f=>redonda(f.id)),islas:viaje(s.n).map(v=>v.id),juegos:juegos(),dibujo:j=>`<div>${IslaFx.dib(j.id)}</div><b>${esc(j.name)}</b>`,dados:i=>tipos(I.EXTRA[i]?[I.NORMAL,I.EXTRA[i]]:[I.NORMAL]),dado,insignia,tit:TIT,ley:LEY,apuesta:I.APUESTA,contra:s.cas.includes('contra')}};
+ const paraTuto=()=>{const s=G.isla;return{caras:s.f.map(f=>redonda(f.id)),islas:viaje(s.n).map(v=>v.id),juegos:juegos(),dibujo:j=>`<div>${IslaFx.dib(j.id)}</div><b>${esc(j.name)}</b>`,dados:i=>tipos(dadosDe(i)),dado,insignia,tit:TIT,ley:LEY,apuesta:I.APUESTA,contra:s.cas.includes('contra')}};
  const escenas=()=>Tuto.cuantas({islas:viaje(G.isla.n)}),hayGuia=()=>aqui()&&!eligiendo&&G.isla.paso==='mapa'&&G.isla.guia>0;
  let resto=0;
  /* parar el corto para también su reloj, que es el de programa() */
