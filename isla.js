@@ -187,7 +187,7 @@ const Isla=(()=>{
   /* a una buena tirada de la cima, la música aprieta */
   if(p==='turno')music(s.f.some(f=>s.n-f.pos<=8)?'tension':'ambiente');
   const mas=novedad(s);demora=null;if(mas)demora={n:s.num,ms:mas+(p==='anda'?0:seg0())};
-  if(!mas&&p==='turno'&&vis.t!==a+s.r){vis.t=a+s.r;IslaFx.turno({...xq(a),gente:caras(a).map(([f,c])=>caraSVG(f,c)),tira:s.tir&&s.tir.n,dados:tipos(s.otra?[6]:(s.orden[s.i]||{}).dados)})}
+  if(!mas&&p==='turno'&&vis.t!==a+s.r){vis.t=a+s.r;IslaFx.turno({...xq(a),foto:FotoEq.img(quien(a).js[0]),gente:caras(a).map(([f,c])=>caraSVG(f,c)),tira:s.tir&&s.tir.n,dados:tipos(s.otra?[6]:(s.orden[s.i]||{}).dados)})}
   if(!mas&&p==='casilla'&&s.c.t==='duelo')IslaFx.duelo(xq(a),xq(s.c.con),s.f.filter(f=>f.id!==a&&f.id!==s.c.con).map(f=>xq(f.id)));
   ruido(p);pinta();if(p==='cima'){const x=quien(s.gana),g=x.js.flatMap(q=>unMovil()&&(q.m||[]).length?q.m.map(m=>[m.f,m.n]):[[q.f,q.n]]);IslaFx.victoria({...x,gente:g.map(([f,n])=>[`<span class="isro" style="--c:${x.c}">${caraSVG(f,x.c)}</span>`,n])},aPantalla,salta1)}
   if(p==='anda'||p==='cae')guardar();else emitir()}/* los pasitos no se mandan: el móvil ya dice quién se mueve, y la red va justa */
@@ -307,15 +307,16 @@ const Isla=(()=>{
  const ruta=s=>{const l=viaje(s.n);return l.length<2?'':`<ol class="isvia en-${(l[VE]||{}).id}">${l.map((o,v)=>`<li class="${v===VE?'aqui':''}"><img src="img/corto/isla-${o.id}-mini.webp" alt="${o.n}"><span>${clasifica().filter(x=>islaDe(x.s,s.n)===v).map(x=>redonda(x.id)).join('')}</span></li>`).join('')}</ol>`};
  /* la cara de cada ficha: la de quien tira, que va rotando. Sin nadie todavía, la primera de su gente */
  const rostro=id=>{const l=caras(id),c=(G.isla.cara||{})[id];return l.find(x=>x[0]===c)||l[0]||[0,quien(id).c]};
- const redonda=(id,x='')=>{const[f,c]=rostro(id);return `<span class="isro ${x}" style="--c:${quien(id).c}">${caraSVG(f,c)}</span>`};
+ const fotoEq=id=>{const p=quien(id).js[0];return FotoEq.lista(p)?p:null};/* un equipo lleva su foto en la ficha */
+ const redonda=(id,x='')=>{const[f,c]=rostro(id),e=fotoEq(id);return e?`<span class="isro fo ${x}" style="--c:${quien(id).c}">${FotoEq.img(e)}</span>`:`<span class="isro ${x}" style="--c:${quien(id).c}">${caraSVG(f,c)}</span>`};
  /* la ficha: una sola cara, redonda, sobre la peana de su color, que lleva el número de la casilla para que nunca quede tapado */
  function ficha(id){
-  const x=quien(id),[f,c]=rostro(id),w=58;
-  return `<ellipse cx="5" cy="25" rx="34" ry="12" fill="#1b120c" opacity=".38"/><g class="isca"><g class="isbal" stroke="#1b120c" stroke-width="3.500" stroke-linejoin="round"><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="${x.c}"/><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="#1b120c" opacity=".2" stroke="none"/><ellipse cy="8" rx="28" ry="11" fill="${x.c}"/><circle cy="-26" r="35" fill="#f0b428"/><path d="M-25-40A29 29 0 0 1 4-55" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round"/><circle cy="-26" r="26" fill="#fff6dc" stroke="${x.c}" stroke-width="6"/><g transform="translate(0 -26)" stroke="none"><g clip-path="url(#iscir)">${caraSVG(f,c).replace('<svg ',`<svg x="${-w/2}" y="-31" width="${w}" height="${r1(w*1.26)}" `)}</g></g><text y="27" class="isnu isnp" stroke="none"></text></g></g><g class="isfle"><path d="M-15-92h30L0-70Z" fill="#f0b428" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"/></g>`}
+  const x=quien(id),[f,c]=rostro(id),w=58,e=fotoEq(id);
+  return `<ellipse cx="5" cy="25" rx="34" ry="12" fill="#1b120c" opacity=".38"/><g class="isca"><g class="isbal" stroke="#1b120c" stroke-width="3.500" stroke-linejoin="round"><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="${x.c}"/><path d="M-28 8V20A28 11 0 0 0 28 20V8Z" fill="#1b120c" opacity=".2" stroke="none"/><ellipse cy="8" rx="28" ry="11" fill="${x.c}"/><circle cy="-26" r="35" fill="#f0b428"/><path d="M-25-40A29 29 0 0 1 4-55" fill="none" stroke="#fff6dc" stroke-width="4" stroke-linecap="round"/><circle cy="-26" r="26" fill="#fff6dc" stroke="${x.c}" stroke-width="6"/><g transform="translate(0 -26)" stroke="none">${e?FotoEq.enSvg(e,50):`<g clip-path="url(#iscir)">${caraSVG(f,c).replace('<svg ',`<svg x="${-w/2}" y="-31" width="${w}" height="${r1(w*1.26)}" `)}</g>`}</g><text y="27" class="isnu isnp" stroke="none"></text></g></g><g class="isfle"><path d="M-15-92h30L0-70Z" fill="#f0b428" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"/></g>`}
  /* varias en la misma casilla: se separan sin taparse */
  const HUECO=[[[0,0]],[[-31,0],[31,0]],[[-34,-26],[34,-26],[0,34]],[[-34,-34],[34,-34],[-34,34],[34,34]]];
  function coloca(){
-  const s=G.isla,g=$('isfic');if(!g)return;const firma=s.f.map(f=>f.id+rostro(f.id)[0]+quien(f.id).c).join('|'),b=base(s,VE);
+  const s=G.isla,g=$('isfic');if(!g)return;const firma=s.f.map(f=>f.id+rostro(f.id)[0]+quien(f.id).c+((fotoEq(f.id)||{}).fe||'')).join('|'),b=base(s,VE);
   if(g.dataset.k!==firma){const y=[...g.children].map(e=>[e.dataset.f,e.style.transform]);g.dataset.k=firma;g.innerHTML=s.f.map((f,i)=>`<g class="isf" data-f="${esc(f.id)}" style="--i:${i}">${ficha(f.id)}</g>`).join('');y.forEach(([i,t])=>{const e=[...g.children].find(e=>e.dataset.f===i);if(e&&t){e.style.transform=t;e.dataset.y=1}})}
   const va1=s.paso==='anda'&&s.anda[0]?s.anda[0].id:'',tur=!['mapa','orden','cima'].includes(s.paso)?I.actual(s):s.gana||'';
   s.f.forEach(f=>{const e=[...g.children].find(e=>e.dataset.f===f.id);if(!e)return;const fuera=vista(s,f)!==VE;e.classList.toggle('fuera',fuera);if(fuera){e.style.transform='';delete e.dataset.y;return}

@@ -19,6 +19,10 @@ Eliges quién eres y ves los equipos: «Entrar en este», «Crear equipo» o «V
 - Un equipo sin móvil se puede montar, pero no se empieza hasta que entre uno. La gente sin móvil que se quede «Sin equipo» no juega.
 - Quien abre su móvil más tarde, si ya estaba apuntado, entra en su equipo con su nombre.
 
+## La foto del equipo
+Cada equipo recibe al nacer un muñeco al azar que no tenga otro. Se cambia tocándolo en «¿Quién juega con quién?», en «Jugadores» o desde cualquier móvil del equipo; los que ya tiene otro equipo salen apagados. Las caras de la gente van siempre al lado. Quien va solo sigue con su cara.
+Está en `foto-equipo.js`; los dibujos, en `img/equipos/<n>.webp`. En `p.fe`, en la partida guardada y por la red va solo el número, así que la lista no se reordena: los nuevos, al final. Capturas: `node pruebas/fotos-foto.mjs <carpeta> [1920|1366]`.
+
 ## Por dentro
 - Un equipo es una entrada de `G.j` con `p.g` (su gente: `{i,n,f,t}`, `t` es su móvil). Quien va solo no tiene `p.g`. Los otros móviles, en `G.con`. Quien está apuntado sin móvil ni equipo, en `G.sin`.
 - `Equipos.asienta()` saca de ahí lo que leen los juegos: `G.cfg.eq` (0 si no hay equipos, 1 si hay alguno), `p.m`, `p.cp`, `p.listo`, `p.n` y `p.f`. No se escriben en otro sitio.
