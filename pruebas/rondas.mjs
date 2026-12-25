@@ -54,6 +54,9 @@ try{await abre();
   nota(!r.mal.length,'rondas, sin preguntas repetidas, marcador y ganador: '+r.l.join(', ')+' '+r.mal.join(' | '));
   nota(await pg.js(`JUEGOS.filter(j=>j.grupo==='persona'&&j.id!=='bomba'||j.id==='busca').every(j=>Rondas.de(j.id)===1)`),'los de en persona, una ronda');
   const t=await pg.js(`(()=>{const o={};for(const[n,d]of[[6,'corta'],[6,'normal'],[6,'larga'],[15,'normal']]){normal(n,0);G.cfg.dur=d;o[n+' '+d]=resumen()}const is=Isla;mesa(4,0);seguir();const l=Isla.juegos();o.isla='minijuego medio '+Math.round(l.reduce((a,j)=>a+(segDe(j.id)*.6+25+(j.mas||0))*Rondas.de(j.id),0)/l.length)+' s';return o})()`);console.log('  '+JSON.stringify(t));
+  for(const g of['time','cerca','reto','porc','precio','crono','pesa','linea','todo'])for(const is of[0,1]){/* recargar la tele entre dos rondas, en la ruleta y en la isla */
+   const mira=`JSON.stringify([G.fase,G.ronda,G.mar,G.juego,Rondas.otra(),!!document.querySelector('.rdt'),G.orden.map(i=>G.j[i].s)])`,a=await pg.js(`${is?`mesa(4,0);seguir();while(G.isla.paso==='mapa')Isla.avanza();va('${g}',['x','${g}']);G.isla.paso='juego'`:`normal(4,0);va('${g}')`};ronda1();${mira}`);
+   await recarga();const b=await pg.js(mira),c=await pg.js(`(()=>{const o=Rondas.otra();if(o)seguir();return[o,G.ronda,G.fase,G.mar&&G.mar.r]+''})()`);nota(a===b&&c==='true,2,jugar,1',`${g}, ${is?'isla':'ruleta'}: recargar entre la 1 y la 2 conserva el marcador y sigue ${a===b?'':a+' / '+b} ${c}`)}
   nota(await pg.js(`(async()=>{normal(6,0);va('cerca');ronda1();const k=G.k;clearTimeout(0);const t=Date.now();while(G.k===k&&Date.now()-t<16000)await new Promise(f=>setTimeout(f,200));return G.ronda===2&&G.fase==='jugar'&&Date.now()-t>8000})()`),'entre rondas pasa sola a los pocos segundos');
  }
  if(que==='isla'){
