@@ -45,6 +45,7 @@ if(!SOLO||SOLO==='reglas'){
  const st=I.nueva(['a','b','c'],'corta',r);st.f.forEach(f=>f.pos=5);st.orden=st.f.map(f=>({id:f.id,dados:[6]}));const c=x=>{st.i=0;st.f.forEach(f=>f.pos=5);st.c={t:'contra'};st.paso='contra';I.resuelve(st,x);I.sigue(st,r);while(st.paso==='anda')I.sigue(st,r);return st.f.map(f=>f.pos).join()};
  nota(c({ella:1})==='9,5,5'&&c({caza:['a','c']})==='5,5,7'&&c(null)==='5,5,5','uno contra todos: engaña y avanza 4, o avanzan 2 quienes le pillan');
  nota(!I.tablero(40,r,['contra']).includes('contra'),'sin juego de uno contra todos, no sale su casilla')}
+nota([2,3,4,8].map(k=>[0,1,2,3].slice(0,k).map(i=>I.extra(i,k)||'-').join()).join('|')==='23,-|456,23,-|456,23,1,-|456,23,1,-','los dados de premio van según los equipos, y el último nunca lleva');
 {const r=semilla(6),v={},d={si:0,no:0};let ok=true;for(let i=0;i<20000;i++){const st=I.nueva(['a','b','c','d'],'larga',r);I.ordena(st,{a:4,b:3,c:2,d:1},r);st.i=i%4;st.paso='turno';if(i%5===0)st.otra=1;I.sigue(st,r);const e=st.sale[1];if(e)(v[st.i]=v[st.i]||new Set()).add(e);
   const doble=st.sale.length>1&&st.sale[0]===e;if(doble!==st.dob>0||st.anda[0].q!==st.sale.reduce((a,b)=>a+b,0)+st.dob||st.otra&&st.dob)ok=false;d[doble?'si':'no']++;I.sigue(st,r);if(st.paso!==(doble?'dobles':'anda'))ok=false;if(doble){I.sigue(st,r);if(st.paso!=='anda')ok=false}}
  nota([0,1,2].map(i=>[...v[i]].sort().join('')).join()==='456,23,1'&&!v[3],'dados de premio: oro 4, 5 o 6; plata 2 o 3; bronce siempre 1; el cuarto, nada');nota(ok&&d.si>500,'con dobles, un dado normal más, una sola vez, y suma')}
