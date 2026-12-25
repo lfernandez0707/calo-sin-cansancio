@@ -3,7 +3,7 @@
    La página, de la red primero, y si falla o tarda más de 4 s, de la copia. Lo demás, de la copia.
    Una versión nueva solo sustituye a la guardada cuando ha bajado entera. */
 const BASE=new URL('./',self.location).href,PAG=BASE+'cara.html',COPIA='cara:'+new URL(BASE).pathname+':1',ESPERA=4000;
-const DIBUJOS=['img/corto/fondo.webp',...Array.from({length:22},(_,i)=>`img/corto/g${i+1}.webp?c=2`),...Array.from({length:8},(_,i)=>`img/corto/pose${i+1}.webp`),
+const DIBUJOS=['img/corto/fondo.webp',...Array.from({length:22},(_,i)=>`img/corto/g${i+1}.webp?c=3`),...Array.from({length:8},(_,i)=>`img/corto/pose${i+1}.webp`),
  /* un dibujo por juego de cara-juegos.js: al añadir uno, su id aquí */
  ...'bomba c_maletines c_robar c_mentiroso c_mimica c_anuncio c_doblaje c_sinreir c_palabra c_espejo c_cancion c_objeto c_torre c_suena c_labios c_quiensoy c_cinco c_telepatia'.split(' ').map(i=>`img/iconos/${i}.webp`)].map(x=>BASE+x);
 const letra=u=>/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u);

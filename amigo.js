@@ -18,7 +18,7 @@ function leeEstado(){const g=lee('calo-amigo')||{},ob=x=>x&&typeof x==='object'?
  est={sal:[...new Set(Array.isArray(g.sal)?g.sal:[])].filter(x=>IDS.includes(x)),va:IDS.includes(g.va)?g.va:null,codigo:/^[A-Z]{4}$/.test(g.codigo)?g.codigo:'',v:+g.v||0,nr:+g.nr||0,sit:ob(g.sit)||{},voto:ob(g.voto),hechas:Array.isArray(g.hechas)?g.hechas:[],mejor:ob(g.mejor),fin:g.fin?1:0,pant:g.pant||''};
  est.tot=est.sal.length||est.va||est.hechas.length||est.voto?Math.min(TOTAL,+g.tot||16):TOTAL}
 leeEstado();
-const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+const nombre=id=>String(fam[id]||'').trim(),busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=3" alt="">`;
 /* el regalo de esta persona es un extra: sale siempre la primera, lo da a quien quiera y quien lo recibe sigue en la ruleta.
    Tampoco se descarta como autora en las votaciones, porque no gasta el turno de nadie */
 const EXTRA='@14',faltaExtra=()=>!!nombre(EXTRA)&&vivos().length>2&&!est.sal.includes(EXTRA)&&!est.fin;
