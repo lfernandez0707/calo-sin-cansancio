@@ -14,10 +14,12 @@ class Robot{
   if(this.quieto)return;const M=this.M;if(!M)return;
   /* la mitad entra tocando un personaje de la familia; la otra, solo con su nombre */
   if(!M.dentro){const E=this.E;if(!E)return;
-   if(!E.uno&&!M.quien){
+   if(!M.quien){
     this.toca(this.familia?`[data-m=quien][data-id="@${this.sala.robots.indexOf(this)+1}"]`:'[data-m=quien][data-id=otro]');return}
    if(this.pon('#nom',this.nombre))this.toca('#pnom button');return}
-  const E=this.E,yo=this.yo;if(!E||!yo)return;if(E.uno&&this.equipo(E,yo))return;
+  const E=this.E,yo=this.yo;if(!E||!yo)return;
+  if(M.jt&&!this.sala.pausada&&this.toca('[data-m=qva][data-a=solo]'))return;/* sale sola «¿En qué equipo vas?» */
+  if(E.uno&&this.equipo(E))return;
   const ahora=Date.now(),clave=E.fase+E.k+E.juego+E.ronda;
   if(clave!==this.clave){this.clave=clave;this.t0=ahora;this.espera=100+Math.random()*400;this.intentos=0;return}
   if(ahora-this.t0<this.espera)return;
@@ -63,14 +65,12 @@ class Robot{
   if(this.sala.op.prueba&&E.prueba===2&&this.toca('[data-m=prueba][data-a=va]'))return otra(3000);/* antes de cada juego, una ronda de prueba */
   if(!this.toca('[data-m=sig]')&&this.intentos===2)this.avisos.add('sin botón de seguir en '+E.fase);
   otra(3000)}
- /* un móvil por equipo: forma el suyo, elige representante y destapa la palabra */
- equipo(E,yo){
+ /* en equipos: elige representante y destapa la palabra */
+ equipo(E){
   const t=Date.now();if(t<(this.te||0))return true;const w=ms=>{this.te=t+ms;return true};
-  if(this.q('[data-m=eqlisto]')){for(let i=0;this.q('#pn'+i);i++)this.pon('#pn'+i,this.nombre+' '+(i+1));this.toca('[data-m=eqlisto]');return w(500)}
-  if(this.q('[data-m=nombres]')){const n=this.sala.op.gente||2,l=[...this.marco.contentDocument.querySelectorAll('[data-m=pj]')];if(l.filter(b=>b.classList.contains('el')).length<n)this.toca(uno(l.filter(b=>!b.disabled&&!b.classList.contains('el'))));else this.toca('[data-m=nombres]');return w(150)}
   if(E.fase==='elegir'&&this.q('[data-m=repre]')){this.toca(uno([...this.marco.contentDocument.querySelectorAll('[data-m=repre]')].filter(b=>!b.disabled)));return w(400)}
   if(this.q('[data-m=ver]')){this.toca('[data-m=ver]');return w(400)}
-  return E.fase==='elegir'||E.fase==='sala'&&!yo.listo}
+  return E.fase==='elegir'}
  /* el rosco: apuesta y, si es el juez, marca. Con sala.mudo no hace nada por su cuenta. Solo pasa de letra una vez */
  rosco(E,M,yo,otra){
   if(this.sala.mudo)return otra(300);const d=E.d;

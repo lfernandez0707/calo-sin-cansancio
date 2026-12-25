@@ -105,11 +105,13 @@ const Equipos=(()=>{
    const pos=Math.min(...js.map(p=>G.orden.indexOf(p.id))),r=mover([...js.filter(p=>p!==q).flatMap(p=>gente(p).map(m=>m.i)),...mas.map(m=>m.i)],q.id);G.orden=G.orden.filter(i=>i!==q.id);G.orden.splice(pos,0,q.id);if(rep&&q.id!==rep)Juntos.releva(q.id,rep);return r})}
  function separa(p,quien){if(!p||!p.g)return '';return haz(()=>quien&&quien!==p.id?mover(p.g.filter(m=>m.t===quien).map(m=>m.i),'solo'):mover([...p.g.filter(m=>m.t!==p.id),...p.g.filter(m=>m.t===p.id)].map(m=>m.i),'solo'))}
  /* lo pide un móvil: {t:'va',a:el equipo, 'nuevo' o 'solo', n:el nombre del equipo, por si ha cambiado de móvil} */
+ const hechas={};/* la última orden de cada móvil: la repite hasta ver el resultado, y solo vale una vez */
  function pide(m){
+  if(m.r&&hechas[m.id]===m.r)return null;
   const p=Juntos.grupoDe(m.id);if(!p||typeof m.a!=='string')return null;const x=gente(p).find(z=>z.t===m.id);if(!x)return null;
   if(m.a==='nuevo'&&p.g&&p.g.length===1||m.a==='solo'&&!p.g)return null;/* repetido: ya está hecho */
   const q=['nuevo','solo'].includes(m.a)?null:G.j[m.a]&&G.j[m.a].g?G.j[m.a]:lista().find(z=>z.g&&z.n===m.n);if(!['nuevo','solo'].includes(m.a)&&!q)return 'Ese equipo ya no está';if(q===p)return null;
-  const r=haz(()=>mover([x.i],q?q.id:m.a));if(!r){ding();const y=Juntos.grupoDe(m.id);if(q||m.a==='nuevo')toast(x.n+(q?' entra en «':' hace el equipo «')+y.n+'»')}return r}
+  const r=haz(()=>mover([x.i],q?q.id:m.a));if(m.r)hechas[m.id]=m.r;if(!r){ding();const y=Juntos.grupoDe(m.id);if(q||m.a==='nuevo')toast(x.n+(q?' entra en «':' hace el equipo «')+y.n+'»')}return r}
 
  /* ================= TELE: «¿Quién juega con quién?» ================= */
  let sel=[],vacias=0,vista='',arr=null,firma='';
@@ -208,7 +210,7 @@ const Equipos=(()=>{
   qva(b){
    const {a,n}=b.dataset;if(Juntos.quieto())return;A();vibra(30);const g0=Juntos.miGrupo();
    if(a==='solo'){memo(claveSolo(),1);M.eligio=1;if(!g0||!g0.g){M.jt=null;pintarM();return}}
-   Juntos.pide({t:'va',a,n},()=>{const g=Juntos.miGrupo(),ok=!!g&&(a==='solo'?!g.g:a==='nuevo'?!!g.g&&g.g.length===1:!!g.g&&g.n===n);if(ok){M.jt=null;M.eligio=1}return ok});pintarM()}});
+   const de=g0&&g0.g?g0.n:'';Juntos.pide({t:'va',a,n,r:azar(4)},()=>{const g=Juntos.miGrupo(),ok=!!g&&(a==='solo'?!g.g:a==='nuevo'?!!g.g&&g.n!==de:!!g.g&&g.n===n);if(ok){M.jt=null;M.eligio=1}return ok});pintarM()}});
  return{CABEN,puede,asienta,late,sinMovil,faltas,saca,junta,separa,pide,mover:(is,a)=>haz(()=>mover(is,a)),azar:n=>haz(()=>azarEn(n)),solos:()=>haz(todosSolos),apunta:l=>haz(()=>apunta(l)),deshaz,hayVuelta,olvida,busca,gente,
   abre:abrirla,abierta,pinta,mesa,aviso,cambio,pregunta,boton,movil,bloque,dentro:dentroM}
 })();

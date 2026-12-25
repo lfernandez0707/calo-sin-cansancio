@@ -100,6 +100,7 @@
  mote(1,'los "a" & b',{eq:1});ok(EQUIPOS[1].n==='Sucesos','y otro no lo repite');mote(1,'Portada',{eq:1});mote(1,'Ana',{eq:1});ok(EQUIPOS[1].n==='Sucesos'||EQUIPOS[1].n==='Portada','ni el nombre de un jugador');
  G.fase='tabla';pintar();ok($('app').textContent.includes('Los "A" & B'),'sale en la clasificación');G=JSON.parse(JSON.stringify(G));ok(EQUIPOS[0].n==='Los "A" & B','se conserva al recargar');mote(2,'',{eq:1});ok(EQUIPOS[0].n==='Portada','y se puede quitar');
  /* basura */
+ nueva(4);{const m={t:'va',id:'b0',a:'nuevo',r:'aa'};oir(m);const p=G.j.b0;va(1,'b0',p.n);oir(m);ok(p.g.length===2&&lista().length===3&&G.j.b0===p&&sano(),'una orden repetida por la red solo vale una vez');oir({...m,r:'bb'});ok(p.g.length===1&&lista().length===4&&sano(),'y otra nueva, sí')}
  nueva(3);for(const m of[{t:'va',id:'b0'},{t:'va',id:'b0',a:5},{t:'va',id:'b0',a:{}},{t:'va',id:'b0',a:'b1'},{t:'va',id:'b0',a:'nadie',n:null},{t:'va',id:'nadie',a:'nuevo'},{t:'equipo',id:'b0',n:'x',m:[1]},{t:'junta',id:'b0',ids:['b1']},{t:'lleva',id:'b0'},{t:'lleva',id:'nadie'},{t:'separa',id:'b0'}])oir(m);ok(lista().length===3&&sano()&&!J(0).g,'los mensajes raros no hacen nada');
  /* azar: muchas órdenes seguidas y siempre queda todo en su sitio */
  let mal='';for(let v=0;v<150&&!mal;v++){nueva(8,0,v%2?'sala':'ruleta');Equipos.apunta([0,1,2,3].map(k=>({i:'@'+(k+12),n:'S'+k,f:'@'+(k+12)})));Equipos.olvida();const h=[],R=n=>Math.floor(Math.random()*n),todos=()=>[...lista().flatMap(p=>Equipos.gente(p).map(m=>m.i)),...G.sin.map(m=>m.i)];
