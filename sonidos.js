@@ -88,9 +88,9 @@ window.Sonidos=(()=>{
  let bajaHasta=0,bajaA=1,vuelve=0;
  function agacha(n,seg){const h=Date.now()+seg*1000;bajaA=Date.now()<bajaHasta?Math.min(bajaA,n):n;bajaHasta=Math.max(bajaHasta,h);aplica();clearTimeout(vuelve);vuelve=setTimeout(aplica,bajaHasta-Date.now()+30)}
  function leyendo(){if(pagina)return nPagina;try{const s=G.isla;if(G.fase==='jugar'||G.fase==='juicio'){if(G.fase==='jugar'&&ESCUCHA.test(G.juego))return .001;if(HABLA.test(G.juego))return .4}return G.fase==='cartel'||G.fase==='isla'&&s&&(s.guia||s.paso==='casilla'&&s.c&&s.c.nueva||s.paso==='reto')?.55:1}catch(e){return 1}}
- let nivel=1,mesa=null;
+ let nivel=1,mesa=null,voz=1;/* voz: lo que baja todo mientras habla el cuñado (voz.js) */
  function aplica(){
-  const v=Math.min(leyendo(),Date.now()<bajaHasta?bajaA:1);if(v===nivel)return;const sube=v>nivel;nivel=v;
+  const v=Math.min(leyendo(),voz,Date.now()<bajaHasta?bajaA:1);if(v===nivel)return;const sube=v>nivel;nivel=v;
   if(mesa){const t=mesa.context.currentTime;mesa.gain.cancelScheduledValues(t);mesa.gain.setTargetAtTime(v,t,sube?.35:.05)}
   if(typeof bajaMusica==='function')bajaMusica(v)}
 
@@ -170,7 +170,7 @@ window.Sonidos=(()=>{
  function descarta(n,si){fuera=fuera.filter(x=>x!==n);if(si)fuera.push(n);try{localStorage.setItem('calo-fuera',JSON.stringify(fuera))}catch(e){}}
 
  const CREDITOS='Música: «The Show Must Be Go», «Up on a Housetop», «Mister Exposition», «Super Circus», «Olde Timey», «Long Stroll», «Hyperfun», «DarxieLand», «Scheming Weasel (faster version)», «Iron Horse - Distressed», «Dark Hallway (distressed)», «Amazing Plan - Distressed», «Hot Swing», «Super Polka», «Fluffing a Duck», «Happy Boy Theme», «Sneaky Snitch», «Carefree», «Run Amok», «Deck the Halls B», «Meanwhile in Bavaria», «Investigations», «Glee Club Polka», «Marty Gots a Plan», «Oh, Christmas Tree», «Spy Glass», «Hidden Agenda» y «Off to Osaka», <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>; recortadas, en bucle y con el volumen igualado. Efectos: grabaciones CC0 de <a href="https://freesound.org" target="_blank" rel="noopener">freesound.org</a>.';
- return{pagina:enPagina,portada,caracter,LARGO,pon,suena,toques,corta,carga,prepara,tema,toca,para,mira,revela,isla,descarta,EFECTOS,TEMAS,CREDITOS,fuera:()=>[...fuera],
+ return{habla:v=>{voz=v;aplica()},pagina:enPagina,portada,caracter,LARGO,pon,suena,toques,corta,carga,prepara,tema,toca,para,mira,revela,isla,descarta,EFECTOS,TEMAS,CREDITOS,fuera:()=>[...fuera],
   /* para las pruebas y la página de escucha */
   dispara,abre,ahora:()=>({base,tema:puesto,suena:cur&&cur.n,seg:cur?donde(cur):0,nivel,efectos:vivos.size,listos:Object.keys(listo).length}),
   sola(n,v){para();base='prueba';const mia=vez;return abre('musica/'+n).then(b=>{if(mia!==vez)return;pedido=Object.keys(TEMAS).find(t=>TEMAS[t].f.includes(n));const T=TEMAS[pedido],a=A();if(!mesa||mesa.context!==a){mesa=a.createGain();mesa.connect(a.musica||a.destination)}
