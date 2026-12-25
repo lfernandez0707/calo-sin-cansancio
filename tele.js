@@ -595,9 +595,11 @@ function panel(abre){
  if($('qr2'))new QRCode($('qr2'),{text:enlace(),width:220,height:220,colorDark:'#221c15',colorLight:'#ffffff'});
  if(!d.open)d.showModal();
 }
+/* pantallas donde la tele se lee bajando (la misma condición está en sala.css y tele.css). Un portátil al 150 % mide 853×480: es bajito, pero apaisado, y ahí todo tiene que caber sin bajar */
+const ESTRECHA='(max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:439px)';
 /* la letra del centro, tan grande como quepa entera */
 function encaja(){
- const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||innerWidth<=860)return;
+ const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||matchMedia(ESTRECHA).matches)return;
  const cabe=()=>{if(ps){const u=ps.lastElementChild,o=ps.parentNode;return u.offsetTop+u.offsetHeight<=ps.clientHeight+1&&[...o.children].reduce((s,x)=>s+x.offsetHeight,0)<=o.clientHeight}
   const k=c.firstElementChild;if(!k)return true;
   if(c.classList.contains('tabla'))return [...c.children].every(x=>x.offsetTop>=-1&&x.offsetTop+x.offsetHeight<=c.clientHeight+1&&x.scrollHeight<=x.clientHeight+3);

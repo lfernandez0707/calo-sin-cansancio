@@ -1,5 +1,5 @@
 /* Pantalla de la tele: letra grande, nada recortado, suspense y podio. Se carga después de sala.css */
-.entele{font-size:clamp(16px,min(1.75vw,3.1vh),44px)}
+.entele{font-size:clamp(14px,min(1.75vw,3.1vh),44px)}
 .entele .note,.entele .status{font-size:.95em}
 .entele .btn.sm{font-size:.95em}
 .entele .hoja,.entele .podium{padding:2.6vh 3vw}
@@ -107,13 +107,13 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .resto{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em 1em;margin:0;font:400 1em/1.25 var(--tit)}
 .menc{display:flex;justify-content:center;gap:1em}.menc>div{flex:0 1 22em;background:var(--card);border:var(--bd);box-shadow:3px 4px 0 #221c1566;padding:.2em .7em;line-height:1.15;transform:rotate(-.8deg)}.menc>div:nth-child(2){transform:rotate(.7deg);--d:.25s}.menc>div:nth-child(3){--d:.5s}
 .menc span{display:block;font-size:.85em;font-style:italic;color:var(--mut)}.menc b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}
-@media (max-width:860px){.entele #fichas.muchos{grid-template-columns:repeat(6,minmax(0,1fr))}.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:439px){.entele #fichas.muchos{grid-template-columns:repeat(6,minmax(0,1fr))}.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
 /* respuestas largas: el nombre arriba y el texto debajo */
 .fl.largo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5em}.fl.largo span{grid-column:1/-1;grid-row:2;text-align:left}
 .hojap .blk{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;justify-content:center;gap:0 .5em;padding-inline:.3em;min-height:max-content}
 .lleno .ret .cara{height:min(10vh,5.2em)}.lleno .pod .c2{padding-top:1vh}.lleno .pod .c3{padding-top:2vh}
 .pod .col{grid-template-columns:100%;justify-content:stretch}
-.lleno .ret .cara{height:min(12vh,6.2em)}@media (max-height:600px){.lleno .ret .cara{height:7vh}.lleno .pod .tn{line-height:1}}
+.lleno .ret .cara{height:min(12vh,6.2em)}@media (max-height:600px){.lleno .ret .cara{height:6vh}.lleno .pod .tn{line-height:1}}
 /* con muchos jugadores, el «+3» tapa un momento la cifra y deja ver el nuevo total */
 .muchos .fi i{top:auto;bottom:.1em;right:.2em;animation:mas 3s .5s both}
 @keyframes mas{0%{transform:rotate(9deg) scale(2.4);opacity:0}10%,85%{transform:none;opacity:1}100%{opacity:0}}

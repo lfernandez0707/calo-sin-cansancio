@@ -58,4 +58,4 @@
 @media (min-width:600px) and (max-width:900px){.pjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.pj,.secre{transition:none}.ojos,.nin,.lacre{animation:none}}
 /* ---- panel «Juegos» de la sala: en una tele grande se quedaba estrecho para su letra y cortaba los nombres ---- */
-#pand:has(.jgs){width:min(94vw,max(1080px,60em))}
+#pand:has(.jgs){width:min(94vw,max(1080px,60em))}#pand .jgs{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.6em),1fr))}
