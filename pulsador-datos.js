@@ -4,6 +4,11 @@
    y detrás cuánto dura. s: segundos que dura una unidad. r: respuesta; o: otras formas de decirla que también valen. */
 const PULSA={
  cancion:[
+  {r:'Campana sobre campana',o:'Campanas de Belén',s:.25,m:'G2G1G1G2^F1G1A3^F1D4A2A1B1c2B1A1B3A1G4'},
+  {r:'Los peces en el río',o:'Pero mira cómo beben',s:.17,m:'e1^f1g2g2g2g2g4g2g2a2g2a2g2^f2^f2z2^f1g1a2g2a2g2^f4^f2e2^d2e2^f2g2e2e2z4'},
+  {r:'Arre borriquito',o:'Arre burro arre',s:.27,m:'c1c1c1e1c2c2c1d1e1f1g2g2a1g1f1e1d1c1B1A1G2g2e2e2'},
+  {r:'Fum fum fum',o:'Veinticinco de diciembre',s:.125,m:'A3^G1A2c2B2A2^G2E2A2z2^G2z2A6z2A3^G1A2c2B2A2^G2E2A2z2^G2z2A4z4'},
+  {r:'Los pollitos dicen',o:'Pío, pío, pío',s:.2,m:'C2D2E2F2G4G4A2A2A2A2G4G4F2F2F2F2E4E4D2D2D2D2C4C4'},
   {r:'Noche de paz',s:.26,m:'G3A1G2E6G3A1G2E6d4d2B6c4c2G6A4A2c3B1A2G3A1G2E6'},
   {r:'Navidad, dulce Navidad',o:'Jingle Bells',s:.15,m:'E2E2E4E2E2E4E2G2C3D1E8F2F2F3F1F2E2E2E1E1E2D2D2E2D4G4'},
   {r:'Adeste fideles',o:'Venid, fieles todos',s:.24,m:'C2C4G,2C2D4G,4E2D2E2F2E4D4G4F2E2F4E4D4E2C2D4B,3A,1G,4z2C2C2B,2C2D2C4G,2E2E2D2E2F2E4D2E2F2E2D2C2B,4C2F2E4D3C1C6'},
