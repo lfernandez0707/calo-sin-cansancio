@@ -458,7 +458,7 @@ Y n Casa redonda de tela de los pastores de Mongolia=yurta`.trim().split('\n').m
  const ganador=b=>{const o=b.map(x=>cuantos(x.r,'o')),f=b.map(x=>cuantos(x.r,'x'));return o[0]!==o[1]?+(o[1]>o[0]):f[0]!==f[1]?+(f[1]<f[0]):-1};
 
  /* ================= TELE ================= */
- const LISTOS=5,PRIMERO=15,VER=30,FIN=15,largo=()=>!!G.cfg.rosco,seg=()=>Math.round((largo()?165:75)*RITMO[G.cfg.ritmo].x);
+ const LISTOS=5,PRIMERO=15,VER=30,FIN=15,largo=()=>G.cfg.rosco===1,seg=()=>Math.round((largo()?165:75)*RITMO[G.cfg.ritmo].x);
  const mia=()=>!!G&&G.juego==='rosco'&&!!G.d.b,pone=t=>{G.tot=t;G.hasta=Date.now()+t*1000},ve=()=>{pintar();emitir()};
  let visto=false;/* esta página ya llevaba el reloj: al recargar la tele a medias se para y se devuelve el tiempo */
  /* cuántos roscos: con tres, tres (todos juegan dos); con cuatro, dos; si no, según lo larga que sea la partida */
