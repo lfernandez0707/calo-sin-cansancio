@@ -707,6 +707,20 @@ const CASOS={
   comprueba(await hasta(()=>G().d.paso==='lista'&&G().d.v===2&&r.q('[data-m=bbarde]'),5000),'«Parar y repetir» la apaga');
   const id=r.M.id;r.quieto=true;lee(s.tele,`quitar('${id}')`);await pausa(400);comprueba(G().d.lleva!==id&&G().d.paso==='lista'&&G().fase==='jugar','si se va el móvil de la bomba, la lleva otro');
   lee(s.tele,`G.fuera['${id}'].veto=false`);await hasta(()=>G().j[id],15000,'vuelve quien se había ido');quietos(false)}},
+ pulsador:{t:'El pulsador: la respuesta no viaja, el que administra la pide, gana quien pulsa antes, rebote y recargar la tele y un móvil',n:4,op:{irregular:true,antes:"G.cfg.juegos=['pulsador'];emitir()",juegos:['pulsador']},async eventos(s){
+  const G=()=>s.G,quietos=v=>s.robots.forEach(r=>{if(!s.ausentes.has(r))r.quieto=v}),sigue=()=>lee(s.tele,'seguir()'),paso=(p,ms=9000)=>hasta(()=>G().fase==='jugar'&&G().d.paso===p,ms,'paso '+p),cap=()=>s.robots.find(r=>r.E&&r.E.cap===r.M.id);
+  const dale=r=>{const b=r.q('[data-pul]');b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}))},todos=f=>hasta(()=>s.robots.every(f),5000);
+  quietos(true);sigue();await enFase(s,'ruleta');sigue();await enFase(s,'cartel');sigue();await paso('listo');const c=cap(),[a,b]=s.robots.filter(r=>r!==c);
+  await hasta(()=>a.q('[data-pul]'),6000,'sale el pulsador');dale(a);comprueba(await hasta(()=>a.q('[data-pul].mal'),1500),'adelantarse tiene castigo');
+  await paso('suena');comprueba(await todos(r=>r===a||r.q('[data-pul].on')),'todos pueden pulsar');const sol=()=>G().pul.x.r;
+  comprueba(s.robots.every(r=>!JSON.stringify(r.E).includes(sol())),'la respuesta no llega a los móviles');
+  c.toca('[data-m=puver]');comprueba(await hasta(()=>{const x=c.q('.pur b');return x&&x.textContent===sol()},5000),'quien administra la ve si la pide');comprueba(!b.q('.pur'),'y nadie más');
+  dale(b);await paso('pulsado');const id=b.M.id;comprueba(G().d.tu===id&&G().hasta-Date.now()<=5000,'pulsa y tiene cinco segundos');await hasta(()=>c.q('[data-m=puno]'),4000);
+  await s.recargaTele();comprueba(G().d.tu===id&&G().d.paso==='pulsado','la tele se recarga y sigue el turno');await pausa(500);c.toca('[data-m=puno]');await hasta(()=>G().d.no.includes(id),4000,'fallo apuntado');await paso('suena');
+  comprueba(await hasta(()=>!b.q('[data-pul]'),4000),'quien falla no puede');await s.recargaTele();comprueba(G().d.paso==='suena'&&G().pul.x.r&&G().hasta>Date.now(),'recargada mientras suena, sigue');
+  a.marco.contentWindow.__vieja=1;a.marco.contentWindow.location.reload();await hasta(()=>!a.marco.contentWindow.__vieja&&a.q('[data-pul].on'),15000,'el móvil recargado vuelve a su pulsador');dale(a);await paso('pulsado');await hasta(()=>c.q('[data-m=pusi]'),4000);c.toca('[data-m=pusi]');await paso('sabido');
+  comprueba(G().d.ac[a.M.id]===1&&await todos(r=>r.q('.puz')&&r.q('.puz').textContent.includes(G().d.sol)),'acierta y todos ven la respuesta');quietos(false)}},
+ pulsadoreq:{t:'El pulsador por equipos de un móvil',n:3,op:{irregular:true,uno:1,eleg:0,antes:"G.cfg.juegos=['pulsador'];pintar();emitir()",juegos:['pulsador']}},
  bombaeq:{t:'La bomba y el cronómetro por equipos de un móvil',n:3,op:{irregular:true,uno:1,eleg:0,antes:"G.cfg.juegos=['bomba','crono'];pintar();emitir()",juegos:['bomba','crono']}},
  cara:{t:'Cara a cara en la ruleta: el mando lleva el reloj y marca quién gana; recargar la tele y quien juega se va',n:6,op:{irregular:true,antes:"G.cfg.juegos=['c_suena','c_cinco'];emitir()",juegos:['c_suena','c_cinco']},async eventos(s){
   const G=()=>s.G,tele=q=>s.tele.contentDocument.querySelector(q),de=id=>s.robots.find(r=>r.M&&r.M.id===id);

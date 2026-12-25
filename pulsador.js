@@ -161,7 +161,7 @@ const Pulsador=(()=>{
  JUEGOS.push({id:'pulsador',min:2,seg:30,mas:60,rondas:3,moviles:'equipo',isla:'todos',grupo:'movil',que:'Adivina la canción: contesta quien pulse antes',tono:['rapido','risa'],musica:'rapido',name:'El pulsador',wl:['El','pulsador'],color:'#a8261c',
   pasos:PASOS('Quien pulsa antes','Cada ronda son cuatro. Quien más acierta, 4 turrones; el segundo, 2, y el tercero, 1.'),
   eqp:PASOS('El equipo que pulsa antes','Cada ronda son cuatro. El equipo con más aciertos, 4 turrones por jugador; el segundo, 2, y el tercero, 1.')});
- DIB.pulsador=()=>`<div class="dib pudi">${seta('#c8281c')}</div>`;
+ DIB.pulsador=()=>`<div class="dib pudi">${seta('#c8281c').replace('</g></svg>','<g stroke-width="5"><ellipse cx="98" cy="76" rx="15" ry="21" fill="#fff6dc"/><ellipse cx="142" cy="76" rx="15" ry="21" fill="#fff6dc"/><path d="M98 80 89 71a11 13 0 1 0 18 0ZM142 80l-9-9a11 13 0 1 0 18 0Z" fill="#1b120c" stroke="none"/><path d="M80 50q14-10 28-3M132 47q14-7 28 3M88 108q32 24 64 0" fill="none" stroke-linecap="round"/></g></g></svg>')}</div>`;
  /* lo que admite el mando de la tele (mando.js) */
  const rehaz=(h,b)=>{const d=G.d;if(h.b)d.ac[h.b]=Math.max(0,(d.ac[h.b]||0)-1);if(b)d.ac[b.id]=(d.ac[b.id]||0)+1;Object.assign(h,{b:b?b.id:'',n:b?b.n:'',c:b?b.c:''})};
  JUEGOS.at(-1).mando={contestan:()=>[],

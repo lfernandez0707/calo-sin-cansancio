@@ -6,7 +6,7 @@ const PULSA={
  cancion:[
   {r:'Noche de paz',s:.26,m:'G3A1G2E6G3A1G2E6d4d2B6c4c2G6A4A2c3B1A2G3A1G2E6'},
   {r:'Navidad, dulce Navidad',o:'Jingle Bells',s:.15,m:'E2E2E4E2E2E4E2G2C3D1E8F2F2F3F1F2E2E2E1E1E2D2D2E2D4G4'},
-  {r:'Adeste fideles',o:'Venid, fieles todos',s:.24,m:'C2C4G,2C2D4G,4E2D2E2F2E4D4G2G2F2E2F2E4D2E2C2D2B,3A,1G,2'},
+  {r:'Adeste fideles',o:'Venid, fieles todos',s:.24,m:'C2C4G,2C2D4G,4E2D2E2F2E4D4G4F2E2F4E4D4E2C2D4B,3A,1G,4z2C2C2B,2C2D2C4G,2E2E2D2E2F2E4D2E2F2E2D2C2B,4C2F2E4D3C1C6'},
   {r:'We Wish You a Merry Christmas',o:'Te deseamos feliz Navidad',s:.18,m:'G2c2c1d1c1B1A2A2A2d2d1e1d1c1B2G2G2e2e1f1e1d1c2A2G1G1A2d2B2c4'},
   {r:'Ya llegó la Navidad',o:'Deck the Halls, la del «fa la la la la»',s:.19,m:'G3F1E2D2C2D2E2C2D1E1F1D1E3D1C2B,2C4'},
   {r:'Oh, árbol de Navidad',o:'O Tannenbaum, Oh abeto',s:.2,m:'C2F3F1F4G4A3A1A6A2G2A2_B4E4G4F6'},
