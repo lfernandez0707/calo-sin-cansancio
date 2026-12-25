@@ -3,7 +3,7 @@
    Todo son transform y opacity, y con «reducir movimiento» no sale nada.
 
    EL DADO. IslaFx.cubo(v, dado, tipo, i, tarda) devuelve el HTML de un dado que cae rodando y acaba con v arriba. Solo lo enseña: v ya viene sorteado.
-     dado   cuántas caras (6, de 1 a 6), sus cifras en un texto ('456' solo saca 4, 5 y 6) o {color, caras:[…]}:
+     dado   cuántas caras (6, de 1 a 6), sus cifras en un texto ('1234' solo saca del 1 al 4) o {color, caras:[…]}:
               color  '' o 'normal' (hueso), 'oro', 'plata', 'bronce' o un '#rrggbb', que sirve para el color de un equipo
               caras  de una a seis, en cualquier mezcla. Si son menos de seis se repiten hasta llenar el dado. Cada una es
                        un número     del 1 al 6 con puntos; los demás, escritos
