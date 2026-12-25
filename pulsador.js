@@ -40,8 +40,8 @@ const Pulsador=(()=>{
  function coge(t,n){/* sin repetir en esta tele hasta gastarlas */
   const u=leeU();let l=PULSA[t].filter(x=>!u.includes(x.r));if(l.length<n){const ya=l,s=PULSA[t].map(x=>x.r);mem=u.filter(r=>!s.includes(r));l=[...ya,...mezcla(PULSA[t].filter(x=>!ya.includes(x)))].slice(0,Math.max(n,ya.length))}
   l=mezcla(l).slice(0,n);mem=[...leeU(),...l.map(x=>x.r)];try{localStorage.setItem(CLAVE,JSON.stringify(mem))}catch(e){}return l}
- /* de las canciones guardadas en la tele no se sabe el título, salvo que lo diga el archivo: si no, se pregunta de qué momento son */
- function privadas(){return Object.keys(AU).filter(k=>PISTAS[k]).map(k=>{const n=String(AU[k].n||'').replace(/\.\w+$/,'').replace(/[_-]+/g,' ').trim(),sabe=n.length>3&&!/^(intro|tensi|ambient|track|pista|audio)/i.test(n);return{au:k,r:sabe?n:'La de «'+PISTAS[k].t.toLowerCase()+'»',q:sabe?'':'Suena en este juego. ¿En qué momento?'}})}
+ /* de las canciones guardadas en la tele no se sabe el título, salvo que lo diga el archivo: las demás no salen */
+ function privadas(){return Object.keys(AU).filter(k=>PISTAS[k]).map(k=>({au:k,r:String(AU[k].n||'').replace(/\.\w+$/,'').replace(/[_-]+/g,' ').trim()})).filter(x=>x.r.length>3&&/[a-záéíóúñ]{3}/i.test(x.r)&&!/^(intro|tensi|suspens|ambient|track|pista|audio|grabaci|recording|whatsapp|aud |ptt)/i.test(x.r))}
  function tipo(){/* la primera, de canciones; luego, un tipo que no haya salido en este juego */
   const c=G.hechos.length+'-'+G.codigo,h=G.pult&&G.pult.c===c?G.pult:G.pult={c,l:[]};let l=Object.keys(TIPO).filter(t=>!h.l.includes(t));if(!l.length){h.l=[];l=Object.keys(TIPO)}
   const t=!h.l.length?'cancion':mezcla(l)[0];h.l.push(t);return t}
@@ -70,7 +70,7 @@ const Pulsador=(()=>{
   pon({paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,quien:porEquipos()?p.n:de&&p.g.length>1?de.n:'',cara:p.id,ver:''});golpe()}
  const golpe=()=>{if(S.muted)return;tone(196,.5,'square',.16);tone(98,.6,'sawtooth',.14);hit(0,.5,.12,900)};
  function acierta(){if(!en('pulsado'))return;const d=G.d,b=d.tu;G.hasta=0;d.ac[b]=(d.ac[b]||0)+1;d.hist.push({s:G.pul.x.r,b,n:d.tn,c:d.tc});acaba({gana:b});fanfare();sello('¡Sí!');papelillos(70)}
- function falla(){if(!en('pulsado'))return;G.hasta=0;const d=G.d;d.no=[...(d.no||[]),d.tu];buzz();if(!pueden().length||d.ver)nadie();else{sello('¡Rebote!');G.pul.q=900;pon({...limpia,paso:'listo',re:1})}}
+ function falla(){if(!en('pulsado'))return;G.hasta=0;const d=G.d;d.no=[...(d.no||[]),d.tu];buzz();if(!pueden().length||d.ver)nadie();else{sello('¡Rebote!');G.pul.q=700;pon({...limpia,paso:'listo',re:1})}}
  function nadie(){const d=G.d;G.hasta=0;corta();d.hist.push({s:G.pul.x.r,b:'',n:'',c:''});acaba({gana:''})}
  function acaba(o){const x=G.pul.x;corta();G.pul.q=5200;pon({...limpia,re:0,paso:'sabido',tn:G.d.tn,tc:G.d.tc,cara:G.d.cara,...o,sol:x.r,o:x.o||''})}
  /* cobran los tres primeros por aciertos; a igualdad, lo mismo */
@@ -125,15 +125,15 @@ const Pulsador=(()=>{
 
  /* ================= MÓVIL =================
     Y: cuándo le llegó «ya». P: lo que ha pulsado, que se repite hasta que la tele lo tenga. castigo: hasta cuándo no puede */
- let Y=null,P=null,castigo=0,par=null,sabe=null,pidio=0,ultSi=0;
+ let Y=null,P=null,castigo=0,cambio={},par=null,sabe=null,pidio=0,ultSi=0;
  const jug=()=>{const c=M&&E&&E.otros&&E.otros[M.id];return M&&E&&(E.js.find(p=>p.id===M.id)||c&&E.js.find(p=>p.id===c.a))||null};
  const mio=p=>{const e=!E.uno&&(E.eq||[]).find(x=>x.i===p.e);return e?{id:'e'+e.i,c:e.c,n:e.n}:{id:p.id,c:p.c,n:p.n}};
  const activo=()=>!!(M&&E&&M.dentro&&!M.echado&&E.juego==='pulsador'&&E.fase==='jugar'&&!E.des&&E.d.v!==undefined);
  const di=o=>{if(redM&&redM.vivo())redM.decir({t:'pul',id:M.id,k:E.k,v:E.d.v,...o})};
- function mira(){if(activo()&&E.d.paso==='suena'&&(!Y||Y.v!==E.d.v||Y.k!==E.k))Y={v:E.d.v,k:E.k,t:performance.now()};if(P&&(!activo()||P.v!==E.d.v||P.k!==E.k))P=null;if(sabe&&(!activo()||sabe.k!==E.k||sabe.n!==E.d.n))sabe=null}
+ function mira(){if(activo()&&cambio.v!==E.k+E.d.v)cambio={v:E.k+E.d.v,t:Date.now()};if(activo()&&E.d.paso==='suena'&&(!Y||Y.v!==E.d.v||Y.k!==E.k))Y={v:E.d.v,k:E.k,t:performance.now()};if(P&&(!activo()||P.v!==E.d.v||P.k!==E.k))P=null;if(sabe&&(!activo()||sabe.k!==E.k||sabe.n!==E.d.n))sabe=null}
  function pulsa(b){
   if(!activo()||E.pau)return;const d=E.d,p=jug();if(!p)return;mira();const t=performance.now();if(t<castigo||P||(d.no||[]).includes(mio(p).id))return;
-  if(d.paso==='listo'){castigo=t+2000;vibra([40,40,40]);pinta();setTimeout(pinta,2020);return}
+  if(d.paso==='listo'&&d.re)return;/* en el rebote, tener prisa no es adelantarse */if(d.paso==='listo'){castigo=t+2000;vibra([40,40,40]);pinta();setTimeout(pinta,2020);return}
   if(d.paso!=='suena')return;P={k:E.k,v:d.v,ms:Math.round(t-Y.t),z:Date.now()};di({a:'pulsa',ms:P.ms});vibra(90);b.classList.add('ya');pinta()}
  const pinta=()=>{if(M&&E&&M.dentro)pintarM()};
  setInterval(()=>{if(typeof M==='undefined'||!M||!E)return;mira();if(P&&Date.now()-P.z>400){P.z=Date.now();di({a:'pulsa',ms:P.ms})}},200);
@@ -145,7 +145,7 @@ const Pulsador=(()=>{
   if(s==='pulsado')h=d.tu===m.id?`<div class="puz tu" style="--c:${m.c}"><b>¡${E.uno||p.g||E.eq&&E.eq.length?'Vuestro':'Tu'} turno!</b><span>${d.tarde?'¡Tiempo!':'Dilo en voz alta'}</span>${d.tarde?'':tiempo()}</div>`:`<div class="puz" style="--c:${d.tc}"><span>Ha pulsado antes</span><b>${esc(d.tn)}</b><span>Si falla, seguís los demás.</span></div>`;
   else if(s==='sabido')h=`<div class="puz" style="--c:${d.gana?d.tc:'#574a37'}"><span>${d.gana===m.id?'¡Punto!':d.gana?'Punto para '+esc(d.tn):'Nadie la sabía'}</span><b>${esc(d.sol)}</b></div>`;
   else if(no)h=`<div class="puz" style="--c:#574a37"><b>En esta ya no</b><span>Has fallado. Vuelves en la siguiente.</span></div>`;
-  else h=`<button class="pul ${s==='suena'&&!mal?'on':''} ${P?'ya':''} ${mal?'mal':''}" data-pul data-foco style="--c:${m.c}" aria-label="Pulsar"><b>${mal?'¡Muy pronto!':P?'¡Pulsado!':s==='suena'?'¡PULSA!':'Espera…'}</b><span>${mal?'Dos segundos de castigo':s==='suena'?esc(d.tit):'Cuando suene, el primero que pulse'}</span></button>`;
+  else h=`<button class="pul ${s==='suena'&&!mal?'on':''} ${P?'ya':''} ${mal?'mal':''}" data-pul data-foco style="--c:${m.c}" aria-label="Pulsar"><b>${mal?'¡Muy pronto!':P?'¡Pulsado!':s==='suena'?'¡PULSA!':d.re?'¡Rebote!':'Espera…'}</b><span>${mal?'Dos segundos de castigo':s==='suena'?esc(d.tit):d.re?'Atentos, que sigue':'Cuando suene, el primero que pulse'}</span></button>`;
   if(cap){const ve=sabe&&sabe.r?`<p class="pur">Es: <b>${esc(sabe.r)}</b>${sabe.o?`<small>También vale: ${esc(sabe.o)}</small>`:''}</p>`:s==='sabido'?'':`<button class="btn ghost" data-m="puver" ${sabe?'disabled':''}>${sabe?'Un segundo…':'Toca para ver la respuesta'}<small>Si juegas, no mires</small></button>`;
    h=(s==='pulsado'?`<div class="puj"><button class="btn big red" data-m="pusi">✓ Ha acertado</button><button class="btn big" data-m="puno">✗ No</button></div>`:'')+ve+h}
   return[`<div class="pub ${cap?'cap':''}">${h}</div>`,'pu'+k]}
@@ -155,7 +155,7 @@ const Pulsador=(()=>{
  async function llega(m){if(!M||m.id!==M.id||!par||!activo()||m.k!==E.k||m.n!==E.d.n)return;
   try{const k=await comun(par.privateKey,await crypto.subtle.importKey('raw',de64(m.pub),CURVA,false,[])),x=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(m.iv)},k,de64(m.c))));sabe={k:m.k,n:m.n,...x};pinta()}catch(e){}}
  const juzga=a=>{if(Date.now()-ultSi<500||!mvDice({t:'pul',id:M.id,k:E.k,v:E.d.v,a}))return;ultSi=Date.now();vibra(40)};
- ACM.pusi=()=>juzga('si');ACM.puno=()=>juzga('no');ACM.puver=()=>{A();pide()};
+ ACM.pusi=()=>juzga('si');ACM.puno=()=>juzga('no');ACM.puver=()=>{if(activo()&&E.d.paso==='pulsado'&&Date.now()-cambio.t<900)return;A();pide()};/* el dedo iba al pulsador, no a la respuesta */
 
  const PASOS=(q,c)=>['Suena una canción o sale algo que adivinar. El móvil es un pulsador: quien lo sepa, que pulse.',`${q} se queda el turno: cinco segundos para decirlo en voz alta. Quien se adelanta, dos segundos sin pulsar.`,'Quien administra dice si ha acertado. Si falla, rebote: siguen los demás.',c];
  JUEGOS.push({id:'pulsador',min:2,seg:30,mas:60,rondas:3,moviles:'equipo',isla:'todos',grupo:'movil',que:'Adivina la canción: contesta quien pulse antes',tono:['rapido','risa'],musica:'rapido',name:'El pulsador',wl:['El','pulsador'],color:'#a8261c',
@@ -167,7 +167,7 @@ const Pulsador=(()=>{
  JUEGOS.at(-1).mando={contestan:()=>[],
   turno:()=>{if(!va()||G.d.man)return[];const l=bandos().map(b=>[b.id,b.n]);if(en('suena')||en('pulsado'))return[{k:'tu',t:'Ha pulsado antes',va:G.d.tu||'',l:pueden().map(b=>[b.id,b.n])}];
    const h=(G.d.hist||[]).at(-1);return h&&(en('sabido')||en('listo')||G.fase==='reveal')?[{k:'ac',t:'¿Quién acertó «'+h.s+'»?',va:h.b,l:[...l,['','Nadie']]}]:[]},
-  pon:(k,i)=>{const b=suyo(i);if(k==='tu'){if(!b||!jugando())return;corta();if(en('suena'))G.pul.queda=quedan();G.pul.q=0;G.tot=SEG;G.hasta=Date.now()+SEG*1000;pon({...limpia,paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,cara:b.js[0].id});return}
+  pon:(k,i)=>{const b=suyo(i);if(k==='tu'){if(!b||!jugando())return;corta();if(en('suena'))G.pul.queda=quedan();G.pul.q=0;G.tot=SEG;G.hasta=(G.pausa||Date.now())+SEG*1000;pon({...limpia,paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,cara:b.js[0].id});return}
    const h=(G.d.hist||[]).at(-1);if(!h)return;if(G.fase==='reveal'){Mando.descobra();G.fase='jugar';rehaz(h,b);paga();return}rehaz(h,b);if(en('sabido'))Object.assign(G.d,{gana:h.b,tn:h.n,tc:h.c});pintar();emitir()},
   mas:()=>jugando()?[...(en('suena')||en('pulsado')?[{t:'Empezar esta de nuevo',f:()=>{calla();Object.assign(G.pul,{pos:0,queda:0,c:{},q:1500});G.hasta=0;G.d.no=[];pon({...limpia,re:0,paso:'listo',pis:[]})}}]:[]),...(!en('sabido')?[{t:'Pasar a la siguiente',f:()=>nadie()}]:[])]:[]};
  return{va,tele,fin,movil,plantea,oye,llega,quita,vence,cierra,avanza,acierta,falla,seguir,pasa,puede:()=>en('listo')&&!G.d.n&&!G.d.re,mueve:()=>activo(),calla,notas}

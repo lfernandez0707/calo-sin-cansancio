@@ -45,7 +45,7 @@ const Animar=(()=>{
  let ultM=0,quitado=0;
  const reserva=()=>!!Juntos.miCon();
  /* en su turno, o si tiene algo que contestar, los botones de animar no están */
- const toca=()=>!!E&&E.ani===1&&!E.pau&&!M.jt&&(reserva()||E.fase==='isla'&&!document.querySelector('#mvcuerpo :is([data-m=isla]:not([data-a=repite],[data-a=salta]),input)'));
+ const toca=()=>!!E&&E.ani===1&&!Pulsador.mueve()&&!E.pau&&!M.jt&&(reserva()||E.fase==='isla'&&!document.querySelector('#mvcuerpo :is([data-m=isla]:not([data-a=repite],[data-a=salta]),input)'));
  function movil(){
   let d=$('animar');const c=$('mvcuerpo');if(!c)return;
   if(!toca()){if(d){d.remove();quitado=Date.now()}return}
