@@ -1,4 +1,4 @@
-/* ================= EL TUTORIAL DE LA ISLA: un corto de dibujos en nueve escenas =================
+/* ================= EL TUTORIAL DE LA ISLA: un corto de dibujos en once escenas =================
    Solo pinta. La escena por la que va la lleva Isla en G.isla.guia (1, 2…; 0 = no hay), y su reloj es el de los pasos de la isla: aquí no se guarda nada.
    Desde el «?» se ve suelto (repaso): entonces la escena y el reloj son de aquí, y la partida espera.
    En isla-tuto.css el estado normal de cada cosa es el final de su animación: con «reducir movimiento» se quitan las animaciones y la escena queda entera. */
@@ -8,14 +8,16 @@ const Tuto=(()=>{
  const ESC={
   titulo:[1,9,()=>'¡Llegad al <b>árbol</b> antes que nadie!','mar'],
   juego:[2,7,()=>'Cada ronda, un <b>minijuego</b>. ¡Jugáis todos!','rojo'],
-  podio:[5,7,()=>'Quien gana tira antes ¡y con <b>mejor dado</b>!','oro'],
+  podio:[5,7,()=>'¡Más <b>puntos</b>, mejor <b>dado</b>! Y luego, a cero.','oro'],
   dado:[3,8,()=>'Toca el <b>dado</b> en tu móvil… ¡y a saltar!','verde'],
   casillas:[6,10,()=>'Donde caes, <b>¡pasa algo!</b>','oro'],
   especiales:[4,10,()=>'Y estas son las <b>especiales</b>.','rojo'],
-  camino:[8,9,()=>'Y en el camino, <b>¡peligros!</b>','verde'],
+  nuevas:[2,10.5,()=>'En estas, <b>¡decides tú!</b>','oro'],
+  camino:[8,10,()=>'Y en el camino, <b>¡peligros!</b>','verde'],
+  fabrica:[3,7,()=>'Y en la <b>fábrica</b>, dos más.','rojo'],
   barco:[1,6.5,()=>'De isla en isla se va <b>en barco</b>.','mar'],
   final:[7,7,()=>'Gana quien llega <b>antes</b>. <b>¡A jugar!</b>','noche']};
- const lista=x=>Object.keys(ESC).filter(k=>k!=='barco'||x.islas.length>1);
+ const lista=x=>Object.keys(ESC).filter(k=>!['barco','fabrica'].includes(k)||x.islas.length>1&&(k==='barco'||Casillas.hay.fab));
  const ms=(i,x)=>1000*(ESC[lista(x)[i-1]]||[0,7])[1];
  const caras=(x,n)=>Array.from({length:n},(_,i)=>x.caras[i%x.caras.length]);
 
@@ -33,7 +35,9 @@ const Tuto=(()=>{
    +vin('reto',1,`<svg class="mo" viewBox="0 0 200 100"><path d="M0 100 70 22 104 62 128 40 200 100Z" fill="#1f6f78" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><path d="M52 42 70 22 86 41 74 48 66 40Z" fill="#fff" stroke="#1b120c" stroke-width="4" stroke-linejoin="round"/></svg><div class="tfi">${x.caras[2%x.caras.length]}</div><q>¡Sí!</q>`,x)
    +vin('sorpresa',2,`<svg class="re" viewBox="-60 -70 120 130"><g stroke="#1b120c" stroke-width="5" stroke-linejoin="round"><path d="M-42-8h84v62h-84Z" fill="#c8281c"/><path d="M-9-8H9v62H-9Z" fill="#f0b428"/><g class="ta"><path d="M-50-30h100v24H-50Z" fill="#e0402c"/><path d="M-9-30H9v24H-9Z" fill="#f0b428"/><path d="M0-30C-34-66-46-34 0-30 46-34 34-66 0-30Z" fill="#f0b428"/></g></g></svg><b class="bi">+</b><b class="bu">−</b>`,x)
    +(x.contra?vin('contra',3,`<div class="tfi">${x.caras[0]}</div><q>¡Es verdad!</q><div class="co">${[1,2,3].map(i=>`<div style="--i:${i}">${x.caras[i%x.caras.length]}</div>`).join('')}</div>`,x):''),
-  camino:x=>vin('control',0,`${pic('isla-verja')}<div class="tfi">${x.caras[0]}</div><i class="ap">¡6 o más!</i>`,x)+vin('pozo',1,`${pic('isla-cueva')}${pic('isla-grunon')}<div class="tfi">${x.caras[1%x.caras.length]}</div>`,x),
+  nuevas:x=>['juntos','doble','trueque','nevada'].map((t,i)=>vin(t,i,Casillas.tuto[t](x),x)).join(''),
+  fabrica:x=>['cinta','maquina'].map((t,i)=>vin(t,i,Casillas.tuto[t](x),x)).join(''),
+  camino:x=>vin('control',0,`${pic('isla-verja')}<div class="tfi">${x.caras[0]}</div><i class="ap">¡6 o más!</i>`,x)+vin('pozo',1,`${pic('isla-cueva')}${pic('isla-grunon')}<div class="tfi">${x.caras[1%x.caras.length]}</div>`,x)+vin('cepo',2,Casillas.tuto.cepo(x),x),
   barco:x=>`<div class="tub"><div class="is">${pic('isla-'+x.islas[1]+'-lejos')}</div><div class="ba"><div>${pic('isla-velero')}${x.caras[0]}</div></div><div class="ol">${pic('isla-olas')}</div></div>`,
   final:x=>`<div class="tug">${IslaFx.arbol()}</div>${caras(x,x.caras.length).slice(0,4).map((c,i)=>`<div class="tuh h${i}" style="--i:${i}">${c}</div>`).join('')}`};
  const SON={
@@ -43,7 +47,9 @@ const Tuto=(()=>{
   dado:t=>{t(1.3,()=>tone(660,.1,'square',.08));t(1.65,()=>IslaFx.suenaDado());for(let i=0;i<5;i++)t(3.75+i*.5,()=>tone(392+i*66,.12,'triangle',.2))},
   casillas:t=>{t(1.9,ding);t(3.8,()=>{tone(330,.2,'triangle',.2);tone(247,.35,'triangle',.2,.15)});t(5.7,ding);t(7.6,()=>{tone(523,.15,'triangle',.18);tone(784,.15,'triangle',.18,.12)})},
   especiales:t=>{t(1.7,()=>hit(0,.8,.25,900));t(3.8,ding);t(5.7,()=>[659,784,988,1319].forEach((f,i)=>tone(f,.16,'triangle',.16,i*.09)));t(7.4,()=>tone(294,.3,'triangle',.2))},
-  camino:t=>{t(1.8,()=>hit(0,.8,.3,2200));t(3.8,()=>{for(let i=0;i<6;i++)tone(880*2**(-i/5),.14,'triangle',.14,i*.12)})},
+  camino:t=>{t(1.8,()=>hit(0,.8,.3,2200));t(3.8,()=>{for(let i=0;i<6;i++)tone(880*2**(-i/5),.14,'triangle',.14,i*.12)});t(5.8,()=>hit(0,.8,.12,2600))},
+  nuevas:t=>{t(1.7,()=>[784,988,784,988].forEach((f,i)=>tone(f,.09,'square',.05,i*.11)));t(3.4,()=>IslaFx.suenaDado());t(5.6,ding);t(7.4,()=>[1568,1319,1175].forEach((f,i)=>tone(f,.4,'sine',.12,i*.2)))},
+  fabrica:t=>{t(1.6,()=>{for(let i=0;i<8;i++)hit(i*.1,.25,.05,700+i*160)});t(3.6,ding)},
   barco:t=>{t(.4,()=>hit(0,.3,.9,500));[523,659,784].forEach((f,i)=>t(1+i*.16,()=>tone(f,.35,'triangle',.16)))},
   final:t=>{t(1.9,fanfare)}};
 
