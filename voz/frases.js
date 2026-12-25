@@ -1,0 +1,2 @@
+/* cuántas grabaciones hay de cada momento: voz/<clave>-<n>.mp3, desde 1. El guion, en docs/voz.txt */
+const VOCES={"cartel": 6, "empate": 2, "final": 3, "gana": 2, "gana-azul": 2, "gana-marron": 2, "gana-morado": 2, "gana-rojo": 2, "gana-turquesa": 2, "gana-verde": 2, "hola": 2, "nadie": 3, "podio": 1, "podio-azul": 1, "podio-marron": 1, "podio-morado": 1, "podio-rojo": 1, "podio-turquesa": 1, "podio-verde": 1, "podios": 1, "sinNombre": 2, "turno": 3, "turno-azul": 2, "turno-marron": 2, "turno-morado": 2, "turno-rojo": 2, "turno-turquesa": 2, "turno-verde": 2};
