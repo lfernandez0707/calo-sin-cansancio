@@ -6,7 +6,7 @@
 const Chuleta=(()=>{
  const DE=()=>[Letras,Pulsador,Rosco,Cara,Isla],canal=typeof BroadcastChannel==='function'?new BroadcastChannel('calo-chuleta'):null;
  const enTele=()=>typeof G!=='undefined'&&!!G&&document.body.classList.contains('entele')&&G.fase!=='sala';
- function ahora(){if(!enTele())return null;for(const j of DE()){let x=null;try{x=j.respuesta()}catch(e){}if(x&&x.r)return x}return null}
+ function ahora(){if(!enTele()||sinArb())return null;/* sin árbitro nadie tiene que mirarla */for(const j of DE()){let x=null;try{x=j.respuesta()}catch(e){}if(x&&x.r)return x}return null}
  let ult='';
  function manda(ya){
   if(!canal)return;const x=ahora(),n=enTele()?Isla.va()&&G.fase==='isla'?'La isla':(juego(G.juego)||{}).name||'':'',m=JSON.stringify({n,...(x||{})});

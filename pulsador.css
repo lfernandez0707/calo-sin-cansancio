@@ -19,3 +19,6 @@
 .rzm{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.25em}.rzm li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6em;font:800 calc(var(--z)*1.25em)/1.1 var(--txt);text-align:left}.rzm i{display:grid;place-items:center;min-width:1.8em;height:1.8em;border:3px solid var(--ink);border-radius:50%;background:var(--c);color:#fff;font-style:normal;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
 .puj kbd{font:800 .6em var(--txt);border:2px solid currentColor;border-radius:6px;padding:0 .35em;margin-left:.3em;vertical-align:middle}
 #puver{position:fixed;z-index:60;right:2vw;bottom:22vh;max-width:50vw;padding:.3em .8em;border:4px solid #1b120c;border-radius:16px;background:#fffdf2;color:#1b120c;font:800 26px/1.2 var(--txt);pointer-events:none}
+
+/* elegir entre cuatro, en el móvil de quien ha pulsado */
+.pu4{display:grid;gap:10px;width:100%;margin-top:10px}.pu4 .btn{margin:0;width:100%;min-height:62px;font-size:20px;line-height:1.15;white-space:normal;text-align:left;overflow-wrap:anywhere}.puz.op4{min-height:0;padding:12px}.puz.op4 span{font-size:22px}

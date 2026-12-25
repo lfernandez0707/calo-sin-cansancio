@@ -57,11 +57,11 @@ try{
   /* con nombre: M fija la suerte (0, con nombre; .9, sin él) */
   {const M=Math.random;G=JSON.parse(guarda);const N=G.isla;G.isla=null;const pon=(i,f,n)=>Object.assign(G.j[id[i]],{f,n});pon(0,'@3',NOMBRES[2]);pon(1,'@7',NOMBRES[6]);pon(2,'@9','Otro nombre');pon(3,'x1','Suelto');
    const g=i=>ve('cerca','reveal',{pts:{[id[i]]:3}}),tu=i=>ve('','isla',{},{isla:{num:901,i:0,orden:[{id:id[i]}],hechos:['x'],paso:'turno',f:[],con:{}}});Math.random=()=>.45;
-   o.gente=Voz.gente().join();o.nom=[g(0),g(1),g(2),g(3),tu(0),tu(2)].join();G.isla=null;o.secreto=['asoma','bicho','quien','amigo','dibujo','c_quiensoy'].filter(j=>/p\\d/.test(ve(j,'reveal',{pts:{[id[0]]:3}})+ve(j,'cartel')+ve(j,'jugar',{},{final:true})));
+   {const l=new Set();for(let i=0;i<40;i++)for(const k of ['p3-ultimo','p3-pulla','p7-pulla','p17-pulla','p4-turno','juego-bomba','p7-turno'])l.add(Voz.saca([k]));o.nombra=[...l].filter(Boolean).filter(x=>/p3-ultimo-2|p3-pulla-4|p7-pulla-3|p17|p4-|juego-bomba-1/.test(x)).join()+l.size}o.gente=Voz.gente().join();o.nom=[g(0),g(1),g(2),g(3),tu(0),tu(2)].join();G.isla=null;o.secreto=['asoma','bicho','quien','amigo','dibujo','c_quiensoy'].filter(j=>/p\\d/.test(ve(j,'reveal',{pts:{[id[0]]:3}})+ve(j,'cartel')+ve(j,'jugar',{},{final:true})));
    o.rul=ve('','ruleta',{},{hechos:['a','b']}).replace(/\\d+/,'N');o.giraN=ve('','gira',{},{hechos:['a','b']}).replace(/\\d+/,'N');Math.random=()=>.9;o.sinSuerte=[g(0),tu(0)].join();G.isla=null;Math.random=M;
    const v=[];for(let i=0;i<8;i++)v.push(Voz.pulla()[0]);o.todos=v.every((x,i)=>!i||x!==v[i-1])&&new Set(v).size===2;G.j[id[1]].visto=0;o.ido=Voz.gente().join();G.j[id[1]].visto=Date.now()+9e8;
    Math.random=()=>.45;G.cfg.eq=2;o.equipos=g(0);G.cfg.eq=1;id.forEach((x,i)=>Object.assign(G.j[x],{listo:1}).m=i?[]:[{i:'@5',n:NOMBRES[4],f:'@5'},{i:'@6',n:NOMBRES[5],f:'@6'}]);o.dentro=Voz.gente().join();o.grupo=/p\\d/.test(g(0));
-   o.orden=[1,2].map(()=>Voz.saca(['p3-ultimo'])).slice(0,2).join();
+   o.orden=[1,2].map(()=>Voz.saca(['p5-pulla'])).slice(0,2).join();
    /* en un equipo de un móvil, cualquiera de su gente: tarda, falla, gana y va último */
    {const va=f=>{const c={};for(let i=0;i<40;i++){Math.random=()=>i%2?.05:(i%20)/50;const x=f();(x.match(/p\\d+-\\w+/g)||[]).forEach(k=>c[k]=1)}return Object.keys(c).sort().join()};id.forEach((x,i)=>{G.j[x].m=i?[{i:'@9',n:'Otro',f:'@9'}]:[{i:'@5',n:NOMBRES[4],f:'@5'},{i:'@6',n:NOMBRES[5],f:'@6'}];G.j[x].s=i*3});const re=Object.fromEntries(id.map(i=>[i,1]));
     o.moTarda=va(()=>ve('cerca','jugar',{},{hasta:Date.now()+9000}));o.moFalla=va(()=>ve('cerca','reveal',{pts:{[id[1]]:3}},{resp:re}));o.moGana=va(()=>ve('cerca','reveal',{pts:{[id[0]]:3}},{resp:re}));o.moUltimo=va(()=>ve('cerca','tabla'));
@@ -82,11 +82,12 @@ try{
  nota(!q.secreto.length,'sin nombres donde un nombre es la solución '+q.secreto);nota(q.rul==='pN-pulla'&&q.giraN==='pN-pulla'&&q.todos,'una pulla en la ruleta, sin repetir hasta pasar por todos');
  nota(!/p\d/.test(q.equipos)&&q.dentro==='5,6'&&!q.grupo,'por equipos el turno y quien gana van por color; la pulla vale para los de dentro');nota(q.suena==='p3-pulla'&&q.calla,'la pulla suena y se corta antes de jugar');
  nota(['Tarda','Falla','Gana','Ultimo'].every(k=>q['mo'+k]===`p5-${k.toLowerCase()},p6-${k.toLowerCase()}`)&&!q.moNo,'en equipo nombra a cualquiera de su gente si tardan, fallan, ganan o van últimos; no donde un nombre sea la solución ni a quien no contestaba');
- nota(q.orden==='voz/p3-ultimo-2.mp3,voz/p3-ultimo-1.mp3','las que llevan nombre empiezan por las últimas grabadas: '+q.orden);
+ nota(/^\d+$/.test(q.nombra)&&+q.nombra>4,'nada que nombre a quien no juega: '+q.nombra);
+ nota(q.orden===[0,1].map(i=>`voz/p5-pulla-${HAY['p5-pulla']-i}.mp3`).join(),'las que llevan nombre empiezan por las últimas grabadas: '+q.orden);
  nota(q.tarda.join()==='espera,'&&q.isla==='tirar,acierto,fallo,casilla-pozo,cima'&&q.gira==='ruleta'&&q.juego==='juego-cerca>cartel'&&!q.mitad&&q.ultimo==='ultimo'&&q.nohay===null,'si tardan, al tirar, acierto, fallo y el último de la tabla; las cuatro primeras, solo a veces, y sin grabación se calla');
  nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='duelo>cartel','la solución: quién gana, empate o nadie; callada en la de música');
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');
- nota(q.b.join()==='Voz: sí,Voz: nono,true,Voz: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');
+ nota(q.b.join()==='Comentarios: sí,Comentarios: nono,true,Comentarios: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');
  nota(!q.falta.includes('gana-rojo-1')&&q.falta.includes('gana-rojo-2')&&q.nada===null,'si falta un archivo usa los demás, y si faltan todos se calla');
  nota(/^turno-(rojo|azul)$/.test(q.turno)&&q.baja==='0.3'&&q.sigue&&q.cortada,'en la isla nombra al equipo; la frase acaba sobre el paso siguiente, y se corta donde habla la mesa');nota(!q.mudo,'con el silencio general, callada');
  pgs.forEach((p,i)=>{const c=p.consola.filter(x=>!/404/.test(x));nota(!c.length,'sin errores en la consola '+[...new Set(c)].slice(0,3).join(' | '))})

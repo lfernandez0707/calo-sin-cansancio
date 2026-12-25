@@ -1,5 +1,5 @@
 /* ================= VOZ: el cuñado presenta (solo en la tele) =================
-   Frases grabadas: voz/<clave>-<n>.mp3, con n desde 1. voz/frases.js dice cuántas hay: const VOCES={clave:cuántas}. De serie, sí: se quita en «Música».
+   Frases grabadas: voz/<clave>-<n>.mp3, con n desde 1. voz/frases.js dice cuántas hay: const VOCES={clave:cuántas}. De serie, sí: se quita en «Sonido».
    Mira la partida cinco veces por segundo y no toca nada de ella. Nada espera por la voz: si no arranca en un segundo o falta
    el archivo, se calla y el juego sigue igual. Si la pantalla cambia, la frase acaba encima, salvo que toque decir otra cosa o callarse. Nunca dice una respuesta. Solo nombra a
    quien está jugando con su personaje (p<N>-…, con N su puesto en NOMBRES), y nunca donde un nombre pueda ser la solución.
@@ -15,7 +15,12 @@ const Voz=(()=>{
  /* mientras se juega solo se habla en los de mirar y tocar el móvil: en los demás habla la mesa, se escucha o se cuenta el tiempo */
  const FINAL=['time','cerca','porc','precio','linea','pesa','quien','dibujo','asoma'],ESPERA=['time','cerca','porc','precio','quien'],ESCUCHA=/^(pulsador|c_(cancion|suena))$/;
  const enTele=()=>document.body.classList.contains('entele'),cuantas=()=>typeof VOCES==='object'&&VOCES||{},hay=()=>Object.values(cuantas()).some(n=>n>0);
- const de=k=>Array.from({length:cuantas()[k]||0},(_,i)=>`voz/${k}-${i+1}.mp3`);
+ /* solo suena lo que habla de quien está jugando ahora: el dueño de la frase y todos los que se nombran en ella. Los números, puestos en NOMBRES.
+    Una frase grabada que nombre a alguien más se apunta aquí; con varias listas, basta con que esté uno de cada una */
+ const NOMBRA={'p1-pulla-3':[[2]],'p2-pulla-2':[[1]],'p3-ultimo-2':[[4]],'p3-pulla-4':[[4]],'p7-pulla-3':[[6]],'p21-pulla-3':[[22]],'p22-pulla-2':[[1]],'p23-pulla-2':[[4]],
+  'p24-turno-1':[[3]],'p24-tarda-1':[[3]],'p24-ultimo-1':[[3]],'p24-pulla-1':[[3]],'p24-pulla-3':[[3]],'juego-bomba-1':[[2,17]]};
+ const de=k=>{const g=gente(),n=+(/^p(\d+)-/.exec(k)||[])[1]||0;if(n&&!g.includes(n))return[];
+  return Array.from({length:cuantas()[k]||0},(_,i)=>`${k}-${i+1}`).filter(x=>(NOMBRA[x]||[]).every(l=>l.some(i=>g.includes(i)))).map(x=>`voz/${x}.mp3`)};
 
  /* el personaje de alguien: su puesto en NOMBRES, o 0 si no usa ninguno o se le ha puesto otro nombre */
  const puesto=p=>{const n=+(/^@(\d+)$/.exec(p&&p.f||'')||[])[1]||0,q=x=>String(x||'').trim().toLowerCase();return n&&NOMBRES[n-1]&&q(NOMBRES[n-1])===q(p.n)?n:0};
@@ -35,7 +40,7 @@ const Voz=(()=>{
  const bajado={},falta=new Set();let pedida=false,bajando=false,otra=false,tocada=false;
  ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{if(tocada)return;tocada=true;baja()},true));
  function pide(){if(pedida||!enTele())return;pedida=true;const s=document.createElement('script');s.src='voz/frases.js'+(V?'?'+V:'');s.onload=()=>{const d=document.getElementById('musd');if(d&&d.open&&!d.querySelector('[data-x="voz"]'))panelMusica();baja()};s.onerror=()=>{};document.head.appendChild(s)}
- async function baja(){if(!si||!tocada||!enTele()||!hay())return;if(bajando){otra=true;return}bajando=true;otra=false;const l=Object.keys(cuantas()).filter(k=>{const n=/^p(\d+)-/.exec(k);return!n||gente().includes(+n[1])}).flatMap(de).filter(f=>!bajado[f]);
+ async function baja(){if(!si||!tocada||!enTele()||!hay())return;if(bajando){otra=true;return}bajando=true;otra=false;const l=Object.keys(cuantas()).flatMap(de).filter(f=>!bajado[f]);
   await Promise.all([0,1,2].map(async()=>{while(l.length&&si){const f=l.shift();try{const r=await fetch(f,{cache:'no-cache'});if(r.ok)bajado[f]=URL.createObjectURL(await r.blob());else falta.add(f)}catch(e){}}}));bajando=false;if(otra)baja()}
 
  /* ---- barajadas: ninguna se repite hasta gastar su lista ---- */
@@ -48,9 +53,11 @@ const Voz=(()=>{
  /* ---- una frase cada vez ---- */
  let cur=null;const musica=v=>{try{Sonidos.habla(v)}catch(e){}};
  function acaba(c){if(cur!==c)return;cur=null;clearTimeout(c.r);try{c.a.pause();c.a.removeAttribute('src')}catch(e){}if(c.baja)musica(1)}
- const corta=()=>cur&&acaba(cur);
+ const corta=()=>cur&&acaba(cur),fuerte=()=>Math.max(0,Math.min(1,(S.vv===undefined?.8:S.vv)*1.25)),nivel=()=>{if(cur)cur.a.volume=fuerte()};
+ /* al mover el volumen se oye una, si no está hablando */
+ const prueba=()=>{if(si&&!cur&&!S.muted)di(['hola'])};
  function di(claves){try{
-  const x=saca(claves);if(!x)return false;corta();const a=new Audio(bajado[x]||x),c=cur={a,x,k:antes};a.volume=Math.max(0,Math.min(1,(S.ve===undefined?.8:S.ve)*1.25));
+  const x=saca(claves);if(!x)return false;corta();const a=new Audio(bajado[x]||x),c=cur={a,x,k:antes};a.volume=fuerte();
   a.onplaying=()=>{if(cur!==c||c.baja)return;clearTimeout(c.r);c.r=setTimeout(()=>acaba(c),TOPE);c.baja=1;musica(BAJA)};
   a.onended=()=>acaba(c);a.onerror=()=>{if(cur===c)acaba(c)};c.r=setTimeout(()=>acaba(c),ARRANCA);
   const p=a.play();if(p&&p.catch)p.catch(()=>acaba(c));return true}catch(e){corta();return false}}
@@ -106,9 +113,9 @@ const Voz=(()=>{
  setInterval(mira,200);
 
  /* ---- el botón, junto al del sonido: solo si hay frases ---- */
- const boton=()=>enTele()&&hay()?`<button class="btn ghost" data-x="voz" aria-pressed="${si}">Voz: ${si?'sí':'no'}</button>`:'';
+ const boton=()=>enTele()&&hay()?`<button class="btn ghost" data-x="voz" aria-pressed="${si}">Comentarios: ${si?'sí':'no'}</button>`:'';
  function cambia(){si=!si;try{localStorage.setItem(GUARDADA,si?'si':'no')}catch(e){}corta();if(!si)return;
   tocada=true;baja();try{antes=clave();t0=tr=Date.now();const m=toca();if(m)dichas.add(m[0]);dichas.add('hola')}catch(e){}if(!S.muted)di(['hola'])}
  addEventListener('pagehide',corta);
- return{boton,cambia,corta,saca,toca,gente,pulla,habla:()=>cur&&cur.x}
+ return{boton,cambia,nivel,prueba,hay:()=>enTele()&&hay(),puesta:()=>si,corta,saca,toca,gente,pulla,habla:()=>cur&&cur.x}
 })();

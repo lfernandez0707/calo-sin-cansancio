@@ -450,6 +450,8 @@ Y n Casa redonda de tela de los pastores de Mongolia=yurta`.trim().split('\n').m
   let c=nuevas(niv);if(!c.length&&!facil)c=nuevas(t);
   const b=c.length?azarDe(c):(facil&&niv.length?niv:t).slice().sort((a,z)=>v.indexOf(a.s[0])-v.indexOf(z.s[0]))[0];
   try{localStorage.setItem(USADAS,JSON.stringify([...v.filter(x=>x!==b.s[0]),b.s[0]]))}catch(e){}return b}
+ /* otras palabras de la misma letra, para contestar eligiendo (pulsador.js) */
+ const parecidas=x=>{const n=w=>w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),m=b=>!b.s.some(w=>[x.r,...(x.o||'').split(', ')].some(z=>n(z)===n(w)));const l=BANCO.filter(b=>b.l===x.l&&m(b)),i=mezcla(l.filter(b=>b.c===x.c)),o=mezcla(l.filter(b=>b.c!==x.c));return[...new Set([...i,...o].map(b=>b.s[0].replace(/^./,c=>c.toUpperCase())))]};
  const pista=(l,c)=>(c?'Contiene la ':'Empieza por ')+l;
  /* turrones: la escala de los demás juegos */
  const GANA=5,PIERDE=2,EMPATE=3,LLENO=2,ACIERTO=3,JUEZ=2;
@@ -637,4 +639,4 @@ Y n Casa redonda de tela de los pastores de Mongolia=yurta`.trim().split('\n').m
    if(k==='b'){d.era='';turno(+i);return}b.v=voces(b).findIndex(v=>v.i===i);turno(d.tu,0,true)},
   mas:()=>{const d=G.d,u=d.uv;if(!mia()||G.fase!=='juicio')return[];return[...(['va','ver'].includes(d.est)?[{t:'Dar por buena esta letra',f:()=>marca('o')},{t:'Darla por fallada',f:()=>marca('x')}]:[]),...(u?[{t:`La ${d.ls[u.i]} de antes era ${u.v==='o'?'fallo':'acierto'}`,f:()=>corrige(u.v==='o'?'x':'o')}]:[])]}};
  const respuesta=()=>{if(!mia()||G.fase!=='juicio'||!['va','ver'].includes(G.d.est))return null;const l=G.d.ls[G.d.i],x=BANCO.find(b=>b.l===l&&b.q===G.d.df);return x?{r:x.s[0],o:x.s.slice(1).join(', '),t:'Letra '+l}:null};
- return{respuesta,BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();
+ return{respuesta,parecidas,BANCO,LETRAS,definicion,ganador,rondas,plantea,devuelve,juez,relevo,recibe,cierra,espera:aguarda,boton,avanza,vence,oye,quita,cambiaId,telePuja,tele,resultado,movil,monta}})();

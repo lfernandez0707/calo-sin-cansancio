@@ -1,6 +1,6 @@
 /* ================= EL PANEL DE LETRAS: una frase tapada y quien la acierte, cobra =================
    Con pulsador (G.d.pul, lo normal): las letras salen solas; quien pulsa primero lo para y tiene 5 segundos para decirla en voz alta.
-   Quien administra dice si era. Si no, rebote: ese equipo ya no pulsa en esa frase y siguen saliendo. Con rodillo (G.cfg.panel=1), el de los turnos.
+   Sin árbitro (G.cfg.arb=0, lo normal) se escribe en el móvil y corrige la tele; con árbitro, quien administra dice si era. Si no, rebote: ese equipo ya no pulsa en esa frase y siguen saliendo. Con rodillo (G.cfg.panel=1), el de los turnos.
    Todo el juego está aquí; tele.js, movil.js y pasar.js solo llaman a Letras en unas pocas líneas.
    No hay fases nuevas: todo pasa en «jugar» y se cobra en «reveal». La frase se queda en la tele (G.let.f): a los móviles
    va G.d.pan, el panel con «_» donde falta letra. No la pongas nunca en G.d ni en la página antes de resolver.
@@ -195,6 +195,9 @@ Zapatos junto a la ventana`};
  const junta=s=>llana(String(s)).replace(/Ñ/g,'N').replace(/[^A-Z0-9]/g,'');
  function vale(dicho,f){const a=junta(dicho),b=junta(f);if(!a)return false;if(a===b)return true;if(b.length<10||Math.abs(a.length-b.length)>1)return false;
   let i=0,j=a.length-1,k=b.length-1;while(i<a.length&&i<b.length&&a[i]===b[i])i++;while(j>=i&&k>=i&&a[j]===b[k]){j--;k--}return j-i<1&&k-i<1}
+ /* escribiendo con prisa y sin nadie que juzgue: una errata por cada ocho letras */
+ function parece(dicho,f){if(vale(dicho,f))return true;const a=junta(dicho),b=junta(f),tope=Math.floor(b.length/8);if(!a||!tope||Math.abs(a.length-b.length)>tope)return false;
+  let u=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const w=[i];for(let j=1;j<=b.length;j++)w[j]=Math.min(u[j]+1,w[j-1]+1,u[j-1]+(a[i-1]===b[j-1]?0:1));u=w}return u[b.length]<=tope}
  /* reparte las palabras en filas sin partirlas. Devuelve filas de [letra, posición en la frase] */
  function filas(pan,cols){const F=[[]];let i=0;pan.split(' ').forEach(w=>{const l=[...w].map((c,k)=>[c,i+k]),u=F[F.length-1];if(u.length&&u.length+1+l.length>cols)F.push(l);else{if(u.length)u.push([' ',-1]);u.push(...l)}i+=w.length+1});return F}
  /*SIGUE*/
@@ -268,14 +271,14 @@ Zapatos junto a la ventana`};
  function resuelve(){const d=G.d;d.msg='';d.nu=[];G.let.tap=parte();pas('r',d.car?Math.min(25,15+d.pan.length/2):20+d.pan.length/2,1)}
  function dice(t){
   const d=G.d;t=String(t||'').trim().slice(0,80);if(!t)return;
-  if(vale(t,G.let.f)){d.gan=d.tu;fin(d.b,'Resuelve');return}falla(`«${t.length>34?t.slice(0,33)+'…':t}» no es`)}
+  if((sinArb()?parece:vale)(t,G.let.f)){d.gan=d.tu;fin(d.b,'Resuelve');return}falla(`«${t.length>34?t.slice(0,33)+'…':t}» no es`)}
  function falla(msg){
   const d=G.d;buzz();if(d.car)d.fu=[...new Set([...d.fu,...(porEquipos()&&d.ba[d.b]?d.ba[d.b].ids:[d.tu])])];
-  if(d.pul)msg=`${nom(d.tu)} no la acierta${fuera()?'':'. ¡Rebote!'}`;
+  if(d.pul)msg=`${msg&&sinArb()?msg:nom(d.tu)+' no la acierta'}${fuera()?'':'. ¡Rebote!'}`;
   pausa(msg||`${nom(d.tu)} se queda sin tiempo`,2.8,d.car?'car':'sig')}
  /* con el pulsador: lo que se cobra queda fijado al pulsar */
  function habla(){const d=G.d;d.msg='';d.nu=[];d.tarde=0;G.let.tap=parte();d.jz=juez();pas('v',DECIR,1,1)}
- const responde=()=>G.d.pul?habla():resuelve();
+ const responde=()=>G.d.pul&&!sinArb()?habla():resuelve();
  const fuera=()=>!vivos(G.d.ba.flatMap(b=>b.ids)).some(i=>!G.d.fu.includes(i));
  /* juzga quien administra; si es quien ha pulsado, alguien del otro lado */
  function juez(){
@@ -313,7 +316,7 @@ Zapatos junto a la ventana`};
    else if(m.a==='vocal'&&VOC.includes(v)&&String(v).length===1&&!d.us.includes(v)&&d.ba[d.b].din>=VOCAL)vocal(v);
    else if(m.a==='resuelve')resuelve();else if(m.a==='pasa')siguiente()}
   else if(q==='l'){if(m.a==='letra'&&String(v).length===1&&CONS.includes(v)&&!d.us.includes(v))letra(v)}
-  else if(q==='r'){if(m.a==='dice')dice(v);else if(m.a==='voz')voz();else if(m.a==='deja'&&d.car)falla(`${nom(p.id)} se lo ha pensado mejor`);else if(m.a==='deja'&&!d.vol){d.vol=1;pas('a',10,1)}}}
+  else if(q==='r'){if(m.a==='dice')dice(v);else if(m.a==='voz'&&!sinArb())voz();else if(m.a==='deja'&&d.car)falla(`${nom(p.id)} se lo ha pensado mejor`);else if(m.a==='deja'&&!d.vol){d.vol=1;pas('a',10,1)}}}
  /* quien llega a media ronda entra en su equipo, en el bando con menos gente o por su cuenta */
  function suma(p){
   const d=G.d,e=porEquipos()?d.ba.find(b=>b.e===p.e):d.ba[0]&&d.ba[0].m?d.ba.slice().sort((a,b)=>a.ids.length-b.ids.length)[0]:null;
@@ -364,7 +367,7 @@ Zapatos junto a la ventana`};
   const d=G.d,q=que(),p=G.j[d.tu],b=d.ba[d.b]||{},nu=ani===d.paso+d.pan?[]:d.nu;ani=d.paso+d.pan;
   const cobra=d.pul?`${d.vale} ${Isla.va()?'puntos':'turrones'}`:'';
   const tit=q==='v'?d.tarde?`¡Tiempo! ¿La ha dicho ${esc(nom(d.tu))}?`:`¡${esc(nom(d.tu))}, dila en voz alta!`:q==='j'?`¿Ha dicho esto ${esc(nom(d.tu))}?`:q==='c'?'¡Quien la sepa, que pulse!':q==='r'?`${esc(nom(d.tu))} va a resolver…`:q==='p'?esc(d.msg):q==='g'?'¡Allá va!':q==='l'?`${d.val==='x2'?'Dobla su bote':'Por '+d.val}: elige una consonante`:`Le toca a ${esc(nom(d.tu))}`;
-  const sub=q==='j'?'':q==='c'?d.pul?`Ahora vale <b>${cobra}</b>`:d.msg?esc(d.msg):d.fu.length?'Quien ha fallado ya no puede pulsar':'Las letras salen solas':q==='a'?d.msg?esc(d.msg):d.ti?'¿Gira, compra vocal o resuelve?':'Que gire, compre una vocal o resuelva':q==='r'?'Lo escribe en el móvil o lo dice en voz alta':'';
+  const sub=q==='j'?'':q==='c'?d.pul?`Ahora vale <b>${cobra}</b>`:d.msg?esc(d.msg):d.fu.length?'Quien ha fallado ya no puede pulsar':'Las letras salen solas':q==='a'?d.msg?esc(d.msg):d.ti?'¿Gira, compra vocal o resuelve?':'Que gire, compre una vocal o resuelva':q==='r'?sinArb()?'La está escribiendo en su móvil':'Lo escribe en el móvil o lo dice en voz alta':'';
   const fall=d.pul?d.ba.filter(o=>o.ids.length&&o.ids.every(i=>d.fu.includes(i))):[];
   const chapas=d.pul?`<div class="ltba ltfu ${fall.length>4?'muchos':''}">${fall.length?`<em>Ya no pulsan:</em>${fall.slice(0,8).map(o=>`<span style="--c:${o.c}">${esc(o.n)}</span>`).join('')}${fall.length>8?`<em>y ${fall.length-8} más</em>`:''}`:''}</div>`:d.rap?'':`<div class="ltba ${d.ba.filter(o=>o.ids.length).length>4?'muchos':''}">${d.ba.map((o,i)=>o.ids.length?`<span class="${i===d.b&&d.tu?'va':''}" style="--c:${o.c}">${esc(o.n)} <b>${o.din}</b></span>`:'').join('')}</div>`;
   return `<p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<div class="ltab"><div class="ltq" style="--c:${b.c||'var(--ink)'}">${p&&q!=='c'?caraDe(p):''}<div><p class="lema">${tit}</p>${q==='v'?`<p class="note">Por <b>${cobra}</b>. Quien administra dice si es esa.</p>`:''}${q==='j'||q==='v'?`<p class="row"><button class="btn sm red" data-lt="si">Sí, es esa</button><button class="btn sm ghost" data-lt="no">No era esa</button></p>`:`<p class="note">${sub||'&nbsp;'}</p>`}</div></div>${d.car?'':rodillo()}</div>${chapas}`}
@@ -415,7 +418,7 @@ Zapatos junto a la ventana`};
   if(q==='l'&&yo0)return[`${cab1(d.val==='x2'?'Doble: una consonante':'Por '+d.val+', una consonante')}<div class="ltco">${[...CONS].map(v=>`<button data-m="ltletra" data-id="${v}" data-no="${d.us.includes(v)?1:0}" ${d.us.includes(v)?'disabled':''}>${v}</button>`).join('')}</div>${env1}`,'ltll'+fir];
   if(q==='r'&&yo0){
    if(bor.lp!==d.paso){bor.lp=d.paso;bor.v=''}
-   return[`${cab1('¿Qué pone?')}<input id="txt" class="tin" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="La frase entera" placeholder="La frase entera" value="${esc(bor.v||'')}"><p class="fallo" id="mverr" role="alert"></p><button class="btn big red" id="envia" data-m="ltdice" data-no="0">¡Es esto!</button><button class="btn ghost" id="ltvoz" data-m="ltvoz" data-no="0">Prefiero decirla en voz alta</button><p class="note">Dan igual las tildes. En voz alta sale la frase: si no era, se acaba la ronda.</p>${d.car?bt('ltdeja','No la sé'):d.vol?'':bt('ltdeja','Volver')}${env1}`,'ltrr'+fir]}
+   return[`${cab1('¿Qué pone?')}<input id="txt" class="tin" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="La frase entera" placeholder="La frase entera" value="${esc(bor.v||'')}"><p class="fallo" id="mverr" role="alert"></p><button class="btn big red" id="envia" data-m="ltdice" data-no="0">¡Es esto!</button>${E.sa?'<p class="note">Dan igual las tildes, las mayúsculas y alguna errata.</p>':'<button class="btn ghost" id="ltvoz" data-m="ltvoz" data-no="0">Prefiero decirla en voz alta</button><p class="note">Dan igual las tildes. En voz alta sale la frase: si no era, se acaba la ronda.</p>'}${d.car?bt('ltdeja','No la sé'):d.vol?'':bt('ltdeja','Volver')}${env1}`,'ltrr'+fir]}
   if(q==='j'){
    if(d.jz===M.id)return[`${cab1('¿Ha dicho esto?')}<p>${esc(nm(d.tu))} acaba de decirla en voz alta.</p>${bt('ltsi','Sí, es esa','big red')}${bt('ltno','No era esa')}${env1}`,'ltjj'+fir];
    return[`${cab1(yo0?'¡Dila bien alto!':'¿La ha dicho bien?')}<p>${d.jz?esc(nm(d.jz))+' lo confirma en su móvil.':'Marcadlo en la tele.'}</p>`,'ltjw'+fir]}
@@ -425,7 +428,7 @@ Zapatos junto a la ventana`};
    return[`${cab2(yo0?d.tarde?'¡Tiempo!':'¡Dila en voz alta!':d.tarde?'¡Tiempo!':`La dice ${n}`)}<p>${yo0?d.tarde?'A ver qué dicen.':'Tienes 5 segundos.':'Si falla, hay rebote.'}</p><p class="note">${d.jz?esc(nm(d.jz))+' dice si es esa.':'Marcadlo en la tele.'}</p>`,'ltvw'+fir+(d.tarde||0)]}
   if(q==='c'){
    if(d.fu.includes(M.id))return[`${cab2((d.mir||[]).includes(M.id)?'Has visto la frase':'Ya lo has intentado'.replace(/^Ya lo has/,d.pul&&b.ids&&b.ids.length>1?'Ya lo habéis':'Ya lo has'))}${espera('','Ahora, a ver si la sacan los demás.',4)}`,'ltcf'+fir];
-   if(d.pul)return[`${cab2('¿La sabes?')}<button class="ltsz" data-m="ltpulsa" data-no="0">¡La sé!</button><p class="note">Pulsa y dila en voz alta: 5 segundos. Si fallas, ya no pulsas en esta frase.</p>${env1}`,'ltcc'+fir];
+   if(d.pul)return[`${cab2('¿La sabes?')}<button class="ltsz" data-m="ltpulsa" data-no="0">¡La sé!</button><p class="note">${E.sa?'Pulsa y escríbela.':'Pulsa y dila en voz alta: 5 segundos.'} Si fallas, ya no pulsas en esta frase.</p>${env1}`,'ltcc'+fir];
    return[`${cab1('¿La sabes?')}<button class="ltsz" data-m="ltpulsa" data-no="0">¡La sé!</button><p class="note">Solo hay un intento por frase.</p>${env1}`,'ltcc'+fir]}
   const t=q==='p'?esc(d.msg):q==='g'?yo0?'¡Girando!':`Gira ${esc(nm(d.tu))}`:q==='r'?`${esc(nm(d.tu))} va a resolver`:`Le toca a ${esc(nm(d.tu))}`,nuestro=!yo0&&d.tu&&b.ids&&b.ids.length>1&&b.ids.includes(d.tu);
   if(d.pul)return[`${cab2(t)}<p>Mira la tele.</p>`,'ltww'+fir];
@@ -438,7 +441,7 @@ Zapatos junto a la ventana`};
  document.addEventListener('pointerdown',e=>{const b=M&&e.target.closest&&e.target.closest('[data-m=ltpulsa]');if(b&&!b.disabled)toco('pulsa')});
 
  const PASOS=q=>[`Quien tenga el turno gira el rodillo en su móvil y elige una consonante. ${q}`,'Las letras que salgan suman al bote. Cada vocal cuesta 50. El carbón lo deja a cero.','Resolver da de 3 a 7 turrones: 3, y uno más por cada 150 del bote. Con bote y sin resolver, 1.','Las rondas pares van a la carrera: las letras salen solas y resuelve quien pulse antes. De 3 a 7: más cuantas menos se vean.'];
- const PASOSP=q=>['Hay una frase tapada. Las letras salen solas, poco a poco.','¿La sabes? Pulsa en tu móvil y dila en voz alta: tienes 5 segundos. Quien administra dice si es esa.',`Si no era, rebote: ${q} y siguen saliendo letras.`,'Acertar da de 3 a 7 turrones: más cuantas menos letras se vean.'];
+ const PASOSP=q=>['Hay una frase tapada. Las letras salen solas, poco a poco.',sinArb()?'¿La sabes? Pulsa en tu móvil y escríbela. Dan igual las tildes y alguna errata: corrige la tele.':'¿La sabes? Pulsa en tu móvil y dila en voz alta: tienes 5 segundos. Quien administra dice si es esa.',`Si no era, rebote: ${q} y siguen saliendo letras.`,'Acertar da de 3 a 7 turrones: más cuantas menos letras se vean.'];
  JUEGOS.push({id:'letras',min:2,seg:100,mas:15,name:'El panel de letras',wl:['El panel','de letras'],color:'#1f6f78',grupo:'movil',que:'Las letras salen solas: pulsa y di la frase',tono:['risa'],
   rondas:()=>conRodillo()?Isla.va()?1:2:3,
   get pasos(){return typeof G!=='undefined'&&conRodillo()?PASOS('Si sois 5 o más, vais por bandos y cobráis todos.'):PASOSP('ya no pulsas en esa frase')},get eqp(){return conRodillo()?PASOS('Cobra todo el equipo.'):PASOSP('vuestro equipo ya no pulsa en esa frase')}});
