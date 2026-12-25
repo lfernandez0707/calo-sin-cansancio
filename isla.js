@@ -407,7 +407,7 @@ const Isla=(()=>{
   const v=mira(s);if(v!==VE||nueva){const c=document.querySelector('.iscen'),primera=nueva||VE<0;VE=v;c.innerHTML=tablero(s,v);c.classList.toggle('cruza',!primera);if(!primera){c.style.animation='none';void c.offsetWidth;c.style.animation=''}/* la siguiente isla, sin prisa */const g=viaje(s.n)[v+1];if(nueva)setTimeout(()=>{IslaFx.prepara(viaje(s.n).map(x=>x.id));Retos.prepara(s.ctrl)},2500);if(g)setTimeout(()=>{new Image().src=`img/corto/isla-${g.id}.webp`},4000)}
   if(!eligiendo&&Desempate.toca(s.num)&&!Desempate.hay())Desempate.muestra().then(()=>{if(aqui()){visto=-1;programa();emitir()}});
   programa();coloca();camara();pone('islad',lado());pone('isvia',ruta(s));
-  const cambia=pone('iscar',cartel(),s.paso+s.num+JSON.stringify(s.resp)+JSON.stringify(s.duo||0));$('iscar').className='p-'+s.paso;if(cambia&&['rueda','dobles'].includes(s.paso))rueda();if(cambia&&s.paso==='rifa')Retos.gira(otros(s),s.c.con,SEG()/prisa-(fin-Date.now()));
+  const cambia=pone('iscar',cartel(),s.paso+s.num+JSON.stringify(s.resp)+JSON.stringify(s.duo||0));$('iscar').className='p-'+s.paso;if(cambia)IslaFx.ajusta($('iscar'));if(cambia&&['rueda','dobles'].includes(s.paso))rueda();if(cambia&&s.paso==='rifa')Retos.gira(otros(s),s.c.con,SEG()/prisa-(fin-Date.now()));
   fichas();pasarPinta();pintarRed()}
 
  /* ---- lo que pide el mando del administrador (mando.js). El panel es suyo; aquí solo se hace ---- */

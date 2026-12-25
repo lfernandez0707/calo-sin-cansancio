@@ -15,7 +15,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .ghead .note{flex:none;font-size:1em}
 .dobles{display:inline-block;font:400 1em var(--maq);color:var(--cr);background:var(--red);padding:.3em .6em .1em;transform:rotate(-1.5deg)}
 .meq{display:flex;flex-wrap:wrap;gap:.3em;justify-content:flex-end}.meq b{font:400 .9em/1.1 var(--tit);background:var(--c);color:var(--cr);padding:.2em .5em}.meq i{font-style:normal;background:var(--cr);color:var(--ink);padding:0 .3em;margin-left:.2em}
-.timeup b.largo{font-size:clamp(40px,8.5vw,170px);text-align:center;max-width:94vw}
+.timeup b{font-size:clamp(48px,11.4vw,220px)}.timeup b.largo{font-size:clamp(40px,8vw,170px);text-align:center;max-width:74vw}/* el golpe lo agranda un 28 %: aun así cabe */
 /* sala */
 .sala{grid-template-rows:auto minmax(0,1fr) auto auto}.sala h1{font-size:min(4.2vw,8vh);padding-bottom:1vh}
 .salag{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4vw;min-height:0}

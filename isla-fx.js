@@ -124,8 +124,13 @@ const IslaFx=(()=>{
   const rueda=T*.7,van=N-.47+1.5;for(let i=1,p=0;i<van;i++){while(p<1&&curva(p)*van<i)p+=.002;const q=p;luego(q*rueda,()=>hit(0,.16+.16*q,.04,1700-700*q))}
   golpe(T);return true}
 
+ /* ajusta(donde, cuales): cada texto más ancho que su caja se encoge hasta caber, con un 8 % de aire para cuando la animación lo agranda.
+    Mide la letra de verdad, así que vale con cualquier nombre. Lo usan también isla.js, tele.js y desempate.js */
+ function ajusta(donde,cuales='h2,strong,.q'){if(donde)donde.querySelectorAll(cuales).forEach(e=>{
+  const c=e.getBoundingClientRect(),g=document.createRange();if(!c.width||!e.offsetWidth)return;g.selectNodeContents(e);const s=getComputedStyle(e),hay=(e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))*.92,es=g.getBoundingClientRect().width/c.width*e.offsetWidth;
+  if(es>hay*1.01&&es>hay)e.style.fontSize=parseFloat(s.fontSize)*hay/es+'px'})}
  /* un nombre muy largo se encoge hasta caber en una línea */
- function encoge(q){const b=document.querySelector('#isfx '+q),f=parseFloat(getComputedStyle(b).fontSize),c=b.cloneNode(true);c.style.cssText='position:absolute;visibility:hidden;width:max-content;left:0;right:auto;animation:none';b.after(c);const z=innerWidth*.93/c.offsetWidth;c.remove();if(z<1)b.style.fontSize=f*z+'px'}
+ function encoge(q){const b=document.querySelector('#isfx '+q),f=parseFloat(getComputedStyle(b).fontSize),c=b.cloneNode(true);c.style.cssText='position:absolute;visibility:hidden;width:max-content;left:0;right:auto;animation:none';b.after(c);const z=innerWidth*.91/c.offsetWidth;c.remove();if(z<1)b.style.fontSize=f*z+'px'}
 
  /* ---- las dos caras del duelo, y a quién le toca ---- */
  const lado=(x,c)=>`<div class="fxla ${c}" style="--c:${x.c}">${x.cara}<b>${esc(x.n)}</b></div>`;
@@ -169,6 +174,7 @@ const IslaFx=(()=>{
  function victoria(x,p,toca){
   const alto=innerHeight*.52,ancho=alto*495/652,X=(innerWidth-ancho)/2,[a,b]=p(43.125,3.333),[c]=p(56.875,3.333);
   if(!escena('fxvic',`<i class="fxno"></i>${COL.map((k,i)=>`<div class="fxfu" style="left:${[17,83,30,71,12,88][i]}%;top:${[30,24,15,13,17,40][i]}%;--i:${i}"><div>${rayos(k,0)}${rayos(k,1)}</div></div>`).join('')}<div class="fxar" style="left:${X.toFixed(0)}px;top:0;width:${ancho.toFixed(0)}px;height:${alto.toFixed(0)}px;--x:${(a-X).toFixed(0)}px;--y:${b.toFixed(0)}px;--z:${((c-a)/ancho).toFixed(4)}"><svg class="fxra" viewBox="-100 -100 200 200">${veces(12,i=>`<path d="M0 0-9-100H9Z" transform="rotate(${i*30})"/>`)}</svg>${arbol()}</div>${veces(12,i=>`<svg class="fxtu" style="left:${2+i*8.4}%;--i:${i%6};--g:${az(200,520).toFixed(0)}deg" viewBox="0 0 60 34"><path d="M4 8h52v20H4Z" fill="#e2b062" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><g fill="#fff3d3"><ellipse cx="18" cy="16" rx="6" ry="4"/><ellipse cx="38" cy="20" rx="6" ry="4"/></g></svg>`)}<div class="fxeq n${x.gente.length>8?'c':x.gente.length>4?'b':x.gente.length>1?'a':'s'}" style="--c:${x.c};--m:${Math.ceil(x.gente.length/2)}"><h2>¡${esc(x.n)}!</h2><div>${x.gente.map(([c,n],i)=>`<span style="--i:${i}">${c}<b>${esc(n)}</b></span>`).join('')}</div><p>${x.gente.length>1?'¡Habéis llegado a la cima!':'¡Ha llegado a la cima!'}</p></div>`,6400,toca))return false;
+  ajusta(document.querySelector('.fxeq'),'h2');
   [0,.45,.9,1.4,1.9,2.4].forEach((s,i)=>luego(2100+s*1000,()=>hit(0,.45,.5,1800+i*300)));luego(2500,fanfare);return true}
- return{dib,arbol,prepara,sorteo,duelo,turno,zona,barco,victoria,cubo,plano,DADO_MS:DT,TURNO_MS,tira,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
+ return{dib,arbol,prepara,sorteo,duelo,turno,zona,barco,victoria,ajusta,cubo,plano,DADO_MS:DT,TURNO_MS,tira,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
 })();
