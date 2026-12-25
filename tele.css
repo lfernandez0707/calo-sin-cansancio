@@ -3,10 +3,13 @@
 .entele .note,.entele .status{font-size:.95em}
 .entele .btn.sm{font-size:.95em}
 .entele .hoja,.entele .podium{padding:2.6vh 3vw}
-/* «Pantalla completa»: esquina de la hoja; las cabeceras le dejan sitio mientras se vea */
+/* sitio de los botones fijos: --der, arriba a la derecha («Pantalla completa» y pasar); --izq, abajo a la izquierda («◀ Menú»).
+   Se dice aquí una vez y cada pantalla lo gasta en su cabecera o en su pie */
+.entele{--der:0px;--izq:0px}
+body.entele:is(:has(#llena:not([hidden])),:has(#pasar:not([hidden]))){--der:64px}body.entele:has(#llena:not([hidden])):has(#pasar:not([hidden])){--der:122px}
+body.entele:has(#salir:not([hidden])){--izq:calc(26px + max(74px,6vw))}
 .entele #llena{top:calc(1.2vh + 14px);right:calc(1vw + 16px);min-height:44px;padding:0 14px;font-size:17px;box-shadow:3px 4px 0 #221c1566}
-.entele .ghead,.entele .fecha{padding-right:190px;min-height:56px}.entele .sala h1{padding-inline:190px}
-body.entele:not(:has(#llena:not([hidden]))) :is(.ghead,.fecha){padding-right:0;min-height:0}
+.entele :is(.ghead,.fecha,.cartel .titj){padding-right:var(--der)}.entele :is(.ghead,.fecha){min-height:52px}.entele .sala h1{padding-inline:190px}
 body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .ghead{align-items:center;flex-wrap:nowrap}.entele .ghead{padding-bottom:.25em;gap:.3em 1em}.entele .ghead h2{font-size:min(3.2vw,5.6vh);flex:1 1 auto}
 .ghead .note{flex:none;font-size:1em}
@@ -21,6 +24,10 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .mesa{grid-template-columns:repeat(auto-fill,minmax(7em,1fr));gap:.5em .6em;margin-top:.5em}
 .silla b{font-size:.92em;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.1}
 .mesa.llena{gap:.35em .5em;grid-template-columns:repeat(4,minmax(0,1fr))}.mesa.llena .silla{padding:.15em .1em}.mesa.llena .cara{height:min(6.6vh,3em)}.mesa.llena b{font-size:.82em}
+/* la mesa no pasa de su hueco: las caras encogen antes que pisar los ajustes */
+.salag{grid-template-rows:minmax(0,1fr)}.salag>div:last-child{display:flex;flex-direction:column;min-height:0;max-height:100%}
+.salag .mesa{min-height:0;grid-auto-rows:minmax(0,1fr)}.salag .silla{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}.salag .silla .cara{flex:0 1 auto;min-height:0;max-width:100%}.salag .silla b{flex:none;max-width:100%}
+.mesa.llena:has(.silla:nth-child(17)){grid-template-columns:repeat(5,minmax(0,1fr))}.mesa.llena:has(.silla:nth-child(21)){grid-template-columns:repeat(6,minmax(0,1fr))}
 .eqs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5em;margin-top:.5em;align-items:start}
 .eq h3{background:var(--c);color:var(--cr);padding:.2em .4em;font-size:1.05em;text-align:center}
 .eqs .eq{background:var(--card);border:var(--bd)}.eqs button{display:flex;align-items:center;gap:.3em;width:100%;min-height:min(44px,5.6vh);padding:.05em .3em;border:0;border-top:1px solid var(--line);background:none;text-align:left}
@@ -38,8 +45,11 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .jgs button b{font:400 1em/1.1 var(--tit);align-self:end}.jgs button span{font-size:.8em;align-self:start}.jgs button.on{opacity:1;box-shadow:4px 5px 0 #221c1566;outline:3px solid var(--red)}.jgs button:not(.on) b{text-decoration:line-through 2px var(--red)}
 .dosc{display:flex;flex-wrap:wrap;gap:0 2em}.dosc .seg{width:max-content}
 /* ruleta y cartel */
-.rul .wheelbox{width:min(70vh,44vw)}.rul h2{font-size:min(5vw,9vh)}.titj{font-size:min(4.6vw,8.4vh)}
-.cartel{align-content:center}.cartel .pie{margin-top:.6em}
+.rul .wheelbox{width:min(70vh,44vw)}.rul h2{font-size:min(5vw,9vh)}
+/* el título y los botones no encogen; las reglas ocupan lo que quede: tele.js ajusta --z hasta que caben y, si ni así, se desplazan */
+.titj{font-size:calc(var(--z,1)*min(4.6vw,8.4vh))}
+.cartel{grid-template-rows:minmax(0,1fr);--z:1}.cartel>div:last-child{display:flex;flex-direction:column;justify-content:center;min-height:0;height:100%}
+.cartel :is(.titj,.pie){flex:none}.cartel .pasos{position:relative;flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin;margin:.7em 0;font-size:calc(var(--z)*1em)}.cartel .pie{margin-top:.2em}.cartel .ill{max-height:100%;min-height:0}
 /* centro: --z lo ajusta tele.js para que todo quepa */
 .centro{position:relative;--z:1}
 .entele .juego{padding-bottom:2.6vh;grid-template-rows:auto minmax(0,1fr) auto}
@@ -97,13 +107,13 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .resto{display:flex;flex-wrap:wrap;justify-content:center;gap:.05em 1em;margin:0;font:400 1em/1.25 var(--tit)}
 .menc{display:flex;justify-content:center;gap:1em}.menc>div{flex:0 1 22em;background:var(--card);border:var(--bd);box-shadow:3px 4px 0 #221c1566;padding:.2em .7em;line-height:1.15;transform:rotate(-.8deg)}.menc>div:nth-child(2){transform:rotate(.7deg);--d:.25s}.menc>div:nth-child(3){--d:.5s}
 .menc span{display:block;font-size:.85em;font-style:italic;color:var(--mut)}.menc b{font:400 1.05em/1.1 var(--tit);overflow-wrap:anywhere}
-@media (max-width:860px){.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
+@media (max-width:860px){.entele #fichas.muchos{grid-template-columns:repeat(6,minmax(0,1fr))}.ajus,.pie{flex-wrap:wrap}.jgs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entele .sala h1{padding-inline:0;padding-top:48px}.ajus .note{margin-left:0;text-align:left}}
 /* respuestas largas: el nombre arriba y el texto debajo */
 .fl.largo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5em}.fl.largo span{grid-column:1/-1;grid-row:2;text-align:left}
 .hojap .blk{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;justify-content:center;gap:0 .5em;padding-inline:.3em;min-height:max-content}
 .lleno .ret .cara{height:min(10vh,5.2em)}.lleno .pod .c2{padding-top:1vh}.lleno .pod .c3{padding-top:2vh}
 .pod .col{grid-template-columns:100%;justify-content:stretch}
-.lleno .ret .cara{height:min(12vh,6.2em)}
+.lleno .ret .cara{height:min(12vh,6.2em)}@media (max-height:600px){.lleno .ret .cara{height:7vh}.lleno .pod .tn{line-height:1}}
 /* con muchos jugadores, el «+3» tapa un momento la cifra y deja ver el nuevo total */
 .muchos .fi i{top:auto;bottom:.1em;right:.2em;animation:mas 3s .5s both}
 @keyframes mas{0%{transform:rotate(9deg) scale(2.4);opacity:0}10%,85%{transform:none;opacity:1}100%{opacity:0}}
@@ -134,11 +144,8 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 /* pasar o saltar: siempre en la esquina; el de pantalla completa se aparta a su izquierda */
 #pasar{position:fixed;z-index:40;top:calc(1.2vh + 14px);right:calc(1vw + 16px);width:48px;height:48px;padding:9px;border:4px solid var(--ink);border-radius:50%;background:var(--cr);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}#pasar svg{display:block;width:100%;height:100%}#pasar[hidden]{display:none}
 .entele:has(#pasar:not([hidden])) #llena{right:calc(1vw + 74px)}
-body.entele:has(#pasar:not([hidden])) :is(.ghead,.fecha){padding-right:64px;min-height:52px}body.entele:has(#pasar:not([hidden])):has(#llena:not([hidden])) :is(.ghead,.fecha){padding-right:122px}
 #dpasa{width:min(92vw,680px);background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(17px,2.7vh,30px)}#dpasa::backdrop{background:#1a120bcc}#dpasa h2{font-size:1.7em}#dpasa .ops{display:grid;gap:.7em;margin-top:.8em}#dpasa .btn{width:100%}#dpasa .btn:disabled{opacity:.4}
 #elmando{font:inherit;padding:.2em .4em;border:2px solid var(--ink);border-radius:8px;background:#fffaf0;max-width:14em}
-/* cartel con el marcador en dos filas: título en una línea y reglas más juntas, que no se salga por arriba */
-body.entele:has(#fichas.muchos) .cartel .titj{font-size:min(4.3vw,8vh);line-height:1.05;margin:0}body.entele:has(#fichas.muchos) .cartel .pasos{margin:.5em 0}body.entele:has(#fichas.muchos) .cartel .pasos li{font-size:1.08em;line-height:1.18;padding:.26em 0}body.entele:has(#fichas.muchos) .cartel .pie{margin-top:.2em}
 /* apartado «Juegos» */
 .mzs{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;font-size:.86em}.mzs span{margin-left:.6em;font-style:italic}.mzs .btn:disabled{opacity:.4}
 #pand .jgs button{opacity:1;grid-template-columns:1.5em 2.9em minmax(0,1fr);background:#fffaf0}#pand .jgs .ck{grid-row:1/4;align-self:center;display:grid;place-items:center;width:1.35em;height:1.35em;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--cr);font:800 1em/1 var(--txt)}#pand .jgs .on .ck{background:var(--red)}
@@ -154,4 +161,4 @@ body.entele:has(#fichas.muchos) .cartel .titj{font-size:min(4.3vw,8vh);line-heig
 .entele .wheel{transition:transform 8.8s cubic-bezier(.16,.5,.12,1)}
 /* salir al menú, siempre a mano menos en la sala, que ya lo lleva entre sus botones */
 #salir{position:fixed;left:10px;bottom:8px;z-index:44;padding:.35em .8em;border:3px solid var(--ink);border-radius:12px;background:#1f6f78;color:var(--cr);font:800 clamp(14px,1.1vw,20px) Vollkorn,serif;cursor:pointer}#salir[hidden]{display:none}#salir:focus-visible{outline:4px solid var(--yel)}
-body.entele:has(#salir:not([hidden])) #fichas:has(.fi:nth-child(5)){box-sizing:border-box;padding-left:calc(26px + max(74px,6vw))}
+.entele #fichas{box-sizing:border-box;padding-left:max(1vw,var(--izq))}.entele:has(#fichas[hidden]) :is(.hoja,.podium) .pie{padding-left:max(0px,var(--izq) - 3vw)}
