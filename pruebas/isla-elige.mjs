@@ -48,7 +48,7 @@ try{
  /* se va la ficha que elige */
  await arma(4,0);await pg.js(`seguir();echa1=lista()[2].id;delete G.j[echa1];G.orden=G.orden.filter(i=>i!==echa1);latido();0`).catch(e=>nota(false,e.message));q=await T();nota(q&&await pg.js(`G.isla.f.some(f=>f.id===G.isla.tres.id)`),'si se va quien elige, elige la siguiente por abajo');
  /* capturas y medidas: nombre largo y a los tres tamaños */
- for(const[w,h]of[[1920,1080],[1366,768],[1280,720]]){await talla(pg,w,h);await arma(4,0,`G.j.j2.n='Wenceslao Gómz'`);await pg.js('seguir();0');await pausa(1300);
+ for(const[w,h]of[[1920,1080],[1366,768],[1280,720]]){await talla(pg,w,h);await arma(4,0,`G.j.j2.n='Wenceslao Gómz'`);await pg.js('seguir();0');await pausa(1300);await pg.js(`document.querySelectorAll('.sello').forEach(e=>e.remove());0`);
   const f=await pg.js(`(()=>{const m=document.querySelector('.ismar').getBoundingClientRect(),l=[];document.querySelectorAll('.isel,.isel button,.isel h2,.isel p').forEach(e=>{const r=e.getBoundingClientRect();if(r.left<m.left||r.right>m.right||r.top<m.top||r.bottom>m.bottom)l.push(e.tagName+' se sale');if(e.scrollWidth>e.clientWidth+2)l.push(e.tagName+' desborda')});return l})()`);nota(!f.length,`cabe a ${w}×${h} ${f.join(' | ')}`);await saca(pg,'33-elige-'+w);if(w===1280){await pg.js('seguir();0');await pausa(500);await saca(pg,'34-elegido-'+w)}}
  await talla(pg,1280,720);await talla(mv,360,640,1);await alMovil('j2');await arma(4,0);await pg.js('seguir();0');await alMovil('j2');await saca(mv,'35-movil-360');nota(await mv.js('document.documentElement.scrollWidth<=innerWidth'),'cabe en un móvil de 360');
  const e=[...new Set([...pg.consola,...mv.consola])];nota(!e.length,'sin errores en la consola '+e.slice(0,4).join(' | '));
