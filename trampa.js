@@ -85,7 +85,6 @@ mito|¿Cuál es el planeta más caliente?|Venus|Mercurio|Marte|Júpiter|Su aire,
 mito|¿Cuántos planetas del sistema solar tienen anillos?|4|1|2|3|Saturno, Júpiter, Urano y Neptuno. Los demás anillos casi no se ven
 mito|¿De dónde sale más o menos la mitad del oxígeno del planeta?|Del mar|De la Amazonia|De los bosques de Rusia|De las praderas|Lo fabrica el plancton, que es diminuto
 mito|Para la botánica, ¿cuál de estas es una baya?|El plátano|La fresa|La mora|La frambuesa|El plátano cumple todos los requisitos. Las otras, no
-mito|Para la botánica, ¿qué es el cacahuete?|Una legumbre|Una nuez pequeña|Un tubérculo|Una raíz|Es familia de los garbanzos y las lentejas
 mito|A igual peso, ¿qué tiene más vitamina C?|El pimiento rojo|La naranja|El limón|La mandarina|Tiene más del doble que la naranja
 mito|¿Cuánta cafeína tiene un café descafeinado?|Un poco|Ninguna|La mitad|Casi la misma|Se le quita casi toda, pero nunca toda
 mito|Te tragas un chicle. ¿Cuándo sale?|En unos días|En siete años|En seis meses|Nunca|Sale como todo lo demás, solo que sin digerir
