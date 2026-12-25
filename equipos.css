@@ -56,3 +56,7 @@ dialog.fotos[open]{display:flex;flex-direction:column;overflow:hidden}dialog.fot
 @media (min-width:861px){dialog.fotos{width:min(96vw,166vh);max-width:none;max-height:96vh}.fot{grid-template-columns:repeat(9,1fr);gap:1vh}.fot button{aspect-ratio:auto;height:12.6vh;padding:.4vh;border-radius:14px}}
 /* cuatro equipos o más: cada equipo, su gente en una sola fila, para que quepan todos sin bajar */
 .qmesa.dos .qme>div{flex-wrap:nowrap;gap:0}.qmesa.dos .qme span{flex:1 1 0;min-width:0}.qmesa.dos .qme b{overflow-wrap:anywhere}
+/* varios móviles por equipo (varios.js) */
+.vame{display:flex;flex-wrap:wrap;justify-content:center;gap:.35em .6em;margin:.3em 0 .45em}.vame span{display:flex;align-items:center;gap:.35em;padding:.12em .6em;border:3px solid var(--ink);border-radius:14px;background:var(--c);color:var(--cr);font-size:.95em}.vame .fe{height:1.7em;width:1.7em}.vame b{font:400 1em/1 var(--tit)}.vame i{font:800 .72em/1 var(--txt);background:var(--cr);color:var(--ink);border-radius:99px;padding:.25em .6em}.vame strong{font:400 1.35em/1 var(--tit);color:var(--yel)}
+.vafa{display:block;font:800 .72em/1.1 var(--txt);font-style:normal;color:var(--yel)}.fi:not(.ok) .vafa{color:var(--red)}
+.vam{font-weight:800;text-align:center;margin:.2em 0 .6em}
