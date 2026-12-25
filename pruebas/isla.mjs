@@ -48,23 +48,24 @@ try{
   nota(await pg.js(`(()=>{mesa(4,0);seguir();while(G.isla.paso!=='turno')empuja();const q=G.isla,n=q.num,t=q.tir.id,otro=G.orden.find(i=>i!==t);oir({t:'isla',id:otro,n,a:'tira'});if(q.paso!=='turno')return 0;oir({t:'isla',id:t,n,a:'tira'});const x=JSON.stringify(G.isla.sale),p=G.isla.num;oir({t:'isla',id:t,n,a:'tira'});oir({t:'sig',id:'j0',k:G.k,fase:'isla',p:''+n});return G.isla.num===p&&JSON.stringify(G.isla.sale)===x&&G.isla.paso==='rueda'})()`),'solo tira a quien le toca, y un mensaje repetido no hace nada');
   /* recarga en cada paso */
   await pg.js(`mesa(5,3);seguir();0`);const vistos=new Set();let malR='';
-  for(let i=0;i<1500&&vistos.size<20;i++){
+  for(let i=0;i<1500&&vistos.size<24;i++){
    const p=await pg.js(`(()=>{if(G.fase==='podio'){mesa(5,3);seguir()}const p=G.fase==='isla'?G.isla.paso:G.fase;return p})()`);
    if(!vistos.has(p)&&p!=='cima'&&p!=='suspense'){vistos.add(p);
     const X=`JSON.stringify([G.fase,G.isla.paso,G.isla.f,G.isla.i,G.isla.r,G.isla.sale||0,G.isla.c||0,G.isla.tir||0,G.isla.preg||0])`,A=await pg.js(`emitir();clearTimeout(cierre);window.__x=${X}`);await pg.js('window.vieja=1');await pg.di('Page.reload');await pg.hasta(`!window.vieja&&typeof G!=='undefined'&&G&&red&&enMarcha`);const B=await pg.js(X);if(A!==B&&!['anda','cae','rueda'].includes(p))malR+=p+' ';if(!(await pg.js(`!!document.querySelector('#app section')`)))malR+=p+' vacía ';await pg.js(MESA+`;lista().forEach(p=>p.visto=Date.now()+9e8);0`)}
    await pg.js('empuja();0')}
   nota(!malR,'recargar la tele en '+[...vistos].join(', ')+' conserva la partida '+malR);
   /* recarga en los momentos delicados, con dos y cuatro equipos y sueltos. Después, la partida llega al podio */
-  }if(toca(9)){let mal9=[];for(const[n,eq]of[[6,2],[8,4],[4,0]])for(const en of['turno','dado','barco','duelo','cima']){
+  }if(toca(9)){let mal9=[];for(const[n,eq]of[[6,2],[8,4],[4,0]])for(const en of['turno','dado','barco','duelo','cima','control','cueva']){
    await pg.js(`mesa(${n},${eq});G.cfg.dur='normal';seguir();G.isla.guia=0;while(G.fase!=='isla'||G.isla.paso!=='turno')empuja();(()=>{const s=G.isla,yo=I0(s),f=s.f.find(x=>x.id===yo),en='${en}';s.f.forEach((x,i)=>x.pos=20+i);
-     if(en==='dado')Isla.avanza();if(en==='barco'){f.pos=39;Isla.avanza();s.sale=[5];s.anda=[{id:yo,q:5}];Isla.avanza();Isla.avanza()}
+     if(en==='dado')Isla.avanza();if(en==='barco'){f.pos=39;f.ok=[39];Isla.avanza();s.sale=[5];s.anda=[{id:yo,q:5}];Isla.avanza();Isla.avanza()}
      if(en==='duelo'){s.c={t:'duelo',con:s.f.find(x=>x.id!==yo).id};s.paso='casilla';Isla.avanza();if(s.paso==='apuesta')Isla.avanza();if(G.fase==='cartel')seguir()}
-     if(en==='cima'){f.pos=s.n-1;Isla.avanza();s.sale=[2];s.anda=[{id:yo,q:2}];Isla.avanza();Isla.avanza()}})();emitir();guardar();0`);
-   const X=`JSON.stringify([G.fase,G.juego,G.isla.paso,G.isla.f,G.isla.i,G.isla.r,G.isla.sale||0,G.isla.c||0,G.isla.gana||0])`,P=`JSON.stringify([G.isla.f.map(f=>f.id),G.isla.i,G.isla.r,G.isla.sale||0,G.isla.gana||0])`,A=await pg.js(X),A1=await pg.js(P),ba=await pg.js(`G.isla.f.find(f=>f.id===(I0(G.isla))).pos`);
+     if(en==='control'){f.pos=39;Isla.avanza();s.dob=0;Isla.avanza()}if(en==='cueva'){s.cas[f.pos]='pozo';f.cue=2;f.ct=1;s.num++;Isla.pinta()}
+     if(en==='cima'){f.pos=s.n-1;f.ok=[39,s.n-1];Isla.avanza();s.sale=[2];s.anda=[{id:yo,q:2}];Isla.avanza();Isla.avanza()}})();emitir();guardar();0`);
+   const X=`JSON.stringify([G.fase,G.juego,G.isla.paso,G.isla.f,G.isla.i,G.isla.r,G.isla.sale||0,G.isla.c||0,G.isla.ctl||0,G.isla.gana||0])`,P=`JSON.stringify([G.isla.f.map(f=>f.id),G.isla.i,G.isla.r,G.isla.sale||0,G.isla.gana||0])`,A=await pg.js(X),A1=await pg.js(P),ba=await pg.js(`G.isla.f.find(f=>f.id===(I0(G.isla))).pos`);
    if(en==='barco'&&ba<40)mal9.push(eq+' el barco no ha salido: '+ba);if(en==='cima'&&!A.includes('"cima"'))mal9.push(eq+' no hay cima '+A);
    await pg.js('window.vieja=1');await pg.di('Page.reload');await pg.hasta(`!window.vieja&&typeof G!=='undefined'&&G&&red&&enMarcha`);const B=await pg.js(X),B1=await pg.js(P);if(en==='barco'||en==='dado'?A1!==B1:A!==B)mal9.push(eq+' '+en+' '+A+' → '+B);
    await pg.js(MESA+`;lista().forEach(p=>p.visto=Date.now()+9e8);0`);const fin=await pg.js(`(()=>{let g=0;while(G.fase!=='podio'&&g++<4000)empuja();return G.fase==='podio'&&clasif()[0].s===G.isla.n})()`);if(!fin)mal9.push(eq+' '+en+' no llega al podio')}
-  nota(!mal9.length,'recargar en turno, dado, barco, duelo y cima, con dos y cuatro equipos y sueltos: se sigue donde estaba y se acaba '+mal9.join(' | '));
+  nota(!mal9.length,'recargar en turno, dado, barco, duelo, cima, control y cueva, con dos y cuatro equipos y sueltos: se sigue donde estaba y se acaba '+mal9.join(' | '));
   }for(const g of[5,6,7])if(toca(g)){
   /* bajas, llegadas, saltos y ajustes */
   const r=await pg.js(`(async()=>{const mal=[];const hasta=(p,n=600)=>{while(!(G.fase==='isla'&&G.isla.paso===p)&&n--){if(G.fase==='podio'){return false}empuja()}return n>0};
@@ -95,7 +96,7 @@ try{
    mesa(4,0);G.cfg.isla=0;seguir();if(G.fase!=='ruleta'||G.isla)mal.push('la ruleta ya no sale');return mal})()`);
   nota(!r.length,{5:'bajas en cada paso',6:'bajas en un duelo y en uno contra todos',7:'móviles apagados, turnos que rotan, llegadas, saltos, ajustes a mano y vuelta a la ruleta'}[g]+(r.length?':\n   '+[...new Set(r)].join('\n   '):''));}
  }else if(que==='efectos'){
-  const prep=(dur,pos,ex='')=>pg.js(`mesa(4,0);G.cfg.dur='${dur}';seguir();IslaFx.quita();(()=>{const s=G.isla;s.f.forEach((f,i)=>f.pos=${JSON.stringify(pos)}[i]);s.orden=s.f.map(f=>({id:f.id,dados:[6]}));s.i=0;s.paso='orden';s.num++;Isla.tras();Isla.avanza();${ex}})();0`),
+  const prep=(dur,pos,ex='')=>pg.js(`mesa(4,0);G.cfg.dur='${dur}';seguir();IslaFx.quita();(()=>{const s=G.isla;s.f.forEach((f,i)=>{f.pos=${JSON.stringify(pos)}[i];f.ok=[39]});s.orden=s.f.map(f=>({id:f.id,dados:[6]}));s.i=0;s.paso='orden';s.num++;Isla.tras();Isla.avanza();${ex}})();0`),
    anda=q=>`{const s=G.isla;s.paso='anda';s.anda=[{id:s.f[0].id,q:${q}}];s.antes=null;s.num++;Isla.avanza()}`,fx=()=>pg.js(`(document.querySelector('#isfx')||{}).className||''`),toca=()=>pg.js(`document.querySelector('#isfx').click();0`),pos=()=>pg.js('G.isla.f[0].pos');
   await prep('corta',[9,3,4,5]);await pg.js(anda(3)+';0');nota(/fxzon/.test(await fx())&&await pos()===10,'al entrar en el pueblo sale su cartel');await toca();nota(!/fxzon/.test(await fx())&&await pos()===11,'tocar lo salta y la ficha sigue');
   await pg.js(`G.isla.f[1].pos=9;0`);await pg.js(`{const s=G.isla;s.paso='anda';s.anda=[{id:s.f[1].id,q:2}];s.num++;Isla.avanza();s.num++}0`);nota(!/fxzon/.test(await fx()),'a la segunda ficha ya no le sale');
