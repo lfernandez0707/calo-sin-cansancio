@@ -47,9 +47,10 @@ try{
   /* qué diría en cada estado, sin pintarlo */
   const ve=(j,f,d={},x={})=>{Object.assign(G,{juego:j,fase:f,d,desem:null,final:false,resp:{},hasta:Date.now()+30000,tot:35},x);const m=Voz.toca(),q=m&&(typeof m[2]==='function'?m[2]():m[2]);return q?q.join('>'):''};
   mesa(4,0);G.isla=null;const id=lista().map(p=>p.id),guarda=JSON.stringify(G);
-  o.callados=['pulsador','letras','crono','c_telepatia','c_doblaje','rosco','bomba','amigo','bicho','reto','trola','subasta','encuesta','todo'].filter(j=>ve(j,'jugar',{},{final:true}));
+  o.callados=['pulsador','letras','crono','c_telepatia','c_doblaje','rosco','bomba','amigo','bicho','reto','trola','subasta','encuesta','todo'].filter(j=>ve(j,'jugar',{},{final:true})||ve(j,'jugar',{},{hasta:Date.now()+9000}));
   o.otras=['votar','juicio','elegir','suspense','gira','sala'].filter(f=>ve('cerca',f));
-  o.final=ve('cerca','jugar',{},{final:true});o.normal=ve('cerca','jugar');o.sin=ve('bicho','reveal',{pts:{[id[0]]:3}});
+  o.final=ve('cerca','jugar',{},{final:true});o.normal=ve('cerca','jugar');{const M=Math.random,N=G.isla;Math.random=()=>.1;const tarde={hasta:Date.now()+9000};o.tarda=[ve('cerca','jugar',{},tarde),ve('cerca','jugar',{},{...tarde,resp:Object.fromEntries(id.map(i=>[i,1]))})];const is=(paso,c)=>ve('','isla',{},{isla:{num:900,i:0,orden:[],hechos:['x'],paso,c}});o.isla=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0})].join();Math.random=()=>.9;o.mitad=[is('rueda'),is('retofin',{ok:1}),is('retofin',{ok:0}),ve('cerca','jugar',{},tarde)].join('');Math.random=M;G.isla=N;o.nohay=Voz.saca(['no-existe']);id.forEach((i,k)=>G.j[i].s=9-k);o.ultimo=ve('cerca','tabla')}
+  o.sin=ve('bicho','reveal',{pts:{[id[0]]:3}});
   o.gana=ve('cerca','reveal',{pts:{[id[0]]:3}});o.empate=ve('cerca','reveal',{pts:{[id[0]]:3,[id[1]]:3}});o.nadie=ve('cerca','reveal',{pts:{}});o.musica=ve('pulsador','reveal',{pts:{[id[0]]:3}});o.todo=ve('todo','reveal',{pts:{[id[0]]:3}});o.otro=ve('c_torre','cartel');
   G=JSON.parse(guarda);
   mesa(4,4);const S1=G.isla;G.isla=null;o.eq=[0,1,2,3].map(i=>{const p=lista().find(p=>p.e===i);return ve('cerca','reveal',{pts:{[p.id]:3}})}).join();{const p=lista()[0];G.cfg.eq=1;p.g='x';o.tinta=[4,5,6].map(i=>{p.c=COLORES[i];return ve('cerca','reveal',{pts:{[p.id]:3}})}).join();delete p.g;G.cfg.eq=4}G.isla=S1;
@@ -61,6 +62,7 @@ try{
   await e(500);S.muted=true;s.num++;await e(1100);o.mudo=Voz.habla();S.muted=false;return o})()`);
  console.log('  '+JSON.stringify(q));
  nota(!q.callados.length&&!q.otras.length&&q.final==='final'&&!q.normal,'mientras se juega solo habla en la última ronda de los de mirar y tocar');
+ nota(q.tarda.join()==='espera,'&&q.isla==='tirar,acierto,fallo'&&!q.mitad&&q.ultimo==='ultimo'&&q.nohay===null,'si tardan, al tirar, acierto, fallo y el último de la tabla; las cuatro primeras, solo a veces, y sin grabación se calla');
  nota(q.sin==='sinNombre'&&q.gana==='gana'&&q.empate==='empate'&&q.nadie==='nadie'&&!q.musica&&!q.todo&&q.otro==='cartel','la solución: quién gana, empate o nadie; callada en la de música');
  nota(q.eq==='gana-rojo>gana,gana-azul>gana,gana-verde>gana,gana-marron>gana'&&q.tinta==='gana-morado>gana,gana-turquesa>gana,gana','los equipos, por su color');
  nota(q.b.join()==='Voz: sí,Voz: nono,true,Voz: sísi','el botón está, cambia, se recuerda y no sale si no hay frases');

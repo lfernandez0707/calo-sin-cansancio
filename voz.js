@@ -11,7 +11,7 @@ const Voz=(()=>{
  /* aquí la solución es una persona: ni se dice quién gana */
  const SIN_NOMBRE=['asoma','bicho','quien','amigo','dibujo','c_quiensoy'];
  /* mientras se juega solo se habla en los de mirar y tocar el móvil: en los demás habla la mesa, se escucha o se cuenta el tiempo */
- const FINAL=['time','cerca','porc','precio','linea','pesa','quien','dibujo','asoma'],ESCUCHA=/^(pulsador|c_(cancion|suena))$/;
+ const FINAL=['time','cerca','porc','precio','linea','pesa','quien','dibujo','asoma'],ESPERA=['time','cerca','porc','precio','quien'],ESCUCHA=/^(pulsador|c_(cancion|suena))$/;
  const enTele=()=>document.body.classList.contains('entele'),cuantas=()=>typeof VOCES==='object'&&VOCES||{},hay=()=>Object.values(cuantas()).some(n=>n>0);
  const de=k=>Array.from({length:cuantas()[k]||0},(_,i)=>`voz/${k}-${i+1}.mp3`);
 
@@ -45,13 +45,20 @@ const Voz=(()=>{
   const l=clasif().map(x=>{const p=x.js.map(j=>pts[j.id]||0);return{f:x,x:porEquipos()?p.reduce((a,b)=>a+b,0)/(p.length||1):Math.max(0,...p)}}),mx=Math.max(0,...l.map(o=>o.x)),w=l.filter(o=>o.x===mx);
   return !mx?['nadie']:w.length>1?['empate']:con('gana',w[0].f)}
  function podio(){const l=clasif(),w=l.filter(x=>puestoEn(l,x)===1);return !w.length||!l[0].s?null:w.length>1?['podios']:con('podio',w[0])}
+ function cola(){const l=clasif();return l.length>2&&l.at(-1).s<l.at(-2).s?['ultimo']:null}
+ /* lo que saldría a cada paso, solo la mitad de las veces, para que no canse */
+ const aveces=k=>()=>Math.random()<.5?[k]:null;
  function toca(){
   const f=G.fase,s=G.isla,r=[G.juego,G.ronda,G.k].join('|');
   if(f==='ruleta'&&!G.hechos.length||f==='isla'&&s&&s.paso==='mapa'&&!s.hechos.length)return['hola',900,['hola']];
   if(f==='isla'&&s){const a=(s.orden&&s.orden[s.i]||{}).id||'';
-   return s.paso==='turno'&&a?['turno'+s.num,600,con('turno',Isla.quien(a))]:null}
+   if(s.paso==='turno'&&a)return desde()>8000?['espera'+s.num,8000,aveces('espera')]:['turno'+s.num,600,con('turno',Isla.quien(a))];
+   if(s.paso==='rueda')return['tirar'+s.num,150,aveces('tirar')];
+   if(s.paso==='retofin')return['reto'+s.num,900,aveces(s.c&&s.c.ok?'acierto':'fallo')];return null}
   if(f==='cartel')return['cartel'+G.juego+G.hechos.length,500,['cartel']];
-  if(f==='jugar'&&!G.desem&&G.final&&FINAL.includes(G.juego))return['final'+r,900,['final']];
+  if(f==='jugar'&&!G.desem){if(G.final&&FINAL.includes(G.juego)&&!dichas.has('final'+r))return['final'+r,900,['final']];
+   if(ESPERA.includes(G.juego)&&G.hasta&&G.tot>=20&&Date.now()>G.hasta-G.tot*450&&G.hasta-Date.now()>7000&&dentro().some(p=>G.resp[p.id]===undefined))return['tarda'+r,3000,aveces('espera')]}
+  if(f==='tabla')return['tabla'+G.juego+G.hechos.length,1300,cola];
   if(f==='reveal')return['gana'+r,1900,gana];
   if(f==='podio'&&G.paso===3)return['podio',1700,podio];return null}
 
