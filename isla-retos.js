@@ -54,5 +54,7 @@ const Retos=(()=>{
  const pozo=x=>`<div class="rtes rtpz">${veces(7,i=>`<i style="--i:${i}"></i>`)}${ficha(x,'yo')}<div class="rtti"><h2>¡Al pozo!</h2><p>${esc(x.n)} cae a la cueva del Gruñón de la Navidad.</p></div></div>`;
  const cae=()=>{for(let i=0;i<9;i++)tone(880*2**(-i/5),.16,'triangle',.16,.5+i*.17);hit(2.15,.9,.3,260)};
  const echa=()=>`<div class="rtec">${grunon()}<b>¡Fuera de mi cueva!</b></div>`;
- return{enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
+ /* ---- las cuatro respuestas del atajo, en la tele. fin: ya se enseña cuál era; r: la que han dicho ---- */
+ const opciones=(q,fin,r)=>`<div class="rtop">${q.op.map((o,i)=>`<div class="${fin?i===q.a?'bien':i===r?'mal':'otra':''}"><i>${'ABCD'[i]}</i><b>${esc(o)}</b></div>`).join('')}</div>`;
+ return{opciones,enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
 })();

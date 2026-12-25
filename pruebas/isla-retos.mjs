@@ -38,11 +38,13 @@ const cue=(q,x='')=>`s.cas[15]='pozo';s.f[1].pos=15;s.f[0].cue=${q};s.f[0].ct=1;
 L['cueva-turno']=['corta',[15,30,33,12],T('turno',cue(0))];L['cueva-dado']=['corta',[15,30,33,12],T('rueda',cue(0)+tira([3,5],[6,'456']))];
 for(const[k,q]of[['cvoro',2],['cvgru',3],['cvsaco',5]])L['cueva-'+k]=['corta',[15,30,33,12],T('casilla',cue(q,`s.c={t:'${k}',q:-2};`))];
 L['cueva-echa']=['corta',[15,30,33,12],T('anda',cue(4,"s.echa=1;s.anda=[{id:s.f[0].id,q:2,cue:1}];"))];L['cueva-otro']=['corta',[20,30,33,12],T('orden',"s.cas[30]='pozo';s.f[1].cue=2;")];
-/*MAS*/
+const INV=`s.preg={q:'Texto inventado para ver cómo queda una pregunta larga en la tele y en el móvil, sin que sea ninguna de verdad. ¿Cuál de las cuatro es la buena?',op:['La primera','Esta segunda, que es algo más larga','La tercera','Ninguna de las tres'],a:1,n:'Aquí va la explicación, en una sola línea que no se alarga mucho'};s.c={t:'reto'};`;
+L['atajo-turno']=['corta',[15,30,33,12],T('reto'),[],INV];L['atajo-bien']=['corta',[15,30,33,12],T('retofin',INV+"s.c.ok=1;s.resp={reto:1};")];L['atajo-mal']=['corta',[15,30,33,12],T('retofin',INV+"s.c.ok=0;s.resp={reto:2};")];
+
 try{
  await pg.di('Emulation.setDeviceMetricsOverride',{width:MV?1280:AN,height:MV?720:AL,deviceScaleFactor:1,mobile:false});await pg.ve(s.url+'index.html#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala,.isla')`);await pg.js(MESA);await pg.js(PON);
  let mv;if(MV){mv=await br.pagina();await mv.di('Emulation.setDeviceMetricsOverride',{width:AN,height:AL,deviceScaleFactor:2,mobile:true});await mv.ve(s.url+'index.html?m=1#ABCD');await mv.hasta('typeof M!=="undefined"&&M&&redM')}
- for(const n of Object.keys(L).filter(k=>k.includes(solo))){const[dur,pos,ex,mitad=[]]=L[n];await pg.di('Page.bringToFront');const t0=Date.now();await pg.js(`Isla.prisa(.001);pon('${dur}',${JSON.stringify(pos)},${ex});emitir();0`);
+ for(const n of Object.keys(L).filter(k=>k.includes(solo))){const[dur,pos,ex,mitad=[],luego='']=L[n];await pg.di('Page.bringToFront');const t0=Date.now();await pg.js(`Isla.prisa(.001);pon('${dur}',${JSON.stringify(pos)},${ex});{const s=G.isla;${luego}if(${!!luego}){s.num++;Isla.pinta()}}emitir();0`);
   if(MV){for(const quien of['tira','otro']){const id=await pg.js(`(()=>{const t=(G.isla.tir||{}).id||'j0';return'${quien}'==='tira'?t:lista().find(p=>p.id!==t&&p.e!==G.j[t].e).id})()`),e=await pg.js('emitir();JSON.stringify(window.dicho)');await mv.di('Page.bringToFront');await mv.js(`M.dentro=true;M.id='${id}';M.mio=true;M.nuevo=false;(()=>{const e=${e};e.v=ultV+1;e.js.forEach(p=>{if(p.id===M.id)p.ses=M.ses});oirM(e)})();0`);await pausa(['dado','dobles'].some(x=>n.includes(x))||n.includes('rueda')?2100:350);const l=await mv.js(FUERA);nota(!l.length,n+' móvil '+quien+' '+l.join(' | '));await saca(mv,n+'-'+quien)}continue}
   for(const ms of mitad){await pausa(Math.max(0,ms-(Date.now()-t0)));await saca(pg,n+'-'+ms)}
   await pausa(/dado|rueda|dobles/.test(n)?2300:n==='rifa'?1800:250);const l=await pg.js(`document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()});`+FUERA);nota(!l.length,n+' '+l.join(' | '));await saca(pg,n)}
