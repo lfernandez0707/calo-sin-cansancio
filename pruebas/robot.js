@@ -99,7 +99,7 @@ class Robot{
  /* el panel de letras: gira, pide y, enseguida, resuelve: la solución la mira en la tele */
  letras(E,M,otra){
   if(this.sala.mudo)return;const R=Math.random,d=E.d,q=d.paso[0],l=s=>[...this.marco.contentDocument.querySelectorAll(s)].filter(b=>!b.disabled),alguna=s=>{const b=l(s);return b.length&&this.toca(uno(b))};
-  if(q==='c'){if(R()<.2)this.toca('[data-m=ltpulsa]')}else if(q==='j')this.toca('[data-m=ltsi]');
+  if(q==='c'){if(R()<.2)this.toca('[data-m=ltpulsa]')}else if(q==='v'){if(d.jz===M.id)this.toca(R()<.7?'[data-m=ltsi]':'[data-m=ltno]')}else if(q==='j')this.toca('[data-m=ltsi]');
   else if(d.tu===M.id){
    if(q==='a'){if(R()<.35||!(this.toca('[data-m=ltgira]')))this.toca('[data-m=ltsolve]')}
    else if(q==='l')alguna('[data-m=ltletra]');

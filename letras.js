@@ -1,9 +1,12 @@
-/* ================= EL PANEL DE LETRAS: una frase tapada, un rodillo y quien la acierte, cobra =================
+/* ================= EL PANEL DE LETRAS: una frase tapada y quien la acierte, cobra =================
+   Con pulsador (G.d.pul, lo normal): las letras salen solas; quien pulsa primero lo para y tiene 5 segundos para decirla en voz alta.
+   Quien administra dice si era. Si no, rebote: ese equipo ya no pulsa en esa frase y siguen saliendo. Con rodillo (G.cfg.panel=1), el de los turnos.
    Todo el juego está aquí; tele.js, movil.js y pasar.js solo llaman a Letras en unas pocas líneas.
    No hay fases nuevas: todo pasa en «jugar» y se cobra en «reveal». La frase se queda en la tele (G.let.f): a los móviles
    va G.d.pan, el panel con «_» donde falta letra. No la pongas nunca en G.d ni en la página antes de resolver.
    G.d.paso es una letra y un número que sube con cada cambio: a = le toca, g = gira el rodillo, l = elige consonante,
-   p = pausa para leer lo que ha pasado, r = resuelve, j = la ha dicho en voz alta y hay que juzgar, c = panel a la carrera.
+   p = pausa para leer lo que ha pasado, r = resuelve, j = la ha dicho en voz alta y hay que juzgar, c = panel a la carrera,
+   v = ha pulsado y la está diciendo (G.d.tarde: se le han acabado los 5 segundos y falta el veredicto).
    Un toque del móvil lleva el paso en que se dio: repetido o tarde, la tele no le hace caso.
    Los relojes viven en G.let.t, no en un setTimeout: la tele se puede recargar en cualquier momento. */
 const Letras=(()=>{
@@ -211,6 +214,8 @@ Zapatos junto a la ventana`};
  const mia=()=>!!G&&G.juego==='letras'&&G.fase==='jugar'&&!G.desem&&!!G.let&&!!G.d.paso;
  const que=()=>G.d.paso[0],x=t=>t*RITMO[G.cfg.ritmo].x*1000,llena0=()=>llana(G.let.f),vivos=l=>l.filter(i=>G.j[i]&&vivo(G.j[i]));
  const tapadas=()=>[...G.d.pan].map((c,i)=>c==='_'?i:-1).filter(i=>i>=0),tiradas=()=>G.d.ba.filter(b=>b.ids.length).length>2?2:3;
+ const DECIR=5,VERED=20;/* segundos para decirla, y lo que se espera después el veredicto */
+ const conRodillo=()=>!!G&&G.cfg.panel===1,parte=()=>tapadas().length/llena0().replace(/ /g,'').length,tasa=()=>{if(G.d.pul)G.d.vale=premioR(parte())*(G.final?2:1)};
  const bandoDe=i=>G.d.ba.findIndex(b=>b.ids.includes(i)),nom=i=>(G.j[i]||{}).n||'';
  function reparteBandos(js,rap){
   const uno=p=>({n:p.n,c:p.c,ids:[p.id],din:0});
@@ -219,15 +224,15 @@ Zapatos junto a la ventana`};
   const ba=BANDOS.slice(0,js.length<9?2:3).map(([n,c])=>({n,c,ids:[],din:0,m:1})),l=js.map(p=>p.id);
   for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}l.forEach((id,i)=>ba[i%ba.length].ids.push(id));return ba}
  function plantea(){
-  const js=dentro().length?dentro():lista(),f=frase(),rap=G.ronda%2===0?1:0;G.rep.let=G.rep.let||{};
+  const js=dentro().length?dentro():lista(),f=frase(),pul=conRodillo()?0:1,rap=pul||G.ronda%2===0?1:0;G.rep.let=G.rep.let||{};
   G.let={f:f.f,t:0,lim:Date.now()+x(110),re:'',tap:1,ult:'',tras:''};
-  G.d={q:f.p,pan:llana(f.f).replace(/[^ ]/g,'_'),us:'',ba:reparteBandos(js,rap),b:0,tu:'',jz:'',paso:'p0',rap,ti:0,val:0,ro:0,ant:0,msg:'',nu:[],fu:[],qc:1,vol:0};
+  G.d={q:f.p,pan:llana(f.f).replace(/[^ ]/g,'_'),us:'',ba:reparteBandos(js,rap),b:0,tu:'',jz:'',paso:'p0',rap,ti:0,val:0,ro:0,ant:0,msg:'',nu:[],fu:[],qc:1,vol:0,...(pul?{pul:1,mir:[]}:{})};tasa();
   music('tension');if(G.final){sello('¡Turrones dobles!');fanfare()}
   if(rap)carrera('Las letras salen solas');else{const id=Reglas.turno(js.map(p=>p.id),G.rep.let,'');toca(bandoDe(id),id)}
   fase('jugar')}
  /* cambia de paso. con=1: el reloj se ve en la tele y en los móviles */
- function pas(l,seg,con){
-  const d=G.d,ms=x(seg);d.paso=l+(1+ +d.paso.slice(1));G.let.t=Date.now()+ms;G.let.re='';d.qc=consonantes()?1:0;
+ function pas(l,seg,con,fijo){
+  const d=G.d,ms=fijo?seg*1000:x(seg);G.let.t0=Date.now();d.paso=l+(1+ +d.paso.slice(1));G.let.t=Date.now()+ms;G.let.re='';d.qc=consonantes()?1:0;
   G.tot=con?Math.round(ms/1000):1;G.hasta=con?G.let.t:0;ve()}
  const consonantes=()=>{const f=llena0();return tapadas().some(i=>CONS.includes(f[i]))};
  function toca(b,id){const d=G.d,L=G.let;d.b=b;d.tu=id||Reglas.turno(vivos(d.ba[b].ids),G.rep.let,L.ult);L.ult=d.tu;d.ti=0;d.val=0;d.vol=0;pas('a',16,1)}
@@ -239,8 +244,8 @@ Zapatos junto a la ventana`};
  function carrera(msg){
   const d=G.d,L=G.let;d.tu='';d.val=0;d.msg=msg||'';d.nu=[];if(!d.rap&&!d.car)sello('¡A la carrera!');d.car=1;
   if(d.fu.length&&!dentro().some(p=>!d.fu.includes(p.id))){fin(-1,'');return}
-  L.iv=Math.max(1.1,Math.min(2.5,40/llena0().replace(/ /g,'').length));pas('c',2.2)}
- function destapa(ii){const f=llena0(),a=[...G.d.pan];ii.forEach(i=>a[i]=f[i]);G.d.pan=a.join('');G.d.nu=ii}
+  {const n=llena0().replace(/ /g,'').length;L.iv=d.pul?Math.max(1.4,Math.min(3,55/n)):Math.max(1.1,Math.min(2.5,40/n))}pas('c',2.2)}
+ function destapa(ii){const f=llena0(),a=[...G.d.pan];ii.forEach(i=>a[i]=f[i]);G.d.pan=a.join('');G.d.nu=ii;tasa()}
  const donde=l=>[...llena0()].map((c,i)=>c===l&&G.d.pan[i]==='_'?i:-1).filter(i=>i>=0);
  function gira(){
   const d=G.d;d.ti++;d.ant=d.ro;d.ro=Math.floor(Math.random()*ROD.length);d.msg='';d.nu=[];
@@ -260,18 +265,26 @@ Zapatos junto a la ventana`};
   const d=G.d,ii=donde(l);d.ba[d.b].din-=VOCAL;d.us+=l;if(!ii.length){buzz();pausa(`No hay ninguna ${l}`);return}
   d.msg=ii.length>1?`¡Hay ${ii.length} letras ${l}!`:`¡Hay una ${l}!`;acierta(ii)}
  function acierta(ii){destapa(ii);ii.forEach((_,i)=>tone(660+i*90,.12,'triangle',.2,i*.12));if(!tapadas().length){G.d.gan=G.d.tu;fin(G.d.b,'Completa el panel');return}pas('a',16,1)}
- function resuelve(){const d=G.d;d.msg='';d.nu=[];G.let.tap=tapadas().length/llena0().replace(/ /g,'').length;pas('r',d.car?Math.min(25,15+d.pan.length/2):20+d.pan.length/2,1)}
+ function resuelve(){const d=G.d;d.msg='';d.nu=[];G.let.tap=parte();pas('r',d.car?Math.min(25,15+d.pan.length/2):20+d.pan.length/2,1)}
  function dice(t){
   const d=G.d;t=String(t||'').trim().slice(0,80);if(!t)return;
   if(vale(t,G.let.f)){d.gan=d.tu;fin(d.b,'Resuelve');return}falla(`«${t.length>34?t.slice(0,33)+'…':t}» no es`)}
  function falla(msg){
   const d=G.d;buzz();if(d.car)d.fu=[...new Set([...d.fu,...(porEquipos()&&d.ba[d.b]?d.ba[d.b].ids:[d.tu])])];
+  if(d.pul)msg=`${nom(d.tu)} no la acierta${fuera()?'':'. ¡Rebote!'}`;
   pausa(msg||`${nom(d.tu)} se queda sin tiempo`,2.8,d.car?'car':'sig')}
+ /* con el pulsador: lo que se cobra queda fijado al pulsar */
+ function habla(){const d=G.d;d.msg='';d.nu=[];d.tarde=0;G.let.tap=parte();d.jz=juez();pas('v',DECIR,1,1)}
+ const responde=()=>G.d.pul?habla():resuelve();
+ const fuera=()=>!vivos(G.d.ba.flatMap(b=>b.ids)).some(i=>!G.d.fu.includes(i));
+ /* juzga quien administra; si es quien ha pulsado, alguien del otro lado */
+ function juez(){
+  const d=G.d,l=dentro().filter(p=>p.id!==d.tu),rival=l.filter(p=>!(d.ba[d.b]||{ids:[]}).ids.includes(p.id)),c=capitan();
+  return l.some(p=>p.id===c)?c:((rival[0]||l[0]||{}).id||'')}
  /* en voz alta va a todo o nada: la tele enseña la frase, alguien del otro lado dice si era esa y la ronda se acaba */
  function voz(){
-  const d=G.d,l=dentro().filter(p=>p.id!==d.tu),rival=l.filter(p=>!(d.ba[d.b]||{ids:[]}).ids.includes(p.id)),c=capitan();
-  d.jz=l.some(p=>p.id===c)?c:((rival[0]||l[0]||{}).id||'');d.nu=tapadas();d.pan=llena0();d.msg='';pas('j',40,1)}
- function juzga(si){G.d.gan=si?G.d.tu:'';fin(si?G.d.b:-1,'Resuelve en voz alta')}
+  const d=G.d;d.jz=juez();d.nu=tapadas();d.pan=llena0();d.msg='';pas('j',40,1)}
+ function juzga(si){if(que()==='v'){if(si){G.d.gan=G.d.tu;fin(G.d.b,'La dice bien')}else falla('');return}G.d.gan=si?G.d.tu:'';fin(si?G.d.b:-1,'Resuelve en voz alta')}
  function fin(b,por){
   const d=G.d,L=G.let,pts={},P=d.por={};clearTimeout(cierre);
   d.ba.forEach((o,i)=>o.ids.filter(k=>G.j[k]).forEach(k=>{
@@ -279,11 +292,21 @@ Zapatos junto a la ventana`};
    else if(o.din>0){pts[k]=1;P[k]=`Tenía ${o.din} en el bote`}}));
   d.nu=tapadas();d.pan=llena0();d.sol=L.f;d.vb=b;d.msg='';d.tu='';
   G.resp={};lista().forEach(p=>G.resp[p.id]=1);music('ambiente');repartir(pts)}
+ /* gana quien pulsa antes, no quien tiene mejor red: cada móvil dice cuánto tardó desde que vio que se podía, y se espera un poco al resto.
+    Lo que diga no puede bajar más de 800 ms de lo que ha tardado en llegar. OPT: los que han pulsado; mientras, no salen letras */
+ let OPT=null;
+ function opta(p,ms){
+  const t=Date.now(),ha=t-(G.let.t0||t);ms=Math.max(0,ha-800,Math.min(ms,ha));
+  if(!OPT||OPT.n!==G.d.paso||OPT.k!==G.k){OPT={n:G.d.paso,k:G.k,l:[]};setTimeout(decide,250)}if(!OPT.l.some(o=>o.id===p.id))OPT.l.push({id:p.id,ms})}
+ function decide(){
+  const o=OPT;if(!o)return;if(eligiendo){setTimeout(decide,250);return}OPT=null;if(!mia()||G.d.paso!==o.n||G.k!==o.k)return;
+  const x=o.l.sort((a,b)=>a.ms-b.ms).find(x=>G.j[x.id]&&!G.d.fu.includes(x.id)&&bandoDe(x.id)>=0);if(x)oye(G.j[x.id],{n:o.n,a:'pulsa'})}
  /* lo que llega de los móviles: solo vale si se tocó en este paso y le toca a esa persona */
  function oye(p,m){
   if(!mia()||eligiendo||m.n!==G.d.paso)return;const d=G.d,q=que(),v=m.v;
-  if(q==='c'){if(m.a==='pulsa'&&!d.fu.includes(p.id)&&tapadas().length){if(bandoDe(p.id)<0)suma(p);d.b=bandoDe(p.id);d.tu=p.id;A();tone(880,.25,'square',.2);resuelve()}return}
-  if(q==='j'){if(p.id===d.jz&&(m.a==='si'||m.a==='no'))juzga(m.a==='si');return}
+  if(q==='c'){if(m.a==='pulsa'&&!d.fu.includes(p.id)&&tapadas().length){if(bandoDe(p.id)<0)suma(p);if(d.pul&&m.ms>=0){opta(p,m.ms);return}d.b=bandoDe(p.id);d.tu=p.id;A();tone(880,.25,'square',.2);responde()}return}
+  if(q==='v'&&p.id===d.jz&&m.a==='mira'){ensena(p,m);return}
+  if(q==='j'||q==='v'){if(p.id===d.jz&&(m.a==='si'||m.a==='no'))juzga(m.a==='si');return}
   if(p.id!==d.tu)return;
   if(q==='a'){
    if(m.a==='gira'&&d.qc&&d.ti<tiradas())gira();
@@ -302,20 +325,32 @@ Zapatos junto a la ventana`};
   if('alr'.includes(q)&&!vivos([d.tu]).length){/* se ha ido quien tenía el turno */
    if(d.car){carrera('');return}
    const l=vivos((d.ba[d.b]||{ids:[]}).ids),v=d.val,ti=d.ti;if(!l.length){siguiente();return}toca(d.b);d.ti=ti;if(q==='l'){d.val=v;pas('l',14,1)}else ve();return}
+  if(q==='v'){if(!G.j[d.tu]){carrera('');return}if(d.jz&&!vivos([d.jz]).length){d.jz=juez();ve()}}
   if(t<L.t)return;
-  if(t-L.t>4000&&L.re!==d.paso){L.lim+=t-L.t;L.t=G.hasta>t?G.hasta:t+(G.hasta?8000:1500);L.re=d.paso;if(G.hasta){G.hasta=L.t;ve()}return}
+  if(t-L.t>4000&&L.re!==d.paso){L.lim+=t-L.t;L.t=G.hasta>t?G.hasta:t+(G.hasta?8000:q==='v'?VERED*1000:1500);L.re=d.paso;if(G.hasta){G.hasta=L.t;ve()}return}
   if(q==='g')cae();else if(q==='p')L.tras==='car'?carrera(''):siguiente();
   else if(q==='a'||q==='l'){G.hasta=0;buzz();pausa(`${nom(d.tu)} se queda sin tiempo`,1.6)}else if(q==='r')falla('');else if(q==='j')juzga(false);
-  else if(q==='c'){const l=tapadas();if(!l.length){fin(-1,'');return}destapa([l[Math.floor(Math.random()*l.length)]]);tick();L.t=t+x(l.length>1?L.iv:3.5);ve()}}
+  else if(q==='v'){if(d.tarde)falla('');else{d.tarde=1;G.hasta=0;L.t=t+VERED*1000;buzz();ve()}}
+  else if(q==='c'){if(OPT&&OPT.n===d.paso)return;const l=tapadas();if(!l.length){fin(-1,'');return}destapa([l[Math.floor(Math.random()*l.length)]]);tick();L.t=t+x(l.length>1?L.iv:3.5);ve()}}
  setInterval(tic,200);
  const vence=()=>{if(!mia())return false;tic();return true};
  /* quien administra: pasar el turno de alguien que se ha dormido, y el panel de pasar */
  const seguir=()=>!G||G.juego!=='letras'||G.desem?null:G.fase==='jugar'&&G.d.paso?('al'.includes(que())?'Pasar el turno':''):G.fase==='reveal'&&Rondas.otra()&&!ultima(G.ronda+1)?'Siguiente frase':null;
- const pasar=()=>!mia()?null:{a:'Pasar el turno',l:'Pasar el turno',r:'Darla por fallada',j:'No era esa',c:'Destapar la frase entera'}[que()]||'Seguir';
+ const pasar=()=>!mia()?null:{a:'Pasar el turno',l:'Pasar el turno',r:'Darla por fallada',j:'No era esa',v:'No la ha acertado',c:'Destapar la frase entera'}[que()]||'Seguir';
  function pronto(){if(!mia())return false;if('al'.includes(que()))siguiente();return true}
- function cierra(){if(!mia())return false;const q=que();if('al'.includes(q))siguiente();else if(q==='r')falla('');else if(q==='j')juzga(false);else if(q==='c')fin(-1,'');else{G.let.t=Date.now();tic()}return true}
+ function cierra(){if(!mia())return false;const q=que();if('al'.includes(q))siguiente();else if(q==='r')falla('');else if(q==='j'||q==='v')juzga(false);else if(q==='c')fin(-1,'');else{G.let.t=Date.now();tic()}return true}
  function quita(id){if(!mia())return;const d=G.d;d.ba.forEach(b=>b.ids=b.ids.filter(i=>i!==id));if(d.jz===id)d.jz='';tic()}
- function cambiaId(v,n){const d=G.d;if(G.juego!=='letras'||!d.ba)return;[d.fu,...d.ba.map(b=>b.ids)].forEach(l=>l.forEach((i,k)=>{if(i===v)l[k]=n}));['tu','jz','gan'].forEach(c=>{if(d[c]===v)d[c]=n});if(G.let&&G.let.ult===v)G.let.ult=n}
+ function cambiaId(v,n){const d=G.d;if(G.juego!=='letras'||!d.ba)return;[d.fu,d.mir||[],...d.ba.map(b=>b.ids)].forEach(l=>l.forEach((i,k)=>{if(i===v)l[k]=n}));['tu','jz','gan'].forEach(c=>{if(d[c]===v)d[c]=n});if(G.let&&G.let.ult===v)G.let.ult=n}
+
+ /* ---- la frase, solo para quien juzga y solo si la pide: cifrada para su móvil, que por el canal de la sala pasa todo ----
+    Quien la mira ya no puede pulsar en esa frase */
+ const CURVA={name:'ECDH',namedCurve:'P-256'},B=b=>btoa(String.fromCharCode(...new Uint8Array(b))),deB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ let par=null;const llave=()=>par||(par=crypto.subtle.generateKey(CURVA,false,['deriveKey'])),comun=async pub=>crypto.subtle.deriveKey({name:'ECDH',public:await crypto.subtle.importKey('raw',deB(pub),CURVA,false,[])},(await llave()).privateKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']),publica=async()=>B(await crypto.subtle.exportKey('raw',(await llave()).publicKey));
+ async function ensena(p,m){
+  const d=G.d,n=d.paso;if(typeof m.pub!=='string'||m.pub.length>120)return;
+  try{const k=await comun(m.pub),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(G.let.f.padEnd(80)));if(!mia()||G.d.paso!==n)return;
+   if(!d.mir.includes(p.id)){d.mir.push(p.id);if(!d.fu.includes(p.id))d.fu.push(p.id);emitir()}
+   red.decir({t:'lets',id:p.id,n,k:G.k,pub:await publica(),iv:B(iv),c:B(c)})}catch(e){}}
 
  /* ---- pantallas de la tele ---- */
  let ani='',aniG='';/* cada letra y cada giro se mueven una sola vez, aunque se repinte */
@@ -327,10 +362,12 @@ Zapatos junto a la ventana`};
   return `<div class="ltro ${gira?'':'quieto'}"><div class="lttira ${a?'corre':''}" style="--de:${n+d.ant};--a:${n*(a?3:1)+d.ro}">${Array.from({length:a?5:3},()=>ROD.map(casilla).join('')).join('')}</div><i></i></div>`}
  function cuerpo(){
   const d=G.d,q=que(),p=G.j[d.tu],b=d.ba[d.b]||{},nu=ani===d.paso+d.pan?[]:d.nu;ani=d.paso+d.pan;
-  const tit=q==='j'?`¿Ha dicho esto ${esc(nom(d.tu))}?`:q==='c'?'¡Quien la sepa, que pulse!':q==='r'?`${esc(nom(d.tu))} va a resolver…`:q==='p'?esc(d.msg):q==='g'?'¡Allá va!':q==='l'?`${d.val==='x2'?'Dobla su bote':'Por '+d.val}: elige una consonante`:`Le toca a ${esc(nom(d.tu))}`;
-  const sub=q==='j'?'':q==='c'?d.msg?esc(d.msg):d.fu.length?'Quien ha fallado ya no puede pulsar':'Las letras salen solas':q==='a'?d.msg?esc(d.msg):d.ti?'¿Gira, compra vocal o resuelve?':'Que gire, compre una vocal o resuelva':q==='r'?'Lo escribe en el móvil o lo dice en voz alta':'';
-  const chapas=d.rap?'':`<div class="ltba ${d.ba.filter(o=>o.ids.length).length>4?'muchos':''}">${d.ba.map((o,i)=>o.ids.length?`<span class="${i===d.b&&d.tu?'va':''}" style="--c:${o.c}">${esc(o.n)} <b>${o.din}</b></span>`:'').join('')}</div>`;
-  return `<p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<div class="ltab"><div class="ltq" style="--c:${b.c||'var(--ink)'}">${p&&q!=='c'?caraDe(p):''}<div><p class="lema">${tit}</p>${q==='j'?`<p class="row"><button class="btn sm red" data-lt="si">Sí, es esa</button><button class="btn sm ghost" data-lt="no">No era esa</button></p>`:`<p class="note">${sub||'&nbsp;'}</p>`}</div></div>${d.car?'':rodillo()}</div>${chapas}`}
+  const cobra=d.pul?`${d.vale} ${Isla.va()?'puntos':'turrones'}`:'';
+  const tit=q==='v'?d.tarde?`¡Tiempo! ¿La ha dicho ${esc(nom(d.tu))}?`:`¡${esc(nom(d.tu))}, dila en voz alta!`:q==='j'?`¿Ha dicho esto ${esc(nom(d.tu))}?`:q==='c'?'¡Quien la sepa, que pulse!':q==='r'?`${esc(nom(d.tu))} va a resolver…`:q==='p'?esc(d.msg):q==='g'?'¡Allá va!':q==='l'?`${d.val==='x2'?'Dobla su bote':'Por '+d.val}: elige una consonante`:`Le toca a ${esc(nom(d.tu))}`;
+  const sub=q==='j'?'':q==='c'?d.msg?esc(d.msg):d.pul?`Ahora vale <b>${cobra}</b>`:d.fu.length?'Quien ha fallado ya no puede pulsar':'Las letras salen solas':q==='a'?d.msg?esc(d.msg):d.ti?'¿Gira, compra vocal o resuelve?':'Que gire, compre una vocal o resuelva':q==='r'?'Lo escribe en el móvil o lo dice en voz alta':'';
+  const fall=d.pul?d.ba.filter(o=>o.ids.length&&o.ids.every(i=>d.fu.includes(i))):[];
+  const chapas=d.pul?`<div class="ltba ltfu ${fall.length>4?'muchos':''}">${fall.length?`<em>Ya no pulsan:</em>${fall.slice(0,8).map(o=>`<span style="--c:${o.c}">${esc(o.n)}</span>`).join('')}${fall.length>8?`<em>y ${fall.length-8} más</em>`:''}`:''}</div>`:d.rap?'':`<div class="ltba ${d.ba.filter(o=>o.ids.length).length>4?'muchos':''}">${d.ba.map((o,i)=>o.ids.length?`<span class="${i===d.b&&d.tu?'va':''}" style="--c:${o.c}">${esc(o.n)} <b>${o.din}</b></span>`:'').join('')}</div>`;
+  return `<p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<div class="ltab"><div class="ltq" style="--c:${b.c||'var(--ink)'}">${p&&q!=='c'?caraDe(p):''}<div><p class="lema">${tit}</p>${q==='v'?`<p class="note">Por <b>${cobra}</b>. Quien administra dice si es esa.</p>`:''}${q==='j'||q==='v'?`<p class="row"><button class="btn sm red" data-lt="si">Sí, es esa</button><button class="btn sm ghost" data-lt="no">No era esa</button></p>`:`<p class="note">${sub||'&nbsp;'}</p>`}</div></div>${d.car?'':rodillo()}</div>${chapas}`}
  const tele=()=>`<section class="hoja juego lt">${cab(juego('letras').name)}<div class="centro"><div class="ltz" id="ltz">${cuerpo()}</div></div><div id="ltre" class="${G.hasta?'':'sin'}">${reloj()}</div></section>`;
  /* se cambia solo lo de dentro: repintar toda la hoja reiniciaría animaciones y movería al cuñado */
  function ve(){
@@ -339,22 +376,35 @@ Zapatos junto a la ventana`};
   const d=G.d,b=d.ba[d.vb],nu=ani==='fin'+G.k?[]:d.nu;ani='fin'+G.k;
   const l=d.ba.filter(o=>o.ids.some(i=>G.j[i])).map(o=>({o,n:(d.pts||{})[o.ids.find(i=>G.j[i])]||0})).filter(e=>e.n);
   return `<div class="ltz"><p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<p class="lema">${b?`${esc(b.m||b.e!==undefined?(nom(d.gan)?nom(d.gan)+' resuelve para '+b.n:b.n):b.n+' resuelve')}`:'No la ha resuelto nadie'}</p><div class="ltba">${l.map(({o,n})=>`<span class="${o===b?'va':''}" style="--c:${o.c}">${esc(o.n)}${o.din?` (${o.din})`:''} <b>+${n}</b></span>`).join('')}</div></div>`}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b||!mia()||eligiendo||que()!=='j')return;A();juzga(b.dataset.lt==='si')});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b||!mia()||eligiendo||!'jv'.includes(que()))return;A();juzga(b.dataset.lt==='si')});
 
  /* ================= MÓVIL ================= */
  let Q=null,visto='',cuando=0;/* Q: lo último que se ha tocado y la tele aún no ha contestado */
- const manda1=()=>{Q.t=Date.now();redM.decir({t:'let',id:M.id,k:Q.k,n:Q.n,a:Q.a,v:Q.v})};
+ const manda1=()=>{Q.t=Date.now();redM.decir({t:'let',id:M.id,k:Q.k,n:Q.n,a:Q.a,v:Q.v,ms:Q.ms})};
  const espero=()=>!!Q&&!!E&&Q.k===E.k&&Q.n===E.d.paso;
- function toco(a,v){if(!E||E.juego!=='letras'||espero())return;if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}Q={k:E.k,n:E.d.paso,a,v,ini:Date.now()};vibra(30);manda1();monta()}
+ function toco(a,v){if(!E||E.juego!=='letras'||espero())return;if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}Q={k:E.k,n:E.d.paso,a,v,ini:Date.now(),...(a==='pulsa'?{ms:Date.now()-cuando}:{})};vibra(30);manda1();monta()}
  setInterval(()=>{if(!Q||!M||!E)return;if(!espero()||E.fase!=='jugar'){Q=null;return}const t=Date.now();if(t-Q.ini>9000){Q=null;monta();return}if(t-Q.t>1200&&redM&&redM.vivo())manda1()},300);
  const mio=()=>E.d.ba.find(b=>b.ids.includes(M.id)),nm=i=>(E.js.find(p=>p.id===i)||{}).n||'';
  const mini=()=>filas(E.d.pan,COLS).map(l=>`<div>${l.map(([c])=>c===' '?'<i></i>':`<b class="${c==='_'?'tapa':''}">${c==='_'?'':c}</b>`).join('')}</div>`).join('');
  const bote=()=>{const d=E.d,b=mio();return !b||d.rap?'':`${b.m||b.e!==undefined?`Vas con ${esc(b.n)}. Bote`:'Tu bote'}: <b>${b.din}</b>`};
  const cab1=t=>`<div class="pm"><h2>${t}</h2>${tiempo()}</div><p class="ltmq">${esc(E.d.q)}</p><div class="ltmp" id="ltmp">${mini()}</div>`;
+ /* con pulsador, en el móvil no hay panel: se mira la tele */
+ const cab2=t=>E.d.pul?`<div class="pm"><h2>${t}</h2>${tiempo()}</div><p class="ltmq">${esc(E.d.q)}</p>`:cab1(t);
+ /* lo que ve quien juzga. V: la frase descifrada, de qué paso es y si está tapada; pide: cuándo se pidió */
+ let V=null,pide=null;const deEste=()=>V&&V.k===E.k&&V.n===E.d.paso;
+ async function mira(){if(!redM||!E)return;const n=E.d.paso,k=E.k;pide={k,n,t:Date.now()};try{const pub=await publica();if(redM&&E&&E.k===k&&E.d.paso===n)redM.decir({t:'let',id:M.id,k,n,a:'mira',pub})}catch(e){}}
+ async function llega(m){
+  if(!M||m.id!==M.id||!E||m.k!==E.k||m.n!==(E.d||{}).paso||!pide||pide.n!==m.n)return;
+  try{const x=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:deB(m.iv)},await comun(m.pub),deB(m.c))).trim();pide=null;V={k:m.k,n:m.n,x,ve:1};monta()}catch(e){}}
+ function tapa(){if(deEste()){V.ve=!V.ve;monta()}else if(!pide||pide.n!==E.d.paso){if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return}mira();monta()}}
+ setInterval(()=>{if(pide&&(!E||pide.n!==(E.d||{}).paso||pide.k!==E.k))pide=null;else if(pide&&Date.now()-pide.t>1500)mira()},400);
  /* el panel se pone al día sin repintar: ni se cierra el teclado ni se mueve el botón debajo del dedo */
  function monta(){
   if(!M||!E||E.juego!=='letras'||E.fase!=='jugar')return;if(visto!==E.k+E.d.paso){visto=E.k+E.d.paso;cuando=Date.now()}
-  const e=$('ltmp');if(!e)return;const h=mini();if(e.h!==h){e.h=h;e.innerHTML=h}
+  const o=$('ltsol');if(o){const v=deEste()&&V.ve,b=o.querySelector('b'),t=v?V.x:pide?'Un momento…':'Toca para verla';if(b.textContent!==t)b.textContent=t;o.classList.toggle('tapado',!v)}
+  monta1()}
+ function monta1(){
+  const e=$('ltmp');if(!e&&!E.d.pul)return;const h=e?mini():'';if(e&&e.h!==h){e.h=h;e.innerHTML=h}
   const s=espero();document.querySelectorAll('[data-m^=lt]').forEach(b=>b.disabled=s||b.dataset.no==='1'||b.dataset.m==='ltpulsa'&&!E.d.pan.includes('_'));const n=$('ltes');if(n)n.textContent=s?'Enviando…':'';
   const z=$('ltvoz');if(z){const t=M.ltv===E.k+E.d.paso?'Sí, la digo: a todo o nada':'Prefiero decirla en voz alta';if(z.textContent!==t)z.textContent=t}}
  function movil(){
@@ -369,26 +419,35 @@ Zapatos junto a la ventana`};
   if(q==='j'){
    if(d.jz===M.id)return[`${cab1('¿Ha dicho esto?')}<p>${esc(nm(d.tu))} acaba de decirla en voz alta.</p>${bt('ltsi','Sí, es esa','big red')}${bt('ltno','No era esa')}${env1}`,'ltjj'+fir];
    return[`${cab1(yo0?'¡Dila bien alto!':'¿La ha dicho bien?')}<p>${d.jz?esc(nm(d.jz))+' lo confirma en su móvil.':'Marcadlo en la tele.'}</p>`,'ltjw'+fir]}
+  if(q==='v'){
+   const n=esc(nm(d.tu));
+   if(d.jz===M.id)return[`${cab2(d.tarde?'¡Tiempo!':`La dice ${n}`)}<p>¿Ha dicho la frase?</p>${bt('ltsi','Sí, es esa','big red')}${bt('ltno','No es esa','big')}<button class="secreto tapado ltsol" id="ltsol" data-m="ltver"><span>La frase. Que nadie mire</span><b>Toca para verla</b></button><p class="note">${d.mir.includes(M.id)?'Ya la has visto: en esta frase no pulsas.':d.fu.includes(M.id)?'Solo la ves tú.':'Si la miras, ya no puedes pulsar en esta frase.'}</p>${env1}`,'ltvj'+fir+(d.tarde||0)+d.mir.length];
+   return[`${cab2(yo0?d.tarde?'¡Tiempo!':'¡Dila en voz alta!':d.tarde?'¡Tiempo!':`La dice ${n}`)}<p>${yo0?d.tarde?'A ver qué dicen.':'Tienes 5 segundos.':'Si falla, hay rebote.'}</p><p class="note">${d.jz?esc(nm(d.jz))+' dice si es esa.':'Marcadlo en la tele.'}</p>`,'ltvw'+fir+(d.tarde||0)]}
   if(q==='c'){
-   if(d.fu.includes(M.id))return[`${cab1('Ya lo has intentado')}${espera('','Ahora, a ver si la sacan los demás.',4)}`,'ltcf'+fir];
+   if(d.fu.includes(M.id))return[`${cab2((d.mir||[]).includes(M.id)?'Has visto la frase':'Ya lo has intentado'.replace(/^Ya lo has/,d.pul&&b.ids&&b.ids.length>1?'Ya lo habéis':'Ya lo has'))}${espera('','Ahora, a ver si la sacan los demás.',4)}`,'ltcf'+fir];
+   if(d.pul)return[`${cab2('¿La sabes?')}<button class="ltsz" data-m="ltpulsa" data-no="0">¡La sé!</button><p class="note">Pulsa y dila en voz alta: 5 segundos. Si fallas, ya no pulsas en esta frase.</p>${env1}`,'ltcc'+fir];
    return[`${cab1('¿La sabes?')}<button class="ltsz" data-m="ltpulsa" data-no="0">¡La sé!</button><p class="note">Solo hay un intento por frase.</p>${env1}`,'ltcc'+fir]}
   const t=q==='p'?esc(d.msg):q==='g'?yo0?'¡Girando!':`Gira ${esc(nm(d.tu))}`:q==='r'?`${esc(nm(d.tu))} va a resolver`:`Le toca a ${esc(nm(d.tu))}`,nuestro=!yo0&&d.tu&&b.ids&&b.ids.length>1&&b.ids.includes(d.tu);
+  if(d.pul)return[`${cab2(t)}<p>Mira la tele.</p>`,'ltww'+fir];
   return[`${cab1(t)}<p class="ltmb">${bote()}</p><p>${nuestro?'Es de los tuyos: ¡échale una mano!':q==='g'?'Mira la tele.':'Ve pensando la frase.'}</p>`,'ltww'+fir]}
- const ya=f=>b=>{if(Date.now()-cuando>450)f(b)};/* la pantalla acaba de cambiar: ese toque era para la anterior */
+ const ya=(f,ms)=>b=>{if(Date.now()-cuando>(ms||450))f(b)};/* la pantalla acaba de cambiar: ese toque era para la anterior */
  Object.assign(ACM,{ltpulsa:()=>toco('pulsa'),ltgira:ya(()=>toco('gira')),ltsolve:ya(()=>toco('resuelve')),ltpasa:ya(()=>toco('pasa')),ltvocal:ya(b=>toco('vocal',b.dataset.id)),ltletra:ya(b=>toco('letra',b.dataset.id)),
   ltdice:ya(()=>{const v=$('txt').value.trim();if(!v){mvFalla('Escribe la frase.',$('txt'));return}toco('dice',v)}),ltdeja:ya(()=>toco('deja')),
-  ltvoz:ya(()=>{if(M.ltv===E.k+E.d.paso)toco('voz');else{M.ltv=E.k+E.d.paso;monta()}}),ltsi:ya(()=>toco('si')),ltno:ya(()=>toco('no'))});
+  ltvoz:ya(()=>{if(M.ltv===E.k+E.d.paso)toco('voz');else{M.ltv=E.k+E.d.paso;monta()}}),ltsi:ya(()=>toco('si'),800),ltno:ya(()=>toco('no'),800),ltver:ya(tapa,800)});
  /* a la carrera cuenta el momento de apoyar el dedo, no el de levantarlo */
  document.addEventListener('pointerdown',e=>{const b=M&&e.target.closest&&e.target.closest('[data-m=ltpulsa]');if(b&&!b.disabled)toco('pulsa')});
 
  const PASOS=q=>[`Quien tenga el turno gira el rodillo en su móvil y elige una consonante. ${q}`,'Las letras que salgan suman al bote. Cada vocal cuesta 50. El carbón lo deja a cero.','Resolver da de 3 a 7 turrones: 3, y uno más por cada 150 del bote. Con bote y sin resolver, 1.','Las rondas pares van a la carrera: las letras salen solas y resuelve quien pulse antes. De 3 a 7: más cuantas menos se vean.'];
- JUEGOS.push({id:'letras',min:2,seg:100,mas:15,name:'El panel de letras',wl:['El panel','de letras'],color:'#1f6f78',grupo:'movil',que:'Pide letras y adivina la frase tapada',tono:['risa'],pasos:PASOS('Si sois 5 o más, vais por bandos y cobráis todos.'),eqp:PASOS('Cobra todo el equipo.')});
+ const PASOSP=q=>['Hay una frase tapada. Las letras salen solas, poco a poco.','¿La sabes? Pulsa en tu móvil y dila en voz alta: tienes 5 segundos. Quien administra dice si es esa.',`Si no era, rebote: ${q} y siguen saliendo letras.`,'Acertar da de 3 a 7 turrones: más cuantas menos letras se vean.'];
+ JUEGOS.push({id:'letras',min:2,seg:100,mas:15,name:'El panel de letras',wl:['El panel','de letras'],color:'#1f6f78',grupo:'movil',que:'Las letras salen solas: pulsa y di la frase',tono:['risa'],
+  rondas:()=>conRodillo()?Isla.va()?1:2:3,
+  get pasos(){return typeof G!=='undefined'&&conRodillo()?PASOS('Si sois 5 o más, vais por bandos y cobráis todos.'):PASOSP('ya no pulsas en esa frase')},get eqp(){return conRodillo()?PASOS('Cobra todo el equipo.'):PASOSP('vuestro equipo ya no pulsa en esa frase')}});
  DIB.letras=()=>{const c=(x,y,l,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-28" width="46" height="56" rx="5" fill="${l?'#f9f1dc':'#1f6f78'}"/>${l?`<text y="16" text-anchor="middle" font-size="44" font-family="Chango,sans-serif" fill="#c8281c" stroke="none">${l}</text>`:'<path d="M-9-8 9 10M9-8-9 10" stroke="#f0b428" stroke-width="6"/>'}</g>`;return dibu(`<path d="M12 40h176v128H12Z" fill="#8f4a12"/>${c(46,74,'P',-4)}${c(100,72,'',2)}${c(154,75,'V',5)}${c(46,134,'',3)}${c(100,136,'Ñ',-3)}${c(154,133,'',-2)}<path d="M40 168v20M160 168v20" stroke-width="8"/>`)};
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={contestan:()=>[],bandos:()=>G.d.ba&&G.d.ba.filter(b=>b.ids.length).map(b=>({n:(b.m?'los ':'')+b.n,c:b.c,ids:b.ids})),
   turno:()=>mia()?[{k:'tu',t:'Le toca a',va:que()==='c'?'':G.d.tu,l:G.d.ba.flatMap(b=>b.ids).filter(i=>G.j[i]).map(i=>[i,nom(i)])}]:[],
   /* si ya van a la carrera, tener el turno es poder resolver */
-  pon:(k,i)=>{const d=G.d,b=bandoDe(i);if(b<0)return false;d.msg='';d.nu=[];if(d.car){d.b=b;d.tu=i;resuelve()}else toca(b,i)},
+  pon:(k,i)=>{const d=G.d,b=bandoDe(i);if(b<0)return false;d.msg='';d.nu=[];if(d.car){d.b=b;d.tu=i;responde()}else toca(b,i)},
   mas:()=>{const d=G.d,q=que(),n=d&&d.tu&&nom(d.tu);if(!mia()||!n||q==='c'||q==='g')return[];
-   return[...(q==='a'||q==='l'?[{t:`Que ${n} resuelva ya`,f:resuelve}]:[]),{t:`Lo ha acertado ${n}`,f:()=>{d.gan=d.tu;fin(d.b,'Resuelve')}},...(q==='r'||q==='j'?[{t:'No era esa',f:()=>q==='j'?juzga(false):falla('')}]:[])]}};
- return{FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta}})();
+   return[...(q==='a'||q==='l'?[{t:`Que ${n} resuelva ya`,f:resuelve}]:[]),{t:`Lo ha acertado ${n}`,f:()=>{d.gan=d.tu;fin(d.b,'Resuelve')}},...(q==='r'||q==='j'||q==='v'?[{t:'No era esa',f:()=>q!=='r'?juzga(false):falla('')}]:[])]}};
+ return{FRASES:MAZO,llana,frase,vale,premio,premioR,ROD,plantea,oye,vence,seguir,pasar,pronto,cierra,quita,cambiaId,tele,resultado,movil,monta,llega}})();

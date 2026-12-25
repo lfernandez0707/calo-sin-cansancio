@@ -46,7 +46,7 @@ function mvReloj(){
 
 /* ---- mensajes de la tele ---- */
 function oirM(m){
- if(m.t==='sec'){Impostor.llega(m);return}
+ if(m.t==='sec'){Impostor.llega(m);return}if(m.t==='lets'){Letras.llega(m);return}
  if(m.t==='pulr'){Pulsador.llega(m);return}
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
