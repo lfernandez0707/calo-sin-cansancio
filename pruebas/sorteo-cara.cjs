@@ -1,7 +1,7 @@
-/* Sorteo de «Cara a cara», sin navegador:  node pruebas/sorteo-cara.cjs [noches por tamaño] [3-22]
-   De 3 a 22 personas: equipos iguales, nadie repetido, reparto justo, y compañeros repetidos frente a un sorteo a ciegas. */
+/* Sorteo de «Cara a cara», sin navegador:  node pruebas/sorteo-cara.cjs [noches por tamaño] [3-24]
+   De 3 a 24 personas: equipos iguales, nadie repetido, reparto justo, y compañeros repetidos frente a un sorteo a ciegas. */
 if(!globalThis.crypto)globalThis.crypto=require('crypto').webcrypto;
-const S=require('../cara-sorteo.js'),J=require('../cara-juegos.js'),N=+process.argv[2]||40,RONDAS=30,[DE,A]=(process.argv[3]||'3-22').split('-').map(Number);
+const S=require('../cara-sorteo.js'),J=require('../cara-juegos.js'),N=+process.argv[2]||40,RONDAS=30,[DE,A]=(process.argv[3]||'3-24').split('-').map(Number);
 let mal=0,sorteos=0;const ok=(c,t)=>{if(!c){mal++;if(mal<20)console.log('✗ '+t)}},ids=n=>Array.from({length:n},(_,i)=>'@'+(i+1));
 function valida(r,f,estan,t){sorteos++;const e=r.eq.flat(),todos=[...e,...r.resto.map(x=>x.id)];
  ok(new Set(todos).size===todos.length,t+': alguien sale dos veces');ok(todos.length===estan.length&&todos.every(x=>estan.includes(x)),t+': falta o sobra alguien');

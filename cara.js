@@ -232,6 +232,9 @@ async function abre(roba){
  let mia=false;for(let i=0;i<8&&!(mia=await candado(roba));i++)await new Promise(f=>setTimeout(f,250));
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>Ya está abierto en otra pestaña</h1><p>Solo una puede llevar el marcador. Si lo traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abre(true);return}
  leeEstado();deEnlace();fam=leeFamilia();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(location.hash){deEnlace();fam=leeFamilia();if(!editando&&!abrePedido())pinta()}});
+ /* los de cantar o escuchar y la bomba encendida, en silencio */
+ Sonidos.pagina(()=>{const p=est.pant,r=est.ronda;if(p==='quien')return'sala';if(p==='marca')return'tabla';if(p==='podio')return'victoria';if(!r||r.fase!=='juego')return r&&(r.fase==='gana'||r.fase==='hecha')?'resultados':'navidad';
+  if(['cancion','suena'].includes(r.j)||r.j==='bomba'&&r.corre)return'';return r.corre&&r.resta>0&&r.resta<10000?['ultimos',.6]:[Sonidos.caracter('c_'+r.j),.45]});
  addEventListener('pointerdown',()=>A(),{passive:true});if(!abrePedido())pinta();setInterval(late,100);despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 precarga();sinRed();abre();
 })();

@@ -8,6 +8,7 @@
 .po .fl.pasa{opacity:.62}.po .fl.pasa span{text-decoration:line-through;text-decoration-thickness:.1em}.po.mucha .fl em{display:none}.po.mucha .fl.pasa span{text-decoration:none}
 /* móvil: la pregunta es larga y la barra tiene que verse sin bajar */
 .mov .pop h2{font:800 21px/1.18 var(--txt);color:var(--ink);-webkit-text-stroke:0;letter-spacing:0}
+/* con .enmovil: el podio de la tele también se llama .pod, y sin esto salía en una sola columna */
 .enmovil .pod{display:grid;gap:.3em;margin:.3em 0;width:100%;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-content:center}.enmovil .pod output{text-align:center;white-space:nowrap;font:400 40px/1.1 var(--tit);color:var(--red);font-variant-numeric:tabular-nums}
 .pot{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}.pot .btn{min-height:56px;padding:0;margin:0;font-size:1.7em}
 #mvcuerpo #por{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:0;padding:0;border:0!important;box-shadow:none!important;background:none!important;touch-action:none;cursor:pointer}

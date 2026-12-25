@@ -65,12 +65,9 @@ mascota|¿Qué porcentaje de los españoles con perro o gato se cambiaría de ca
 mascota|¿Qué porcentaje de los españoles con perro o gato decide sus horarios según lo que necesita el animal?|36|Encuesta de Santévet|España|2025
 mascota|¿Qué porcentaje de los españoles con perro o gato ve a su mascota como a un hijo o una hija?|33|Encuesta de Santévet|España|2025
 mascota|¿Qué porcentaje de los españoles con perro o gato ve a su mascota como su mejor amigo?|38|Encuesta de Santévet|España|2025
-navidad|¿Qué porcentaje de los españoles encuestados ha devuelto alguna vez un regalo de Navidad?|57|Milanuncios y Appinio|España|2025
-navidad|¿Qué porcentaje de los españoles encuestados suele cambiar en la tienda el regalo que no le gusta?|70|Milanuncios y Appinio|España|2025
 casa|¿Qué porcentaje de los españoles ha cancelado alguna vez un plan en casa por vergüenza al desorden?|39|Estudio de IKEA|España|2026
 casa|¿En qué porcentaje de los hogares españoles el orden provoca discusiones habituales?|17|Estudio de IKEA|España|2026
 casa|¿Qué porcentaje de españoles pierde tiempo buscando cosas en casa a diario o varios días por semana?|68|Estudio de IKEA|España|2026
-navidad|¿Qué porcentaje de españoles de 18 a 74 años dice que comprar los regalos obligados le estresa?|40|OCU|España|2025
 casa|Al volver de viaje, ¿qué porcentaje de los viajeros españoles pone toda la ropa sobre la cama?|31|Encuesta de eDreams Odigeo|España|2026
 varios|¿Qué porcentaje de viajeros españoles se tumba en el sofá nada más volver, sin pensar en la maleta?|15|Encuesta de eDreams Odigeo|España|2026
 varios|¿Qué porcentaje de viajeros españoles lleva más de una muda de ropa interior por día de viaje?|56|Encuesta de eDreams Odigeo|España|2026
@@ -84,11 +81,9 @@ casa|¿Qué porcentaje de los adultos británicos cambia las toallas una vez a l
 navidad|De los británicos que decoran en Navidad, ¿qué porcentaje pone un árbol artificial?|76|YouGov|Reino Unido|2025
 navidad|De los británicos que decoran en Navidad, ¿qué porcentaje lo quita todo antes de Año Nuevo?|22|YouGov|Reino Unido|2025
 navidad|¿Qué porcentaje de los británicos adultos suele poner los adornos de Navidad ya en noviembre?|10|YouGov|Reino Unido|2025
-navidad|De los británicos que compran regalos de Navidad, ¿qué porcentaje no acaba hasta el 24?|6|YouGov|Reino Unido|2025
 navidad|¿Qué porcentaje de los británicos adultos preferiría no recibir ningún regalo en Navidad?|15|YouGov|Reino Unido|2025
 familia|¿Qué porcentaje de los británicos que pasan la Navidad en familia dice que ese día nunca hay broncas serias?|65|YouGov|Reino Unido|2025
 casa|¿Qué porcentaje de los adultos de Estados Unidos reconoce haber hecho pis en la ducha?|62|YouGov|Estados Unidos|2014
-varios|¿Qué porcentaje de los británicos reconoce haber regalado a otro un regalo que no quería?|40|YouGov|Reino Unido|2020
 comida|¿Qué porcentaje de los consumidores españoles admite que se come cosas ya caducadas?|69|Barómetro de Aecoc|España|2026
 casa|¿Qué porcentaje de consumidores españoles encuestados guarda en la nevera la lata ya abierta?|41|Barómetro de Aecoc|España|2026
 casa|¿A qué porcentaje de españoles encuestados le irritan, entre otros ruidos, las obras de la calle?|67|Estudio de GAES|España|2023

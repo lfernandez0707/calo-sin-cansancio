@@ -41,6 +41,10 @@ h1,h2,h3,.titj{color:var(--red);-webkit-text-stroke:.022em var(--ink);paint-orde
 @keyframes rayos{0%{opacity:0;transform:scale(.2)}15%,75%{opacity:1}100%{opacity:0;transform:scale(1.15) rotate(26deg)}}
 @keyframes golpe{0%{opacity:0;transform:scale(.1) rotate(-18deg)}28%{opacity:1;transform:scale(1.28,.86) rotate(4deg)}42%{transform:scale(.88,1.16) rotate(-3deg)}58%{transform:scale(1.06,.96)}72%,88%{opacity:1;transform:none}}
 
+/* ---- ventanas que se abren encima: el mismo papel con marco de tinta que los carteles ---- */
+dialog:not(#catal,#isayu,#isadm,#taller,#mvfoto,#seguro){border:5px solid var(--ink);outline:0;border-radius:26px;background:var(--papel),var(--bg);color:var(--ink);box-shadow:inset 0 0 0 4px var(--cr),inset 0 0 0 6px var(--red),0 9px 0 #1b120c99;scrollbar-width:thin;scrollbar-color:var(--ink) #0000}
+dialog:not([id]){max-width:min(92vw,40em);padding:1.3em 1.5em}dialog:not([id]) p{margin:.5em 0 1em}dialog:not([id])::backdrop{background:#1a120bcc}
+
 /* ---- botones de goma ---- */
 .btn{border:4px solid var(--ink)!important;border-radius:999px;padding:.42em 1.25em .5em;box-shadow:inset 0 .22em 0 #ffffff59,inset 0 -.22em 0 #0003,0 6px 0 var(--ink)!important;font-weight:400;margin-bottom:8px;transition:transform .16s steps(3),filter .1s}
 .btn.big{-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;letter-spacing:.02em}
@@ -197,10 +201,11 @@ body.entele:has(#llena:not([hidden])) .sala h1{padding-inline:70px}
 @media (orientation:landscape) and (max-height:500px){.enmovil:not(.teclado) .manda{position:static}.yr .btn{width:48px}.mov .yr input{font-size:24px;padding-inline:.2em;text-align:center}}
 /* nombre en letra estrecha: junto a la cifra y los turrones, la gorda lo partía */
 .entele .card .filas:not(.densas) .fl b{font-family:var(--txt);font-weight:800}
-/* más de 16 personas: la mesa, los equipos y los resultados se aprietan para que quepan las 22 */
+/* más de 16 personas: la mesa, los equipos y los resultados se aprietan para que quepan las 24 */
 .mesa.repleta{grid-template-columns:repeat(6,minmax(0,1fr));gap:.3em}.mesa.repleta .silla b{font-size:.68em}.mesa.repleta .cara{height:min(4.6vh,2.1em)}
 .entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) button{min-height:min(36px,4.2vh)}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) .cara{height:min(3.9vh,1.6em)}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(5)) button b{font:800 .8em/1 var(--txt)}
 .entele .eqs:not(.unos) .eq:has(>button:nth-of-type(7)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.entele .eqs:not(.unos) .eq:has(>button:nth-of-type(7)) h3{grid-column:1/-1}
 .entele .eqs[style*="--n:4"]:not(.unos) .eq:has(>button:nth-of-type(5)) button b{font-size:.7em}
 .unos:not(.prietos) .gen:has(>:nth-child(9)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.1em}.unos:not(.prietos) .gen:has(>:nth-child(9)) .cara{height:calc(23vh/var(--r) - 1.7em)}.unos:not(.prietos) .gen:has(>:nth-child(9)) b{font:800 .62em/1.1 var(--txt)}.unos:not(.prietos) .gen:has(>:nth-child(9)) i{bottom:1em}
 .entele .card .filas:not(.densas):has(.fl:nth-child(17)){grid-template-columns:repeat(5,minmax(0,1fr));font-size:min(1.12vw,2vh)}
+.dos .tf>b:first-child{font-size:1em}
