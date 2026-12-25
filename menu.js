@@ -17,12 +17,13 @@ const leer=k=>{try{return JSON.parse(memoria(k))}catch(e){return null}};
 const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const buenaCara=f=>/^@[1-9]\d?$/.test(f)&&+f.slice(1)<=AFORO;
 const busto=(f,c)=>`<span class="busto ${c||''}"><img src="img/corto/g${f.slice(1)}.webp?c=3" alt=""></span>`;
-const despierta=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};
+const despierta=()=>Vuelta.enciende();
 const plural=(n,a,b)=>n+' '+(n===1?a:b),coma=(x,d=2)=>x.toFixed(d).replace('.',',');
 const sinRed='<section class="papel solo"><h2>No se puede conectar</h2><p>Abre la web con https, en Chrome o Safari, y revisa internet.</p></section>';
 const letrero=c=>`<p class="cod" aria-label="Código ${c}">${[...c].map(l=>`<b>${l}</b>`).join('')}</p>`;
 const buenVoto=x=>x===null||typeof x==='number'&&x>=0&&x<=5&&x*2%1===0;
 const hechos=v=>v.filter(x=>x!==null).length,vacio=()=>Array(NP).fill(null);
+const foto=(i,c='')=>`<img class="fo ${c}" src="img/menu/p${i}.webp" alt="" width="440" height="340">`,guir='<img class="guir" src="img/menu/guirnalda.webp" alt="">';
 const PUNTA='M12 1.6l3.2 6.7 7.3 1-5.3 5.100 1.300 7.300L12 18.200l-6.500 3.500 1.300-7.300L1.500 9.300l7.300-1z';
 const estrella=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PUNTA}" class="hu"/><path d="${PUNTA}" class="ll" style="clip-path:inset(-2px ${100-p*100}% -2px -2px)"/><path d="${PUNTA}" class="bo"/></svg>`;
 const estrellas=v=>`<span class="ests" role="img" aria-label="${coma(v)} de 5">${[0,1,2,3,4].map(i=>estrella(Math.max(0,Math.min(1,v-i)))).join('')}</span>`;
@@ -71,7 +72,7 @@ function oir(m){
 const ficha=p=>`<div class="com ${p.fin?'ya':''} ${vivo(p)||p.fin?'':'aus'}">${busto(p.f)}<b>${esc(p.n)}</b><span>${p.fin?'¡Listo!':`${hechos(p.v)} de ${NP}`}</span><button class="x" data-h="echar" data-f="${p.f}" aria-label="Quitar a ${esc(p.n)}">×</button></div>`;
 function vistaVotar(){
  const l=lista(),fin=l.filter(p=>p.fin).length,hay=l.some(p=>p.v.some(x=>x>0)),u=enlace().split('#')[0].replace(/^https?:\/\//,'');
- return `<section class="papel sala"><div class="izq"><h1>Puntuad el menú</h1><div class="qr" id="qr"></div>${letrero(G.codigo)}<p class="nota">${esc(u)}</p></div>
+ return `<section class="papel sala">${guir}<div class="izq"><h1>Puntuad el menú</h1><div class="qr" id="qr"></div>${letrero(G.codigo)}<p class="nota">${esc(u)}</p></div>
  <div class="der"><header class="mcab"><h2>La mesa de la Iaia Mari</h2><p>Escanead el código, tocad quién sois y poned estrellas a cada plato.</p></header>
  <div class="comen n${Math.min(4,Math.ceil(l.length/6))}">${l.map(ficha).join('')||'<p class="grande">Aquí iréis saliendo.</p>'}</div>
  <div class="pie"><button class="bt rojo gran" data-h="ver" ${hay?'':'disabled'}>${seguro==='ver'?'¿Seguro? Toca otra vez':'Ver los resultados'}</button><span class="nota">${!l.length?'Todavía no ha entrado nadie.':seguro==='ver'?`Aún ${l.length-fin===1?'falta 1 persona':'faltan '+(l.length-fin)+' personas'} por acabar.`:fin===l.length?`Han acabado ${l.length===1?'la única persona que ha entrado':'todos los que han entrado, '+l.length}.`:`Han acabado ${fin} de ${l.length}.`}</span>${l.length?`<button class="bt peq" data-h="cero">${seguro==='cero'?'¿Borrar todo? Otra vez':'Empezar de cero'}</button>`:''}</div></div></section>`}
@@ -80,9 +81,9 @@ function vistaRes(){
  const R=cuentas(lista().map(p=>p.v)),k=3-G.paso;/* paso 0: redoble; 1: tercero; 2: segundo; 3: primero; 4: la lista */
  const top=Math.min(3,R.si.length);
  if(G.paso<4){const p=G.paso?R.si[k]:null;
-  return `<section class="papel premio p${G.paso}">${p?`<p class="grande">${PUESTO[k+1]}</p><h1>${esc(p.n)}</h1><p class="que">${esc(p.d)}</p>${estrellas(p.m)}<strong>${coma(p.m)}</strong><p class="nota">${plural(p.c,'persona lo ha puntuado','personas lo han puntuado')}</p>`:`<p class="grande">La mesa de la Iaia Mari</p><h1>¿Cuál ha sido el mejor plato?</h1><p class="que">Han votado ${plural(R.gente,'persona','personas')}.</p>`}
+  return `<section class="papel premio p${G.paso}">${p?`<p class="grande">${PUESTO[k+1]}</p>${foto(p.i)}<h1>${esc(p.n)}</h1><p class="que">${esc(p.d)}</p>${estrellas(p.m)}<strong>${coma(p.m)}</strong><p class="nota">${plural(p.c,'persona lo ha puntuado','personas lo han puntuado')}</p>`:`${guir}<p class="grande">La mesa de la Iaia Mari</p><h1>¿Cuál ha sido el mejor plato?</h1><p class="que">Han votado ${plural(R.gente,'persona','personas')}.</p>`}
   <div class="pie"><button class="bt rojo gran" data-h="sigue">${!p?(top>2?'El tercer puesto':top>1?'El segundo puesto':'El ganador'):k===2?'El segundo puesto':k===1?'¡El ganador!':'Ver todos los platos'}</button></div></section>`}
- const fila=(p,c='')=>`<li class="${c} ${p.p===1?'uno':''}"><i>${p.p||'–'}</i><span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span>${p.c?`${estrellas(p.m)}<strong>${coma(p.m)}</strong>`:'<em>Nadie lo ha probado</em>'}<u>${p.c?plural(p.c,'voto','votos'):''}</u></li>`;
+ const fila=(p,c='')=>`<li class="${c} ${p.p===1?'uno':''}"><i>${p.p||'–'}</i>${foto(p.i)}<span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span>${p.c?`${estrellas(p.m)}<strong>${coma(p.m)}</strong>`:'<em>Nadie lo ha probado</em>'}<u>${p.c?plural(p.c,'voto','votos'):''}</u></li>`;
  const pr=lista().map(p=>[p.v.filter(x=>x>0).length,p]),mx=Math.max(...pr.map(x=>x[0])),com=pr.filter(x=>x[0]===mx).map(x=>x[1].n);
  return `<section class="papel notas"><header><h1>Las notas del menú</h1><p class="total">Nota de la comida <b>${coma(R.media)}</b> de 5</p></header>
  <p class="extra">${com.length<4?`<span><b>${com.length>1?'Quienes más han probado':'Quien más ha probado'}:</b> ${esc(com.join(', ').replace(/, ([^,]*)$/,' y $1'))}, ${mx} platos</span>`:''}${R.lio?`<span><b>El que más os divide:</b> ${esc(R.lio.n)}</span>`:''}</p>
@@ -115,7 +116,7 @@ async function abrirMovil(codigo){
  try{M.r=await conectar('menu-'+codigo,false,oirM,v=>{M.red=v;if(v)manda(1);avisoM()})}catch(e){poner(sinRed);return}
  setInterval(()=>{manda();const t=Date.now();if(t-(M.oido||M.ini)>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);M.r.renovar(8000)}avisoM()},2500);
  setInterval(()=>{if(M.f&&Date.now()-M.oido<9000)M.r.renovar(20000)},25000);
- const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);manda(1);avisoM()};
+ const vuelve=()=>{if(document.hidden)return;M.r.renovar(6000);manda(1);avisoM()};document.addEventListener('resume',vuelve);despierta();
  document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});addEventListener('online',vuelve);addEventListener('offline',avisoM)}
 /* siempre va la papeleta entera: si un mensaje se pierde, el siguiente lo arregla */
 const manda=ya=>{if(M.r&&M.f)M.r.decir({t:'voto',id:M.id,f:M.f,n:M.n,v:M.v,k:M.k,fin:M.fin,ya:ya||!E?1:0})};
@@ -128,16 +129,17 @@ function oirM(m){
  if(m.t!=='e'||m.v<=M.e)return;M.e=m.v;M.oido=Date.now();M.cada=12000;E=m;
  if(m.fuera.includes(M.id)){const d=M.f;limpia();if(d)toast('Te han quitado de la lista. Puedes volver a entrar.')}
  else if(M.f&&!mio()){const x=m.js.find(p=>p.f===M.f);if(x&&(x.fin||x.on)){limpia();toast('Esa persona ya está votando con otro móvil')}else manda(1)}
+ if(mio())Vuelta.apunta('menu',M.codigo,M.n,M.f);
  pintaM();avisoM()}
 const cabeza=()=>`<header class="yo e0">${busto(M.f)}<b>${esc(M.n)}</b><span>${hechos(M.v)} de ${NP}</span></header>`;
 function vistaEntra(){
- if(!E)return `<section class="papel solo"><h1>Puntuar el menú</h1><p class="grande">Buscando la tele…</p>${letrero(M.codigo)}</section>`;
+ if(!E)return `<section class="papel solo">${guir}<h1>Puntuar el menú</h1><p class="grande">Buscando la tele…</p>${letrero(M.codigo)}</section>`;
  if(E.fase!=='votar')return '<section class="papel solo"><h1>¡A mirar la tele!</h1><p class="grande">Ya están saliendo los resultados.</p></section>';
- return `<section class="papel solo"><h2>¿Quién eres?</h2>${Filtro.caja('quien')}<div class="gente">${NOMBRES.map((nn,i)=>{const f='@'+(i+1),x=E.js.find(p=>p.f===f),n=x?x.n:E.fam[f]||nn;return `<button data-m="soy" data-f="${f}" data-n="${esc(n)}" ${x&&(x.fin||x.on)?'disabled':''}>${busto(f)}<b>${esc(n)}</b>${x&&x.fin?'<small>Ya ha votado</small>':''}</button>`}).join('')}</div></section>`}
+ return `<section class="papel solo">${guir}<h2>¿Quién eres?</h2>${Filtro.caja('quien')}<div class="gente">${NOMBRES.map((nn,i)=>{const f='@'+(i+1),x=E.js.find(p=>p.f===f),n=x?x.n:E.fam[f]||nn;return `<button data-m="soy" data-f="${f}" data-n="${esc(n)}" ${x&&(x.fin||x.on)?'disabled':''}>${busto(f)}<b>${esc(n)}</b>${x&&x.fin?'<small>Ya ha votado</small>':''}</button>`}).join('')}</div></section>`}
 function plato([n,d],i){const v=M.v[i];
- return `<article class="plato ${v===null?'':'ok'} ${v===0?'nop':''}" id="p${i}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="pone" role="group" aria-label="Estrellas para ${esc(n)}">${[1,2,3,4,5].map(s=>`<button data-m="pon" data-i="${i}" data-s="${s}" data-k="${i}-${s}" aria-label="${plural(s,'estrella','estrellas')}">${estrella(Math.max(0,Math.min(1,(v||0)-s+1)))}</button>`).join('')}</div><output>${v?DICE[Math.ceil(v)]:''}</output><button class="noc ${v===0?'sel':''}" data-m="no" data-i="${i}" data-k="${i}-no" aria-pressed="${v===0}">${v===0?'✓ ':''}No lo he comido</button></article>`}
+ return `<article class="plato ${v===null?'':'ok'} ${v===0?'nop':''}" id="p${i}">${foto(i)}<h3>${esc(n)}</h3><p>${esc(d)}</p><div class="pone" role="group" aria-label="Estrellas para ${esc(n)}">${[1,2,3,4,5].map(s=>`<button data-m="pon" data-i="${i}" data-s="${s}" data-k="${i}-${s}" aria-label="${plural(s,'estrella','estrellas')}">${estrella(Math.max(0,Math.min(1,(v||0)-s+1)))}</button>`).join('')}</div><output>${v?DICE[Math.ceil(v)]:''}</output><button class="noc ${v===0?'sel':''}" data-m="no" data-i="${i}" data-k="${i}-no" aria-pressed="${v===0}">${v===0?'✓ ':''}No lo he comido</button></article>`}
 function vistaVota(){let i=0;const f=NP-hechos(M.v);
- return `${cabeza()}<p class="ayu">De 1 a 5 estrellas. <b>Nadie verá tus notas, solo la media.</b> <button class="nosoy" data-m="nosoy">No soy ${esc(M.n)}</button></p>${MENU.map(([t,l])=>`<section class="papel grupo"><h2>${t}</h2>${l.map(p=>plato(p,i++)).join('')}</section>`).join('')}<div class="envia"><button class="bt gran ${f?'':'rojo'}" data-m="envia">${f?(f===1?'Falta 1 plato':`Faltan ${f} platos`):'Enviar mis notas'}</button></div>`}
+ return `${cabeza()}${guir}<p class="ayu">De 1 a 5 estrellas. <b>Nadie verá tus notas, solo la media.</b> <button class="nosoy" data-m="nosoy">No soy ${esc(M.n)}</button></p>${MENU.map(([t,l])=>`<section class="papel grupo"><h2>${t}</h2>${l.map(p=>plato(p,i++)).join('')}</section>`).join('')}<div class="envia"><button class="bt gran ${f?'':'rojo'}" data-m="envia">${f?(f===1?'Falta 1 plato':`Faltan ${f} platos`):'Enviar mis notas'}</button></div>`}
 function vistaHecho(){const p=mio(),ok=p&&p.fin&&p.k>=M.k,m=Math.max(...M.v),mej=PLATOS.filter((_,i)=>m>0&&M.v[i]===m),abre=!E||E.fase==='votar';
  return `${cabeza()}<section class="papel solo"><h1>${abre?ok?'¡Notas enviadas!':'Enviando…':'¡A mirar la tele!'}</h1><p class="grande">${abre?ok?'Los resultados saldrán en la tele.':'No cierres esta página todavía.':'Ya están saliendo los resultados.'}</p>${mej.length?`<p>${mej.length===1?'Tu favorito':'Tus favoritos'}: <b>${esc(mej.slice(0,3).map(x=>x[0]).join(', '))}${mej.length>3?' y '+(mej.length-3)+' más':''}</b></p>`:''}${abre?`<button class="bt" data-m="edita">Cambiar mis notas</button>${ok?'<button class="bt" data-m="otro">Que vote otra persona con este móvil</button>':''}`:''}</section>`}
 function pintaM(){if(M)poner(!M.f?vistaEntra():M.fin||E&&E.fase!=='votar'?vistaHecho():vistaVota())}
@@ -149,12 +151,12 @@ function pulsaM(e){
  if(m==='no'){M.v[i]=M.v[i]===0?null:0;vibra(15);cambia()}
  if(m==='envia'){const f=M.v.indexOf(null);if(f>=0){const x=$('p'+f);x.scrollIntoView({block:'center',behavior:'smooth'});x.classList.add('mira');return}M.fin=1;cambia();manda(1);scrollTo(0,0)}
  if(m==='edita'){M.fin=0;cambia();scrollTo(0,0)}
- if(m==='nosoy'){if(M.r)M.r.decir({t:'adios',id:M.id,f:M.f});limpia();pintaM();scrollTo(0,0)}
+ if(m==='nosoy'){if(M.r)M.r.decir({t:'adios',id:M.id,f:M.f});limpia();Vuelta.olvida('menu');pintaM();scrollTo(0,0)}
  if(m==='otro'){limpia();pintaM();scrollTo(0,0)}}
 
 /* ================= ENTRADA ================= */
 function portada(){
- document.body.className='';poner(`<section class="papel solo portada"><h1>Puntuar el menú</h1><p class="grande">La mesa de la Iaia Mari, con estrellas.</p><button class="bt rojo gran" id="crea">Abrir en la tele</button><form id="une"><label for="cod">¿Ya está en la tele? Escribe las 4 letras</label><div class="fila"><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="bt gran">Entrar</button></div></form></section>`);
+ document.body.className='';poner(`<section class="papel solo portada">${guir}<h1>Puntuar el menú</h1><p class="grande">La mesa de la Iaia Mari, con estrellas.</p>${(x=>x&&memoria('menu-yo-'+x.c)?`<a class="bt rojo gran" href="#${x.c}">Volver a mis notas · eres ${esc(x.n)}</a>`:'')(Vuelta.ultima('menu'))}<button class="bt rojo gran" id="crea">Abrir en la tele</button><form id="une"><label for="cod">¿Ya está en la tele? Escribe las 4 letras</label><div class="fila"><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD"><button class="bt gran">Entrar</button></div></form></section>`);
  $('crea').onclick=()=>{A();history.replaceState(null,'','#tele');abrirTele()};
  $('cod').oninput=e=>{const c=codigoDe(e.target.value);if(c!==e.target.value)e.target.value=c};
  $('une').onsubmit=e=>{e.preventDefault();const c=codigoDe($('cod').value);if(c.length<4){toast('Son 4 letras');return}location.hash=c}}

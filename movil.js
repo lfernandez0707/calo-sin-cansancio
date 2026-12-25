@@ -5,17 +5,18 @@ const yo=()=>E&&E.js.find(p=>p.id===M.id);
 const vibra=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(p)}catch(e){}};
 async function abrirMovil(codigo){
  document.body.classList.add('enmovil');mvVentana();mvOlvida(codigo);let id=memo('id-'+codigo);
- M={codigo,id,n:memo('nombre')||'',quien:Personajes.vale(memo('cara'))?memo('cara'):'',dentro:!!id,ses:azar(4),red:false,ini:Date.now(),redT:0,renueva:0,cada:12000};if(!id)M.id=azar(8);
+ M={codigo,id,n:memo('nombre')||'',quien:Personajes.vale(memo('cara'))?memo('cara'):'',dentro:!!id,ses:azar(4),red:false,ini:Date.now(),redT:0,renueva:0,cada:12000};if(!id)M.id=azar(8);else despierta();/* también al recargar: el permiso de pantalla encendida no sobrevive */
  pintarM();
  try{redM=await conectar(codigo,false,oirM,v=>{if(v&&!M.red)M.redT=Date.now();M.red=v;if(v&&M.dentro&&!M.echado){hola(1);mvReenvia()}marca()})}catch(e){$('app').innerHTML='<section class="hoja mov"><h2>No se puede conectar</h2><p>Este navegador no deja cifrar los mensajes. Abre el enlace con https o en Chrome o Safari.</p></section>';return}
  setInterval(()=>{if(M.echado)return;if(M.dentro)hola();mvReenvia();mvRepManda();
   const t=Date.now();if(ultT&&t-ultT>9000&&t-M.renueva>M.cada){M.renueva=t;M.cada=Math.min(30000,M.cada*1.5);redM.renovar(8000)}},2500);
  setInterval(()=>{mvReloj();marca()},300);
  const vuelve=()=>{if(document.hidden)return;if(Date.now()-ultT>5000)M.vuelta=Date.now();redM.renovar(6000);if(M.dentro&&!M.echado)hola(1);mvReenvia();despierta();marca()};
- document.addEventListener('visibilitychange',vuelve);addEventListener('pageshow',e=>{if(e.persisted)vuelve()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)mvGuarda();else vuelve()});addEventListener('pagehide',()=>mvGuarda());addEventListener('pageshow',e=>{if(e.persisted)vuelve()});
+ document.addEventListener('resume',vuelve);/* Chrome: la página congelada vuelve a andar */
  addEventListener('online',vuelve);addEventListener('offline',marca);
 }
-let wl=null;async function despierta(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+const despierta=()=>Vuelta.enciende();
 const hola=ya=>redM&&redM.decir({t:'hola',id:M.id,n:M.n,f:(M.f===undefined?memo('cara'):M.f)||undefined,ses:M.ses,toma:M.mio?0:1,ya:ya||!E?1:0});
 /* lo escrito y lo enviado se guardan en el móvil: sobreviven a una recarga */
 const mvGuarda=()=>{if(M&&E)memo('est-'+M.codigo,JSON.stringify({k:E.k,f:E.fase,bor,env,pend}))};
@@ -57,6 +58,7 @@ function oirM(m){
  if(!p){M.llena=m.js.length>=AFORO;M.sin=M.sin||Date.now();if(!M.llena)hola(1);pintarM();marca();return}M.sin=0;
  if(M.nuevo){M.nuevo=false;if(!p.g&&p.n.toLowerCase()!==M.n.toLowerCase())toast('Ese nombre ya estaba: aquí eres '+p.n);if(Personajes.vale(M.f)&&!p.g&&p.f!==M.f){M.f='';memo('cara','');toast('Ese personaje lo acaba de coger otra persona. Elige otro.');
   if(m.fase==='sala'){redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}M.id=azar(8);M.dentro=M.mio=false;M.quien='';pintarM();marca();return}}}
+ {const y=Juntos.yoSoy(p)||p;Vuelta.apunta('juego',M.codigo,y.n,y.f)}
  Juntos.esMio(p);const paso=m.k+m.fase,cambia=M.paso!==paso,primera=!M.paso;
  if(cambia){
   if(primera){let g=null;try{g=JSON.parse(memo('est-'+M.codigo))}catch(e){}if(g&&g.k===m.k){pend=g.pend;env=g.env;bor=g.bor||{};M.pk=g.k}}
@@ -248,14 +250,15 @@ const ACM={
  ver(){M.visto=E.k;pintarM()},
  tapa(){M.visto='';pintarM()},
  quien(b){const i=b.dataset.id,n=$('nom'),x=mvLleva(i);M.quien=i;M.dup='';M.quiere=false;mvNombre('');vibra(15);n.value=Personajes.vale(i)&&mvSabe(i)||(Object.values(E.fam||{}).includes(memo('nombre'))?'':memo('nombre')||'');
-  mvFamilia();if(x)mvRepe(x.n);scrollTo(0,0);if(i&&!n.value)n.focus()},
+  mvFamilia();if(x&&(x.on||x.sin))mvRepe(x.n);/* si está dormida, «¡Soy…!» ya la recupera */scrollTo(0,0);if(i&&!n.value)n.focus()},
  entra(){const n=(s=>{let r='';for(const c of s){if(r.length+c.length>14)break;r+=c}return r.trim()})($('nom').value.trim().replace(/\s+/g,' '));/* como la tele (14 unidades), sin partir un emoji: Safari deja escribir más */M.n=n;M.quiere=false;if(!n){mvNombre('Escribe tu nombre para entrar.');$('nom').focus();return}
   if(!E||Date.now()-ultT>15000){if($('mvsala').classList.contains('mal')){mvNombre('Todavía no podemos entrar: mira el aviso de arriba.');return}M.quiere=true;mvNombre('Entrarás en cuanto encontremos la sala…');return}
   if(E.js.length>=AFORO){mvNombre(`La sala está llena: caben ${AFORO} jugadores.`);return}
-  const x=mvLleva(M.quien);if(!(x&&x.sin)&&mvRepe(x?x.n:n)){$('nom').focus();return}/* apuntado en la tele sin móvil: entra directo en su equipo */M.f=Personajes.vale(M.quien)?M.quien:Retrato.vale(memo('cara'))?memo('cara'):'';M.nuevo=true;mvEntra()},
+  const x=mvLleva(M.quien);if(x&&!x.sin&&!x.on)return ACM.recupera({dataset:{id:x.id||x.i}});/* su cara está dormida: es quien vuelve con otro móvil o con otro navegador */
+  if(!(x&&x.sin)&&mvRepe(x?x.n:n)){$('nom').focus();return}/* apuntado en la tele sin móvil: entra directo en su equipo */M.f=Personajes.vale(M.quien)?M.quien:Retrato.vale(memo('cara'))?memo('cara'):'';M.nuevo=true;mvEntra()},
  aqui(){M.echado=false;M.mio=false;hola(1);pintarM()},
  recupera(b){const x=mvQuienes().find(p=>(p.id||p.i)===b.dataset.id);if(!x)return;if(x.id)M.id=x.id;/* si iba en un grupo sin móvil, la tele le suma este por su nombre */M.mio=false;M.n=x.n;M.f=typeof x.f==='string'?x.f:'';mvEntra()},
- sal(){const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
+ sal(){Vuelta.olvida('juego');const va=M.dentro&&E&&E.fase==='sala'&&redM&&redM.vivo();M.dentro=false;if(va)redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);location.reload()},va?400:0)},
  cara(){const p=E.js.find(x=>x.id===M.id);const q=p&&Juntos.yoSoy(p);if(p)Taller.abre(q.f,p.c,c=>{if(c===q.f)return;M.f=c;memo('cara',c);mvDice({t:'cara',id:M.id,f:c})},mvQuienes().filter(x=>x.id!==M.id).map(x=>x.f))},
  sig(b){if(!mvDice({t:'sig',id:M.id,k:E.k,fase:E.fase,p:E.fase==='isla'?''+E.isla.num:E.fase==='jugar'&&E.d.paso||''}))return;b.disabled=true;setTimeout(()=>b.disabled=false,2500);vibra(30)},
  salta(b){M.salta={k:E.k+E.fase,q:b.dataset.q};pintarM()},
