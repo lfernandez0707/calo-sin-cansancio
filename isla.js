@@ -425,11 +425,12 @@ const Isla=(()=>{
   enTurno,pasa:()=>pasaTurno(),
   mueve(id,d){const s=G.isla;if(!aqui()||s.paso==='cima')return false;I.mover(s,id,d);tick();pinta();emitir()},
   /* le toca a esa ficha, con los dados que sacó en el minijuego */
-  toca(id){const s=G.isla,k=s.orden.findIndex(o=>o.id===id);if(!enTurno()||k<0)return false;s.i=k;s.otra=0;s.c=null;s.anda=[];s.paso='turno';s.num++;tras()},
-  antes:()=>aqui()&&!!I.turnoAntes,atras(){const s=G.isla;if(I.turnoAntes(s)===false)return false;s.resp={};demora=null;visto=-1;if(s.paso==='turno')tirador(1);pinta();emitir()},
+  toca(id){const s=G.isla,k=s.orden.findIndex(o=>o.id===id);if(!enTurno()||k<0)return false;if(I.apunta)I.apunta(s);if(s.ctl)s.ctl=null;s.i=k;s.otra=0;s.c=null;s.anda=[];s.paso='turno';s.num++;tras()},
+  /* turnoAntes y decide de este archivo, si están, dejan además la tele en ese paso */
+  antes:()=>I.puedeAntes?va()&&!G.prueba&&(aqui()||!!G.isla.mini)&&I.puedeAntes(G.isla):aqui()&&!!I.turnoAntes,atras(){if(typeof turnoAntes==='function')return turnoAntes();const s=G.isla;if(I.turnoAntes(s)===false)return false;s.resp={};demora=null;visto=-1;if(s.paso==='turno')tirador(1);pinta();emitir()},
   /* el reto, por superado o por fallado; vale también cuando ya se ha dicho que no */
-  reto:()=>aqui()&&['reto','retofin'].includes(G.isla.paso),
-  decide(ok){const s=G.isla;if(!this.reto())return false;if(s.paso==='retofin'){s.c.ok=ok?1:0;s.num++;pinta();emitir();return}if(I.decide)I.decide(s,ok);else I.resuelve(s,ok);tras()},
+  reto:()=>aqui()&&(I.puedeDecidir?I.puedeDecidir(G.isla):['reto','retofin'].includes(G.isla.paso)),
+  decide(ok){const s=G.isla;if(!this.reto())return false;if(typeof decide==='function')return decide(ok);if(s.paso==='retofin'){s.c.ok=ok?1:0;s.num++;pinta();emitir();return}if(I.decide)I.decide(s,ok);else I.resuelve(s,ok);tras()},
   duelo:()=>duelo1()?deDuelo():null,ganaDuelo(id){if(!duelo1())return false;I.resuelve(G.isla,id);tras()},
   /* otro minijuego para lo mismo: la ronda, el duelo o uno contra todos. En «uno contra todos» valen también los de siempre: con ellos la ficha tiene que quedar por delante de todas */
   otros(){const t=tipoAhora();if(!t)return[];const no=aqui()?'':G.juego;return[...valen(t,t==='duelo'?deDuelo():null),...(t==='contra'?valen('todos'):[])].filter((j,i,l)=>j.id!==no&&l.indexOf(j)===i)},

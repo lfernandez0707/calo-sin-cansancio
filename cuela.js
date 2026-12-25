@@ -276,7 +276,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   eq:['Sale un dato curioso con un hueco. Cada equipo lo rellena con una mentira que suene a verdad. Si no se os ocurre, pedid una idea.','La tele mezcla la verdad con todas las trolas. Votad la que creáis verdadera: la propia no vale.','Dar con la verdad da 4 turrones.','Cada equipo que pique en vuestra trola os da 1 turrón, hasta 4.']});
  DIB.cuela=()=>dibu(`<path d="M22 58q0-32 78-32t78 32v46q0 32-78 32-12 0-22-1l-34 34 6-40q-28-8-28-25Z" fill="#fff6dc"/><path d="M46 62h64M46 84h26" stroke-width="7"/><path d="M80 74h74v24H80Z" fill="#f0b428"/><path d="M90 88h10M108 88h10M126 88h10" stroke-width="5"/><path d="M116 184q-4-34 26-36t30 36Z" fill="#c8281c"/><circle cx="142" cy="132" r="25" fill="#f2b896"/><path d="M117 128q0-26 26-26t24 24q-20-10-50 2Z" fill="#221c15"/><path d="M122 130h16v9h-16ZM146 130h16v9h-16ZM138 134h8" fill="#221c15" stroke-width="3"/><path d="M132 146q10 7 20 0" stroke-width="4"/>`);
  /* lo que admite el mando de la tele (mando.js) */
- JUEGOS.at(-1).mando={valida:1,/* se corrige el voto; lo que alguien escribió se quita tocándolo en la votación */
+ JUEGOS.at(-1).mando={rehace:1,valida:1,/* se corrige el voto; lo que alguien escribió se quita tocándolo en la votación */
   recalcula:(R,s,q)=>{const O=G.cue&&G.cue.ops;if(!O)return{};const v=O.find(o=>o.si);s.forEach(i=>R[i]=v.k);O.forEach(o=>o.v=Object.keys(R).filter(i=>R[i]===o.k));const p=puntos(O,R);q.forEach(i=>delete p[i]);return p}};
  return{DATOS,lima,igual,acierta,puntos,plantea,juega:juegaP,recibe,oye,cierra,destape,tele,fin:desenlace,cambiaId,quita,movil,pie:pieM,borra,picadas}
 })();

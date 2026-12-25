@@ -281,7 +281,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={contestan:()=>G.fase==='votar'?lista().filter(p=>!(G.d.act||[]).includes(p.id)).map(p=>p.id):[],valida:1,
   bandos:()=>{const a=G.d.act||[];return a.length?[{n:G.d.quien,c:color(),ids:a},{n:'los demás',ids:lista().map(p=>p.id).filter(i=>!a.includes(i))}]:[]},
-  recalcula:(R,s,q)=>{const d=G.d;if(d.nula||!manda0()||!d.res)return{};if(s.some(i=>d.act.includes(i)))logra(1);else if(q.some(i=>d.act.includes(i)))logra(0);q.forEach(i=>delete d.res[i]);s.forEach(i=>{if(!d.act.includes(i))d.res[i]=logrado()?'si':'no'});paga();return null},
+  recalcula:(R,s,q)=>{const d=G.d;if(d.nula||!manda0()||!d.res)return{};if(s.some(i=>d.act.includes(i)))logra(1);else if(q.some(i=>d.act.includes(i)))logra(0);d.res=Object.fromEntries(Object.entries(R).filter(([i,v])=>(v==='si'||v==='no')&&!d.act.includes(i)));s.forEach(i=>{if(!d.act.includes(i))d.res[i]=logrado()?'si':'no'});paga();return null},
   turno:()=>{const d=G.d;if(!mia()||!['votar','juicio'].includes(G.fase))return[];return[{k:'act',t:'Actúa',va:d.prota,l:lista().map(p=>[p.id,p.n])},...(G.fase==='juicio'?[{k:'jz',t:'Hace de juez',va:d.juez,l:jueces().map(p=>[p.id,p.n])}]:[])]},
   pon:(k,i)=>{const d=G.d;if(k==='jz'){d.juez=i;d.sq=0;ve();return}
    d.act.forEach(x=>delete G.resp[x]);d.prota=i;d.act=bando(i);d.quien=nombre(i);G.ult.sub=i;d.pu=[{id:i,v:manda0().v,n:d.quien},...d.pu.slice(1)];if(d.res)d.act.forEach(x=>delete d.res[x]);if(G.fase==='votar')d.act.forEach(x=>G.resp[x]='actúa');else{d.est='listos';d.c=0;d.ok=0;d.queda=0;d.juez=juez();reloj0(LISTOS)}ve()},
