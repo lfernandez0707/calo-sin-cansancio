@@ -436,7 +436,7 @@ const Isla=(()=>{
   otros(){const t=tipoAhora();if(!t)return[];const no=aqui()?'':G.juego;return[...valen(t,t==='duelo'?deDuelo():null),...(t==='contra'?valen('todos'):[])].filter((j,i,l)=>j.id!==no&&l.indexOf(j)===i)},
   otro(id){
    const s=G.isla,t=tipoAhora(),l=this.otros();if(!t||!l.length)return false;const m=l.filter(j=>G.cfg.juegos.includes(j.id)),v=m.length?m:l,q=v.filter(j=>!s.hechos.includes(j.id)),de=q.length?q:v,j=id?l.find(j=>j.id===id):de[Math.floor(rnd()*de.length)];if(!j)return false;
-   IslaFx.quita();if(aqui()){if(t==='todos'){s.guia=0;s.paso='juego';s.num++}else{s.preg=null;s.resp={}}}else G.hechos.pop();
+   IslaFx.quita();if(aqui()){if(t==='todos'){s.guia=0;delete s.tres;/* lo que se estaba eligiendo (isla-elige.js) */s.paso='juego';s.num++}else{s.preg=null;s.resp={}}}else G.hechos.pop();
    s.mini=t==='todos'?'':j.id;arranca(j,!!id)}};
  function pasaTurno(){const s=G.isla;if(['mapa','orden','cima'].includes(s.paso))return;const v=I.actual(s);I.apunta(s);s.i++;s.otra=0;s.c=s.ctl=null;s.anda=[];s.num++;if(s.i>=s.orden.length){s.r++;s.paso='mapa'}else s.paso='turno';toast('Pasa el turno de '+quien(v).n);tras()}
  /* para el mando. Hacen lo mismo que IslaMotor.turnoAntes y decide, y además dejan la tele en ese paso, aunque haya un duelo en marcha. Devuelven si se ha podido */
