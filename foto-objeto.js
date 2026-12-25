@@ -39,6 +39,7 @@ carro-compra|Carro de la compra
 cocodrilo|Dientes de un cocodrilo del Nilo
 cola-cao|Cola Cao
 coliseo|El Coliseo de Roma
+cometa|Una cometa
 concorde|El Concorde, de Nueva York a Londres, en su récord|El avión Concorde
 condor|Un cóndor de los Andes
 conecta-4|Conecta 4
@@ -92,6 +93,7 @@ microondas|El horno microondas
 mikado|Mikado
 mini|El Mini original
 monopoly|Monopoly|El Monopoly
+muelle|Muelle de colores
 nancy|Muñeca Nancy
 natillas|Natillas de vainilla
 neptuno|El planeta Neptuno
@@ -125,6 +127,7 @@ tabla-planchar|Tabla de planchar
 taj-mahal|El Taj Mahal de la India
 tamagotchi|Tamagotchi
 telefono|El teléfono
+telefono-ruedas|Teléfono con cara y ruedas
 tiburon|Los tiburones
 tiranosaurio|Un tiranosaurio, hasta la cadera
 titanic|El Titanic
@@ -148,4 +151,4 @@ yegua|El embarazo de una yegua
  /* con el cartel puesto, las del juego que viene */
  const COSAS={precio:()=>Precio.P.map(p=>p.n),pesa:()=>Pesa.P.flatMap(p=>p.l.map(o=>o.n))};
  const prepara=j=>{if(COSAS[j])trae(COSAS[j]())};
- return{LISTA,de,prepara}})();
+ return{LISTA,de,hay:n=>DE.has(n),prepara}})();

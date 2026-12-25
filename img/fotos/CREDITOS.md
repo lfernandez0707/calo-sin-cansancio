@@ -37,6 +37,7 @@ Todas son libres. Se han recortado, reducido y pasado a WebP. Las marcas son de 
 - `cocodrilo.webp`: [NileCrocodile.jpg](https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg), Dewet, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `cola-cao.webp`: [Cola Cao Original](https://world.openfoodfacts.org/product/8410014468628), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - `coliseo.webp`: [Colosseo 2020.jpg](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg), FeaturedPics, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `cometa.webp`: [Kite (2793063386).jpg](https://commons.wikimedia.org/wiki/File:Kite_(2793063386).jpg), Brian Snelson, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - `concorde.webp`: [British Airways Concorde G-BOAC 03.jpg](https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg), Eduard Marmet, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `condor.webp`: [AndeanCondorMale.jpg](https://commons.wikimedia.org/wiki/File:AndeanCondorMale.jpg), Greg Hume, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `conecta-4.webp`: [Connect 4 (8417028000).jpg](https://commons.wikimedia.org/wiki/File:Connect_4_(8417028000).jpg), James Petts from London, England, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
@@ -90,6 +91,7 @@ Todas son libres. Se han recortado, reducido y pasado a WebP. Las marcas son de 
 - `mikado.webp`: [Mikadospiel W.jpg](https://commons.wikimedia.org/wiki/File:Mikadospiel_W.jpg), User:Fornax, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `mini.webp`: [Morris Mini-Minor 1959 (621 AOK).jpg](https://commons.wikimedia.org/wiki/File:Morris_Mini-Minor_1959_(621_AOK).jpg), DeFacto, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
 - `monopoly.webp`: [German Monopoly board in the middle of a game.jpg](https://commons.wikimedia.org/wiki/File:German_Monopoly_board_in_the_middle_of_a_game.jpg), Horst Frank, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- `muelle.webp`: [Slinky toy.jpg](https://commons.wikimedia.org/wiki/File:Slinky_toy.jpg), Fitrah 9131, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 - `nancy.webp`: [Expo Nancy, 40 años.jpg](https://commons.wikimedia.org/wiki/File:Expo_Nancy,_40_a%C3%B1os.jpg), a_marga, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `natillas.webp`: [Natillas Vainilla](https://world.openfoodfacts.org/product/8480000681379), Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - `neptuno.webp`: [Neptune Voyager2 color calibrated.png](https://commons.wikimedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png), NASA / Voyager 2 / PDS / OPUS / Ardenau4, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
@@ -123,6 +125,7 @@ Todas son libres. Se han recortado, reducido y pasado a WebP. Las marcas son de 
 - `taj-mahal.webp`: [Taj Mahal (Edited).jpeg](https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg), Yann; edited by Jim Carter, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `tamagotchi.webp`: [Gele tamagotchi, objectnr 78041.JPG](https://commons.wikimedia.org/wiki/File:Gele_tamagotchi,_objectnr_78041.JPG), Museum Rotterdam, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `telefono.webp`: [Telefon BW 2012-02-18 13-44-32.JPG](https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG), Berthold Werner, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `telefono-ruedas.webp`: [Toys 2009-046-086 (9621189473).jpg](https://commons.wikimedia.org/wiki/File:Toys_2009-046-086_(9621189473).jpg), Studio Alijn, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - `tiburon.webp`: [Corl0207 (28225976491).jpg](https://commons.wikimedia.org/wiki/File:Corl0207_(28225976491).jpg), NOAA Photo Library, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - `tiranosaurio.webp`: [Tyrannosaurus Rex Holotype.jpg](https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg), ScottRobertAnselmo, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `titanic.webp`: [RMS Titanic 3 (cropped to ship).jpg](https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg), Francis Godolphin Osbourne Stuart, Public domain
