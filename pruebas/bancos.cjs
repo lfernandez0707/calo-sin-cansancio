@@ -46,6 +46,10 @@ const res=[];
 {const l=plano(N.reto);l.forEach(t=>{limpio(t,75,'reto');A(!/[.?!]$/.test(t),t)});A(l.length>=110);unicas(l,'reto');res.push(`reto ${l.length}`)}
 {const l=plano(N.quien);l.forEach(x=>{pregunta(x.q,'quién');A(x.m,x.q)});A(l.length>=100);unicas(l.map(x=>x.q),'quién');res.push(`quién ${l.length}`)}
 {const m=/const IDEAS=\[([^\]]*)\]/.exec(lee('dibujo.js'));A(m);const l=vm.runInNewContext('['+m[1]+']');l.forEach(t=>limpio(t,60,'dibujo'));A(l.length>=80);unicas(l,'dibujo');res.push(`dibujo ${l.length}`)}
+/* cada foto existe, pesa poco, tiene créditos y es de algo que está en un banco; y no sobra ninguna en la carpeta */
+{const l=filas('foto-objeto.js','LISTA=`'),dir=path.join(__dirname,'..','img/fotos'),cr=lee('img/fotos/CREDITOS.md'),hay=new Set([...filas('precio.js','const P=`').map(x=>x[2]),...filas('pesa.js','const P=`').flatMap(x=>[x[2],x[5]])]),de=new Set();
+ l.forEach(([f,...n])=>{A(fs.statSync(path.join(dir,f+'.webp')).size<=60*1024,'foto grande: '+f);A(cr.includes('`'+f+'.webp`'),'foto sin créditos: '+f);A(n.length,f);n.forEach(x=>{A(hay.has(x),'foto de algo que no está: '+x);A(!de.has(x),'dos fotos: '+x);de.add(x)})});
+ fs.readdirSync(dir).filter(f=>f.endsWith('.webp')).forEach(f=>A(l.some(x=>x[0]+'.webp'===f),'foto sin usar: '+f));res.push(`fotos ${l.length}`)}
 /* ---- sacar de verdad: con el historial vacío, cien seguidas y ninguna repetida ---- */
 {const ya=new Set();for(let i=0;i<100;i++){const x=P.cerca(1+i%3);A(!ya.has(x.q),'sale dos veces: '+x.q);ya.add(x.q)}}
 console.log(res.join(' · ')+'. Todo bien');
