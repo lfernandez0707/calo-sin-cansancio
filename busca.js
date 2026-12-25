@@ -54,7 +54,8 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   const q='Trae '+encargo(),a=G.d;
   if(a.sale)return{...a,q,van:[],no:[]};/* otro encargo en la misma ronda: siguen los mismos */
   G.d={sale:[],van:[],no:[]};
-  if(suelto()){G.d.juez=nuevo();G.d.sale=js.filter(p=>p.id!==G.d.juez&&!p.sen).map(p=>p.id)}
+  if(sinArb()){if(unMovil()){G.d.sale=js.map(p=>p.id);G.d.rep=Object.fromEntries(js.map(p=>[p.id,saleRep(p,[])]))}else G.d.sale=porEquipos()?equipos().map(e=>saleDe(e.i,[])).filter(Boolean):js.filter(p=>!p.sen).map(p=>p.id);G.d.juez=''}
+  else if(suelto()){G.d.juez=nuevo();G.d.sale=js.filter(p=>p.id!==G.d.juez&&!p.sen).map(p=>p.id)}
   else{if(unMovil()){G.d.sale=js.map(p=>p.id);G.d.rep=Object.fromEntries(js.map(p=>[p.id,saleRep(p,[])]))}
    else G.d.sale=equipos().map(e=>saleDe(e.i,[])).filter(Boolean);
    G.d.juez=nuevo()}
@@ -87,7 +88,7 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   if(m.a==='sit')sienta(p,m.i,!!m.si);else if(m.a==='paso'&&m.k===G.k&&G.fase==='jugar')pasa(p,m.de);return true}
  function cierra(){
   const d=G.d;d.op=d.van.filter(i=>G.j[i]).map(id=>({id,si:true}));d.ori='';if(!d.op.length){puntua();return}
-  if(!G.j[d.juez]||!vivo(G.j[d.juez]))d.juez=nuevo();fase('juicio')}
+  if(!Votos.abre()&&(!G.j[d.juez]||!vivo(G.j[d.juez])))d.juez=nuevo();fase('juicio')}
  function marca(id,i,v){
   const d=G.d,o=d.op.find(o=>o.id===id);if(!o)return;if(i==='o'){d.ori=v?id:'';if(v)o.si=true}else{o.si=v;if(!v&&d.ori===id)d.ori=''}tick();repinta();emitir()}
  /* sueltos, quien juzga o se queda sentado cobra la media de quienes buscan; por equipos, los compañeros cobran la mitad */
@@ -103,13 +104,13 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
  /* ---- pantallas de la tele ---- */
  const col=n=>n<4?1:n<9?2:3;
  const chapas=()=>salen().map(p=>{const i=G.d.van.indexOf(p.id),no=G.resp[p.id]==='paso';return `<button data-b="tengo" data-id="${esc(p.id)}" class="${i>=0?'ya':no?'no':''}" style="--c:${p.c}" ${i>=0?'disabled':''}>${caraDe(p)}<span><b>${esc(nomRep(p.id))}</b>${unMovil()?`<small>${esc(p.n)}</small>`:porEquipos()?`<small>${esc(EQUIPOS[p.e].n)}</small>`:''}</span>${i>=0?`<i>${i+1}º</i>`:no?'<em>Pasa</em>':''}</button>`}).join('');
- const mesa=()=>G.d.op.map((o,i)=>{const p=G.j[o.id];return p?`<div class="${o.si?'':'no'}" style="--c:${p.c}"><i>${i+1}º</i>${caraDe(p)}<b>${esc(nomRep(p.id))}</b><button data-b="vale" data-id="${esc(p.id)}" aria-pressed="${!!o.si}">${o.si?'✓ Vale':'✗ No vale'}</button><button data-b="ori" data-id="${esc(p.id)}" aria-pressed="${G.d.ori===o.id}" aria-label="El más original">★<span> Original</span></button></div>`:''}).join('');
+ const mesa=()=>G.d.op.map((o,i)=>{const p=G.j[o.id];return p?`<div class="${o.si?'':'no'}" style="--c:${p.c}"><i>${i+1}º</i>${caraDe(p)}<b>${esc(nomRep(p.id))}</b>${G.d.vt?'':`<button data-b="vale" data-id="${esc(p.id)}" aria-pressed="${!!o.si}">${o.si?'✓ Vale':'✗ No vale'}</button><button data-b="ori" data-id="${esc(p.id)}" aria-pressed="${G.d.ori===o.id}" aria-label="El más original">★<span> Original</span></button>`}</div>`:''}).join('');
  function repinta(){const a=$('bul'),b=$('bum');if(a&&G.fase==='jugar'){a.innerHTML=chapas();a.className='bul c'+Math.min(4,Math.ceil(salen().length/4));const j=$('buj');if(j)j.textContent=nomJuez();encaja()}if(b&&G.fase==='juicio'){b.innerHTML=mesa();encaja()}}
- const teleBusca=()=>`<section class="hoja juego">${cab(juego('busca').name)}<div class="centro"><div class="card buc"><div class="q">${esc(G.d.q)}</div><div id="bul" class="bul c${Math.min(4,Math.ceil(salen().length/4))}">${chapas()}</div><p class="q2">Al volver, pulsad «¡Lo tengo!» en el móvil. Juzga <b id="buj">${esc(nomJuez())}</b>.</p><p class="note">${NORMA}</p></div></div>${reloj()}<button class="btn sm ghost otra" data-t="otra">Cambiar encargo</button></section>`;
- const teleJuicio=()=>`<section class="hoja juego">${cab(juego('busca').name)}<div class="centro"><div class="card buc"><div class="q2">${esc(G.d.q)}</div><p class="lema">¡Enseñad lo que traéis!</p><div id="bum" class="bum" style="--co:${col(G.d.op.length)}">${mesa()}</div></div></div>${pie(`<span class="note">Decide <b>${esc(nomJuez())}</b>, en su móvil o tocando aquí: si vale y cuál es el más original.${G.d.op.some(o=>o.id===G.d.juez)?' Lo suyo lo decidís entre todos en la tele.':''}</span>`)}</section>`;
+ const teleBusca=()=>`<section class="hoja juego">${cab(juego('busca').name)}<div class="centro"><div class="card buc"><div class="q">${esc(G.d.q)}</div><div id="bul" class="bul c${Math.min(4,Math.ceil(salen().length/4))}">${chapas()}</div><p class="q2">Al volver, pulsad «¡Lo tengo!» en el móvil. ${sinArb()?'Juzgáis entre todos.':`Juzga <b id="buj">${esc(nomJuez())}</b>.`}</p><p class="note">${NORMA}</p></div></div>${reloj()}<button class="btn sm ghost otra" data-t="otra">Cambiar encargo</button></section>`;
+ const teleJuicio=()=>`<section class="hoja juego">${cab(juego('busca').name)}<div class="centro"><div class="card buc"><div class="q2">${esc(G.d.q)}</div><p class="lema">¡Enseñad lo que traéis!</p><div id="bum" class="bum" style="--co:${col(G.d.op.length)}">${mesa()}</div></div></div>${G.d.vt?reloj()+pie(Votos.nota()):pie(`<span class="note">Decide <b>${esc(nomJuez())}</b>, en su móvil o tocando aquí: si vale y cuál es el más original.${G.d.op.some(o=>o.id===G.d.juez)?' Lo suyo lo decidís entre todos en la tele.':''}</span>`)}</section>`;
  function teleReveal(){
   const d=G.d,pts=d.pts||{},op=(d.op||[]).filter(o=>G.j[o.id]).sort((a,b)=>(pts[b.id]||0)-(pts[a.id]||0)),x=lista().filter(p=>pts[p.id]&&!op.some(o=>o.id===p.id));
-  const extra=!x.length?'':suelto()?`<p><b>+${pts[x[0].id]}</b> De juez, la media: ${x.map(p=>esc(p.n)).join(', ')}</p>`:'<p>Sus compañeros de equipo cobran la mitad.</p>';
+  const extra=!x.length?'':suelto()?`<p><b>+${pts[x[0].id]}</b> ${sinArb()?'Sentados':'De juez'}, la media: ${x.map(p=>esc(p.n)).join(', ')}</p>`:'<p>Sus compañeros de equipo cobran la mitad.</p>';
   return `<div class="card"><div class="q2">${esc(d.q)}</div><div class="ans m">${esc(d.sol||'')}</div><div class="filas ${op.length>8?'densas':''}">${op.map((o,k)=>fila(o.id,unMovil()?nomRep(o.id)+(o.si?'':': no vale'):porEquipos()&&!o.si?EQUIPOS[G.j[o.id].e].n+': no vale':porEquipos()?EQUIPOS[G.j[o.id].e].n:o.si?'':'No vale',0,k)).join('')}</div>${extra?`<div class="cobros">${extra}</div>`:''}</div>`}
  /* en la tele también se puede apuntar a quien no lleve el móvil encima, y juzgar */
  document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||!G||eligiendo||G.juego!=='busca')return;const {id}=b.dataset,t=b.dataset.b,o=(G.d.op||[]).find(o=>o.id===id);A();
@@ -121,9 +122,9 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
  /* quedarse sentado o volver a buscar; en el móvil del equipo se toca a cada persona */
  function silla(p){
   if(E.uno){const m=p.m||[];if(m.length<2)return '';const quedan=m.filter(x=>!sen().includes(x.i)).length;
-   return `<div class="busi"><h3>¿Quién se queda sentado de juez?</h3><div>${m.map(x=>{const si=sen().includes(x.i);return `<button data-m="bsit" data-id="${esc(x.i)}" data-si="${si?'':1}" aria-pressed="${si}" ${!si&&quedan<2?'disabled':''}>${esc(x.n)}</button>`}).join('')}</div></div>`}
+   return `<div class="busi"><h3>¿Quién se queda sentado${E.sa?'':' de juez'}?</h3><div>${m.map(x=>{const si=sen().includes(x.i);return `<button data-m="bsit" data-id="${esc(x.i)}" data-si="${si?'':1}" aria-pressed="${si}" ${!si&&quedan<2?'disabled':''}>${esc(x.n)}</button>`}).join('')}</div></div>`}
   const si=sen().includes(M.id),eq=E.eq.length,otros=E.js.filter(x=>x.id!==M.id&&x.on&&!sen().includes(x.id)&&(!eq||x.e===p.e)).length;
-  return si?'<button class="btn ghost" data-m="bsit" data-si="">Volver a buscar</button>':otros<(eq?1:2)?'':'<button class="btn ghost" data-m="bsit" data-si="1">Quedarme de juez</button>'}
+  return si?'<button class="btn ghost" data-m="bsit" data-si="">Volver a buscar</button>':otros<(eq?1:2)?'':'<button class="btn ghost" data-m="bsit" data-si="1">'+(E.sa?'Quedarme sentado':'Quedarme de juez')+'</button>'}
  const paso=(de,t)=>`<button class="btn ghost" data-m="bpaso" data-de="${esc(de)}">${t}</button>`;
  function buscar(p){
   const d=E.d,eq=E.eq.length,sale=d.sale||[],i=(d.van||[]).indexOf(M.id),m=mvRepDe(p),jz=d.juez===M.id;
@@ -135,7 +136,7 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   if(jz)return['d',`<div class="pm"><h2>Eres el juez</h2>${tiempo()}</div><p class="qm">${esc(d.q)}</p><p>Sigue sentado. Cuando vuelvan, decides si vale lo que traen y qué es lo más original.</p>${silla(p)}`];
   const c=eq&&E.js.find(x=>x.e===p.e&&sale.includes(x.id));
   if(c)return['e'+c.id,`<div class="pm"><h2>Sale ${esc(c.n)}</h2>${tiempo()}</div><p class="qm">${esc(d.q)}</p><p>${(d.van||[]).includes(c.id)?'¡Ya lo tiene!':'¡Dale ideas a voces!'} Lo que gane también os da turrones.</p>${(d.van||[]).includes(c.id)||c.ok?'':paso(c.id,'Que salga otra persona')}${silla(p)}`];
-  return['f',`<div class="pm"><h2>${sen().includes(M.id)?'Estás en el jurado':'Esta ronda, a mirar'}</h2>${tiempo()}</div><p class="qm">${esc(d.q)}</p><p>${d.juez?'Juzga '+esc(nom(d.juez))+': ayúdale a decidir.':''}</p>${silla(p)}`]}
+  return['f',`<div class="pm"><h2>${sen().includes(M.id)?E.sa?'Te quedas sentado':'Estás en el jurado':'Esta ronda, a mirar'}</h2>${tiempo()}</div><p class="qm">${esc(d.q)}</p><p>${d.juez?'Juzga '+esc(nom(d.juez))+': ayúdale a decidir.':E.sa?'Luego votáis entre todos.':''}</p>${silla(p)}`]}
  function juzgar(){
   const d=E.d;if(d.juez!==M.id)return(d.van||[]).includes(M.id)?espera('¡Enséñalo!','Decide '+esc(d.jn||nom(d.juez))+'.',1):espera('Toca decidir','Mira lo que han traído.',4);
   return `<h2>${d.jn?esc(d.jn)+', ¿vale':'¿Vale'} lo que traen?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>{const mio=o.id===M.id,n=esc(nom(o.id));return `<div class="buz ${o.si?'':'no'}"><b>${n}${mio?' <small>Lo vuestro se decide en la tele</small>':''}</b><button data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" aria-label="${n}: ${o.si?'vale':'no vale'}" ${mio?'disabled':''}>${o.si?'✓ Vale':'✗ No vale'}</button><button data-m="bori" data-id="${esc(o.id)}" data-no="${d.ori===o.id?'':1}" aria-pressed="${d.ori===o.id}" aria-label="${n}: el más original" ${mio?'disabled':''}>★ Original</button></div>`}).join('')}<p class="note">${d.ori?'':'Toca la estrella del más original: son '+ORIGINAL+' turrones más.'}</p><button class="btn big red" data-m="listo">Dar los turrones</button>`}
@@ -153,7 +154,8 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   suelto:['La tele pide algo. Buscadlo por la casa y, al volver, pulsad «¡Lo tengo!» en el móvil.','Un juez, que va rotando, decide si vale y cuál es el más original.'+SENTADO,PAGA+' El juez cobra la media.',OJO],
   eq:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y cuál es el más original.'+SENTADO,PAGA+' Sus compañeros, la mitad.',OJO],
   uno:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y qué es lo más original. Quien prefiera estar sentado puede ser juez fijo.',PAGA,OJO]};
- JUEGOS.push({id:'busca',seg:120,name:'Busca y trae',wl:['Busca','y trae'],color:'#c2571a',get min(){return G&&unMovil()?2:3},get pasos(){return PASOS[G&&porEquipos()?'eq':'suelto']},eq:PASOS.uno});
+ const sinar=l=>sinArb()?l.map((x,i)=>i===1?'Al volver lo enseñáis y votáis entre todos, en el móvil: si vale y cuál es el más original. ¿Mejor sentado? Puedes quedarte y votar.':x.replace(' El juez cobra la media.',' Quien se queda sentado cobra la media.')):l;
+ JUEGOS.push({id:'busca',seg:120,name:'Busca y trae',wl:['Busca','y trae'],color:'#c2571a',get min(){return G&&(unMovil()||sinArb())?2:3},get pasos(){return sinar(PASOS[G&&porEquipos()?'eq':'suelto'])},get eq(){return sinar(PASOS.uno)}});
  DIB.busca=()=>dibu(`<path d="M28 176h144" stroke-width="7"/><path d="M52 92h96l-10 82H62Z" fill="#d3a03c"/><path d="M58 116h84M61 138h78M64 158h72M82 94l6 78M118 94l-6 78" stroke-width="3"/><path d="M64 92q36-66 72 0" stroke-width="9"/><path d="M78 92q-10-34 12-44 20-8 26 10l-6 34Z" fill="#c8281c"/><path d="M74 50q18-14 36-2" stroke="#fffaf0" stroke-width="11"/><circle cx="126" cy="76" r="17" fill="#2b6fb8"/><path d="M112 70q14-8 28 0" stroke="#fffaf0"/><circle cx="142" cy="48" r="30" fill="#e8f1ee" fill-opacity=".75" stroke-width="8"/><path d="m162 71 26 30" stroke-width="12"/><path d="M128 40q8-12 20-9" stroke="#fffaf0" stroke-width="5"/>`);
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={contestan:()=>G.fase==='jugar'?salen().map(p=>p.id):[],valida:1,

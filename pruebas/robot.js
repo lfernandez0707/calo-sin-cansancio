@@ -42,6 +42,9 @@ class Robot{
   if(E.juego==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(E.fase))return this.subasta(E,M,yo,otra);
   if(E.juego==='rosco'&&!E.d.tipo&&!E.susp&&['jugar','juicio'].includes(E.fase))return this.rosco(E,M,yo,otra);
   if(E.juego==='letras'&&E.fase==='jugar')return this.letras(E,M,otra);
+  if(E.fase==='juicio'&&E.d.vt){/* sin árbitro: se vota */
+   if(this.q('[data-m=vtotra],[data-m=vtuno][aria-pressed=true]'))return otra(900);const b=[...this.marco.contentDocument.querySelectorAll('[data-m=vtuno],[data-m=vtmas]')].filter(b=>!b.disabled);if(b.length&&(!this.intentos||!this.q('[data-m=vtlisto]')))this.toca(uno(b));else this.toca('[data-m=vtlisto]');return otra(700)}
+  if(E.sa&&/^c_/.test(E.juego)&&E.fase==='jugar'&&E.cap!==M.id&&Math.random()<.25&&this.q('[data-m=crsig]')){this.toca('[data-m=crsig]');return otra(1200)}
   if(/^c_/.test(E.juego)&&['jugar','juicio'].includes(E.fase)){/* en persona: solo toca algo quien lleva el mando */
    if(E.cap!==M.id||!this.sala.puedeSeguir(E,this))return;const b=[...this.marco.contentDocument.querySelectorAll(E.fase==='juicio'?'[data-m=cara]':'[data-m=sig]')].filter(b=>!b.disabled);if(b.length)this.toca(uno(b));return otra(500)}
   if(E.fase==='jugar'&&(E.juego==='pulsador'||E.juego==='rosco'&&E.d.tipo)){/* pulsa cuando suena; quien administra dice si vale, casi siempre que sí */

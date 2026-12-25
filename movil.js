@@ -178,7 +178,7 @@ function pintarM(){
  if(g==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(f))[h,clave]=Subasta.movil();
  else if(g==='rosco'&&!d.tipo&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Rosco.movil();
  else if(f==='juicio'&&g!=='busca'&&!Cara.es(g)){
-  if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
+  if(d.vt)h='';else if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
   else if(g==='quien')h=Rondas.manoMovil();
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" ${o.id===M.id?'disabled':''}><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
   else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep||o.id===M.id?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}
@@ -200,6 +200,7 @@ function pintarM(){
  if(!arma&&['ruleta','cartel','tabla','isla'].includes(f)){const x=Equipos.bloque(p);h+=x;if(clave&&x)clave+='q'+x.includes('disabled')}
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
  if(g==='todo'&&!arma)[h,clave]=Todo.movil(p,h,clave);
+ if(f==='juicio'&&d.vt&&!arma)[h,clave]=Votos.movil(p);
  mvPon('mvcab',cabM(p)+(E.pau?'<p class="mvparada">Partida parada</p>':'')+Probar.cinta());
  const lugar=(arma?'arma':E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}

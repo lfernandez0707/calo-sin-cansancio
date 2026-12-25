@@ -159,14 +159,14 @@ let latidos=0,rueda='';
 const enRueda=()=>disponibles().map(j=>j.id).join();
 function latido(){
  if(eligiendo){if(++latidos%3===0){emitir();fichas()}return}/* parada desde el mando: se sigue saludando a los móviles */
- Impostor.late();Isla.late();Bomba.late();Juntos.late();Equipos.late();Varios.late();
+ Impostor.late();Isla.late();Bomba.late();Juntos.late();Equipos.late();Varios.late();Votos.late();
  latidos++;const s=quedan();if(G.fase==='ruleta'&&rueda!==enRueda())pintar();
  if(G.hasta){const n=$('tnum');if(n){n.textContent=s;n.classList.toggle('low',s<=5);$('tbar').style.width=s/(G.tot||segDe(G.juego))*100+'%'}
   if(s<=5&&s>0&&!Crono.callada()&&!Pesa.espera()&&!Compas.va())Sonidos.pon('tictac');
-  if(s<=0&&!Subasta.vence()&&!Rosco.vence()&&!Letras.vence()&&!Pesa.vence()&&!Pulsador.vence()){G.hasta=0;Sonidos.pon('tiempo');if(G.fase==='elegir'){sello('¡A suertes!');sortear()}else{sello('¡Tiempo!');cerrar()}}}
+  if(s<=0&&!Subasta.vence()&&!Rosco.vence()&&!Letras.vence()&&!Pesa.vence()&&!Pulsador.vence()&&!Votos.vence()){G.hasta=0;Sonidos.pon('tiempo');if(G.fase==='elegir'){sello('¡A suertes!');sortear()}else{sello('¡Tiempo!');cerrar()}}}
  if(latidos%3===0){emitir();fichas()}
  if(G.fase==='jugar'||G.fase==='votar')comprobar();if(G.fase==='elegir')comprobarRep();
- if(G.fase==='juicio'&&!vivo(G.j[G.d.juez]||{visto:0})&&dentro().length&&Subasta.relevo()&&Rosco.relevo()){G.d.juez=nuevoJuez();pintar();emitir()}/* el juez se ha ido: le toca a otra persona */
+ if(G.fase==='juicio'&&!Votos.va()&&!vivo(G.j[G.d.juez]||{visto:0})&&dentro().length&&Subasta.relevo()&&Rosco.relevo()){G.d.juez=nuevoJuez();pintar();emitir()}/* el juez se ha ido: le toca a otra persona */
 }
 function sello(t){const d=document.createElement('div');d.className='timeup';d.innerHTML=`<b class="sello ${t.length>9?'largo':''}">${esc(t)}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
 /* lo que ven los móviles. Mientras la tele guarda un secreto (suspense, podio a medias) reciben
@@ -249,6 +249,7 @@ function oir(m){
  if(m.t==='trola'&&m.k===G.k)Trola.oye(p,m);
  if(m.t==='enc')Encuesta.oye(p,m);
  if(m.t==='cuela'&&m.k===G.k)Cuela.oye(p,m);
+ if(m.t==='voto'){Votos.oye(p,m);return}
  if(m.t==='listo'&&G.fase==='juicio'&&G.juego!=='subasta'&&G.juego!=='rosco'&&m.id===G.d.juez&&m.k===G.k)seguir();
  if(m.t==='sub')Subasta.juzga(m);
  if(m.t==='todo')Todo.oye(p,m);
@@ -480,10 +481,11 @@ function cerrar(){
   const mx=Math.max(0,...Object.values(m));G.d.sol=!mx?'Nadie ha votado':mx<2?'Sin mayoría':Object.keys(m).filter(i=>m[i]===mx).map(i=>votable(i).n).join(' y ');repartir(Reglas.quien(V));return}
  if(g==='amigo'){const p=G.d.prota;G.d.verdad=R[p]||'';G.d.op=ids.filter(i=>i!==p).map(i=>({id:i,tx:R[i],si:!!R[p]&&limpio(R[i])===limpio(R[p])}))}
  if(g==='reto'){const n={};ids.forEach(i=>new Set(R[i].map(limpio)).forEach(w=>n[w]=(n[w]||0)+1));G.d.op=ids.map(i=>{const ya=new Set();return{id:i,items:R[i].map(tx=>{const w=limpio(tx),rep=n[w]>1||ya.has(w);ya.add(w);return{tx,rep}})}})}
- if(!G.d.op.length)repartir({});else{G.d.juez=nuevoJuez();fase('juicio')}
+ if(!G.d.op.length)repartir({});else{if(!Votos.abre())G.d.juez=nuevoJuez();fase('juicio')}
 }
 const validas=o=>o.items.filter(x=>!x.rep&&!x.no).length;
 function puntuarJuicio(){
+ if(Votos.va()){Votos.cierra();return}
  if(Cara.va()){Cara.puntua();return}
  if(G.juego==='busca'){Busca.puntua();return}
  if(G.juego==='quien'){Rondas.manoPuntua();return}
@@ -651,7 +653,7 @@ function pintar(){
  if((f==='jugar'||f==='juicio')&&Cara.va())h=Cara.tele();
  if(f==='jugar'&&Bomba.va())h=Bomba.tele();
  if(f==='jugar'&&Pulsador.va())h=Pulsador.tele();
- if(f==='juicio'&&g.id!=='subasta'&&g.id!=='rosco'&&g.id!=='quien'&&!Cara.va())h=`<section class="hoja juego">${cab(g.name)}<div class="centro"><div class="card"><div class="q2">${esc(d.q)}</div>${g.id==='amigo'?`<div class="ans">${esc(d.verdad||'Que lo diga en voz alta')}</div>`:''}<div id="jui"></div></div></div>${pie(`<span class="note">${n(d.juez)} ${g.id==='amigo'?'marca en su móvil quién ha acertado':'es el jurado: tacha en su móvil lo que no valga'}${d.op.some(o=>o.id===d.juez&&(!o.items||o.items.length))?'. Lo suyo lo decidís entre todos, tocando aquí':''}.</span>`)}</section>`;
+ if(f==='juicio'&&g.id!=='subasta'&&g.id!=='rosco'&&g.id!=='quien'&&!Cara.va())h=`<section class="hoja juego">${cab(g.name)}<div class="centro"><div class="card"><div class="q2">${esc(d.q)}</div>${g.id==='amigo'?`<div class="ans">${esc(d.verdad||'Que lo diga en voz alta')}</div>`:''}<div id="jui"></div></div></div>${d.vt?reloj()+pie(Votos.nota()):pie(`<span class="note">${n(d.juez)} ${g.id==='amigo'?'marca en su móvil quién ha acertado':'es el jurado: tacha en su móvil lo que no valga'}${d.op.some(o=>o.id===d.juez&&(!o.items||o.items.length))?'. Lo suyo lo decidís entre todos, tocando aquí':''}.</span>`)}</section>`;
  if(f==='juicio'&&g.id==='quien')h=Rondas.manoTele();
  if(f==='juicio'&&g.id==='busca')h=Busca.teleJuicio();
  if(f==='reveal'&&d.man)h=Mando.pinta();else if(f==='reveal'||f==='suspense'){

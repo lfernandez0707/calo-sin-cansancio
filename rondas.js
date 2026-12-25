@@ -90,12 +90,12 @@ const Rondas=(()=>{
  const aMano=()=>G.juego==='quien'&&presentes()<MUCHOS&&personas().length>2;
  const mano=()=>!!G&&G.juego==='quien'&&!!G.d.mano;
  function manoCierra(ids){
-  G.d.ap=Object.fromEntries(ids.filter(i=>votable(G.resp[i])).map(i=>[i,G.resp[i]]));G.d.op=personas().map(p=>({id:p.id,n:p.n,si:false}));G.d.juez=capitan();fase('juicio')}
+  G.d.ap=Object.fromEntries(ids.filter(i=>votable(G.resp[i])).map(i=>[i,G.resp[i]]));G.d.op=personas().map(p=>({id:p.id,n:p.n,si:false}));if(!Votos.abre())G.d.juez=capitan();fase('juicio')}
  function manoMarca(id,v){const o=(G.d.op||[]).find(o=>o.id===id);if(!o||G.fase!=='juicio')return;o.si=v===undefined?!o.si:v;tick();pintar();emitir()}
  function manoPuntua(){
   const w=G.d.op.filter(o=>o.si).map(o=>o.id),pts={};Object.keys(G.d.ap).forEach(i=>{if(G.j[i]&&w.includes(G.d.ap[i]))pts[i]=(w.length>1?1:3)*(G.final?2:1)});
   G.d.votos=Object.fromEntries(w.map(i=>[i,2]));G.d.sol=w.length?w.map(i=>votable(i)?votable(i).n:'').filter(Boolean).join(' y '):'Nadie';G.d.pts=pts;revelar()}
- const manoTele=()=>`<section class="hoja juego">${cab(juego('quien').name)}<div class="centro"><div class="card rdm"><div class="q2">${esc(G.d.q)}</div><div class="ans m">A la de tres, ¡señalad!</div><p class="note">Contad en alto y señalad todos a la vez. Luego tocad aquí a quien salga más.</p><div class="rdp ${G.d.op.length>8?'muchos':''}">${G.d.op.map(o=>{const p=votable(o.id);return p?`<button data-mano="${esc(o.id)}" aria-pressed="${o.si}" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></button>`:''}).join('')}</div></div></div>${pie('<span class="note">Si hay empate, tocad a los dos.</span>')}</section>`;
+ const manoTele=()=>`<section class="hoja juego">${cab(juego('quien').name)}<div class="centro"><div class="card rdm"><div class="q2">${esc(G.d.q)}</div><div class="ans m">A la de tres, ¡señalad!</div><p class="note">Contad en alto y señalad todos a la vez. Luego ${G.d.vt?'decid en el móvil quién ha salido más':'tocad aquí a quien salga más'}.</p><div class="rdp ${G.d.op.length>8?'muchos':''}">${G.d.op.map(o=>{const p=votable(o.id);return p?`<button data-mano="${esc(o.id)}" aria-pressed="${o.si}" style="--c:${p.c}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></button>`:''}).join('')}</div></div></div>${G.d.vt?reloj()+pie(Votos.nota()):pie('<span class="note">Si hay empate, tocad a los dos.</span>')}</section>`;
  function manoFin(){
   const w=Object.keys(G.d.votos||{}),l=Object.entries(G.d.ap||{});
   return `<div class="card"><div class="q2">${esc(G.d.q)}</div><div class="ans m">${esc(G.d.sol)}</div><div class="filas">${l.map(([i,v],k)=>fila(i,'Apostó por '+((votable(v)||{}).n||'…'),0,k)).join('')}</div>${encargo()}${w.length?'':'<p class="note">Nadie señalado: esta ronda no da turrones.</p>'}</div>`}

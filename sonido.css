@@ -4,3 +4,5 @@ body:not(.entele) #sonido{display:none}body.entele[data-fase=sala] #sonido{displ
 #chul{bottom:calc(66px + clamp(14px,1.1vw,20px)*2.6)!important}
 #musd summary{cursor:pointer;font-weight:800;padding:.5em 0;margin-top:.6em}#musd .muda{margin:14px 0 4px;flex-wrap:wrap}
 .mvson{display:grid;grid-template-columns:1fr 56px 4em 56px;align-items:center;gap:8px;width:100%}.mvson .btn{min-width:0;margin:0;padding:.3em 0;font-size:26px;line-height:1}.mvson b{text-align:left}.mvson output{text-align:center;font-weight:800}
+/* las votaciones, en el móvil (votos.js) */
+.vtb[aria-pressed=true]{outline:6px solid var(--yel);outline-offset:-2px}.vtb[aria-pressed=true]::after{content:' ✓'}.buz .vto{background:var(--yel)!important}.buz [data-m=vtmas][aria-pressed=false]:first-of-type{background:var(--red);color:#fff}
