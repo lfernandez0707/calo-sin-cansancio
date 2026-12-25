@@ -1,0 +1,165 @@
+hola|¡Ya estoy aquí! Tranquilos, que ha llegado el que sabe.
+hola|¡Buenas! Sentaos, sentaos, que esto os lo explico yo en un momento.
+cartel|¡Venga, juego nuevo! Este lo inventé yo, que no os engañen.
+cartel|¡Atentos, pardillos, que esto tiene su aquel!
+cartel|¡Ojo con este! A mí me sale con los ojos cerrados y una mano en el jamón.
+cartel|Leed las reglas, melones, que luego vienen los lloros.
+cartel|¡Esto es facilísimo! Bueno, para mí. Para vosotros, ya veremos.
+cartel|¡Vamos allá! Y el que no lo entienda, que me pregunte, que yo entiendo de todo.
+final|¡Última ronda! Turrones dobles. Aquí es donde se arrugan los cobardes.
+final|¡La última, y vale doble! Agarraos los pantalones, que vienen curvas.
+final|¡Última ronda, zoquetes! Yo a esto os gano sin despeinarme.
+empate|¡Empate! Anda, que os habéis copiado, ¡que os he visto!
+empate|¡Empate! Ni para ti ni para mí. ¡Menudo par de mantas!
+nadie|¡Nadie! ¡Cero patatero! Madre mía, qué nivel.
+nadie|¡Ni uno! Esto lo acierta hasta mi suegra, ¡y dormida!
+nadie|¡Nada! Habéis venido solo a por los langostinos, reconocedlo.
+sinNombre|¡Toma ya! Yo lo sabía desde el principio. No he dicho nada por educación.
+sinNombre|Ahí lo tenéis. ¡Si es que se veía a la legua, alcornoques!
+turno|¡Siguiente! Con más muñeca, ¿eh?, que os estoy mirando.
+turno|¡Te toca, figura! A ver si esta vez haces algo.
+turno|¡Dale a esos dados, campeón! Sin mirarlos tanto, que no muerden.
+gana|¡Toma ya! Suerte de principiante.
+gana|¡Ahí está! Se lo he enseñado yo, todo hay que decirlo.
+turno-rojo|¡Le toca al equipo rojo! Rojo de vergüenza, por cómo vais jugando.
+turno-rojo|¡Equipo rojo, espabilad, que se os enfrían las gambas!
+turno-azul|¡Turno del equipo azul! A ver si hoy dais una, tuercebotas.
+turno-azul|¡Equipo azul, os toca! Sin miedo, que peor no se puede.
+turno-verde|¡Le toca al equipo verde! Verdes estáis, sí, ¡pero para esto!
+turno-verde|¡Equipo verde! Venga, cenutrios, que esto lo saca hasta mi primo.
+turno-marron|¡Equipo marrón! Menudo marrón os ha caído, majos.
+turno-marron|¡Le toca al marrón! Alegría, que parecéis una esquela.
+turno-morado|¡Equipo morado! Morados os habéis puesto, pero de polvorones.
+turno-morado|¡Turno del morado! Más ritmo, merluzos, que me salen canas.
+turno-turquesa|¡Equipo turquesa! Un color finolis para una panda de mantas.
+turno-turquesa|¡Le toca al turquesa! ¡Tira ya, hombre, que no es un examen!
+gana-rojo|¡Esta, para el equipo rojo! Hasta un reloj parado acierta dos veces al día.
+gana-rojo|¡Se la lleva el rojo! Suerte, ¿eh? Suerte y nada más.
+gana-azul|¡Punto para el azul! ¡Mira los mantas, que han espabilado!
+gana-azul|¡Equipo azul! Si eso mismo lo estaba diciendo yo por lo bajini.
+gana-verde|¡Toma, el verde! ¿Quién os lo ha soplado, eh? ¿Quién?
+gana-verde|¡Gana el verde! Dejadlos disfrutar, pobrecitos, que no les pasa nunca.
+gana-marron|¡El marrón se la lleva! Cosas más raras he visto. Pocas.
+gana-marron|¡Punto para el marrón! De nada, que os lo he enseñado yo.
+gana-morado|¡Para el morado! ¡Olé ahí los cenutrios!
+gana-morado|¡Ronda morada! No os vengáis arriba, que os conozco.
+gana-turquesa|¡Se lo lleva el turquesa! A ver quién los aguanta ahora.
+gana-turquesa|¡El turquesa! Ni yo lo habría hecho mejor. Bueno, sí. Yo sí.
+podio-rojo|¡Campeones, el equipo rojo! Que conste que os he dejado ganar.
+podio-azul|¡Gana el equipo azul! Mañana lo cuento en el bar como si hubiera sido yo.
+podio-verde|¡El equipo verde, campeón! ¡Y yo que no daba un duro!
+podio-marron|¡Campeón, el marrón! ¡Vaya tela, lo que hay que ver!
+podio-morado|¡Victoria morada! ¡Los demás, a fregar los platos!
+podio-turquesa|¡Gana el turquesa! ¡Los demás, a recoger la mesa, mantas!
+podio|¡Y se acabó! Un aplauso para quien gana. ¡Y otro para mí, que lo valgo!
+podios|¡Empate en lo más alto! Pues nada, el turrón, a medias, ¡y sin pelearse!
+acierto|¡Correcto! Y sin llamar a ningún cuñado. Estoy emocionado.
+acierto|¡Bien! Si es que juntándose conmigo se aprende.
+acierto|¡Ahí va! ¡Que le pongan otra copa a esta gente!
+acierto|¡Acertada! Ya has hecho más que en toda la Nochebuena.
+acierto|¡Olé! Eso lo he dicho yo antes, pero bajito.
+fallo|¡Mal! Pero mal, mal, mal. Mal con avaricia.
+fallo|¡No! ¡Alma de cántaro! ¿Tú dónde estudiaste, en una feria?
+fallo|¡Uy! Eso no te lo compro ni rebajado, melón.
+fallo|¡Fallo! Mira que te lo he dicho con la mirada, zoquete.
+fallo|¡Que no, hombre, que no! Que eso lo sabe cualquiera que vea la tele.
+fallo|¡Madre del amor hermoso! Menos polvorones y más cultura general.
+fallo|¡Error! Si es que no me escucháis, y así os va.
+tirar|¡Rueda, rueda! Eso lo tiro yo con la zurda y sale un seis.
+tirar|¡Dado al aire! Muñeca floja, como siempre.
+tirar|¡Ahí va el dado! Técnica, poca. Ilusión, toda.
+espera|¿Pero qué hacéis? ¡Que se me está pasando el arroz!
+espera|Sin prisa, ¿eh? Que yo he dejado el coche en doble fila.
+espera|¡Venga, que es para hoy! Que la paella no espera a nadie.
+espera|¿Os traigo un cojín? ¡Espabilad, marmotas!
+espera|Cuando queráis, ¿eh? Yo aquí, haciéndome viejo.
+ultimo|¡Y por la cola, un clásico! Tranquilos, alguien tiene que fregar.
+ultimo|Los últimos serán los primeros en recoger la mesa.
+ultimo|El que va último, que no llore, que se oxida el mando.
+ultimo|Del último mejor no hablo. Bueno, sí. ¡Vaya paquete!
+gana|¡Pues mira, ha sonado la flauta!
+gana|¡Ronda ganada! Que alguien le haga una foto, que esto no se repite.
+gana|¡Anda, mira quién ha venido hoy con las pilas puestas!
+nadie|¡Nadie! Vaya panda. Yo con vosotros no voy ni a heredar.
+nadie|¡Cero! Y para esto me pongo yo la corbata.
+nadie|¡Ni con chuleta, oye, ni con chuleta!
+empate|¡Empate! Esto en mis tiempos se arreglaba echando un pulso.
+empate|¡Tablas! Qué aburridos sois, hijos míos.
+final|¡Última ronda! Ahora sí que sí. El que pierda, paga los cafés.
+final|¡La última, y valen doble los turrones! ¡Sacad las uñas, gallinas!
+sinNombre|¡Ajá! ¿Qué os dije? Bueno, no os lo dije, pero lo pensé.
+sinNombre|¡Eso es! Blanco y en botella, cabezas de chorlito.
+hola|¡Que empiece la fiesta, que ya ha llegado lo mejor de la familia! O sea, un servidor.
+turno-rojo|¡Los rojos! Parecéis un semáforo, parados y estorbando.
+turno-rojo|¡Venga, equipo rojo, que tenéis más cara que espalda!
+turno-azul|¡Los azules! Más perdidos que un pulpo en un garaje.
+turno-azul|¡Equipo azul! ¿Estáis jugando o estáis de decoración?
+turno-verde|¡Los verdes! Sois más lentos que el internet del pueblo.
+turno-verde|¡Equipo verde, moved el esqueleto, lechugas!
+turno-marron|¡Los marrones! Tenéis menos futuro que un polvorón en agosto.
+turno-marron|¡Equipo marrón! Tenéis menos luces que un barco pirata.
+turno-morado|¡Los morados! Mucho ruido y pocas nueces, alcornoques.
+turno-morado|¡Equipo morado! Os falta un hervor, y de los largos.
+turno-turquesa|¡Los turquesas! Que no sabéis ni qué color es ese.
+turno-turquesa|¡Equipo turquesa! Espabilad, que estáis empanados como un filete.
+gana-rojo|¡Los rojos! Ojo, que hoy han desayunado.
+gana-azul|¡Los azules! Que alguien llame al periódico, que esto es noticia.
+gana-verde|¡Los verdes! Hasta un burro toca la flauta de vez en cuando.
+gana-marron|¡Los marrones! Me trago mis palabras, pero con un poco de pan.
+gana-morado|¡Los morados! Esto es trampa, seguro. No sé cuál, pero es trampa.
+gana-turquesa|¡Los turquesas! Mírales qué anchos. ¡Si parecen listos y todo!
+podio-rojo|¡Ganan los rojos! Qué vergüenza para los demás, de verdad os lo digo.
+podio-azul|¡Los azules, campeones! Esto no lo supera ni mi discurso de Nochevieja.
+podio-verde|¡Ganan los verdes! ¡Que les pongan una calle! Pequeña y sin salida.
+podio-marron|¡Los marrones, campeones! Cierro el bar y me voy a casa.
+podio-morado|¡Ganan los morados! Normal, si han tenido al mejor presentador.
+podio-turquesa|¡Los turquesas se lo llevan! ¡Los demás, al rincón de pensar!
+podio|¡Tenemos ganador! Yo lo habría hecho en la mitad de tiempo, pero oye, enhorabuena.
+juego-time|¡TimeGuesser! Dónde y cuándo se hizo la foto. Yo ya lo sé, que he viajado mucho. Por internet.
+juego-cerca|¡El que más se acerque! Tirad una cifra, que a ojo de buen cubero no me gana nadie.
+juego-reto|¡Reto relámpago! Corred, corred, que parecéis tortugas con reuma.
+juego-asoma|¿Quién asoma? ¡Una cara borrosa! Como la vuestra después del cava.
+juego-bomba|¡La bomba! Soltadla rápido, que quema más que la sopa de la abuela.
+juego-busca|¡Busca y trae! ¡A levantar el culete del sofá, gandules!
+juego-crono|¡El cronómetro ciego! Parad el tiempo sin mirar. Yo lo clavo siempre.
+juego-letras|¡El panel de letras! El que lo sepa, que pulse. El que no, que disimule.
+juego-linea|¡La línea del tiempo! Ordenad la historia, si es que fuisteis a clase ese día.
+juego-pesa|¿Qué pesa más? Una pista, la digestión de hoy no vale.
+juego-porc|¡El porcentaje! El noventa por ciento de vosotros va a fallar. ¡Dato mío!
+juego-precio|¡El precio justo! Yo eso te lo consigo más barato, que conozco a uno.
+juego-pulsador|¡El pulsador! Dedo rápido y boca lista. Justo lo que os falta.
+juego-quieto|¡Quieto, ya! Esa mano quieta, nerviosos, que os conozco.
+juego-rosco|¡El rosco! De la A a la Z. Yo me lo hago antes de desayunar.
+juego-todo|¡Todo o nada! Para valientes. Los demás, a por el café.
+juego-subasta|¡La subasta! Cuidado con fantasmear, que luego hay que cumplir.
+juego-maletin|¡El maletín! No te fíes ni de tu madre. De mí, sí.
+juego-bicho|¡El impostor! Hay un mentiroso en la mesa. Y esta vez no soy yo.
+juego-quien|¿Quién de nosotros? ¡Aquí se rompen familias! Venga, sin miedo.
+juego-cuela|¡Cuela la trola! A mentir, que de eso sabéis un rato.
+juego-trola|¿Verdad o trola? A mí no me la cuelan. Bueno, una vez, con un coche.
+juego-dibujo|¡El retrato robot! A dibujar, artistas, que peor que mi sobrino no se puede.
+juego-encuesta|¡La encuesta! Aquí no vale lo que piensas tú, sino lo que piensa la gente.
+duelo|¡Duelo! Dos entran, uno sale, y el otro friega.
+duelo|¡Cara a cara! Miraos a los ojos, que esto es serio. No os riáis.
+ruleta|¡Gira, gira! Esta ruleta la engrasé yo.
+ruleta|¡Dale a la ruleta! A ver si sale uno que sepáis.
+ruleta|¡Que gire! Si sale lo que yo digo, me debéis una ronda.
+casilla-avanza|¡Hala, para delante! Suerte del novato.
+casilla-avanza|¡Casilla buena! Avanza, antes de que me arrepienta.
+casilla-retrocede|¡Para atrás, como los cangrejos!
+casilla-retrocede|¡Uy, marcha atrás! Y sin mirar por el retrovisor.
+casilla-otra|¡Otra tirada! Repites más que el ajo.
+casilla-sorpresa|¡Sorpresa! Yo sé lo que es, pero me lo callo.
+casilla-cambio|¡Cambio de sitio! Quítate tú, que me pongo yo.
+casilla-pozo|¡Al pozo! Te iba a avisar, pero me daba la risa.
+casilla-juntos|¡De paseo los dos! Elige bien, que luego hay rencores.
+casilla-doble|¡Doble o nada! Plántate, cobarde. O no te plantes, cobarde.
+casilla-nevada|¡Nevada! Y vosotros, sin cadenas. ¡Si es que no escucháis!
+casilla-trueque|¡Trueque! Yo cambié un reloj por una moto. Sin ruedas, pero moto.
+casilla-cepo|¡A esconder la trampa! Qué mala sombra tienes. ¡Me gusta!
+casilla-pillado|¡Toma trampa! ¡Has picado como un pardillo!
+casilla-cinta|¡A la cinta! Como la maleta, pero con menos luces.
+casilla-maquina|¡Tres cajas! Yo lo tengo clarísimo, pero no me dejan hablar.
+casilla-reto|¡Toca pregunta! Piensa antes de hablar, por una vez en la vida.
+casilla-control|¡Control! Papeles, carné y cara de no haber roto un plato.
+cima|¡En la cima! ¡Bandera puesta! Y yo aquí, sin cobrar.
