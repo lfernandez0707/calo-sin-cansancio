@@ -18,13 +18,14 @@
 const IslaFx=(()=>{
  const calla=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  let t=0,vel=1,al=null;
- function quita(){clearTimeout(t);al=null;const e=document.getElementById('isfx');if(e)e.remove()}
+ let cola=[];/* lo que la escena tiene pendiente: al quitarla o poner otra, no suena ni se mueve nada de la vieja */
+ function quita(){clearTimeout(t);cola.forEach(clearTimeout);cola=[];al=null;const e=document.getElementById('isfx');if(e)e.remove()}
  /* pone una escena durante ms. toca: qué hacer si se salta. paso: no tapa los toques */
  function escena(cl,html,ms,toca,paso){
   if(calla())return false;quita();const e=document.createElement('div');e.id='isfx';e.className=cl+(paso?' paso':'');e.style.setProperty('--t',ms/vel+'ms');e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.append(e);al=toca||null;
   t=setTimeout(quita,ms/vel);return true}
  document.addEventListener('click',e=>{if(!e.target.closest('#isfx'))return;e.stopPropagation();const f=al;quita();if(f)f()},true);
- const luego=(ms,f)=>setTimeout(f,ms/vel),az=(a,b)=>a+Math.random()*(b-a),veces=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const luego=(ms,f)=>{const i=setTimeout(f,ms/vel);cola.push(i);return i},az=(a,b)=>a+Math.random()*(b-a),veces=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 
  /* ---- el dado: un cubo dibujado punto a punto en un lienzo, sin 3D del navegador (hay teles que lo aplanan y salían dos papeles).
     El número ya está sorteado: aquí solo se elige en qué postura acaba, con esa cara arriba ---- */
@@ -101,12 +102,30 @@ const IslaFx=(()=>{
  const dib=id=>{try{return DIB[id]?DIB[id]():''}catch(e){return''}},carta=j=>`<div class="fxc"><div>${dib(j.id)}</div><b>${esc(j.name)}</b></div>`;
  /* a qué velocidad pasan: la misma curva que la hoja de estilos, para que cada tarjeta suene al pasar */
  const curva=x=>{let a=0,b=1;for(let i=0;i<24;i++){const s=(a+b)/2,X=3*(1-s)**2*s*.14+3*(1-s)*s*s*.24+s**3;X<x?a=s:b=s}const s=(a+b)/2;return 3*(1-s)**2*s*.5+3*(1-s)*s*s+s**3};
- /* las tarjetas pasan deprisa, se van frenando, dudan entre dos y la elegida cae al centro */
+ /* la tira que pasa: n tarjetas antes de la elegida (n >= l.length) y dos detrás. Se hace hacia atrás desde la elegida, con barajadas enteras de todos los
+    posibles, ella incluida: así pasan todos, y uno repetido no vuelve hasta que han pasado por lo menos otros k */
+ function tira(l,j,n){
+  const k=Math.max(1,Math.min(4,(l.length-1)>>1)),f=[j],lejos=(x,v)=>!v.some(y=>y.id===x.id);
+  while(f.length<n+1){const b=l.slice();do for(let i=b.length-1;i>0;i--){const z=Math.floor(Math.random()*(i+1));[b[i],b[z]]=[b[z],b[i]]}while(!b.slice(0,k).every((x,i)=>lejos(x,f.slice(i-k))));f.push(...b)}
+  f.length=n+1;f.reverse();for(let i=0;i<2;i++){const v=l.filter(x=>lejos(x,f.slice(-k)));f.push(v[Math.floor(Math.random()*v.length)])}
+  return f}
+ /* l: todos los que podían salir; j: el que ha salido, ya sorteado. Las tarjetas pasan deprisa, se van frenando, dudan entre dos y la elegida cae al centro.
+    Con dos posibles, la luz salta de una a otra; con uno solo no hay ruleta. Se puede llamar otra vez en el mismo turno: lo anterior se corta entero */
  function sorteo(l,j,titulo,corto){
-  const o=l.filter(x=>x.id!==j.id),N=corto?18:28,T=corto?4300:6900,fila=Array.from({length:N+3},(_,i)=>i===N?j:o.length?o[(i*7+3)%o.length]:j);
-  if(!escena('fxsor',`<h2>${esc(titulo)}</h2><div class="fxven"><div class="fxrod" style="--n:${N}">${fila.map((x,i)=>i===N?carta(x).replace('fxc','fxc ele'):carta(x)).join('')}</div><b class="fxpu"></b></div><i class="fxfl"></i><strong>${esc(j.name)}</strong>`,T))return false;
-  const rueda=T*.7/1000,van=N-.47+1.5;for(let i=1,p=0;i<van;i++){while(p<1&&curva(p)*van<i)p+=.002;hit(p*rueda/vel,.16+.16*p,.04,1700-700*p)}
-  luego(T*.79,()=>hit(0,.35,.12,500));luego(T*.82,()=>{hit(0,.7,.2,900);fanfare()});return true}
+  l=[...new Map([...l,j].map(x=>[x.id,x])).values()];const cab=`<h2>${esc(titulo)}</h2>`,fin=`<i class="fxfl"></i><strong>${esc(j.name)}</strong>`,golpe=T=>{encoge('strong');luego(T*.79,()=>hit(0,.35,.12,500));luego(T*.82,()=>{hit(0,.7,.2,900);fanfare()})};
+  if(l.length<3){
+   const T=l.length>1?3900:2300;if(Math.random()<.5)l.reverse();const e=l.findIndex(x=>x.id===j.id);
+   if(!escena('fxsor fxpoc'+(l.length>1?'':' solo'),`${cab}<div class="fxven">${l.map((x,i)=>carta(x).replace('fxc','fxc '+(i===e?'ele':'otra'))).join('')}</div>${fin}`,T))return false;
+   if(l.length>1){const c=[...document.querySelectorAll('#isfx .fxc')],N=9;for(let i=0;i<N;i++)luego(250+(T*.74-250)*(i/(N-1))**1.7,()=>{c.forEach((x,k)=>x.classList.toggle('luz',(N-1-i)%2?k!==e:k===e));hit(0,.2+i*.02,.05,1500-i*70)})}
+   golpe(T);return true}
+  /* tarda siempre lo mismo; pasan por lo menos todos */
+  const N=Math.max(corto?18:28,l.length+4),T=corto?4300:6900,fila=tira(l,j,N);
+  if(!escena('fxsor',`${cab}<div class="fxven"><div class="fxrod" style="--n:${N}">${fila.map((x,i)=>i===N?carta(x).replace('fxc','fxc ele'):carta(x)).join('')}</div><b class="fxpu"></b></div>${fin}`,T))return false;
+  const rueda=T*.7,van=N-.47+1.5;for(let i=1,p=0;i<van;i++){while(p<1&&curva(p)*van<i)p+=.002;const q=p;luego(q*rueda,()=>hit(0,.16+.16*q,.04,1700-700*q))}
+  golpe(T);return true}
+
+ /* un nombre muy largo se encoge hasta caber en una línea */
+ function encoge(q){const b=document.querySelector('#isfx '+q),f=parseFloat(getComputedStyle(b).fontSize),c=b.cloneNode(true);c.style.cssText='position:absolute;visibility:hidden;width:max-content;left:0;right:auto;animation:none';b.after(c);const z=innerWidth*.93/c.offsetWidth;c.remove();if(z<1)b.style.fontSize=f*z+'px'}
 
  /* ---- las dos caras del duelo, y a quién le toca ---- */
  const lado=(x,c)=>`<div class="fxla ${c}" style="--c:${x.c}">${x.cara}<b>${esc(x.n)}</b></div>`;
@@ -115,7 +134,14 @@ const IslaFx=(()=>{
   const tira=otros.length?[...otros,...otros,...otros,b].slice(-6):[b];
   if(!escena('fxdue',`${lado(a,'iz')}<div class="fxla de" style="--c:${b.c}"><div class="fxca"><div style="--n:${tira.length-1}">${tira.map(x=>x.cara).join('')}</div></div><b>${esc(b.n)}</b></div><em>contra</em>`,2300))return false;
   luego(620,()=>hit(0,.9,.5,2600));return true}
- const turno=x=>escena('fxtur',`<div style="--c:${x.c}">${x.cara}<b>${esc(x.n)}</b></div>`,1150,null,true);
+ /* a quién le toca: la banda de su color entra de lado, su gente asoma por detrás y al acabar se recoge hacia el panel, donde se queda puesto.
+    x: {n, c, gente:[caraSVG…], tira: quién tira, dados: el HTML de sus dados}. No tapa los toques. TURNO_MS: lo que dura */
+ const TURNO_MS=3000;
+ function turno(x){
+  const g=(x.gente&&x.gente.length?x.gente:[x.cara]).slice(0,8);
+  if(!escena('fxtur',`<i class="fxve"></i><div class="fxtu1" style="--c:${x.c}"><div class="fxge g${g.length}" style="--g:${g.length}">${g.map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</div><div class="fxba"><em>Le toca a</em><b>${esc(x.n)}</b></div>${x.dados||x.tira?`<div class="fxpi">${x.tira&&x.tira!==x.n?`<span>Tira <b>${esc(x.tira)}</b></span>`:''}${x.dados?`<span class="fxda">${x.dados}</span>`:''}</div>`:''}</div>`,TURNO_MS,null,true))return false;
+  encoge('.fxba b');
+  hit(.05/vel,.5,.25,700);[523,659,784].forEach((f,i)=>luego(330+i*110,()=>tone(f,.22,'triangle',.16)));return true}
 
  /* ---- el cartel de madera de cada zona, con su detalle ---- */
  const DET={
@@ -144,5 +170,5 @@ const IslaFx=(()=>{
   const alto=innerHeight*.52,ancho=alto*495/652,X=(innerWidth-ancho)/2,[a,b]=p(43.125,3.333),[c]=p(56.875,3.333);
   if(!escena('fxvic',`<i class="fxno"></i>${COL.map((k,i)=>`<div class="fxfu" style="left:${[17,83,30,71,12,88][i]}%;top:${[30,24,15,13,17,40][i]}%;--i:${i}"><div>${rayos(k,0)}${rayos(k,1)}</div></div>`).join('')}<div class="fxar" style="left:${X.toFixed(0)}px;top:0;width:${ancho.toFixed(0)}px;height:${alto.toFixed(0)}px;--x:${(a-X).toFixed(0)}px;--y:${b.toFixed(0)}px;--z:${((c-a)/ancho).toFixed(4)}"><svg class="fxra" viewBox="-100 -100 200 200">${veces(12,i=>`<path d="M0 0-9-100H9Z" transform="rotate(${i*30})"/>`)}</svg>${arbol()}</div>${veces(12,i=>`<svg class="fxtu" style="left:${2+i*8.4}%;--i:${i%6};--g:${az(200,520).toFixed(0)}deg" viewBox="0 0 60 34"><path d="M4 8h52v20H4Z" fill="#e2b062" stroke="#1b120c" stroke-width="5" stroke-linejoin="round"/><g fill="#fff3d3"><ellipse cx="18" cy="16" rx="6" ry="4"/><ellipse cx="38" cy="20" rx="6" ry="4"/></g></svg>`)}<div class="fxeq n${x.gente.length>8?'c':x.gente.length>4?'b':x.gente.length>1?'a':'s'}" style="--c:${x.c};--m:${Math.ceil(x.gente.length/2)}"><h2>¡${esc(x.n)}!</h2><div>${x.gente.map(([c,n],i)=>`<span style="--i:${i}">${c}<b>${esc(n)}</b></span>`).join('')}</div><p>${x.gente.length>1?'¡Habéis llegado a la cima!':'¡Ha llegado a la cima!'}</p></div>`,6400,toca))return false;
   [0,.45,.9,1.4,1.9,2.4].forEach((s,i)=>luego(2100+s*1000,()=>hit(0,.45,.5,1800+i*300)));luego(2500,fanfare);return true}
- return{dib,arbol,prepara,sorteo,duelo,turno,zona,barco,victoria,cubo,plano,DADO_MS:DT,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
+ return{dib,arbol,prepara,sorteo,duelo,turno,zona,barco,victoria,cubo,plano,DADO_MS:DT,TURNO_MS,tira,suenaDado,quita,velocidad:v=>vel=Math.max(1,v),hay:()=>!!document.getElementById('isfx')}
 })();
