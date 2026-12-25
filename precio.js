@@ -167,7 +167,7 @@ p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().spli
  const mejor0=()=>{const v=Object.values(G.d.res),b=v.filter(x=>!pasa(x,G.d.a));return b.length?Math.max(...b):Math.min(...v)};
 
  /* ---- la tele ---- */
- const cosa=(o,i,pr)=>`<div class="prcosa" ${i===undefined?'':`id="pr${i}"`}><span class="prdib" aria-hidden="true">${o.e}</span><b>${esc(o.n)}</b><small>${esc(o.d)}</small>${pr===undefined?'':`<i class="pretq" ${typeof pr==='string'?`id="${pr}"`:''}>${typeof pr==='string'?'¿?':din(pr,G.d.u)}</i>`}</div>`;
+ const cosa=(o,i,pr)=>`<div class="prcosa" ${i===undefined?'':`id="pr${i}"`}><span class="prdib" aria-hidden="true">${FotoObj.de(o.n,o.e)}</span><b>${esc(o.n)}</b><small>${esc(o.d)}</small>${pr===undefined?'':`<i class="pretq" ${typeof pr==='string'?`id="${pr}"`:''}>${typeof pr==='string'?'¿?':din(pr,G.d.u)}</i>`}</div>`;
  const sitio=()=>`<p class="prsitio">${esc(G.d.s)}${G.d.u==='pts'?' · en pesetas':''}</p>`;
  function tele(){const d=G.d;
   return `<div class="card pr ${d.m}">${d.m==='duelo'?`<div class="q">${esc(d.q)}</div>`:`<p class="prtit">${esc(d.c||d.t)}</p>`}<div class="prcosas n${d.it.length}">${d.it.map(o=>cosa(o)).join(d.m==='duelo'?'<em class="pro">o</em>':'')}</div>${d.m==='duelo'?'':`<div class="q2">${esc(d.q)} <b>¡Sin pasarse!</b></div>`}${sitio()}</div>`}
@@ -177,16 +177,16 @@ p|🍽️|Un menú del día|Justo antes del euro|1100|España, 2001`.trim().spli
    return `<div class="card pr duelo fin"><div class="q2">${esc(d.q)}</div><div class="prcosas n2">${d.it.map((o,i)=>`<div class="prlado">${cosa(o,i,tap?'prn'+i:d.pr[i]).replace('class="prcosa"',`class="prcosa ${!tap&&i===d.ok?'bien':''}"`)}<div class="prvs">${dice(i)}</div></div>`).join('')}</div>${sitio()}</div>`}
   l.sort((a,b)=>tap?a[1]-b[1]:pasa(a[1],d.a)-pasa(b[1],d.a)||Math.abs(a[1]-d.a)-Math.abs(b[1]-d.a));
   const mucha=l.length>8,dt=v=>din(v,d.u)+(!tap&&mucha?pasa(v,d.a)?' · se pasa':clava(v,d.a,d.u)?' · clavado':'':'');
-  return `<div class="card pr ${d.m} fin ${mucha?'mucha':''}"><div class="prres">${d.m==='cesta'?`<div class="prcosas n${d.it.length} mini">${d.it.map((o,i)=>cosa(o,undefined,tap?undefined:d.pr[i])).join('')}</div>`:`<div class="q2"><span class="prdib">${d.it[0].e}</span> ${esc(d.it[0].n)}</div>`}<div class="ans" id="prn">${tap?din(0,d.u):esc(d.sol)}</div></div>${mucha?'':sitio()}<div class="filas">${l.slice(0,AFORO).map(([i,v],k)=>marca(i,fila(i,dt(v),tap,k),v)).join('')}</div>${l.length?'':'<p class="note">Nadie ha dicho nada</p>'}</div>`}
+  return `<div class="card pr ${d.m} fin ${mucha?'mucha':''}"><div class="prres">${d.m==='cesta'?`<div class="prcosas n${d.it.length} mini">${d.it.map((o,i)=>cosa(o,undefined,tap?undefined:d.pr[i])).join('')}</div>`:`<div class="q2"><span class="prdib">${FotoObj.de(d.it[0].n,d.it[0].e)}</span> ${esc(d.it[0].n)}</div>`}<div class="ans" id="prn">${tap?din(0,d.u):esc(d.sol)}</div></div>${mucha?'':sitio()}<div class="filas">${l.slice(0,AFORO).map(([i,v],k)=>marca(i,fila(i,dt(v),tap,k),v)).join('')}</div>${l.length?'':'<p class="note">Nadie ha dicho nada</p>'}</div>`}
 
  /* ---- el móvil ---- */
  const CENT=['00','25','50','75','95','99'],lee=()=>{const e=String(bor.pe||'').trim(),c=String(bor.pc||'').trim();if(!e&&!c)return null;return E.d.u==='€'?cent((+e||0)+(c?+c.padEnd(2,'0')/100:0)):+e||0};
  const dices=()=>{const v=lee();return v===null?'Si te pasas, no cobras':'Dices '+din(v,E.d.u)};
  function form(){
   const d=E.d,q=pregunta(d.q)+(d.m==='cesta'?'':`<p class="prsm">${esc(d.s)}</p>`)/* en la cesta hace falta el sitio: la fecha está en la tele */;
-  if(d.m==='duelo')return q+`<div class="prds">${d.it.map((o,i)=>`<button data-m="prtoca" data-i="${i}" aria-pressed="${!!env&&env.v===i}"><span class="prdib" aria-hidden="true">${o.e}</span><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>${edita?mvDejar():''}`;
+  if(d.m==='duelo')return q+`<div class="prds">${d.it.map((o,i)=>`<button data-m="prtoca" data-i="${i}" aria-pressed="${!!env&&env.v===i}"><span class="prdib" aria-hidden="true">${FotoObj.de(o.n,o.e)}</span><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>${edita?mvDejar():''}`;
   const en=(id,t,v,m,ph)=>`<label><input id="${id}" class="tin" inputmode="numeric" pattern="[0-9]*" maxlength="${m}" autocomplete="off" enterkeyhint="send" placeholder="${ph}" value="${esc(v||'')}"><span>${t}</span></label>`;
-  return q+`<ul class="prl n${d.it.length}">${d.it.map(o=>`<li><span class="prdib" aria-hidden="true">${o.e}</span><div><b>${esc(o.n)}</b><small>${esc(o.d)}</small></div></li>`).join('')}</ul>`+
+  return q+`<ul class="prl n${d.it.length}">${d.it.map(o=>`<li><span class="prdib" aria-hidden="true">${FotoObj.de(o.n,o.e)}</span><div><b>${esc(o.n)}</b><small>${esc(o.d)}</small></div></li>`).join('')}</ul>`+
    (d.u==='€'?`<div class="prx">${en('pre','euros',bor.pe,7,'0')}<b aria-hidden="true">,</b>${en('prc','céntimos',bor.pc,2,'00')}</div><div class="prq" role="group" aria-label="Céntimos">${CENT.map(c=>`<button data-m="prcent" data-i="${c}">,${c}</button>`).join('')}</div>`:`<div class="prx una">${en('pre','pesetas',bor.pe,7,'0')}</div>`)+
    `<p class="note" id="prv" role="status">${dices()}</p>${mvEnviar('precio')}`}
  const dice=v=>E.d.m==='duelo'?E.d.it[v].n:din(v,E.d.u);

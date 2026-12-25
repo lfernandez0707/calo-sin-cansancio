@@ -23,6 +23,11 @@ Eliges quién eres y ves los equipos: «Entrar en este», «Crear equipo» o «V
 Cada equipo recibe al nacer un muñeco al azar que no tenga otro. Se cambia tocándolo en «¿Quién juega con quién?», en «Jugadores» o desde cualquier móvil del equipo; los que ya tiene otro equipo salen apagados. Las caras de la gente van siempre al lado. Quien va solo sigue con su cara.
 Está en `foto-equipo.js`; los dibujos, en `img/equipos/<n>.webp`. En `p.fe`, en la partida guardada y por la red va solo el número, así que la lista no se reordena: los nuevos, al final. Capturas: `node pruebas/fotos-foto.mjs <carpeta> [1920|1366]`.
 
+## Varios móviles por equipo a la vez
+Interruptor «Contesta: uno por equipo / varios», en la sala (si algún equipo tiene más de un móvil) y en el mando. De serie, uno. Con «varios», en cerca, precio, porc, pesa, linea, crono y time contestan X móviles por equipo: los que tenga encendidos el equipo que menos tiene, cuatro como mucho. Si alguno tiene uno solo, se juega como siempre. Si sobran móviles se turnan por rondas.
+Cada respuesta puntúa como la de un jugador suelto y el equipo cobra la media, redondeada. Quien está y no contesta cuenta como cero; a quien se le apaga el móvil no se le espera ni cuenta.
+Está en `varios.js`, con lo que guarda en `G.va` explicado arriba. Pruebas: `node pruebas/ejecutar.mjs varios-estado`, los casos `varios`, `varios2` y `varios-isla`, y `node pruebas/fotos-varios.mjs <carpeta>`.
+
 ## Por dentro
 - Un equipo es una entrada de `G.j` con `p.g` (su gente: `{i,n,f,t}`, `t` es su móvil). Quien va solo no tiene `p.g`. Los otros móviles, en `G.con`. Quien está apuntado sin móvil ni equipo, en `G.sin`.
 - `Equipos.asienta()` saca de ahí lo que leen los juegos: `G.cfg.eq` (0 si no hay equipos, 1 si hay alguno), `p.m`, `p.cp`, `p.listo`, `p.n` y `p.f`. No se escriben en otro sitio.

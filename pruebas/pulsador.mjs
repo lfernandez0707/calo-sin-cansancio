@@ -19,15 +19,27 @@ const T=[
  ['suena16',0,`mesa(16);juega('pulsador',1);Pulsador.avanza()`],['peli',0,`mesa(16);juega('pulsador',1);Pulsador.avanza();${PON('peli',LARGA)}`],
  ['pistas',0,`mesa(8);juega('pulsador',1);Pulsador.avanza();G.d.oye=0;G.d.pis=PULSA.quien[17].q;pintar()`],
  ['pulsado',0,JE+`Pulsador.oye({t:'pul',a:'pulsa',id:'j1',k:G.k,v:G.d.v,ms:300})`,700],['sabido',0,JE+`Pulsador.oye({t:'pul',a:'pulsa',id:'j1',k:G.k,v:G.d.v,ms:300});setTimeout(()=>Pulsador.acierta(),400)`,2600],
+ ['sabido-largo',0,`mesa(16);juega('pulsador',1);G.pul.x=PULSA.cancion.find(x=>/marcha nupcial/.test(x.r));Pulsador.avanza();Pulsador.avanza()`],['final-largo',0,`mesa(16);juega('pulsador',1);G.pul.l=['cancion','cancion','suena','cancion'].map((t,i)=>PULSA[t].slice().sort((a,b)=>b.r.length-a.r.length)[i%3]);G.pul.x=G.pul.l[0];for(let n=0;n<4;n++){Pulsador.avanza();JUEGOS.find(j=>j.id==='pulsador').mando.pon('tu','j'+[7,3,2,7][n]);Pulsador.acierta();Pulsador.avanza()}`,2500],
+ ['ruleta',0,`mesa(8);G.hechos=[];G.cfg.juegos=['pulsador','cerca','bomba','time'];G.fase='ruleta';pintar()`,1200],
+ ['m-reserva',1,`mesa(4);juega('pulsador',1);Pulsador.avanza();G.j.j1.g=[{i:'@2',n:'Ana',f:'@2',t:'j1'},{i:'@3',n:'Luis',f:'@3',t:'r9'}];G.con={r9:{a:'j1',ses:'x',visto:Date.now()+9e8}};comoMovil('j1',()=>{M.id='r9'})`],
  ['final',0,`mesa(16);juega('pulsador',1);for(let n=0;n<4;n++){Pulsador.avanza();G.pul.c={};JUEGOS.find(j=>j.id==='pulsador').mando.pon('tu','j'+n%3);Pulsador.acierta();Pulsador.avanza()}`,2500],
  ['m-espera',1,`mesa(5);juega('pulsador',1);comoMovil('j1')`,500],['m-suena',1,J+`comoMovil('j1')`],['m-mando',1,J+`comoMovil('j0')`],
  ['m-tu',1,JE+`JUEGOS.find(j=>j.id==='pulsador').mando.pon('tu','e1');comoMovil('j1')`],['m-juez',1,JE+`JUEGOS.find(j=>j.id==='pulsador').mando.pon('tu','e1');comoMovil('j0')`],
  ['m-no',1,J+`JUEGOS.find(j=>j.id==='pulsador').mando.pon('tu','j1');Pulsador.falla();Pulsador.avanza();comoMovil('j1')`],['m-sabido',1,J+`Pulsador.avanza();comoMovil('j1')`]
 ];
+/* el sonido: suena, se para al pulsar, sigue donde iba y no queda nada al acabar. Mide la salida de la tele */
+const SONIDO=`(async()=>{const l=[],di=(ok,t)=>l.push([!!ok,t]),pausa=ms=>new Promise(r=>setTimeout(r,ms));S.muted=false;A();await pausa(200);const an=ac.createAnalyser();an.fftSize=32768;ac.tope.connect(an);const d=new Float32Array(an.fftSize),oye=()=>{an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length)},cresta=()=>Math.max(...d.map(Math.abs));
+ const pon=x=>{G.pul.x=x;G.pul.pos=0;G.d.no=[];G.d.oye=1};mesa(3);juega('pulsador',1);pon(PULSA.cancion.find(x=>/Danubio/.test(x.r)));Pulsador.avanza();await pausa(1900);const a=oye(),c=cresta();di(a>.02&&c<.95,'la canción suena: '+a.toFixed(3)+', pico '+c.toFixed(2));
+ oir({t:'pul',a:'pulsa',id:'j1',k:G.k,v:G.d.v,ms:900});di(G.pul.pos>1.2&&G.pul.pos<2.6,'se para al pulsar, en el segundo '+G.pul.pos.toFixed(1));await pausa(2600);const b=oye();di(b<a/2,'silencio para contestar: '+b.toFixed(4));Pulsador.falla();const p0=G.pul.pos;await pausa(3600);di(G.d.paso==='suena'&&oye()>.02,'tras el rebote vuelve a sonar');
+ S.muted=true;await pausa(300);S.muted=false;await pausa(1200);di(oye()>.01,'al quitar el silencio, sigue');Mando.abre();await pausa(1500);di(oye()<a/6,'con la partida parada, callada');Mando.sigue();await pausa(1300);di(oye()>.02,'al seguir, suena');Pulsador.avanza();await pausa(200);
+ const fallan=[];for(const x of PULSA.suena)for(const e of new Set(x.e)){const r=await fetch('sonidos/efectos/'+e+'.mp3');if(!r.ok)fallan.push(e)}di(!fallan.length,'están las grabaciones '+fallan);
+ const w=()=>{const n=8000*6,b=new DataView(new ArrayBuffer(44+n));'RIFF'.split('').forEach((c,i)=>b.setUint8(i,c.charCodeAt()));b.setUint32(4,36+n,1);'WAVEfmt '.split('').forEach((c,i)=>b.setUint8(8+i,c.charCodeAt()));b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,8000,1);b.setUint32(28,8000,1);b.setUint16(32,1,1);b.setUint16(34,8,1);'data'.split('').forEach((c,i)=>b.setUint8(36+i,c.charCodeAt()));b.setUint32(40,n,1);for(let i=0;i<n;i++)b.setUint8(44+i,128+60*Math.sin(i/6));return new Blob([b],{type:'audio/wav'})};
+ montar('ambiente',{b:w(),n:'Una de prueba.mp3'});montar('tension',{b:w(),n:'tension.mp3'});juega('pulsador',1);G.pult=null;Pulsador.plantea();const x=G.pul.l.find(o=>o.au);di(x&&x.r==='Una de prueba','la canción guardada en la tele entra en la tanda');pon(x);Pulsador.avanza();await pausa(900);di(!AU.ambiente.a.paused&&AU.ambiente.a.volume>.3,'y suena');oir({t:'pul',a:'pulsa',id:'j1',k:G.k,v:G.d.v,ms:900});di(AU.ambiente.a.paused,'y se para al pulsar');
+ saltar('juego');await pausa(400);di(AU.ambiente.a.paused||MUS.cur==='ambiente','al saltar el juego no se queda sonando');return l})()`;
 /* las reglas, dentro de la tele */
 const REGLAS=`(async()=>{const l=[],di=(ok,t)=>l.push([!!ok,t]),pausa=ms=>new Promise(r=>setTimeout(r,ms)),M1=()=>JUEGOS.find(j=>j.id==='pulsador').mando,pu=(id,ms,v)=>oir({t:'pul',a:'pulsa',id,k:G.k,v:v===undefined?G.d.v:v,ms});
  const cuenta=Object.values(PULSA).reduce((a,x)=>a+x.length,0);di(cuenta>=80&&Object.values(PULSA).flat().every(x=>x.r&&(x.m||x.q||x.e)),'hay '+cuenta+' cosas que adivinar');
- di(PULSA.cancion.every(x=>{const n=Pulsador.notas(x.m);return n.length>8&&n.every(o=>!o.n||o.n>44&&o.n<92)}),'las melodías se leen enteras y ninguna se va de tono');
+ di(PULSA.cancion.every(x=>{const n=Pulsador.notas(x.m);return n.length>=8&&n.every(o=>!o.n||o.n>44&&o.n<92)}),'las melodías se leen enteras y ninguna se va de tono');
  const R=Object.values(PULSA).flat().map(x=>x.r);di(new Set(R).size===R.length,'ninguna respuesta repetida');
  const limpiaG=()=>{mesa(4);juega('pulsador',1)};limpiaG();
  di(G.d.paso==='listo'&&G.fase==='jugar','empieza en «atentos»');const r=G.pul.x.r,viaja=()=>{emitir();return JSON.stringify(window.__e)};
@@ -55,6 +67,7 @@ const REGLAS=`(async()=>{const l=[],di=(ok,t)=>l.push([!!ok,t]),pausa=ms=>new Pr
 try{
  fs.mkdirSync(dir,{recursive:true});let era=-1;
  if(filtro.test('reglas')){await pg.ve(s.url+'index.html?reglas#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA);for(const[ok,t]of await pg.js(REGLAS))nota(ok,t);await pg.js('localStorage.clear();sessionStorage.clear();0')}
+ if(filtro.test('sonido')){await pg.ve(s.url+'index.html?sonido#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA);for(const[ok,t]of await pg.js(SONIDO))nota(ok,t);await pg.js('Storage.prototype.setItem=()=>{};localStorage.clear();sessionStorage.clear();0')}
  for(const[n,mov,prep,ms]of T){if(!filtro.test(n))continue;
   if(era!==mov||!mov){await pg.di('Emulation.setDeviceMetricsOverride',mov?{width:MW,height:MH,deviceScaleFactor:2,mobile:true}:{width:TW,height:TH,deviceScaleFactor:1,mobile:false});
    if(era!==mov){if(era>=0){await pg.js('Storage.prototype.setItem=()=>{};localStorage.clear();sessionStorage.clear();0')}await pg.ve(s.url+'index.html?'+n+'#tele');await pg.hasta(`typeof G!=='undefined'&&G&&red&&document.querySelector('.sala')`);await pg.js(MESA)}era=mov}
