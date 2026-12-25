@@ -5,7 +5,7 @@ const semilla=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Ma
 /* segundos de cada paso en la tele, los mismos de isla.js; el minijuego, con sus reglas y su solución */
 const SEG={mapa:6,orden:7,turno:5,rueda:3.5,dobles:3.4,control:4.9,anda:.38,cae:.2,casilla:3.6,reto:24,retofin:8,apuesta:10,duelo:0,duelofin:4.5,premio:7,contra:0,contrafin:4.5,rifa:5.2,elige:7,eligefin:3.6,cambio:3,pozo:4.4},JUEGO=[65,120],DUELO=[60,190],CONTRA=[150,230];/* con el cartel, el sorteo, el jurado y la solución */
 function juega(ids,dur,rnd,fuerza={},revisa){
- const st=I.nueva(ids,dur,rnd);let t=0,g=0,medio=null;const casillas={};
+ const st=I.nueva(ids,dur,rnd,FAB?[]:["cinta","maquina"]);let t=0,g=0,medio=null;const casillas={};
  while(st.paso!=='cima'){
   if(++g>20000)throw Error('no acaba: '+st.paso);t+=SEG[st.paso]||0;
   if(revisa)revisa(st);
@@ -21,6 +21,7 @@ function juega(ids,dur,rnd,fuerza={},revisa){
   else I.sigue(st,rnd)}
  return{st,min:t/60,medio,casillas}}
 
+let FAB=true;/* la cinta y la máquina: en las reglas, sí; al medir, solo con FAB=1 */
 const SOLO=process.argv[3]||'';
 /* ---- reglas ---- */
 if(!SOLO||SOLO==='reglas'){
@@ -99,6 +100,7 @@ if(!SOLO||SOLO==='reglas'){const R=semilla(21),monta=(t,pos=[10,14,6],dur='corta
   const s=monta('doble');I.sigue(s,R);const a=I.puedeAnular(s);I.anula(s);nota(a&&s.paso==='turno'&&s.i===1&&s.f[0].pos===10&&!I.puedeAnular(s),'anular la casilla: se queda ahí y sigue el siguiente')}
  {const c=I.tablero(40,R),m={};for(let i=0;i<400;i++)I.tablero(80,R).forEach(t=>m[t]=(m[t]||0)+1/400);console.log('  tablero normal: '+Object.keys(m).map(k=>k+' '+m[k].toFixed(1)).join(', '))}}
 /* ---- medidas ---- */
+FAB=!!process.env.FAB;
 const pct=(l,p)=>l[Math.floor(l.length*p)],r=semilla(77);
 for(const dur of['corta','normal','larga'].filter(d=>!SOLO||SOLO===d))for(const n of[2,3,4]){
  const ids=['a','b','c','d'].slice(0,n),m=[],ro=[],gana={},g2={a:0};let lider=0,ult=0;
