@@ -67,9 +67,9 @@ const Varios=(()=>{
   if(!act()||G.d.man||dentroM)return f();const J=G.j,p=G.d.pts,x=G.final?2:1;G.j={...J,...gente()};
   if(p&&G.fase==='reveal')G.d.pts={...p,...Object.fromEntries(Object.entries(G.va.p||{}).map(([i,n])=>[i,n*x]))};
   try{f()}finally{G.j=J;if(p)G.d.pts=p}
-  if(G.fase==='reveal'&&p){const c=document.querySelector('.centro .filas'),h=document.createElement('div');h.className='vame';
-   h.innerHTML=lista().filter(cuenta).sort((a,b)=>(p[b.id]||0)-(p[a.id]||0)).map(e=>`<span style="--c:${e.c}">${FotoEq.img(e)}<b>${esc(e.n)}</b><i>${cuenta(e)>1?'Media de '+cuenta(e):'Una respuesta'}</i><strong>+${p[e.id]||0}</strong></span>`).join('');
-   if(c)c.before(h);else{const k=document.querySelector('.centro .card');if(k)k.append(h)}encaja()}})(pintar);
+  if(G.fase==='reveal'&&p){const l=lista().filter(cuenta),c=document.querySelector('.centro .card .filas'),h=document.createElement('div');h.className='vame';h.style.setProperty('--n',l.length>4?Math.ceil(l.length/2):l.length);
+   h.innerHTML=l.sort((a,b)=>(p[b.id]||0)-(p[a.id]||0)).map(e=>`<span style="--c:${e.c}"><b>${esc(e.n)}</b><i>${cuenta(e)>1?'Media de '+cuenta(e):'Una respuesta'}</i><strong>+${p[e.id]||0}</strong></span>`).join('');
+   if(c)c.before(h);else{const k=document.querySelector('.centro .revt>div')||document.querySelector('.centro .card');if(k)k.append(h)}encaja()}})(pintar);
  const falta=p=>{if(!abierta()||Pesa.espera())return '';const r=resp(),l=suyas(p).filter(s=>r[s.id]===undefined&&viva(s)).length;return l?`<em class="vafa">${l===1?'Falta 1':'Faltan '+l}</em>`:''};
  const para=()=>act()?{x:G.va.x,q:G.va.q.map(s=>{const p=deEq(s),m=quien(s);return p&&{id:s.id,t:m.t,n:s.n,e:p.id,ok:resp()[s.id]!==undefined?1:0,m:cuenta(p)}}).filter(Boolean)}:undefined;
  const pasos=g=>{const n=cuantos(g.id);return n?[...g.pasos,`Contestan ${n} móviles por equipo y el equipo se lleva la media.`]:null};
@@ -91,5 +91,5 @@ const Varios=(()=>{
   if(E.fase==='reveal'&&s&&s.m>1&&!E.d.man)return[h+`<p class="vam">Es la media de ${s.m} respuestas de tu equipo.</p>`,clave&&clave+'va'];return null}
  /* el que acompaña y no contesta esta vez */
  const otro=p=>E.va&&E.fase==='jugar'?turno(p.id):'';
- return{JU,oye,late,llena,falta,para,pasos,boton,enSala,llega,pinta,otro,cuantos}
+ return{JU,act,oye,late,llena,falta,para,pasos,boton,enSala,llega,pinta,otro,cuantos}
 })();
