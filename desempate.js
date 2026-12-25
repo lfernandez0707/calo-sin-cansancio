@@ -14,7 +14,8 @@ const Desempate=(()=>{
   let b=[ids.slice()];const tir=[];
   for(let v=0;b.some(g=>g.length>1)&&v<40;v++){
    const t={},sig=[];b.forEach(g=>{if(g.length<2){sig.push(g);return}
-    g.forEach(i=>t[i]=1+Math.floor(rnd()*6));for(let c=6;c;c--){const q=g.filter(i=>t[i]===c);if(q.length)sig.push(q)}});
+    /* a la cuarta ya no se puede repetir cara: que no se eternice */
+    const c6=[1,2,3,4,5,6];g.forEach(i=>t[i]=v>2&&g.length<7?c6.splice(Math.floor(rnd()*c6.length),1)[0]:1+Math.floor(rnd()*6));for(let c=6;c;c--){const q=g.filter(i=>t[i]===c);if(q.length)sig.push(q)}});
    b=sig;tir.push(t)}
   return{orden:b.flat(),tir}}
  const dura=d=>d?(ENTRA+TIRA*Math.max(...d.g.map(g=>g.tir.length))+FIN):0;
@@ -37,12 +38,16 @@ const Desempate=(()=>{
  /* t: la tirada que se ve; -1, antes de la primera; el total, cuando ya están todas */
  function pinta(t){
   const d=G.dado,cl=clasif(),n=cl.length,mx=Math.max(...d.g.map(g=>g.ids.length)),tot=d.g.reduce((a,g)=>a+g.ids.length,0);
-  const e=$('desd');if(!e)return;e.style.setProperty('--m',Math.max(mx,tot));e.classList.toggle('varios',d.g.length>1);
+  const e=$('desd');if(!e)return;const fi=tot>16?3:tot>8?2:1;e.style.setProperty('--m',fi>1?Math.min(mx,Math.ceil(tot/fi)):tot);e.style.setProperty('--f',fi);
+  /* los nombres, todos del mismo tamaño: manda la palabra más larga */
+  const no=d.g.flatMap(g=>g.ids.map(i=>mira(i,cl).n));e.style.setProperty('--l',Math.max(5,...no.map(x=>x.length>10?Math.max(...x.split(' ').map(p=>p.length)):x.length)));e.style.setProperty('--r',no.some(x=>x.length>10&&x.includes(' '))?2:1);e.classList.toggle('varios',d.g.length>1);
   const rep=t>0&&d.g.some(g=>g.tir[t]);let k=0;
-  e.innerHTML=`<h2>${esc(rep?'¡Otra vez empate!':d.t||'¡Empate!')}</h2><div class="dsg">${d.g.map(g=>{
+  e.innerHTML=`<div class="dse"><h2>${esc(d.g.every(g=>t>=g.tir.length)?'¡Decidido!':rep?'¡Otra vez empate!':d.t||'¡Empate!')}</h2><div class="dsg">${d.g.map(g=>{
    const ya=t>=g.tir.length,orden=ya?g.orden:g.ids;
-   return `<section style="--w:${g.ids.length}">${g.p?`<h3>${puestoT(g.p,g.p>1&&g.p+g.ids.length-1===n)}</h3>`:''}<div>${orden.map((id,i)=>{const x=mira(id,cl),tira=!ya&&t>=0&&g.tir[t][id],v=g.tir.slice(0,Math.max(0,ya?g.tir.length:t+1)).reduce((a,q)=>q[id]||a,0);
-    return `<figure class="${ya&&!i?'gana':''} ${!ya&&t>0&&!tira?'fuera':''}" style="--c:${x.c};--i:${i}"><span class="cs">${x.cs}</span><b>${esc(x.n)}</b><div class="dsd">${tira?IslaFx.cubo(tira,6,'',k++):v?cara6(v):'<i>?</i>'}</div>${ya?`<strong>${g.p?g.p+i+'.º':i?'':'¡Gana!'}</strong>`:''}</figure>`}).join('')}</div></section>`}).join('')}</div>${t<0?'<p>Un dado por cabeza: quien más saque queda por delante.</p>':''}`}
+   return `<section style="--n:${g.ids.length}">${g.p?`<h3>${puestoT(g.p,g.p>1&&g.p+g.ids.length-1===n)}</h3>`:''}<div>${orden.map((id,i)=>{const x=mira(id,cl),tira=!ya&&t>=0&&g.tir[t][id],v=g.tir.slice(0,Math.max(0,ya?g.tir.length:t+1)).reduce((a,q)=>q[id]||a,0);
+    return `<figure class="${ya&&!i?'gana':''} ${!ya&&t>0&&!tira?'fuera':''}" style="--c:${x.c};--i:${i};--k:${Math.max(1,(x.cs.match(/<(svg|img)/g)||[]).length)}"><span class="cs">${x.cs}</span><b>${esc(x.n)}</b><div class="dsd">${tira?IslaFx.cubo(tira,6,'',k++):v?cara6(v):'<i>?</i>'}</div><strong>${ya?g.p?g.p+i+'.º':i?'':'¡Gana!':''}&nbsp;</strong></figure>`}).join('')}</div></section>`}).join('')}</div>${t<0?'<p>Un dado por cabeza: quien más saque queda por delante.</p>':''}</div>`;
+  /* si con muchos empatados no cupiera, se encoge entero */
+  const c=e.firstElementChild,z=Math.min(1,innerHeight*.96/c.offsetHeight,innerWidth*.98/c.offsetWidth);if(z<1)c.style.transform=`scale(${z})`}
  const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  const cara6=v=>`<svg viewBox="0 0 100 100" role="img" aria-label="${v}"><rect x="6" y="6" width="88" height="88" rx="20" fill="#fffaf0" stroke="#1b120c" stroke-width="7"/>${PIP[v].map(i=>`<circle cx="${26+i%3*24}" cy="${26+Math.floor(i/3)*24}" r="9.500" fill="${v===1?'#c8281c':'#1b120c'}"/>`).join('')}</svg>`;
  function muestra(){

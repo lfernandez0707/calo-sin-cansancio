@@ -62,8 +62,10 @@ const Rondas=(()=>{
  /* la tira que sale bajo la solución: cómo va el juego y, en la última ronda, quién lo gana */
  function tira(){
   const m=mar();if(!m||G.prueba||G.fase!=='reveal'||G.isla&&G.isla.mini||G.desem)return '';const sigue=otra(),R=rondas();if(R<2&&!Isla.va())return '';
-  const l=filas(),mx=l.length?l[0].x:0,top=l.filter(o=>o.x===mx),ver=l.slice(0,l.length>6?5:6),que=monedas()?'monedas':Isla.va()?'puntos':'turrones',nom=top.map(o=>o.n).join(', ').replace(/, ([^,]*)$/,' y $1');
-  const t=sigue?`Van ${G.ronda} de ${R}`:!mx?'Nadie puntúa':top.length>1?Isla.va()?'Empate: decide el dado':top.length>3?'Empate arriba':'Empatan '+nom:'¡Gana '+nom+'!';
+  const l=filas(),mx=l.length?l[0].x:0,top=l.filter(o=>o.x===mx),que=monedas()?'monedas':Isla.va()?'puntos':'turrones',nom=top.map(o=>o.n).join(', ').replace(/, ([^,]*)$/,' y $1');
+  const t=sigue?`Van ${G.ronda} de ${R}`:!mx?'Nadie puntúa':top.length>1?Isla.va()?'Empate: decide el dado':top.length>2||nom.length>24?'Empate arriba':'Empatan '+nom:'¡Gana '+nom+'!';
+  /* solo los que caben con el nombre entero */
+  let hueco=96-t.length*(sigue?1.8:2.3);const ver=l.filter((o,i)=>(hueco-=o.n.length+6)>(i<l.length-1?6:0)||!i);
   return `<div class="rdt ${sigue?'':'fin'}"><b>${esc(t)}</b><ol aria-label="Marcador del juego, en ${que}">${ver.map(o=>`<li class="${!sigue&&mx&&o.x===mx?'gana':''}" style="--c:${o.c}"><span>${esc(o.n)}</span><i>${o.x}</i></li>`).join('')}${l.length>ver.length?`<li class="mas">+${l.length-ver.length}</li>`:''}</ol><small>${que}</small>${sigue&&auto1()?`<u style="animation-duration:${dur()}ms;animation-delay:-${Math.max(0,Date.now()-t0)}ms"></u>`:''}</div>`}
 
  /* ---- entre ronda y ronda pasa solo: da tiempo a leer la solución y no hay que estar pulsando ---- */

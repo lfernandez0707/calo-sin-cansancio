@@ -30,7 +30,7 @@ let G=null,red=null,girando=false,giro=0,tPaso=0;
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const papelillos=n=>{if(!quieto())confetti(n)};
 const rondas=()=>Rondas.de(G.juego);
-const segDe=id=>Math.round(juego(id).seg*RITMO[G.cfg.ritmo].x);
+const segDe=id=>Math.round(juego(id).seg*RITMO[G.cfg.ritmo].x*(Isla.va()&&Rondas.de(id)>1?.8:1));/* en la isla, tres rondas más ágiles */
 const lista=()=>G.orden.map(id=>G.j[id]).filter(Boolean);
 const vivo=p=>Date.now()-p.visto<14000;
 /* un móvil por equipo (cfg.eq=1): cada jugador de G.j es un equipo entero. Su gente va en p.m [{i,n,f}],
