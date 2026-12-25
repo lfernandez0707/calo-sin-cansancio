@@ -50,11 +50,11 @@ const Retos=(()=>{
   cima:x=>`<div class="ve"><div class="v1"></div><div class="v2"></div></div>${ficha(x.yo,'yo')}`};
  /* paso: turno, rueda, dobles o control. x: {pide, tot, ok, yo, con, cuesta, dados} */
  const control=(paso,t,x)=>{const k=CON[t],fin=paso==='control',cl=!fin?paso:x.ok?'si':'no',mas=t==='bola'&&fin&&!x.ok?`La cinta retrocede ${x.cuesta} casillas${x.con.length?' y se lleva a '+x.con.map(y=>esc(y.n)).join(' y a '):''}.`:'';
-  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+(DIB_[t]||t),'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?x.tot?`<p>Ha sumado <b>${x.tot}</b>.</p>`:'':`<p>${mas} La próxima vez, con <b>${Math.max(2,x.pide-1)}</b> basta.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
+  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+(DIB_[t]||t),'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?x.tot?`<p>Ha sumado <b>${x.tot}</b>.</p>`:'':`<p>${mas} La próxima vez basta con sumar <b>${Math.max(2,x.pide-1)}</b>.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
  /* tirones con chispas. Suelto, gira a saltos y la cinta arranca; si no, cruje y la cinta va para atrás */
  const engrana=ok=>{for(let i=0;i<4;i++){hit(.5+i*.2,.6,.07,1900);tone(150+i*(ok?22:-14),.1,'square',.08,.5+i*.2)}
   if(ok){hit(1.35,.9,.2,3200);tone(880,.12,'triangle',.14,1.36);for(let i=0;i<12;i++)hit(1.55+i*.15,.35,.05,i%2?900:1300);setTimeout(fanfare,1900)}else{[260,210,160,110].forEach((f,i)=>tone(f,.2,'sawtooth',.09,1.15+i*.13));for(let i=0;i<11;i++)hit(1.5+i*.16,.4,.08,i%2?300:220);setTimeout(buzz,1500)}};
- const llega=(t,p)=>[CON[t].n,`${CON[t].q} En su próximo turno, con ${p} o más.`];
+ const llega=(t,p)=>[CON[t].n,`${CON[t].q} En el próximo turno, los dados tienen que sumar ${p} o más.`];
  function suena(k){if(!k)return;if(k.t==='bola')return engrana(k.ok);const d=k.t==='muralla'?.85:.7;tone(196,.2,'triangle',.16);
   if(k.ok){hit(d,.9,.45,k.t==='cima'?2600:700);if(k.t!=='cima')hit(d+.18,.5,.4,1100);setTimeout(fanfare,d*1000+350)}
   else{hit(d,.7,.18,320);if(k.t==='bola')hit(d+.1,.5,1.5,240);setTimeout(buzz,d*1000+250)}}
@@ -67,7 +67,7 @@ const Retos=(()=>{
  const grunon=()=>`<img class="rtgi" src="img/corto/isla-grunon.webp" alt="">`;
  /* sus casillas: los premios se explican siempre, que dan algo para después */
  const enCueva=(t,I)=>({cvoro:['¡Un dado de oro!','Estaba entre los trastos. Se guarda para la próxima tirada en que haga falta.'],cvsaco:['Un trineo viejo',`Todavía corre: al salir, avanza ${I.EMPUJON} casillas más.`],cvgru:['¡Silencio!',`El Gruñón no quiere oír ni un villancico: atrás ${I.GRUNON}.`]}[t]);
- const pozo=x=>`<div class="rtes rtpz">${veces(7,i=>`<i style="--i:${i}"></i>`)}${ficha(x,'yo')}<div class="rtti"><h2>¡Al pozo!</h2><p>${esc(x.n)} cae a la cueva del Gruñón de la Navidad.</p></div></div>`;
+ const pozo=x=>`<div class="rtes rtpz">${veces(7,i=>`<i style="--i:${i}"></i>`)}${ficha(x,'yo')}<div class="rtti"><h2>¡Al pozo!</h2><p>${esc(x.n)} cae a la cueva del Gruñón. Con los dados se busca la salida: tres tiradas como mucho.</p></div></div>`;
  const cae=()=>{for(let i=0;i<9;i++)tone(880*2**(-i/5),.16,'triangle',.16,.5+i*.17);hit(2.15,.9,.3,260)};
  const echa=()=>`<div class="rtec">${grunon()}<b>¡Fuera de mi cueva!</b></div>`;
  /* ---- las cuatro respuestas del atajo, en la tele. fin: ya se enseña cuál era; r: la que han dicho ---- */

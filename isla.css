@@ -59,7 +59,9 @@ body.entele.conisq.conisq.conisq :is(.ghead,.fecha){padding-right:122px}body.ent
 .istu{position:relative;margin-top:.75em;padding-top:.75em}.istu::before{content:'Le toca a';position:absolute;top:-.72em;left:50%;translate:-50% 0;padding:.02em .7em .1em;border:.12em solid var(--ink);border-radius:.7em;background:var(--yel);color:var(--ink);font:400 1.25em/1.15 var(--guion);white-space:nowrap}
 .isla:has(#iscar.p-turno) .istu{animation:istoca .7s ease-in-out infinite alternate}@keyframes istoca{from{box-shadow:0 7px 0 var(--ink),0 0 0 3px var(--yel)}to{box-shadow:0 7px 0 var(--ink),0 0 0 7px var(--yel)}}
 /* sin nadie jugando, el marcador se lee desde el sofá */
-#islad:not(:has(.istu)) .ispu{gap:.5em}#islad:not(:has(.istu)) .ispu li{font-size:1.45em;padding-block:.22em}
+#islad:not(:has(.istu)) .ispu{gap:.5em}#islad:not(:has(.istu)) .ispu li{font-size:1.45em;padding-block:.22em}#islad:has(.isbo) .ispu li{padding-block:.02em}
 #iscar.p-premio p b{font-size:1em}/* .premio es también una clase de sala.css */.istu .isro.gr{width:4.9em;height:4.9em}.istu .isds .isd{width:3.5em;height:3.5em}.istu.largo h3{font-size:1.25em}.istu.largo .isro.gr{width:3.6em;height:3.6em}.istu.largo .isds .isd{width:3.3em;height:3.3em}
 #isayu .ayb{display:flex;flex-wrap:wrap;justify-content:center;gap:.8em;margin-top:.8em}#isayu .ayb .btn{margin:0}
 .isgum .espera{min-height:0;margin:0;padding:8px 0 0}.isgum .mvpose{height:min(28vh,200px);width:auto;margin:0 auto}.isgum .btn{width:100%;margin-top:6px}
+/* qué son los números de la columna */
+.rtqa{margin:0 0 .3em!important;font-size:17px!important}.isroc{margin:-.35em .3em .05em 0;text-align:right;font:800 .78em/1.1 var(--txt);opacity:.8}

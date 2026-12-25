@@ -37,7 +37,7 @@ const Tuto=(()=>{
    +(x.contra?vin('contra',3,`<div class="tfi">${x.caras[0]}</div><q>¡Es verdad!</q><div class="co">${[1,2,3].map(i=>`<div style="--i:${i}">${x.caras[i%x.caras.length]}</div>`).join('')}</div>`,x):''),
   nuevas:x=>['juntos','doble','trueque','nevada'].map((t,i)=>vin(t,i,Casillas.tuto[t](x),x)).join(''),
   fabrica:x=>['cinta','maquina'].map((t,i)=>vin(t,i,Casillas.tuto[t](x),x)).join(''),
-  camino:x=>vin('control',0,`${pic('isla-verja')}<div class="tfi">${x.caras[0]}</div><i class="ap">¡6 o más!</i>`,x)+vin('pozo',1,`${pic('isla-cueva')}${pic('isla-grunon')}<div class="tfi">${x.caras[1%x.caras.length]}</div>`,x)+vin('cepo',2,Casillas.tuto.cepo(x),x),
+  camino:x=>vin('control',0,`${pic('isla-verja')}<div class="tfi">${x.caras[0]}</div><i class="ap">¡Hay que sumar!</i>`,x)+vin('pozo',1,`${pic('isla-cueva')}${pic('isla-grunon')}<div class="tfi">${x.caras[1%x.caras.length]}</div>`,x)+vin('cepo',2,Casillas.tuto.cepo(x),x),
   barco:x=>`<div class="tub"><div class="is">${pic('isla-'+x.islas[1]+'-lejos')}</div><div class="ba"><div>${pic('isla-velero')}${x.caras[0]}</div></div><div class="ol">${pic('isla-olas')}</div></div>`,
   final:x=>`<div class="tug">${IslaFx.arbol()}</div>${caras(x,x.caras.length).slice(0,4).map((c,i)=>`<div class="tuh h${i}" style="--i:${i}">${c}</div>`).join('')}`};
  const SON={
