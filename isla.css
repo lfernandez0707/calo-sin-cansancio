@@ -65,3 +65,5 @@ body.entele.conisq.conisq.conisq :is(.ghead,.fecha){padding-right:122px}body.ent
 .isgum .espera{min-height:0;margin:0;padding:8px 0 0}.isgum .mvpose{height:min(28vh,200px);width:auto;margin:0 auto}.isgum .btn{width:100%;margin-top:6px}
 /* qué son los números de la columna */
 .rtqa{margin:0 0 .3em!important;font-size:17px!important}.isroc{margin:-.35em .3em .05em 0;text-align:right;font:800 .78em/1.1 var(--txt);opacity:.8}
+@media(max-height:690px){.isroc{display:none}}
+/* con el «?» y la casilla al lado, el nombre del equipo va más pequeño y no se parte */.enmovil.conisq .mc b{font-size:clamp(14px,4.4vw,18px)}
