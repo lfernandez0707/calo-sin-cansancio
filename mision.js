@@ -225,6 +225,7 @@ async function abreTele(roba){
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>Misión secreta ya está en otra pestaña</h1><p>Solo una puede llevarla. Si la traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abreTele(true);return}
  leeEstado();deEnlace();const fijo=traeNombres();
  if(!est.codigo){est.codigo=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>LETRAS[b%24]).join('');est.j=Date.now()}
+ Sonidos.pagina(()=>({cena:'mision',reve:'intriga',fin:'victoria'})[est.fase]||'resultados',true);
  apunta();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(CODIGO.test(location.hash))location.reload();else if(location.hash&&deEnlace())pinta()});
  enlazar();if(vivos().length<2||vivos().length<TOTAL&&!fijo&&!agentes().length)escribe();else pinta();despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 async function despierta(){try{await navigator.wakeLock.request('screen')}catch(e){}}

@@ -256,6 +256,7 @@ const candado=roba=>new Promise(ok=>{if(!navigator.locks)return ok(true);let mio
 async function abreTele(roba){
  let mia=false;for(let i=0;i<8&&!(mia=await candado(roba));i++)await new Promise(f=>setTimeout(f,250));
  if(!mia){$('app').innerHTML='<section class="hoja escribe"><h1>La ruleta ya está en otra pestaña</h1><p>Solo una puede llevarla. Si la traes aquí, la otra se para.</p><p class="row"><button class="btn red" id="trae">Seguir aquí</button></p></section>';$('trae').onclick=()=>abreTele(true);return}
+ Sonidos.pagina(()=>{const m=est.mejor&&est.mejor.fase;return m==='fin'?'victoria':m==='sus'||est.voto?'intriga':est.pant==='rev'?'resultados':est.pant==='tabla'?'tabla':'regalos'},true);
  leeEstado();deEnlace();fam=leeFamilia();addEventListener('keydown',teclas);addEventListener('hashchange',()=>{if(CODIGO.test(location.hash))location.reload();else if(location.hash&&!girando&&!abierta&&deEnlace())empieza()});
  enlazar();empieza();if(document.fonts)document.fonts.load('10px Chango').then(encaja,()=>{});despierta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)despierta()})}
 async function despierta(){try{await navigator.wakeLock.request('screen')}catch(e){}}
