@@ -82,7 +82,7 @@ const Varios=(()=>{
  /* ================= MÓVIL ================= */
  /* a quien le toca contestar, el estado le llega como si llevara el equipo */
  function llega(m){
-  const s=m.va&&m.va.q.find(s=>s.t===M.id);if(!s)return;const d=m.d||{};
+  if(!m.va)return;const s=m.va.q.find(s=>s.t===M.id);if(!s){/* lleva el equipo y esta vez no le toca: nada que contestar */const p=m.js.find(p=>p.id===M.id);if(p)p.ok=true;return}const d=m.d||{};
   ['res','por','v','ac','ra','mr'].forEach(c=>{const o=d[c];if(o&&o[s.id]!==undefined)o[M.id]=o[s.id]});if(d.pts&&s.e!==M.id)d.pts[M.id]=d.pts[s.e]||0;
   const k=m.js.findIndex(p=>p.id===s.e);if(k<0)return;
   if(s.e===M.id)m.js[k].ok=!!s.ok;else{const c=(m.otros||{})[M.id];if(!c)return;m.js[k]={...m.js[k],id:M.id,ses:c.ses,ok:!!s.ok};delete m.otros[M.id];M.acompana=0}}
