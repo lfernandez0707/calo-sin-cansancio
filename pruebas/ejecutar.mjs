@@ -8,6 +8,7 @@
    node pruebas/ejecutar.mjs encuestas       La encuesta: banco, agrupar, bandos, robo y secretos, sin móviles
    node pruebas/ejecutar.mjs cuelas          Cuela la trola: banco, votos, turrones y equipos, sin móviles
    node pruebas/ejecutar.mjs pruebas         botón «Probar»: todos los juegos, sin móviles; la partida queda como estaba
+   node pruebas/ejecutar.mjs mandos          el mando de la tele en todos los juegos y en la isla, sin móviles
    node pruebas/ejecutar.mjs memoria         memoria de la tele en 120 rondas
    node pruebas/ejecutar.mjs fallos          fallos conocidos del juego: ¿siguen ahí? */
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import zlib from 'node:zlib';
@@ -171,11 +172,22 @@ async function turnos(b,s,f='trola-turnos.js'){
 const encuestas=(b,s)=>turnos(b,s,'encuesta-reglas.js');
 
 const cuelas=(b,s)=>turnos(b,s,'cuela-reglas.js');
-const pruebas=(b,s)=>turnos(b,s,'probar.js');
+const pruebas=(b,s)=>turnos(b,s,'probar.js'),mandos=(b,s)=>turnos(b,s,'mando.js'),mandosIsla=(b,s)=>turnos(b,s,'mando-isla.js');
+/* recargar la tele con el panel abierto, y con la partida parada y el panel cerrado */
+async function mandosRecarga(b,s){
+ const pg=await b.pagina(),carga=async()=>{await pg.ve('about:blank');await pg.ve(s.url+'#tele');await pg.hasta('typeof G!=="undefined"&&G&&red&&enMarcha')};await carga();
+ await pg.js(`(()=>{S.muted=true;['Ana','Berto','Carla'].forEach((n,i)=>oir({t:'hola',id:'abcdef012345678'+i,n}));lista().forEach(p=>p.visto=Date.now()+6e5);limpiar();G.juego='cerca';G.hechos=['cerca'];ronda();responder(lista()[0],5);Mando.abre('resp')})()`);
+ const q=await pg.js('quedan()');await pausa(1500);await carga();await pausa(1500);
+ nota(await pg.js(`quedan()===${q}&&!!G.pausa&&eligiendo&&Mando.abierto()&&document.querySelector('#mando [aria-selected=true]').dataset.md==='ap:resp'`),'al recargar con el panel abierto sigue parada, con el mismo tiempo y en el mismo apartado');
+ await pg.js('Mando.sigue()');nota(await pg.js(`!G.pausa&&!eligiendo&&Math.abs(quedan()-${q})<2&&Object.keys(G.resp).length===1`),'y al seguir no se ha perdido ni tiempo ni respuestas');
+ await pg.js(`Mando.abre();Mando.haz.t('15');Mando.haz.para()`);await carga();await pausa(500);nota(await pg.js(`!!G.pausa&&!Mando.abierto()&&!$('parada').hidden&&Mando.pila().length===1`),'parada con el panel cerrado: vuelve el cartel, y se puede deshacer');
+ await pg.js(`Mando.sigue();lista().forEach((p,i)=>responder(p,i*9));clearTimeout(cierre);cerrar();Mando.abre()`);nota(await pg.js(`G.fase`)==='suspense','parada en pleno suspense');await carga();await pausa(6500);nota(await pg.js(`G.fase`)==='suspense','tras recargar no destapa nada mientras está parada');
+ await pg.js('lista().forEach(p=>p.visto=Date.now()+6e5);Mando.sigue()');await pg.hasta(`G.fase==='reveal'`,9000);nota(true,'al seguir, el suspense acaba');
+ nota(!pg.consola.length,'sin errores en consola'+(pg.consola.length?': '+pg.consola.join(' | '):''));await pg.cerrar()}
 const SIM=['doce','probar','dibujo','linea','trola','encuesta','cuela','cuelaeq','busca','buscaeq','maletin','todo','pesa','porc','subasta','subastaeq','rosco','roscoeq','roscodos','letras','letraseq','impostor','crono','bomba','bombaeq','precio','cara','caraeq','carauno','dos','recarga','ida','desorden','caido','dossalas','dieciseis'],arg=process.argv.slice(2);
 const s=await servir();
 try{
- if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado','pruebas'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos,pruebas})[arg[0]](b,s)}finally{await b.cerrar()}}
+ if(['version','consumo','memoria','fallos','turnos','encuestas','cuelas','juntos-estado','pruebas','mandos','mandos-isla','mandos-recarga'].includes(arg[0])){const b=await navegador();try{await({version,consumo,memoria,fallos,turnos,encuestas,cuelas,'juntos-estado':juntos,pruebas,mandos,'mandos-isla':mandosIsla,'mandos-recarga':mandosRecarga})[arg[0]](b,s)}finally{await b.cerrar()}}
  else await casos(s,arg[0]==='real'?['completa','caido-real']:arg.length?arg:SIM);
 }catch(e){nota(false,e.stack)}
 s.cerrar();

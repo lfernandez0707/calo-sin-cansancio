@@ -48,7 +48,7 @@ function oirM(m){
  if(m.t==='sec'){Impostor.llega(m);return}
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
- const f=m.seg?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
+ const f=m.seg&&!m.pau?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
  const p=yo(),co=Juntos.miCon(),su=p||co;
  /* mi sitio lo ha cogido otra página (otro móvil, otra pestaña): esta se para */
  if(su&&su.ses){if(su.ses===M.ses){M.mio=true;M.echado=false}else if(M.mio){M.mio=false;M.echado=true}else if(!M.echado)hola(1)}
@@ -137,7 +137,7 @@ function pintarM(){
  if(Juntos.miCon()){Juntos.pintaOtro();return}
  /* la tele devuelve su sitio a quien vuelve en un par de saludos; si tras 20 s sigue sin él, es que lo han sacado */
  const p=yo(),fuera=!M.llena&&M.sin&&Date.now()-M.sin>20000;if(!p){mvMarco('espera'+!!M.llena+fuera,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):fuera?espera('La tele no te deja entrar','Puede que te hayan sacado de la partida. Pide a quien lleva la tele que te readmita, o entra con otro nombre.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
- const f=E.fase,g=E.juego,d=E.d;let h='',clave='';const mi=Juntos.yoSoy(p),arma=mvArmando(p)||!!M.jt;if(f!=='sala'&&!arma)Taller.cierra();
+ const f=E.fase,d=E.d,g=d.man?'':E.juego;/* man: el resultado lo ha dicho quien administra */let h='',clave='';const mi=Juntos.yoSoy(p),arma=mvArmando(p)||!!M.jt;if(f!=='sala'&&!arma)Taller.cierra();
  mvMarco('juego','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div><div id="mvmando"></div></section>');
  if(M.jt)[h,clave]=Juntos.elige(p);
  else if(arma){h=mvArmar(p);clave=mvArmarClave()}
@@ -186,7 +186,7 @@ function pintarM(){
  if(!arma&&['ruleta','cartel','tabla'].includes(f))h+=Juntos.bloque(p);
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
  if(g==='todo'&&!arma)[h,clave]=Todo.movil(p,h,clave);
- mvPon('mvcab',cabM(p)+Probar.cinta());
+ mvPon('mvcab',cabM(p)+(E.pau?'<p class="mvparada">Partida parada</p>':'')+Probar.cinta());
  const lugar=(arma?'arma'+M.eqp:E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));

@@ -1,6 +1,6 @@
-/* ================= PASAR: el botón de quien lleva la partida =================
-   Uno solo, en la esquina de la tele, en todas las fases y para todos los juegos: pasar a lo siguiente, saltar la ronda
-   o saltar el juego entero. Un juego nuevo no tiene que hacer nada: usa sus fases y su cerrar().
+/* ================= PASAR: seguir sin esperar =================
+   Lo usan el mando de la tele (mando.js) y el del móvil, en todas las fases y para todos los juegos: pasar a lo siguiente,
+   saltar la ronda o saltar el juego entero. Un juego nuevo no tiene que hacer nada: usa sus fases y su cerrar().
    Una ronda saltada no da turrones ni rompe rachas, y a quien le tocaba un papel le vuelve a tocar. */
 const EN_RONDA=['elegir','jugar','votar','juicio','suspense'];
 const puedeSaltar=q=>q==='ronda'?EN_RONDA.includes(G.fase):!G.desem&&[...EN_RONDA,'cartel','reveal'].includes(G.fase);
@@ -19,25 +19,12 @@ function saltar(q){
  G.resp={};G.d={};
  if(q==='ronda'){toast('Ronda saltada: sin turrones');if(G.ronda<rondas()&&!faltan()){ronda();return}}else toast('Se salta «'+nombre+'»');
  if(acabado())podio();else if(q==='juego'&&(!G.ronda||G.ronda===1&&deRonda))fase('ruleta');else irTabla()}
-/* ---- en la tele ---- */
-let pasaSeguro=false;
+/* ---- en la tele: el botón abre el mando del administrador (mando.js), con todo esto dentro ---- */
 function pasarPinta(){
- let b=$('pasar');if(!b){b=document.createElement('button');b.id='pasar';b.dataset.p='abre';b.setAttribute('aria-label','Pasar o saltar');b.title='Pasar o saltar';
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7ZM11 5l8 7-8 7ZM19 5h3v14h-3Z" fill="currentColor"/></svg>';document.body.appendChild(b)}
+ let b=$('pasar');if(!b){b=document.createElement('button');b.id='pasar';b.dataset.md='abre';b.setAttribute('aria-label','Mando: parar, pasar, cambiar o corregir');b.title='Mando (tecla M)';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="6" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="10" cy="18" r="3"/></g></svg>';document.body.appendChild(b)}
  let m=$('salir');if(!m){m=document.createElement('button');m.id='salir';m.dataset.t='modos';m.textContent='◀ Menú';document.body.appendChild(m)}m.hidden=!G||G.fase==='sala';
- b.hidden=!G||G.fase==='sala';const d=$('dpasa');if(d&&d.open){if(b.hidden)d.close();else if(d.dataset.k!==G.k+G.fase)pasarPanel()}}
-function pasarPanel(){
- let d=$('dpasa');if(!d){d=document.createElement('dialog');d.id='dpasa';document.body.appendChild(d);d.addEventListener('close',()=>pasaSeguro=false)}
- if(d.dataset.k!==G.k+G.fase)pasaSeguro=false;d.dataset.k=G.k+G.fase;const s=loQueSigue(),b=(p,t,x,no)=>`<button class="btn ${x}" data-p="${p}" ${no?'disabled':''}>${esc(t)}</button>`;
- d.innerHTML=pasaSeguro?`<h2>¿Saltar «${esc(juego(G.juego).name)}» entero?</h2><p>No se juegan las rondas que quedan. Los turrones ya ganados se conservan.</p><div class="ops">${b('juegosi','Sí, saltar el juego','big red')}${b('no','No, seguir jugando','ghost')}</div>`
-  :`<h2>¿Pasamos?</h2><div class="ops">${b('cambia','Cambiar por otra','big red',!cambiable())}${b('ya',s||(Isla.va()?'La ficha está en marcha':'La ruleta está girando'),cambiable()?'':'big red',!s)}${b('ronda','Saltar esta ronda, sin turrones','',!puedeSaltar('ronda'))}${b('juego','Saltar el juego entero','',!puedeSaltar('juego'))}${b('cierra','Volver','ghost')}</div>`;
- if(!d.open)d.showModal()}
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-p]');if(!b||!G||eligiendo)return;A();const p=b.dataset.p,d=$('dpasa');
- if(p==='abre'){pasarPanel();return}
- if(p==='juego'){pasaSeguro=true;pasarPanel();return}
- if(p==='no'){pasaSeguro=false;pasarPanel();return}
- d.close();if(p==='cambia')cambiar();if(p==='ya')pasarYa();if(p==='ronda')saltar('ronda');if(p==='juegosi')saltar('juego')});
+ b.hidden=!G||G.fase==='sala';Mando.alPintar()}
 document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.cap=e.target.value;tick();if(['sala','ruleta'].includes(G.fase))pintar();emitir()});
 /* ================= CAMBIAR POR OTRA: la misma ronda con otra pregunta, las veces que haga falta =================
    Vale para todos los juegos sin que hagan nada: plantean la ronda desde plantear() y reparten los papeles con Reglas.turno.
@@ -45,7 +32,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.c
    punto y se plantea otra vez, con los mismos papeles y sin turrones. Lo ya visto lo apunta cada juego, fuera de G. */
 /* con el rosco ya acabado, o en la trola sin nadie que cuente, no queda nada que cambiar */
 const cambiable=()=>Isla.cambiable()||EN_RONDA.includes(G.fase)&&G.fase!=='elegir'&&!(G.juego==='trola'&&!G.j[G.d.prota])&&!(G.juego==='rosco'&&G.d.est==='fin');
-const NO_VUELVE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','k','resp','isla','prt','vez'];
+const NO_VUELVE=['codigo','j','orden','fuera','con','deja','meq','cfg','cap','v','k','resp','isla','prt','vez','md','pausa'];
 let cambiando=false,repite=[];
 function apuntaVez(){
  if(!cambiando)repite=[];const o={};Object.keys(G).forEach(c=>{if(!NO_VUELVE.includes(c))o[c]=G[c]});G.vez={s:JSON.stringify(o),t:[],van:G.orden.slice()}}
