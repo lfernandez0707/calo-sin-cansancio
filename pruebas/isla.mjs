@@ -57,10 +57,10 @@ try{
   /* recarga en los momentos delicados, con dos y cuatro equipos y sueltos. Después, la partida llega al podio */
   }if(toca(9)){let mal9=[];for(const[n,eq]of[[6,2],[8,4],[4,0]])for(const en of['turno','dado','barco','duelo','cima','control','cueva']){
    await pg.js(`mesa(${n},${eq});G.cfg.dur='normal';seguir();G.isla.guia=0;while(G.fase!=='isla'||G.isla.paso!=='turno')empuja();(()=>{const s=G.isla,yo=I0(s),f=s.f.find(x=>x.id===yo),en='${en}';s.f.forEach((x,i)=>x.pos=20+i);
-     if(en==='dado')Isla.avanza();if(en==='barco'){f.pos=39;f.ok=[39];Isla.avanza();s.sale=[5];s.anda=[{id:yo,q:5}];Isla.avanza();Isla.avanza()}
+     if(en==='dado')Isla.avanza();if(en==='barco'){f.pos=39;f.ok=[39];Isla.avanza();s.dob=0;s.sale=[5];s.anda=[{id:yo,q:5}];Isla.avanza();Isla.avanza()}
      if(en==='duelo'){s.c={t:'duelo',con:s.f.find(x=>x.id!==yo).id};s.paso='casilla';Isla.avanza();if(s.paso==='apuesta')Isla.avanza();if(G.fase==='cartel')seguir()}
      if(en==='control'){f.pos=39;Isla.avanza();s.dob=0;Isla.avanza()}if(en==='cueva'){s.cas[f.pos]='pozo';f.cue=2;f.ct=1;s.num++;Isla.pinta()}
-     if(en==='cima'){f.pos=s.n-1;f.ok=[39,s.n-1];Isla.avanza();s.sale=[2];s.anda=[{id:yo,q:2}];Isla.avanza();Isla.avanza()}})();emitir();guardar();0`);
+     if(en==='cima'){f.pos=s.n-1;f.ok=[39,s.n-1];Isla.avanza();s.dob=0;s.sale=[2];s.anda=[{id:yo,q:2}];Isla.avanza();Isla.avanza()}})();emitir();guardar();0`);
    const X=`JSON.stringify([G.fase,G.juego,G.isla.paso,G.isla.f,G.isla.i,G.isla.r,G.isla.sale||0,G.isla.c||0,G.isla.ctl||0,G.isla.gana||0])`,P=`JSON.stringify([G.isla.f.map(f=>f.id),G.isla.i,G.isla.r,G.isla.sale||0,G.isla.gana||0])`,A=await pg.js(X),A1=await pg.js(P),ba=await pg.js(`G.isla.f.find(f=>f.id===(I0(G.isla))).pos`);
    if(en==='barco'&&ba<40)mal9.push(eq+' el barco no ha salido: '+ba);if(en==='cima'&&!A.includes('"cima"'))mal9.push(eq+' no hay cima '+A);
    await pg.js('window.vieja=1');await pg.di('Page.reload');await pg.hasta(`!window.vieja&&typeof G!=='undefined'&&G&&red&&enMarcha`);const B=await pg.js(X),B1=await pg.js(P);if(en==='barco'||en==='dado'?A1!==B1:A!==B)mal9.push(eq+' '+en+' '+A+' → '+B);
