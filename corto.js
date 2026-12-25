@@ -44,5 +44,5 @@ const Corto=(()=>{
  Retrato.svg=(f,c)=>n[f]?busto('g'+n[f]):antes(f,c);
  Personajes.LISTA.forEach((p,i)=>p.img='img/corto/g'+(i+1)+CARA);window.bustoDe=busto})();
 /* los dibujos se bajan de antemano, poco a poco, para que ninguno falte a mitad de la partida; si uno falla, se reintenta */
-addEventListener('load',()=>setTimeout(()=>{const l=[7,8,2,1,4,6,3,5].map(n=>'pose'+n).concat(['time','cerca','amigo','reto','bicho','quien'],['p1'],Array.from({length:16},(_,i)=>'g'+(i+1)));let fallos=0;
+addEventListener('load',()=>setTimeout(()=>{const l=[7,8,2,1,4,6,3,5].map(n=>'pose'+n).concat(['time','cerca','amigo','reto','bicho','quien'],['p1'],Array.from({length:AFORO},(_,i)=>'g'+(i+1)));let fallos=0;
  const baja=()=>{const n=l.shift();if(!n)return;const i=new Image();i.onload=baja;i.onerror=()=>{if(++fallos<20){l.push(n);setTimeout(baja,2500)}};i.src='img/corto/'+n+(/^g/.test(n)?'.webp?c=2':'.webp')};baja();baja()},1500));

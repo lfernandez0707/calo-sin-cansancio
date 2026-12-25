@@ -93,7 +93,7 @@ navidad|¿Qué porcentaje de los españoles adultos suele visitar en Navidad a p
  function fin(tap){
   const d=G.d,l=Object.entries(d.res||{}).sort((a,b)=>tap?a[1]-b[1]:(a[1]>d.a)-(b[1]>d.a)||Math.abs(a[1]-d.a)-Math.abs(b[1]-d.a)),mucha=l.length>8;
   const marca=([i,v])=>G.j[i]?`<b style="left:${v}%;--c:${G.j[i].c}"></b>`:'';
-  return `<div class="card po fin ${mucha?'mucha':''}"><div class="q2">${esc(d.q)}</div><div class="ans">${tap?'¿?':`<span id="cuenta">${d.a}</span> %`}</div><div class="pob ${tap?'vacia':''}" style="--a:${tap?0:d.a}%" aria-hidden="true"><i></i>${l.map(marca).join('')}</div>${tap?`<p class="lema" id="intriga">${intriga()}</p>`:fuente(d)}<div class="filas">${l.slice(0,16).map(([i,v],k)=>fila(i,v+' %'+(mucha&&!tap&&v>d.a?' · se pasa':''),tap,k).replace('class="fl','class="fl'+(!tap&&v>d.a?' pasa':''))).join('')}</div>${l.length?'':'<p class="note">Nadie ha dicho nada</p>'}</div>`}
+  return `<div class="card po fin ${mucha?'mucha':''}"><div class="q2">${esc(d.q)}</div><div class="ans">${tap?'¿?':`<span id="cuenta">${d.a}</span> %`}</div><div class="pob ${tap?'vacia':''}" style="--a:${tap?0:d.a}%" aria-hidden="true"><i></i>${l.map(marca).join('')}</div>${tap?`<p class="lema" id="intriga">${intriga()}</p>`:fuente(d)}<div class="filas">${l.slice(0,AFORO).map(([i,v],k)=>fila(i,v+' %'+(mucha&&!tap&&v>d.a?' · se pasa':''),tap,k).replace('class="fl','class="fl'+(!tap&&v>d.a?' pasa':''))).join('')}</div>${l.length?'':'<p class="note">Nadie ha dicho nada</p>'}</div>`}
 
  /* ================= MÓVIL ================= */
  const val=()=>Number.isInteger(bor.v)?bor.v:null;

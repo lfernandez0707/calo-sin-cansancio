@@ -53,7 +53,7 @@ const EQUIPO=[{n:'Rojos',s:'★',l:'A'},{n:'Azules',s:'●',l:'B'}],JUNTOS={n:'L
 const memoria=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
 const leer=(k)=>{try{return JSON.parse(memoria(k))}catch(e){return null}};
 const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-const buenaCara=f=>/^@([1-9]|1[0-6])$/.test(f);
+const buenaCara=f=>/^@[1-9]\d?$/.test(f)&&+f.slice(1)<=AFORO;
 const busto=(f,c)=>`<span class="busto ${c||''}"><img src="img/corto/g${f.slice(1)}.webp?c=2" alt=""></span>`;
 const despierta=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
@@ -78,7 +78,7 @@ function pegaPista(p,pal){
 let pintado='';
 function poner(h){
  if(h===pintado)return false;pintado=h;const a=document.activeElement,id=a&&a.tagName==='INPUT'&&a.id,v=id&&a.value,s=id&&[a.selectionStart,a.selectionEnd];
- $('app').innerHTML=h;const n=id&&$(id);if(n){n.value=v;n.focus({preventScroll:true});try{n.setSelectionRange(...s)}catch(e){}}return true}
+ Filtro.pon($('app'),h);const n=id&&$(id);if(n){n.value=v;n.focus({preventScroll:true});try{n.setSelectionRange(...s)}catch(e){}}return true}
 
 /* ================= TELE ================= */
 let G=null,red=null,SOBRES={},cierraPide=0;
@@ -279,7 +279,7 @@ function vistaEntra(){
  if(!E)return `<section class="papel solo"><h1>El soplo</h1><p class="grande">Buscando la tele…</p><p class="cod">${[...M.codigo].map(l=>`<b>${l}</b>`).join('')}</p></section>`;
  if(M.dentro)return '<section class="papel solo"><h1>El soplo</h1><p class="grande">Entrando…</p><p>Si llevabas un jefe con otro móvil, tienen que decir que sí en la tele.</p></section>';
  if(M.pide){return `<section class="papel solo"><h2>¿Cómo te llamas?</h2>${busto(M.pide,'grandon')}<form id="fnom"><input id="nom" maxlength="14" autocomplete="off" enterkeyhint="go" aria-label="Tu nombre" value="${esc(memoria('calo-nombre')||'')}"><button class="bt rojo gran">Entrar</button></form><button class="bt" data-m="atras">Elegir otro personaje</button></section>`}
- return `<section class="papel solo"><h2>¿Quién eres?</h2><div class="gente">${Array.from({length:16},(_,i)=>{const f='@'+(i+1),x=E.js.find(p=>p.f===f),n=x?x.n:E.fam[f]||'';return `<button data-m="soy" data-f="${f}" ${x&&x.on?'disabled':''}>${busto(f)}<b>${esc(n||'Libre')}</b></button>`}).join('')}</div></section>`}
+ return `<section class="papel solo"><h2>¿Quién eres?</h2>${Filtro.caja('quien')}<div class="gente">${Array.from({length:AFORO},(_,i)=>{const f='@'+(i+1),x=E.js.find(p=>p.f===f),n=x?x.n:E.fam[f]||'';return `<button data-m="soy" data-f="${f}" ${x&&x.on?'disabled':''}>${busto(f)}<b>${esc(n||'Libre')}</b></button>`}).join('')}</div></section>`}
 const mandoM=()=>{if(E.mando!==M.id)return '';const b=(h,t,c,d='')=>`<button class="bt ${c||''}" data-m="mando" data-o="${h}" ${d}>${t}</button>`;
  if(E.fase==='sala')return `<div class="mando">${b('empezar','¡Empezar!','rojo gran',E.falta?'disabled':'')}${E.juntos?'':b('barajar','Barajar equipos')}<p class="nota">${E.falta||'Pulsa cuando estéis todos.'}</p></div>`;
  if(E.fase==='fin')return `<div class="mando">${b('empezar','Revancha','rojo gran',E.falta?'disabled':'')}${b('sala','Cambiar equipos')}</div>`;

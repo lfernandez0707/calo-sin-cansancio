@@ -4,7 +4,7 @@
    El identificador del jugador es el del móvil que representa. Los otros móviles del grupo van en G.con: {id:{a,ses,visto}}.
    Quien necesite a las personas una a una (votar o dibujar a alguien) usa personas() en la tele y mvQuienes() en el móvil. */
 const Juntos=(()=>{
- const TOPE=16,LARGO=24,REGLA='Cobráis como un solo jugador. Al juntaros empezáis con la media de vuestros turrones; al separaros, cada uno se queda con los del grupo.';
+ const TOPE=AFORO,LARGO=24,REGLA='Cobráis como un solo jugador. Al juntaros empezáis con la media de vuestros turrones; al separaros, cada uno se queda con los del grupo.';
  const igual=(a,b)=>a.toLowerCase()===b.toLowerCase(),y=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+(/^h?[ií](?![aeou])/i.test(l.at(-1))?' e ':' y ')+l.at(-1);
  /* todos los nombres si caben; con tres o más, los que quepan y «+2» */
  function nombre(g,tope=LARGO){
@@ -96,7 +96,7 @@ const Juntos=(()=>{
  /* quien: el móvil que lo pide. Si representa (o lo hace la tele), se separan todos; si no, sale él */
  function separa(p,quien){
   if(!p||!p.g)return '';if(!puede())return 'Podréis separaros antes del próximo juego';
-  const l=p.g.filter(m=>m.t!==p.id&&(!quien||quien===p.id||m.t===quien));if(lista().length+l.filter(m=>m.t).length>16)return 'No caben más jugadores: son 16 como mucho';
+  const l=p.g.filter(m=>m.t!==p.id&&(!quien||quien===p.id||m.t===quien));if(lista().length+l.filter(m=>m.t).length>AFORO)return `No caben más jugadores: son ${AFORO} como mucho`;
   const n=nombre(p.g);l.reverse().forEach(m=>suelta(p,m));pon(p);ding();toast(l.length>1||!p.g?n+' se separan':l[0].n+' juega por su cuenta');return ''}
  /* se va de la sala */
  function adios(id){
@@ -153,7 +153,7 @@ const Juntos=(()=>{
   if(!sel)return '';if(!puede()||unMovil()){sel=null;return ''}sel.ids=sel.ids.filter(i=>G.j[i]);const js=sel.ids.map(i=>G.j[i]),tel=js.flatMap(p=>(p.g||[ficha(p)]).filter(m=>m.t));
   if(sel.paso===2&&js.length<2)sel.paso=1;
   if(sel.paso===2)return `<h2>¿Con qué móvil jugáis?</h2><p>Solo contestará ese. Los otros quedan de reserva y pueden coger el mando.</p><div class="jug">${tel.map(m=>`<button data-j="rep" data-id="${esc(m.t)}">${caraSVG(m.f)}<b>El de ${esc(m.n)}</b></button>`).join('')}</div><div class="row"><button class="btn ghost" data-j="atras">Volver</button></div>`;
-  return `<h2>¿Quiénes jugáis juntos?</h2><p>Tocad a dos o más. ${REGLA}</p><div class="jug">${lista().map(p=>{const si=sel.ids.includes(p.id);return `<button data-j="marca" data-id="${esc(p.id)}" aria-pressed="${si}" class="${si?'el':''}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></button>`}).join('')}</div><p class="note">Para sumar a alguien sin móvil, usad «Jugamos juntos» en el móvil de su compañero.</p><div class="row"><button class="btn ghost" data-j="cierra">Cancelar</button><button class="btn red" data-j="sigue" ${js.length<2?'disabled':''}>${js.length<2?'Juntar':'Juntar a '+js.length}</button></div>`}
+  return `<h2>¿Quiénes jugáis juntos?</h2><p>Tocad a dos o más. ${REGLA}</p>${lista().length>8?Filtro.caja('juntar'):''}<div class="jug">${lista().map(p=>{const si=sel.ids.includes(p.id);return `<button data-j="marca" data-id="${esc(p.id)}" aria-pressed="${si}" class="${si?'el':''}">${caraSVG(p.f,p.c)}<b>${esc(p.n)}</b></button>`}).join('')}</div><p class="note">Para sumar a alguien sin móvil, usad «Jugamos juntos» en el móvil de su compañero.</p><div class="row"><button class="btn ghost" data-j="cierra">Cancelar</button><button class="btn red" data-j="sigue" ${js.length<2?'disabled':''}>${js.length<2?'Juntar':'Juntar a '+js.length}</button></div>`}
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-j]');if(!b||!G||eligiendo)return;A();const {j,id}=b.dataset;
   if(j==='mote'&&G.j[id]){abreMote(G.j[id]);return}if(j==='moteq'){abreMoteEq(+b.dataset.i);return}
@@ -199,7 +199,7 @@ const Juntos=(()=>{
   if(!puedeM())return '';const ya=orden?'disabled':'',mo=botonM(p,ya);if(E.uno&&(!p.g||E.fase==='sala'))return `<div class="jun">${mo}</div>`;
   return p.g?`<div class="jun">${E.fase==='sala'?'':mvOrla(p,p.g)}<p class="note">${REGLA}</p>${E.uno?'':`<button class="btn" data-m="jabre" ${ya}>Sumar a alguien más</button>`}${mo}<button class="btn ghost" data-m="jsepara" ${ya}>Separarnos</button></div>`+botonEq(p):`<div class="jun"><button class="btn" data-m="jabre" ${ya}>Jugamos juntos</button><p class="note">Dos o más personas, un solo móvil.</p></div>`+botonEq(p)}
  const mios=p=>(p.g||[]).map(m=>m.i);
- /* a quién se puede tocar: los 16 personajes, quien haya entrado sin personaje y las caras inventadas aquí */
+ /* a quién se puede tocar: todos los personajes, quien haya entrado sin personaje y las caras inventadas aquí */
  function opciones(p){
   const l=Personajes.LISTA.map(({id})=>{const x=mvQuien(id);return x?{k:id,f:id,n:x.n,id:x.p.id,tel:!x.sin,no:x.p.id===p.id?'Contigo':x.p.g?'Con '+y(x.p.g.filter(m=>m.i!==x.i).map(m=>m.n)):''}:{k:id,f:id,n:mvSabe(id)}});
   mvQuienes().forEach(x=>{if(!Personajes.vale(x.f))l.push({k:x.id||x.i,f:x.f,n:x.n,id:x.p.id,tel:!x.sin,no:x.p.id===p.id?'Contigo':x.p.g?'Ya va con alguien':'',c:x.p.c})});
@@ -210,7 +210,7 @@ const Juntos=(()=>{
   if(J.paso===2){
    const sin=s.filter(o=>!o.id),tel=[{id:M.id,n:yoSoy(p).n,f:yoSoy(p).f},...s.filter(o=>o.id)];
    return[`<h2>Ya casi está</h2>${sin.length?`<p>¿Cómo se llaman?</p><div class="vais">${sin.map((o,i)=>`<div>${caraSVG(o.f,p.c)}<input class="jn" id="jn${i}" data-k="${esc(o.k)}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<sin.length-1?'next':'done'}" aria-label="Nombre de la persona ${i+1}" placeholder="Nombre" value="${esc(nombreDe(o))}"></div>`).join('')}</div>`:''}${tel.length>1?`<h3>¿Con qué móvil jugáis?</h3><div class="names">${tel.map(o=>`<button data-m="jrep" data-id="${esc(o.id)}" aria-pressed="${J.rep===o.id}" class="${J.rep===o.id?'el':''}">${caraSVG(o.f,p.c)}${o.id===M.id?'Este móvil':'El de '+esc(o.n)}</button>`).join('')}</div>`:''}<p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" id="envia" data-m="jlisto">¡Jugamos juntos!</button></div><button class="btn ghost" data-m="jatras">Volver</button>`,'jt2'+s.map(o=>o.k)+J.rep]}
-  return[`<h2>¿Con quién juegas?</h2><p>Toca a una persona o a varias, aunque no tengan móvil. ${REGLA}</p><div class="names gal">${l.map(o=>{const si=J.sel.includes(o.k)&&!o.no;return `<button data-m="jtoca" data-id="${esc(o.k)}" aria-pressed="${si}" class="${si?'el':''}" ${o.no?'disabled':''}>${caraSVG(o.f,o.c||p.c)}<span>${esc(nombreDe(o)||'')}</span>${o.no?`<small>${esc(o.no)}</small>`:o.tel?'<small>Con su móvil</small>':''}</button>`}).join('')}<button data-m="jotra" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div><p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" data-m="jsigue">${s.length?`Seguir con ${s.length+1}`:'Seguir'}</button></div><button class="btn ghost" data-m="jcierra">Cancelar</button>`,'jt1'+JSON.stringify([l.map(o=>[o.k,o.n,o.no]),J.sel])]}
+  return[`<h2>¿Con quién juegas?</h2><p>Toca a una persona o a varias, aunque no tengan móvil. ${REGLA}</p>${Filtro.caja('juntos')}<div class="names gal">${l.map(o=>{const si=J.sel.includes(o.k)&&!o.no;return `<button data-m="jtoca" data-id="${esc(o.k)}" aria-pressed="${si}" class="${si?'el':''}" ${o.no?'disabled':''}>${caraSVG(o.f,o.c||p.c)}<span>${esc(nombreDe(o)||'')}</span>${o.no?`<small>${esc(o.no)}</small>`:o.tel?'<small>Con su móvil</small>':''}</button>`}).join('')}<button data-m="jotra" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div><p class="fallo" id="mverr" role="alert"></p><div class="manda"><button class="btn big red" data-m="jsigue">${s.length?`Seguir con ${s.length+1}`:'Seguir'}</button></div><button class="btn ghost" data-m="jcierra">Cancelar</button>`,'jt1'+JSON.stringify([l.map(o=>[o.k,o.n,o.no]),J.sel])]}
  function envia(p){
   const s=elegidos(p),nu=s.filter(o=>!o.id).map(o=>({i:o.k,n:nombreDe(o).trim(),f:o.f})),ids=[...new Set(s.filter(o=>o.id).map(o=>o.id))],todos=mvQuienes().map(x=>x.n.toLowerCase());
   for(const [k,m] of nu.entries()){const el=$('jn'+k),v=m.n.toLowerCase();if(!v){mvFalla('Falta un nombre.',el);return}if(todos.includes(v)||nu.some((z,q)=>q<k&&z.n.toLowerCase()===v)){mvFalla('Ya hay alguien que se llama '+m.n+'. Pon otro nombre.',el);return}}

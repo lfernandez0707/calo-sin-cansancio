@@ -124,7 +124,7 @@ internet|i|2|El primer PC de IBM=1981;La web se abre al público=1991;La primera
  function final(tap){
   const d=G.d,n=tap?G.paso:4;if(tap){const van=d.fin.slice(0,n).map(x=>x[0]);return `<div class="card lnk"><div class="q2">${esc(d.q)}</div>${linea(n)}<div class="lnp">${d.c.map(t=>ficha(t,van.includes(t)?'fuera':'')).join('')}</div></div>`}
   const r=Object.entries(d.res||{}).sort((a,b)=>b[1]-a[1]),bien=r.filter(x=>x[1]===6).length;
-  return `<div class="card lnk"><div class="q2">${esc(d.q)}</div>${linea(4)}<p class="q2 lnq">${!r.length?'Nadie ha contestado':bien?bien===1?'¡Un orden perfecto!':`¡${bien} órdenes perfectos!`:'Nadie las ha puesto todas bien'}</p><div class="filas">${r.slice(0,16).map(([i,x],k)=>fila(i,x===6?r.length>8?'¡Perfecto!':'¡Las cuatro bien!':x+' de 6'+(r.length>8?'':' parejas'),0,k)).join('')}</div></div>`}
+  return `<div class="card lnk"><div class="q2">${esc(d.q)}</div>${linea(4)}<p class="q2 lnq">${!r.length?'Nadie ha contestado':bien?bien===1?'¡Un orden perfecto!':`¡${bien} órdenes perfectos!`:'Nadie las ha puesto todas bien'}</p><div class="filas">${r.slice(0,AFORO).map(([i,x],k)=>fila(i,x===6?r.length>8?'¡Perfecto!':'¡Las cuatro bien!':x+' de 6'+(r.length>8?'':' parejas'),0,k)).join('')}</div></div>`}
 
  /* ================= MÓVIL ================= */
  let lleva=null;/* la ficha que se está arrastrando */

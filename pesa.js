@@ -203,7 +203,7 @@ hay|🐙|Brazos de un pulpo|8|⭐|Brazos de casi todas las estrellas de mar|5`.t
   return `<div class="card pe ${ver?'ver':''}"><p class="pei">${Array.from({length:d.de},(_,i)=>`<i class="${i<d.i?'ya':i===d.i?'es':''}">${i+1}</i>`).join('')}</p><div class="q">${esc(d.q)}</div><div class="pep">${d.it.map((o,i)=>`<div class="pec ${ver?i===d.ok?'gana':'pierde':''}"><span class="ped" aria-hidden="true">${o.e}</span><b>${esc(o.n)}</b>${ver?`<strong>${esc(d.c[i])}</strong><div class="pvs">${chapas(Object.keys(v).filter(k=>v[k]===i))}</div>`:''}</div>`).join('<em>o</em>')}</div><p class="note per">${racha}</p></div>`}
  function fin(){
   const d=G.d,l=Object.entries(d.res||{}).sort((a,b)=>b[1]-a[1]||(d.mr[b[0]]||0)-(d.mr[a[0]]||0));
-  return `<div class="card"><div class="q2">Cinco parejas: así ha quedado</div><div class="ans m">${esc(l.filter(o=>o[1]===l[0][1]).length>4?l[0][1]+' de '+CADENA:d.sol)}</div><div class="filas">${l.slice(0,16).map(([i,a],k)=>fila(i,a+' de '+CADENA,0,k)).join('')}</div></div>`}
+  return `<div class="card"><div class="q2">Cinco parejas: así ha quedado</div><div class="ans m">${esc(l.filter(o=>o[1]===l[0][1]).length>4?l[0][1]+' de '+CADENA:d.sol)}</div><div class="filas">${l.slice(0,AFORO).map(([i,a],k)=>fila(i,a+' de '+CADENA,0,k)).join('')}</div></div>`}
 
  /* ================= MÓVIL ================= */
  function movil(){

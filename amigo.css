@@ -25,8 +25,8 @@
 .final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.4vw;font-size:1.06em;text-align:left}
 .final .busto{height:3.7em}.final .row{justify-content:center}
 .escribe{width:min(1200px,100%);margin:auto}
-.lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr;gap:.7vh 2vw;margin:1.5vh 0}
-.lineas label{display:flex;align-items:center;gap:.6em}.lineas input{flex:1;font-weight:800;padding:.2em .6em;min-height:44px}
+.lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:repeat(3,minmax(0,1fr));gap:.7vh 2vw;margin:1.5vh 0}
+.lineas label{display:flex;align-items:center;gap:.6em}.lineas input{flex:1;min-width:0;font-weight:800;padding:.2em .6em;min-height:44px}
 .fallo:empty{display:none}
 /* el anuncio, a pantalla completa y por debajo del confeti */
 #carta{position:fixed;inset:0;z-index:48;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;background:#c8281c}

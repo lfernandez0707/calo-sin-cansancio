@@ -2,7 +2,7 @@
    La página, de la red primero y, si no hay o tarda, de la copia. Lo demás, de la copia: al cambiar el ?v= es otra dirección.
    El nombre del almacén no empieza por «calo:» para que sw.js no lo borre. */
 const BASE=new URL('./',self.location).href,PAGINA=BASE+'mision.html',CAJA='calo-mision:'+new URL(BASE).pathname,ESPERA=4000;
-const DIBUJOS=['fondo','p1',...Array.from({length:16},(_,i)=>'g'+(i+1))].map(n=>BASE+'img/corto/'+n+'.webp'+(/^g/.test(n)?'?c=2':''));
+const DIBUJOS=['fondo','p1',...Array.from({length:22},(_,i)=>'g'+(i+1))].map(n=>BASE+'img/corto/'+n+'.webp'+(/^g/.test(n)?'?c=2':''));
 const pide=()=>fetch(PAGINA,{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok||r.redirected)throw Error('página '+r.status);return r});
 async function mete(c,u){const r=await fetch(u,{credentials:'omit'});if(r.ok)await c.put(u,r.clone());return r}
 /* la página nueva solo sustituye a la guardada cuando están todos sus archivos: nunca se mezclan versiones */

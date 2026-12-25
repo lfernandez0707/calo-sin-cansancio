@@ -2,10 +2,10 @@
    Página de la tele, sin móviles y sin servidores: sortea quién juega contra quién, explica el juego y cuenta los puntos.
    Usa de comun.js el sonido, el confeti y el aviso; de cara-sorteo.js el sorteo y de cara-juegos.js los juegos.
    Los nombres salen de comun.js, o de este navegador (calo-familia) si se han corregido.
-   calo-cara lo guarda todo con personajes (@1…@16), no nombres. Los puntos y quién ha jugado se cuentan siempre de `hist`,
+   calo-cara lo guarda todo con personajes (@1, @2…), no nombres. Los puntos y quién ha jugado se cuentan siempre de `hist`,
    y por eso deshacer nunca los descuadra. */
 (()=>{
-const TOTAL=16,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1)),F=Sorteo.FORMATOS;
+const TOTAL=AFORO,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1)),F=Sorteo.FORMATOS;
 const lee=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'?o:null}catch(e){return null}};
 let avisado=0;const guarda=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){if(!avisado++)toast('Este navegador no deja guardar: no recargues la página')}};
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -103,10 +103,10 @@ function pregunta(t,p,si,f){const d=$('seguro');d.className='';d.innerHTML=`<h2>
 const EDAD={'':'Normal',p:'Peque',m:'Mayor'};
 function pQuien(){
  const n=est.estan.length,v=posibles().length,marcha=est.ronda&&est.ronda.fase!=='hecha',ya=est.hist.length;
- $('app').innerHTML=`<section class="hoja quienes"><header><h1>Cara a cara</h1><p>Sin móviles: la tele sortea, explica y cuenta los puntos. <b>Tocad las caras de quien esté: ${varios(n,'persona','personas')}.</b></p></header>
- <div class="gale">${IDS.map(x=>{const si=est.estan.includes(x),e=est.edad[x]||'';return `<div class="per${si?'':' no'}"><button class="quita" data-x="${x}" aria-pressed="${si}">${busto(x)}<span>${esc(nombre(x))}</span></button><button class="edad e${e}" data-e="${x}" aria-label="Edad de ${esc(nombre(x))}: ${EDAD[e]}">${EDAD[e]}</button></div>`}).join('')}</div>
+ Filtro.pon($('app'),`<section class="hoja quienes"><header><h1>Cara a cara</h1><p>Sin móviles: la tele sortea, explica y cuenta los puntos. <b>Tocad las caras de quien esté: ${varios(n,'persona','personas')}.</b></p></header>
+ ${Filtro.caja('quien')}<div class="gale">${IDS.map(x=>{const si=est.estan.includes(x),e=est.edad[x]||'';return `<div class="per${si?'':' no'}"><button class="quita" data-x="${x}" aria-pressed="${si}">${busto(x)}<span>${esc(nombre(x))}</span></button><button class="edad e${e}" data-queda data-e="${x}" aria-label="Edad de ${esc(nombre(x))}: ${EDAD[e]}">${EDAD[e]}</button></div>`}).join('')}</div>
  <div class="row pie">${prin('juega',pedido?`¡A jugar: ${JUEGO(pedido).nombre}!`:ya||marcha?'¡Seguir jugando!':'¡A jugar!')}${boton('losj',`Juegos: ${activos().length} de ${JuegosCara.length}`)}${boton('mez',`Un peque y un mayor por equipo: ${est.mezcla?'sí':'no'}`,'sm '+(est.mezcla?'teal':'ghost'),`aria-pressed="${est.mezcla}"`)}${boton('todos',n===TOTAL?'Quitar a todos':'Marcar a todos')}${boton('nombres','Nombres')}${ya?boton('tabla','Marcador')+boton('cero','Empezar de cero'):''}${mudo()}<a class="btn sm ghost" href="index.html">Al juego</a></div>
- <p class="nota">${n<3?'Hacen falta al menos 3 personas.':!v?'Con esta gente no cabe ningún juego de los marcados: marcad más.':est.mezcla&&['p','m'].some(t=>est.estan.filter(x=>est.edad[x]===t).length<2)?'Para mezclar edades hacen falta dos peques y dos mayores: tocad «Normal» debajo de cada cara.':'Podéis volver aquí en cualquier momento si alguien llega o se va.'}</p></section>`;
+ <p class="nota">${n<3?'Hacen falta al menos 3 personas.':!v?'Con esta gente no cabe ningún juego de los marcados: marcad más.':est.mezcla&&['p','m'].some(t=>est.estan.filter(x=>est.edad[x]===t).length<2)?'Para mezclar edades hacen falta dos peques y dos mayores: tocad «Normal» debajo de cada cara.':'Podéis volver aquí en cualquier momento si alguien llega o se va.'}</p></section>`);
  document.querySelectorAll('.quita').forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(est.estan.includes(x))est.estan=est.estan.filter(y=>y!==x);else{est.estan=IDS.filter(y=>y===x||est.estan.includes(y));est.base=Sorteo.entra(x,est.estan,est.hist,est.base)}apunta();pinta();const o=document.querySelector(`[data-x="${x}"]`);if(o)o.focus()});
  document.querySelectorAll('.edad').forEach(b=>b.onclick=()=>{const x=b.dataset.e,o=['','p','m'];est.edad[x]=o[(o.indexOf(est.edad[x]||'')+1)%3];if(!est.edad[x])delete est.edad[x];apunta();pinta();const q=document.querySelector(`[data-e="${x}"]`);if(q)q.focus()});
  pon('juega',()=>{A();if(n<3)return toast('Hacen falta al menos 3 personas');if(pedido)return elPedido();if(marcha){encajaGente();if(est.ronda){est.pant='ronda';apunta();return pinta()}}nueva()});
@@ -187,7 +187,7 @@ function pGana(){
  pon('uno',()=>acaba(!marcados.length?'No ha aguantado nadie':marcados.length===1?`¡Gana ${nombre(marcados[0])}!`:'¡Aguantan '+marcados.length+'!',da(marcados,2),[...marcados]));
  pon('atras',()=>{r.fase='juego';apunta();pinta()});pon('sin',()=>{est.pasados.push(j.id);nueva()})}
 const puntos=n=>n===1?'1 punto':n+' puntos';
-const tabla=l=>`<ol class="tabla t${l.length>12?16:l.length>8?12:8}">${l.map(o=>`<li class="${o.n===1&&o.s?'lider':''}"><b>${o.n}</b>${busto(o.p)}<span>${esc(nombre(o.p))}</span><i>${o.s}</i></li>`).join('')}</ol>`;
+const tabla=l=>`<ol class="tabla t${l.length>16?22:l.length>12?16:l.length>8?12:8}">${l.map(o=>`<li class="${o.n===1&&o.s?'lider':''}"><b>${o.n}</b>${busto(o.p)}<span>${esc(nombre(o.p))}</span><i>${o.s}</i></li>`).join('')}</ol>`;
 function pMarca(){
  const u=est.hist[est.hist.length-1];if(!u){est.pant='quien';return pQuien()}const l=u.gana||[];
  $('app').innerHTML=`<section class="hoja marca"><header><p class="fmt">Juego ${est.hist.length} · ${JUEGO(u.j).nombre}</p><h1>${esc(u.txt)}</h1></header>
@@ -210,7 +210,7 @@ function escribe(){
 function ponNombres(v){fam=leeFamilia();IDS.forEach((x,i)=>{if(v[i])fam[x]=v[i];else delete fam[x]});fam.fijo=1;guarda('calo-familia',fam)}
 /* enlace privado #familia=…: el mismo que entienden la tele y la ruleta. Los nombres se quitan de la dirección */
 function deEnlace(){const q=new URLSearchParams(location.hash.slice(1)),b=q.get('familia');if(JUEGO(q.get('juego')))pedido=q.get('juego');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return;
- try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);toast('La familia ya está en esta tele')}catch(e){toast('Ese enlace de la familia está incompleto')}}
+ try{ponNombres(nombresDeEnlace(b));toast('La familia ya está en esta tele')}catch(e){toast('Ese enlace de la familia está incompleto')}}
 
 /* barra o Intro: el botón principal de cada pantalla; en otro botón o en una casilla hacen lo suyo */
 function teclas(e){if(e.key!==' '&&e.key!=='Enter'||editando||document.querySelector('dialog[open]'))return;const f=document.activeElement;
