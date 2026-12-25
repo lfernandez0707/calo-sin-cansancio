@@ -181,7 +181,7 @@ body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost
 /* tele: el nombre y la cifra nunca se parten letra a letra */
 .entele .fl span{flex:1 0 auto;max-width:100%}.entele .fl.largo span{flex:none}
 .entele .muchas .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.entele .muchas .fl b{font:800 1em/1.1 var(--txt)}.entele .muchas .fl span{grid-row:2;text-align:left}.entele .muchas .fl i{grid-area:1/2/3/3}
-.entele .muchas .filas:has(.fl:nth-child(9)){font-size:min(calc(max(.68,var(--z))*1.15em),1.32vw)}.entele .muchas .filas:has(.fl:nth-child(9)) .fl{grid-template-columns:minmax(0,1fr) auto auto}.entele .muchas .filas:has(.fl:nth-child(9)) b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entele .muchas .filas:has(.fl:nth-child(9)) :is(span,i){grid-area:auto}
+.entele .muchas .filas:has(.fl:nth-child(9)){font-size:min(calc(max(.6,var(--z))*1.15em),1.32vw)}.entele .muchas .filas:has(.fl:nth-child(9)) .fl{grid-template-columns:minmax(0,1fr) auto auto}.entele .muchas .filas:has(.fl:nth-child(9)) b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entele .muchas .filas:has(.fl:nth-child(9)) :is(span,i){grid-area:auto}
 .entele .pie .btn{flex:none;white-space:nowrap}
 #fichas .fi span{font-family:var(--txt);font-weight:800}
 .mesa.llena .silla b{font:800 .8em/1 var(--txt)}.mesa.llena .cara{height:min(5.6vh,2.6em)}

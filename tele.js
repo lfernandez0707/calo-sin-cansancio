@@ -555,7 +555,7 @@ function pasoPodio(n){
 function fichas(){
  const f=$('fichas'),q=['ruleta','gira','cartel','elegir','jugar','votar','juicio','suspense','reveal'].includes(G.fase),ot=document.querySelector('.otra');if(ot)ot.disabled=!puedeCambiar();f.hidden=!q;if(!q)return;
  const resp=G.fase==='votar'||(G.fase==='jugar'&&!Crono.callada()&&(G.juego!=='bicho'||Impostor.espera())),l=lista(),mx=Math.max(1,...l.map(Rondas.de1)),oculto=G.final||G.desem;if(porEquipos())l.sort((a,b)=>a.e-b.e);
- f.classList.toggle('muchos',l.length>4);f.classList.toggle('caras',l.length<13);f.style.setProperty('--col',l.length>6?Math.ceil(l.length/2):l.length);
+ f.classList.toggle('muchos',l.length>4);f.classList.toggle('caras',l.length<13);f.style.setProperty('--col',l.length>6?Math.ceil(l.length/(l.length>16?3:2)):l.length);
  const h=l.map(p=>`<div class="fi ${vivo(p)?'':'off'} ${resp&&G.resp[p.id]!==undefined||G.fase==='elegir'&&G.d.rep[p.id]?'ok':''} ${porEquipos()?'eq':''} ${p.g?'gru':''}" data-t="gente" style="--c:${p.c};--e:${(EQUIPOS[p.e]||{}).c}">${p.g?`<u class="feg">${FotoEq.img(p)}${caraDe(p)}</u>`:caraDe(p)}<span>${Rondas.de1(p)===mx&&!oculto?CORONA:''}${esc(p.n)}</span><b>${oculto?'?':Rondas.de1(p)}</b>${G.fase==='reveal'&&G.d.pts&&G.d.pts[p.id]?`<i>+${G.d.pts[p.id]}</i>`:''}</div>`).join('');
  if(f.dataset.k!==G.k+G.fase||f.h!==h){f.dataset.k=G.k+G.fase;f.h=h;f.innerHTML=h}/* sin repintar en balde: el «+3» solo salta una vez */
 }
@@ -582,9 +582,11 @@ function panel(abre){
  if($('qr2'))new QRCode($('qr2'),{text:enlace(),width:220,height:220,colorDark:'#221c15',colorLight:'#ffffff'});
  if(!d.open)d.showModal();
 }
+/* pantallas donde la tele se lee bajando (la misma condición está en sala.css y tele.css). Un portátil al 150 % mide 853×480: es bajito, pero apaisado, y ahí todo tiene que caber sin bajar */
+const ESTRECHA='(max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px)';
 /* la letra del centro, tan grande como quepa entera */
 function encaja(){
- const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||innerWidth<=860)return;
+ const ps=document.querySelector('.cartel .pasos'),c=ps?ps.closest('.cartel'):document.querySelector('.centro');if(!c||matchMedia(ESTRECHA).matches)return;
  const cabe=()=>{if(ps){const u=ps.lastElementChild,o=ps.parentNode;return u.offsetTop+u.offsetHeight<=ps.clientHeight+1&&[...o.children].reduce((s,x)=>s+x.offsetHeight,0)<=o.clientHeight}
   const k=c.firstElementChild;if(!k)return true;
   if(c.classList.contains('tabla'))return [...c.children].every(x=>x.offsetTop>=-1&&x.offsetTop+x.offsetHeight<=c.clientHeight+1&&x.scrollHeight<=x.clientHeight+3);

@@ -71,5 +71,5 @@
 .puesto{text-align:center;padding:7vh 0 0}.puesto b{font:400 110px/1 var(--tit);color:var(--red)}
 .mandom{border-top:var(--bd);padding-top:12px;margin-top:10px;display:grid;gap:8px}.mandom span{font-style:italic;color:var(--mut)}.dm{width:46%;margin:3vh auto -8vh}
 .pie [data-mus]{flex:none}
-@media (max-width:860px){.recortes .clip:nth-child(n){grid-column:span 3}.entele{height:auto;overflow:auto}.salag,.rul,.cartel,.revt{grid-template-columns:minmax(0,1fr)}.salag,.cartel{grid-template-rows:none!important}.cartel>div:last-child{height:auto!important}.entra{flex-wrap:wrap}.rul .wheelbox{width:84vw}#fichas{flex-wrap:wrap}}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.recortes .clip:nth-child(n){grid-column:span 3}.entele{height:auto;overflow:auto}.salag,.rul,.cartel,.revt{grid-template-columns:minmax(0,1fr)}.salag,.cartel{grid-template-rows:none!important}.cartel>div:last-child{height:auto!important}.entra{flex-wrap:wrap}.rul .wheelbox{width:84vw}#fichas{flex-wrap:wrap}}
 @media (max-width:700px){.recortes .clip:nth-child(n){grid-column:auto}}

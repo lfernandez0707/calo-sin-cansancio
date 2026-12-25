@@ -1,5 +1,5 @@
 /* Ruleta del amigo invisible. Se carga después de corto.css y solo se usa en amigo.html */
-.amg{--w:min(92vh,55vw);min-height:100vh;font-size:clamp(16px,min(1.5vw,2.6vh),34px)}
+.amg{--w:min(92vh,55vw);min-height:100vh;font-size:clamp(14px,min(1.5vw,2.6vh),34px)}
 .amg #app{min-height:100vh;overflow:clip;display:grid;align-items:center;padding:3vh 2vw}
 .amg h1{font-size:min(3.5vw,7vh);color:var(--red);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.045em .065em 0 var(--ink);line-height:1.12}
 .amg .btn{text-decoration:none;display:inline-grid;place-items:center}
@@ -20,9 +20,9 @@
 .busto{flex:none;height:2.25em;width:auto;aspect-ratio:184/244;object-fit:cover;object-position:50% 100%}
 .lado ol li:last-child span{color:var(--red)}
 .mandos{margin:1vh 0 0;gap:.3em .4em!important}.amg .mandos .btn{min-height:40px;padding-block:.2em .3em}.mandos .btn{font-family:var(--txt);font-weight:800;font-size:.78em;padding-inline:.65em}.amg .mandos .btn{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
-.final{width:min(1500px,100%);margin:auto;text-align:center}
+.final{width:min(max(1500px,60em),100%);margin:auto;text-align:center}
 .final h1{font-size:min(6vw,11vh)}
-.final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.4vw;font-size:1.06em;text-align:left}
+.final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.2vw;font-size:.98em;text-align:left}
 .final .busto{height:3.7em}.final .row{justify-content:center}
 .escribe{width:min(1200px,100%);margin:auto}
 .lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:repeat(3,minmax(0,1fr));gap:.7vh 2vw;margin:1.5vh 0}
@@ -75,8 +75,8 @@ figcaption small{display:block;font:800 .8em var(--txt)}
 .amov .mov{min-height:100dvh}.amov .caras{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.amov .caras .busto{height:84px}.amov .caras span{font-size:16px;letter-spacing:-.02em}.amov .caras button{padding-inline:0}.amov .caras small{font-size:14px;line-height:1.1}.amov .note{font-size:16px}.amov .btn.sm{min-height:48px}
 .amov .mc .busto{height:52px}.amov .mc{display:flex;align-items:center;gap:10px;margin-bottom:14px}.amov .mc b{flex:1;font:400 20px var(--tit)}.amov .solo .busto{display:block;height:34vh;margin:12px auto}
 .envio{font-weight:800;min-height:1.4em}.envio.bien{color:#2f6b3a}.amov .btn[aria-pressed=true]{background:var(--yel)}.amov .btn{margin-top:10px}.amov .gana .busto{height:20vh}
-@media (max-width:860px){.amg{--w:calc(100vw - 48px)}.amg #app{align-items:start;padding:16px 12px 30px}.mesa{grid-template-columns:minmax(0,1fr);gap:20px}.mesa .wheelbox{justify-self:start}
- .amg h1,.final h1{font-size:8vw}.lado,.final,.escribe{padding:28px 24px}.amg .lado h1{font-size:6.5vw}.cuantos{font-size:1em}#gira{font-size:30px}.amg ol{font-size:16px!important;gap:6px 8px!important}.final ol{grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr}.busto{height:2em}.final .busto{height:2.6em}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.amg{--w:calc(100vw - 48px)}.amg #app{align-items:start;padding:16px 12px 30px}.mesa{grid-template-columns:minmax(0,1fr);gap:20px}.mesa .wheelbox{justify-self:start}
+ .amg h1,.final h1{font-size:8vw}.lado,.final,.escribe{padding:28px 24px}.amg .lado h1{font-size:6.5vw}.cuantos{font-size:1em}#gira{font-size:30px}.amg ol{font-size:16px!important;gap:6px 8px!important}.final ol{grid-template-rows:repeat(8,auto);grid-template-columns:repeat(2,minmax(0,1fr))}.final ol span{min-width:0;font-size:.86em;line-height:1.1;white-space:normal;overflow-wrap:break-word}.busto{height:2em}.final .busto{height:2.2em}
  .salam .dos,.vota,.revela{grid-template-columns:minmax(0,1fr)}.quien .busto,.revela .quien .busto{height:26vh}.amg .caras{grid-template-columns:repeat(4,minmax(0,1fr))}.votos{grid-template-columns:1fr}.podioa{height:60vh}.podioa .busto{height:15vh}.podioa .varios .busto{height:8vh}.podioa .blk b{font-size:44px}.tabla ol{grid-template-rows:none!important;grid-auto-flow:row}.amg .finalm .lado h1{font-size:5.8vw}.finalm .lado ol{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:1fr}.final.tabla ol{grid-template-columns:1fr}.pares{grid-template-columns:1fr}.premios{grid-template-columns:minmax(0,1fr)}.premio{padding:28px 20px}.amg .premio h1{font-size:5.3vw}.premio ol small{display:none}.amg .sus h1{font-size:7vw}.sus .podioa{width:92vw}.sus .podioa .busto{height:11vh}
  .lineas{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr}#carta .busto{height:32vh}}
 @media (prefers-reduced-motion:reduce){.mesa .wheel{transition-duration:.8s}#carta .rayos,#carta .busto,#carta strong{animation:none}}
