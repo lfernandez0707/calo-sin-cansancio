@@ -763,7 +763,7 @@ cosas que se compran y no se usan
 #comida
 comidas que manchan muchísimo
 comidas que huelen de lejos
-comidas con nombre de persona o de lugar, como la tortilla francesa
+comidas con nombre de lugar, como la tortilla francesa
 comidas que tienen agujero
 cosas que están más ricas un poco quemadas
 cosas que no pondrías nunca en una paella

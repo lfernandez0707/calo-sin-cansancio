@@ -48,7 +48,7 @@ const Todo=(()=>{
 1|¿Qué animal causa más muertes de personas al año?|El mosquito|La serpiente|El tiburón|El hipopótamo
 1|¿De qué ciudad viene el antepasado del cruasán?|De Viena|De París|De Bruselas|De Zúrich
 1|¿Qué hace que un toro embista el capote?|El movimiento|El color rojo|El olor|La música
-1|¿Qué hace de verdad un avestruz cuando ve un peligro?|Corre o se tumba en el suelo|Mete la cabeza en la arena|Se queda dormido|Se sube a un árbol
+1|¿Qué hace de verdad un avestruz cuando ve un peligro?|Corre o se tumba|Mete la cabeza en la arena|Se queda dormido|Se sube a un árbol
 1|¿Qué mosquitos pican a la gente?|Solo las hembras|Los machos y las hembras|Solo los machos|Solo los que tienen crías cerca
 1|¿Qué ciudad está más al norte?|Barcelona|Nueva York|Madrid|Pekín
 1|¿Qué capital de provincia está más al norte?|Santander|A Coruña|Oviedo|San Sebastián
@@ -73,7 +73,7 @@ const Todo=(()=>{
 1|¿De dónde sacó su nombre el bikini?|De un atolón del Pacífico|De una playa de Brasil|De una actriz italiana|De un baile
 2|¿Qué quiere decir «Lego», en danés?|Juega bien|Ladrillo pequeño|Construye|Mil colores
 2|¿Quién escribió el que se considera el primer programa de ordenador?|Ada Lovelace|Alan Turing|Bill Gates|Grace Hopper
-2|¿Qué actriz de Hollywood inventó una técnica en la que se inspiran el wifi y el Bluetooth?|Hedy Lamarr|Marlene Dietrich|Greta Garbo|Ava Gardner
+2|¿Qué actriz inventó una técnica en la que se inspiran el wifi y el Bluetooth?|Hedy Lamarr|Marlene Dietrich|Greta Garbo|Ava Gardner
 2|¿En qué ciudad murió Cristóbal Colón?|En Valladolid|En Sevilla|En Génova|En Huelva
 2|¿Qué ciudad fue capital de España entre 1601 y 1606?|Valladolid|Toledo|Burgos|Sevilla
 2|¿Cómo se llama la cría de la oca?|Ansarino|Ocato|Pollino|Lechón

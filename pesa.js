@@ -86,7 +86,7 @@ peso|🐢|Una tortuga laúd, la más grande del mar|unos 400 kg|🦍|Un gorila m
 dura|🏉|Un partido de rugby, sin descanso|80 min|🤾|Un partido de balonmano, sin descanso|60 min
 dura|🎶|«Hey Jude», de los Beatles|7 min 11 s|🎸|«Bohemian Rhapsody», de Queen|5 min 55 s
 dura|🔴|Un día en Marte|24 h 37 min|🌍|Un día en la Tierra|24 h
-dura|✈️|El vuelo más largo con pasajeros, de Nueva York a Singapur|más de 18 h|🪐|Un día en Júpiter|unas 10 h
+dura|✈️|El vuelo más largo, de Nueva York a Singapur|más de 18 h|🪐|Un día en Júpiter|unas 10 h
 dura|🫏|El embarazo de una burra|unos 12 meses|🐎|El embarazo de una yegua|unos 11 meses
 dura|🦏|El embarazo de una rinoceronte|unos 15 meses|🐋|El embarazo de una ballena azul|unos 11 meses
 dura|🥝|Incubar un huevo de kiwi, el pájaro|unos 75 días|🐦|Incubar un huevo de avestruz|unos 42 días
@@ -100,7 +100,7 @@ alto|🏙️|La ciudad de Cuzco|3.400 m sobre el mar|🦙|La ciudad inca de Mach
 alto|🦒|Una jirafa macho|más de 5 m|🦖|Un tiranosaurio, hasta la cadera|casi 4 m
 alto|🏀|Una canasta de baloncesto|3,05 m|🐦|Un avestruz con el cuello estirado|unos 2,7 m
 alto|🌲|El árbol más alto del mundo|116 m|🕰️|La torre del Big Ben|96 m
-alto|⛪|El Cristo de Świebodzin, en Polonia|33 m sin la corona ni el montículo|⛰️|El Cristo de Río, sin el pedestal|30 m
+alto|⛪|El Cristo de Świebodzin, en Polonia|33 m sin corona ni montículo|⛰️|El Cristo de Río, sin el pedestal|30 m
 largo|🌶️|Chile, de norte a sur|unos 4.300 km|🛫|De Madrid a Moscú, en línea recta|unos 3.440 km
 largo|🇳🇴|La costa de Noruega, con todas sus islas|más de 100.000 km|🌍|La vuelta a la Tierra por el ecuador|40.075 km
 largo|🌉|El puente Vasco da Gama, en Lisboa|más de 12 km|🌁|El puente Golden Gate, en San Francisco|2,7 km
