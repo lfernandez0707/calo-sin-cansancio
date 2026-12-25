@@ -3,8 +3,8 @@ const codigoDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 /* portada: cuatro maneras de jugar. Los juegos, uno a uno, están en «Minijuegos», que sale de Juegos.catalogo() */
 const regalo=()=>dibu('<path d="M34 86h132v92H34Z" fill="#c8281c"/><path d="M24 62h152v30H24Z" fill="#d8402f"/><path d="M88 62h24v116H88Z" fill="#f0b428"/><path d="M100 60C84 20 44 22 50 44c3 13 28 17 50 16 22 1 47-3 50-16 6-22-34-24-50 16Z" fill="#f0b428"/><path d="M66 118v14M134 118v14" stroke-width="9"/><path d="M80 146q20 18 40 0" stroke-width="5"/>');
 const PORTADA=[
- [{eq:2},'Pelea por equipos','Con móviles','Dos bandos y a por todas. En la sala podéis hacer más equipos.','amigo'],
- [{},'Todos contra todos','Con móviles','Cada uno con su móvil y sin piedad: solo gana una persona.','pose7'],
+ [{eq:2},'Pelea por equipos','Con móviles','Repartíos como queráis: basta un móvil por equipo.','amigo'],
+ [{},'Todos contra todos','Con móviles','Cada uno con su móvil y sin piedad. Si falta alguno, juntaos.','pose7'],
  ['mini','Minijuegos','Uno suelto','Aquí están todos los juegos. Elegid uno y a jugar.','time'],
  ['amigo.html','El regalo del amigo invisible','Para los regalos','El orden de los regalos y quién ha hecho cada uno.',regalo]];
 /* abre la sala tal como se ha pedido en la portada; en la sala se puede cambiar */

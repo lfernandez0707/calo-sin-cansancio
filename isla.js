@@ -113,11 +113,8 @@ const Isla=(()=>{
   if(G.isla.paso==='juego'){const n=notas();pon();I.ordena(G.isla,n,rnd);drumroll(.7)}
   else if(G.isla.mini){const s=G.isla,p=s.paso;if(p==='duelo')I.resuelve(s,ganaDuelo());if(p==='contra')I.resuelve(s,ganaContra());s.mini='';music('ambiente');entra();ruido(s.paso);return}
   music('ambiente');entra()}
- /* más de cuatro personas sueltas: por equipos. Devuelve si se puede empezar */
- function prepara(){const n=lista().length;if(G.cfg.eq===0&&n>4){G.cfg.eq=n>7?4:n>5?3:2;barajar();return true}return false}
- function cabe(){
-  if(unMovil()&&lista().length>4){toast('En la isla caben cuatro equipos');return false}
-  if(prepara()){toast('Sois más de cuatro: os hemos puesto por equipos');pintar();panel();emitir();return false}return true}
+ /* más de cuatro: se reparten en la pantalla de equipos. Devuelve si se puede empezar */
+ function cabe(){if(porEquipos()||lista().length<=4)return true;toast('En la isla caben cuatro equipos: repartíos');Equipos.abre();return false}
 
  /* ---- quién tira: rota entre quienes tienen el móvil encendido ---- */
  function elige(id,no){
@@ -141,7 +138,7 @@ const Isla=(()=>{
  let reloj=0,visto=-1,fin=0,prisa=1;
  function programa(){
   const s=G.isla;if(eligiendo||visto===s.num)return;visto=s.num;clearTimeout(reloj);const n=s.num,ms=SEG()/prisa;fin=ms?Date.now()+ms:0;if(!ms)return;
-  reloj=setTimeout(()=>{if(!aqui()||G.isla.num!==n)return;const d=$('isadm');if(d&&d.open||Tuto.repasando()){visto=-1;return}avanza()},ms)}
+  reloj=setTimeout(()=>{if(!aqui()||G.isla.num!==n)return;const d=$('isadm');if(d&&d.open||Tuto.repasando()||Equipos.abierta()){visto=-1;return}avanza()},ms)}
  function avanza(){
   if(!aqui())return;const s=G.isla,p=s.paso;
   if(p==='mapa'){if(s.guia&&s.guia<escenas()){guia(s.guia+1);return}s.guia=0;lanza();return}if(p==='cima'){clearTimeout(reloj);podio();return}
@@ -438,5 +435,5 @@ const Isla=(()=>{
  /* los minutos, de pruebas/isla.cjs con cuatro fichas */
  const resumen1=()=>`Carrera hasta la cima, con dado y minijuegos. Corta, unos 20 min; normal, 45; larga, 65`;
  const rotulo=()=>G.isla.mini?G.isla.paso==='contra'?'Uno contra todos':'Duelo en la isla':`Ronda ${G.isla.r} en la isla`;
- return{on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien}
+ return{on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,sigue(){if(!aqui())return;visto=-1;pinta()},prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien}
 })();
