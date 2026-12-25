@@ -49,7 +49,7 @@ music=function(id,otra){
  if(S.muted)return;o.a.volume=0;o.a.muted=!S.vm;tocar(id);fundir(id,volCancion(id),600);
 };
 /* los navegadores no dejan sonar nada hasta el primer toque */
-function desbloquear(e){if(ac||MUS.cur)A();
+function desbloquear(e){if(!MUS.cur&&!S.muted&&Sonidos.portada())music('ambiente');if(ac||MUS.cur)A();
  if(MUS.cur||e.target.closest&&e.target.closest('[data-abre]'))for(const c of CAN){if(c===canal){if(c.a.paused&&!S.muted){const p=c.a.play();if(p)p.then(()=>{c.ya=1}).catch(()=>{})}}else if(!c.ya&&c.a.paused){const p=c.a.play();if(p)p.then(()=>{c.ya=1}).catch(()=>{})}}
  for(const k in AU){const o=AU[k];if(o.ya)continue;
  if(k===sonando){if(S.muted)continue;if(!o.a.paused){o.ya=1;continue}const p=o.a.play();if(p)p.then(()=>{o.ya=1}).catch(()=>{});continue}

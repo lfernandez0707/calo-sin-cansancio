@@ -115,6 +115,7 @@ async function abrirTele(){
   $('otra').onclick=async()=>{A();if(await toma(o.g.codigo))memoria(GUARDA+'-'+o.g.codigo,null);arrancar(nueva())};return}
  arrancar(nueva())}
 async function arrancar(g){
+ Sonidos.pagina(()=>G.fase==='sala'?'sala':G.fase==='fin'?'victoria':'espias',true);
  G={...nueva(),...g};await toma(G.codigo);try{sessionStorage.setItem(GUARDA,G.codigo)}catch(e){}
  lista().forEach(p=>p.visto=Date.now());despierta();guardar();
  try{red=await conectar('soplo-'+G.codigo,true,oir,()=>{pintar();emitir()})}catch(e){poner(sinRed);return}

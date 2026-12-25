@@ -22,6 +22,20 @@ Todas las piezas son de Kevin MacLeod (incompetech.com), con licencia [Creative 
 | `cima` | Amazing Plan - Distressed | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100738 | desde el segundo 22.74, 41.92 s |
 | `resultados` | Hot Swing | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100202 | desde el segundo 11.09, 26.67 s |
 | `victoria` | Super Polka | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100056 | desde el segundo 4.40, 36.36 s |
+| `risa` | Fluffing a Duck | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100768 | desde el segundo 18.22, 31.48 s |
+| `risa2` | Happy Boy Theme | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100647 | desde el segundo 5.17, 26.02 s |
+| `engano` | Sneaky Snitch | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772 | desde el segundo 25.97, 44.15 s |
+| `dibujar` | Carefree | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037 | desde el segundo 26.53, 40.00 s |
+| `mover` | Run Amok | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400024 | desde el segundo 44.85, 45.41 s |
+| `montana` | Deck the Halls B | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100368 | desde el segundo 68.56, 42.67 s |
+| `feria` | Meanwhile in Bavaria | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500057 | desde el segundo 10.92, 60.33 s |
+| `intriga` | Investigations | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646 | desde el segundo 19.77, 40.42 s |
+| `tabla` | Glee Club Polka | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100218 | desde el segundo 19.66, 41.38 s |
+| `reto` | Marty Gots a Plan | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015 | desde el segundo 90.41, 61.71 s |
+| `regalos` | Oh, Christmas Tree | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100366 | desde el segundo 1.73, 25.20 s |
+| `espias` | Spy Glass | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500058 | desde el segundo 72.69, 56.73 s |
+| `mision` | Hidden Agenda | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200102 | desde el segundo 5.54, 36.36 s |
+| `concurso` | Off to Osaka | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100128 | desde el segundo 54.51, 32.82 s |
 
 ## Efectos
 
