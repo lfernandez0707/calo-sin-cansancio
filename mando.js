@@ -94,8 +94,8 @@ const Mando=(()=>{
  /* ================= DEJAR LA RONDA COMO ANTES DE EMPEZARLA ================= */
  const MARCA=['s','racha','mx','gan','sub','ya'],clon=x=>JSON.parse(JSON.stringify(x));
  /* cómo estaban los turrones antes de cobrar esta ronda, para poder corregir sin cobrar dos veces */
- anotar=(f=>pts=>{if(!actua)caduca();md().cob={k:G.k,j:Object.fromEntries(lista().map(p=>[p.id,clon(Object.fromEntries(MARCA.map(c=>[c,p[c]])))])),geq:clon(G.geq||{}),pts:clon(pts)};f(pts)})(anotar);
- function descobra(){const c=md().cob;if(!c||c.k!==G.k)return;lista().forEach(p=>{const x=c.j[p.id];if(x)MARCA.forEach(m=>{if(x[m]===undefined)delete p[m];else p[m]=clon(x[m])})});G.geq=clon(c.geq)}
+ anotar=(f=>pts=>{if(!actua)caduca();md().cob={k:G.k,j:Object.fromEntries(lista().map(p=>[p.id,clon(Object.fromEntries(MARCA.map(c=>[c,p[c]])))])),geq:clon(G.geq||{}),mar:clon(G.mar||null)/* el marcador del minijuego (rondas.js) */,pts:clon(pts)};f(pts)})(anotar);
+ function descobra(){const c=md().cob;if(!c||c.k!==G.k)return;lista().forEach(p=>{const x=c.j[p.id];if(x)MARCA.forEach(m=>{if(x[m]===undefined)delete p[m];else p[m]=clon(x[m])})});G.geq=clon(c.geq);if(G.mar||c.mar)G.mar=clon(c.mar||null)}
  function quitaRonda(){
   if(!enRonda())return;if(G.fase==='reveal')descobra();
   const z=G.vez&&JSON.parse(G.vez.s),mia=z&&z.juego===G.juego&&z.ronda===G.ronda&&z.hechos.length===G.hechos.length&&G.fase!=='elegir'&&G.juego!=='trola';
@@ -115,9 +115,9 @@ const Mando=(()=>{
   const q=l.filter(j=>j.id!==x.id);if(q.length)return q;const o=elegibles(presentes()).filter(j=>vale(j)&&j.id!==x.id);return o.length?o:JUEGOS.filter(j=>vale(j)&&j.id!==x.id)}
  function otroJuego(id){
   if(!cambiaJ())return false;if(G.prueba)Probar.fin();
-  if(Isla.va()){if(!aqui())quitaRonda();return Isla.mando.otro(id)}
+  if(Isla.va()){if(!aqui())quitaRonda();const ok=Isla.mando.otro(id);if(ok!==false)delete G.mar;return ok}
   const era=enJuego()?G.juego:'';
-  if(era){quitaRonda();if(era==='todo'&&G.todo&&G.ronda)Todo.salda();G.hechos.pop();['trr','rt','rr','prt','vez','todo','ros','let','enc','turno'].forEach(c=>delete G[c]);G.turno=null}
+  if(era){quitaRonda();if(era==='todo'&&G.todo&&G.ronda)Todo.salda();G.hechos.pop();['trr','rt','rr','prt','vez','todo','ros','let','enc','turno','mar'].forEach(c=>delete G[c]);G.turno=null}
   G.juego='';G.ronda=0;G.final=false;G.nota='';
   if(!id){md().ex={id:era,n:G.hechos.length};fase('ruleta');girar();return}
   G.juego=id;G.hechos.push(id);G.cambios=0;G.d={};G.resp={};G.it=null;G.k=azar(4);fanfare();fase('cartel')}
@@ -136,7 +136,7 @@ const Mando=(()=>{
   const d=G.d,man={f:w?[w.id]:[],n:w?w.n:'',c:w?w.c:'',v:w&&(w.js.length===1&&w.js[0].g||/^los /i.test(w.n))?1:0};let pts={};
   G.d={q:d.q||'',man,por:{}};if(d.rep)G.d.rep=d.rep;if(d.prota)G.d.prota=d.prota;
   if(G.desem)pts=desempatar(w?[{id:w.js[0].id,x:1}]:[]);else (w?[w]:l).forEach(x=>x.js.forEach(p=>pts[p.id]=(w?5:3)*(G.final?2:1)));
-  if(G.juego==='todo')G.d.fin=1;G.d.pts=pts;G.fase='suspense';revelar()}
+  if(G.juego==='todo'){/* se acaba el juego: ya no cuentan las monedas de cada uno */G.d.fin=1;G.ronda=Math.max(G.ronda,rondas());if(G.todo){G.todo.pagado=1;l.forEach(x=>x.js.forEach(p=>G.todo.mon[p.id]=!w||x===w?100:0))}}G.d.pts=pts;G.fase='suspense';revelar()}
  /* la tele: el resultado, sin nada del juego. En los móviles basta con lo de siempre: cuánto ha cobrado cada uno */
  function pinta(){
   const m=G.d.man,p=G.d.pts||{},g=juego(G.juego),l=lista().filter(x=>p[x.id]);
