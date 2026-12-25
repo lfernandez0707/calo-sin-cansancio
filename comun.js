@@ -26,11 +26,13 @@ const afinado=(f,at)=>{try{return Banda.afina(f,at)}catch(e){return f}};
 function tone(f,d,type,vol,at){const a=A();if(!a||S.muted)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=afinado(f,at);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.efectos);o.onended=()=>g.disconnect();o.start(t);o.stop(t+d+.05)}
 let nbuf;
 function hit(at,vol,len,freq){const a=A();if(!a||S.muted)return;if(!nbuf){nbuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t=a.currentTime+at,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nbuf;s.loop=true;f.type='bandpass';f.frequency.value=freq||1800;f.Q.value=.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+(len||.08));s.connect(f).connect(g).connect(a.efectos);s.onended=()=>{f.disconnect();g.disconnect()};s.start(t,Math.random()*.5);s.stop(t+(len||.08)+.02)}
-function drumroll(sec){for(let t=0;t<sec;t+=.045)hit(t,.12+.5*(t/sec),.07,1500);hit(sec,.9,1.2,3500);tone(98,.5,'sine',.5,sec)}
-function fanfare(){[523,659,784,1047].forEach((f,i)=>{tone(f*2,.3,'sine',.05,i*.13);tone(f,.4,'triangle',.18,i*.13)});tone(1047,1,'triangle',.22,.55);tone(1319,1,'triangle',.15,.55)}
-const ding=()=>{tone(1319,.25,'triangle',.25);tone(1760,.5,'triangle',.2,.1)};
+/* si sonidos.js está y ha bajado la grabación, suena ella; si no, el generado */
+const grabado=(n,o)=>!!(window.Sonidos&&Sonidos.suena(n,o));
+function drumroll(sec){if(grabado('redoble',{seg:sec}))return;for(let t=0;t<sec;t+=.045)hit(t,.12+.5*(t/sec),.07,1500);hit(sec,.9,1.2,3500);tone(98,.5,'sine',.5,sec)}
+function fanfare(){if(grabado('bien'))return;[523,659,784,1047].forEach((f,i)=>{tone(f*2,.3,'sine',.05,i*.13);tone(f,.4,'triangle',.18,i*.13)});tone(1047,1,'triangle',.22,.55);tone(1319,1,'triangle',.15,.55)}
+const ding=()=>{if(grabado('campana'))return;tone(1319,.25,'triangle',.25);tone(1760,.5,'triangle',.2,.1)};
 const tick=()=>tone(880,.09,'triangle',.14);
-const buzz=()=>{let r=0;try{r=Banda.raiz()}catch(e){}r=r||140;tone(r,.7,'sawtooth',.25);tone(r*1.05,.7,'sawtooth',.2)};
+const buzz=()=>{if(grabado('fallo'))return;let r=0;try{r=Banda.raiz()}catch(e){}r=r||140;tone(r,.7,'sawtooth',.25);tone(r*1.05,.7,'sawtooth',.2)};
 
 const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(n){cv.width=innerWidth;cv.height=innerHeight;const cols=['#f3ead2','#e0d2ae','#a8261c','#221c15','#cbbb92','#28506e'];for(let i=0;i<(n||260);i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*6,vy:2+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:8+Math.random()*10,h:5+Math.random()*7,c:cols[i%cols.length]});if(!raf)raf=requestAnimationFrame(step)}
@@ -62,9 +64,54 @@ function cara(k){
   /* la prima pequeña: gorro de lana, trenzas, pecas y un diente de menos */
   `<g fill="#6b4a1d" stroke="${TINTA}" stroke-width="3.500"><path d="M-42-14q-16 8-12 24-10 10 0 22-6 12 4 20l12-4q4-10-2-18 8-10 0-20 6-10 6-20Z"/><path d="M42-14q16 8 12 24 10 10 0 22 6 12-4 20l-12-4q-4-10 2-18-8-10 0-20-6-10-6-20Z"/></g><path d="M-54 50h16M38 50h16" stroke="#a8261c" stroke-width="7"/><path d="M-40-26Q-20-8 0-28 20-8 40-26V-40H-40Z" fill="#6b4a1d" stroke="${TINTA}" stroke-width="3"/><path d="M-46-36C-48-96 48-96 46-36Z" fill="#a8261c" stroke="${TINTA}" stroke-width="3.500"/><path d="M-40-58l10-9 10 9 10-9 10 9 10-9 10 9 10-9 10 9" fill="none" stroke="${PAPEL}" stroke-width="4"/><rect x="-52" y="-46" width="104" height="18" rx="8" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3.500"/><path d="M-36-45v16M-22-45v16M-8-45v16M8-45v16M22-45v16M36-45v16" stroke="${TINTA}" stroke-width="2"/><circle cx="0" cy="-88" r="15" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3.500"/><g fill="${TINTA}"><ellipse cx="-17" cy="0" rx="5.500" ry="7.500"/><ellipse cx="17" cy="0" rx="5.500" ry="7.500"/></g><g fill="${PAPEL}"><circle cx="-15" cy="-3" r="2"/><circle cx="19" cy="-3" r="2"/></g><path d="M-4 12q5 4 9-1" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/><g fill="${TINTA}"><circle cx="-27" cy="13" r="1.600"/><circle cx="-21" cy="16" r="1.600"/><circle cx="-29" cy="19" r="1.600"/><circle cx="27" cy="13" r="1.600"/><circle cx="21" cy="16" r="1.600"/><circle cx="29" cy="19" r="1.600"/></g><path d="M-20 25q20 7 40 0-4 21-20 21t-20-21Z" fill="${TINTA}"/><path d="M-16 27q16 5 32 0l-2 7h-28Z" fill="${PAPEL}"/><path d="M1 28h8v7H1Z" fill="${TINTA}"/><path d="M-34 62q34 24 68 0l8 16q-42 26-84 0Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3"/><path d="M14 84l24-4 8 44-26 6Z" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3"/><path d="M-20 74v12M0 78v12M34 92l-16 3M37 106l-15 3" stroke="#a8261c" stroke-width="5"/>`][k];
  return base+ex}
-/* la familia, del @1 al @16: el único sitio donde van los nombres. Si en este navegador se han corregido a mano o con el enlace, mandan esos */
-const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arantxa','Alfonso'];
-function leeFamilia(){let o=null;try{o=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}return o&&typeof o==='object'&&o.fijo?o:Object.assign({fijo:1},...NOMBRES.map((n,i)=>({['@'+(i+1)]:n})))}
+/* la familia, desde @1 y por orden: el único sitio donde van los nombres. Si en este navegador se han corregido a mano o con el enlace, mandan esos.
+   Para sumar a alguien: su nombre al final, su línea en HECHOS (retrato.js), su dibujo img/corto/gN.webp y el número de sw-cara.js y mision-sw.js */
+const NOMBRES=['Iaio Alfonso','Iaia Gloria','Liam','Joel','Aileen','Gerardo','Elena','Ada','Noah','Abril','Isra','María','Diego','Aitana','Arantxa','Alfonso','Iaia Mari','Iaio Gerardo','Ignacio','Ares','Estela','Nacho','Carmen','Blanca'];
+/* cuántos caben en una sala, y cuántos en un equipo que comparte móvil */
+const AFORO=NOMBRES.length,POREQUIPO=12;
+function leeFamilia(){let o=null;try{o=JSON.parse(localStorage.getItem('calo-familia'))}catch(e){}if(!(o&&typeof o==='object'&&o.fijo))o={fijo:1,hasta:0};
+ /* hasta: cuántos personajes había al guardarse (16 si no lo dice). Los llegados después entran con su nombre; un hueco de los de antes es que lo quitaron */
+ for(let i=o.hasta??16;i<AFORO;i++)if(!o['@'+(i+1)]&&!yaEsta(Object.values(o),NOMBRES[i]))o['@'+(i+1)]=NOMBRES[i];
+ o.hasta=AFORO;return o}
+const yaEsta=(l,n)=>l.some(x=>String(x).toLowerCase()===n.toLowerCase());
+/* los nombres del enlace privado #familia=…: separados por comas, en el orden de los personajes, en base64url. Los de antes traen 16: el resto sale de aquí */
+function nombresDeEnlace(b){
+ const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,14));
+ if(l.length<16||l.length>AFORO||l.filter(Boolean).length<2)throw 0;return l.concat(NOMBRES.slice(l.length).map(n=>yaEsta(l,n)?'':n))}
+/* ================= BUSCADOR de personas: encima de cualquier galería =================
+   Filtro.caja('clave') va justo antes de la lista, y la página se pinta con Filtro.pon(sitio,html) en vez de innerHTML.
+   Al repintar no se toca la casilla (en un móvil se cerraría el teclado): solo cambia lo de alrededor.
+   Lo que lleva la clase «mas» (otra persona) se ve siempre. Al tocar a alguien, la búsqueda se vacía para la siguiente. */
+const Filtro=(()=>{
+ const val={},llano=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const caja=k=>`<div class="filtro" data-f="${k}"><input id="fil-${k}" type="search" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Busca un nombre" aria-label="Busca un nombre"><p role="status"></p></div>`;
+ const nombre=e=>llano([...e.querySelectorAll('span,b')].map(x=>x.textContent.trim()).find(Boolean));
+ const lista=f=>f.nextElementSibling,vistos=f=>[...lista(f).children].filter(e=>!e.hidden&&!e.classList.contains('mas'));
+ function mira(f){
+  const i=f.querySelector('input'),l=lista(f),v=val[f.dataset.f]||'',q=llano(v).split(/\s+/).filter(Boolean);if(i.value!==v)i.value=v;if(!l)return;
+  for(const e of l.children){const n=' '+nombre(e);e.hidden=!e.classList.contains('mas')&&!q.every(x=>n.includes(' '+x))}
+  l.classList.toggle('filtrando',!!q.length);const t=vistos(f).length?'':'No hay nadie con ese nombre.'+(l.querySelector('.mas')?' Toca «Otra persona».':''),p=f.querySelector('p');if(p.textContent!==t)p.textContent=t}
+ const aplica=e=>e.querySelectorAll('.filtro:not([hidden])').forEach(mira),camino=(x,r)=>{const l=[];for(;x!==r;x=x.parentNode)l.push(x);return l};
+ function pon(e,h){
+  if(!h.includes('class="filtro"')){e.innerHTML=h;return}
+  const t=document.createElement('template');t.innerHTML=h;const v=e.querySelector('.filtro'),n=t.content.querySelector('.filtro'),igual=v&&v.dataset.f===n.dataset.f;
+  if(!igual)val[n.dataset.f]='';const a=igual?camino(v,e):[],b=camino(n,t.content);
+  if(!igual||a.length!==b.length||a.some((x,i)=>x.tagName!==b[i].tagName)){e.innerHTML=h;aplica(e);return}
+  a.forEach((x,i)=>{const y=b[i],p=x.parentNode,l=[...y.parentNode.childNodes],k=l.indexOf(y);[...p.childNodes].forEach(z=>z!==x&&z.remove());x.before(...l.slice(0,k));x.after(...l.slice(k+1));
+   if(i){[...x.attributes].forEach(o=>y.hasAttribute(o.name)||x.removeAttribute(o.name));[...y.attributes].forEach(o=>x.setAttribute(o.name,o.value))}});
+  aplica(e)}
+ const de=e=>e.target.closest&&e.target.closest('.filtro');
+ document.addEventListener('input',e=>{const f=de(e);if(f){val[f.dataset.f]=e.target.value;mira(f)}});
+ /* las teclas de la casilla no llegan a la página: en la tele, espacio e Intro son el botón principal */
+ addEventListener('keydown',e=>{const f=de(e);if(!f)return;e.stopPropagation();
+  if(e.key==='Escape'&&val[f.dataset.f]){e.preventDefault();val[f.dataset.f]='';mira(f)}
+  if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const l=val[f.dataset.f]?vistos(f):[],b=l.length===1&&(l[0].matches('button')?l[0]:l[0].querySelector('button'));if(b)b.click();else e.target.blur()},true);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.filtro+* button:not([data-queda])'),f=b&&b.closest('.filtro+*').previousElementSibling;if(!f||!val[f.dataset.f])return;val[f.dataset.f]='';setTimeout(()=>aplica(document))},true);
+ const s=document.createElement('style');s.textContent=`.filtro.filtro{margin:.3em 0 .5em;padding:0}.filtro.filtro input{display:block;box-sizing:border-box;width:100%;max-width:none;min-height:48px;margin:0;padding:.25em .7em;border:3px solid #1b120c;border-radius:14px;background:#fffdf2;color:#1b120c;text-align:left;font:800 20px/1.2 Vollkorn,Georgia,serif;-webkit-appearance:none;appearance:none}
+.filtro.filtro p{margin:0;font-weight:700;color:#8c1c13;text-align:left}.filtro.filtro p:not(:empty){margin-top:.35em}.filtro+*>[hidden]{display:none!important}
+@media (max-width:860px){.filtro.filtro{position:sticky;top:6px;z-index:4;scroll-margin-top:6px}.filtro+.filtrando{min-height:52vh;align-content:start}}`;document.head.append(s);
+ return{caja,pon,aplica,vacia:k=>{val[k]=''}}
+})();
 /* quien entra sin elegir retrato (un invitado): silueta de su color, nunca otro personaje */
 const silueta=c=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true"><path d="M-80 132C-80 84-44 70-16 66L16 66C44 70 80 84 80 132Z" fill="${c||'#574a37'}" stroke="#221c15" stroke-width="4"/><path d="M-46-20C-48 32-26 62 0 62S48 32 46-20C44-74-44-74-46-20Z" fill="#f3ead2" stroke="#221c15" stroke-width="4"/><text y="22" text-anchor="middle" font-family="Chango,sans-serif" font-size="62" fill="#221c15">?</text></svg>`;
 /* una lista es la cara de un grupo (juntos.js): todas en un solo dibujo, para que quepa donde cabía una */

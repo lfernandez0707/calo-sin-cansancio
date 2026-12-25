@@ -72,7 +72,15 @@ const Retrato=(()=>{
   {piel:1,cara:1,pelo:16,tinte:1,ojos:1,boca:1,ropa:9},
   {piel:1,cara:1,pelo:8,tinte:0,ojos:1,toque:4,cabeza:7,ropa:10},
   {piel:1,pelo:13,tinte:6,cejas:2,boca:1,ropa:8},
-  {piel:4,cara:3,pelo:2,tinte:0,cejas:1,ropa:6}].map(escribe);
+  {piel:4,cara:3,pelo:2,tinte:0,cejas:1,ropa:6},
+  {piel:1,cara:0,pelo:7,tinte:4,gafas:1,boca:1,ropa:8},
+  {piel:1,cara:1,pelo:1,tinte:4,barba:1,ropa:7},
+  {piel:3,cara:0,pelo:2,tinte:1,boca:1,cabeza:3,ropa:4},
+  {piel:1,cara:0,pelo:2,tinte:1,toque:1,cabeza:1,ropa:8},
+  {piel:1,cara:0,pelo:13,tinte:1,cabeza:2,ropa:5},
+  {piel:1,cara:0,pelo:2,tinte:5,boca:1,cabeza:4,ropa:0},
+  {piel:1,cara:0,pelo:9,tinte:1,cejas:1,toque:3,ropa:3},
+  {piel:1,cara:0,pelo:8,tinte:1,gafas:2,ropa:10}].map(escribe);
  const svg=(s,c)=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true">${dibuja(s,c)}</svg>`;
  return{HECHOS,RASGOS,K,lee,escribe,vale,azar:azarR,dibuja,svg};
 })();
@@ -84,10 +92,10 @@ const Taller={
   let d=document.getElementById('taller');if(!d){d=document.createElement('dialog');d.id='taller';d.setAttribute('aria-label','Tu caricatura');document.body.appendChild(d)}
   const F=Personajes.LISTA;let pj=Personajes.vale(cara)?cara:'',tocado=Retrato.vale(cara),yo=Retrato.lee(tocado?cara:Retrato.HECHOS[Math.max(0,F.findIndex(x=>x.id===pj))]),k=tocado?'cara':'hechos';
   d.innerHTML='<div class="tlv"></div><div class="tlt" role="group" aria-label="Rasgos"></div><div class="tlo"></div><div class="tlb"><button type="button" class="btn" data-z="azar">Al azar</button><button type="button" class="btn red" data-z="fin">¡Este soy yo!</button></div>';
-  const [v,t,o]=d.children;
-  const pinta=()=>{v.innerHTML=pj?Personajes.svg(pj,color):tocado?Retrato.svg(Retrato.escribe(yo),color):caraSVG(cara,color);
+  const [v,t,o]=d.children;o.insertAdjacentHTML('beforebegin',Filtro.caja('taller'));const fil=o.previousElementSibling;Filtro.vacia('taller');
+  const pinta=()=>{fil.hidden=k!=='hechos';v.innerHTML=pj?Personajes.svg(pj,color):tocado?Retrato.svg(Retrato.escribe(yo),color):caraSVG(cara,color);
    t.innerHTML=['hechos',...Retrato.K].map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${N[x]}</button>`).join('');
-   o.innerHTML=k==='hechos'?F.map((x,i)=>`<button type="button" data-i="${i}" aria-label="Personaje ${i+1}" aria-pressed="${x.id===pj}" ${cogidos.includes(x.id)?'disabled':''}>${Personajes.svg(x.id,color)}</button>`).join(''):Retrato.RASGOS[k].map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${yo[k]===i}">${Retrato.svg(Retrato.escribe({...yo,[k]:i}),color)}<span>${n}</span></button>`).join('')};
+   o.innerHTML=k==='hechos'?F.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${esc(mvSabe(x.id)||'Personaje '+(i+1))}" aria-pressed="${x.id===pj}" ${cogidos.includes(x.id)?'disabled':''}>${Personajes.svg(x.id,color)}<span>${esc(mvSabe(x.id))}</span></button>`).join(''):Retrato.RASGOS[k].map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${yo[k]===i}">${Retrato.svg(Retrato.escribe({...yo,[k]:i}),color)}<span>${n}</span></button>`).join('');Filtro.aplica(d)};
   d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=t.scrollLeft,y=o.scrollTop;
    if(b.dataset.z==='fin')return d.close();
    if(b.dataset.z==='azar'){yo=Retrato.lee(Retrato.azar());pj='';tocado=true}else if(b.dataset.k)k=b.dataset.k;else if(k==='hechos'){pj=F[+b.dataset.i].id;yo=Retrato.lee(Retrato.HECHOS[+b.dataset.i])}else{yo[k]=+b.dataset.i;pj='';tocado=true}

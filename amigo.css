@@ -25,8 +25,8 @@
 .final ol{list-style:none;padding:0;margin:2.5vh 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh 1.4vw;font-size:1.06em;text-align:left}
 .final .busto{height:3.7em}.final .row{justify-content:center}
 .escribe{width:min(1200px,100%);margin:auto}
-.lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:1fr 1fr;gap:.7vh 2vw;margin:1.5vh 0}
-.lineas label{display:flex;align-items:center;gap:.6em}.lineas input{flex:1;font-weight:800;padding:.2em .6em;min-height:44px}
+.lineas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,auto);grid-template-columns:repeat(3,minmax(0,1fr));gap:.7vh 2vw;margin:1.5vh 0}
+.lineas label{display:flex;align-items:center;gap:.6em}.lineas input{flex:1;min-width:0;font-weight:800;padding:.2em .6em;min-height:44px}
 .fallo:empty{display:none}
 /* el anuncio, a pantalla completa y por debajo del confeti */
 #carta{position:fixed;inset:0;z-index:48;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;background:#c8281c}
@@ -80,3 +80,7 @@ figcaption small{display:block;font:800 .8em var(--txt)}
  .salam .dos,.vota,.revela{grid-template-columns:minmax(0,1fr)}.quien .busto,.revela .quien .busto{height:26vh}.amg .caras{grid-template-columns:repeat(4,minmax(0,1fr))}.votos{grid-template-columns:1fr}.podioa{height:60vh}.podioa .busto{height:15vh}.podioa .varios .busto{height:8vh}.podioa .blk b{font-size:44px}.tabla ol{grid-template-rows:none!important;grid-auto-flow:row}.amg .finalm .lado h1{font-size:5.8vw}.finalm .lado ol{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:1fr}.final.tabla ol{grid-template-columns:1fr}.pares{grid-template-columns:1fr}.premios{grid-template-columns:minmax(0,1fr)}.premio{padding:28px 20px}.amg .premio h1{font-size:5.3vw}.premio ol small{display:none}.amg .sus h1{font-size:7vw}.sus .podioa{width:92vw}.sus .podioa .busto{height:11vh}
  .lineas{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr}#carta .busto{height:32vh}}
 @media (prefers-reduced-motion:reduce){.mesa .wheel{transition-duration:.8s}#carta .rayos,#carta .busto,#carta strong{animation:none}}
+/* con más de 16 personas */
+@media (min-width:861px){.lado ol:has(li:nth-child(17)){grid-template-rows:repeat(11,auto);font-size:.78em}.final:not(.tabla) ol:has(li:nth-child(17)){grid-template-rows:repeat(6,auto);gap:.6vh 1.4vw}.final:not(.tabla) ol:has(li:nth-child(17)) .busto{height:7vh}.tabla ol:has(li:nth-child(19)){grid-template-rows:repeat(8,auto);gap:.2vh 3vw;font-size:.8em}
+.caras:has(>:nth-child(17)) .busto{height:min(12vh,5em)}.caras:has(>:nth-child(17)){gap:1vh .8vw;margin:1vh 0}}
+/* dos cifras dentro del círculo */ .amg ol li:nth-child(n+10) b{font-size:.62em;width:2.13em;height:2.13em}

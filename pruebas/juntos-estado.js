@@ -2,7 +2,7 @@
    Lo lanza  node pruebas/ejecutar.mjs juntos-estado . Se evalúa en la página de la tele y devuelve [bien, texto]. */
 (()=>{
  const o=[],ok=(c,t)=>o.push([!!c,t]);S.muted=true;red.fin();let ult=null;red={vivo:()=>true,decir(m){if(m.t==='e')ult=m}};
- const N=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pepa'];
+ const N=['Ana','Berto','Carla','Dani','Elsa','Fran','Gema','Hugo','Inés','Jon','Kira','Leo','Mara','Nico','Olga','Pepa','Quim','Rosa','Saúl','Tere','Uxía','Vera','Wanda','Xavi'];
  const hola=(i,x={})=>oir({t:'hola',id:'b'+i,n:N[i],f:'@'+(i+1),ses:'s'+i,...x});
  const nueva=(n,eq=0,f='ruleta')=>{Equipos.olvida();G=nuevaPartida();FAM={};G.cfg.eq=eq;for(let i=0;i<n;i++)hola(i);G.fase=f;emitir()};
  const J=i=>G.j['b'+i],caras=()=>lista().flatMap(p=>[p.f].flat()),sano=()=>{const c=caras().filter(f=>typeof f==='string'),n=lista().flatMap(p=>p.g?p.g.map(m=>m.n):[p.n]);

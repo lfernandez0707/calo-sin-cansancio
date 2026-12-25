@@ -6,159 +6,109 @@
 const Todo=(()=>{
  const INICIO=100,RESCATE=20,PASO=5;
  /* nivel|pregunta|la buena|falsas, de la más creíble a la menos: con tres respuestas se quita la última y con dos, las dos últimas */
- const PREGUNTAS=`1|¿Cuál es el animal más grande del mundo?|La ballena azul|El cachalote|El tiburón ballena|El elefante africano
-1|¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Doce
-1|¿Con las semillas de qué planta se hace el chocolate?|Cacao|Algarrobo|Café|Vainilla
-1|¿A qué planeta llamamos «el planeta rojo»?|Marte|Júpiter|Venus|Mercurio
-1|¿Qué río pasa por Zaragoza?|El Ebro|El Duero|El Tajo|El Júcar
-1|¿Qué río pasa por Sevilla?|El Guadalquivir|El Guadiana|El Tajo|El Segura
-1|¿Qué idioma oficial se habla en Brasil?|Portugués|Español|Brasileño|Inglés
-1|¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Málaga
-1|¿Quién pintó «Las meninas»?|Velázquez|Goya|Murillo|El Greco
-1|¿Qué gas toman las plantas del aire para fabricar su alimento?|Dióxido de carbono|Oxígeno|Nitrógeno|Helio
-1|Según la tradición española, ¿qué rey mago trae la mirra?|Baltasar|Gaspar|Melchor|Artabán
-1|¿Con qué se hace el mazapán?|Almendra y azúcar|Avellana y miel|Coco y harina|Piñones y huevo
-1|¿Cuántos jugadores de cada equipo hay en la pista de baloncesto?|Cinco|Seis|Siete|Cuatro
-1|¿Cuál es el océano más grande?|El Pacífico|El Atlántico|El Índico|El Ártico
-1|¿En qué país están las pirámides de Guiza?|Egipto|Sudán|México|Marruecos
-1|¿Cómo se llama la cría de la rana?|Renacuajo|Alevín|Oruga|Polluelo
-1|¿Cuál es el hueso más largo del cuerpo?|El fémur|La tibia|El húmero|El peroné
-1|¿Quién escribió «Don Quijote de la Mancha»?|Miguel de Cervantes|Lope de Vega|Francisco de Quevedo|Calderón de la Barca
-1|¿De qué color es la esmeralda?|Verde|Azul|Roja|Amarilla
-1|¿Qué ciudad tiene un acueducto romano en la plaza del Azoguejo?|Segovia|Mérida|Tarragona|Toledo
-1|¿Cuál es el continente más frío?|La Antártida|Asia|Europa|América del Norte
-1|¿Cuál es la moneda de Japón?|El yen|El yuan|El won|La rupia
-1|¿De qué árbol es la hoja de la bandera de Canadá?|Arce|Roble|Plátano de sombra|Vid
-1|¿Cuál es el animal terrestre más rápido?|El guepardo|El berrendo|El león|El galgo
-1|¿Cuál es el ave más grande del mundo?|El avestruz|El emú|El cóndor|El albatros
-1|¿Qué metal es líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Aluminio
-1|¿Cuál es la isla más grande de Baleares?|Mallorca|Menorca|Ibiza|Formentera
-1|¿Cuál es el pico más alto de España?|El Teide|El Mulhacén|El Aneto|El Almanzor
-1|¿Qué parte del cuerpo cuida un oftalmólogo?|Los ojos|Los oídos|Los pies|Los huesos
-1|¿Qué árbol da bellotas?|La encina|El castaño|El nogal|El pino
-1|¿Qué deporte se juega en el torneo de Wimbledon?|Tenis|Críquet|Golf|Rugby
-1|¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|La Tierra
-1|¿Qué fruto seco lleva el turrón de Jijona?|Almendra|Avellana|Cacahuete|Nuez
-1|¿Qué arquitecto está enterrado en la Sagrada Familia?|Antoni Gaudí|Josep Puig i Cadafalch|Santiago Calatrava|Lluís Domènech i Montaner
-1|¿Qué mar baña la costa de Asturias?|El Cantábrico|El Mediterráneo|El mar del Norte|El Adriático
-1|¿Quién talló a Pinocho?|Geppetto|Comefuego|Pepito Grillo|El zorro
-1|¿Qué paga quien encuentra el haba en el roscón, según la tradición?|El roscón|El chocolate|La cena de Reyes|Un décimo de lotería
-1|¿Qué mineral es el más duro?|El diamante|El cuarzo|El topacio|El rubí
-1|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Aracnofobia
-1|¿Quién dibujó a Mafalda?|Quino|Mingote|Forges|Ibáñez
-1|¿En qué ciudad viven los Simpson?|Springfield|Shelbyville|South Park|Quahog
-1|¿En qué fruta vive Bob Esponja?|En una piña|En un coco|En una sandía|En una papaya
-1|¿Cómo se llama el reno de la nariz roja?|Rodolfo|Cometa|Relámpago|Bailarín
-1|¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans
-1|¿De qué continente vino la patata a Europa?|De América|De Asia|De África|De Oceanía
-1|¿Quién pintó «La noche estrellada»?|Vincent van Gogh|Claude Monet|Paul Gauguin|Paul Cézanne
-1|¿Qué animal sale en el logotipo de WWF?|El panda gigante|El koala|El tigre|El elefante
+ const PREGUNTAS=`1|Según la tradición española, ¿qué rey mago trae la mirra?|Baltasar|Gaspar|Melchor|Artabán
 2|¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth
 2|¿Cuál es la isla más grande de Canarias?|Tenerife|Fuerteventura|Gran Canaria|Lanzarote
-2|¿Quién escribió «La casa de Bernarda Alba»?|Federico García Lorca|Ramón del Valle-Inclán|Jacinto Benavente|Rafael Alberti
-2|¿Qué ciudad fue la capital del Imperio inca?|Cuzco|Machu Picchu|Lima|Quito
-2|¿Qué elemento químico tiene el símbolo Ag?|La plata|El oro|El mercurio|El argón
-2|¿Qué país regaló la Estatua de la Libertad a Estados Unidos?|Francia|Reino Unido|Italia|España
-2|¿Quién pintó «El jardín de las delicias»?|El Bosco|Brueghel el Viejo|Durero|Jan van Eyck
-2|¿En qué museo está el «Guernica»?|En el Reina Sofía|En el Prado|En el Thyssen|En el Guggenheim de Bilbao
-2|¿Quién compuso «Las cuatro estaciones»?|Vivaldi|Bach|Boccherini|Händel
-2|¿Quién compuso el ballet «El cascanueces»?|Chaikovski|Stravinski|Prokófiev|Johann Strauss
 2|¿De qué país es originaria la flor de Pascua?|México|Países Bajos|Brasil|China
-2|¿Con qué recoge una serpiente los olores del aire?|Con la lengua|Con las escamas|Con los colmillos|Con los párpados
-2|¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Nauru
-2|¿Quién completó la primera vuelta al mundo cuando murió Magallanes?|Juan Sebastián Elcano|Vasco Núñez de Balboa|Américo Vespucio|Vasco de Gama
-2|¿Qué ciudad se llamó antes Constantinopla?|Estambul|Atenas|El Cairo|Ankara
-2|¿Quién ganó un Nobel de Física y otro de Química?|Marie Curie|Rosalind Franklin|Irène Joliot-Curie|Lise Meitner
-2|¿Quién descubrió la penicilina?|Alexander Fleming|Louis Pasteur|Santiago Ramón y Cajal|Robert Koch
-2|¿Qué estudiaba Santiago Ramón y Cajal cuando ganó el Nobel?|Las neuronas|La sangre|El corazón|Los virus
-2|¿Qué especia se saca de una flor morada, hebra a hebra?|El azafrán|La canela|La cúrcuma|El pimentón
-2|¿De dónde es típico el cachopo?|De Asturias|De Cantabria|De Galicia|De La Rioja
-2|¿De qué animal es la leche del queso manchego?|De oveja|De cabra|De vaca|De búfala
-2|¿Cómo se llama el tronco navideño al que pegan con un palo los niños en Cataluña?|Caga tió|Caganer|Pessebre|Escudella
-2|¿Quién escribió «Cuento de Navidad», el del señor Scrooge?|Charles Dickens|Hans Christian Andersen|Mark Twain|Oscar Wilde
 2|¿En qué ciudad nació Mozart?|En Salzburgo|En Viena|En Praga|En Múnich
 2|¿Cuál es el hueso más pequeño del cuerpo?|El estribo|El martillo|La rótula|La falange del meñique
-2|¿Qué ciudad gallega está rodeada por una muralla romana?|Lugo|Ourense|Pontevedra|Santiago de Compostela
 2|¿Quién fue la mascota de la Expo de Sevilla del 92?|Curro|Cobi|Naranjito|Fluvi
-2|¿Quién dirigió «Todo sobre mi madre» y «Volver»?|Pedro Almodóvar|Alejandro Amenábar|Fernando Trueba|Luis García Berlanga
 2|¿Cuál es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver
 2|¿Cuál es la capital de Turquía?|Ankara|Estambul|Esmirna|Antalya
-2|¿Qué invento popularizó el ingeniero Manuel Jalón?|La fregona|El futbolín|El botijo|El abrelatas
-2|¿Qué rey mandó construir el monasterio de El Escorial?|Felipe II|Carlos I|Felipe III|Fernando VI
-2|¿Quién fue el último rey de la Granada musulmana?|Boabdil|Almanzor|Muley Hacén|Abderramán III
-2|¿En qué batalla fue herido Cervantes en la mano?|En Lepanto|En Trafalgar|En Pavía|En San Quintín
-2|¿Qué mamífero pone huevos?|El ornitorrinco|El canguro|El armadillo|El pangolín
-2|¿En qué animal es el macho quien lleva los huevos en una bolsa?|El caballito de mar|El canguro|El koala|El pingüino
-2|¿Qué estudia la micología?|Los hongos y las setas|Los insectos|Los caracoles|Las rocas
-2|¿Qué se mide con la escala Scoville?|El picante|El dulzor|La acidez|Lo salado
-2|¿Qué estrecho separa Asia de América?|El de Bering|El de Magallanes|El de Gibraltar|El de Ormuz
-2|¿Cuál es la montaña más alta de África?|El Kilimanjaro|El monte Kenia|El Toubkal|El Ras Dashen
 2|¿En qué país está la ciudad de Petra, tallada en la roca?|En Jordania|En Egipto|En Siria|En Arabia Saudí
-2|¿Qué país tiene una bandera formada por dos triángulos?|Nepal|Bután|Sri Lanka|Mongolia
-2|¿Quién estrenó su novena sinfonía cuando ya estaba sordo?|Beethoven|Mozart|Schubert|Haydn
-2|¿Quién esculpió «El pensador»?|Auguste Rodin|Miguel Ángel|Donatello|Bernini
 2|¿Qué santo montó el primer belén, según la tradición?|San Francisco de Asís|San Nicolás|San Benito|San Antonio de Padua
-2|¿Qué hormona baja el azúcar en la sangre?|La insulina|La adrenalina|La melatonina|El cortisol
-2|¿Cuál es el grupo de sangre donante universal?|O negativo|AB positivo|A negativo|B positivo
-2|¿Qué perra fue el primer ser vivo que dio vueltas a la Tierra?|Laika|Belka|Strelka|Lassie
-2|¿Quién dibujó a Mortadelo y Filemón?|Francisco Ibáñez|José Escobar|Manuel Vázquez|Jan
 2|¿Qué animal es Pumba, el amigo de Timón?|Un facóquero|Una hiena|Un tapir|Un hipopótamo
 2|¿Qué país ganó el primer Mundial de fútbol?|Uruguay|Argentina|Brasil|Italia
-2|¿Cómo es el maillot del mejor escalador del Tour?|Blanco con lunares rojos|Verde|Amarillo|Rosa
 2|¿Qué río es el más largo de la península ibérica?|El Tajo|El Ebro|El Duero|El Guadalquivir
-2|¿En qué isla está el parque de Timanfaya?|En Lanzarote|En La Palma|En El Hierro|En La Gomera
-2|¿Qué volcán sepultó Pompeya?|El Vesubio|El Etna|El Estrómboli|El Teide
-2|¿Qué fruto madura bajo tierra?|El cacahuete|La almendra|La avellana|El pistacho
-2|¿Qué lengua de España no viene del latín?|El euskera|El catalán|El gallego|El aragonés
-2|¿De qué lengua viene la palabra «almohada»?|Del árabe|Del latín|Del griego|Del euskera
-2|¿Quién fue maestro de Alejandro Magno?|Aristóteles|Platón|Sócrates|Pitágoras
-2|¿Cómo se llamaba el caballo del Cid?|Babieca|Rocinante|Bucéfalo|Pegaso
 3|¿Cuál es la luna más grande del sistema solar?|Ganímedes|Titán|La Luna|Europa
-3|¿Quién dirigió «Plácido», la película de la cena de Nochebuena con un pobre?|Luis García Berlanga|Juan Antonio Bardem|Luis Buñuel|Fernando Fernán Gómez
 3|¿En qué ciudad tiene su sede el Gobierno de Suiza?|En Berna|En Zúrich|En Ginebra|En Basilea
 3|¿Cuál es la capital de Kazajistán?|Astaná|Almaty|Taskent|Biskek
 3|¿Qué metal aguanta más calor sin fundirse?|El wolframio|El titanio|El platino|El hierro
 3|¿Qué hermanos españoles aislaron por primera vez el wolframio?|Los Elhuyar|Los Bécquer|Los Machado|Los Álvarez Quintero
 3|¿Qué elemento descubrió en México el madrileño Andrés Manuel del Río?|El vanadio|El cobalto|El titanio|El níquel
-3|¿Quién diseñó un submarino eléctrico, botado en Cádiz en 1888?|Isaac Peral|Narciso Monturiol|Leonardo Torres Quevedo|Juan de la Cierva
-3|¿Qué inventó Juan de la Cierva?|El autogiro|El paracaídas|El teleférico|El zepelín
 3|¿Quién patentó el futbolín en España?|Alejandro Finisterre|Enric Bernat|Manuel Jalón|José María Escrivá
 3|¿Quién fue la primera académica de número de la Real Academia Española?|Carmen Conde|Ana María Matute|Carmen Laforet|Rosa Chacel
-3|¿Qué novela ganó el primer Premio Nadal?|«Nada»|«La colmena»|«El Jarama»|«Entre visillos»
-3|¿Qué español ganó el Nobel de Literatura en 1989?|Camilo José Cela|Miguel Delibes|Vicente Aleixandre|Rafael Alberti
-3|¿En qué pueblo francés murió Antonio Machado?|En Colliure|En Bayona|En Lourdes|En Carcasona
-3|¿A qué rey llamaron «el mejor alcalde de Madrid»?|A Carlos III|A Carlos IV|A Felipe V|A Fernando VI
 3|¿Qué victoria pintó Velázquez en «Las lanzas»?|La rendición de Breda|La batalla de Pavía|La de San Quintín|La de Lepanto
-3|En el escudo británico hay un león y otro animal, que representa a Escocia. ¿Cuál?|El unicornio|El ciervo|El águila real|El lobo
 3|¿De qué color tiene la piel el oso polar, debajo del pelo?|Negra|Rosa|Blanca|Marrón
 3|¿De qué está hecho el cuerno del rinoceronte?|De queratina|De hueso|De marfil|De cartílago
-3|¿Qué mide la escala de Beaufort?|La fuerza del viento|Los terremotos|La lluvia|La altura de las mareas
 3|¿Cuál es el lago más profundo del mundo?|El Baikal|El Tanganica|El Titicaca|El Superior
 3|¿En qué país está Angkor Wat?|En Camboya|En Tailandia|En Vietnam|En Birmania
-3|¿Qué país lleva un cedro en la bandera?|Líbano|Chipre|Jordania|Israel
-3|¿En qué ciudad transcurre la ópera «Carmen»?|En Sevilla|En Madrid|En Granada|En Toledo
-3|¿Quién compuso «El amor brujo»?|Manuel de Falla|Isaac Albéniz|Joaquín Turina|Enrique Granados
-3|¿Quién compuso el «Concierto de Aranjuez»?|Joaquín Rodrigo|Manuel de Falla|Isaac Albéniz|Francisco Tárrega
-3|¿De quién es el «Peine del viento» de San Sebastián?|De Eduardo Chillida|De Jorge Oteiza|De Pablo Gargallo|De Joan Miró
-3|¿Qué país regala cada año el árbol de Navidad de Trafalgar Square, en Londres?|Noruega|Suecia|Finlandia|Canadá
 3|¿En qué ciudad se celebró el primer sorteo de la Lotería de Navidad, en 1812?|En Cádiz|En Madrid|En Sevilla|En Barcelona
 3|¿Qué mineral es el más blando de la escala de Mohs?|El talco|El yeso|La calcita|La fluorita
 3|¿En qué planeta dura más un giro sobre sí mismo que un año?|En Venus|En Mercurio|En Marte|En Saturno
 3|¿Qué planeta gira tumbado, casi de lado?|Urano|Neptuno|Saturno|Júpiter
-3|¿Quién llegó primero al Polo Sur?|Roald Amundsen|Robert Falcon Scott|Ernest Shackleton|Robert Peary
-3|¿Quién fue la primera mujer en viajar al espacio?|Valentina Tereshkova|Sally Ride|Svetlana Savítskaya|Kathryn Sullivan
 3|¿Qué país fue el primero en dar el voto a las mujeres en todo su territorio?|Nueva Zelanda|Finlandia|Reino Unido|Estados Unidos
-3|¿Quién defendió el voto de las mujeres en las Cortes de 1931?|Clara Campoamor|Victoria Kent|Federica Montseny|Concepción Arenal
 3|¿Qué escritora firmaba como «Fernán Caballero»?|Cecilia Böhl de Faber|Emilia Pardo Bazán|Rosalía de Castro|Carolina Coronado
-3|¿Qué español ganó el primer Tour de Francia para España?|Federico Martín Bahamontes|Luis Ocaña|Pedro Delgado|Miguel Induráin
-3|¿En qué pueblo nació Goya?|En Fuendetodos|En Calanda|En Chinchón|En Tordesillas
 3|¿Cuál es la provincia más grande de España?|Badajoz|Cáceres|Ciudad Real|Zaragoza
 3|¿Qué pasta italiana significa «gusanitos»?|Los vermicelli|Los fusilli|Los farfalle|Los linguine
 3|¿De qué planta sale la vainilla?|De una orquídea|De una palmera|De un cactus|De un lirio
 3|¿Quién inventó la World Wide Web?|Tim Berners-Lee|Bill Gates|Steve Jobs|Linus Torvalds
-3|La Revolución rusa de Octubre, ¿en qué mes cae en nuestro calendario?|En noviembre|En octubre|En septiembre|En enero
-3|¿Cuánto duró la guerra de los Cien Años?|116 años|100 años|99 años|130 años
-3|¿Qué día celebra la Navidad la Iglesia ortodoxa rusa?|El 7 de enero|El 6 de enero|El 1 de enero|El 13 de diciembre`.split('\n').map(l=>{const [nv,q,...o]=l.trim().split('|');return{nv:+nv,q,o}});
+3|¿Qué día celebra la Navidad la Iglesia ortodoxa rusa?|El 7 de enero|El 6 de enero|El 1 de enero|El 13 de diciembre
+1|¿Qué es en realidad la planta que da los plátanos?|Una hierba gigante|Un árbol|Una palmera|Un arbusto
+1|¿Qué animal causa más muertes de personas al año?|El mosquito|La serpiente|El tiburón|El hipopótamo
+1|¿De qué ciudad viene el antepasado del cruasán?|De Viena|De París|De Bruselas|De Zúrich
+1|¿Qué hace que un toro embista el capote?|El movimiento|El color rojo|El olor|La música
+1|¿Qué hace de verdad un avestruz cuando ve un peligro?|Corre o se tumba|Mete la cabeza en la arena|Se queda dormido|Se sube a un árbol
+1|¿Qué mosquitos pican a la gente?|Solo las hembras|Los machos y las hembras|Solo los machos|Solo los que tienen crías cerca
+1|¿Qué ciudad está más al norte?|Barcelona|Nueva York|Madrid|Pekín
+1|¿Qué capital de provincia está más al norte?|Santander|A Coruña|Oviedo|San Sebastián
+1|En línea recta, ¿qué ciudad está más cerca de Madrid?|Guadalajara|Toledo|Segovia|Ávila
+1|¿Qué provincia no tiene mar?|Ourense|Lugo|Huelva|Granada
+1|¿Qué país de América del Sur no tiene mar?|Paraguay|Uruguay|Ecuador|Surinam
+1|¿Qué vendía Ikea cuando empezó?|Bolígrafos y carteras|Muebles de jardín|Camas de hierro|Albóndigas
+1|¿Qué fabricaba Lamborghini antes que coches?|Tractores|Relojes|Aviones|Motos
+1|¿Qué país cultiva más café?|Brasil|Colombia|Vietnam|Etiopía
+1|¿Qué país cultiva más tomates?|China|España|Italia|México
+1|¿Qué país tiene más habitantes?|India|China|Estados Unidos|Indonesia
+1|¿En qué isla nació Napoleón?|En Córcega|En Elba|En Santa Elena|En Sicilia
+1|¿De qué país viene la costumbre de poner un árbol de Navidad en casa?|De Alemania|De Noruega|De Finlandia|De Estados Unidos
+1|¿Qué villancico es una canción que nació en inglés?|El tamborilero|Campana sobre campana|Los peces en el río|Hacia Belén va una burra
+1|¿Dónde se inventó el juego del ajedrez?|En la India|En Persia|En China|En Grecia
+1|¿De qué país es típica la tarta Selva Negra?|De Alemania|De Austria|De Suiza|De Hungría
+2|¿Cuál de estas ciudades queda más al norte?|París|Montreal|Toronto|Nueva York
+2|¿De qué lengua de América viene la palabra «tomate»?|Del náhuatl|Del quechua|Del guaraní|Del maya
+2|¿De dónde viene la palabra «izquierda»?|De la lengua de los vascos|Del latín|Del árabe|Del griego
+1|¿Qué significa «karaoke» en japonés?|Orquesta vacía|Cantar mal|Voz de la noche|Micrófono feliz
+1|¿De dónde sacó su nombre el bikini?|De un atolón del Pacífico|De una playa de Brasil|De una actriz italiana|De un baile
+2|¿Qué quiere decir «Lego», en danés?|Juega bien|Ladrillo pequeño|Construye|Mil colores
+2|¿Quién escribió el que se considera el primer programa de ordenador?|Ada Lovelace|Alan Turing|Bill Gates|Grace Hopper
+2|¿Qué actriz inventó una técnica en la que se inspiran el wifi y el Bluetooth?|Hedy Lamarr|Marlene Dietrich|Greta Garbo|Ava Gardner
+2|¿En qué ciudad murió Cristóbal Colón?|En Valladolid|En Sevilla|En Génova|En Huelva
+2|¿Qué ciudad fue capital de España entre 1601 y 1606?|Valladolid|Toledo|Burgos|Sevilla
+2|¿Cómo se llama la cría de la oca?|Ansarino|Ocato|Pollino|Lechón
+2|¿Qué animal crotora?|La cigüeña|El grillo|La rana|El cocodrilo
+1|¿De dónde sale la gelatina de muchas gominolas?|De piel y huesos de animales|De algas marinas|De fruta cocida|De harina de maíz
+2|¿Cómo quería llamar Walt Disney al ratón Mickey?|Mortimer|Oswald|Jerry|Montgomery
+2|¿Cómo se apellida la muñeca Barbie?|Roberts|Handler|Malibú|Mattel
+1|¿De qué país son los Pitufos?|De Bélgica|De Francia|De los Países Bajos|De Suecia
+2|¿Qué equipo ganó la primera Liga española de fútbol?|El Barcelona|El Athletic|El Real Madrid|El Arenas de Getxo
+1|¿De qué país eran los a-ha, los de «Take on Me»?|De Noruega|De Suecia|De Dinamarca|De Alemania
+2|¿Cuál es el municipio con más superficie de España?|Cáceres|Lorca|Badajoz|Córdoba
+1|¿Qué cenan muchas familias de Japón en Navidad?|Pollo frito|Pavo relleno|Sushi|Fideos con marisco
+2|¿Qué ponen en Ucrania en el árbol de Navidad para que dé suerte?|Telarañas|Cucharas|Cabezas de ajo|Zapatitos
+1|¿Cómo es tradición ir a misa en Navidad por las calles de Caracas?|En patines|Descalzos|En burro|Con zancos
+2|¿Qué se suele decir que significa «Belén» en hebreo?|Casa del pan|Ciudad de reyes|Estrella que brilla|Lugar de pastores
+1|¿Qué es la mirra?|Una resina|Un metal|Un aceite de flores|Una raíz
+2|¿Cómo se llama la puntita de plástico o metal del cordón del zapato?|Herrete|Ojete|Lengüeta|Vira
+2|¿Dónde tiene los oídos un grillo?|En las patas|En las antenas|En las alas|En la barriga
+3|¿Qué capital está más al sur?|Atenas|Lisboa|Madrid|Roma
+3|¿Qué ciudad está más al oeste?|Sevilla|Oviedo|Gijón|León
+3|¿Qué país tiene más premios Nobel de Literatura?|Francia|Estados Unidos|Reino Unido|Alemania
+3|¿Qué astronauta del Apolo 11 no llegó a pisar la Luna?|Michael Collins|Buzz Aldrin|John Glenn|Alan Shepard
+3|¿Quién murió más joven?|Schubert|Mozart|Chopin|Beethoven
+3|¿Quién nació antes, por solo unas semanas?|Isabel II de Inglaterra|Marilyn Monroe|Audrey Hepburn|Sofía Loren
+3|¿Qué metal conduce mejor la electricidad?|La plata|El cobre|El oro|El aluminio
+3|¿En qué país de hoy nació Freddie Mercury?|En Tanzania|En la India|En Irán|En el Reino Unido
+3|¿En qué país nació Tolkien, el autor de «El señor de los anillos»?|En Sudáfrica|En Inglaterra|En Irlanda|En Australia
+3|¿En qué ciudad nació el escritor argentino Julio Cortázar?|En Bruselas|En Buenos Aires|En París|En Montevideo
+3|¿Qué rey de España ya era rey el día en que nació?|Alfonso XIII|Carlos II|Alfonso XII|Fernando VI
+3|¿Qué ciudad tiene más habitantes?|Zaragoza|Málaga|Murcia|Palma
+3|¿Qué ave pone el huevo más grande en proporción a su tamaño?|El kiwi|El avestruz|El pingüino|La gallina
+3|¿En qué país está el punto más bajo de Sudamérica?|En Argentina|En Chile|En Perú|En Bolivia
+3|¿Qué continente tiene más países?|África|Asia|Europa|América
+3|¿Qué es más grande, por superficie?|El océano Pacífico|Toda la tierra firme junta|El océano Atlántico|El continente asiático
+3|¿Qué animal puede pasar más tiempo sin beber agua?|La rata canguro|El camello|El elefante|La cabra
+3|¿Qué país bebe más café por persona?|Finlandia|Italia|Brasil|Colombia`.split('\n').map(l=>{const [nv,q,...o]=l.trim().split('|');return{nv:+nv,q,o}});
 
  /* ---- cuentas, sin pantalla ---- */
  const cuantas=(r,R)=>r>=R?2:r<=Math.ceil((R-1)/2)?4:3;
@@ -276,7 +226,12 @@ const Todo=(()=>{
   'Se abren las trampillas falsas y lo que haya encima se pierde.',
   (R<3?'Hay 4 respuestas y al final, 2.':'Hay 4 respuestas, luego 3 y al final 2.')+' Quien llega a cero sigue con 20 monedas.',
   `Al acabar, 100 monedas valen ${t} turrones; 50, la mitad.`]};
- JUEGOS.push({id:'todo',grupo:'movil',que:'Reparte 100 monedas entre las respuestas; lo falso se pierde',tono:['rapido'],min:2,seg:45,mas:8,name:'Todo o nada',wl:['Todo','o nada'],color:'#2b6fb8',get pasos(){return PASOS()},get eq(){return PASOS().map((t,i)=>i?t:t.replace('Cada uno','Cada equipo'))}});
+ JUEGOS.push({id:'todo',grupo:'movil',que:'Reparte 100 monedas entre las respuestas; lo falso se pierde',tono:['rapido'],min:2,seg:40,mas:8,name:'Todo o nada',wl:['Todo','o nada'],color:'#2b6fb8',get pasos(){return PASOS()},get eq(){return PASOS().map((t,i)=>i?t:t.replace('Cada uno','Cada equipo'))}});
  DIB.todo=()=>dibu(`<path d="M18 112h164v20H18Z" fill="#8a5a2b"/><path d="M42 132v52M158 132v52" stroke-width="8"/><path d="M60 122 78 176M140 122l-18 54" stroke-width="13"/><path d="M60 122 78 176M140 122l-18 54" stroke="#d3a03c" stroke-width="5"/><path d="M62 112h76v20H62Z" fill="#1b120c"/><g fill="#f0b428"><ellipse cx="38" cy="103" rx="17" ry="8"/><ellipse cx="38" cy="92" rx="17" ry="8"/><ellipse cx="38" cy="81" rx="17" ry="8"/><ellipse cx="162" cy="103" rx="17" ry="8"/></g><g fill="#f0b428"><circle cx="100" cy="42" r="26"/><circle cx="78" cy="88" r="13"/><circle cx="122" cy="92" r="13"/><circle cx="100" cy="152" r="12"/></g><circle cx="100" cy="42" r="17" fill="#8a4b22"/><path d="m100 30 4 8 9 1-6.500 6 1.500 9-8-4-8 4 1.500-9L87 39l9-1Z" fill="#f0b428" stroke-width="3"/><path d="M66 26q-6 8-4 20M134 26q6 8 4 20" stroke-width="5"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={valida:1,sinDoble:1,dice:i=>(G.d.queda||{})[i]===undefined?'':G.d.queda[i]+' monedas',
+  /* a media partida lo que se corrige son las monedas; en la última pregunta, los turrones */
+  recalcula:(R,s,q)=>{const d=G.d,t=T(),pts={};if(!d.queda)return{};q.forEach(i=>{d.queda[i]=0;d.pierde[i]=d.mon[i]||0});s.forEach(i=>{d.queda[i]=d.mon[i]||0;d.pierde[i]=0});if(!d.nula)t.hechas--;
+   if(d.fin)lista().forEach(p=>{const n=cambio(d.queda[p.id]||0,d.tope);if(n)pts[p.id]=n});return pts}};
  return{PREGUNTAS,INICIO,RESCATE,cuantas,nivel,vale,cambio,saca,tope,plantea,pon,recibe,oye,cierra,abre,asienta,suena,salda,tele,movil};
 })();

@@ -65,10 +65,12 @@ const Crono=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&t0)corta()});addEventListener('pagehide',()=>{if(t0)corta()});
  ACM.crnx=()=>{if(!env)manda({x:1})};
 
- JUEGOS.push({id:'crono',min:2,seg:75,grupo:'movil',que:'Parar en 10,00 segundos sin ver los números',tono:['rapido'],name:'El cronómetro ciego',wl:['El cronómetro','ciego'],color:'#1f6f78',
+ JUEGOS.push({id:'crono',min:2,seg:45,grupo:'movil',que:'Parar en 10,00 segundos sin ver los números',tono:['rapido'],name:'El cronómetro ciego',wl:['El cronómetro','ciego'],color:'#1f6f78',
   pasos:['Cada uno en su móvil: pulsad Empezar y parad en el tiempo que pide la tele. Solo hay un intento.','A los 3 segundos se apagan los números. Contad por dentro, sin relojes.','Cuanto más cerca sin pasarse, más turrones. Con 4 o más, el 1.º suma 2 extra y el 2.º, 1. A una décima o menos, 2 más.','Quien se pasa no cobra. Si os pasáis todos, 2 para quien menos.'],
   eqp:['En el móvil, pulsad Empezar y parad en el tiempo que pide la tele. Hay un intento por móvil.','A los 3 segundos se apagan los números. Contad por dentro, sin relojes.','Solo cobra quien más se acerque sin pasarse: 5 turrones. A una décima o menos, 2 más.','Quien se pasa no cobra. Si os pasáis todos, 2 para quien menos.']});
  CON_SUSPENSE.push('crono');
  DIB.crono=()=>`<div class="dib crnx">${reloj()}</div>`;
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={recalcula:'cerrar'};
  return{OBJ,CLAVA,cifra,centesimas,orden,plantea,callada,recibe,pronto,cierra,suspense,teleJuega,teleFin,movil,pie:pieM,corriendo:()=>!!t0}
 })();

@@ -155,5 +155,11 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
   uno:['La tele pide algo y sale a buscarlo una persona de cada equipo, distinta en cada ronda.','Un juez decide si vale y qué es lo más original. Quien prefiera estar sentado puede ser juez fijo.',PAGA,OJO]};
  JUEGOS.push({id:'busca',seg:120,name:'Busca y trae',wl:['Busca','y trae'],color:'#c2571a',get min(){return G&&unMovil()?2:3},get pasos(){return PASOS[G&&porEquipos()?'eq':'suelto']},eq:PASOS.uno});
  DIB.busca=()=>dibu(`<path d="M28 176h144" stroke-width="7"/><path d="M52 92h96l-10 82H62Z" fill="#d3a03c"/><path d="M58 116h84M61 138h78M64 158h72M82 94l6 78M118 94l-6 78" stroke-width="3"/><path d="M64 92q36-66 72 0" stroke-width="9"/><path d="M78 92q-10-34 12-44 20-8 26 10l-6 34Z" fill="#c8281c"/><path d="M74 50q18-14 36-2" stroke="#fffaf0" stroke-width="11"/><circle cx="126" cy="76" r="17" fill="#2b6fb8"/><path d="M112 70q14-8 28 0" stroke="#fffaf0"/><circle cx="142" cy="48" r="30" fill="#e8f1ee" fill-opacity=".75" stroke-width="8"/><path d="m162 71 26 30" stroke-width="12"/><path d="M128 40q8-12 20-9" stroke="#fffaf0" stroke-width="5"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>G.fase==='jugar'?salen().map(p=>p.id):[],valida:1,
+  recalcula:(R,s,q)=>{const d=G.d,c=JSON.stringify(cuenta());if(!d.op)return{};d.op=d.op.filter(o=>!q.includes(o.id));if(q.includes(d.ori))d.ori='';s.forEach(i=>{const o=d.op.find(o=>o.id===i);if(o)o.si=true;else if((d.sale||[]).includes(i))d.op.push({id:i,si:true})});puntua();G.rep.busca=JSON.parse(c);return null},
+  turno:()=>{const d=G.d;if(!['jugar','juicio'].includes(G.fase)||!d.sale)return[];
+   return[...(G.fase==='jugar'&&porEquipos()?equipos().map(e=>({k:'s'+e.i,t:'Busca por '+e.n,va:(d.sale.find(i=>G.j[i]&&G.j[i].e===e.i))||'',l:e.js.map(p=>[p.id,p.n])})):[]),{k:'jz',t:'Hace de juez',va:d.juez,l:presente().map(p=>[p.id,p.n])}]},
+  pon:(k,i)=>{const d=G.d;if(k==='jz'){d.juez=i;d.jn='';pintar();emitir();return}const e=+k.slice(1),v=d.sale.find(x=>G.j[x]&&G.j[x].e===e);d.sale=v?d.sale.map(x=>x===v?i:x):[...d.sale,i];if(v){delete G.resp[v];d.van=d.van.filter(x=>x!==v)}pintar();emitir()}};
  return{ENCARGOS,encargo,puntos,media,sentados,salen,nuevo,plantea,vigila,recibe,oye,cierra,marca,puntua,teleBusca,teleJuicio,teleReveal,movil};
 })();

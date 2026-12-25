@@ -92,5 +92,11 @@ const Bomba=(()=>{
   pasos:['Sale una categoría y un móvil hace de bomba. Poneos en corro.','Di una cosa de la categoría y pasa el móvil al de al lado, en la mano. ¡Nunca se lanza!','Repetir no vale, y quien se atasca se la queda. Nadie sabe cuándo explota.','A quien le explote, nada. Los demás, 3 turrones.'],
   eqp:['Sale una categoría y un móvil hace de bomba. Poneos en corro, mezclando los equipos.','Di una cosa de la categoría y pasa el móvil al de al lado, en la mano. ¡Nunca se lanza!','Repetir no vale, y quien se atasca se la queda. Nadie sabe cuándo explota.','El equipo al que le explote no cobra. Los demás, 3 turrones por jugador.']});
  DIB.bomba=()=>`<div class="dib bbd">${Mecha.svg('arde')}</div>`;
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>[],
+  turno:()=>!va()?[]:jugando()&&G.d.paso!=='boom'?[{k:'lleva',t:'Hace de bomba el móvil de',va:G.d.lleva,l:lista().map(p=>[p.id,p.n])}]:!G.d.man&&(jugando()||G.fase==='reveal')?[{k:'cae',t:'¿A quién le ha explotado?',va:G.d.cae||'',l:gente().map(p=>[p.id,p.n])}]:[],
+  pon:(k,i)=>{if(k==='cae'){if(G.fase==='reveal'){Mando.descobra();G.fase='jugar'}cobra(i);return}
+   const R=G.rep.bomba=G.rep.bomba||{};devolver();R[i]=(R[i]||0)+1;G.turno={rol:'bomba',id:i,ant:G.ult.bomba};G.ult.bomba=i;pon({lleva:i,paso:'lista',v:G.d.v+1});music('ambiente')},
+  mas:()=>jugando()?[...(G.d.paso!=='lista'?[{t:'Parar y repetir',f:()=>repite()}]:[]),{t:'Otra categoría',f:()=>repite(true)}]:[]};
  return{va,seguir,pasa,avanza,plantea,oye,quita,late,tele,fin,movil,cobra,explota,/* en el móvil que quema no hay nada más que tocar */quema:()=>!!(B&&mia()&&B.est!=='lista')}
 })();

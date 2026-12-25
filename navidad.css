@@ -14,7 +14,7 @@ body::after{content:'';position:fixed;inset:-300px 0 0;z-index:-1;pointer-events
 /* taller de caricaturas */
 .mia .cara{display:block;height:9.5em;margin:0 auto}
 #taller{width:min(100vw,34rem);height:100dvh;max-width:none;max-height:none;margin:auto;padding:.6em .8em calc(.8em + env(safe-area-inset-bottom));box-sizing:border-box;border:0;background:#e6d8b2;color:var(--ink);font:inherit}
-#taller[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.5em}
+#taller[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:.5em}#taller .tlo{grid-row:4}#taller .tlb{grid-row:5}
 #taller::backdrop{background:#221c15cc}
 .tlv .cara{display:block;height:min(26dvh,13em);margin:auto}
 .tlt{display:flex;gap:.4em;overflow-x:auto;padding:.2em .1em .5em}

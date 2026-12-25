@@ -205,5 +205,13 @@ const Trola=(()=>{
  CON_SUSPENSE.push('trola');
  /* cara de inocente, aureola de alambre y nariz delatora */
  DIB.trola=()=>dibu(`<path d="M44 40q-6-22 34-24t42 16-34 18-42-10Z" fill="#f0b428"/><path d="M58 38q0-9 22-10t26 6-20 9-28-5Z" fill="#fff6dc" stroke-width="3"/><path d="M112 40q14 12 6 26" stroke-width="3"/><path d="M34 176q6-28 48-28t50 28Z" fill="#c8281c"/><path d="m68 152 14 14 16-14-16-6Z" fill="#fff6dc"/><circle cx="82" cy="104" r="50" fill="#f2b896"/><path d="M34 98q0-42 48-44 34 0 46 28-20-6-30-14-28 18-56 10-6 8-8 20Z" fill="#221c15"/><circle cx="34" cy="108" r="9" fill="#f2b896"/><ellipse cx="74" cy="98" rx="9" ry="13" fill="#fff"/><ellipse cx="104" cy="96" rx="9" ry="13" fill="#fff"/><g fill="#221c15" stroke="none"><circle cx="75" cy="91" r="6"/><circle cx="105" cy="89" r="6"/></g><path d="M62 80q8-7 18-3M98 76q8-4 15 2"/><path d="M94 106q50-14 92-12 10 8 0 14-44 4-90 12-8-6-2-14Z" fill="#f0a07c"/><path d="M128 100v14M150 97v13" stroke-width="2.500"/><path d="M62 128q16 14 40 4"/><path d="M160 95q-2-20 12-24 12 2 10 12l8 3-9 4q-4 8-14 6Z" fill="#2b6fb8"/><circle cx="175" cy="80" r="2.500" fill="#221c15" stroke="none"/><circle cx="58" cy="120" r="7" fill="#e8806a" stroke="none"/>`);
+ /* lo que admite el mando de la tele (mando.js) */
+ JUEGOS.at(-1).mando={contestan:()=>juega()&&G.d.paso==='voto'?juegan().map(p=>p.id):[],valida:1,
+  recalcula:(R,s)=>{const d=G.d;if(!d.era)return{};s.forEach(i=>{if(i!==d.prota)R[i]=d.era});const l=Object.values(R);d.votos=l.length?{verdad:l.filter(x=>x==='verdad').length,trola:l.filter(x=>x==='trola').length}:{};return puntos(R,d.era,d.prota)},
+  turno:()=>juega()||G.fase==='elegir'?[{k:'prota',t:'Cuenta',va:G.d.prota,l:lista().filter(p=>Isla.cuentan(p)).map(p=>[p.id,p.n])}]:[],
+  pon:(k,i)=>{const p=G.j[i],R=G.rep.cuenta=G.rep.cuenta||{};if(!p)return false;devolver();R[i]=(R[i]||0)+1;G.turno={rol:'cuenta',id:i,ant:G.ult.cuenta};G.ult.cuenta=i;
+   if(porEquipos()){const Q=G.trq=G.trq||{};if(Q[G.tre])Q[G.tre]--;Q[p.e]=(Q[p.e]||0)+1}G.tre=p.e;G.k=azar(4);G.resp={};G.hasta=0;if(unMovil()){music('ambiente');elegir([i],{prota:i});return}G.d={prota:i};plantea()},
+  mas:()=>{const d=G.d;if(juega()&&d.paso==='abre')return[{t:'Volver a votar',f:()=>paso('voto')},{t:'Era verdad',f:()=>destapa('verdad')},{t:'Era trola',f:()=>destapa('trola')}];
+   if(G.fase==='reveal'&&d.era){const x=d.era==='verdad'?'trola':'verdad';return[{t:'No: era '+x,f:()=>{Mando.descobra();G.fase='votar';d.paso='abre';destapa(x)}}]}return[]}};
  return{GRUPOS,TEMAS,SEG,rondas:rondasT,puntos,ronda:rondaT,plantea,cierra,oye,voto,espera:quieta,seguir:seguirT,pasar,pronto,tele,fin,migra,movil,pie}
 })();

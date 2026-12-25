@@ -48,13 +48,13 @@ function oirM(m){
  if(m.t==='sec'){Impostor.llega(m);return}
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
- const f=m.seg?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
+ const f=m.seg&&!m.pau?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
  const p=yo(),co=Juntos.miCon(),su=p||co;
  /* mi sitio lo ha cogido otra página (otro móvil, otra pestaña): esta se para */
  if(su&&su.ses){if(su.ses===M.ses){M.mio=true;M.echado=false}else if(M.mio){M.mio=false;M.echado=true}else if(!M.echado)hola(1)}
  if(M.echado){pintarM();marca();return}
  if(co){Juntos.otro();return}
- if(!p){M.llena=m.js.length>=16;M.sin=M.sin||Date.now();if(!M.llena)hola(1);pintarM();marca();return}M.sin=0;
+ if(!p){M.llena=m.js.length>=AFORO;M.sin=M.sin||Date.now();if(!M.llena)hola(1);pintarM();marca();return}M.sin=0;
  if(M.nuevo){M.nuevo=false;if(!p.g&&p.n.toLowerCase()!==M.n.toLowerCase())toast('Ese nombre ya estaba: aquí eres '+p.n);if(Personajes.vale(M.f)&&!p.g&&p.f!==M.f){M.f='';memo('cara','');toast('Ese personaje lo acaba de coger otra persona. Elige otro.');
   if(m.fase==='sala'){redM.decir({t:'adios',id:M.id});try{localStorage.removeItem('calo-id-'+M.codigo)}catch(e){}M.id=azar(8);M.dentro=M.mio=false;M.quien='';pintarM();marca();return}}}
  Juntos.esMio(p);const paso=m.k+m.fase,cambia=M.paso!==paso,primera=!M.paso;
@@ -117,7 +117,7 @@ function mvFormulario(){
  if(g==='amigo'){const pr=d.prota===M.id;const m=mvRepDe(E.js.find(x=>x.id===d.prota));return pregunta(m?pr?m.n+', di la verdad':'¿Qué va a contestar '+m.n+'?':pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${mvEnviar('amigo')}`}
  if(g==='reto')return pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="${i<4?'next':'send'}" aria-label="Respuesta ${i+1} de 5" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div>${mvEnviar('reto')}`;
  if(g==='porc')return Porc.form();
- if(g==='quien')return pregunta(d.q)+gente(true)+(edita?mvDejar():'');
+ if(g==='quien')return pregunta(d.q)+(d.mano?'<p>Apuesta: ¿a quién señalará la mesa?</p>':'')+gente(true)+(edita?mvDejar():'');
  return '';
 }
 const mvCifra=v=>{const n=num(v);return n!==null&&Math.abs(n)>=10000?'Son '+fmt(n):''};
@@ -128,7 +128,7 @@ const mvClave=e=>e&&(e.id?'#'+e.id:e.dataset&&e.dataset.m?`[data-m="${e.dataset.
 function mvMarco(tipo,html){if(mvTipo===tipo)return false;mvTipo=tipo;mvFir={};$('app').innerHTML=html;return true}
 function mvPon(id,html,clave){
  const e=$(id);clave=clave||html;if(!e||mvFir[id]===clave)return false;mvFir[id]=clave;
- const a=document.activeElement,s=e.contains(a)?mvClave(a):'';e.innerHTML=html;
+ const a=document.activeElement,s=e.contains(a)?mvClave(a):'';Filtro.pon(e,html);
  if(s){const n=e.querySelector(s);if(n)n.focus({preventScroll:true})}return true;
 }
 function pintarM(){
@@ -136,8 +136,8 @@ function pintarM(){
  if(M.echado){mvMarco('echado','<section class="hoja mov">'+espera('Has entrado desde otro sitio','Tu partida sigue en la otra pestaña o en el otro móvil.')+'<button class="btn big red" data-m="aqui">Seguir aquí</button></section>');return}
  if(Juntos.miCon()){Juntos.pintaOtro();return}
  /* la tele devuelve su sitio a quien vuelve en un par de saludos; si tras 20 s sigue sin él, es que lo han sacado */
- const p=yo(),fuera=!M.llena&&M.sin&&Date.now()-M.sin>20000;if(!p){mvMarco('espera'+!!M.llena+fuera,`<section class="hoja mov">${M.llena?espera('La sala está llena','Caben 16 jugadores. Puedes ver la partida en la tele.'):fuera?espera('La tele no te deja entrar','Puede que te hayan sacado de la partida. Pide a quien lleva la tele que te readmita, o entra con otro nombre.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
- Equipos.pregunta(p);const f=E.fase,g=E.juego,d=E.d;let h='',clave='';const mi=Juntos.yoSoy(p),arma=!!M.jt;if(f!=='sala'&&!arma)Taller.cierra();
+ const p=yo(),fuera=!M.llena&&M.sin&&Date.now()-M.sin>20000;if(!p){mvMarco('espera'+!!M.llena+fuera,`<section class="hoja mov">${M.llena?espera('La sala está llena',`Caben ${AFORO} jugadores. Puedes ver la partida en la tele.`):fuera?espera('La tele no te deja entrar','Puede que te hayan sacado de la partida. Pide a quien lleva la tele que te readmita, o entra con otro nombre.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
+ Equipos.pregunta(p);const f=E.fase,d=E.d,g=d.man?'':E.juego;/* man: el resultado lo ha dicho quien administra */let h='',clave='';const mi=Juntos.yoSoy(p),arma=!!M.jt;if(f!=='sala'&&!arma)Taller.cierra();
  mvMarco('juego','<section class="hoja mov"><div id="mvcab"></div><div id="mvcuerpo"></div><div id="mvmando"></div></section>');
  if(arma)[h,clave]=Equipos.movil(p);
  else if(f==='sala')h=(p.g?Equipos.dentro(p):espera('¡Estás dentro!','Busca tu retrato en la tele.'))+(E.cap===M.id&&!E.sig?'<p class="note">Llevas el mando. En cuanto entre alguien más, podrás empezar.</p>':'')+(p.g?'':`<div class="mia">${caraSVG(p.f,p.c)}</div>`)+`<button class="btn ${typeof mi.f==='string'?'':'red'}" data-m="cara">${typeof mi.f==='string'?'Cambiar mi personaje':'Elegir mi personaje'}</button>`+Equipos.bloque(p)+'<button class="btn ghost" data-m="sal">Salir de la sala</button>';
@@ -167,6 +167,7 @@ function pintarM(){
  else if(g==='rosco'&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Rosco.movil();
  else if(f==='juicio'&&g!=='busca'&&!Cara.es(g)){
   if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
+  else if(g==='quien')h=Rondas.manoMovil();
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" ${o.id===M.id?'disabled':''}><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
   else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id?' (lo tuyo se marca en la tele)':''}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep||o.id===M.id?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}
  if(f==='reveal'){const n=d.pts&&d.pts[M.id]||0,r=d.res&&d.res[M.id];h=mvPose(n?7:8)+`<div class="premio ${n?'':'cero'}" data-foco tabindex="-1">${n?`<b class="sello">+${n} ${n===1?'turrón':'turrones'}</b>`:'<b>Esta vez, nada</b>'}</div>${d.sol?`<p class="qm">${esc(d.sol)}</p>`:''}${g==='time'&&r?`<p>${E.uno?'Os habéis':'Te has'} quedado a ${fmt(r.km)} km y ${r.dy===1?'1 año':r.dy+' años'}.</p>`:''}${g==='cerca'&&r!==undefined?`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${fmt(r)}.</p>`:''}`}
@@ -184,7 +185,7 @@ function pintarM(){
  if(!arma&&['ruleta','cartel','tabla','isla'].includes(f)){const x=Equipos.bloque(p);h+=x;if(clave&&x)clave+='q'+x.includes('disabled')}
  if(g==='busca'&&!arma)[h,clave]=Busca.movil(p,h,clave);
  if(g==='todo'&&!arma)[h,clave]=Todo.movil(p,h,clave);
- mvPon('mvcab',cabM(p)+Probar.cinta());
+ mvPon('mvcab',cabM(p)+(E.pau?'<p class="mvparada">Partida parada</p>':'')+Probar.cinta());
  const lugar=(arma?'arma':E.k+f+clave.slice(0,4))+edita,nuevo=mvFir.lugar!==lugar;
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
@@ -201,14 +202,14 @@ function mvFamilia(){
  const f=$('pnom');if(!f||!E)return;let h='';
  const x=mvLleva(M.quien);
   h=M.quien?`<div class="soytu">${M.quien==='otro'?'':Personajes.svg(M.quien)}<button type="button" class="btn ghost" data-m="quien" data-id="">${M.quien==='otro'?'Volver a la familia':'No soy yo'}</button></div>`
-   :`<h2>¿Quién eres?</h2><div class="names gal">${Personajes.LISTA.map(({id})=>{const x=mvLleva(id),n=mvSabe(id);return `<button type="button" data-m="quien" data-id="${id}" class="${x&&x.on?'puesto':''}" aria-label="${esc(n||'Personaje '+id.slice(1))}${x?x.on?', ya está dentro':', sin conexión':''}">${Personajes.svg(id)}<span>${esc(n)}</span>${x?`<small>${x.sin?'Ya juega':x.on?'Ya está dentro':'Sin conexión'}</small>`:''}</button>`}).join('')}<button type="button" data-m="quien" data-id="otro" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div>`;
+   :`<h2>¿Quién eres?</h2>${Filtro.caja('quien')}<div class="names gal">${Personajes.LISTA.map(({id})=>{const x=mvLleva(id),n=mvSabe(id);return `<button type="button" data-m="quien" data-id="${id}" class="${x&&x.on?'puesto':''}" aria-label="${esc(n||'Personaje '+id.slice(1))}${x?x.on?', ya está dentro':', sin conexión':''}">${Personajes.svg(id)}<span>${esc(n)}</span>${x?`<small>${x.sin?'Ya juega':x.on?'Ya está dentro':'Sin conexión'}</small>`:''}</button>`}).join('')}<button type="button" data-m="quien" data-id="otro" class="mas"><b aria-hidden="true">+</b><span>Otra persona</span></button></div>`;
  const sabe=(E.fam||{}).fijo&&Personajes.vale(M.quien)&&E.fam[M.quien],b=f.querySelector('.btn.red'),t=sabe?'¡Soy '+sabe+'!':'Entrar en la partida';if(sabe&&$('nom').value!==sabe)$('nom').value=sabe;
  f.hidden=!M.quien;f.classList.toggle('sabido',!!sabe);if(b.textContent!==t)b.textContent=t;mvPon('mvfam',h);
 }
 function mvPuerta(){
  const e=$('mvsala');if(!e)return;mvFamilia();const t=Date.now(),n=E?E.js.length:0,hay=E&&t-ultT<15000;let c='',x;
  if(!navigator.onLine){c='mal';x='No tienes conexión a internet. Revisa el wifi o los datos.'}
- else if(hay){c='bien';x=n>=16?'Sala encontrada, pero está llena: caben 16.':'✓ Sala encontrada. '+(n?n===1?'Hay 1 jugador.':`Hay ${n} jugadores.`:'Nadie ha entrado todavía.')}
+ else if(hay){c='bien';x=n>=AFORO?`Sala encontrada, pero está llena: caben ${AFORO}.`:'✓ Sala encontrada. '+(n?n===1?'Hay 1 jugador.':`Hay ${n} jugadores.`:'Nadie ha entrado todavía.')}
  else if(!M.red){if(t-M.ini>12000){c='mal';x='No llegamos al servidor del juego. Prueba a cambiar de wifi a datos.'}else x='Conectando…'}
  else if(E){c='mal';x='La tele no responde. Comprueba que sigue encendida y con la partida abierta.'}
  else if(t-M.redT>10000){c='mal';x=`No encontramos la sala ${M.codigo}. Revisa las letras y que la tele tenga la partida abierta.`}
@@ -247,7 +248,7 @@ const ACM={
   mvFamilia();if(x)mvRepe(x.n);scrollTo(0,0);if(i&&!n.value)n.focus()},
  entra(){const n=(s=>{let r='';for(const c of s){if(r.length+c.length>14)break;r+=c}return r.trim()})($('nom').value.trim().replace(/\s+/g,' '));/* como la tele (14 unidades), sin partir un emoji: Safari deja escribir más */M.n=n;M.quiere=false;if(!n){mvNombre('Escribe tu nombre para entrar.');$('nom').focus();return}
   if(!E||Date.now()-ultT>15000){if($('mvsala').classList.contains('mal')){mvNombre('Todavía no podemos entrar: mira el aviso de arriba.');return}M.quiere=true;mvNombre('Entrarás en cuanto encontremos la sala…');return}
-  if(E.js.length>=16){mvNombre('La sala está llena: caben 16 jugadores.');return}
+  if(E.js.length>=AFORO){mvNombre(`La sala está llena: caben ${AFORO} jugadores.`);return}
   const x=mvLleva(M.quien);if(!(x&&x.sin)&&mvRepe(x?x.n:n)){$('nom').focus();return}/* apuntado en la tele sin móvil: entra directo en su equipo */M.f=Personajes.vale(M.quien)?M.quien:Retrato.vale(memo('cara'))?memo('cara'):'';M.nuevo=true;mvEntra()},
  aqui(){M.echado=false;M.mio=false;hola(1);pintarM()},
  recupera(b){const x=mvQuienes().find(p=>(p.id||p.i)===b.dataset.id);if(!x)return;if(x.id)M.id=x.id;/* si iba en un grupo sin móvil, la tele le suma este por su nombre */M.mio=false;M.n=x.n;M.f=typeof x.f==='string'?x.f:'';mvEntra()},
@@ -296,7 +297,7 @@ function mvVentana(){
   const h=vv?vv.height*vv.scale:innerHeight,a=document.activeElement,esc=!!a&&a.matches('input:not([type=range])');if(ancho!==innerWidth){ancho=innerWidth;alto=esc?screen.height*.8:0}
   alto=Math.max(alto,h);const on=esc&&(h<alto*.78||h<260);document.body.classList.toggle('teclado',on);
   document.body.style.setProperty('--tapado',(vv&&vv.scale<1.05?Math.max(0,innerHeight-vv.height-vv.offsetTop):0)+'px');
-  if(on&&!antes)requestAnimationFrame(()=>{const s=a.closest('.cinco,.uno')||a;s.scrollIntoView({block:'center'})});antes=on};
+  if(on&&!antes)requestAnimationFrame(()=>{const s=a.closest('.cinco,.uno,.filtro')||a;s.scrollIntoView({block:s.matches('.filtro')?'start':'center'})});antes=on};
  (vv||window).addEventListener('resize',mira);if(vv)vv.addEventListener('scroll',mira);
  document.addEventListener('focusin',e=>{mira();if(antes&&e.target.matches('input'))e.target.scrollIntoView({block:'nearest'})});document.addEventListener('focusout',()=>setTimeout(mira,80));mvMira=mira;mira();
 }

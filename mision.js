@@ -98,9 +98,9 @@ DEMAS=[
 'Consigue que alguien diga una palabra que los más jóvenes no conozcan y la explique.'];
 const MIS=[...FACILES,...DEMAS],VALE=3; /* turrones por misión */
 let spinning=false; /* lo mira spinTicks() */
-const TOTAL=16,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1));
+const TOTAL=AFORO,LARGO=14,IDS=Array.from({length:TOTAL},(_,i)=>'@'+(i+1));
 const lee=k=>{try{const o=JSON.parse(localStorage.getItem(k));return o&&typeof o==='object'?o:null}catch(e){return null}},guarda=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){toast('Este navegador no deja guardar: no cierres la página');return false}};
-const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=2" alt="">`;
+const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,busto=id=>`<img class="busto" src="img/corto/g${id.slice(1)}.webp?c=3" alt="">`;
 const pon=(id,f)=>{const e=$(id);if(e)e.onclick=f},boton=(id,t,off)=>`<button class="btn sm ghost" id="${id}"${off?' disabled':''}>${t}</button>`,turrones=n=>n===1?'1 turrón':n+' turrones';
 /* azar uniforme: se descartan los números que harían más probables a los primeros */
 function sorteo(n){const b=new Uint32Array(1),tope=2**32-2**32%n;do crypto.getRandomValues(b);while(b[0]>=tope);return b[0]%n}
@@ -212,7 +212,7 @@ function escribe(){editando=true;const hay=vivos().length>1;
 function ponNombres(v){const fam=leeFamilia();IDS.forEach((id,i)=>{if(v[i])fam[id]=est.nom[id]=v[i];else{delete fam[id];delete est.nom[id]}});fam.fijo=1;guarda('calo-familia',fam);guarda('calo-mision',est)}
 /* enlace privado #familia=…: el mismo que entiende la tele (ponFamilia). Los nombres se quitan de la dirección */
 function deEnlace(){const b=new URLSearchParams(location.hash.slice(1)).get('familia');if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(b===null)return false;
- try{const l=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split(',').map(x=>x.trim().slice(0,LARGO));if(l.length!==TOTAL||l.filter(Boolean).length<2)throw 0;ponNombres(l);return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
+ try{ponNombres(nombresDeEnlace(b));return true}catch(e){toast('Ese enlace de la familia está incompleto');return false}}
 /* los nombres que hayan llegado por otro juego se copian; los que ya tenía esta página no se pierden aunque falten allí */
 function traeNombres(){const fam=leeFamilia();IDS.forEach(p=>{const n=String(fam[p]||'').trim().slice(0,LARGO);if(n&&(fam.fijo||!nombre(p)))est.nom[p]=n});return !!fam.fijo}
 /* barra o Intro: el botón principal; en otro botón o en una casilla hacen lo suyo */
@@ -283,7 +283,7 @@ function pintaM(){if(viendo)return;let h;
   else if(coge)h=`<section class="hoja mov"><h2>Preparando tu misión…</h2><div class="solo">${busto(coge.coge)}</div><p>${E.sit[coge.coge]&&E.sit[coge.coge][0]!==D&&!E.sit[coge.coge][1]?`Esa cara ya tenía misión. Decid en la tele que sí eres ${nom(coge.coge)}.`:`Un momento, ${nom(coge.coge)}.`}</p><button class="btn ghost" data-no="1">Cancelar</button></section>`;
   else if(elige){const s=E.sit[elige];h=`<section class="hoja mov nivel"><header class="mc">${busto(elige)}<b>¿Eres ${nom(elige)}?</b></header><p>${s?'Esa cara ya tiene misión. Si eres tú, recibirás aquí la misma: la tele lo preguntará.':'Elige cómo quieres tu misión. Vale los mismos turrones.'}</p>${s?'<button class="btn big red" data-niv="n">Recuperarla</button>':'<button class="btn big red" data-niv="n">Normal</button><button class="btn big teal" data-niv="f">Fácil</button><p class="note">Fácil: la mejor para los peques.</p>'}<button class="btn ghost" data-no="1">No soy yo</button></section>`}
   else if(E.fase!=='cena'&&!Object.keys(E.sit).length)h='<section class="hoja mov"><h2>Ya es el recuento</h2><p>No se reparten más misiones. Mira la tele.</p></section>';
-  else h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>${E.fase==='cena'?'Toca tu cara para recibir tu misión.':'Ya es el recuento: toca tu cara si tenías misión.'}</p><div class="caras">${Object.keys(E.nom).filter(q=>E.fase==='cena'||E.sit[q]).map(q=>{const s=E.sit[q];return `<button data-soy="${q}">${busto(q)}<span>${nom(q)}</span>${s?`<small>ya tiene misión</small>`:''}</button>`}).join('')}</div></section>`}
+  else h=`<section class="hoja mov"><h2>¿Quién eres?</h2><p>${E.fase==='cena'?'Toca tu cara para recibir tu misión.':'Ya es el recuento: toca tu cara si tenías misión.'}</p>${Filtro.caja('quien')}<div class="caras">${Object.keys(E.nom).filter(q=>E.fase==='cena'||E.sit[q]).map(q=>{const s=E.sit[q];return `<button data-soy="${q}">${busto(q)}<span>${nom(q)}</span>${s?`<small>ya tiene misión</small>`:''}</button>`}).join('')}</div></section>`}
  else{const v=E&&oyendo()&&E.ver[yo.p],f=E&&oyendo()?E.fase:'cena',llego=E&&E.sit[yo.p]&&E.sit[yo.p][2]>=yo.s;let c;
   if(pilla)c=`<h2>¿Quién te ha pillado?</h2><p>Los ${VALE} turrones serán para esa persona.</p><div class="caras">${Object.keys(yo.nom).filter(q=>q!==yo.p).map(q=>`<button data-por="${q}">${busto(q)}<span>${nom(q)}</span></button>`).join('')}</div><button class="btn ghost" data-pilla="0">Volver</button>`;
   else if(f==='fin'&&E.pt){const s=E.pt[yo.p]||0,n=1+Object.values(E.pt).filter(x=>x>s).length;c=`<h2>${!s?'Sin turrones':n===1?'¡Entre los mejores agentes!':`Puesto ${n}`}</h2><div class="solo">${busto(yo.p)}</div><p class="q2">${s?`Te llevas ${turrones(s)}.`:'El año que viene, más disimulo.'}</p>`}
@@ -292,7 +292,7 @@ function pintaM(){if(viendo)return;let h;
   else if(yo.est)c=`<h2>${yo.est==='si'?'¡Cumplida!':'Te ha pillado '+nom(yo.por)}</h2><p>${yo.est==='si'?`Disimula hasta el recuento: allí la familia decide si te llevas los ${VALE} turrones.`:'No digas nada más: se cuenta en el recuento.'}</p>${secreto()}<button class="btn ghost" data-corr="1">Me he equivocado: corregir</button>`;
   else c=`${f==='reve'?'<h2>Ya es el recuento</h2><p>¿Cómo ha ido tu misión?</p>':'<h2>Tu misión secreta</h2>'}${secreto()}<div class="par"><button class="btn red" data-si="1">¡Cumplida!</button><button class="btn" data-pilla="1">Me han pillado</button></div>${yo.cam||f==='reve'?'':'<button class="btn sm ghost" data-cambia="1">Cambiar de misión (una vez)</button>'}<details><summary>Cómo se juega</summary><p>Cumple la misión durante la cena sin que se note: ${VALE} turrones. Si alguien dice en voz alta cuál es, toca «Me han pillado» y se los lleva. ¿Sospechas de alguien? Díselo.</p></details>`;
   h=`<section class="hoja mov"><header class="mc">${busto(yo.p)}<b>${nom(yo.p)}</b></header>${c}<p class="note guardada">${f==='fin'||v?'':f==='cena'?'Guardada en este móvil: puedes bloquearlo y jugar a otra cosa. Vuelve aquí a los postres.':llego?'La tele ya lo sabe.':'Avisando a la tele…'}</p></section>`}
- const a=$('app');if(a.dataset.h!==h){const ab=a.querySelector('details[open]');a.dataset.h=h;a.innerHTML=h;if(ab&&a.querySelector('details'))a.querySelector('details').open=true}}
+ const a=$('app');if(a.dataset.h!==h){const ab=a.querySelector('details[open]');a.dataset.h=h;Filtro.pon(a,h);if(ab&&a.querySelector('details'))a.querySelector('details').open=true}}
 
 /* ================= QUÉ ABRIR ================= */
 const CODIGO=/^#[A-HJ-NP-Z]{4}$/i;

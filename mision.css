@@ -26,3 +26,4 @@
 .mmov .guardada{font-size:16px;line-height:1.25}.tuyam{padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fffdf2;font-weight:800}
 @media (max-width:860px){.mgente{grid-template-columns:repeat(2,minmax(0,1fr))}.mlista ul{grid-template-columns:1fr}.mreve .gran{font-size:12vw}.telegrama{font-size:22px}.sellazo{font-size:8vw}.msala .qrbox{margin:auto}.msala .dir{margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.sobre,.telegrama,.sellazo,.mreve .quien .busto{animation:none}}
+@media (min-width:861px){.mlista ul:has(li:nth-child(17)){gap:.35vh 1vw}.mlista ul:has(li:nth-child(17)) li{font-size:.7em;padding-block:0}}
