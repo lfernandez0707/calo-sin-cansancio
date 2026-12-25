@@ -28,22 +28,28 @@ const Retos=(()=>{
     Para añadir otro: su línea aquí, su dibujo en HAZ y lo que pide en PIDE, en isla-motor.js */
  const CON={
   muralla:{n:'La muralla de turrón',q:'¡Turrón del duro! Hay que derribarla para subir al barco.',si:'¡Abajo la muralla!',no:'Ni una miga.'},
-  bola:{n:'La bola de nieve',q:'Está arriba de la cuesta. Hay que apartarla para subir al barco.',si:'¡Fuera la bola!',no:'¡Cuesta abajo!'},
+  /* en isla-motor.js se sigue llamando «bola»: es el control que, si se falla, arrastra hacia atrás */
+  bola:{n:'El cascanueces',q:'Guarda el muelle y se ha quedado sin cuerda. Hay que dársela para que os deje pasar.',si:'¡A sus órdenes!',no:'¡Marcha atrás!'},
   cima:{n:'La verja de caramelo',q:'Detrás está el árbol. ¡El último esfuerzo!',si:'¡Se abre!',no:'Cerrada a cal y canto.'}};
+ const DIB_={bola:'casca'};/* los dibujos que no se llaman como su control */
  const ficha=(x,c='',i=0)=>`<div class="rtfi ${c}" style="--c:${x.c};--i:${i}">${x.cara}</div>`;
  const HAZ={
   muralla:x=>`<div class="mu">${veces(20,i=>{const a=i%4,b=Math.floor(i/4);return `<i style="--a:${a};--b:${b};--x:${((a-1.2)*7+(b%2?2:-1)).toFixed(1)}em;--y:${(-9+b*2.4-(a%2)*3).toFixed(1)}em;--g:${(a*2-3)*70+b*40}deg"></i>`})}</div>${ficha(x.yo,'yo')}`,
-  bola:x=>`${x.con.map((y,i)=>ficha(y,'pi',i)).join('')}${ficha(x.yo,'yo')}<div class="bo">${pic('bola')}</div>`,
+  bola:x=>`${x.con.map((y,i)=>ficha(y,'pi',i)).join('')}<div class="ci"></div><div class="cn">${pic('casca1','n1')}${pic('casca2','n2')}<svg viewBox="-50 -50 100 100"><path d="M-34-14A37 37 0 1 1-30 21M-46 6-31 22-15 8"/></svg></div>${ficha(x.yo,'yo')}`,
   cima:x=>`<div class="ve"><div class="v1"></div><div class="v2"></div></div>${ficha(x.yo,'yo')}`};
  /* paso: turno, rueda, dobles o control. x: {pide, tot, ok, yo, con, cuesta, dados} */
- const control=(paso,t,x)=>{const k=CON[t],fin=paso==='control',cl=!fin?paso:x.ok?'si':'no',mas=t==='bola'&&fin&&!x.ok?`Rueda ${x.cuesta} casillas${x.con.length?' y se lleva a '+x.con.map(y=>esc(y.n)).join(' y a '):''}.`:'';
-  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+t,'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?x.tot?`<p>Ha sumado <b>${x.tot}</b>.</p>`:'':`<p>${mas} La próxima vez, con <b>${Math.max(2,x.pide-1)}</b> basta.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
+ const control=(paso,t,x)=>{const k=CON[t],fin=paso==='control',cl=!fin?paso:x.ok?'si':'no',mas=t==='bola'&&fin&&!x.ok?`La cinta retrocede ${x.cuesta} casillas${x.con.length?' y se lleva a '+x.con.map(y=>esc(y.n)).join(' y a '):''}.`:'';
+  return `<div class="rtes rt-${t} es-${cl}">${pic('f-'+(DIB_[t]||t),'fo')}${HAZ[t](x)}<div class="rtti"><h2>${fin?x.ok?k.si:k.no:k.n}</h2>${fin?x.ok?x.tot?`<p>Ha sumado <b>${x.tot}</b>.</p>`:'':`<p>${mas} La próxima vez, con <b>${Math.max(2,x.pide-1)}</b> basta.</p>`:`<p>Hay que sumar <b>${x.pide} o más</b></p>`}</div>${x.dados?`<div class="rtda ${paso==='rueda'?'isti':''}" aria-live="polite">${x.dados}</div>`:''}</div>`};
+ /* la llave: cric, cric, cric. Con cuerda, se cuadra y saluda; sin ella, un quejido de muelle y la cinta para atrás */
+ const cuerda=ok=>{for(let i=0;i<(ok?7:3);i++){hit(.55+i*.13,.5,.05,2600);tone(330+i*(ok?45:-40),.07,'square',.07,.55+i*.13)}
+  if(ok){hit(1.55,.7,.12,900);hit(1.75,.6,.1,1100);setTimeout(fanfare,1850)}else{[290,240,190,120].forEach((f,i)=>tone(f,.2,'sawtooth',.1,1+i*.14));for(let i=0;i<9;i++)hit(1.5+i*.16,.4,.09,260+i%2*120);setTimeout(buzz,1500)}};
  const llega=(t,p)=>[CON[t].n,`${CON[t].q} En su próximo turno, con ${p} o más.`];
- function suena(k){if(!k)return;const d=k.t==='muralla'?.85:.7;tone(196,.2,'triangle',.16);
+ function suena(k){if(!k)return;if(k.t==='bola')return cuerda(k.ok);const d=k.t==='muralla'?.85:.7;tone(196,.2,'triangle',.16);
   if(k.ok){hit(d,.9,.45,k.t==='cima'?2600:700);if(k.t!=='cima')hit(d+.18,.5,.4,1100);setTimeout(fanfare,d*1000+350)}
   else{hit(d,.7,.18,320);if(k.t==='bola')hit(d+.1,.5,1.5,240);setTimeout(buzz,d*1000+250)}}
  /* en el tablero, el obstáculo junto a su casilla */
- const enMapa=(t,p,R)=>{const h=R*p.e*2.5,w=h*({muralla:1,bola:.86,cima:1.42}[t]);return `<image class="rtob" href="img/corto/isla-${t==='cima'?'verja':t}.webp" x="${(p.x-w/2).toFixed(1)}" y="${(p.y-h*1.12).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`};
+ const CASCA=.743;/* ancho entre alto de isla-casca1.webp */
+ const enMapa=(t,p,R)=>{const h=R*p.e*2.5,w=h*({muralla:1,bola:CASCA,cima:1.42}[t]);return `<image class="rtob" href="img/corto/isla-${t==='cima'?'verja':t==='bola'?'casca1':t}.webp" x="${(p.x-w/2).toFixed(1)}" y="${(p.y-h*1.12).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`};
  /* ---- la cueva del Gruñón de la Navidad: un topo con orejeras que no soporta los villancicos ----
     CAM: el centro de cada casilla, de la caída (0) a la escalera, sobre isla-cueva.webp a 1600×1200 */
  const CAM=[[11,44.5,1.1],[14.5,61.5,1.2],[34,75.5,1.3],[56.5,70,1.25],[61.5,53,1.1],[69,38,1],[88,37.5,1]].map(([x,y,e])=>({x:x*16,y:y*12,e}));
@@ -57,6 +63,6 @@ const Retos=(()=>{
  /* ---- las cuatro respuestas del atajo, en la tele. fin: ya se enseña cuál era; r: la que han dicho ---- */
  const opciones=(q,fin,r)=>`<div class="rtop">${q.op.map((o,i)=>`<div class="${fin?i===q.a?'bien':i===r?'mal':'otra':''}"><i>${'ABCD'[i]}</i><b>${esc(o)}</b></div>`).join('')}</div>`;
  /* las imágenes de esta partida, al empezar y sin prisa: la escena no puede salir en blanco */
- const prepara=ctrl=>[...(ctrl||[]).flatMap(k=>['f-'+k.t,k.t==='cima'?'verja':k.t]),'cueva','grunon'].forEach(n=>{new Image().src=`img/corto/isla-${n}.webp`});
+ const prepara=ctrl=>[...(ctrl||[]).flatMap(k=>k.t==='bola'?['f-casca','casca1','casca2']:['f-'+k.t,k.t==='cima'?'verja':k.t]),'cueva','grunon'].forEach(n=>{new Image().src=`img/corto/isla-${n}.webp`});
  return{prepara,opciones,enum:enumera,dadito,dobles,rifa,gira,control,llega,suena,enMapa,CAM,cueva,enCueva,grunon,pozo,cae,echa}
 })();
