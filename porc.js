@@ -134,7 +134,7 @@ dormir|¿Qué porcentaje de los encuestados en España se desvela por la noche p
  ACM.porc=()=>{const v=val();if(v===null){mvFalla('Mueve la barra para elegir tu porcentaje.',$('por'));return}manda(v)};
  const pie=id=>{const d=E.d,v=(d.res||{})[id];return v===undefined?'':`<p>${E.uno?'Dijisteis':'Tú dijiste'} ${v} %${v>d.a?E.uno?', y os pasasteis':', y te pasaste':v===d.a?'. ¡Clavado!':''}</p>`};
 
- JUEGOS.push({id:'porc',min:2,seg:30,mas:6,grupo:'movil',que:'¿Cuánta gente canta en el coche? A ojo y sin pasarse',tono:['rapido'],name:'El porcentaje',wl:['El','porcentaje'],color:'#6b2f7a',
+ JUEGOS.push({id:'porc',min:2,seg:25,mas:6,grupo:'movil',que:'¿Cuánta gente canta en el coche? A ojo y sin pasarse',tono:['rapido'],name:'El porcentaje',wl:['El','porcentaje'],color:'#6b2f7a',
   pasos:['Sale el dato de una encuesta de verdad. Moved la barra del móvil, de 0 a 100. ¡Sin pasaros!','Quien se pasa no cobra. Los demás, más turrones cuanto más cerca.','Con 4 o más, el 1.º suma 2 extra y el 2.º, 1. Si os pasáis todos, 2 para quien menos.','Clavarlo da 2 más.'],
   eqp:['Sale el dato de una encuesta de verdad. Moved la barra del móvil, de 0 a 100. ¡Sin pasaros!','Solo cobra el equipo que más se acerque sin pasarse: 5 turrones.','Si os pasáis todos, 2 para quien menos se pase.','Clavarlo da 2 más.']});
  CON_SUSPENSE.push('porc');const intriga=()=>G.paso>1?'Y el porcentaje es…':'Esto habéis dicho';

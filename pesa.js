@@ -5,7 +5,7 @@
    qué parejas tocan, en G.it, que se queda en la tele.
    Las parejas: tema|dibujo|la que GANA|cifra|dibujo|la que pierde|cifra. Cada cifra se miró en su fuente: no se añade ninguna a ojo. */
 const Pesa=(()=>{
- const CADENA=5,TEMA={peso:'¿Qué pesa más?',dura:'¿Qué dura más?',alto:'¿Qué es más alto?',largo:'¿Qué es más largo?',grande:'¿Qué es más grande?',rapido:'¿Qué va más rápido?',viejo:'¿Qué es más antiguo?',hay:'¿De qué hay más?'};
+ const CADENA=3,/* parejas por ronda */TEMA={peso:'¿Qué pesa más?',dura:'¿Qué dura más?',alto:'¿Qué es más alto?',largo:'¿Qué es más largo?',grande:'¿Qué es más grande?',rapido:'¿Qué va más rápido?',viejo:'¿Qué es más antiguo?',hay:'¿De qué hay más?'};
  const P=`
 peso|🐋|La ballena azul más pesada|unas 190 toneladas|✈️|Un Airbus A320 vacío|unas 43 toneladas
 peso|🚢|El Titanic|52.310 toneladas|🗼|El hierro de la Torre Eiffel|7.300 toneladas
@@ -197,11 +197,11 @@ hay|🏝️|Islas de Noruega, contando las pequeñas|más de 200.000|🏝️|Isl
    G.tot=Math.round(VER*Math.max(.8,RITMO[G.cfg.ritmo].x));G.hasta=Date.now()+G.tot*1000;Object.values(v).includes(g)?ding():buzz();fase('jugar');return}
   if(d.i+1<CADENA){G.k=azar(4);G.resp={};G.d=pon(d.i+1,{ac:d.ac,ra:d.ra,mr:d.mr});G.tot=segDe('pesa');G.hasta=Date.now()+G.tot*1000;fase('jugar');return}
   G.hasta=0;music('ambiente');const l=Object.keys(d.ac).filter(i=>G.j[i]).map(id=>({id,a:d.ac[id],r:d.mr[id]||0})),mx=Math.max(0,...l.map(o=>o.a));
-  d.res=Object.fromEntries(l.map(o=>[o.id,o.a]));d.por=Object.fromEntries(l.map(o=>[o.id,o.a===CADENA?'¡Las cinco! +1':o.r>1?'Racha de '+o.r:'']));
+  d.res=Object.fromEntries(l.map(o=>[o.id,o.a]));d.por=Object.fromEntries(l.map(o=>[o.id,o.a===CADENA?'¡Las tres! +1':o.r>1?'Racha de '+o.r:'']));
   d.sol=mx?mx+' de '+CADENA+': '+l.filter(o=>o.a===mx).map(o=>G.j[o.id].n).join(', ').replace(/, ([^,]*)$/,' y $1'):'Nadie ha acertado ninguna';
   repartir(puntos(l,G.n))}
  /* l:[{id,a:aciertos,r:mejor racha}] · como en Reto relámpago; a igual número de aciertos, manda la racha */
- const puntos=(l,n)=>Reglas.reto(l.map(o=>({id:o.id,x:o.a?o.a+o.r/10:0})),n);
+ const puntos=(l,n)=>{const p=Reglas.reto(l.map(o=>({id:o.id,x:o.a?o.a+o.r/10:0})),n);l.forEach(o=>{if(o.a===CADENA)p[o.id]=(p[o.id]||0)+1});return p};
  /* el reloj de «ver» llega a cero sin bocina: pasa solo, también tras recargar la tele */
  function vence(){if(!espera())return false;cierra();return true}
  const chapas=l=>l.map(i=>G.j[i]?`<span class="pev" style="--c:${G.j[i].c}">${esc(G.j[i].n)}</span>`:'').join('');
@@ -211,7 +211,7 @@ hay|🏝️|Islas de Noruega, contando las pequeñas|más de 200.000|🏝️|Isl
   return `<div class="card pe ${ver?'ver':''}"><p class="pei">${Array.from({length:d.de},(_,i)=>`<i class="${i<d.i?'ya':i===d.i?'es':''}">${i+1}</i>`).join('')}</p><div class="q">${esc(d.q)}</div><div class="pep">${d.it.map((o,i)=>`<div class="pec ${ver?i===d.ok?'gana':'pierde':''}"><span class="ped" aria-hidden="true">${o.e}</span><b>${esc(o.n)}</b>${ver?`<strong>${esc(d.c[i])}</strong><div class="pvs">${chapas(Object.keys(v).filter(k=>v[k]===i))}</div>`:''}</div>`).join('<em>o</em>')}</div><p class="note per">${racha}</p></div>`}
  function fin(){
   const d=G.d,l=Object.entries(d.res||{}).sort((a,b)=>b[1]-a[1]||(d.mr[b[0]]||0)-(d.mr[a[0]]||0));
-  return `<div class="card"><div class="q2">Cinco parejas: así ha quedado</div><div class="ans m">${esc(l.filter(o=>o[1]===l[0][1]).length>4?l[0][1]+' de '+CADENA:d.sol)}</div><div class="filas">${l.slice(0,AFORO).map(([i,a],k)=>fila(i,a+' de '+CADENA,0,k)).join('')}</div></div>`}
+  return `<div class="card"><div class="q2">Tres parejas: así ha quedado</div><div class="ans m">${esc(l.filter(o=>o[1]===l[0][1]).length>4?l[0][1]+' de '+CADENA:d.sol)}</div><div class="filas">${l.slice(0,AFORO).map(([i,a],k)=>fila(i,a+' de '+CADENA,0,k)).join('')}</div></div>`}
 
  /* ================= MÓVIL ================= */
  function movil(){
@@ -222,9 +222,9 @@ hay|🏝️|Islas de Noruega, contando las pequeñas|más de 200.000|🏝️|Isl
   return[pregunta(d.q)+`<div class="peb">${d.it.map((o,i)=>`<button data-m="petoca" data-i="${i}" aria-pressed="${t===i}"><span class="ped" aria-hidden="true">${o.e}</span><b>${esc(o.n)}</b></button>`).join('')}</div><p class="note ${env?llego?'llego':'yendo':''}">${env||p.ok?llego?'✓ La tele ya lo tiene. Puedes cambiar.':'Enviando…':`Pareja ${d.i+1} de ${d.de}`}</p>`,'toca'+E.k+t+llego]}
  ACM.petoca=b=>{if(E.juego==='pesa'&&E.d.paso==='toca')manda(+b.dataset.i)};
 
- const COBRO=['Cuantos más rivales superes en aciertos, más turrones: hasta 5. Si empatáis, manda la racha. Las cinco dan 1 más.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.'];
- JUEGOS.push({id:'pesa',min:2,seg:12,mas:35,grupo:'movil',que:'¿Un hipopótamo o un coche? Cinco parejas seguidas',tono:['rapido'],name:'¿Qué pesa más?',wl:['¿Qué pesa','más?'],color:'#8a4a1c',
-  pasos:['Salen dos cosas. Tocad en el móvil la que pesa más, dura más, corre más…','Cinco parejas seguidas por ronda. ¡A ver quién aguanta la racha!',...COBRO]});
+ const COBRO=['Cuantos más rivales superes en aciertos, más turrones: hasta 5. Si empatáis, manda la racha. Las tres dan 1 más.','Con 4 o más jugadores, el primero suma 2 extra y el segundo, 1.'];
+ JUEGOS.push({id:'pesa',min:2,seg:10,mas:18,grupo:'movil',que:'¿Un hipopótamo o un coche? Tres parejas seguidas por ronda',tono:['rapido'],name:'¿Qué pesa más?',wl:['¿Qué pesa','más?'],color:'#8a4a1c',
+  pasos:['Salen dos cosas. Tocad en el móvil la que pesa más, dura más, corre más…','Tres parejas seguidas por ronda. ¡A ver quién aguanta la racha!',...COBRO]});
  DIB.pesa=()=>dibu(`<path d="M100 40v124M62 172h76" stroke-width="9"/><path d="M28 78 172 50" stroke-width="9"/><circle cx="100" cy="62" r="10" fill="#d3a03c"/><path d="M28 78 8 128h44ZM172 50l-22 50h44Z" fill="#fffaf0"/><path d="M4 128h50q-4 22-25 22T4 128Z" fill="#c8281c"/><path d="M146 100h50q-4 22-25 22t-25-22Z" fill="#1f6f78"/><path d="M12 126q0-22 17-22t18 22Z" fill="#8d8a94"/><circle cx="24" cy="116" r="2.500" fill="#221c15"/><circle cx="35" cy="116" r="2.500" fill="#221c15"/><path d="M158 98q2-20 14-20t13 20Z" fill="#f0b428"/>`);
  return{P,TEMA,CADENA,plantea,recibe,espera,cierra,vence,puntos,tele,fin,movil};
 })();

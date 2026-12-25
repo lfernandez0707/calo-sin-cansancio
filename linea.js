@@ -156,7 +156,7 @@ internet|m|2|El primer correo basura=1978;El primer emoticono, :-)=1982;La prime
  setInterval(()=>{
   if(!M||!E||!M.dentro||E.juego!=='linea'||E.fase!=='jugar'||!fin||fin-Date.now()>3200||M.autoln===E.k||!bor.toc||env&&(!edita||env.v===orden())||!yo())return;M.autoln=E.k;manda(orden())},250);
 
- JUEGOS.push({id:'linea',min:2,seg:55,name:'La línea del tiempo',wl:['La línea','del tiempo'],color:'#8a5a12',grupo:'movil',que:'Ordenad cuatro cosas, de la más antigua a la más moderna',tono:['rapido'],mas:8,
+ JUEGOS.push({id:'linea',min:2,seg:45,name:'La línea del tiempo',wl:['La línea','del tiempo'],color:'#8a5a12',grupo:'movil',que:'Ordenad cuatro cosas, de la más antigua a la más moderna',tono:['rapido'],mas:8,
   pasos:['Salen cuatro cosas. En el móvil, arrastradlas o usad las flechas: arriba la más antigua, abajo la más moderna.','Forman 6 parejas. Con las 6 en orden cobras 5 turrones, y cada pareja al revés quita 1.','Las cuatro en su sitio dan 2 más: 7 en total. La rapidez no cuenta.','Si se acaba el tiempo, vale el orden que tengas, siempre que hayas movido algo.'],
   eqp:['Salen cuatro cosas. En el móvil, arrastradlas o usad las flechas: arriba la más antigua, abajo la más moderna.','Forman 6 parejas. Con las 6 en orden se cobran 5 turrones, y cada pareja al revés quita 1.','Las cuatro en su sitio dan 2 más: 7 en total. De cada equipo cobra solo el mejor orden.','Si se acaba el tiempo, vale el orden que tengáis, siempre que hayáis movido algo.']});
  CON_SUSPENSE.push('linea');
