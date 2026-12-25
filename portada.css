@@ -65,3 +65,4 @@
 .volver{order:0;flex:none;display:flex;align-items:center;gap:.6em;box-sizing:border-box;align-self:center;min-height:72px;padding:.3em 1.2em .4em .7em;border:5px solid var(--ink);border-radius:18px;background:#c8281c;color:#fff6dc;text-decoration:none;font-size:20px;box-shadow:0 6px 0 var(--ink)}
 .volver svg{flex:none;width:52px;height:60px}.volver span{display:grid;gap:.1em}.volver b{font:400 1.35em/1.05 var(--tit)}.volver small{font:800 1em/1.15 var(--txt)}.volver:active{transform:translateY(4px)}
 @media(max-width:900px){.volver{align-self:stretch}}
+@media(min-width:901px){.volver{min-height:0;margin:-1.2vh 0 -.6vh;padding:.1em 1em .2em .5em;border-width:4px;font-size:15px}.volver svg{width:30px;height:34px}.volver span{display:flex;align-items:baseline;gap:.7em}.portal:has(.volver) .pj small{display:none}}

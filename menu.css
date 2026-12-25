@@ -30,3 +30,4 @@
 /* sitio para «Menú» y «Sonido», que van fijos en las esquinas */
 .notas .pie{padding:0 9vw}.sala .pie{padding-right:7vw}
 .extra{display:flex;flex-wrap:wrap;gap:0 2em;font-size:1.05em}.extra:empty{display:none}
+a.bt{display:inline-block;box-sizing:border-box;text-align:center;text-decoration:none}
