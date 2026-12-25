@@ -1,10 +1,10 @@
 /* ================= LA FOTO DEL EQUIPO: un muñeco por equipo =================
-   img/equipos/<n>.webp, de 320×320 y transparente. Son los muñecos de los juegos y de la portada, recortados. En el equipo, en la partida
+   img/equipos/<n>.webp, de 320×320 y transparente. Son los 43 muñecos de img/iconos, recortados, con los más navideños delante. En el equipo, en la partida
    guardada y por la red va solo su número: p.fe. El orden de LISTA no se cambia: para añadir uno, su imagen y su nombre al final.
    Cada equipo recibe una al azar que no esté cogida (asigna()) y se cambia con el nombre, desde la tele o desde un móvil del equipo.
    Quien va solo no tiene. Las caras de la gente salen al lado, nunca en su lugar. */
 const FotoEq=(()=>{
- const LISTA=['El regalo','El roscón','La isla','La hucha','La bola','El saco','El altavoz','La pera','La cesta','El guante','La olla','La tetera','La tarta','El lobo disfrazado','El despertador','La cartera','El micrófono','Los corazones','El cuñado','El globo'];
+ const LISTA=['El regalo','El guante','El saco','El roscón','La pera','La cesta','La hucha','La bola','La olla','La isla del turrón','La tarta','El micrófono','El altavoz','La tetera','El lobo disfrazado','El globo','El despertador','La cartera','El calendario','El sobre detective','El espejo','La llave','El cuadro','El tintero','Las maletas','Los bolos','El muñeco de madera','Los bocadillos','Los labios','El cerebro','La torre','Los guantes de boxeo','La diana','El cronómetro','La claqueta','La encuesta','El panel','La balanza','La etiqueta','La urna','El mazo','La cámara','El angelito'];
  const vale=n=>Number.isInteger(n)&&n>0&&n<=LISTA.length,url=n=>`img/equipos/${n}.webp`,falla=new Set();
  /* ---- tele ---- */
  const cogida=(n,yo)=>lista().some(p=>p.g&&p.id!==yo&&p.fe===n);
