@@ -46,6 +46,7 @@ function mvReloj(){
 /* ---- mensajes de la tele ---- */
 function oirM(m){
  if(m.t==='sec'){Impostor.llega(m);return}
+ if(m.t==='pulr'){Pulsador.llega(m);return}
  if(m.t!=='e'||m.v<=ultV)return;ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
  const f=m.seg&&!m.pau?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
@@ -162,6 +163,7 @@ function pintarM(){
  if(g==='maletin'&&f==='jugar')[h,clave]=Maletin.movil(p);
  if(g==='crono'&&f==='jugar')[h,clave]=Crono.movil(p);
  if(g==='bomba'&&f==='jugar')[h,clave]=Bomba.movil();
+ if(g==='pulsador'&&f==='jugar')[h,clave]=Pulsador.movil();
  if(g==='letras'&&f==='jugar')[h,clave]=Letras.movil();
  if(g==='pesa'&&f==='jugar')[h,clave]=Pesa.movil();
  if(Cara.es(g)&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Cara.movil(p);
