@@ -136,7 +136,7 @@ function mvPon(id,html,clave){
 function pintarM(){
  if(!M.dentro){if(mvMarco('puerta',`<section class="hoja mov puerta"><h1>${cut('El cuñado sabelotodo')}</h1><div class="salac"><span>Sala</span><div class="codigo" role="text" aria-label="${esc([...M.codigo].join(' '))}">${[...M.codigo].map(c=>`<b>${esc(c)}</b>`).join('')}</div></div><p class="estado" id="mvsala" role="status"></p><div id="mvfam"></div><form id="pnom" novalidate hidden><label for="nom">¿Cómo te llamas?</label><input id="nom" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nomerr" value="${esc(M.n)}"><div class="fallo" id="nomerr" role="alert"></div><button class="btn big red">Entrar en la partida</button></form><button class="btn ghost" data-m="sal">Usar otro código</button></section>`))$('pnom').onsubmit=e=>{e.preventDefault();ACM.entra()};mvPuerta();return}
  if(M.echado){mvMarco('echado','<section class="hoja mov">'+espera('Has entrado desde otro sitio','Tu partida sigue en la otra pestaña o en el otro móvil.')+'<button class="btn big red" data-m="aqui">Seguir aquí</button></section>');return}
- if(Juntos.miCon()){Juntos.pintaOtro();return}
+ if(Juntos.miCon()){Juntos.pintaOtro();Animar.movil();return}
  /* la tele devuelve su sitio a quien vuelve en un par de saludos; si tras 20 s sigue sin él, es que lo han sacado */
  const p=yo(),fuera=!M.llena&&M.sin&&Date.now()-M.sin>20000;if(!p){mvMarco('espera'+!!M.llena+fuera,`<section class="hoja mov">${M.llena?espera('La sala está llena',`Caben ${AFORO} jugadores. Puedes ver la partida en la tele.`):fuera?espera('La tele no te deja entrar','Puede que te hayan sacado de la partida. Pide a quien lleva la tele que te readmita, o entra con otro nombre.'):espera((M.nuevo?'Entrando en la sala ':'Volviendo a la sala ')+esc(M.codigo),M.nuevo?'Un segundo…':'Tu sitio y tus turrones siguen en la tele.')}<button class="btn ghost" data-m="sal">Usar otro código</button></section>`);return}
  Equipos.pregunta(p);const f=E.fase,d=E.d,g=d.man?'':E.juego;/* man: el resultado lo ha dicho quien administra */let h='',clave='';const mi=Juntos.yoSoy(p),arma=!!M.jt;if(f!=='sala'&&!arma)Taller.cierra();
@@ -192,7 +192,7 @@ function pintarM(){
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
  Dibujo.monta();Subasta.monta();Linea.monta();Rosco.monta();Letras.monta();
- mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':Probar.mando(mando));mvMira();
+ mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':Probar.mando(mando));mvMira();Animar.movil();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }
 

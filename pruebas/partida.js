@@ -635,6 +635,14 @@ const CASOS={
   await en('turno');const x=s.robots.find(r=>r.M.id===s.G.isla.tir.id);x.quieto=true;const n=s.G.isla.num;comprueba(await hasta(()=>x.q('[data-a=tira]'),6000),'a quien le toca le sale el dado en su móvil');comprueba(s.robots.filter(r=>r.q('[data-a=tira]')).length===1,'y a nadie más');
   if(s.G.isla.num===n){await s.cambia(x,true);await hasta(()=>s.G.isla.num!==n,40000,'sigue sin quien tiraba');const t=s.G.isla.tir;apunta('  tira '+(t?s.G.j[t.id].n:'la tele'))}
   await s.cambia(x,false);await en('casilla');const g=await s.recargaTele();comprueba(s.G.isla&&s.G.isla.n===g.isla.n&&s.G.isla.cas.join()===g.isla.cas.join()&&s.G.isla.r>=g.isla.r,'al recargar la tele sigue la misma isla');lee(s.tele,'Isla.prisa(4)')}},
+ 'isla-animar':{t:'La isla con seis móviles animando sin parar, tres de reserva, red mala y recargas de la tele y de dos móviles',red:{duplica:.3,perdida:.1,desorden:.1},n:6,op:{isla:1,irregular:true,juegos:['cerca','quien','precio','porc','linea'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(3);emitir()",azar:3},async eventos(s){
+  let toques=0,max=0,vistos=0;const cuenta=()=>{const n=lee(s.tele,"document.querySelectorAll('#animv>i').length")||0;max=Math.max(max,n);if(n)vistos++};
+  const dedo=setInterval(()=>{s.robots.forEach(r=>{const b=r.marco.contentDocument&&[...r.marco.contentDocument.querySelectorAll('#animar button')];if(b&&b.length){b[Math.floor(Math.random()*b.length)].click();toques++}});cuenta()},150);
+  const en=p=>hasta(()=>s.G.fase==='isla'&&s.G.isla.paso===p,120000,'paso '+p);
+  await en('turno');const re=()=>s.robots.find(r=>s.G.con[r.M&&r.M.id]);comprueba(await hasta(()=>re()&&re().q('#animar button'),8000),'el móvil de reserva tiene los gestos');comprueba(!s.robots.some(r=>r.q('[data-a=tira]')&&r.q('#animar')),'quien tira no los tiene');
+  const r1=re();await s.cambia(r1,true);await pausa(1500);await s.cambia(r1,false);comprueba(await hasta(()=>r1.q('#animar button'),20000),'tras recargar el de reserva, siguen');
+  await en('casilla');await s.recargaTele();lee(s.tele,'Isla.prisa(3)');const m0=vistos;comprueba(await hasta(()=>vistos>m0,40000),'tras recargar la tele, siguen asomando');
+  await hasta(()=>s.G.fase==='podio',400000);clearInterval(dedo);comprueba(max>0&&max<=6,'nunca más de seis a la vez: '+max+' ('+toques+' toques)')}},
  'isla-duelos':{t:'La isla: dos duelos con apuestas (en persona y El maletín) y uno contra todos, desde los móviles, con recarga en medio',n:6,op:{isla:1,irregular:true,juegos:['cerca','c_sinreir','maletin','trola'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
   const I=()=>s.G.isla,en=(p,ms=120000)=>hasta(()=>s.G.fase==='isla'&&p.includes(I().paso),ms,'paso '+p),cae=c=>lee(s.tele,`(()=>{const s=G.isla,a=s.orden[s.i].id;s.f.forEach((f,i)=>f.pos=20+i*3);s.c=${c};s.paso='casilla';Isla.avanza()})()`),vistos=[];
   for(let k=0;k<2;k++){

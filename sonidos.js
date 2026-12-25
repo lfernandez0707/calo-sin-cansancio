@@ -58,7 +58,7 @@ window.Sonidos=(()=>{
  function dispara(n,o={}){// una grabación concreta. Devuelve sus segundos, o 0 si no se puede
   const b=listo['efectos/'+n];if(!b)return 0;const a=A();if(!a)return 0;
   const t=a.currentTime+(o.en||0),s=a.createBufferSource(),g=a.createGain(),r=o.ritmo||1;s.buffer=b;s.playbackRate.value=r;g.gain.value=o.vol===undefined?1:o.vol;s.connect(g).connect(salida(a));
-  let seg=b.duration/r;if(o.bucle){s.loop=true;s.loopStart=MARGEN;s.loopEnd=MARGEN+REDOBLE;seg=o.bucle;g.gain.setValueAtTime(.3,t);g.gain.linearRampToValueAtTime(1,t+seg);s.start(t,MARGEN);s.stop(t+seg+.03)}else s.start(t);
+  let seg=b.duration/r;if(o.bucle){s.loop=true;s.loopStart=MARGEN;s.loopEnd=MARGEN+REDOBLE;seg=o.bucle;g.gain.setValueAtTime(.3,t);g.gain.linearRampToValueAtTime(1,t+seg);s.start(t,MARGEN);s.stop(t+seg+.03)}else{s.start(t);if(o.hasta&&o.hasta<seg){g.gain.setValueAtTime(g.gain.value,t+o.hasta-.3);g.gain.linearRampToValueAtTime(0,t+o.hasta);s.stop(t+o.hasta+.02)}}
   vivos.add(s);s.onended=()=>{vivos.delete(s);g.disconnect()};return seg}
  const elige=l=>{if(l.length<2)return l[0];const k=l.join(),q=l.filter(n=>n!==ult[k]),n=q[Math.floor(Math.random()*q.length)];ult[k]=n;return n};
  /* con sonido quitado o en el cronómetro ciego se da por hecho y no suena nada */
@@ -70,8 +70,8 @@ window.Sonidos=(()=>{
    const s=o.seg||1.5,l=dispara('redoble',{bucle:s});if(!l){pide(['redoble','redoble-fin']);return false}dispara('redoble-fin',{en:s,vol:s<1?.5:.9});agacha(.35,s+.9);return true}
   const e=EFECTOS[nombre];if(!e)return false;const t=vale(e.f);if(!t.length)return false;const hay=t.filter(n=>listo['efectos/'+n]);if(!hay.length){pide(t);return false}
   if(a&&nombre==='bien'&&a.currentTime<finVictoria)return true;/* la fanfarria pequeña no pisa a la grande */
-  const n=elige(hay),d=dispara(n,{ritmo:(o.ritmo||1)*(e.r||1),vol:(e.v||1)*(o.vol===undefined?1:o.vol),en:o.en});if(!d)return false;
-  if(nombre==='victoria')finVictoria=a.currentTime+3.5;if(e.b)agacha(e.b,Math.min(d,5)+(o.en||0));return true}
+  const n=elige(hay),d=dispara(n,{ritmo:(o.ritmo||1)*(e.r||1),vol:(e.v||1)*(o.vol===undefined?1:o.vol),en:o.en,hasta:o.hasta});if(!d)return false;
+  if(nombre==='victoria')finVictoria=a.currentTime+3.5;if(e.b&&!o.sin)agacha(e.b,Math.min(d,5)+(o.en||0));return true}
  const pide=l=>l.forEach(n=>{const r='efectos/'+n;if(!(Date.now()-fallos[r]<20000))abre(r).catch(nada)});
  /* los generados. Llaman a los de comun.js, que solo prueban con suena(): no hay vuelta sin fin */
  const NOTAS=(l,p,d,v)=>l.forEach((f,i)=>tone(f,d,'triangle',v||.18,i*p));
