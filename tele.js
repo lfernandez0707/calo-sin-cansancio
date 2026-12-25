@@ -177,7 +177,7 @@ function emitir(){
  if(G.juego==='busca')G.d.sen=Busca.sentados();
  if(G.juego==='todo')Todo.pon();
  red.decir({t:'e',v:G.v,fase:faseMovil(),juego:G.juego,nombre:g?g.name:'',k:G.k,ronda:G.ronda,seg:quedan(),cap:capitan(),d:secreto()?{q:G.d.q}:G.d,jun:Equipos.puede()?1:0,pe:G.cfg.pe?1:0,isla:Isla.va()?Isla.paraMovil():undefined,susp:secreto()?1:0,rondas:rondas(),llena:G.orden.length>=AFORO?1:0,final:G.final?1:0,uno:unMovil()?1:0,eq:eq.map(e=>({i:e.i,n:e.n,c:e.c,s:e.s})),mq:Object.keys(G.meq||{}).map(Number),
-  pau:G.pausa?1:0,prueba:Probar.paraMovil(),camb:puedeCambiar()?1:0,des:G.desem?1:0,/* en el desempate, quien no juega figura como contestado */
+  pau:G.pausa?1:0,ani:Animar.on()?1:0,prueba:Probar.paraMovil(),camb:puedeCambiar()?1:0,des:G.desem?1:0,/* en el desempate, quien no juega figura como contestado */
   otros:Juntos.con(),fam:familia(),js:lista().map(p=>{const x=mia(p);return {id:p.id,n:p.n,c:p.c,f:p.f,ses:p.ses,s:x&&!Isla.va()?x.s:Rondas.de1(p),pos:x?puestoEn(cl,x):0,si:p.s,e:p.e,...(unMovil()?{m:p.m||[],cp:p.cp||'',listo:p.listo?1:0,ya:p.ya||[]}:{}),...(p.g?{g:p.g,mo:p.mote||'',pm:p.pm?1:0,fe:p.fe}:{}),racha:p.racha||0,on:vivo(p),ok:G.resp[p.id]!==undefined||!!G.desem&&!G.desem.ids.includes(p.id)}}),sig:G.fase==='juicio'?'':textoSeguir(),sal:['ronda','juego'].filter(puedeSaltar)});
 }
 const acabado=()=>!disponibles().length;
@@ -216,6 +216,7 @@ function recuperar(id,nombre){
  delete dudas[id];cambiarId(p.id,id);p.ses='';p.visto=Date.now();toast(p.n+' ha vuelto');refresca();if(G.fase==='juicio')pintar();panel();emitir();return true;
 }
 function oir(m){
+ if(m.t==='anima'){Animar.oye(m);return}/* un gesto suelto: no toca la partida */
  if(typeof m.id!=='string'||m.id.length>40||eligiendo&&m.t!=='hola'||Juntos.oye(m))return;let p=G.j[m.id];
  if(m.t==='hola'){
   /* el sitio es de la última página que lo pide (toma): la pestaña olvidada de antes ya no cuenta como presente */
