@@ -14,3 +14,6 @@
 .salpie{flex:1;display:grid;gap:.15em}.salpie b{font-size:1.1em}.pie .note.salpie{margin-right:auto}
 @media (max-width:860px){.ajs{grid-template-columns:minmax(0,1fr)}.ajf{flex-wrap:wrap}}
 #mando .ajs{font-size:1.1em}
+.entele .sala .pie .btn:not(.big){font-size:.72em}.entele .sala .pie .btn.big{font-size:min(1.5em,2.3vw)}.entele .sala .pie .note.salpie{min-width:0;font-size:.82em;line-height:1.2}
+/* equipos muy llenos: más sitio para los nombres y el código, más recogido */
+.entele .salag:has(.eq>button:nth-of-type(7)){grid-template-columns:minmax(0,1fr) minmax(0,2.5fr)}.entele .salag:has(.eq>button:nth-of-type(7)) .entra{flex-direction:column;align-items:flex-start;gap:.9vh}.entele .salag:has(.eq>button:nth-of-type(7)) .qrbox{width:min(15vw,25vh)}.entele .salag:has(.eq>button:nth-of-type(7)) .entra .q{font-size:min(1.9vw,3.6vh)}.entele .salag:has(.eq>button:nth-of-type(7)) .codigo{font-size:min(3vw,5.4vh)}.entele .eqs[style*="--n:4"]:not(.unos) .eq:has(>button:nth-of-type(7)) button b{font-size:.58em;overflow-wrap:normal}
