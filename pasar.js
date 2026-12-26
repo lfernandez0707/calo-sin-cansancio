@@ -25,7 +25,6 @@ function pasarPinta(){
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="6" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="10" cy="18" r="3"/></g></svg>';document.body.appendChild(b)}
  let m=$('salir');if(!m){m=document.createElement('button');m.id='salir';m.dataset.t='modos';m.textContent='◀ Menú';document.body.appendChild(m)}m.hidden=!G||G.fase==='sala';
  b.hidden=!G||G.fase==='sala';Mando.alPintar()}
-document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.cap=e.target.value;tick();if(['sala','ruleta'].includes(G.fase))pintar();emitir()});
 /* ================= CAMBIAR POR OTRA: la misma ronda con otra pregunta, las veces que haga falta =================
    Vale para todos los juegos sin que hagan nada: plantean la ronda desde plantear() y reparten los papeles con Reglas.turno.
    Antes de plantear se guarda cómo estaba la partida y, desde ahí, a quién le toca cada papel. Al cambiar se vuelve a ese

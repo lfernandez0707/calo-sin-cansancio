@@ -485,7 +485,7 @@ Y n Casa redonda de tela de los pastores de Mongolia=yurta`.trim().split('\n').m
  const juegan0=()=>G.d.b.flatMap(b=>b.ids),neutral=i=>!!i&&!juegan0().includes(i)&&!(porEquipos()&&G.j[i]&&G.d.b.some(b=>b.e===G.j[i].e));/* quien llega tarde a un equipo que juega tampoco es neutral */
  const jueces=()=>{const l=dentro().filter(p=>neutral(p.id));return l.length?l:dentro().filter(p=>G.d.b[1-G.d.tu].ids.includes(p.id))};
  function juezDe(){
-  const l=jueces().map(p=>p.id),R=G.ros;if(!l.length||!R)return '';const va=R.jz.find(i=>l.includes(i));if(va)return va;
+  const l=jueces().map(p=>p.id),R=G.ros;if(!l.length||!R)return '';const jf=Jefe.juez();if(jf&&l.includes(jf)){if(!R.jz.includes(jf))G.rep.juez[jf]=(G.rep.juez[jf]||0)+1;R.jz[neutral(jf)?0:G.d.tu]=jf;return jf}const va=R.jz.find(i=>l.includes(i));if(va)return va;
   const id=Reglas.turno(l,G.rep.juez,G.ult.juez);G.ult.juez=id;R.jz[neutral(id)?0:G.d.tu]=id;return id}
  /* tele.js lo pide cuando el juez se desconecta o se le quita */
  function juez(){if(G.d.est==='va')para();return juezDe()}

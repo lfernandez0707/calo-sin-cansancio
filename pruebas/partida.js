@@ -150,7 +150,23 @@ async function once4(s){
   const libres=[...s.tele.contentDocument.querySelectorAll('.qfam [data-q=fam]:not(:disabled):not(.el)')].slice(0,7).map(b=>b.dataset.i);libres.forEach(i=>s.tl(`.qfam [data-i="${i}"]`));s.tl('[data-q=vuelve]');comprueba(G().sin.length===7,'siete apuntados sin móvil');
   s.tl('[data-q=azar][data-n="4"]');s.tl('[data-q=fin]');comprueba(G().orden.length===4&&lista0(s).map(p=>p.g.length).sort().join()==='2,3,3,3'&&lista0(s).every(p=>p.g.filter(m=>m.t).length===1)&&!G().sin.length,'cuatro equipos (3, 3, 3 y 2), cada uno con un móvil');
   comprueba(lee(s.tele,'sinArb()'),'corrige la tele');s.pausada=false}
+/* el jefe es alguien sin móvil: juzga con el de su equipo, elige el juego y corrige. Se apunta quién ha juzgado cada vez */
+async function jefeSala(s){
+  const antes=s.pausada;await once4(s);s.pausada=true;const T=c=>lee(s.tele,c),G=()=>s.G;s.tl('#app [data-jf=abre]');
+  const i=lista0(s).flatMap(p=>p.g.filter(m=>!m.t))[0].i,de=()=>lista0(s).find(p=>p.g.some(m=>m.i===i)).id;s.tl(`#jfd [data-jf="${i}"]`);
+  comprueba(T('Jefe.juez()')===de()&&T('capitan()')===de(),'el jefe es alguien sin móvil y manda con el de su equipo');const r=s.robots.find(r=>r.M.id===de());
+  comprueba(await hasta(()=>/jefe de la sala/.test(r.q('#mvmando').textContent)&&!s.robots.some(x=>x!==r&&/jefe de la sala/.test(x.q('#mvmando').textContent)),9000),'solo lo ve ese móvil');
+  s.juzga=[];const mira=setInterval(()=>{const g=G();if(g&&g.fase==='juicio')s.juzga.push([g.juego,g.d.juez===de(),!!g.d.vt])},200);
+  T('seguir()');await enFase(s,'ruleta');await hasta(()=>r.q('[data-m=jfv]'),9000,'puede elegir el juego');r.toca('[data-m=jfv]');await hasta(()=>r.q('[data-m=jfj]'),4000);
+  const b=[...r.marco.contentDocument.querySelectorAll('[data-m=jfj]')].at(-1),j=b.dataset.id;r.toca(b);comprueba(await hasta(()=>G().juego===j&&G().fase==='cartel'&&!G().pausa,6000),'sale el que ha elegido: '+j);
+  s.pausada=false;await enFase(s,'reveal',g=>!!g.d.pts&&!g.d.man);s.pausada=true;await hasta(()=>r.q('#mvmando [data-m=jfv]'),9000,'puede corregir');r.toca('#mvmando [data-m=jfv]');
+  const x=lista0(s).find(p=>!(G().d.pts[p.id]>0))||lista0(s).at(-1),q=`[data-m=jfc][data-id="${x.id}"]`;await hasta(()=>r.q(q),4000);const mal=G().d.pts[x.id]>0;r.toca(q+`[data-v="${mal?'n':'s'}"]`);
+  comprueba(await hasta(()=>mal?!G().d.pts[x.id]:G().d.pts[x.id]>0,6000),'corrige a '+x.n+(mal?': no vale':': vale')+' ('+G().juego+')');comprueba(!G().pausa,'y la partida sigue');
+  const k=JSON.stringify(G().cfg.jf);await s.recargaTele();comprueba(JSON.stringify(G().cfg.jf)===k&&T('Jefe.juez()')===de(),'al recargar la tele sigue siendo el jefe');s.pausada=antes&&false;
+  await enFase(s,'podio');clearInterval(mira);const ju=[...new Set(s.juzga.map(x=>x[0]))];comprueba(ju.length&&s.juzga.every(x=>x[1]&&!x[2]),'siempre ha juzgado el jefe y no se ha votado: '+ju.join(', '))}
 const CASOS={
+ jefe:{t:'El jefe de la sala: reto, busca y quién',n:4,tope:400,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['reto','busca','quien'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['reto','busca','quien']},eventos:jefeSala},
+ jefe2:{t:'El jefe de la sala: subasta y en persona',n:4,tope:500,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['subasta','c_torre','c_anuncio'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['subasta','c_torre','c_anuncio']},eventos:jefeSala},
  'once-cuatro':{t:'11 personas en 4 equipos, un móvil por equipo, y corrige la tele',n:4,tope:300,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['cerca','pesa','precio'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['cerca','pesa','precio']},eventos:once4},
  'once-cuatro2':{t:'11 personas en 4 equipos, un móvil por equipo, y corrige la tele: los de pulsar',n:4,tope:400,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['pulsador','letras','quien'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['pulsador','letras','quien']},eventos:once4},
  mando:{t:'El mando de la tele con móviles: parada, respuestas que llegan tarde, anular, recargar con el panel abierto, cambiar de minijuego y decir quién gana',n:4,tope:200,op:{antes:"G.cfg.juegos=['cerca','linea'];emitir()",juegos:['cerca','linea'],irregular:true},async eventos(s){

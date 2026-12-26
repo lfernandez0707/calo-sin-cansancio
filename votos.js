@@ -17,7 +17,7 @@ const Votos=(()=>{
   const e=van.map(i=>(G.j[i]||{}).e),f=l.filter(p=>!e.includes(p.e));return(f.length?f:l).map(p=>p.id)}
  /* justo antes de fase('juicio'): true si se vota */
  function abre(){
-  const t=tipo();if(!sinArb()||!t||!dentro().length)return false;
+  const t=tipo();if(!seVota()||!t||!dentro().length)return false;
   G.vot={};fin=0;Object.assign(G.d,{vt:t,hv:{},juez:''});if(t==='cara'&&gusto(G.juego)){const l=publico();if(l.length)G.d.solo=l;else delete G.d.solo}else delete G.d.solo;
   G.tot=SEG[t];G.hasta=Date.now()+G.tot*1000;return true}
  const votan=()=>dentro().filter(p=>!G.d.solo||G.d.solo.includes(p.id)),listos=()=>votan().filter(p=>G.vot[p.id]&&G.vot[p.id].f).length;
@@ -68,5 +68,5 @@ const Votos=(()=>{
  Object.assign(ACM,{vtuno:b=>pon([b.dataset.id],1),vtlisto:()=>pon(mio()?W.x:[],1),vtotra:()=>pon(W?W.x:[],0),
   /* la estrella es solo una, y lo que no vale no puede ser lo más original */
   vtmas:b=>{const c=b.dataset.id,l=mio()?W.x:[],si=!l.includes(c);let q=l.filter(x=>x!==c);if(si){if(c[0]==='o'&&E.d.vt==='busca')q=q.filter(x=>x[0]!=='o'&&x!=='n:'+c.slice(2));if(c[0]==='n'&&E.d.vt==='busca')q=q.filter(x=>x!=='o:'+c.slice(2));q.push(c)}pon(q,0)}});
- {const j=juego('reto'),p=j.pasos;Object.defineProperty(j,'pasos',{configurable:true,get:()=>sinArb()?p.map(x=>x.startsWith('El jurado')?'Tacháis entre todos, en el móvil: cae lo que tache más de la mitad.':x):p})}
+ {const j=juego('reto'),p=j.pasos;Object.defineProperty(j,'pasos',{configurable:true,get:()=>seVota()?p.map(x=>x.startsWith('El jurado')?'Tacháis entre todos, en el móvil: cae lo que tache más de la mitad.':x):p})}
  return{abre,va,oye,vence,cierra,late,nota,movil,gusto}})();

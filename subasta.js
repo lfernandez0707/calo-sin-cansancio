@@ -165,8 +165,8 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
    d.est='listos';d.c=0;d.ok=0;d.queda=0;d.juez=juez();reloj0(LISTOS);fase('juicio')}}
  /* el juez rota y nunca es del bando que actúa. Si no queda nadie con móvil, se lleva desde la tele */
  const jueces=()=>dentro().filter(p=>!G.d.act.includes(p.id));
- function juez(){if(G.turno&&G.turno.rol==='juez')devolver();G.d.sq=0;const l=jueces();return l.length?turnoDe('juez',l):''}
- const relevo=()=>!mia()||jueces().length>0;
+ function juez(){if(G.turno&&G.turno.rol==='juez')devolver();G.d.sq=0;if(Jefe.juez())return Jefe.juez();const l=jueces();return l.length?turnoDe('juez',l):''}
+ const relevo=()=>!mia()||jueces().length>0||!!Jefe.juez();
  const logrado=()=>G.d.rt.t==='c'?G.d.c>=manda0().v:!!G.d.ok;
  const ve=()=>{pintar();emitir()};
  function arranca(seg){const d=G.d;d.est='va';reloj0(seg||(d.rt.t==='a'?manda0().v:d.rt.s));music('tension');tone(880,.4,'triangle',.25);ve()}
@@ -282,7 +282,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
  JUEGOS.at(-1).mando={contestan:()=>G.fase==='votar'?lista().filter(p=>!(G.d.act||[]).includes(p.id)).map(p=>p.id):[],valida:1,
   bandos:()=>{const a=G.d.act||[];return a.length?[{n:G.d.quien,c:color(),ids:a},{n:'los demás',ids:lista().map(p=>p.id).filter(i=>!a.includes(i))}]:[]},
   recalcula:(R,s,q)=>{const d=G.d;if(d.nula||!manda0()||!d.res)return{};if(s.some(i=>d.act.includes(i)))logra(1);else if(q.some(i=>d.act.includes(i)))logra(0);d.res=Object.fromEntries(Object.entries(R).filter(([i,v])=>(v==='si'||v==='no')&&!d.act.includes(i)));s.forEach(i=>{if(!d.act.includes(i))d.res[i]=logrado()?'si':'no'});paga();return null},
-  turno:()=>{const d=G.d;if(!mia()||!['votar','juicio'].includes(G.fase))return[];return[{k:'act',t:'Actúa',va:d.prota,l:lista().map(p=>[p.id,p.n])},...(G.fase==='juicio'?[{k:'jz',t:'Hace de juez',va:d.juez,l:jueces().map(p=>[p.id,p.n])}]:[])]},
+  turno:()=>{const d=G.d;if(!mia()||!['votar','juicio'].includes(G.fase))return[];return[{k:'act',t:'Actúa',va:d.prota,l:lista().map(p=>[p.id,p.n])},...(G.fase==='juicio'?[{k:'jz',t:'Hace de juez',va:d.juez,l:(Jefe.juez()?dentro():jueces()).map(p=>[p.id,p.n])}]:[])]},
   pon:(k,i)=>{const d=G.d;if(k==='jz'){d.juez=i;d.sq=0;ve();return}
    d.act.forEach(x=>delete G.resp[x]);d.prota=i;d.act=bando(i);d.quien=nombre(i);G.ult.sub=i;d.pu=[{id:i,v:manda0().v,n:d.quien},...d.pu.slice(1)];if(d.res)d.act.forEach(x=>delete d.res[x]);if(G.fase==='votar')d.act.forEach(x=>G.resp[x]='actúa');else{d.est='listos';d.c=0;d.ok=0;d.queda=0;d.juez=juez();reloj0(LISTOS)}ve()},
   mas:()=>{const d=G.d;if(!mia())return[];if(G.fase==='jugar'&&manda0())return[{t:'Quitar la última puja',f:()=>{d.act.forEach(x=>delete G.resp[x]);d.pu.shift();const m=manda0();d.prota=m?m.id:'';d.act=m?bando(m.id):[];d.quien=m?m.n:'';d.act.forEach(x=>G.resp[x]=m.v);if(!m)delete d.prota;reloj0(s(PUJA));ve()}}];
