@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De quién son las fotos · El cuñado sabelotodo</title>
+<link rel="icon" href="img/icono192.png">
+<style>
+ body{margin:0;padding:24px max(16px,4vw) 48px;font:17px/1.4 Vollkorn,Georgia,serif;background:#f4e5bf;color:#1b120c}
+ h1{font-size:1.7em;line-height:1.15;margin:0 0 .3em;color:#a8261c}p{max-width:62ch;margin:0 0 1em}a{color:#1b120c}
+ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+ li{font-size:.82em;overflow-wrap:anywhere}img{display:block;width:100%;height:auto;aspect-ratio:3/2;border:3px solid #1b120c;border-radius:12px;box-sizing:border-box;background:#ead3a0;margin-bottom:.35em}
+</style>
+</head>
+<body>
+<h1>De quién son las fotos</h1>
+<p>Las fotos de «¿Qué pesa más?» y «El precio justo» son libres. Se han recortado, reducido y pasado a WebP. Las marcas son de sus dueños.</p>
+<ul id="l"><li>Cargando…</li></ul>
+<script>
+/* sale de img/fotos/CREDITOS.md, una foto por línea: - `foto.webp`: [título](enlace), autor, [licencia](enlace) */
+fetch('img/fotos/CREDITOS.md').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+ const l=document.getElementById('l');l.textContent='';
+ for(const x of t.split(/\r?\n/)){
+  const m=/^- `(.+?)`: \[(.+?)\]\((https:\/\/\S+)\), (.*), (?:\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|([^,]+))$/.exec(x);if(!m)continue;
+  const li=document.createElement('li'),i=new Image(),a=(t,h)=>{const e=document.createElement('a');e.textContent=t;e.href=h;e.target='_blank';e.rel='noopener';return e};
+  i.loading='lazy';i.width=720;i.height=480;i.alt='';i.src='img/fotos/'+m[1];
+  li.append(i,a(m[2],m[3]),' · '+m[4]+' · ',m[5]?a(m[5],m[6]):/public domain/i.test(m[7])?'Dominio público':m[7]);l.append(li)}
+}).catch(()=>{document.getElementById('l').innerHTML='<li>No se han podido cargar. Están en <a href="img/fotos/CREDITOS.md">CREDITOS.md</a>.</li>'});
+</script>
+</body>
+</html>

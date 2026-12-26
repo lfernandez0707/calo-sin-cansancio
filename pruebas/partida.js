@@ -601,7 +601,7 @@ const CASOS={
   es(pt([9,5,7],4.1,3),{j1:2},'si se pasan todos, 2 para quien menos');es(pt([3,2,9],4.1,3,'€',1),{j0:5},'por equipos solo cobra el mejor');es(pt([3,3,9],4.1,3,'€',1),{j0:3,j1:3},'por equipos, empate: 3');
   es(pt([64500,60000],65000,2,'pts'),{j0:8,j1:1},'en cifras grandes vale un 1 %');es(pt([0.3,0.1],0.3,2),{j0:8,j1:1},'los decimales no hacen pasarse a quien lo clava');
   /* los productos y su reparto */
-  const P=T('Precio.P');comprueba(P.length>=70&&new Set(P.map(p=>p.id)).size===P.length&&P.every(p=>p.a>0&&p.e&&p.n&&p.d)&&P.filter(p=>p.an).length>=10&&P.every(p=>p.an?p.s:p.t),`${P.length} productos sin repetir, ${P.filter(p=>p.an).length} de antes`);
+  const P=T('Precio.P');comprueba(P.length>=70&&new Set(P.map(p=>p.id)).size===P.length&&P.every(p=>p.a>0&&p.n&&p.d&&T('FotoObj').hay(p.n))&&P.filter(p=>p.an).length>=10&&P.every(p=>p.an?p.s:p.t),`${P.length} productos sin repetir, ${P.filter(p=>p.an).length} de antes`);
   for(const [dur,n] of[['corta',3],['larga',3],['normal',3]]){const jug=T(`(()=>{const g=localStorage.getItem('calo-precios'),o=G,l=[];localStorage.removeItem('calo-precios');try{for(let p=0;p<1500;p++){const x=[];G={...o,cfg:{...o.cfg,dur:'${dur}'},hechos:{length:p+1},prt:null};for(let r=1;r<=${n};r++){G.ronda=r;const d=Precio.plantea();x.push({m:d.m,u:d.u,it:d.it.map(i=>i.n+'|'+(d.u==='pts'?d.s:'')),a:G.it.a,pr:G.it.pr,ok:G.it.ok,mas:d.mas,s:d.s})}l.push(x)}}finally{G=o;if(g)localStorage.setItem('calo-precios',g);else localStorage.removeItem('calo-precios')}return l})()`);
   comprueba(jug.every(x=>x.length===n&&x.every((o,i)=>(o.m==='cesta')===(i===n-1)&&(!i||o.m!==x[i-1].m))),dur+': precio y duelo se alternan, y el escaparate al final');
   comprueba(jug.every((x,i)=>{const de=o=>o.flatMap(r=>r.it),y=de(x),z=i?de(jug[i-1]):[];return new Set(y).size===y.length&&!y.some(k=>z.includes(k))}),dur+', 1.500 partidas seguidas: nada se repite en la partida ni en la siguiente');
@@ -818,7 +818,7 @@ const CASOS={
  pesa:{t:'¿Qué pesa más?: las cifras no salen antes de tiempo, la racha, recargas a mitad de la cadena y alguien que se va',n:4,op:{antes:"G.cfg.juegos=['pesa'];emitir()",juegos:['pesa'],irregular:true},async eventos(s){
   const T=c=>lee(s.tele,c),ids=new Map(s.robots.map(r=>[r,r.M.id])),id=r=>ids.get(r);/* quien se va no contesta por su nombre */
   /* las parejas y su reparto */
-  const P=T('Pesa.P'),TE=T('Pesa.TEMA');comprueba(P.length>=100&&new Set(P.map(p=>p.id)).size===P.length&&P.every(p=>TE[p.t]&&p.l.length===2&&p.l.every(o=>o.e&&o.n&&o.c)&&p.l[0].n!==p.l[1].n),P.length+' parejas completas y sin repetir');
+  const P=T('Pesa.P'),TE=T('Pesa.TEMA');comprueba(P.length>=100&&new Set(P.map(p=>p.id)).size===P.length&&P.every(p=>TE[p.t]&&p.l.length===2&&p.l.every(o=>o.n&&o.c&&T('FotoObj').hay(o.n))&&p.l[0].n!==p.l[1].n),P.length+' parejas completas y sin repetir');
   /* donde las dos cifras son números sueltos con la misma unidad, la primera gana de verdad */
   const num=c=>{const m=/^(?:unos |unas |casi |más de |menos de |hasta )?([\d.]+(?:,\d+)?) ?(.*)$/.exec(c);return m&&[+m[1].replace(/\.(?=\d{3})/g,'').replace(',','.'),m[2]]};let vistas=0;
   const mal=P.filter(p=>{const [a,b]=p.l.map(o=>num(o.c));if(!a||!b||a[1]!==b[1])return false;vistas++;return p.t==='viejo'&&!a[1].startsWith('millones')?a[0]>=b[0]:a[0]<=b[0]});comprueba(vistas>70&&!mal.length,`${vistas} parejas con las cifras comparadas${mal.length?': mal '+mal.map(p=>p.id).join(' | '):''}`);

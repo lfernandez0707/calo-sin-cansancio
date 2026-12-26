@@ -26,16 +26,16 @@ const res=[];
  [1,2,3].forEach(k=>A(l.filter(x=>+x[0]===k).length>=28,'todo, pocas del nivel '+k));unicas(l.map(x=>x[1]),'todo');res.push(`todo ${l.length}`)}
 /* ---- qué pesa más ---- */
 {const l=filas('pesa.js','const P=`'),T={};
- l.forEach(x=>{A.equal(x.length,7,x.join('|'));x.forEach(t=>A(t.trim(),x.join('|')));T[x[0]]=(T[x[0]]||0)+1;[x[2],x[5]].forEach(t=>limpio(t,64,'pesa'));[x[3],x[6]].forEach(t=>limpio(t,40,'pesa, cifra'));A.notEqual(llana(x[2]),llana(x[5]))});
+ l.forEach(x=>{A.equal(x.length,5,x.join('|'));x.forEach(t=>A(t.trim(),x.join('|')));T[x[0]]=(T[x[0]]||0)+1;[x[1],x[3]].forEach(t=>limpio(t,64,'pesa'));[x[2],x[4]].forEach(t=>limpio(t,40,'pesa, cifra'));A.notEqual(llana(x[1]),llana(x[3]))});
  A(l.length>=100);Object.entries(T).forEach(([t,n])=>{A('peso dura alto largo grande rapido viejo hay'.split(' ').includes(t),t);A(n>=5,'pesa, pocas de '+t)});
- unicas(l.map(x=>[x[0],...[x[2],x[5]].map(llana).sort()].join(' ')),'pesa');res.push(`pesa ${l.length}`)}
+ unicas(l.map(x=>[x[0],...[x[1],x[3]].map(llana).sort()].join(' ')),'pesa');res.push(`pesa ${l.length}`)}
 /* ---- el porcentaje ---- */
 {const l=filas('porc.js','const P=`');
  l.forEach(x=>{A.equal(x.length,6,x.join('|'));limpio(x[1],115,'porc');pregunta(x[1],'porc');A(/^\d{1,2}$/.test(x[2])&&+x[2]>0,x[1]);A(x[3].trim()&&x[4].trim(),x[1]);A(/^20\d\d$/.test(x[5]),x[1])});
  A(l.length>=50);const q=l.map(x=>+x[2]),medio=q.filter(v=>v>40&&v<60).length;A(medio<l.length*.4,'porc: casi todas por la mitad');unicas(l.map(x=>x[1]),'porc');res.push(`porc ${l.length}`)}
 /* ---- la línea del tiempo (el resto, en linea.cjs) y el precio ---- */
 {const l=filas('linea.js','const RONDAS=`');l.forEach(x=>{A.equal(x.length,4,x.join('|'));A.equal(x[3].split(';').length,4,x[3])});res.push(`línea ${l.length}`)}
-{const l=filas('precio.js','const P=`');l.forEach(x=>{A(x.length===5||x.length===6,x.join('|'));A(Number(String(x[4]).replace(',','.'))>0,x.join('|'))});res.push(`precio ${l.length}`)}
+{const l=filas('precio.js','const P=`');l.forEach(x=>{A(x.length===4||x.length===5,x.join('|'));A(Number(String(x[3]).replace(',','.'))>0,x.join('|'))});res.push(`precio ${l.length}`)}
 /* ---- el rosco: la solución empieza por su letra (o la contiene, con *) y no se escapa en la definición ---- */
 {const sl=t=>llana(String(t).replace(/ñ/gi,'n')),C={},l=filas('rosco.js','const BANCO=`').map(x=>x.join('|'));
  l.forEach(x=>{const m=/^(\S) ([fn]) (\*?)(.+)=(.+)$/.exec(x);A(m,x);const[,le,n,est,def,sol]=m,k=le+n;C[k]=(C[k]||0)+1;A(def.length<=90,'rosco, larga: '+def);
@@ -46,10 +46,14 @@ const res=[];
 {const l=plano(N.reto);l.forEach(t=>{limpio(t,75,'reto');A(!/[.?!]$/.test(t),t)});A(l.length>=110);unicas(l,'reto');res.push(`reto ${l.length}`)}
 {const l=plano(N.quien);l.forEach(x=>{pregunta(x.q,'quién');A(x.m,x.q)});A(l.length>=100);unicas(l.map(x=>x.q),'quién');res.push(`quién ${l.length}`)}
 {const m=/const IDEAS=\[([^\]]*)\]/.exec(lee('dibujo.js'));A(m);const l=vm.runInNewContext('['+m[1]+']');l.forEach(t=>limpio(t,60,'dibujo'));A(l.length>=80);unicas(l,'dibujo');res.push(`dibujo ${l.length}`)}
-/* cada foto existe, pesa poco, tiene créditos y es de algo que está en un banco; y no sobra ninguna en la carpeta */
-{const l=filas('foto-objeto.js','LISTA=`'),dir=path.join(__dirname,'..','img/fotos'),cr=lee('img/fotos/CREDITOS.md'),hay=new Set([...filas('precio.js','const P=`').map(x=>x[2]),...filas('pesa.js','const P=`').flatMap(x=>[x[2],x[5]])]),de=new Set();
- l.forEach(([f,...n])=>{A(fs.statSync(path.join(dir,f+'.webp')).size<=60*1024,'foto grande: '+f);A(cr.includes('`'+f+'.webp`'),'foto sin créditos: '+f);A(n.length,f);n.forEach(x=>{A(hay.has(x),'foto de algo que no está: '+x);A(!de.has(x),'dos fotos: '+x);de.add(x)})});
- fs.readdirSync(dir).filter(f=>f.endsWith('.webp')).forEach(f=>A(l.some(x=>x[0]+'.webp'===f),'foto sin usar: '+f));res.push(`fotos ${l.length}`)}
+/* toda cosa de «¿Qué pesa más?» y «El precio justo» tiene su foto: existe, mide 720×480, pesa poco y lleva autor, licencia libre y enlace; las dos de una pareja son distintas, y no sobra ninguna */
+{const l=filas('foto-objeto.js','LISTA=`'),dir=path.join(__dirname,'..','img/fotos'),cr=new Map(lee('img/fotos/CREDITOS.md').split(/\r?\n/).filter(x=>x.startsWith('- `')).map(x=>[x.slice(3,x.indexOf('.webp`')),x])),pares=filas('pesa.js','const P=`').map(x=>[x[1],x[3]]),hay=new Set([...filas('precio.js','const P=`').map(x=>x[1]),...pares.flat()]),de=new Map();let kb=0;
+ const mide=b=>{const t=b.toString('latin1',12,16);return t==='VP8 '?[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383]:t==='VP8X'?[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1]:t==='VP8L'?[(b.readUInt32LE(21)&16383)+1,(b.readUInt32LE(21)>>14&16383)+1]:[]};
+ l.forEach(([f,...n])=>{const b=fs.readFileSync(path.join(dir,f+'.webp'));kb+=b.length/1024;A(b.length<=45*1024,'foto grande: '+f);A.equal(mide(b).join('×'),'720×480','medida de '+f);
+  A(cr.has(f),'foto sin créditos: '+f);A(/\]\(https:\/\/\S+\), .*\S, .*(public domain|dominio público|\bPD\b|CC0|CC BY(-SA)? \d|no restrictions)/i.test(cr.get(f))&&!/BY-N[CD]|-N[CD]\b/.test(cr.get(f)),'créditos o licencia de '+f+': '+cr.get(f));
+  A(n.length,f);n.forEach(x=>{A(hay.has(x),'foto de algo que no está: '+x);A(!de.has(x),'dos fotos: '+x);de.set(x,f)})});
+ const sin=[...hay].filter(x=>!de.has(x));A(!sin.length,'sin foto: '+sin.join(' | '));pares.forEach(([a,b])=>A(de.get(a)!==de.get(b),'la misma foto en los dos lados: '+a+' / '+b));
+ fs.readdirSync(dir).filter(f=>f.endsWith('.webp')).forEach(f=>A(l.some(x=>x[0]+'.webp'===f),'foto sin usar: '+f));[...cr.keys()].forEach(f=>A(l.some(x=>x[0]===f),'créditos de una foto que no está: '+f));res.push(`fotos ${l.length} para ${hay.size} cosas, ${Math.round(kb/l.length)} KB de media`)}
 /* ---- sacar de verdad: con el historial vacío, cien seguidas y ninguna repetida ---- */
 {const ya=new Set();for(let i=0;i<100;i++){const x=P.cerca(1+i%3);A(!ya.has(x.q),'sale dos veces: '+x.q);ya.add(x.q)}}
 console.log(res.join(' · ')+'. Todo bien');
