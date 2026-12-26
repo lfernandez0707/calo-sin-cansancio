@@ -100,7 +100,7 @@ Di algo que la gente se deja en un restaurante > paraguas, móvil, chaqueta/abri
 Di algo que haría un pingüino de vacaciones > nadar/bañarse, tomar el sol/sol, comer helado/helado, pescar/pescado, pasar calor/calor, esquiar/nieve, hacerse fotos/fotos, dormir, buscar hielo/hielo, pasear/andar
 Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, bailar, correr, pisar uvas/uvas, nadar, saltar, frenar/conducir, hacer cosquillas/cosquillas, pedalear/bici
 `.trim().split('\n').map(l=>{const [q,r]=l.split(' > ');return{q,r:r.split(', ').map(a=>a.split('/'))}});
- const CASILLAS=6,FALLOS=3,ROBO=3,SEG={escribe:75,panel:25,robo:30},LADOS=[{n:'Los del turrón',c:'#a8261c'},{n:'Los del mazapán',c:'#28506e'}];
+ const CASILLAS=6,FALLOS=3,ROBO=3,SEG={escribe:75,panel:30,robo:30},LADOS=[{n:'Los del turrón',c:'#a8261c'},{n:'Los del mazapán',c:'#28506e'}];
 
  /* ---- comparar respuestas: sin mayúsculas, tildes, artículos ni plurales ---- */
  const VACIAS=new Set('el la los las un una unos unas de del al a mi mis tu tus su sus y e o con en para por que muy mucho mucha muchos muchas mas lo se me es son'.split(' '));
@@ -243,8 +243,7 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
  const caras=ids=>ids.map(i=>G.j[i]).filter(Boolean).slice(0,8).map(p=>caraDe(p)).join('');
  function tele(){
   const d=G.d,s=d.paso;let c,b='';
-  if(s==='escribe'){c=`<div class="card enq"><p class="note">Contestad en el móvil, cada cual lo suyo</p><ol>${d.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><p class="note">Nadie sabrá quién ha puesto qué.</p></div>`;
-   b=`<button class="btn sm ghost otra" data-t="otra">Cambiar ${d.qs.length>1?'preguntas':'pregunta'}</button>`}
+  if(s==='escribe'){c=`<div class="card enq"><p class="note">Contestad en el móvil, cada cual lo suyo</p><ol>${d.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><p class="note">Nadie sabrá quién ha puesto qué.</p></div>`}
   else{
    const p=G.j[d.va],u=d.ult,ult=u?u.rep?`<p class="enu">«${esc(u.tx)}» ya se había dicho. Otra.</p>`:u.ok?`<p class="enu si">¡${esc(u.tx)}, está!</p>`:`<p class="enu no">${u.tx?`«${esc(u.tx)}» no está.`:'Sin respuesta.'}</p>`:'';
    const quien=s==='panel'&&p?`<div class="prota">${caraDe(p)}<span>${esc(d.bn.n)===esc(d.per)?'Le toca a':esc(d.bn.n)+' · Le toca a'}<b>${esc(d.per)}</b></span></div>`
@@ -300,7 +299,7 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
   if(E.cap!==M.id||!E.d.ab)return '';if(!jun)return '<button class="btn ghost" data-m="enjun">Juntar dos parecidas</button>';const s=jun.slice(1);
   return `<p>${s?'Toca otra que sea lo mismo que «'+esc(s)+'».':'Toca las dos que son lo mismo.'}</p><div class="enj">${[...E.d.ab,...(E.d.otras||[])].filter(Boolean).map(o=>`<button data-m="enuna" data-v="${esc(o.tx)}" aria-pressed="${s===o.tx}">${esc(o.tx)}</button>`).join('')}</div><button class="btn ghost" data-m="enjun">Dejarlo así</button>`}
 
- JUEGOS.push({id:'encuesta',min:3,seg:110,name:'La encuesta',wl:['La','encuesta'],color:'#0f7a68',grupo:'movil',que:'Contestad y adivinad lo que más ha dicho la familia',tono:['risa'],
+ JUEGOS.push({id:'encuesta',min:3,seg:125,name:'La encuesta',wl:['La','encuesta'],color:'#0f7a68',grupo:'movil',que:'Contestad y adivinad lo que más ha dicho la familia',tono:['risa'],
   pasos:['Contestáis en el móvil unas preguntas cortas. Nadie sabrá quién ha puesto qué.','Se sortean dos bandos. Uno adivina lo más dicho; los huecos se rellenan con respuestas «de la casa», que son nuestras.','Cada acierto da 1 turrón a todo el bando, hasta 5.','A los tres fallos hay robo: los demás escriben una que falte y quien acierta gana 3 turrones.'],
   eq:['Cada equipo contesta en su móvil unas preguntas cortas, una respuesta por persona. Nadie sabrá quién ha puesto qué.','Un equipo adivina lo más dicho. Los huecos se rellenan con respuestas «de la casa», que son nuestras.','Cada acierto da 1 turrón al equipo, hasta 5.','A los tres fallos hay robo: los demás equipos escriben una que falte y quien acierta gana 3 turrones.']});
  /* urna con papeletas y una lupa que cotillea */

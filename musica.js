@@ -74,10 +74,8 @@ function panelMusica(){
  if(!d.open)d.showModal();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-mus]'))panelMusica()});
-/* en la tele, siempre a mano: abajo a la izquierda, o con la tecla S */
-{const pon=()=>{if(!document.body.classList.contains('entele')||document.getElementById('sonido'))return;const b=document.createElement('button');b.id='sonido';b.dataset.mus='';b.title='Sonido (tecla S)';b.setAttribute('aria-label','Sonido: música y comentarios');
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16 8.500q3 3.500 0 7M18.500 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';document.body.append(b)};setInterval(pon,500);
- addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='s'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!document.body.classList.contains('entele')||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;e.preventDefault();panelMusica()})}
+/* en la tele, desde «Ajustes» (ajustes.js) o con la tecla S */
+addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='s'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!document.body.classList.contains('entele')||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;e.preventDefault();panelMusica()});
 /* y desde el móvil que lleva el mando (movil.js): {a:'vm'|'ve'|'vv',v:0-100}, {a:'voz'} o {a:'mudo'} */
 function oyeSonido(m){
  if(['vm','ve','vv'].includes(m.a)&&m.v>=0&&m.v<=100)volumen(m.a,Math.round(m.v)/100);else if(m.a==='voz'&&!!m.v!==Voz.puesta())Voz.cambia();else if(m.a==='mudo')silencio(!!m.v);else return;

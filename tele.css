@@ -3,14 +3,9 @@
 .entele .note,.entele .status{font-size:.95em}
 .entele .btn.sm{font-size:.95em}
 .entele .hoja,.entele .podium{padding:2.6vh 3vw}
-/* sitio de los botones fijos: --der, arriba a la derecha («Pantalla completa» y pasar); --izq, abajo a la izquierda («◀ Menú»).
-   Se dice aquí una vez y cada pantalla lo gasta en su cabecera o en su pie */
-.entele{--der:0px;--izq:0px}
-body.entele:is(:has(#llena:not([hidden])),:has(#pasar:not([hidden]))){--der:64px}body.entele:has(#llena:not([hidden])):has(#pasar:not([hidden])){--der:122px}
-body.entele:has(#salir:not([hidden])){--izq:calc(26px + max(74px,6vw))}
-.entele #llena{top:calc(1.2vh + 14px);right:calc(1vw + 16px);min-height:44px;padding:0 14px;font-size:17px;box-shadow:3px 4px 0 #221c1566}
+/* sitio del botón fijo, arriba a la derecha (#pasar: mando y ajustes). Se dice aquí una vez y cada pantalla lo gasta en su cabecera */
+.entele{--der:0px}body.entele:has(#pasar:not([hidden])){--der:64px}
 .entele :is(.ghead,.fecha,.cartel .titj){padding-right:var(--der)}.entele :is(.ghead,.fecha){min-height:52px}.entele .sala h1{padding-inline:190px}
-body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .ghead{align-items:center;flex-wrap:nowrap}.entele .ghead{padding-bottom:.25em;gap:.3em 1em}.entele .ghead h2{font-size:min(3.2vw,5.6vh);flex:1 1 auto}
 .ghead .note{flex:none;font-size:1em}
 .dobles{display:inline-block;font:400 1em var(--maq);color:var(--cr);background:var(--red);padding:.3em .6em .1em;transform:rotate(-1.5deg)}
@@ -146,9 +141,8 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 .reps.muchos>div{width:calc(var(--z,1)*5.4em)}.reps.muchos .cara{height:calc(var(--z,1)*min(16vh,4.6em))}.reps.muchos .inc{font-size:calc(var(--z,1)*3.3em)}
 /* pasar o saltar: siempre en la esquina; el de pantalla completa se aparta a su izquierda */
 #pasar{position:fixed;z-index:40;top:calc(1.2vh + 14px);right:calc(1vw + 16px);width:48px;height:48px;padding:9px;border:4px solid var(--ink);border-radius:50%;background:var(--cr);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}#pasar svg{display:block;width:100%;height:100%}#pasar[hidden]{display:none}
-.entele:has(#pasar:not([hidden])) #llena{right:calc(1vw + 74px)}
 #dpasa{width:min(92vw,680px);background:var(--bg);color:var(--ink);border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;padding:1.2em 1.4em;font-size:clamp(17px,2.7vh,30px)}#dpasa::backdrop{background:#1a120bcc}#dpasa h2{font-size:1.7em}#dpasa .ops{display:grid;gap:.7em;margin-top:.8em}#dpasa .btn{width:100%}#dpasa .btn:disabled{opacity:.4}
-#elmando{font:inherit;padding:.2em .4em;border:2px solid var(--ink);border-radius:8px;background:#fffaf0;max-width:14em}
+
 /* apartado «Juegos» */
 .mzs{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;font-size:.86em}.mzs span{margin-left:.6em;font-style:italic}.mzs .btn:disabled{opacity:.4}
 #pand .jgs button{opacity:1;grid-template-columns:1.5em 2.9em minmax(0,1fr);background:#fffaf0}#pand .jgs .ck{grid-row:1/4;align-self:center;display:grid;place-items:center;width:1.35em;height:1.35em;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--cr);font:800 1em/1 var(--txt)}#pand .jgs .on .ck{background:var(--red)}
@@ -163,9 +157,7 @@ body.entele:not(:has(#llena:not([hidden]))) .sala h1{padding-inline:0}
 
 /* la ruleta, más larga y frenando poco a poco (el tiempo lo acompaña girar() en tele.js) */
 .entele .wheel{transition:transform 8.8s cubic-bezier(.16,.5,.12,1)}
-/* salir al menú, siempre a mano menos en la sala, que ya lo lleva entre sus botones */
-#salir{position:fixed;left:10px;bottom:8px;z-index:44;padding:.35em .8em;border:3px solid var(--ink);border-radius:12px;background:#1f6f78;color:var(--cr);font:800 clamp(14px,1.1vw,20px) Vollkorn,serif;cursor:pointer}#salir[hidden]{display:none}#salir:focus-visible{outline:4px solid var(--yel)}
-.entele #fichas{box-sizing:border-box;padding-left:max(1vw,var(--izq))}.entele:has(#fichas[hidden]) :is(.hoja,.podium) .pie{padding-left:max(0px,var(--izq) - 3vw)}
+.entele #fichas{box-sizing:border-box}
 /* mesa muy llena: el nombre entero, en dos líneas si hace falta */
 #fichas.muchos:not(.caras) .fi{padding-inline:.3em;gap:.2em}
 #fichas.muchos:not(.caras) .fi span{font-size:.62em;white-space:normal;line-height:1;overflow-wrap:anywhere;text-overflow:clip}

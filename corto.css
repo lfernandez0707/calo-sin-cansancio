@@ -196,7 +196,6 @@ body.entele:is([data-fase=ruleta],[data-fase=gira],[data-fase=podio]) .btn.ghost
 .entele .card .filas:not(.densas):has(.fl:nth-child(9)){gap:.25em .4em;margin-top:.1em}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) b{font-size:.94em}
 .entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo{display:block;line-height:1.12}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo b{margin-right:.4em}.entele .card .filas:not(.densas):has(.fl:nth-child(9)) .largo i{float:right;margin-left:.3em}
 /* el botón de pantalla completa ya es un icono: el título de la sala cabe en una línea también a 1024 */
-body.entele:has(#llena:not([hidden])) .sala h1{padding-inline:70px}
 /* móvil tumbado: «Enviar» no tapa los campos y el año cabe entero */
 @media (orientation:landscape) and (max-height:500px){.enmovil:not(.teclado) .manda{position:static}.yr .btn{width:48px}.mov .yr input{font-size:24px;padding-inline:.2em;text-align:center}}
 /* nombre en letra estrecha: junto a la cifra y los turrones, la gorda lo partía */

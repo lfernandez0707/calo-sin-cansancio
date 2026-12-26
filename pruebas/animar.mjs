@@ -46,7 +46,7 @@ v=await ve(otro);nota(v.n===0,'quien contesta no tiene gestos en el minijuego');
 await pg.js("lista().forEach((p,k)=>G.resp[p.id]=400+k*60);cerrar();clearTimeout(tPaso);revelar();clearTimeout(tPaso);0");r=await lanza('reveal','t-solucion');nota(!r.o.length&&r.so===0,'en la solución, sin sonido ni tapar '+JSON.stringify(r));
 /* el mando lo apaga */
 await pg.js("PON('turno',{});Animar.cambia();emitir();0");r=await lanza('apagado');nota(r.n===0&&r.so===0,'apagado en el mando: no sale nada');v=await ve(otro);nota(v.n===0,'y los botones se van del móvil');await pg.js("Animar.cambia();emitir();0");v=await ve(otro);nota(v.n===6,'y vuelven al encenderlo');
-await pg.js("Mando.abre('partida');0").catch(()=>{});await pausa(300);nota(await pg.js("!!document.querySelector('#mando [data-md=animar]')"),'el botón está en el mando');if(dir)await foto('t-mando');
-await pg.js("document.querySelector('#mando [data-md=animar]').click();0");nota(await pg.js('G.cfg.ani===0'),'y al tocarlo lo apaga');
+await pg.js("Mando.abre('ajustes');0").catch(()=>{});await pausa(300);nota(await pg.js("!!document.querySelector('#mando [data-ax=\"ani:0\"]')"),'el botón está en los ajustes');if(dir)await foto('t-mando');
+await pg.js("document.querySelector('#mando [data-ax=\"ani:0\"]').click();0");nota(await pg.js('G.cfg.ani===0'),'y al tocarlo lo apaga');
 nota(!pg.consola.length&&!mov.consola.length,'sin errores en la consola '+pg.consola.concat(mov.consola).join(' | ').slice(0,400));
 await br.cerrar();s.cerrar();console.log(mal?mal+' fallos':'Todo bien');process.exit(mal?1:0);

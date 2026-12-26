@@ -7,7 +7,7 @@
    decidir. Sin árbitro (G.cfg.arb=0, lo normal), quien pulsa elige en su móvil entre cuatro: G.d.ops, sin decir cuál es; corrige la tele.
    Con árbitro se dice en voz alta y lo juzga quien administra. Lo que diga no puede bajar más de TOPE de lo que ha tardado en llegar. */
 const Pulsador=(()=>{
- const TANDA=4,ESPERA=250,TOPE=800,SEG=5,ELIGE=9,GRACIA=3000,PREMIO=[4,2,1],CLAVE='calo-pulsador';
+ const TANDA=4,ESPERA=250,TOPE=800,SEG=5,ELIGE=14,ELIGE_ROSCO=9,/* en el rosco son cuatro palabras sueltas; en lo demás, cuatro títulos que hay que leer */GRACIA=3000,PREMIO=[4,2,1],CLAVE='calo-pulsador';
  const TIPO={cancion:['¿Qué canción es?','Suena un trozo de una canción',32],peli:['¿Qué película es?','Una película contada a nuestra manera',26],refran:['Acaba el refrán','El principio de un refrán',20],rosco:['El rosco','Una definición por letra',16],quien:['¿Quién es?','Tres pistas, de la más difícil a la más fácil',34],suena:['¿Qué suena?','Un ruido',22]};
  /* El rosco se juega con este mismo pulsador, salvo que se elija el de dos bandos (G.cfg.rosco). Una letra es una cosa de la tanda */
  const ros=()=>G.juego==='rosco',conRosco=()=>!G.cfg.rosco||sinArb();/* el de dos bandos necesita juez */
@@ -86,7 +86,7 @@ const Pulsador=(()=>{
   const b=bando(p),P=G.pul,ha=Date.now()-P.t;if((G.d.no||[]).includes(b))return;ms=ms>=0?ms:ha;ms=Math.max(0,ha-TOPE,Math.min(ms,ha));
   const primero=!Object.keys(P.c).length;if(P.c[b]===undefined||ms<P.c[b].ms)P.c[b]={ms,p:p.id,m:id||''};if(primero){corta();P.q=ESPERA;setTimeout(reloj1,ESPERA+5)}}
  function decide(){const P=G.pul,l=Object.keys(P.c).filter(b=>suyo(b)).sort((a,b)=>P.c[a].ms-P.c[b].ms);if(!l.length){P.c={};P.q=0;suena();return}
-  const b=suyo(l[0]),c=P.c[l[0]],p=G.j[c.p]||b.js[0],de=p.g&&p.g.find(m=>m.t===c.m);P.c={};P.q=0;P.queda=quedan();const ops=sinArb()&&c.m?opciones4():null;G.tot=ops?ELIGE:SEG;G.hasta=Date.now()+G.tot*1000;
+  const b=suyo(l[0]),c=P.c[l[0]],p=G.j[c.p]||b.js[0],de=p.g&&p.g.find(m=>m.t===c.m);P.c={};P.q=0;P.queda=quedan();const ops=sinArb()&&c.m?opciones4():null;G.tot=ops?ros()?ELIGE_ROSCO:ELIGE:SEG;G.hasta=Date.now()+G.tot*1000;
   pon({paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,quien:porEquipos()?p.n:de&&p.g.length>1?de.n:'',cara:p.id,ver:'',ops,qp:ops?c.m:''});golpe()}
  /* la buena y tres del mismo tipo, mezcladas */
  function opciones4(){const x=G.pul.x,T=G.d.tipo,l=ros()?Rosco.parecidas(x):mezcla((x.u||x.au?CANTADAS:PULSA[T]).map(o=>o.r).filter(r=>r!==x.r));return mezcla([x.r,...l.slice(0,3)])}
@@ -212,8 +212,8 @@ const Pulsador=(()=>{
  const juzga=a=>{if(Date.now()-ultSi<500||!mvDice({t:'pul',id:M.id,k:E.k,v:E.d.v,a}))return;ultSi=Date.now();vibra(40)};
  ACM.pusi=()=>juzga('si');ACM.puno=()=>juzga('no');ACM.puver=()=>{if(activo()&&E.d.paso==='pulsado'&&Date.now()-cambio.t<900)return;A();pide()};/* el dedo iba al pulsador, no a la respuesta */
 
- const PASOS=(q,c)=>sinArb()?['Suena una canción o sale algo que adivinar. El móvil es un pulsador: quien lo sepa, que pulse.',`${q} se queda el turno y elige en su móvil entre cuatro respuestas: nueve segundos. Quien se adelanta, dos segundos sin pulsar.`,'Corrige la tele. Si falla, rebote: siguen los demás.',c]:['Suena una canción o sale algo que adivinar. El móvil es un pulsador: quien lo sepa, que pulse.',`${q} se queda el turno: cinco segundos para decirlo en voz alta. Quien se adelanta, dos segundos sin pulsar.`,'Quien administra dice si ha acertado. Si falla, rebote: siguen los demás.',c];
- JUEGOS.push({id:'pulsador',min:2,seg:30,mas:60,rondas:3,moviles:'equipo',isla:'todos',grupo:'movil',que:'Adivina la canción: contesta quien pulse antes',tono:['rapido','risa'],musica:'rapido',name:'El pulsador',wl:['El','pulsador'],color:'#a8261c',
+ const PASOS=(q,c)=>sinArb()?['Suena una canción o sale algo que adivinar. El móvil es un pulsador: quien lo sepa, que pulse.',`${q} se queda el turno y elige en su móvil entre cuatro respuestas: catorce segundos. Quien se adelanta, dos segundos sin pulsar.`,'Corrige la tele. Si falla, rebote: siguen los demás.',c]:['Suena una canción o sale algo que adivinar. El móvil es un pulsador: quien lo sepa, que pulse.',`${q} se queda el turno: cinco segundos para decirlo en voz alta. Quien se adelanta, dos segundos sin pulsar.`,'Quien administra dice si ha acertado. Si falla, rebote: siguen los demás.',c];
+ JUEGOS.push({id:'pulsador',min:2,seg:30,mas:70,rondas:3,moviles:'equipo',isla:'todos',grupo:'movil',que:'Adivina la canción: contesta quien pulse antes',tono:['rapido','risa'],musica:'rapido',name:'El pulsador',wl:['El','pulsador'],color:'#a8261c',
   get pasos(){return PASOS('Quien pulsa antes','Cada ronda son cuatro. Quien más acierta, 4 turrones; el segundo, 2, y el tercero, 1.')},
   get eqp(){return PASOS('El equipo que pulsa antes','Cada ronda son cuatro. El equipo con más aciertos, 4 turrones por jugador; el segundo, 2, y el tercero, 1.')}});
  DIB.pulsador=()=>`<div class="dib pudi">${seta('#c8281c').replace('</g></svg>','<g stroke-width="5"><ellipse cx="98" cy="76" rx="15" ry="21" fill="#fff6dc"/><ellipse cx="142" cy="76" rx="15" ry="21" fill="#fff6dc"/><path d="M98 80 89 71a11 13 0 1 0 18 0ZM142 80l-9-9a11 13 0 1 0 18 0Z" fill="#1b120c" stroke="none"/><path d="M80 50q14-10 28-3M132 47q14-7 28 3M88 108q32 24 64 0" fill="none" stroke-linecap="round"/></g></g></svg>')}</div>`;

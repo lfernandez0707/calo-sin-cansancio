@@ -433,7 +433,7 @@ const CASOS={
   await s.cambia(d,false);d.quieto=true;await hasta(()=>d.yo&&d.yo.on,15000,'vuelve quien se fue');
   /* ronda 2 */
   await pausa(300);lee(s.tele,'seguir()');await enFase(s,'jugar');await listos();comprueba(J(queda())==='[100,20,40,50,20]'&&s.G.d.ops.length===3,'tres respuestas, y la casa deja 20 a quien no tenía nada: '+queda());secreto('la buena sigue sin salir de la tele');
-  const q2=s.G.d.q;de0().toca('[data-m=otra]');await hasta(()=>s.G.d.q!==q2,8000,'se cambia la pregunta');function de0(){return s.robots.find(r=>r.M.id===s.G.orden[0])}await listos();comprueba(J(queda())==='[100,20,40,50,20]'&&s.G.ronda===2,'cambiar la pregunta no toca las monedas');
+  const q2=s.G.d.q;de0().toca('[data-m=aj]');await hasta(()=>de0().toca('[data-m=otra]'),4000);await hasta(()=>s.G.d.q!==q2,8000,'se cambia la pregunta');function de0(){return s.robots.find(r=>r.M.id===s.G.orden[0])}await listos();comprueba(J(queda())==='[100,20,40,50,20]'&&s.G.ronda===2,'cambiar la pregunta no toca las monedas');
   k=s.G.it.b;mal=(k+1)%3;todo(a,mal);a.toca('[data-m=todo]');await hasta(()=>s.G.resp[id(a)],6000);a.toca('[data-m=corrige]');await pausa(200);todo(a,k);mas(a,mal,5);a.toca('[data-m=todo]');await hasta(()=>s.G.resp[id(a)][k]===100,8000,'se corrige el reparto ya enviado');
   todo(b,k);b.toca('[data-m=todo]');mas(c,k,25);mas(c,mal,5);c.toca('[data-m=tdresto]');comprueba(J(lee(c.marco,'bor.td').slice().sort((x,y)=>x-y))==='[0,10,30]','«Repartir el resto» reparte a partes iguales entre las elegidas');const c2=lee(c.marco,'bor.td')[k];c.toca('[data-m=todo]');todo(d,mal);d.toca('[data-m=todo]');todo(e,mal);e.toca('[data-m=todo]');
   await enFase(s,'reveal');comprueba(J(queda())===J([100,20,c2,0,0]),'con todos listos se cierra solo: '+queda());
@@ -479,7 +479,7 @@ const CASOS={
   const malos=R.filter(r=>!(r.mn>0&&r.mx>r.mn&&(r.mx-r.mn)%r.p===0&&(r.t==='a'||r.s>=20&&r.s<=60)&&r.x.split('#').length===2));comprueba(!malos.length,'todos con mínimo, máximo y tiempo sensatos'+malos.map(r=>' '+r.x));
   comprueba(T(`(()=>{const v=localStorage.getItem('calo-subastas'),l=[],n=Subasta.RETOS.length;for(let i=0;i<n*3;i++)l.push((Subasta.plantea(lista())).rt.x);if(v)localStorage.setItem('calo-subastas',v);else localStorage.removeItem('calo-subastas');return l.every((x,i)=>!l.slice(Math.max(0,i-30),i).includes(x))})()`),'ningún reto vuelve antes de otros 30');
   /* 1: nadie puja */
-  s.mudo=1;await enFase(s,'jugar');const q0=s.G.d.q;T("document.querySelector('.otra').click()");comprueba(s.G.d.q!==q0&&s.G.ronda===1,'el botón de la tele cambia el reto sin gastar ronda');
+  s.mudo=1;await enFase(s,'jugar');const q0=s.G.d.q;T("Mando.abre('partida');document.querySelector('#mando [data-md=otra]').click();if(G.pausa)Mando.sigue()");comprueba(s.G.d.q!==q0&&s.G.ronda===1,'el mando de la tele cambia el reto sin gastar ronda');
   await pausa(300);corta();await hasta(()=>s.G.fase==='reveal',5000,'sin pujas, sigue');comprueba(!Object.keys(s.G.d.pts).length&&/desierto/.test(s.G.d.sol),'nadie puja: reto desierto y nadie cobra');
   /* 2: dos a la vez, sube otro, se va quien gana, se va el juez, se recarga la tele */
   await enFase(s,'jugar',G=>G.ronda===2);T('G.k=azar(4);G.d.rt={...Subasta.RETOS[0]};G.d.q=Subasta.frase(G.d.rt);pintar();emitir()');const rt=s.G.d.rt;

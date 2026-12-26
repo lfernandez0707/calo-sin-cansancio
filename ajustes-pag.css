@@ -1,0 +1,10 @@
+/* El botón y la ventana de ajustes de las páginas aparte (ajustes-pag.js). El dibujo es el de #pasar, en tele.css */
+html:root{--menu:0px}.enmovil :is(#ajpb,#ajp){display:none}
+#ajpb{position:fixed;z-index:40;top:calc(1.2vh + 14px);right:calc(1vw + 16px);width:48px;height:48px;padding:9px;border:4px solid var(--ink);border-radius:50%;background:#fff6dc;color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}#ajpb svg{display:block;width:100%;height:100%}
+#ajp{width:min(92vw,24em);max-height:94vh;box-sizing:border-box;padding:1em 1.2em 1.2em;border:5px solid var(--ink);border-radius:24px;background:var(--card,#fdf4da);color:var(--ink);font:700 clamp(17px,2.8vh,30px)/1.2 var(--txt,Vollkorn,serif);overflow:auto}#ajp[open]{display:grid;gap:.6em}#ajp::backdrop{background:#1b120ccc}
+#ajp h2{margin:0;font:400 1.5em/1.1 var(--tit);color:var(--red,var(--rojo))}#ajp button{min-height:48px;padding:.4em 1em;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}#ajp button:disabled{opacity:.45;cursor:default}#ajp .sale{background:var(--teal,var(--azul));color:#fff}#ajp .listo{background:var(--red,var(--rojo));color:#fff}
+:is(#ajp button,#ajpb):focus-visible{outline:4px solid var(--yel,var(--oro));outline-offset:2px;box-shadow:0 0 0 2px var(--ink),0 0 0 8px var(--ink)}
+/* el sitio de la esquina */
+.sala .como{padding-right:44px}@media (min-width:861px){.quienes .filtro.filtro.filtro{right:calc(1vw + 84px)}}
+@media (max-width:1100px){#ajpb{width:42px;height:42px;padding:7px;right:8px;top:8px}}
+.mesa>header{padding-right:58px}@media (max-width:1100px){.lado>h1{padding-inline:30px}}

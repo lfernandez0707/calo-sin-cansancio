@@ -196,14 +196,14 @@ const Mando=(()=>{
 
  /* ================= EL PANEL ================= */
  const B=(k,t,o={})=>`<button class="btn sm ${o.c||''}" data-md="${esc(k)}" ${o.no?'disabled':''} ${o.on!==undefined?`aria-pressed="${!!o.on}"`:''}>${o.h||esc(t)}</button>`;
- const APS=()=>[['partida','Partida'],['juego','Minijuego'],['turnos','Turnos'],['resp','Respuestas'],['fin','Resultado'],...(Isla.va()?[['isla','La isla']]:[])];
+ const APS=()=>[['partida','Partida'],['juego','Minijuego'],['turnos','Turnos'],['resp','Respuestas'],['fin','Resultado'],...(Isla.va()?[['isla','La isla']]:[]),['ajustes','Ajustes']];
  const quienVa=(p,c)=>`<span class="mdq" style="--c:${c||p.c}">${p.f!==undefined?caraDe(p):''}<b>${esc(p.n)}</b></span>`;
  const nada=t=>`<p class="mdno">${t}</p>`;
  const turnos=()=>{let l=[];try{l=decl().turno&&enRonda()?decl().turno():[]}catch(e){}return(l||[]).filter(x=>x&&x.l&&x.l.length)};
  const extras=()=>{let l=[];try{l=decl().mas&&enRonda()?decl().mas():[]}catch(e){}return(l||[]).filter(Boolean)};
- const PINTA={
+ const PINTA={ajustes:()=>Ajustes.pinta(),
   partida(){const s=gira()?'':loQueSigue(),u=lee().at(-1);return `<div class="mdg">${s?B('pasa',s,{c:'red'}):''}${B('otra','Cambiar solo la pregunta',{c:'teal',no:!cambiable()||G.fase==='reveal'})}
-    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${sinArb()?'':B('chuleta','Respuestas en otra ventana',{c:'ghost'})}${B('arb',sinArb()?'Corrige la tele: jugáis todos':'Corrige quien administra',{on:sinArb()})}${B('gente',Gentes()+' y código QR',{c:'ghost'})}${unMovil()?B('va','Contesta: '+(G.cfg.va?'varios por equipo':'uno por equipo'),{on:!!G.cfg.va}):''}${B('animar','Animar desde el móvil: '+(Animar.on()?'sí':'no'),{on:Animar.on()})}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
+    ${B('repite','Repetir la ronda',{c:'teal',no:!enRonda()||!!G.desem})}${B('ronda','Saltar la ronda',{no:!puedeSaltar('ronda')})}${B('salta','Saltar el juego entero',{no:!puedeSaltar('juego')})}${typeof Rondas!=='undefined'&&Rondas.cortable()?B('corta','Cortar aquí: si hay empate, decide el dado'):''}${G.prueba?B('noprueba','Dejar la prueba',{c:'ghost'}):''}</div>
     <p class="note">${G.fase==='jugar'&&G.juego==='bomba'?'La mecha arde en el móvil y no se puede parar desde aquí.':'Una ronda saltada no da turrones.'}</p>`},
   juego(){
    const l=posibles();if(!cambiaJ()||gira())return nada('Ahora no hay ningún minijuego que cambiar.');

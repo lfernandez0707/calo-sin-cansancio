@@ -12,7 +12,7 @@ const PORTADA=[
  ['mini','Minijuegos','Uno suelto','Aquí están todos los juegos. Elegid uno y a jugar.','time'],
  ['amigo.html','El regalo del amigo invisible','Para los regalos','El orden de los regalos y quién ha hecho cada uno.',()=>Iconos.de('amigo-invisible',regalo)]];
 /* abre la sala tal como se ha pedido en la portada; en la sala se puede cambiar */
-function abrirSala(modo){A();llenar();MODO=modo;try{/* si vienen de «Modos», la sala y su gente siguen; si no, partida nueva */VUELVE=!!sessionStorage.getItem('calo-modos');sessionStorage.removeItem('calo-modos');if(!VUELVE)sessionStorage.removeItem(CLAVE)}catch(e){}history.replaceState(null,'','#tele');abrirTele()}
+function abrirSala(modo){A();llenar();MODO=modo;try{/* si vienen de «Modos», la sala y su gente siguen; si no, partida nueva */VUELVE=!!sessionStorage.getItem('calo-modos');sessionStorage.removeItem('calo-modos');if(!VUELVE)sessionStorage.removeItem(CLAVE)}catch(e){}history.replaceState(null,'','#tele');abrirTele();verLlena()}
 const miCodigo=()=>{try{const y=JSON.parse(localStorage.getItem('calo-mision-yo'));return y&&Array.isArray(y.m)&&/^[A-Z]{4}$/.test(y.c)?y.c:''}catch(e){return ''}};
 /* este móvil estaba en una partida: se vuelve con un toque, sin escanear. Solo si guarda todavía su sitio */
 function volver(){let h='';const pon=(x,u,t)=>`<a class="volver" href="${u}#${x.c}">${typeof x.f==='number'||Personajes.vale(x.f)||Retrato.vale(x.f)?caraSVG(x.f,'#f0b428'):''}<span><b>${t}</b><small>Eres ${esc(x.n)} · sala ${x.c}</small></span></a>`;
@@ -60,7 +60,7 @@ addEventListener('keydown',e=>{
 const raiz=document.documentElement,pideLlena=raiz.requestFullscreen||raiz.webkitRequestFullscreen;
 const esLlena=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;
 function llenar(){if(!pideLlena||esLlena())return;try{const r=pideLlena.call(raiz,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
-function verLlena(){$('llena').hidden=!pideLlena||esLlena()||!!M}
+function verLlena(){$('llena').hidden=!pideLlena||esLlena()||!!M||document.body.classList.contains('entele')/* en la tele, desde «Ajustes» */}
 $('llena').onclick=llenar;['fullscreenchange','webkitfullscreenchange','resize'].forEach(e=>document.addEventListener(e,verLlena));addEventListener('resize',verLlena);
 function entrar(){let h=location.hash.slice(1);if(/^(musica|familia)=/.test(h)){/* enlace privado de la tele: la clave de las canciones y los nombres de la familia, que no están en la web */
  const q=new URLSearchParams(h);if(q.get('musica'))abrirIncluidas(q.get('musica'));if(q.get('familia'))ponFamilia(q.get('familia'));h='';history.replaceState(null,'',location.pathname+location.search)}if(h==='tele')abrirTele();else if(codigoDe(h).length===4&&h.length===4)abrirMovil(codigoDe(h));else{portada(h&&h!=='tele'?'Ese enlace no lleva un código válido. Escríbelo aquí.':'');cargarMusica()}verLlena()}
