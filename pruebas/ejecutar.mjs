@@ -52,7 +52,7 @@ async function navegador(marca=''){
    oyen.add(m=>{if(m.sessionId!==sessionId)return;
     if(m.method==='Runtime.consoleAPICalled'){const t=m.params.args.map(a=>a.value??a.description??'').join(' ');if(t.startsWith('[prueba]'))console.log((marca&&marca.padEnd(12))+t.slice(8));else if(m.params.type==='error')pg.consola.push(t)}
     if(m.method==='Runtime.exceptionThrown')pg.consola.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
-    if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')pg.consola.push(m.params.entry.text+' '+(m.params.entry.url||''))});
+    if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&!/^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(m.params.entry.url||'')/* una canción a medio bajar al cambiar de juego: es la red, no la web */)pg.consola.push(m.params.entry.text+' '+(m.params.entry.url||''))});
    for(const d of['Page','Runtime','Log','Network'])await pg.di(d+'.enable');return pg},
   async cerrar(){try{await di('Browser.close')}catch(e){}await Promise.race([new Promise(r=>p.once('exit',r)),pausa(5000)]);if(p.exitCode===null)p.kill();await pausa(300);try{fs.rmSync(perfil,{recursive:true,force:true,maxRetries:5})}catch(e){}}}}
 

@@ -20,7 +20,7 @@
  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'m',bubbles:true}));di(Mando.abierto(),'la tecla M lo abre');Mando.haz.para();di(!Mando.abierto()&&G.pausa&&!$('parada').hidden,'«Dejar parada» cierra el panel y deja el cartel');$('parada').querySelector('button').click();di(!G.pausa&&$('parada').hidden,'«Seguir» la reanuda');
  /* ---- todos los juegos, en los tres modos ---- */
  const LJ=JUEGOS.filter((_,i)=>!window.PARTE||i%2===PARTE-1);/* MODOS y PARTE: solo un modo y la mitad de los juegos */
- for(const eq of window.MODOS||[0,2,1]){if(G.pausa)Mando.sigue();G.isla=null;G.fase='sala';ajustar('eq',eq);if(eq===1)lista().forEach((p,i)=>oir({t:'equipo',id:p.id,n:'Eq'+i,listo:1,cp:'@'+(2*i+1),m:[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k)}))}));
+ for(const eq of window.MODOS||[0,2,1]){if(G.pausa)Mando.sigue();G.isla=null;G.fase='sala';ajustar('eq',eq);if(eq===1){/* como al juntarse en la sala: dos personas por móvil */lista().forEach((p,i)=>{p.n='Eq'+i;p.g=[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k),...(k===1?{t:p.id}:{})}))});Equipos.asienta()}
   const mal=[];let n=0;
   for(const j of LJ){const no=(t,e)=>mal.push(`${j.id}: ${t}${e?' '+(e.stack||e).toString().slice(0,200):''}`);
    try{

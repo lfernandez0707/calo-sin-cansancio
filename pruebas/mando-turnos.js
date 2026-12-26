@@ -5,7 +5,7 @@
  const errores=[],ce=console.error;console.error=(...a)=>{errores.push(a.map(x=>x&&x.stack||x).join(' ').slice(0,300))};addEventListener('error',e=>errores.push(e.message));
  const ID=i=>'abcdef012345678'+i.toString(16);['Ana','Berto','Carla','Dani','Elsa','Fran'].forEach((n,i)=>oir({t:'hola',id:ID(i),n}));
  const vivos=()=>lista().forEach(p=>p.visto=Date.now()+6e5),M=(k,...r)=>{if(!Mando.abierto())Mando.abre();Mando.haz[k](...r)};
- G.cfg.juegos=JUEGOS.map(j=>j.id);ajustar('eq',eq);if(eq===1)lista().forEach((p,i)=>oir({t:'equipo',id:p.id,n:'Eq'+i,listo:1,cp:'@'+(2*i+1),m:[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k)}))}));
+ G.cfg.juegos=JUEGOS.map(j=>j.id);ajustar('eq',eq);if(eq===1){/* como al juntarse en la sala: dos personas por móvil */lista().forEach((p,i)=>{p.n='Eq'+i;p.g=[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k),...(k===1?{t:p.id}:{})}))});Equipos.asienta()}
  const cartel=(id,ult)=>{if(G.pausa)Mando.sigue();limpiar();lista().forEach((p,i)=>{p.s=7+i*3;p.racha=i%3;p.mx=2+i%3;p.gan=i%2});vivos();G.juego=id;G.hechos=ult?[...Array(DURACION[G.cfg.dur].j-1).fill('time'),id]:['time',id];G.k=azar(4);fase('cartel')};
  const RES={time:i=>({lat:i*9,lon:i*9,y:1950+i}),cerca:i=>i*30,reto:i=>['a'+i,'b'+i%2,'c'].slice(0,1+i%3),quien:i=>ID(i%2),porc:i=>i*10,linea:i=>['0123','1023','3210'][i%3],trola:i=>i%2?'verdad':'trola',pesa:i=>i%2,crono:i=>({ms:9000+i*150}),cuela:i=>({t:'una trola numero '+i,i:'a'+i}),precio:i=>i*10,quieto:i=>i===2?{f:'reno'}:{ms:260+i*40},asoma:i=>({i:i===2?(G.it.a+1)%4:G.it.a,ms:0})};
  const responde=()=>{const d=G.d,g=G.juego;if(!['jugar','votar'].includes(G.fase))return;lista().forEach((p,i)=>{try{
