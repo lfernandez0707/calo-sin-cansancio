@@ -52,8 +52,8 @@
 .tub{position:absolute;inset:0}.tub .is{position:absolute;right:0;top:-.5em;width:19em;animation:tuis 4.5s .6s cubic-bezier(.3,0,.3,1) both}.tub .is img{width:100%}@keyframes tuis{from{transform:translate(12em,-1em) scale(.45)}}#tuto .ba{position:absolute;left:3em;bottom:1.6em;width:12.5em;animation:tuba 4.5s .6s cubic-bezier(.35,0,.4,1) both}@keyframes tuba{from{transform:translateX(-16em) scale(1.15)}}#tuto .ba>div{position:relative;transform-origin:45% 92%;animation:tume .8s ease-in-out infinite alternate}@keyframes tume{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-.4em)}}#tuto .ba img{width:100%}#tuto .ba .isro{position:absolute;left:.9em;bottom:2.7em;width:4.2em;height:4.2em}#tuto .ol{position:absolute;left:-16em;right:-3em;bottom:-2.6em;animation:tuol 1.2s ease-in-out infinite alternate}#tuto .ol img{width:100%}@keyframes tuol{from{transform:translateX(1.5%)}to{transform:translate(-2%,.5em)}}
 /* 8: el árbol */
 .tug{position:absolute;left:50%;bottom:0;width:13.7em;height:18em;margin-left:-8em;animation:tuca .8s .5s both}.tug>img{position:absolute;inset:0;width:100%;height:100%}.tug .fxbo{animation-delay:calc(1.2s + var(--i)*.06s),calc(2.8s + var(--i)*.13s)}.tuh{position:absolute;bottom:0;transform-origin:50% 100%;animation:tusa .5s calc(var(--i)*.14s) ease-in-out infinite alternate}#tuto .h0{left:3em}#tuto .h1{right:2.4em}#tuto .h2{left:9em}#tuto .h3{right:8.4em}
-/* «◀ Menú», por encima del corto */
-body:has(#tuto) #pasar{z-index:45}
+/* el mando y los ajustes, por encima del corto, y el globo les deja sitio */
+body:has(#tuto) #pasar{z-index:45}.entele #tuto .tug0{left:1em;right:calc(1em + 76px)}.entele #tuto .tug0 p{font-size:1.9em}
 /* pausa y poco movimiento */
 #tuto.quieto *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#tuto *{animation:none!important}.tuz i{opacity:.15}.tuz s{display:none}}
