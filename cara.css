@@ -93,3 +93,5 @@ figure.fic{cursor:default}.fic .busto{flex:1;min-height:0;max-width:100%;filter:
 @media (min-width:861px){.quienes{position:relative}.quienes .filtro.filtro{position:absolute;z-index:2;right:2.4vw;top:3vh;width:min(19vw,17em);margin:0}.quienes .filtro.filtro p{font-size:.8em;line-height:1.1}.gale.filtrando{grid-template-rows:repeat(3,minmax(0,1fr))}
 .quienes .gale:has(>:nth-child(17))~.pie .btn.sm{font-size:.78em;padding-inline:.75em}
 .u2 .n16 .fics{grid-template-columns:repeat(6,minmax(0,1fr))}.t22{grid-template-rows:repeat(5,auto)}.t22 li{font-size:.84em}.lado .t22{grid-template-rows:none;gap:.4vh .5vw}.lado .t22 .busto{height:1.6em}.podioc .lado:has(.tabla>:nth-child(17)) .tabla{gap:.3vh .5vw}.podioc .lado:has(.tabla>:nth-child(17)) .tabla li{font-size:.8em;border-width:2px}}
+/* con más de 24 personas */
+@media (min-width:861px){.podioc .lado:has(.tabla>:nth-child(25)) .tabla{gap:.2vh .5vw}.podioc .lado:has(.tabla>:nth-child(25)) .tabla li{font-size:.69em;padding-block:0}}

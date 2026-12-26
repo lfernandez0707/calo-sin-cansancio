@@ -1,4 +1,4 @@
-/* capturas de «¿Quién juega con quién?» en la tele y en el móvil, sin red:  node pruebas/fotos-equipos.mjs <carpeta> [completo | completo1 | completo2]
+/* capturas de «¿Quién juega con quién?» en la tele y en el móvil, sin red:  node pruebas/fotos-equipos.mjs <carpeta> [completo | completo1 | completo2 | completo3]
    Avisa si algo se sale de su caja. Con «completo», también en 1366×768 y 1280×720 y en un móvil pequeño */
 import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from'url';
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8');
@@ -25,5 +25,7 @@ await recoge('b0','6-movil-mi-equipo');}
 if(va(2)){
 await mesa(12,0);await T("Equipos.azar(4);lista().forEach(p=>p.visto=Date.now()+9e6);oir({t:'hola',id:'z',n:NOMBRES[12],f:'@13',ses:'z'});lista().forEach(p=>p.visto=Date.now()+9e6)");await recoge('z','7-movil-elegir');await recoge(await tele.js("Object.keys(G.con)[0]"),'8-movil-de-reserva');await T('Equipos.abre()');await tamT('9-tele-doce-moviles');}
 if(todo&&va(2)){await tele.js("$('equip').close()");await tamT('a-sala-doce');await mesa(8,14);await T('Equipos.abre()');await tamT('b-22-sin-repartir');await T('Equipos.azar(2);Equipos.pinta()');await tamT('c-22-en-2');await T('Equipos.azar(8);Equipos.pinta()');await tamT('d-22-en-8');await tele.js("$('equip').close()");await tamT('e-sala-22-en-8');await mesa(2,0);await T('Equipos.abre()');await tamT('f-dos');await recoge('b1','g-movil-sin-equipos');await tele.js("$('equip').close()");await mesa(16,0);await tamT('h-sala-dieciseis')}
+/* todos los personajes */
+if(todo&&va(3)){await mesa(20,await tele.js("NOMBRES.length-20"));await T('Equipos.abre()');await tamT('i-todos-sin-repartir');await T('Equipos.azar(3);Equipos.pinta()');await tamT('j-todos-en-3');await T('Equipos.azar(8);Equipos.pinta()');await tamT('j-todos-en-8');await tele.js("$('equip').close()");await tamT('j-sala-todos-en-8');await T('Equipos.abre();Equipos.azar(10);Equipos.pinta()');await tamT('k-todos-en-10');await tele.js("$('equip').close()");await tamT('l-sala-todos-en-10')}
 const err=[...tele.consola,...mov.consola];console.log(err.length?'✗ consola: '+[...new Set(err)].slice(0,5).join(' | '):'✓ sin errores en consola');
 await b.cerrar();s.cerrar();console.log(mal?mal+' con avisos':'✓ nada se sale');process.exit(mal||err.length?1:0);
