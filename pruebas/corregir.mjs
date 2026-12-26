@@ -1,0 +1,41 @@
+/* Corregir un resultado mal apuntado en las páginas aparte, con los botones de verdad:  node pruebas/corregir.mjs [carpeta para las fotos]
+   Cara a cara (cara.html), Misión secreta (mision.html) y El soplo (clave.html). */
+import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from 'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from 'url';
+const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8'),dir=process.argv[2];
+const a=src.indexOf('async function navegador'),b=src.indexOf('const notas=[]');
+const navegador=new Function('fs','os','path','spawn','pausa','process',src.slice(a,b)+';return navegador')(fs,os,path,spawn,pausa,process);
+const servir=new Function('http','fs','path','zlib','RAIZ',src.slice(src.indexOf('const TIPOS='),a).replace("'.png':","'.webp':'image/webp','.png':")+';return servir')(http,fs,path,zlib,RAIZ);
+const s=await servir(),br=await navegador(''),pg=await br.pagina();let mal=0,n=0;const nota=(ok,t)=>{n++;if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)};
+setTimeout(async()=>{console.log('✗ se ha quedado parada');await br.cerrar();process.exit(1)},75000).unref();
+const js=x=>pg.js(x),pulsa=(q,t)=>js(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(q)})].find(e=>e.offsetWidth&&(!${JSON.stringify(t||'')}||e.textContent.includes(${JSON.stringify(t||'')})));if(!e)throw Error('no está '+${JSON.stringify(q+' '+(t||''))});e.click();return 1})()`),lee=k=>js(`JSON.parse(localStorage.getItem('${k}'))`);
+/* foto y, siempre, que los botones que se ven estén dentro de la pantalla */
+const mira=async t=>{await pausa(350);const f=await js(`[...document.querySelectorAll('button')].filter(e=>e.offsetWidth&&!e.closest('.lisr')).filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1||e.scrollWidth>e.clientWidth+3}).map(e=>e.textContent.slice(0,30))`);nota(!f.length,t+': los botones caben '+f.join(' | '));
+ if(dir){fs.mkdirSync(dir,{recursive:true});const{data}=await pg.di('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,t.replace(/[^a-zñáéíóú]+/gi,'-')+'.png'),Buffer.from(data,'base64'))}};
+try{
+ await pg.di('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+ const NOM=['Ana','Berto','Carla','Dani','Elsa','Fran'],id=i=>'@'+(i+1);
+ /* ---- Cara a cara ---- */
+ await pg.ve(s.url+'cara.html');await js(`(()=>{const h=(j,t,g)=>({j,f:'2c2',eq:[['@1','@2'],['@3','@4']],resto:[],pts:Object.fromEntries(g.map(x=>[x,2])),txt:t,gana:g});localStorage.setItem('calo-familia',JSON.stringify({...${JSON.stringify(Object.fromEntries(NOM.map((x,i)=>[id(i),x])))},fijo:1}));localStorage.setItem('calo-cara',JSON.stringify({estan:['@1','@2','@3','@4'],mudo:true,pant:'marca',hist:[h('espejo','uno',['@1','@2']),h('mimica','dos',['@1','@2']),h('espejo','tres',['@1','@2'])]}))})()`);
+ await pg.ve('about:blank');await pg.ve(s.url+'cara.html');await pg.hasta(`document.querySelector('#cor')`);await mira('cara, marcador');
+ await pulsa('#cor');nota(await js(`document.querySelectorAll('.lisr [data-r]').length`)===3,'cara: salen los tres juegos jugados');await mira('cara, qué está mal');await pulsa('.lisr [data-r="0"]');nota(await js(`!!document.querySelector('#g1')&&/Corregir/.test(document.querySelector('.hoja').textContent)`),'cara: vuelve a preguntar quién ganó el primero');await mira('cara, quién ganó');
+ await pg.ve('about:blank');await pg.ve(s.url+'cara.html');await pg.hasta(`document.querySelector('#g1')`);await pulsa('#g1');let e=await lee('calo-cara');nota(e.hist.length===3&&e.hist[0].pts['@3']===2&&!e.hist[0].pts['@1']&&e.hist[2].txt==='tres'&&e.pant==='marca'&&!e.ronda,'cara: corregido el primero, aun recargando en medio; los demás, igual');
+ await pulsa('#cor');await pulsa('.lisr [data-r="1"]');await pulsa('#atras');e=await lee('calo-cara');nota(e.hist.length===3&&e.hist[1].txt==='dos'&&e.pant==='marca','cara: dejarlo como estaba no toca nada');
+ await pulsa('#cor');await pulsa('.lisr [data-r="1"]');await pulsa('#sin');await pulsa('dialog button','Quitar');e=await lee('calo-cara');nota(e.hist.length===2&&e.hist[1].txt==='tres','cara: se quita uno de en medio');
+ /* ---- Misión secreta ---- */
+ await pg.ve(s.url+'mision.html');await js(`localStorage.setItem('calo-mision',JSON.stringify({codigo:'ABCD',j:1,v:1,nom:${JSON.stringify(Object.fromEntries(NOM.map((x,i)=>[id(i),x])))},gente:Object.fromEntries([1,2,3,4].map(i=>['@'+i,{d:String(i).padStart(16,'0'),niv:'n',m:[i,i+20],cam:0,est:'',por:'',s:1}])),fase:'fin',orden:['@1','@2','@3','@4'],i:3,paso:1,ver:{'@1':{r:'si',por:''},'@2':{r:'no',por:''},'@3':{r:'pi',por:'@1'},'@4':{r:'no',por:''}}}))`);
+ await pg.ve('about:blank');await pg.ve(s.url+'mision.html');await pg.hasta(`document.querySelector('#corrige')`);await mira('misión, final');await pulsa('#corrige');nota(await js(`document.querySelectorAll('dialog .caras button').length`)===4,'misión: salen todos los que jugaban');await mira('misión, de quién');
+ await pulsa('dialog .caras [data-p="@2"]');await mira('misión, qué pasó');await pulsa('#csi');e=await lee('calo-mision');nota(e.ver['@2'].r==='si'&&e.fase==='fin'&&e.ver['@1'].r==='si','misión: de «no la hizo» a cumplida, sin tocar las demás');
+ await pulsa('#corrige');await pulsa('dialog .caras [data-p="@1"]');await pulsa('#cpi');await mira('misión, quién pilló');await pulsa('dialog .caras [data-p="@4"]');e=await lee('calo-mision');nota(e.ver['@1'].r==='pi'&&e.ver['@1'].por==='@4','misión: y a pillado, con quién lo pilló');
+ await pulsa('#corrige');await pulsa('dialog .caras [data-p="@3"]');await pulsa('#cno');e=await lee('calo-mision');nota(e.ver['@3'].r==='no','misión: y a que no la hizo');
+ /* ---- El soplo ---- */
+ await pg.ve(s.url+'clave.html#tele');await pg.hasta(`document.querySelector('.sala')`);
+ await js(`(()=>{S.muted=true;for(let i=0;i<6;i++){const id='p'+i;G.j[id]={id,f:'@'+(i+1),n:${JSON.stringify(NOM)}[i],e:i%2,pub:'',visto:Date.now()+9e8};G.orden.push(id)}repasa();empezar()})()`);
+ const h=x=>pulsa(`[data-h="${x}"]`);await mira('soplo, pista');nota(await js(`!document.querySelector('[data-h=deshaz]')`),'soplo: al empezar no hay nada que deshacer');
+ await js(`darPista('NIEVE',2)`);const era=await js('G.p.turno');const i=await js(`[...G.p.cla].findIndex((c,i)=>c==='N'&&!G.p.des[i])`);await js(`destapar(${i})`);nota(await js('G.p.turno')!==era,'soplo: al destapar una neutral pasa el turno');await h('deshaz');nota(await js(`G.p.turno===${era}&&!G.p.des[${i}]&&G.p.paso!=='pista'&&G.fase==='juego'`),'soplo: se deshace, con el turno y la palabra tapada');await mira('soplo, con deshacer');
+ await h('deshaz');nota(await js(`G.p.paso==='pista'&&!G.p.pista&&!(G.atras||[]).length`),'soplo: y también la pista');
+ const j0=await js('G.p.jefes[G.p.turno]');await h('releva');nota(await js('G.p.jefes[G.p.turno]')===j0,'soplo: cambiar de jefe pide confirmar');await h('releva');nota(await js(`G.p.jefes[G.p.turno]!=='${j0}'&&G.p.sabe.includes('${j0}')`),'soplo: y entonces cambia; quien ya sabía los colores sigue sin poder tocar');
+ await js(`acaba(0,'todas');todo()`);nota(await js(`!document.querySelector('[data-h=deshaz]')&&G.marc.join()==='1,0'`),'soplo: acabada, ya no se deshacen jugadas');await mira('soplo, final');await h('corrige');await mira('soplo, quién ganó');await pulsa('[data-h=gana][data-e="1"]');nota(await js(`G.p.gana===1&&G.marc.join()==='0,1'&&/Resultado corregido/.test(document.body.textContent)`),'soplo: gana el otro equipo y las partidas cuadran');
+ await h('corrige');await pulsa('[data-h=gana][data-e="-1"]');nota(await js(`G.p.gana===-1&&G.marc.join()==='0,0'&&/no cuenta/.test(document.body.textContent)`),'soplo: o no cuenta');await mira('soplo, no cuenta');await h('corrige');await pulsa('[data-h=gana][data-e=""]');nota(await js(`G.p.gana===-1&&!!document.querySelector('[data-h=corrige]')`),'soplo: dejarlo como está');
+ nota(!pg.consola.length,'sin errores en consola '+pg.consola.slice(0,3).join(' | '))
+}catch(e){nota(false,e.stack||e.message)}
+console.log(`${n-mal} de ${n} bien`);await br.cerrar();s.cerrar();process.exit(mal?1:0);
