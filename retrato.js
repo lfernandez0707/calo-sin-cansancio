@@ -89,7 +89,8 @@ const Retrato=(()=>{
   {piel:1,cara:3,pelo:8,tinte:1,boca:1,ropa:4},
   {piel:1,cara:1,pelo:7,tinte:4,gafas:2,toque:2,boca:3,ropa:8},
   {piel:1,cara:0,pelo:3,tinte:4,gafas:2,ropa:10},
-  {piel:0,cara:0,pelo:0,tinte:1,ojos:1,ropa:4}].map(escribe);
+  {piel:0,cara:0,pelo:0,tinte:1,ojos:1,ropa:4},
+  {piel:1,cara:0,pelo:0,tinte:4,gafas:2,barba:4,boca:1,ropa:7}].map(escribe);
  const svg=(s,c)=>`<svg class="cara" viewBox="-92 -112 184 244" aria-hidden="true">${dibuja(s,c)}</svg>`;
  return{HECHOS,RASGOS,K,lee,escribe,vale,azar:azarR,dibuja,svg};
 })();

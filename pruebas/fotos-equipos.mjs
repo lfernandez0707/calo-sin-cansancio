@@ -32,6 +32,6 @@ if(todo&&va(4)){await mesa(4,7);await T('Equipos.azar(4)');await tamT('m-sala-si
 await T('Jefe.pon(lista().flatMap(p=>p.g).find(m=>!m.t).i)');await tamT('o-sala-con-jefe');const jf=await tele.js('Jefe.juez()');await T("abrirPanel('gente')");await tamT('p-jugadores');await tele.js("$('pand').close()");
 await T("G.fase='ruleta';G.k='r1'");await recoge(jf,'q-movil-jefe-ruleta');await recoge(jf,'r-movil-jefe-elige',"document.querySelector('[data-m=jfv]').click()");
 await T("G.juego='cerca';G.ronda=1;G.hechos=['cerca'];G.k='r2';G.it={q:'x',a:230,u:'huesos'};G.d={it:G.it,q:'¿Cuántos huesos tiene un gato?',a:230,pts:{[lista()[0].id]:3},res:Object.fromEntries(lista().map((p,i)=>[p.id,230+i*9]))};G.fase='reveal'");await recoge(jf,'s-movil-jefe-corrige',"document.querySelector('[data-m=jfv]').click()");
-await tele.js("G.fase='sala';$('equip')&&$('equip').close();0");await mesa(12,21);await T('Equipos.azar(4);Jefe.abre()');await tamT('t-elegir-jefe-33')}
+await tele.js("G.fase='sala';$('equip')&&$('equip').close();0");await mesa(12,22);await T('Equipos.azar(4);Jefe.abre()');await tamT('t-elegir-jefe-33')}
 const err=[...tele.consola,...mov.consola];console.log(err.length?'✗ consola: '+[...new Set(err)].slice(0,5).join(' | '):'✓ sin errores en consola');
 await b.cerrar();s.cerrar();console.log(mal?mal+' con avisos':'✓ nada se sale');process.exit(mal||err.length?1:0);
