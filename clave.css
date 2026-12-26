@@ -90,4 +90,6 @@ body:has(#sonidoya) .mesa footer{padding-right:138px}.mesa footer{display:flex;g
 .pasar{display:flex;margin:12px auto 5px;font-size:1.15em;align-items:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* con el teclado abierto queda poca altura: primero la pista, los números y el botón */
+/* durante la partida cede el historial, no los botones */.mesa:not(.fin) footer .bt.peq{flex:none;white-space:nowrap}.mesa:not(.fin) footer .nota:first-child{flex:none;white-space:nowrap}.hist{min-width:0;flex:0 1 auto}
+@media (max-width:960px){.mesa footer{gap:.6vw}.mesa footer .bt{padding-inline:.6em;font-size:.8em;min-height:40px;flex:none;white-space:nowrap}}
 @media (max-height:330px){.enmovil .yo{display:none}}
