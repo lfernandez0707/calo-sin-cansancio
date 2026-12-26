@@ -154,9 +154,9 @@ async function enlazar(){if(red||!est.codigo)return;
  if(!latiendo){latiendo=true;setInterval(()=>{yaEmite();refresca()},3000);let n=0;/* un servidor puede tener el enlace abierto y no entregar nada; rehacerlo a menudo cortaría los que tardan en entrar */setInterval(()=>{if(agentes().some(presente))red.renovar(20000);else if(++n%3===0)red.renovar(60000)},25000)}emite()}
 const enlaceSala=()=>(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?WEB:location.href.split(/[?#]/)[0])+'#'+est.codigo;
 
-const mandos=()=>`<p class="row mandos">${est.fase==='cena'?'<button class="btn red" id="recuento">Empezar el recuento</button>'+boton('nombres','Nombres'):''}${est.fase==='fin'?boton('lista','Ver todas las misiones')+boton('atras','Corregir la última'):''}${boton('nuevo','Empezar de nuevo',!agentes().length)}<a class="btn sm ghost" href="index.html">Al juego</a></p>`;
+const mandos=()=>`<p class="row mandos">${est.fase==='cena'?'<button class="btn red" id="recuento">Empezar el recuento</button>'+boton('nombres','Nombres'):''}${est.fase==='fin'?boton('lista','Ver todas las misiones')+boton('corrige','Corregir un resultado'):''}${boton('nuevo','Empezar de nuevo',!agentes().length)}<a class="btn sm ghost" href="index.html">Al juego</a></p>`;
 function pinta(){editando=false;({cena:pSala,reve:pReve,fin:pFin,lista:pLista})[est.fase]();
- pon('nombres',escribe);pon('atras',atras);pon('lista',()=>{est.fase='lista';apunta();pinta()});
+ pon('nombres',escribe);pon('atras',atras);pon('corrige',corrige);pon('lista',()=>{est.fase='lista';apunta();pinta()});
  pon('nuevo',()=>pregunta('¿Empezar de nuevo?','Se borran todas las misiones y los turrones, también en los móviles. Cada uno tendrá que volver a tocar su cara.','Borrar y empezar',()=>{Object.assign(est,{j:Math.max(est.j+1,Date.now()),gente:{},fase:'cena',orden:[],i:0,paso:0,ver:{}});apunta();pinta()}));
  const p=document.querySelector('[data-prin]');if(p)p.focus({preventScroll:true});emite()}
 function pSala(){const u=enlaceSala();
@@ -195,6 +195,13 @@ function pReve(){
  pon('sig',()=>{A();if(ult){est.fase='fin'}else{est.i++;est.paso=est.ver[est.orden[est.i]]?1:0}apunta();pinta();if(ult){fanfare();if(!quieto())confetti(320)}})}
 const redoble=()=>{for(let i=0;i<9;i++)tone(140+i*6,.09,'triangle',.16,i*.06);tone(392,.5,'triangle',.2,.6)},triste=()=>[330,294,262,220].forEach((f,i)=>tone(f,.32,'triangle',.18,i*.24));
 function atras(){if(est.fase==='fin'){est.fase='reve';est.i=Math.max(0,est.orden.length-1)}else if(est.i)est.i--;est.paso=1;apunta();pinta()}
+/* con el recuento acabado, se corrige lo de cualquiera: primero la cara y luego qué pasó. El podio se rehace solo */
+const QUE=v=>!v||v.r==='no'?'no la hizo':v.r==='si'?'cumplida':'le pilló '+esc(nombre(v.por));
+function corrige(){const d=$('seguro'),abre=h=>{d.innerHTML=h+'<p class="row"><button class="btn sm ghost" id="segno" autofocus>Cancelar</button></p>';$('segno').onclick=()=>d.close();if(!d.open)d.showModal()},
+  da=(p,r,por)=>{est.ver[p]={r,por:por||''};d.close();apunta();pinta();toast('Corregido: '+nombre(p))},toca=f=>d.querySelectorAll('.caras button').forEach(b=>b.onclick=()=>f(b.dataset.p));
+ abre(`<h2>¿De quién es el resultado que está mal?</h2><div class="caras">${est.orden.filter(p=>est.gente[p]&&nombre(p)).map(p=>`<button data-p="${p}">${busto(p)}<span>${esc(nombre(p))}</span><small>${QUE(est.ver[p])}</small></button>`).join('')}</div>`);
+ toca(p=>{const n=esc(nombre(p));abre(`<h2>¿Qué pasó con la misión de ${n}?</h2><p>Ahora: ${QUE(est.ver[p])}.</p><p class="row"><button class="btn red" id="csi">La cumplió: ${VALE} para ${n}</button><button class="btn" id="cpi">Le pillaron…</button><button class="btn" id="cno">No la hizo</button></p>`);
+  pon('csi',()=>da(p,'si'));pon('cno',()=>da(p,'no'));pon('cpi',()=>{abre(`<h2>¿Quién pilló a ${n}?</h2>${caras(p)}`);toca(q=>da(p,'pi',q))})})}
 function pFin(){const l=clasifica(),alto=l.filter(c=>c.s&&c.n<4),col=n=>{const g=alto.filter(c=>c.n===n);return g.length?`<div class="col p${n}${g.length>2?' varios':''}${g.length>6?' muchos':''}"><div class="cs">${g.map(c=>`<figure>${busto(c.p)}<figcaption>${esc(nombre(c.p))}</figcaption></figure>`).join('')}</div><div class="blk"><b>${n}</b><span>${turrones(g[0].s)}</span></div></div>`:''};
  $('app').innerHTML=`<section class="mesa finalm"><div class="podioa">${alto.length?col(2)+col(1)+col(3):'<p class="nada">Ni un turrón. ¡Vaya agencia de espías!</p>'}</div><div class="hoja lado"><h1>Los mejores agentes</h1><ol>${l.map(c=>`<li class="${c.n===1&&c.s?'lider':''}"><b>${c.n}</b><span>${esc(nombre(c.p))}</span><i>${c.s}</i></li>`).join('')}</ol>${mandos()}</div></section>`}
 function pLista(){const l=est.orden.filter(p=>est.gente[p]&&nombre(p));

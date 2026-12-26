@@ -94,7 +94,7 @@ const Bomba=(()=>{
  DIB.bomba=()=>`<div class="dib bbd">${Mecha.svg('arde')}</div>`;
  /* lo que admite el mando de la tele (mando.js) */
  JUEGOS.at(-1).mando={contestan:()=>[],
-  turno:()=>!va()?[]:jugando()&&G.d.paso!=='boom'?[{k:'lleva',t:'Hace de bomba el móvil de',va:G.d.lleva,l:lista().map(p=>[p.id,p.n])}]:!G.d.man&&(jugando()||G.fase==='reveal')?[{k:'cae',t:'¿A quién le ha explotado?',va:G.d.cae||'',l:gente().map(p=>[p.id,p.n])}]:[],
+  turno:()=>!va()?[]:jugando()&&G.d.paso!=='boom'?[{k:'lleva',t:'Hace de bomba el móvil de',va:G.d.lleva,l:lista().map(p=>[p.id,p.n])}]:!G.d.man&&(jugando()||G.fase==='reveal')?[{k:'cae',uno:1,t:'¿A quién le ha explotado?',va:G.d.cae||'',l:gente().map(p=>[p.id,p.n])}]:[],
   pon:(k,i)=>{if(k==='cae'){if(G.fase==='reveal'){Mando.descobra();G.fase='jugar'}cobra(i);return}
    const R=G.rep.bomba=G.rep.bomba||{};devolver();R[i]=(R[i]||0)+1;G.turno={rol:'bomba',id:i,ant:G.ult.bomba};G.ult.bomba=i;pon({lleva:i,paso:'lista',v:G.d.v+1});music('ambiente')},
   mas:()=>jugando()?[...(G.d.paso!=='lista'?[{t:'Parar y repetir',f:()=>repite()}]:[]),{t:'Otra categoría',f:()=>repite(true)}]:[]};

@@ -148,7 +148,7 @@ const Cara=(()=>{
   lista().forEach(p=>{if(pts[p.id]!==undefined)return;const c=porEquipos()&&deBandosAhora()?lista().filter(q=>q.e===p.e&&propio[q.id]!==undefined):[];pts[p.id]=c.length?Math.round(media(c.map(q=>propio[q.id]))/2):m});
   Object.keys(pts).forEach(p=>{if(!pts[p])delete pts[p]});
   d.jug=Object.keys(junta);d.sol=sol;d.gan=gana;['ops','vt','hv','solo','rv'].forEach(c=>delete d[c]);
-  if(k!=='nada'){const c=memoria(),h=Sorteo.cuentas([{j:J().id,f:d.f,eq:d.eq,resto:d.resto}],{}),mas=(o,q)=>Object.keys(q).forEach(x=>o[x]=(o[x]||0)+q[x]);
+  if(k!=='nada'&&!G.it.cta){G.it.cta=1;/* una vez por ronda, aunque se corrija quién ha ganado */const c=memoria(),h=Sorteo.cuentas([{j:J().id,f:d.f,eq:d.eq,resto:d.resto}],{}),mas=(o,q)=>Object.keys(q).forEach(x=>o[x]=(o[x]||0)+q[x]);
    mas(G.rep.cara||(G.rep.cara={}),h.jug);mas(c.comp,h.comp);mas(c.riv,h.riv);mas(c.juez,h.juez);d.eq.flat().forEach(i=>c.fuera[i]=0);pub.forEach(i=>c.fuera[i]=(c.fuera[i]||0)+1);c.formatos=[...c.formatos,d.f].slice(-2)}
   repartir(pts)}
  const deBandosAhora=()=>!!G.d.nom&&G.d.nom.some(n=>EQUIPOS.some(e=>e.n===n));
@@ -231,11 +231,14 @@ const Cara=(()=>{
   JUEGOS.push({id:PRE+j.id,grupo:'persona',que:c[2],tono:['risa'],name:j.nombre,wl:c[0],color:c[1],seg:t+45,get min(){return min(j)},pasos:[...j.pasos,`${j.material?'Hace falta: '+j.material[0].toLowerCase()+j.material.slice(1)+'. ':''}Ganar da ${GANA} turrones. Quien mira cobra la media.`]});
   DIB[PRE+j.id]=()=>`<img class="cj" src="img/corto/pose${i%8+1}.webp" alt="" width="400" height="400">`});
  /* lo que admite el mando de la tele (mando.js) */
+ /* con el resultado en pantalla: se quita lo cobrado y se vuelve a decir. Si puede ganar más de una persona, se marcan otra vez en la tele */
+ const otraVez=k=>{Mando.descobra();const d=G.d;G.fase='juicio';['pts','por'].forEach(c=>delete d[c]);if(k){acaba(k);return}d.mar=(d.gan||[]).slice();d.ops=salidas().map(({k,t,i})=>({k,t,i}));d.juez=capitan();fase('juicio')};
+ const corrige=()=>{if(!G.d.eq||G.d.man||!G.d.pts)return[];const l=salidas();return l[0]&&l[0].p?[{t:'Volver a decir quién ha ganado',f:()=>otraVez()}]:l.map(o=>({t:o.t,f:()=>otraVez(o.k)}))};
  JUEGOS.filter(j=>es(j.id)).forEach(j=>j.mando={contestan:()=>[],
   bandos:()=>{const d=G.d,u=l=>l.map(cobra).filter(Boolean);if(!d.eq)return[];return d.eq.length===2?d.eq.map((e,i)=>({n:d.nom[i].replace(/^Equipo /,'el equipo '),c:d.col[i],ids:u(e)})):d.f==='trio'?[{n:'los tres',c:d.col[0],ids:u(d.eq[0])},{n:'el público',ids:u(d.resto.map(r=>r.id))}]:[]},
   turno:()=>{if(!va()||!['jugar','juicio'].includes(G.fase)||letra()==='s'&&G.fase==='jugar')return[];const T=tramos();return T.length>1?[{k:'t',t:'Va el turno',va:G.fase==='juicio'?'':''+tramo(),l:T.map((t,i)=>[''+i,turno(i)])}]:[]},
   pon:(k,i)=>{if(G.fase==='juicio'){G.fase='jugar';G.k=azar(4);['ops','mar','juez','vt'].forEach(c=>delete G.d[c])}otroTramo(+i);fase('jugar')},
-  mas:()=>!va()?[]:G.fase==='jugar'?[...(letra()==='s'?[{t:'Volver a sortear',f:otra}]:[]),{t:'Pasar a quién ha ganado',f:juzga}]:G.fase==='juicio'?salidas().filter(o=>!o.p).map(o=>({t:o.t,f:()=>acaba(o.k)})):[]});
+  mas:()=>!va()?[]:G.fase==='reveal'?corrige():G.fase==='jugar'?[...(letra()==='s'?[{t:'Volver a sortear',f:otra}]:[]),{t:'Pasar a quién ha ganado',f:juzga}]:G.fase==='juicio'?salidas().filter(o=>!o.p).map(o=>({t:o.t,f:()=>acaba(o.k)})):[]});
  const respuesta=()=>jugando()&&J().mazo&&J().tapada&&letra()!=='s'?{r:J().mazo[Reglamento.carta(G.it.tarj,tramo())],o:'',t:J().tarjeta}:null;
  return{llega,respuesta,es,va,seguir,avanza,plantea,otra,cambia,puntua:()=>acaba('nada'),quita,cambiaId,oye,tele,fin,movil,reparte,acaba,salidas}
 })();

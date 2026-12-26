@@ -458,7 +458,10 @@ const Isla=(()=>{
   /* el reto, por superado o por fallado; vale también cuando ya se ha dicho que no */
   reto:()=>aqui()&&(I.puedeDecidir?I.puedeDecidir(G.isla):['reto','retofin'].includes(G.isla.paso)),
   decide(ok){const s=G.isla;if(!this.reto())return false;if(typeof decide==='function')return decide(ok);if(s.paso==='retofin'){s.c.ok=ok?1:0;s.num++;pinta();emitir();return}if(I.decide)I.decide(s,ok);else I.resuelve(s,ok);tras()},
-  duelo:()=>duelo1()?deDuelo():null,ganaDuelo(id){if(!duelo1())return false;I.resuelve(G.isla,id);tras()},
+  /* quién gana: el duelo, también cuando ya se ha dicho y aún no se ha cobrado; y el minijuego, al ver el orden de tirada */
+  duelo:()=>duelo1()||aqui()&&['duelofin','premio'].includes(G.isla.paso)?deDuelo():aqui()&&G.isla.paso==='orden'?G.isla.orden.map(o=>o.id):null,
+  gana:()=>!aqui()?'':G.isla.paso==='orden'?G.isla.orden[0].id:['duelofin','premio'].includes(G.isla.paso)?G.isla.c.gana:'',
+  ganaDuelo(id){const s=G.isla;if(!this.duelo())return false;if(s.paso==='orden'){if(!id)return false;I.primero(s,id)}else{s.paso='duelo';delete s.pre;I.resuelve(s,id)}tras()},
   /* otro minijuego para lo mismo: la ronda, el duelo o uno contra todos. En «uno contra todos» valen también los de siempre: con ellos la ficha tiene que quedar por delante de todas */
   otros(){const t=tipoAhora();if(!t)return[];const no=aqui()?'':G.juego;return[...valen(t,t==='duelo'?deDuelo():null),...(t==='contra'?valen('todos'):[])].filter((j,i,l)=>j.id!==no&&l.indexOf(j)===i)},
   otro(id){

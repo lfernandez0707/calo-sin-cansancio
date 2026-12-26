@@ -19,9 +19,10 @@
  dispatchEvent(new KeyboardEvent('keydown',{key:'m'}));document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'m',bubbles:true}));if(Mando.abierto())Mando.sigue();di(!G.pausa&&!eligiendo&&G.hasta-h0>2000&&u().pau===0,'al seguir, el plazo se corre lo que ha durado la parada');
  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'m',bubbles:true}));di(Mando.abierto(),'la tecla M lo abre');Mando.haz.para();di(!Mando.abierto()&&G.pausa&&!$('parada').hidden,'«Dejar parada» cierra el panel y deja el cartel');$('parada').querySelector('button').click();di(!G.pausa&&$('parada').hidden,'«Seguir» la reanuda');
  /* ---- todos los juegos, en los tres modos ---- */
- for(const eq of[0,2,1]){if(G.pausa)Mando.sigue();G.isla=null;G.fase='sala';ajustar('eq',eq);if(eq===1)lista().forEach((p,i)=>oir({t:'equipo',id:p.id,n:'Eq'+i,listo:1,cp:'@'+(2*i+1),m:[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k)}))}));
+ const LJ=JUEGOS.filter((_,i)=>!window.PARTE||i%2===PARTE-1);/* MODOS y PARTE: solo un modo y la mitad de los juegos */
+ for(const eq of window.MODOS||[0,2,1]){if(G.pausa)Mando.sigue();G.isla=null;G.fase='sala';ajustar('eq',eq);if(eq===1)lista().forEach((p,i)=>oir({t:'equipo',id:p.id,n:'Eq'+i,listo:1,cp:'@'+(2*i+1),m:[1,2].map(k=>({i:'@'+(2*i+k),n:'P'+i+k,f:'@'+(2*i+k)}))}));
   const mal=[];let n=0;
-  for(const j of JUEGOS){const no=(t,e)=>mal.push(`${j.id}: ${t}${e?' '+(e.stack||e).toString().slice(0,200):''}`);
+  for(const j of LJ){const no=(t,e)=>mal.push(`${j.id}: ${t}${e?' '+(e.stack||e).toString().slice(0,200):''}`);
    try{
     prepara();cartel(j.id);if(faltan())continue;n++;
     /* antes de empezar */
@@ -40,7 +41,7 @@
     if(G.fase!==('jugar')&&G.fase!=='juicio'&&G.fase!=='votar')no('deshacer no vuelve a la ronda: '+G.fase);
     M('gana','');seguir();if(!['jugar','elegir','tabla','juicio'].includes(G.fase))no('no sigue tras decir quién gana: '+G.fase);
    }catch(e){no('falla',e)}if($('mando')&&$('mando').open&&!G.pausa)no('panel abierto sin parar')}
-  di(!mal.length&&n>15,`${['cada uno con su móvil','un móvil por equipo','por equipos'][eq]}: cambiar, repetir, quién gana y deshacer en ${n} juegos${mal.length?'\n     '+mal.join('\n     '):''}`)}
+  di(!mal.length&&n>(window.PARTE?8:15),`${['cada uno con su móvil','un móvil por equipo','por equipos'][eq]}: cambiar, repetir, quién gana y deshacer en ${n} juegos${mal.length?'\n     '+mal.join('\n     '):''}`)}
  if(G.pausa)Mando.sigue();G.fase='sala';ajustar('eq',0);
  di(!errores.length,'sin errores sueltos '+errores.slice(0,4).join(' | '));
  return l})()

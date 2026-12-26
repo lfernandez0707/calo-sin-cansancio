@@ -67,6 +67,13 @@ const IslaMotor=(()=>{
   /* el dado de oro de la cueva se guarda hasta que hace falta */
   st.orden.forEach(o=>{const f=de(st,o.id);if(f.oro&&!nev&&o.dados[1]!==EXTRA[0]){o.dados=[NORMAL,EXTRA[0]];o.cue=1;delete f.oro}});
   st.i=0;st.otra=0;st.sin=hay?0:1;delete st.antes;return pon(st,'orden')}
+ /* quien administra dice quién ha ganado el minijuego: pasa a tirar en primer lugar y los dados se reparten otra vez por puesto */
+ function primero(st,id){
+  if(st.paso!=='orden'||!de(st,id))return st;const v=st.orden,n=st.f.length;
+  st.orden=[...v.filter(o=>o.id===id),...v.filter(o=>o.id!==id)].map((o,i)=>({id:o.id,lugar:i,dados:!st.nev&&extra(i,n)?[NORMAL,extra(i,n)]:[NORMAL]}));
+  const o1=i=>st.orden.find(o=>o.id===i),ya=[];v.forEach(o=>{const a=o1(o.id),b=o.tr&&o1(o.tr);if(b&&!ya.includes(o.id)){ya.push(o.id,o.tr);[a.dados,b.dados]=[b.dados,a.dados];a.tr=o.tr;b.tr=o.id}});
+  v.forEach(o=>{if(!o.cue)return;const a=o1(o.id);if(a.dados[1]===EXTRA[0])de(st,o.id).oro=1;else{a.dados=[NORMAL,EXTRA[0]];a.cue=1}});
+  st.i=0;st.otra=0;st.sin=0;delete st.antes;return pon(st,'orden')}
  const echa=(d,rnd)=>{const c=caras(d);return c[al(rnd,c.length)]},total=st=>st.sale.reduce((a,b)=>a+b,0)+(st.dob||0);
  /* la copia para «repetir la tirada»: una sola, sin copias dentro. Y el historial de turnos: cómo estaba todo al empezar cada uno, los últimos seis */
  const copia=st=>{const {antes,hist,...lim}=st;st.antes=JSON.stringify(lim);apunta(st)};
@@ -234,6 +241,6 @@ const IslaMotor=(()=>{
   st.hist=(st.hist||[]).filter(h=>h.orden[h.i].id!==id);st.hist.forEach(h=>{h.f=h.f.filter(x=>x.id!==id);if(h.r===st.r&&!(en&&actual(st)===id)){const k=h.orden.findIndex(o=>o.id===id);if(k>=0){h.orden.splice(k,1);if(k<h.i)h.i--}}});
   const k=st.orden.findIndex(o=>o.id===id);if(k>=0&&!(en&&actual(st)===id)){st.orden.splice(k,1);if(k<st.i)st.i--}
   if(en&&suyo){st.c=null;return finTurno(st)}/* se ha ido el último a quien podía elegir */if(st.paso==='elige'&&!st.c.ops.length)return finTurno(st);/* sin c: «tira otra vez» le devolvería el turno a quien se ha ido */if(en&&st.paso==='anda'&&!st.anda.length)return finTurno(st);st.num++;return st}
- return{JUNTOS,CEPO,MAQUINA,esFicha,puedeAnular,anula,TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,METAL,extra,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,mover,mete,saca:saca1,clon};
+ return{JUNTOS,CEPO,MAQUINA,esFicha,puedeAnular,anula,TAMANO,controles,CUEVA,SALIDA,TOPE,EMPUJON,GRUNON,dentro,PIDE,CUESTA,enControl,pide,pilla,NORMAL,EXTRA,METAL,extra,caras,maximo,minimo,total,AVANZA,ATRAS,MUEVE,PREMIO_RETO,PREMIO_DUELO,ROBO,APUESTA,ENGANO,CAZA,MEZCLA:REPARTO,puedeRobar,rival,SORPRESAS,nueva,tablero,ordena,tira,sigue,resuelve,de,actual,puesto,puedeRepetir,repite,apunta,puedeAntes,turnoAntes,puedeDecidir,decide,primero,mover,mete,saca:saca1,clon};
 })();
 if(typeof module!=='undefined')module.exports=IslaMotor;
