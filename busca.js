@@ -161,7 +161,7 @@ de madera|de cartón|de lana|de goma|hecho a mano|que te pondrías para salir a 
  JUEGOS.at(-1).mando={contestan:()=>G.fase==='jugar'?salen().map(p=>p.id):[],valida:1,
   recalcula:(R,s,q,r)=>{const d=G.d,c=JSON.stringify(cuenta());if(!d.op)return{};d.op=d.op.filter(o=>!q.includes(o.id));if(q.includes(d.ori))d.ori='';Object.keys(R).forEach(i=>{if((r.f||[]).includes(i)&&(r.van||[]).includes(i)&&!d.op.some(o=>o.id===i))d.op.push({id:i,si:true})});if(r.van)d.op.sort((a,b)=>r.van.indexOf(a.id)-r.van.indexOf(b.id));s.forEach(i=>{const o=d.op.find(o=>o.id===i);if(o)o.si=true;else if((d.sale||[]).includes(i))d.op.push({id:i,si:true})});puntua();G.rep.busca=JSON.parse(c);return null},
   turno:()=>{const d=G.d;if(!['jugar','juicio'].includes(G.fase)||!d.sale)return[];
-   return[...(G.fase==='jugar'&&porEquipos()?equipos().map(e=>({k:'s'+e.i,t:'Busca por '+e.n,va:(d.sale.find(i=>G.j[i]&&G.j[i].e===e.i))||'',l:e.js.map(p=>[p.id,p.n])})):[]),{k:'jz',t:'Hace de juez',va:d.juez,l:presente().map(p=>[p.id,p.n])}]},
+   return[...(G.fase==='jugar'&&porEquipos()?equipos().map(e=>({k:'s'+e.i,t:'Busca por '+e.n,va:(d.sale.find(i=>G.j[i]&&G.j[i].e===e.i))||'',l:e.js.map(p=>[p.id,p.n])})):[]),...(Votos.va()?[]:[{k:'jz',t:'Hace de juez',va:d.juez,l:presente().map(p=>[p.id,p.n])}])]},
   pon:(k,i)=>{const d=G.d;if(k==='jz'){d.juez=i;d.jn='';pintar();emitir();return}const e=+k.slice(1),v=d.sale.find(x=>G.j[x]&&G.j[x].e===e);d.sale=v?d.sale.map(x=>x===v?i:x):[...d.sale,i];if(v){delete G.resp[v];d.van=d.van.filter(x=>x!==v)}pintar();emitir()}};
  return{ENCARGOS,encargo,puntos,media,sentados,salen,nuevo,plantea,vigila,recibe,oye,cierra,marca,puntua,teleBusca,teleJuicio,teleReveal,movil};
 })();

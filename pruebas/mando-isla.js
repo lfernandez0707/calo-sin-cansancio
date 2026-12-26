@@ -35,11 +35,11 @@
  di(s().paso==='duelo'&&!!s().preg&&G.fase==='isla','sin juegos de duelo marcados, va a una cifra');M('gana',ID(0));di(s().paso==='duelofin'&&s().c.gana===ID(0),'también se decide el duelo a una cifra');
  casillaCifra();M('j','rosco');di(G.fase==='cartel'&&G.juego==='rosco'&&s().mini==='rosco'&&!s().preg,'del duelo a una cifra se pasa a un juego');
  /* ---- uno contra todos ---- */
- G.cfg.juegos=JUEGOS.map(j=>j.id);casilla('contra');IslaFx.quita();di(G.juego==='trola'&&s().mini==='trola','casilla de uno contra todos');
+ G.cfg.juegos=JUEGOS.map(j=>j.id);/* solo si algún juego entra en «uno contra todos» (TABLA de isla.js); ahora, ninguno */if(JUEGOS.some(j=>j.isla==='contra')){casilla('contra');IslaFx.quita();di(G.juego==='trola'&&s().mini==='trola','casilla de uno contra todos');
  M('gira');IslaFx.quita();di(G.juego!=='trola'&&s().mini===G.juego&&s().paso==='contra'&&G.fase==='cartel','antes de empezar: sale otro, '+G.juego);
  M('j','cerca');seguir();M('gana',ID(0));seguir();di(s().paso==='contrafin'&&s().c.ella===1,'gana quien ha caído: cobra ella');
  casilla('contra');IslaFx.quita();seguir();M('j','cerca');di(G.juego==='cerca'&&s().paso==='contra','a medias de la trola se cambia');IslaFx.quita();seguir();lista().forEach((p,i)=>responder(p,G.it.a+[20,5,40,10][i]));clearTimeout(cierre);cerrar();revelar();seguir();
- di(s().paso==='contrafin'&&!s().c.ella&&s().c.caza.slice().sort().join()===[ID(1),ID(3)].join(),'con un juego de los de siempre cobran quienes la superan');
+ di(s().paso==='contrafin'&&!s().c.ella&&s().c.caza.slice().sort().join()===[ID(1),ID(3)].join(),'con un juego de los de siempre cobran quienes la superan');}
  /* ---- el tablero ---- */
  nueva();IslaMotor.ordena(s(),{[ID(0)]:9,[ID(1)]:3,[ID(2)]:2,[ID(3)]:1},Math.random);G.fase='isla';Isla.tras();IslaMotor.sigue(s(),Math.random);Isla.tras();di(s().paso==='turno','turno de tirar');
  Mando.abre('isla');di(document.querySelectorAll('#mando .isl li').length===4,'el apartado de la isla enseña las cuatro fichas');Mando.haz.is('1:'+ID(2));Mando.haz.is('1:'+ID(2));di(s().f.find(f=>f.id===ID(2)).pos===2,'mover una ficha dos casillas');Mando.haz.deshace();di(s().f.find(f=>f.id===ID(2)).pos===1,'deshacer mueve una atrás');

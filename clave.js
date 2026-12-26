@@ -81,7 +81,7 @@ function poner(h){
  Filtro.pon($('app'),h);const n=id&&$(id);if(n){n.value=v;n.focus({preventScroll:true});try{n.setSelectionRange(...s)}catch(e){}}return true}
 
 /* ================= TELE ================= */
-let G=null,red=null,SOBRES={},cierraPide=0;
+let G=null,red=null,SOBRES={},cierraPide=0,jefePide=0,corrige=0;
 const lista=()=>G.orden.map(i=>G.j[i]),vivo=p=>!!p&&Date.now()-p.visto<14000;
 const pocos=()=>G.orden.length<4;
 const juntos=()=>G.fase==='juego'?!!G.p.coop:pocos();
@@ -146,11 +146,18 @@ function empezar(){
  if(G.usadas.length>PALABRAS.length-120)G.usadas=[];const pal=sacaPalabras(G.usadas);G.usadas.push(...pal);G.sale=1-G.sale;
  const jefes=coop?[G.jefes[0],null]:[...G.jefes];jefes.forEach(i=>{if(i)G.veces[i]=(G.veces[i]||0)+1});SOBRES={};
  G.p={k:azar(6),s:0,pal,cla:baraja(L[0].repeat(9)+L[1].repeat(8)+'N'.repeat(7)+'X').join(''),des:Array(25).fill(null),coop,turno:sale,paso:'pista',pista:null,toques:0,tocadas:0,prop:null,jefes,sabe:jefes.filter(Boolean),log:[],ult:[],gana:null,por:''};
- G.duda=null;G.fase='juego';fanfare();todo()}
+ G.duda=null;G.atras=[];corrige=0;G.fase='juego';fanfare();todo()}
 const todo=()=>{if(G.p)G.p.s++;pintar();emitir()};
 
+/* deshacer la última jugada, desde la tele: una copia de la mesa antes de cada pista, toque o pase. Solo mientras se juega: al acabar ya se han visto los colores.
+   Los jefes y quien ya sabe los colores son los de ahora */
+const recuerda=()=>{G.atras=[...(G.atras||[]),JSON.stringify(G.p)].slice(-6)};
+function deshaz(){const x=(G.atras||[]).pop();if(!x||G.fase!=='juego')return;const p=JSON.parse(x),P=G.p;if(p.k!==P.k)return;G.p={...p,s:P.s,jefes:P.jefes,sabe:P.sabe,prop:null,ult:[]};toast('Última jugada deshecha');todo()}
+/* quién ganó de verdad: 0 o 1, o -1 si no cuenta. El marcador de partidas se arregla solo */
+function ganador(e){const P=G.p;corrige=0;if(G.fase!=='fin'||![0,1,-1].includes(e))return;if(e!==P.gana){if(P.gana>=0)G.marc[P.gana]=Math.max(0,G.marc[P.gana]-1);if(e>=0)G.marc[e]++;P.gana=e;P.por='mano'}todo()}
+
 /* ---- partida ---- */
-function darPista(p,n){const P=G.p;P.pista={p,n};P.paso='tocar';P.toques=n+1;P.tocadas=0;P.prop=null;P.log.push({e:P.turno,p,n,t:''});ding();todo()}
+function darPista(p,n){recuerda();const P=G.p;P.pista={p,n};P.paso='tocar';P.toques=n+1;P.tocadas=0;P.prop=null;P.log.push({e:P.turno,p,n,t:''});ding();todo()}
 function acaba(g,por){const P=G.p;P.gana=g;P.por=por;P.prop=null;G.fase='fin';if(g>=0)G.marc[g]++;const antes=G.jefes;const c=pocos();G.jefes=[0,1].map(e=>c&&e?null:eligeJefe(e,c,antes[e]));
  if(g>=0){fanfare();confetti(260)}else buzz()}
 function cambiaTurno(){const P=G.p;P.pista=null;P.paso='pista';P.toques=0;P.tocadas=0;P.prop=null;
@@ -159,6 +166,7 @@ function cambiaTurno(){const P=G.p;P.pista=null;P.paso='pista';P.toques=0;P.toca
  const l=[...P.cla].map((c,i)=>i).filter(i=>P.cla[i]==='B'&&!P.des[i]);if(l.length){const i=l[Math.floor(Math.random()*l.length)];P.des[i]='B';P.ult.push(i)}
  if(!quedanDe(1))acaba(-1,'tiempo')}
 function destapar(i){
+ recuerda();
  const P=G.p,c=P.cla[i],mia=EQUIPO[P.turno].l;P.des[i]=c;P.ult=[i];P.prop=null;P.tocadas++;P.toques--;const u=P.log[P.log.length-1];if(u)u.t+=c;
  if(c==='X'){buzz();acaba(P.coop?-1:1-P.turno,'carbon')}
  else if(!quedanDe(0))acaba(0,'todas');else if(!quedanDe(1))acaba(P.coop?-1:1,P.coop?'tiempo':'todas');
@@ -171,17 +179,21 @@ function accion(p,m){
  if(m.a==='prop'&&Number.isInteger(m.i)&&P.pal[m.i]&&!P.des[m.i]){P.ult=[];P.prop={i:m.i,id:p.id};tick();todo()}
  if(m.a==='no'&&P.prop){P.prop=null;todo()}
  if(m.a==='si'&&P.prop&&P.prop.i===m.i)destapar(m.i);
- if(m.a==='pasa'&&P.tocadas>0){P.ult=[];cambiaTurno();todo()}}
+ if(m.a==='pasa'&&P.tocadas>0){recuerda();P.ult=[];cambiaTurno();todo()}}
 /* si el jefe se ha ido, sigue otra persona de su equipo */
-function otroJefe(e){const P=G.p,l=adivinan(e).filter(vivo);if(G.fase!=='juego'||vivo(G.j[P.jefes[e]])||l.length<2)return;const p=l.find(p=>!p.no)||l[0];P.jefes[e]=p.id;P.sabe.push(p.id);G.jefes[e]=p.id;toast(p.n+' es ahora el jefe');todo()}
+function otroJefe(e,aunque){const P=G.p,l=adivinan(e).filter(vivo);if(G.fase!=='juego'||!aunque&&vivo(G.j[P.jefes[e]])||l.length<2)return;const p=l.find(p=>!p.no)||l[0];P.jefes[e]=p.id;P.sabe.push(p.id);G.jefes[e]=p.id;toast(p.n+' es ahora el jefe');todo()}
 function ordena(h,id,e){/* botones de la tele y de quien lleva el mando */
  const P=G.p;
  if(h==='empezar'&&G.fase!=='juego')empezar();
  if(h==='barajar'&&G.fase==='sala'){barajar();tick();todo()}
  if(h==='sala'&&G.fase==='fin'){G.fase='sala';repasa();todo()}
  if(h==='acabar'&&G.fase==='juego'){G.fase='sala';G.p=null;repasa();todo()}
- if(h==='pasar'&&G.fase==='juego'){P.ult=[];cambiaTurno();todo()}
+ if(h==='pasar'&&G.fase==='juego'){recuerda();P.ult=[];cambiaTurno();todo()}
  if(h==='jefe')otroJefe(+e);
+ if(h==='releva'&&G.fase==='juego')otroJefe(P.turno,1);
+ if(h==='deshaz')deshaz();
+ if(h==='corrige'&&G.fase==='fin'){corrige=1;pintar()}
+ if(h==='gana'){e===''?(corrige=0,pintar()):ganador(+e)}
  if(h==='equipo'&&G.fase==='sala'&&!pocos()&&G.j[id]){G.j[id].e=1-G.j[id].e;repasa();tick();todo()}
  if(h==='echar'&&G.fase!=='juego'&&G.j[id]){quita(id);G.fuera=[...G.fuera.slice(-20),id];todo()}
  if(h==='dudasi'&&G.duda){const d=G.duda;G.duda=null;releva(d.viejo,d);todo()}
@@ -225,20 +237,23 @@ function lado(e){const P=G.p,jefe=G.j[P.jefes[e]],t=G.fase==='juego'&&P.turno===
  return `<div class="lado e${e} ${t?'toca':''}"><div><b>${P.coop?'★ Vosotros':EQUIPO[e].s+' '+EQUIPO[e].n}</b><span class="caras">${jefe?busto(jefe.f,vivo(jefe)?'jefe':'jefe aus'):''}${miembros(e,P.coop).filter(p=>p!==jefe).map(p=>busto(p.f,vivo(p)?'':'aus')).join('')}</span></div><strong>${q}</strong></div>`}
 function vistaJuego(){
  const P=G.p,fin=G.fase==='fin',jefe=G.j[P.jefes[P.turno]]||{n:'El jefe'},eq=P.coop?JUNTOS:EQUIPO[P.turno];let c='';
- if(fin)c=`<div class="centro ${P.gana>=0?'e'+P.gana:''}"><p>${{carbon:'¡Han tocado el carbón!',todas:'¡Todas encontradas!',tiempo:'La tele ha destapado todas las suyas'}[P.por]}</p><h2>${P.gana<0?'Esta vez no ha podido ser':P.coop?'¡Habéis ganado!':'¡Ganan los '+EQUIPO[P.gana].n+'!'}</h2></div>`;
+ if(fin)c=`<div class="centro ${P.gana>=0?'e'+P.gana:''}"><p>${{carbon:'¡Han tocado el carbón!',todas:'¡Todas encontradas!',tiempo:'La tele ha destapado todas las suyas',mano:'Resultado corregido'}[P.por]}</p><h2>${P.gana<0?P.por==='mano'&&!P.coop?'Esta partida no cuenta':'Esta vez no ha podido ser':P.coop?'¡Habéis ganado!':'¡Ganan los '+EQUIPO[P.gana].n+'!'}</h2></div>`;
  else if(P.paso==='pista')c=`<div class="centro e${P.turno}"><p>${P.coop?'Pista':'Turno de los '+eq.n}</p><h2 class="piensa">${esc(jefe.n)} piensa una pista…</h2></div>`;
  else c=`<div class="centro e${P.turno}"><p>${P.coop?'La pista':'Pista de los '+eq.n} · ${P.toques===1?'queda 1 toque':'quedan '+P.toques+' toques'}</p><h2 class="pista" style="--l:${Math.max(8,P.pista.p.length+3)}">${esc(P.pista.p)} <b>${P.pista.n}</b></h2></div>`;
  const sin=[0,1].find(e=>P.jefes[e]&&!vivo(G.j[P.jefes[e]])&&!fin),hay=sin!==undefined&&adivinan(sin).filter(vivo).length>1;
- const pie=fin?`<button class="bt rojo gran" data-h="empezar" ${falta()?'disabled':''}>Revancha</button><button class="bt" data-h="sala">Cambiar equipos</button><span class="nota">${pocos()?'Próximo jefe: ':'Próximos jefes: '}${G.jefes.map(i=>G.j[i]).filter(Boolean).map(p=>esc(p.n)).join(' y ')}${P.coop?'':` · Partidas: ★ ${G.marc[0]} – ${G.marc[1]} ●`}</span>`
+ const cambiaJ=P.paso==='pista'&&adivinan(P.turno).filter(vivo).length>1;
+ const pie=fin&&corrige?`<b>¿Quién ha ganado?</b>${P.coop?'<button class="bt" data-h="gana" data-e="0">Vosotros</button><button class="bt" data-h="gana" data-e="-1">La tele</button>':[0,1].map(e=>`<button class="bt" data-h="gana" data-e="${e}">${EQUIPO[e].s} Los ${EQUIPO[e].n}</button>`).join('')+'<button class="bt" data-h="gana" data-e="-1">Nadie: no cuenta</button>'}<span class="hueco"></span><button class="bt peq" data-h="gana" data-e="">Dejarlo como está</button>`
+  :fin?`<button class="bt rojo gran" data-h="empezar" ${falta()?'disabled':''}>Revancha</button><button class="bt" data-h="sala">Cambiar equipos</button><button class="bt peq" data-h="corrige">Corregir quién gana</button><span class="nota">${pocos()?'Próximo jefe: ':'Próximos jefes: '}${G.jefes.map(i=>G.j[i]).filter(Boolean).map(p=>esc(p.n)).join(' y ')}${P.coop?'':` · Partidas: ★ ${G.marc[0]} – ${G.marc[1]} ●`}</span>`
   :G.duda?`<b>¿${esc(G.duda.n)} ha cambiado de móvil?</b><button class="bt rojo" data-h="dudasi">Sí</button><button class="bt" data-h="dudano">No</button>`
-  :`<span class="nota">Sala <b>${G.codigo}</b></span>${sin!==undefined?`<span class="nota">${esc((G.j[P.jefes[sin]]||{}).n||'El jefe')} no está conectado.</span>${hay?`<button class="bt" data-h="jefe" data-e="${sin}">Que siga otro jefe</button>`:''}`:P.log.length?`<span class="nota hist">${P.log.slice(-5).map(x=>`<span class="e${x.e}">${esc(x.p)} ${x.n}</span>`).join('')}</span>`:''}<span class="hueco"></span><button class="bt peq" data-h="pasar">Pasar turno</button><button class="bt peq" data-h="acabar">${cierraPide?'¿Seguro? Toca otra vez':'Acabar partida'}</button>`;
+  :`<span class="nota">Sala <b>${G.codigo}</b></span>${sin!==undefined?`<span class="nota">${esc((G.j[P.jefes[sin]]||{}).n||'El jefe')} no está conectado.</span>${hay?`<button class="bt" data-h="jefe" data-e="${sin}">Que siga otro jefe</button>`:''}`:P.log.length?`<span class="nota hist">${P.log.slice(-5).map(x=>`<span class="e${x.e}">${esc(x.p)} ${x.n}</span>`).join('')}</span>`:''}<span class="hueco"></span>${(G.atras||[]).length?'<button class="bt peq" data-h="deshaz">Deshacer jugada</button>':''}${cambiaJ&&!hay?`<button class="bt peq" data-h="releva">${jefePide?'¿Seguro? Verá los colores':'Otro jefe'}</button>`:''}<button class="bt peq" data-h="pasar">Pasar turno</button><button class="bt peq" data-h="acabar">${cierraPide?'¿Seguro? Toca otra vez':'Acabar partida'}</button>`;
  return `<section class="mesa ${fin?'fin':''}"><header>${lado(0)}${c}${lado(1)}</header><div class="tablero">${P.pal.map((_,i)=>carta(P,i,fin)).join('')}</div><footer>${pie}</footer></section>`}
 function pintar(){
  if(!G||!red)return;const sala=G.fase==='sala';if(poner(sala?vistaSala():vistaJuego())&&sala){const q=$('qr');new QRCode(q,{text:enlace(),width:400,height:400,colorDark:'#1b120c',colorLight:'#ffffff'});q.removeAttribute('title')}
  const a=$('aviso');a.hidden=red.vivo();a.textContent='Conectando…'}
 function pulsaTele(e){const b=e.target.closest('[data-h]');if(!b||!G)return;A();const {h,id}=b.dataset;
  if(h==='acabar'&&!cierraPide){cierraPide=setTimeout(()=>{cierraPide=0;pintar()},4000);pintar();return}
- clearTimeout(cierraPide);cierraPide=0;ordena(h,id,b.dataset.e)}
+ if(h==='releva'&&!jefePide){jefePide=setTimeout(()=>{jefePide=0;pintar()},4000);pintar();return}
+ clearTimeout(cierraPide);clearTimeout(jefePide);cierraPide=jefePide=0;ordena(h,id,b.dataset.e)}
 
 /* ================= MÓVIL ================= */
 let M=null,E=null;
@@ -306,7 +321,7 @@ function vistaEquipo(p){
   else h+=`<p class="linea">${M.pend?'Enviando…':`Toca una palabra · ${P.toques===1?'queda 1 toque':'quedan '+P.toques+' toques'}`}</p>`}
  return `${chapa(p)}${h}${rejilla(null,toca)}${toca&&P.tocadas>0&&!P.prop?`<button class="bt pasar" data-m="pasa">${M.pasa?'¿Seguro? Toca otra vez':'Nos plantamos'}</button>`:''}${mandoM()}`}
 const gano=(P,p)=>P.coop?P.gana===0:P.gana===p.e;
-function vistaFinM(p){const P=E.p,g=gano(P,p);return `${chapa(p)}<section class="papel solo"><h1>${g?'¡Habéis ganado!':P.coop?'Esta vez no':'Ganan los '+EQUIPO[P.gana].n}</h1><p>${{carbon:P.coop?'Era el carbón.':g?'El otro equipo ha tocado el carbón.':'Era el carbón.',todas:'Han salido todas las palabras.',tiempo:'La tele ha destapado todas las suyas.'}[P.por]}</p>${botonJefe(p)}${mandoM()||'<p class="nota">Mirad la tele: allí está la revancha.</p>'}</section>`}
+function vistaFinM(p){const P=E.p,g=gano(P,p);return `${chapa(p)}<section class="papel solo"><h1>${g?'¡Habéis ganado!':P.coop?'Esta vez no':P.gana<0?'Esta partida no cuenta':'Ganan los '+EQUIPO[P.gana].n}</h1><p>${{carbon:P.coop?'Era el carbón.':g?'El otro equipo ha tocado el carbón.':'Era el carbón.',todas:'Han salido todas las palabras.',tiempo:'La tele ha destapado todas las suyas.',mano:'Lo han corregido en la tele.'}[P.por]}</p>${botonJefe(p)}${mandoM()||'<p class="nota">Mirad la tele: allí está la revancha.</p>'}</section>`}
 function pintaM(){
  if(!M)return;const p=yo();document.body.dataset.fase=p?E.fase:'';
  poner(!p?vistaEntra():E.fase==='sala'?vistaSalaM(p):E.fase==='fin'?vistaFinM(p):E.p.jefes.includes(p.id)?vistaJefe(p):vistaEquipo(p));

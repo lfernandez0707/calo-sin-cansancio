@@ -60,8 +60,18 @@ function cambia(a,b){const r=est.ronda,t=x=>x===a?b:x===b?a:x;r.eq=r.eq.map(e=>e
 /* los ganadores suman lo mismo sea cual sea el equipo. El reparto queda escrito en la partida */
 function acaba(txt,pts,gana){
  const r=est.ronda;for(const k in pts)if(!pts[k])delete pts[k];
+ if(r.corr!==undefined){est.hist[r.corr]={...est.hist[r.corr],pts,txt,gana};return vuelve('Resultado corregido')}
  est.hist.push({j:r.j,f:r.f,eq:r.eq,resto:r.resto,pts,txt,gana});r.fase='hecha';r.corre=false;est.pant='marca';apunta();pinta();
  if(gana.length){fanfare();if(!quieto())confetti(200)}else buzz()}
+
+/* corregir un juego ya apuntado, aunque se hayan jugado más: se vuelve a preguntar quién ganó y luego se sigue donde se estaba.
+   La ronda en marcha espera dentro de la que se corrige (antes), así que recargar no la pierde */
+function corrige(i){const p=est.hist[i];if(!p)return;const antes={ronda:est.ronda,pant:est.pant};if(antes.ronda)antes.ronda.corre=false;
+ est.ronda={j:p.j,f:p.f,eq:p.eq,resto:p.resto||[],mezcla:true,turno:0,ti:0,resta:0,tarj:[],fase:'gana',corr:i,antes};marcados=[];est.pant='ronda';apunta();pinta()}
+function vuelve(t){const a=est.ronda.antes||{};est.ronda=a.ronda||null;est.pant=a.pant==='marca'&&est.hist.length||a.pant==='podio'?a.pant:'quien';apunta();pinta();if(t)toast(t)}
+function historial(){const d=$('seguro');d.className='ancho';
+ d.innerHTML=`<h2>¿Qué resultado está mal?</h2><div class="lisj lisr">${est.hist.map((p,i)=>`<button class="btn" data-r="${i}"><b>${i+1}. ${JUEGO(p.j).nombre}</b><small>${esc(p.txt||'')}</small></button>`).reverse().join('')}</div><div class="row">${boton('listo','Cerrar','ghost','autofocus')}</div>`;
+ $('listo').onclick=()=>d.close();d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{d.close();corrige(+b.dataset.r)});d.showModal()}
 
 /* ---------- cronómetro ---------- */
 const tiempos=()=>{const r=est.ronda,j=JUEGO(r.j);return Reglamento.tramos(j,r.f,r.eq.length).map(x=>[x.t+(x.e<0?'':`: ${equipo(r,x.e)}${x.v?` (${x.v} de ${j.vueltas})`:''}`),x.s,x.e])};
@@ -122,7 +132,7 @@ const estatica=x=>`<figure class="fic" style="--l:${largo(x)}">${busto(x)}<figca
 const bando=(r,i,f=ficha)=>{const j=JUEGO(r.j),t=j.turnos&&j.papeles?(i+r.turno)%2:i,p=j.papeles&&r.f!=='todos'&&j.papeles[t];
  return `<div class="bando b${i} n${r.eq[i].length>4?r.eq[i].length>8?16:8:r.eq[i].length}">${r.f==='1c1'&&!p?'':`<h2>${r.f==='1c1'||r.f==='trio'?p:equipo(r,i)+(p?`: ${p.toLowerCase()}`:'')}</h2>`}<div class="fics">${r.eq[i].map(x=>f(x)).join('')}</div></div>`};
 const bandos=(r,f)=>`<div class="bandos u${r.eq.length}">${r.eq.map((_,i)=>bando(r,i,f)).join('<i class="vs">contra</i>')}</div>`;
-const cabeza=r=>`<header><p class="fmt">Juego ${est.hist.length+1} · ${F[r.f].n}</p><h1>${JUEGO(r.j).nombre}</h1></header>`;
+const cabeza=r=>`<header><p class="fmt">${r.corr===undefined?'':'Corregir · '}Juego ${(r.corr===undefined?est.hist.length:r.corr)+1} · ${F[r.f].n}</p><h1>${JUEGO(r.j).nombre}</h1></header>`;
 function pSorteo(){
  const r=est.ronda,j=JUEGO(r.j),fs=Sorteo.caben(j,est.estan.length);
  $('app').innerHTML=`<section class="hoja sorteo">${cabeza(r)}${bandos(r)}
@@ -176,7 +186,7 @@ function pGana(){
  else if(res==='trio'){t='¿Ha adivinado el público de quién era?';h=op('ts','No: ¡ha colado!','2 puntos para cada uno de los tres',a,'b0')+op('tn','Sí, lo han pillado','1 punto para cada persona del público',r.resto.map(x=>x.id),'b1')}
  else if(res==='coop'){t='¿Ha salido bien?';h=op('cs','¡Conseguido!','1 punto para todo el mundo','','b0')+op('cn','No ha salido','Sin puntos','','em')}
  else{t=res==='cae'?'¿Quién la tenía en la mano?':'¿Quién ha aguantado hasta el final?';h=`<div class="gale elegir">${a.map(x=>`<div class="per"><button class="quita" data-g="${x}" aria-pressed="${marcados.includes(x)}">${busto(x)}<span>${esc(nombre(x))}</span></button></div>`).join('')}</div>`}
- $('app').innerHTML=`<section class="hoja gana">${cabeza(r)}<h2>${t}</h2><div class="ops">${h}</div><div class="row pie">${res==='cae'?prin('cae',marcados.length?'1 punto para los demás':'No pierde nadie'):res==='uno'?prin('uno',marcados.length?'2 puntos para '+varios(marcados.length,'persona','personas'):'No ha ganado nadie'):''}${boton('atras','Volver al juego')}${boton('sin','Dejarlo sin apuntar')}</div></section>`;
+ $('app').innerHTML=`<section class="hoja gana">${cabeza(r)}<h2>${t}</h2><div class="ops">${h}</div><div class="row pie">${res==='cae'?prin('cae',marcados.length?'1 punto para los demás':'No pierde nadie'):res==='uno'?prin('uno',marcados.length?'2 puntos para '+varios(marcados.length,'persona','personas'):'No ha ganado nadie'):''}${r.corr===undefined?boton('atras','Volver al juego')+boton('sin','Dejarlo sin apuntar'):boton('atras','Dejarlo como estaba')+boton('sin','Quitar este juego')}</div></section>`;
  const g=i=>acaba(`¡Gana ${elEquipo(r,i)}!`,da(r.eq[i],2),r.eq[i]);
  pon('g0',()=>g(0));pon('g1',()=>g(1));pon('ge',()=>acaba('¡Empate!',da([...a,...b||[]],1),[...a,...b||[]]));
  pon('ra',()=>acaba(`¡Roba ${elEquipo(r,0)}!`,da(a,3),a));pon('rb',()=>acaba(`¡Roba ${elEquipo(r,1)}!`,da(b,3),b));pon('rr',()=>acaba('¡Han repartido!',da([...a,...b],2),[...a,...b]));pon('rn',()=>acaba('Han robado todos: nadie se lleva nada',{},[]));
@@ -185,6 +195,7 @@ function pGana(){
  document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{const x=e.dataset.g;marcados=marcados.includes(x)?marcados.filter(y=>y!==x):res==='cae'?[x]:[...marcados,x];pinta()});
  pon('cae',()=>{const l=marcados.length?a.filter(x=>!marcados.includes(x)):[];acaba(marcados.length?`¡Le ha explotado a ${nombre(marcados[0])}!`:'Esta vez no pierde nadie',da(l,1),l)});
  pon('uno',()=>acaba(!marcados.length?'No ha aguantado nadie':marcados.length===1?`¡Gana ${nombre(marcados[0])}!`:'¡Aguantan '+marcados.length+'!',da(marcados,2),[...marcados]));
+ if(r.corr!==undefined){pon('atras',()=>vuelve());pon('sin',()=>pregunta('¿Quitar este juego?','Se borra del marcador, con los puntos que dio.','Quitar',()=>{est.hist.splice(r.corr,1);vuelve('Juego quitado')}));return}
  pon('atras',()=>{r.fase='juego';apunta();pinta()});pon('sin',()=>{est.pasados.push(j.id);nueva()})}
 const puntos=n=>n===1?'1 punto':n+' puntos';
 const tabla=l=>`<ol class="tabla t${l.length>16?22:l.length>12?16:l.length>8?12:8}">${l.map(o=>`<li class="${o.n===1&&o.s?'lider':''}"><b>${o.n}</b>${busto(o.p)}<span>${esc(nombre(o.p))}</span><i>${o.s}</i></li>`).join('')}</ol>`;
@@ -192,13 +203,13 @@ function pMarca(){
  const u=est.hist[est.hist.length-1];if(!u){est.pant='quien';return pQuien()}const l=u.gana||[];
  $('app').innerHTML=`<section class="hoja marca"><header><p class="fmt">Juego ${est.hist.length} · ${JUEGO(u.j).nombre}</p><h1>${esc(u.txt)}</h1></header>
  ${l.length&&l.length<=8?`<div class="ganan">${l.map(busto).join('')}</div>`:''}${tabla(clasifica())}
- <div class="row pie">${prin('mas','Siguiente juego')}${boton('desh','Corregir el resultado')}${boton('gente','Quién juega')}${boton('tabla','Podio')}${mudo()}</div></section>`;
- pon('mas',nueva);pon('desh',()=>{const p=est.hist.pop();if(!est.ronda||est.ronda.j!==p.j)est.ronda={j:p.j,f:p.f,eq:p.eq,resto:p.resto,mezcla:true,turno:0,ti:0,resta:0,tarj:[]};est.ronda.fase='gana';marcados=[];est.pant='ronda';apunta();pinta()})}
+ <div class="row pie">${prin('mas','Siguiente juego')}${boton('desh','Corregir el resultado')}${est.hist.length>1?boton('cor','Corregir otro juego'):''}${boton('gente','Quién juega')}${boton('tabla','Podio')}${mudo()}</div></section>`;
+ pon('mas',nueva);pon('cor',historial);pon('desh',()=>{const p=est.hist.pop();if(!est.ronda||est.ronda.j!==p.j)est.ronda={j:p.j,f:p.f,eq:p.eq,resto:p.resto,mezcla:true,turno:0,ti:0,resta:0,tarj:[]};est.ronda.fase='gana';marcados=[];est.pant='ronda';apunta();pinta()})}
 function pPodio(){
  const l=clasifica(),hay=l.some(o=>o.s),g=n=>hay?l.filter(o=>o.n===n&&o.s):[],resto=l.filter(o=>!(o.s&&o.n<4)),
  col=n=>{const c=g(n);return `<div class="col p${n}${c.length>1?' varios':''}${c.length>4?' muchos':''}${c.length>9?' turba':''}"><div class="cs">${c.map(o=>`<figure>${busto(o.p)}<figcaption>${esc(nombre(o.p))}</figcaption></figure>`).join('')}</div><div class="blk"><b>${n}</b>${c.length?puntos(c[0].s):''}</div></div>`};
- $('app').innerHTML=`<section class="podioc"><div class="podioa">${col(2)}${col(1)}${col(3)}</div><div class="hoja lado"><h1>${hay?'El podio':'Aún no hay puntos'}</h1><p>${varios(est.hist.length,'juego jugado','juegos jugados')}</p>${tabla(resto)}<div class="row pie">${prin('vuelve','Seguir jugando')}${boton('gente','Quién juega')}<a class="btn sm ghost" href="index.html">Al juego</a></div></div></section>`;
- pon('vuelve',()=>{if(est.ronda&&est.ronda.fase!=='hecha'){est.pant='ronda';encajaGente();if(est.ronda){apunta();return pinta()}}nueva()});
+ $('app').innerHTML=`<section class="podioc"><div class="podioa">${col(2)}${col(1)}${col(3)}</div><div class="hoja lado"><h1>${hay?'El podio':'Aún no hay puntos'}</h1><p>${varios(est.hist.length,'juego jugado','juegos jugados')}</p>${tabla(resto)}<div class="row pie">${prin('vuelve','Seguir jugando')}${est.hist.length?boton('cor','Corregir un resultado'):''}${boton('gente','Quién juega')}<a class="btn sm ghost" href="index.html">Al juego</a></div></div></section>`;
+ pon('cor',historial);pon('vuelve',()=>{if(est.ronda&&est.ronda.fase!=='hecha'){est.pant='ronda';encajaGente();if(est.ronda){apunta();return pinta()}}nueva()});
  if(hay){fanfare();if(!quieto())confetti(260)}}
 
 /* ---------- nombres: los mismos de todo el juego ---------- */
