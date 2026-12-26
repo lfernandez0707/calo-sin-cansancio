@@ -144,7 +144,15 @@ async function quince3(s){
   s.tl('[data-q=azar][data-n="3"]');s.tl('[data-q=fin]');comprueba(G().orden.length===3&&lista0(s).every(p=>p.g.length===5&&p.g.filter(m=>m.t).length===1)&&!G().sin.length,'tres equipos de cinco, cada uno con un móvil');
   comprueba(await hasta(()=>s.robots.every(r=>/Contestáis todos desde este móvil/.test(r.q('#mvcuerpo').textContent)),8000),'cada móvil ve a los suyos');s.pausada=false;
   await enFase(s,'jugar');const g=JSON.stringify(lista0(s).map(p=>[p.id,p.n,p.g]));await s.recargaTele();if(s.op.isla)lee(s.tele,'Isla.prisa(4)');comprueba(JSON.stringify(lista0(s).map(p=>[p.id,p.n,p.g]))===g,'al recargar la tele siguen los mismos equipos')}
+/* como en casa: cuatro entran con su móvil, a los otros siete se les apunta tocando su cara, y corrige la tele */
+async function once4(s){
+  const G=()=>s.G;await hasta(()=>s.robots.every(r=>r.yo),10000,'todos en la sala');s.tl('#app [data-t=equipos]');s.tl('[data-q=apunta]');
+  const libres=[...s.tele.contentDocument.querySelectorAll('.qfam [data-q=fam]:not(:disabled):not(.el)')].slice(0,7).map(b=>b.dataset.i);libres.forEach(i=>s.tl(`.qfam [data-i="${i}"]`));s.tl('[data-q=vuelve]');comprueba(G().sin.length===7,'siete apuntados sin móvil');
+  s.tl('[data-q=azar][data-n="4"]');s.tl('[data-q=fin]');comprueba(G().orden.length===4&&lista0(s).map(p=>p.g.length).sort().join()==='2,3,3,3'&&lista0(s).every(p=>p.g.filter(m=>m.t).length===1)&&!G().sin.length,'cuatro equipos (3, 3, 3 y 2), cada uno con un móvil');
+  comprueba(lee(s.tele,'sinArb()'),'corrige la tele');s.pausada=false}
 const CASOS={
+ 'once-cuatro':{t:'11 personas en 4 equipos, un móvil por equipo, y corrige la tele',n:4,tope:300,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['cerca','pesa','precio'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['cerca','pesa','precio']},eventos:once4},
+ 'once-cuatro2':{t:'11 personas en 4 equipos, un móvil por equipo, y corrige la tele: los de pulsar',n:4,tope:400,op:{forma:1,juntos:1,irregular:true,antes:"G.cfg.pe=1;G.cfg.juegos=['pulsador','letras','quien'];G.cfg.ritmo='rapido';pintar();emitir()",juegos:['pulsador','letras','quien']},eventos:once4},
  mando:{t:'El mando de la tele con móviles: parada, respuestas que llegan tarde, anular, recargar con el panel abierto, cambiar de minijuego y decir quién gana',n:4,tope:200,op:{antes:"G.cfg.juegos=['cerca','linea'];emitir()",juegos:['cerca','linea'],irregular:true},async eventos(s){
   const T=c=>lee(s.tele,c),M=(k,x='')=>T(`(()=>{if(!Mando.abierto())Mando.abre();Mando.haz[${JSON.stringify(k)}](${JSON.stringify(x)})})()`),G=()=>s.G,todos=q=>s.robots.forEach(r=>r.quieto=q),con=async(f,t)=>comprueba(await hasta(f,9000),t);
   /* 1: parada, con una respuesta que sale del móvil mientras tanto */

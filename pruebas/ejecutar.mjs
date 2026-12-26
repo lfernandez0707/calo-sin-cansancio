@@ -65,7 +65,7 @@ async function casos(s,lista){
   let r;try{r=await pg.hasta('window.RESULTADO',570000)}catch(e){r={ok:false,fallos:[e.message]}}
   /* con un servidor caído el navegador siempre anota el intento fallido */
   const raros=pg.consola.filter(t=>!(c==='caido-real'&&t.includes('ws://127.0.0.1:9')));if(raros.length)console.log(c+' · consola del navegador:\n   '+[...new Set(raros)].slice(0,8).join('\n   '));
-  nota(r.ok&&!raros.length,`CASO ${c} (${r.seg} s)${r.ok?'':' — '+(r.fallos||[]).join(' | ')}`);await b.cerrar()}};
+  /* la descarga cortada de una canción es de fuera: se enseña, pero no suspende */const graves=raros.filter(t=>!(t.includes('ERR_CONTENT_LENGTH_MISMATCH')&&t.includes('https://audio-ssl.itunes.apple.com/')));nota(r.ok&&!graves.length,`CASO ${c} (${r.seg} s)${r.ok?'':' — '+(r.fallos||[]).join(' | ')}`);await b.cerrar()}};
  await Promise.all(Array.from({length:Math.max(1,Math.min(5,os.cpus().length>>1))},uno));
 }
 
