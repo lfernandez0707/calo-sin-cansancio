@@ -399,7 +399,7 @@ const Isla=(()=>{
  function lado(){
   const s=G.isla,p=s.paso,b=seguir(),t=s.tir,x=quien(I.actual(s)||s.f[0].id);let c='';
   if(!['mapa','orden','cima'].includes(p)){const o=s.orden[s.i]||{dados:[]};c=`<div class="istu ${x.n.length>13||cambiable()?'largo':''}" style="--c:${x.c}">${redonda(I.actual(s),'gr')}<h3>${esc(x.n)}</h3>${p==='turno'?`<p>${t?t.n===x.n?'¡Te toca!':`Tira <b>${esc(t.n)}</b>`:'Tira la tele'}</p>`:''}<div class="isds">${tipos(s.otra?[6]:o.dados)}</div></div><p class="islu">${luego()?`Después: <b>${nom(luego())}</b>`:'Último turno de la ronda'}</p>`}
-  const gu=p==='mapa'&&s.guia;return `<h2>${gu?'Reglas':p==='cima'?'¡Cima!':'Ronda '+s.r}</h2>${c}${puestos()}<div class="isbo">${b?`<button class="btn ${p==='mapa'||p==='orden'||p==='cima'?'big red':'ghost sm'}" data-t="sig">${esc(b)}</button>`:''}${cambiable()?'<button class="btn sm ghost" data-is="otra">Cambiar por otra</button>':''}${gu?'':'<button class="btn sm ghost" data-is="adm">Ajustar</button>'}${p==='mapa'&&!gu?`<button class="btn sm ghost" data-t="gente">${Gentes()}</button>`:''}</div>`}
+  const gu=p==='mapa'&&s.guia;return `<h2>${gu?'Reglas':p==='cima'?'¡Cima!':'Ronda '+s.r}</h2>${c}${puestos()}<div class="isbo">${b?`<button class="btn ${p==='mapa'||p==='orden'||p==='cima'?'big red':'ghost sm'}" data-t="sig">${esc(b)}</button>`:''}</div>`}
  const cuenta=()=>fin?`<div class="isre"><i style="animation-duration:${SEG()/prisa}ms;animation-delay:-${Math.max(0,Math.round(SEG()/prisa-(fin-Date.now())))}ms"></i></div>`:'';
  function cartel(){
   const s=G.isla,p=s.paso,c=s.c||{};
@@ -475,7 +475,7 @@ const Isla=(()=>{
  if(typeof document!=='undefined')document.addEventListener('click',e=>{
   if(aqui()&&!eligiendo&&e.target.closest('.ismar')&&['rueda','dobles','control','anda','cae','posa','casilla','rifa','pozo'].includes(G.isla.paso)){avanza();return}/* tocar el mapa salta la animación */
   const b=e.target.closest('[data-is]');if(!b||!aqui()||eligiendo)return;A();const k=b.dataset.is;
-  if(k.startsWith('tres:')){eligeTres(k.slice(5));return}if(k==='otra')cambia();if(k==='adm')Mando.abre('isla')});
+  if(k.startsWith('tres:')){eligeTres(k.slice(5));return}});
 
  /* ================= MÓVIL ================= */
  function paraMovil(){
@@ -526,7 +526,6 @@ const Isla=(()=>{
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='iscif'){e.preventDefault();ACM.isla({dataset:{a:'cifra'}})}})}
 
  /* ================= SALA Y PODIO ================= */
- const enSala=()=>opciones('isla',[[0,'Ruleta'],[1,'La isla']],G.cfg.isla?1:0);
  /* los minutos, de pruebas/isla.cjs con cuatro fichas */
  const resumen1=()=>`Carrera hasta la cima, con dado y minijuegos. Corta, unos 20 min; normal, 45; larga, 65`;
  const rotulo=()=>G.isla.mini?G.isla.paso==='contra'?'Uno contra todos':'Duelo en la isla':rondas()>1?`Ronda ${G.ronda} de ${rondas()}`:`Ronda ${G.isla.r} en la isla`;
@@ -547,5 +546,5 @@ const Isla=(()=>{
   new MutationObserver(l=>{if(!enIsla())return;let v;const no=()=>v||(v=ajenos((typeof G!=='undefined'&&G||E).d,[]));
    l.forEach(m=>{if(m.type==='characterData')limpia(m.target,no);else m.addedNodes.forEach(n=>limpia(n,no))})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
  if(typeof document!=='undefined'&&document.body&&typeof MutationObserver!=='undefined')vigila();
-return{respuesta,puntos,turnoAntes,decide,puedeAntes,puedeDecidir,on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,enSala,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,sigue(){if(!aqui())return;visto=-1;pinta()},prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien,fichaDe,mando:deMando}
+return{respuesta,puntos,turnoAntes,decide,puedeAntes,puedeDecidir,on,va,vuelve,cambiable,cambia,grupos,bandos,pareja,cuentan,duelistas,rotulo,tipo,valen,avanza,seguir,late,oye,cambiaId,clasifica,juegos,cabe,resumen:resumen1,pinta,paraMovil,movil,pasoM,notas,sigue(){if(!aqui())return;visto=-1;pinta()},prisa:x=>{prisa=x;IslaFx.velocidad(x)},tras,quien,fichaDe,mando:deMando}
 })();

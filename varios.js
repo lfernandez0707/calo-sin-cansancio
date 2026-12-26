@@ -76,8 +76,6 @@ const Varios=(()=>{
  const falta=p=>{if(!abierta()||Pesa.espera())return '';const r=resp(),l=suyas(p).filter(s=>r[s.id]===undefined&&viva(s)).length;return l?`<em class="vafa">${l===1?'Falta 1':'Faltan '+l}</em>`:''};
  const para=()=>act()?{x:G.va.x,q:G.va.q.map(s=>{const p=deEq(s),m=quien(s);return p&&{id:s.id,t:m.t,n:s.n,e:p.id,ok:resp()[s.id]!==undefined?1:0,m:cuenta(p)}}).filter(Boolean)}:undefined;
  const pasos=g=>{const n=cuantos(g.id);return n?[...g.pasos,`Contestan ${n} móviles por equipo y el equipo se lleva la media.`]:null};
- const boton=()=>`<button class="btn sm ghost" data-aj="va:${G.cfg.va?0:1}" aria-pressed="${!!G.cfg.va}">Contesta: ${G.cfg.va?'varios':'uno por equipo'}</button>`;
- const enSala=()=>unMovil()&&lista().some(p=>p.g&&p.g.filter(m=>m.t).length>1)?boton():'';
 
  /* ================= MÓVIL ================= */
  /* a quien le toca contestar, el estado le llega como si llevara el equipo */
@@ -94,5 +92,5 @@ const Varios=(()=>{
   if(E.fase==='reveal'&&s&&s.m>1&&!E.d.man)return[h+`<p class="vam">Es la media de ${s.m} respuestas de tu equipo.</p>`,clave&&clave+'va'];return null}
  /* el que acompaña y no contesta esta vez */
  const otro=p=>E.va&&E.fase==='jugar'?turno(p.id):'';
- return{JU,act,oye,late,llena,falta,para,pasos,boton,enSala,llega,pinta,otro,cuantos}
+ return{JU,act,oye,late,llena,falta,para,pasos,llega,pinta,otro,cuantos}
 })();

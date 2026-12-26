@@ -219,7 +219,7 @@ En Botsuana, para espantar a los leones, algunos ganaderos pintan en el culo de 
   const d=G.d,vota=G.fase==='votar',n=vota?G.cue.ops.length:0;
   const c=vota?`<div class="cuw"><p class="cud">${hueco(d.q,'')}</p><div class="cuo ${n>9?'muchas':n>6?'bastantes':''}">${G.cue.ops.map((o,i)=>`<div style="--i:${i}"><i>${i+1}</i><b>${esc(o.t)}</b><button data-cu="${o.k}" aria-label="Quitar la respuesta ${i+1}" title="Quitar esta respuesta">×</button></div>`).join('')}</div></div>`
    :`<div class="card cuc"><p class="cud">${hueco(d.q,'')}</p><p class="q2">${d.esc?`Escribe la trola: ${esc(noms(d.esc))}. Los demás, soplad bajito.`:'Escribid en el móvil una mentira que cuele.'}</p><p class="note">Que suene a verdad: luego votamos cuál es la buena.</p></div>`;
-  return `<section class="hoja juego cuj">${cab(vota?'¿Cuál es la verdad?':juego('cuela').name)}<div class="centro">${c}</div>${G.hasta?reloj():'<span></span>'}${vota?'':'<button class="btn sm ghost otra" data-t="otra">Cambiar dato</button>'}</section>`}
+  return `<section class="hoja juego cuj">${cab(vota?'¿Cuál es la verdad?':juego('cuela').name)}<div class="centro">${c}</div>${G.hasta?reloj():'<span></span>'}</section>`}
  function desenlace(tap){
   if(!G.cue||!G.cue.ops)return '';
   if(tap)return `<div class="card cues">${verdadYa().replace('Y la verdad es…',picadas().length?'¿Quién ha picado?':'Nadie ha picado…')}</div>`;

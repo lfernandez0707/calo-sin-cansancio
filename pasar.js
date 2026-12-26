@@ -21,10 +21,9 @@ function saltar(q){
  if(acabado())podio();else if(q==='juego'&&(!G.ronda||G.ronda===1&&deRonda))fase('ruleta');else irTabla()}
 /* ---- en la tele: el botón abre el mando del administrador (mando.js), con todo esto dentro ---- */
 function pasarPinta(){
- let b=$('pasar');if(!b){b=document.createElement('button');b.id='pasar';b.dataset.md='abre';b.setAttribute('aria-label','Mando: parar, pasar, cambiar o corregir');b.title='Mando (tecla M)';
+ let b=$('pasar');if(!b){b=document.createElement('button');b.id='pasar';b.dataset.md='abre';b.setAttribute('aria-label','Mando y ajustes');b.title='Mando y ajustes (tecla M)';
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="6" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="10" cy="18" r="3"/></g></svg>';document.body.appendChild(b)}
- let m=$('salir');if(!m){m=document.createElement('button');m.id='salir';m.dataset.t='modos';m.textContent='◀ Menú';document.body.appendChild(m)}m.hidden=!G||G.fase==='sala';
- b.hidden=!G||G.fase==='sala';Mando.alPintar()}
+ b.hidden=!G;Mando.alPintar()}
 document.addEventListener('change',e=>{if(e.target.id!=='elmando'||!G)return;G.cap=e.target.value;tick();if(['sala','ruleta'].includes(G.fase))pintar();emitir()});
 /* ================= CAMBIAR POR OTRA: la misma ronda con otra pregunta, las veces que haga falta =================
    Vale para todos los juegos sin que hagan nada: plantean la ronda desde plantear() y reparten los papeles con Reglas.turno.
