@@ -28,6 +28,7 @@ En los apuntes el tipo es `ID.TIPO` (minúsculas, 8 letras como mucho cada parte
 Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
 
 ## Los puntos
+Cada uno sale con `Viaje.SALIDA` (10), que no cuentan como ganados. Lo ganado el último día se suma otra vez al cerrar la Gran Final (`resumen[2].doble`). Como mucho dos escenas por juego y día en la Gala.
 Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese más de un tercio.
 
 ## Pruebas

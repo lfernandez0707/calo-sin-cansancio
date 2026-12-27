@@ -20,7 +20,7 @@ function apunta(k,x){
  const yo=V.yo,ma=(C.orden.find(o=>o.p===yo)||{ma:0}).ma,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
  V.todo[yo][e.i]=e;guardaV();C=saca();if(red)red.manda(yo);
  const n=C.orden.find(o=>o.p===yo).ma,m=n>ma?Viaje.MALETA[n-1]:null;pinta();if(navigator.vibrate)navigator.vibrate(m?[60,40,120]:30);
- if(m&&!(V.pre||[]).includes(n)){V.pre=[...V.pre||[],n];guardaV();setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900)};return C.pts[yo]-pt}
+ if(m&&!(V.pre||[]).includes(n)){V.pre=[...V.pre||[],n];guardaV();/* espera a que acabe la Gala o se cierre la ventana: taparía lo que se está destapando */const di=()=>{if(!V)return;if($('hoja').open||typeof Gala==='object'&&Gala.puesta())return setTimeout(di,900);premio(m,n-1)};setTimeout(di,900)};return C.pts[yo]-pt}
 function deshaz(i){if(V.todo[V.yo]&&V.todo[V.yo][i])apunta('n.un',i)}
 function llega(p,l){
  if(!V||!Viaje.GENTE.includes(p))return;const m=V.todo[p]||{};let n=0;for(const e of l.slice(0,3000))if(Viaje.vale(e)&&!m[e.i]){m[e.i]={i:e.i,k:e.k,x:e.x,t:e.t};n++}
