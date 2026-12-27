@@ -1,5 +1,6 @@
 /* Reglas de La reliquia, sin navegador.   node pruebas/viaje-reliquia.cjs */
 const V=require('../viaje-nucleo.js');require('../viaje-reliquia.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const J=V.deJuego('reliquia'),f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),ID=()=>(++n).toString(16).padStart(12,'0'),G=V.GENTE;
 /* cada línea: [persona, tipo, dato, hora, minuto, día] */
 const arma=(...l)=>{const o=Object.fromEntries(G.map(p=>[p,{}])),ids=[];for(const[p,k,x,h,m=0,d=27]of l){const e={i:ID(),k:(k==='no'||k==='gala'||k==='un'?'n.':'reliquia.')+k,x:typeof x==='function'?x(ids):x,t:f(d,h,m)};if(!V.vale(e))throw Error('malo '+k);o[p][e.i]=e;ids.push(e.i)}return o};

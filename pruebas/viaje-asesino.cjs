@@ -1,5 +1,6 @@
 /* Reglas de El asesino, sin navegador.   node pruebas/viaje-asesino.cjs */
 const V=require('../viaje-nucleo.js');require('../viaje-asesino.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const J=V.deJuego('asesino'),G=V.GENTE,f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),ID=()=>(++n).toString(16).padStart(12,'0');
 const nuevo=()=>Object.fromEntries(G.map(p=>[p,{}])),pon=(o,p,k,x,t)=>{const e={i:ID(),k:k[1]==='.'?k:'asesino.'+k,x,t};if(!V.vale(e))throw Error('malo '+k+JSON.stringify(x));o[p][e.i]=e;return e.i},cu=(o,t=f(27,21))=>V.cuenta(o,'ABCDEF',t),ro=(o,t)=>{const c=cu(o,t);return J.ronda(c.est.asesino,c.cod)};
 const empieza=(l=G)=>{const o=nuevo(),r=pon(o,l[0],'empieza',l,f(27,10));return{o,r}},gala=o=>{pon(o,2,'n.gala',0,f(27,22));return cu(o,f(27,22,1))},pts=c=>G.map(p=>c.pts[p]);

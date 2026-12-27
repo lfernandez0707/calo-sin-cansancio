@@ -8,4 +8,6 @@ for(const d of[0,1,2]){
  for(const m of ms)await m.hasta(`C.cerrados===${d+1}`,15000);nota(new Set(await Promise.all(ms.map(m=>m.js('JSON.stringify([C.pts,C.resumen.map(r=>r.reyes)])')))).size===1,'los siete ven lo mismo');
  nota(await pasa(ms[2],'g'+(d+1))>=3,'se ve entera');if(d<2)await o.adelanta(24)}
 nota(await ms[0].js('C.fin'),'la última acaba el viaje');await ms[1].js("HAZ.ve('juegos');0");nota(await ms[1].js("document.body.textContent.includes('Mira qué ha pasado')"),'a los demás les avisa de que pueden verla');
+await ms[0].js("HAZ.ve('gala');0");await cabe(ms[0],'el diploma');await toca(ms[0],'[data-a="gala.diploma"]');await ms[0].hasta("!!document.querySelector('.diploma')&&document.querySelector('.diploma').naturalWidth===1080",15000);await foto(ms[0],'diploma');
+if(process.argv[2]){const u=await ms[0].js("(async()=>{const b=await(await fetch(document.querySelector('.diploma').src)).blob();return await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})})()");(await import('fs')).writeFileSync(process.argv[2]+'/diploma-entero.png',Buffer.from(u,'base64'))}
 await o.acaba();

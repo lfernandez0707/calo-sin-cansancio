@@ -7,7 +7,7 @@
 const Viaje=(()=>{
  /* números de NOMBRES (comun.js): Liam, Joel, Aileen, Gerardo, Elena, Carmen, Blanca */
  const GENTE=[2,3,4,5,6,22,23],DIAS=['2026-12-27','2026-12-28','2026-12-29'],JUEGOS=[],MALETA=[[25,'Postal arrugada'],[50,'Imán de nevera'],[80,'Llavero del león'],[115,'Castañuelas'],[155,'Taza del cuñado'],[200,'Bola con cierzo'],[250,'Abanico'],[310,'Botijo'],[380,'Chistera de Goya'],[460,'Corona del cierzo']];
- const DUDAN=2,GALA=10;
+ const DUDAN=2,GALA=10,SALIDA=10;/* SALIDA: con lo que empieza cada uno, para poder maldecir desde el primer día */
  /* el día cambia a las cinco de la mañana, hora de Zaragoza. Día 0, el 27. Antes del 27 también es 0 y después del 29 es 2 */
  const CERO=Date.UTC(2026,11,27,4),dia=t=>Math.max(0,Math.min(DIAS.length-1,Math.floor((t-CERO)/864e5))),finDe=d=>d>=DIAS.length-1?Infinity:CERO+(d+1)*864e5;
  const semilla=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507)+0x6d2b79f5|0;let x=h^h>>>13;x=Math.imul(x,3266489909);return((x^x>>>16)>>>0)/4294967296}};
@@ -34,13 +34,16 @@ const Viaje=(()=>{
    movs:[],jugando:'',
    /* e: apunte. html ya escapado. secreta: no sale hasta la Gala de ese día */
    noticia(e,html,mas={}){c.noticias.push({i:e.i,p:e.p,t:e.t,k:e.k,html,d:c.d,pts:0,no:[],duda:false,...mas})}};
-  for(const p of GENTE){c.pts[p]=0;c.hoy[p]=0;c.total[p]=0}
+  for(const p of GENTE){c.pts[p]=yo.SALIDA;c.hoy[p]=0;c.total[p]=0}
   for(const j of JUEGOS)c.est[j.id]=j.nuevo?j.nuevo(c):{};
   const cada=(f,...a)=>JUEGOS.map(j=>{c.jugando=j.id;const r=j[f]?j[f](c.est[j.id],c,...a):undefined;c.jugando='';return r});
   const abre=d=>{c.d=d;c.movs=[];for(const p of GENTE)c.hoy[p]=0;cada('abre',d)};
   /* cierra el día: cada juego salda lo suyo y se corona al Cuñado del Día. Pasa en la Gala o, si no la hacen, a las cinco */
-  const cierra=(t,quien)=>{const d=c.d;cada('cierra',d,t);const m=Math.max(0,...gente.map(p=>c.hoy[p])),reyes=m>0?gente.filter(p=>c.hoy[p]===m):[];
-   const antes={...c.hoy};reyes.forEach(p=>c.suma(p,GALA,'Cuñado del Día'));c.resumen[d]={d,t,quien,reyes,hoy:antes,pts:{...c.pts},movs:c.movs,escenas:cada('escenas',d).flatMap((l,i)=>(l||[]).map(s=>({...s,j:JUEGOS[i].id})))};c.cerrados=d+1};
+  const cierra=(t,quien)=>{const d=c.d;cada('cierra',d,t);const m=Math.max(0,...gente.map(p=>c.hoy[p])),reyes=m>0?gente.filter(p=>c.hoy[p]===m):[],doble={};
+   const antes={...c.hoy};
+   /* el último día vale doble: lo ganado hoy se vuelve a sumar aquí. No se dobla cada apunte porque así tampoco se doblan los pagos ni lo que se devuelve */
+   if(d===DIAS.length-1)for(const p of gente)if(antes[p]>0)doble[p]=c.suma(p,antes[p],'Último día');
+   reyes.forEach(p=>c.suma(p,GALA,'Cuñado del Día'));c.resumen[d]={d,t,quien,reyes,hoy:antes,doble,pts:{...c.pts},movs:c.movs,escenas:cada('escenas',d).flatMap((l,i)=>(l||[]).map(s=>({...s,j:JUEGOS[i].id})))};c.cerrados=d+1};
   const avanza=t=>{while(c.cerrados<DIAS.length&&t>=finDe(c.d)){if(c.cerrados===c.d)cierra(finDe(c.d),null);abre(c.d+1)}};
   abre(0);
   for(const e of ap){
@@ -55,5 +58,5 @@ const Viaje=(()=>{
   const orden=gente.map(p=>({p,pts:c.pts[p],ma:MALETA.filter(m=>m[0]<=c.pts[p]).length})).sort((a,b)=>b.pts-a.pts||a.p-b.p);orden.forEach((y,i)=>y.pos=i&&orden[i-1].pts===y.pts?orden[i-1].pos:i+1);
   c.orden=orden;c.fin=c.cerrados>=DIAS.length;
   c.publicas=c.noticias.filter(x=>!x.secreta||x.d<c.cerrados).reverse();return c}
- return{GENTE,DIAS,JUEGOS,MALETA,DUDAN,GALA,dia,finDe,semilla,sorteo,mezcla,juego,vale,cuenta,deJuego}})();
+ const yo={GENTE,DIAS,JUEGOS,MALETA,DUDAN,GALA,SALIDA,dia,finDe,semilla,sorteo,mezcla,juego,vale,cuenta,deJuego};return yo})();
 if(typeof module!=='undefined'){module.exports=Viaje;globalThis.Viaje=Viaje}

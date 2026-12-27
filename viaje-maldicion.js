@@ -95,7 +95,7 @@
    if(no)out.push({t:'Me niego',html:`<p><b>${nm(no.a)}</b> prefirió pagar antes que esto:</p>${q(no.k)}`,pts:no.cobro?[[no.a,-no.cobro]]:[]});
    if(r)out.push({t:'¡Rebote!',html:`<p><b>${nm(r.a)}</b> quiso maldecir a <b>${nm(r.de)}</b> y le tocó a su propia cara:</p>${q(r.k)}`,pts:r.fin==='hecha'?[[r.a,GANA[r.n]]]:[]});
    if(si)out.push({t:'La maldición del día',html:`<p>Obra de <b>${nm(si.de)}</b>. La cumplió <b>${nm(si.a)}</b>:</p>${q(si.k)}${v[si.a]>1?`<p>Y no fue la única: cumplió ${v[si.a]}.</p>`:''}`,pts:[[si.a,GANA[si.n]]]});
-   return out},
+   return out.slice(-2)},/* como mucho dos: la Gala no puede hacerse larga */
   tarjeta(s,c,yo){const m=vivas(s,yo),o=vivas(s).filter(m=>m.a!==yo),l=o.filter(m=>m.lista);if(!c.fin&&m.length)avisa(m[0]);
    return{t:m.length?'¡Te han maldecido!':'La Maldición',x:c.fin?'Ya no quedan maldiciones':m.length?m[0].lista?'Falta que alguien diga que te ha visto':'Entra y mira qué te toca':l.length?`¿Has visto a ${nm(l[0].a)} cumplir la suya?`:o.length?`${junta([...new Set(o.map(m=>nm(m.a)))])} ${new Set(o.map(m=>m.a)).size>1?'tienen':'tiene'} una pendiente`:'Haz que otro haga el ridículo por ti',toca:!c.fin&&(m.length>0||l.length>0)}},
   pantalla(s,c,yo){

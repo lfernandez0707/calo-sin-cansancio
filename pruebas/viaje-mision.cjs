@@ -1,5 +1,6 @@
 /* Reglas de Misión secreta, sin navegador.   node pruebas/viaje-mision.cjs */
 const V=require('../viaje-nucleo.js');require('../viaje-mision.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const J=V.deJuego('mision'),G=V.GENTE,M=J.MISIONES,f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),ID=()=>(++n).toString(16).padStart(12,'0');
 const nuevo=()=>Object.fromEntries(G.map(p=>[p,{}])),pon=(o,p,k,x,t)=>{const e={i:ID(),k:k[1]==='.'?k:'mision.'+k,x,t};if(!V.vale(e))throw Error('malo '+k);o[p][e.i]=e;return e.i},cu=(o,t=f(27,21))=>V.cuenta(o,'ABCDEF',t),es=(o,t)=>cu(o,t).est.mision;
 nota(M.length>=45&&new Set(M).size===M.length&&M.every(x=>x.length<=80),M.length+' misiones, distintas y cortas');

@@ -1,5 +1,6 @@
 /* El Cuñado Miente: reglas, casos límite e historias.   node pruebas/viaje-miente.cjs */
 const V=require('../viaje-nucleo.js');globalThis.U={nom:p=>'P'+p};require('../viaje-miente.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const J=V.deJuego('miente'),H=J.HISTORIAS,G=V.GENTE,COD='ABCDEF',T0=Date.UTC(2026,11,27,10),M=6e4,f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m);
 const ev=(k,x,t)=>({i:(++n).toString(16).padStart(12,'0'),k:'miente.'+k,x,t}),gala=(d,t)=>({...ev('x',d,t),k:'n.gala'}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e])),cu=(o,t=T0+60*M)=>V.cuenta({2:{},3:{},4:{},5:{},...o},COD,t),op=p=>J.opciones(J.nuevo(),COD,p),R=c=>c.est.miente.orden.map(i=>c.est.miente.r[i]);
 /* ---- las historias ---- */
