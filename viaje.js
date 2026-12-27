@@ -46,7 +46,7 @@ function soy(p){V.yo=p;if(!V.todo[p]){V.todo[p]={};const e={i:id(),k:'n.hola',x:
 
 /* ---- pantallas ---- */
 const TABS=[['juegos','Juegos'],['noti','Diario'],['tabla','Puntos'],['gala','Gala']],destapado=new Set();
-const DIAN=['Domingo 27','Lunes 28','Martes 29'];
+const DIAN=['día 1','día 2','día 3'];
 function cabecera(){const y=C.orden.find(o=>o.p===V.yo),M=Viaje.MALETA,s=M[y.ma],a=y.ma?M[y.ma-1][0]:0;
  return`<header class="yo">${carita(V.yo)}<div><b>${nom(V.yo)}</b><span>${y.pos}.º de ${C.orden.length} · ${DIAN[C.d]}</span></div><strong>${y.pts}<small>${y.pts===1?'punto':'puntos'}</small></strong></header>
  <div class="camino" aria-hidden="true"><i style="width:${s?Math.max(4,(y.pts-a)/(s[0]-a)*100):100}%"></i></div><p class="sig">${s?`Te faltan ${pts(s[0]-y.pts)} para: <b>${s[1]}</b>`:'Tienes la maleta completa'}</p>`}
@@ -60,7 +60,7 @@ function verTabla(){const M=Viaje.MALETA,y=C.orden.find(o=>o.p===V.yo);
  return cabecera()+`<section class="caja"><h2>Clasificación</h2><ol class="tabla">${C.orden.map(z=>`<li class="${z.p===V.yo?'el':''}"><i>${z.pos}</i>${carita(z.p)}<div><b>${nom(z.p)}</b><small>${C.hoy[z.p]>0?'+':''}${C.hoy[z.p]} hoy</small></div><strong>${z.pts}</strong></li>`).join('')}</ol></section>
  <section class="caja"><h2>Tu maleta</h2><p>Se llena sola al conseguir puntos.</p><div class="maleta">${M.map(([n,t],i)=>`<div class="${i<y.ma?'si':''}"><span class="dib"><em>${n}</em>${i<y.ma?dib('r'+i):''}</span><b>${i<y.ma?t:pts(n)}</b></div>`).join('')}</div></section>
  <section class="caja"><h2>El viaje</h2><p>Letras: <b class="cod">${V.cod}</b></p><button class="bt" data-a="invita">Invitar a alguien</button><button class="min" data-a="cambia">No soy ${nom(V.yo)}</button><button class="min" data-a="sal">Salir del viaje</button></section>`}
-const verGala=()=>cabecera()+(typeof Gala==='object'?Gala.pantalla():'<section class="caja"><h2>La Gala</h2><p>En la cena.</p></section>');
+const verGala=()=>(typeof Gala==='object'&&Gala.puesta()?'':cabecera())+(typeof Gala==='object'?Gala.pantalla():'<section class="caja"><h2>La Gala</h2><p>En la cena.</p></section>');
 function pinta(){
  if(!V)return entrada();if(!('yo'in V))return quien();if(!C||!C.gente.includes(V.yo))C=saca();
  const j=Viaje.deJuego(vista),t=j?'juegos':vista;document.body.className='dentro'+(j?' en-'+j.id:'');
@@ -85,7 +85,7 @@ const tapa=(k,h,t='Tócalo para verlo')=>destapado.has(k)?h+`<button class="min"
 const U={apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
 
 const HAZ={
- ve:x=>{vista=x;destapado.clear();if(document.activeElement)document.activeElement.blur();pinta();scrollTo(0,0)},cierra:cierraHoja,invita,manda,
+ ve:x=>{vista=x;if(typeof Gala==='object')Gala.sal();destapado.clear();if(document.activeElement)document.activeElement.blur();pinta();scrollTo(0,0)},cierra:cierraHoja,invita,manda,
  fuera:()=>{if(red)red.fin();red=null;V=null;localStorage.removeItem(GUARDA);history.replaceState(null,'',location.pathname);entrada()},
  soy:x=>{const p=+x;V.todo[p]?pregunta(`¿Eres ${nom(p)}?`,'Ya hay un móvil con esta cara. Dile que sí solo si has cambiado de móvil: seguirás con sus puntos.','Sí, soy yo',()=>soy(p)):soy(p)},
  cambia:()=>pregunta('¿Cambiar de persona?',`Los puntos de ${nom(V.yo)} no se borran.`,'Cambiar',()=>{delete V.yo;guardaV();pinta();scrollTo(0,0)}),
