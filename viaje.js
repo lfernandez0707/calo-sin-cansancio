@@ -13,7 +13,7 @@ const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set([]),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-objetivo j-reliquia j-porra j-maldicion j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* ---- apuntar y juntar ---- */
 function apunta(k,x){
@@ -81,7 +81,7 @@ async function manda(){const t=texto();if(navigator.share)try{await navigator.sh
  try{await navigator.clipboard.writeText(t+'\n'+enlace());toast('Copiado. Pégalo en el grupo')}catch(e){toast('No se ha podido copiar. Dicta las letras')}}
 function elige(t,x,l,f){abreHoja(`<h2>${t}</h2><p>${x}</p><div class="caras">${l.map(p=>`<button data-el="${p}">${carita(p)}<b>${nom(p)}</b></button>`).join('')}</div><button class="bt" data-a="cierra">Cancelar</button>`);$('hoja').querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{cierraHoja();f(+b.dataset.el)})}
 /* lo secreto: tapado hasta que se toca, y otra vez al cambiar de pantalla */
-const tapa=(k,h,t='Tócalo para verlo')=>destapado.has(k)?h+`<button class="min" data-a="oculta" data-x="${k}">Esconder</button>`:`<button class="sobre" data-a="destapa" data-x="${k}">${t}<small>Que no mire nadie</small></button>`;
+const tapa=(k,h,t='Tócalo para verlo')=>destapado.has(k)?h+`<button class="min" data-a="oculta" data-x="${k}">Esconder</button>`:`<button class="sobre" data-a="destapa" data-x="${k}">${dib('secreto')}<span>${t}</span><small>Que no mire nadie</small></button>`;
 const U={apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
 
 const HAZ={
