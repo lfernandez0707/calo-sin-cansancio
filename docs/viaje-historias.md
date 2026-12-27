@@ -9,7 +9,7 @@ El aeropuerto de Zaragoza estuvo años preparado por si aterrizaba una nave espa
 
 - Detalle: La pista mide más de tres kilómetros y medio, y hasta un hospital de la ciudad estaba avisado.
 - Solución: Zaragoza fue una de las pistas de emergencia del transbordador hasta el último vuelo, en 2011. No hizo falta nunca.
-- Fuentes: <https://www.af.mil/News/Article-Display/Article/112805/airmen-at-zaragosa-air-base-support-nasas-final-shuttle-launch> · <https://www.zaragoza.es/sede/servicio/noticia/229032>
+- Fuentes: <https://www.zaragoza.es/sede/servicio/noticia/229032> · <https://amat.es/wp-content/uploads/2021/09/728_artRel-1.pdf> · <https://www.af.mil/News/Article-Display/Article/112805/airmen-at-zaragosa-air-base-support-nasas-final-shuttle-launch>
 
 ### 1. Iglesia de San Miguel
 La iglesia de San Miguel toca una campana todas las noches, un poco después de las diez. No da la hora: toca para los que se han perdido. Antes, quien volvía del campo a oscuras seguía el sonido hasta la ciudad.
@@ -33,10 +33,10 @@ Detrás de la Lonja hay un caballito de bronce al que se suben todos los niños.
 - Fuentes: <https://zaragoza.es/sede/servicio/arte-publico/61> · <https://zaragozala.com/living-zaragoza/caballito-lonja-zaragoza-historia-angel-cordero/>
 
 ### 4. Patio de la Infanta
-En Zaragoza hay un patio de palacio que se fue a vivir a París. Un anticuario lo compró en 1904, lo desmontó entero y se lo llevó. Medio siglo después, una caja de ahorros lo compró y lo trajo de vuelta, pieza a pieza.
+En Zaragoza hay un patio de palacio que se fue a vivir a París. Derribaron el edificio en 1903, y un anticuario compró el patio y se lo llevó. Medio siglo después, una caja de ahorros lo recuperó y lo trajo de vuelta.
 
 - Detalle: Hoy está dentro de la sede de un banco, y se puede visitar.
-- Solución: Es el Patio de la Infanta. Volvió a finales de los años cincuenta y está en la sede de Ibercaja.
+- Solución: Es el Patio de la Infanta. Volvió en 1957 y está en la sede de Ibercaja.
 - Fuentes: <https://www.zaragoza.es/sede/servicio/monumento/28> · <https://www.zaragoza.es/ciudad/turismo/es/servicios/visitas-guiadas/paseos/detalle_Monumento?id=28&op=t>
 
 ### 5. El Paraninfo
@@ -44,7 +44,7 @@ Einstein vino a Zaragoza en 1923 y llenó una pizarra de fórmulas. Al terminar,
 
 - Detalle: Fue en marzo, en el edificio del Paraninfo, y dio dos conferencias.
 - Solución: Einstein estuvo aquí del 12 al 14 de marzo de 1923. De la pizarra no se ha vuelto a saber.
-- Fuentes: <https://ucc.unizar.es/sites/ucc/files/archivos/einstein/Paseo%20con%20Gui%CC%81as.pdf> · <https://www.razon.com.mx/ciencia/vuelta-espana-albert-einstein-lengua-fuera-525117/> · <https://www.zaragoza.es/sede/servicio/arte-publico/480>
+- Fuentes: <https://ucc.unizar.es/sites/ucc/files/archivos/einstein/Paseo%20con%20Gui%CC%81as.pdf> · <https://divulgacionciencias.unizar.es/revista-conCIENCIAS/download/33_05.pdf> · <https://theconversation.com/la-vuelta-a-espana-de-albert-einstein-con-la-lengua-fuera-198478> · <https://www.zaragoza.es/sede/servicio/arte-publico/480>
 
 ### 6. Canal Imperial
 Cuando empezaron el canal para traer agua a Zaragoza, mucha gente decía que no llegaría nunca. El jefe de la obra, Pignatelli, siguió a lo suyo. Cuando llegó el agua, hizo una fuente con un letrero dedicado a los incrédulos.
@@ -56,23 +56,23 @@ Cuando empezaron el canal para traer agua a Zaragoza, mucha gente decía que no 
 ### 7. La Gran Vía
 Debajo de la Gran Vía de Zaragoza hay un río. Se llama Huerva y lo taparon hace unos cien años para hacer la avenida encima. Arriba pasan el tranvía y los coches, y abajo sigue corriendo el agua hacia el Ebro.
 
-- Detalle: Va a oscuras más de un kilómetro, hasta el final del paseo de la Constitución.
-- Solución: El Huerva va cubierto unos 1.200 metros. Empezaron a taparlo en los años veinte.
-- Fuentes: <https://zaragozala.com/living-zaragoza/rio-huerva-bajo-gran-via-zaragoza/> · <https://www.zaragoza.es/sede/portal/turismo/es-util/servicio/noticia/detail/339710>
+- Detalle: Va a oscuras hasta el final del paseo de la Constitución, y allí vuelve a salir.
+- Solución: Es el Huerva. Lo taparon entre los años veinte y treinta, cuando la ciudad creció hacia allí.
+- Fuentes: <https://zaragozala.com/living-zaragoza/rio-huerva-bajo-gran-via-zaragoza/> · <https://www.zaragoza.es/sede/servicio/noticia/343497> · <https://es.wikipedia.org/wiki/R%C3%ADo_Huerva>
 
 ### 8. Los Sitios
-La Puerta del Carmen aguantó en pie los ataques de los soldados de Napoleón. Casi doscientos años después, lo que estuvo a punto de tirarla fue un autobús. Chocó contra ella una madrugada de 1997.
+La Puerta del Carmen aguantó en pie los ataques de los soldados de Napoleón. Casi doscientos años después, el susto se lo dio un autobús. Chocó contra ella una madrugada de 1997.
 
-- Detalle: Movió varias piedras, y tuvieron que arreglarla a toda prisa.
+- Detalle: Le dio por el lado derecho, y tuvieron que arreglarla a toda prisa.
 - Solución: El choque fue en febrero de 1997, y la puerta se restauró de urgencia.
-- Fuentes: <https://zaragoza.es/sede/servicio/arte-publico/146> · <https://prensamercosur.org/2025/06/17/puerta-carmen-zaragoza-sabias-que-existe-replica-casa-campo-madrid_20250617685122510221901ab1115697-html/>
+- Fuentes: <https://zaragoza.es/sede/servicio/arte-publico/146> · <https://es.wikipedia.org/wiki/Puerta_del_Carmen_(Zaragoza)>
 
 ### 9. Fiestas del Pilar
 La Ofrenda de Flores del Pilar parece una tradición de hace siglos. Pues es más joven que muchos abuelos, porque la primera fue en 1958. Y la idea la trajeron de Valencia.
 
 - Detalle: El primer año fueron unas dos mil personas, y en dos horas habían acabado.
 - Solución: La primera Ofrenda fue el 12 de octubre de 1958, y se inspiró en la que ya hacían en Valencia.
-- Fuentes: <https://zaragoza.es/sede/portal/cultura/fiestas-pilar/clasicos/ofrenda-flores> · <https://zaragozala.com/fiestas-pilar-zaragoza/la-tradicion-mas-multitudinaria-del-pilar-no-tiene-siglos-de-historia-comenzo-en-1958/>
+- Fuentes: <https://zaragoza.es/sede/portal/cultura/fiestas-pilar/clasicos/ofrenda-flores> · <https://zaragozala.com/fiestas-pilar-zaragoza/la-tradicion-mas-multitudinaria-del-pilar-no-tiene-siglos-de-historia-comenzo-en-1958/> · <https://www.enjoyzaragoza.es/ofrenda-flores-historia/>
 
 ### 10. Zaragoza de cine
 En 1958 montaron el Antiguo Egipto a las afueras de Zaragoza. Unos americanos rodaban allí las batallas de «Salomón y la reina de Saba». Les hacían falta miles de guerreros, y disfrazaron a los chicos que estaban en la mili.
@@ -85,36 +85,36 @@ En 1958 montaron el Antiguo Egipto a las afueras de Zaragoza. Unos americanos ro
 En el Tubo hay un restaurante que abrió en 1825, y dicen que tiene la licencia más antigua de España. Lo puso una familia de cocineros franceses. Cuando cumplió doscientos años, lo celebraron regalando un cabezudo a la ciudad.
 
 - Detalle: El cabezudo se llama Señor Lac, igual que la casa.
-- Solución: Es Casa Lac, en la calle Mártires. Otros sitios presumen de más años, pero no abrieron como restaurante.
-- Fuentes: <https://www.directoalpaladar.com/viajes/esta-zaragoza-guia-michelin-restaurante-antiguo-espana> · <https://www.enjoyzaragoza.es/restaurante-mas-antiguo-de-espana/>
+- Solución: Es Casa Lac, en la calle Mártires. Hay casas de comidas con más años, pero su licencia de restaurante es la más vieja.
+- Fuentes: <https://www.directoalpaladar.com/viajes/esta-zaragoza-guia-michelin-restaurante-antiguo-espana> · <https://www.enjoyzaragoza.es/restaurante-casa-lac-zaragoza/> · <https://zaragozala.com/comer-en-zaragoza/restaurantes/el-restaurante-mas-antiguo-de-espana-esta-en-zaragoza-casa-lac/>
 
 ### 12. El Ebro
 Aquí donde lo veis, el Ebro se congeló al pasar por Zaragoza. Fue en el invierno de 1891, con una ola de frío que duró casi dos meses. En algunos puntos, el hielo tenía veinte centímetros de grosor.
 
 - Detalle: También se heló en Tortosa, que está casi en el mar.
-- Solución: Lo contaron los periódicos de la época. Aquel invierno fue uno de los más fríos que se recuerdan.
-- Fuentes: <https://aemetblog.es/2016/01/19/el-invierno-que-congelo-europa-125-anos-de-la-gran-ola-de-frio-del-ano-1890-91/> · <https://www.divulgameteo.es/archivos/articulos/meteoroteca/Invierno-que-congelo-Europa-22.pdf>
+- Solución: Lo cuenta la Agencia de Meteorología. Aquel invierno fue uno de los más fríos que se recuerdan.
+- Fuentes: <https://aemetblog.es/2016/01/19/el-invierno-que-congelo-europa-125-anos-de-la-gran-ola-de-frio-del-ano-1890-91/> · <https://www.aemet.es/documentos/es/conocermas/estudios/Invierno-que-congelo-Europa-1891.pdf>
 
 ### 13. Leyendas
 En Velilla, un pueblo de la orilla del Ebro, cuentan que tenían una campana que tocaba sola. Cuando sonaba, la gente se asustaba, porque anunciaba que iba a pasar algo gordo. Dicen que llegó flotando por el río.
 
 - Detalle: Los vecinos le arrancaban trocitos para llevarlos de amuleto.
 - Solución: La leyenda existe, y es de hace unos quinientos años. Que la campana tocara sola, ya es cosa de creérselo o no.
-- Fuentes: <https://www.eldebate.com/historia/20220722/curioso-caso-campana-velilla-ebro.html> · <https://www.ecured.cu/Velilla_de_Ebro>
+- Fuentes: <https://www.eldebate.com/historia/20220722/curioso-caso-campana-velilla-ebro.html> · <https://es.wikipedia.org/wiki/Campana_de_Velilla> · <https://www.ecured.cu/Velilla_de_Ebro>
 
 ### 14. Goya
 Goya se presentó de joven a un concurso de pintura de la Academia, en Madrid. Votó el jurado y no sacó ni un solo voto. Lo intentó otra vez tres años después, y tampoco ganó.
 
 - Detalle: La segunda vez ganó Ramón Bayeu, que luego fue su cuñado.
 - Solución: Fue en 1763 y en 1766, en la Academia de San Fernando. Años después, él mismo fue director allí.
-- Fuentes: <https://www.museodelprado.es/en/the-collection/artist/francisco-de-goya-y-lucientes/39568a17-81b5-4d6f-84fa-12db60780812> · <https://es.hispanopedia.com/wiki/Francisco_de_Goya>
+- Fuentes: <https://www.museodelprado.es/en/the-collection/artist/francisco-de-goya-y-lucientes/39568a17-81b5-4d6f-84fa-12db60780812> · <https://es.wikipedia.org/wiki/Francisco_de_Goya>
 
 ### 15. Plaza de San Felipe
-En la plaza de San Felipe había una torre torcida, como la de Pisa. En 1892 decidieron derribarla, por miedo a que se cayera. Muchos vecinos se quedaron con ladrillos de la torre como recuerdo.
+En la plaza de San Felipe había una torre torcida, como la de Pisa. En 1892 decidieron derribarla, por miedo a que se cayera. Los ladrillos se vendieron, y hubo vecinos que compraron alguno de recuerdo.
 
 - Detalle: En la plaza hay un chico de bronce sentado en el suelo, mirando hacia donde estaba.
 - Solución: Era la Torre Nueva. Tardaron cerca de un año en quitarla, y hubo gente que intentó salvarla.
-- Fuentes: <https://www.zaragoza.es/sede/servicio/monumento/944> · <https://www.zaragoza.es/sede/servicio/arte-publico/153>
+- Fuentes: <https://www.zaragoza.es/sede/servicio/monumento/944> · <https://www.zaragoza.es/sede/servicio/arte-publico/153> · <https://es.wikipedia.org/wiki/Torre_Nueva>
 
 ### 16. Puente de Piedra
 Los leones del Puente de Piedra son de bronce, pero Zaragoza tuvo uno vivo. Fue hace más de cuatro siglos, y lo tenían en pleno centro, en su leonera. El Ayuntamiento pagaba a un hombre solo para cuidarlo.
@@ -127,36 +127,36 @@ Los leones del Puente de Piedra son de bronce, pero Zaragoza tuvo uno vivo. Fue 
 Al lado de la Seo hay un arco que cruza la calle por el aire. Lo mandó hacer el deán, que era el que mandaba en la catedral. Quería ir de su casa a la iglesia sin tener que bajar a la calle.
 
 - Detalle: Tiene más de setecientos años, y una leyenda dice que lo hizo el diablo.
-- Solución: Es el Arco del Deán, y se empezó en 1293. Lo del diablo es solo leyenda.
+- Solución: Es el Arco del Deán, y lo mandó hacer en 1293. Lo del diablo es solo leyenda.
 - Fuentes: <https://www.zaragoza.es/sede/portal/turismo/post/arco-y-casa-del-dean> · <https://zaragozala.com/living-zaragoza/zzaragoza-misteriosa-arco-del-dean-diablo/>
 
 ### 18. Barrio de San Pablo
 Al barrio de San Pablo lo llaman el Gancho, y es por un gancho de verdad. En las procesiones de la parroquia, alguien lo lleva delante de todos. Cuentan que servía para cortar las ramas del camino, cuando aquello era campo.
 
-- Detalle: Lo siguen sacando hoy, y sale hasta en el emblema de la parroquia.
+- Detalle: Lo siguen sacando hoy, y es el emblema de la parroquia.
 - Solución: El gancho todavía abre las procesiones de San Pablo y le da nombre al barrio.
-- Fuentes: <https://alfayomega.es/wp-content/uploads/2023/05/1309_San-Pablo-Zaragoza.pdf> · <https://www.enjoyzaragoza.es/san-pablo-zaragoza/>
+- Fuentes: <https://alfayomega.es/wp-content/uploads/2023/05/1309_San-Pablo-Zaragoza.pdf> · <https://www.zaragoza.es/sede/portal/turismo/ver-y-hacer/silencio> · <https://vecinosganchoypignatelli.es/barrio-del-gancho/>
 
 ### 19. Los cabezudos
-En 1916 se casaron en Zaragoza dos cabezudos, el Forano y la Forana. Salieron en desfile de la plaza del Pilar, con carrozas. Vinieron cabezudos invitados de otras ciudades, y los padrinos eran de Bilbao.
+En 1916 se casaron en Zaragoza dos cabezudos, el Forano y la Forana. Salieron en desfile de la plaza del Pilar, con carrozas. Vinieron cabezudos invitados de otras ciudades, y hubo padrinos hasta de Bilbao.
 
-- Detalle: Al hombre que los había hecho se olvidaron de invitarlo.
+- Detalle: Al hombre que los había hecho no lo invitaron.
 - Solución: La boda fue el 11 de octubre de 1916. En 2016 les celebraron los cien años de casados.
 - Fuentes: <https://zaragoza.es/sede/portal/turismo/es-util/servicio/noticia/detail/224131> · <https://zaragozala.com/fiestas-pilar-zaragoza/cabezudos-zaragoza-historia-personajes/>
 
 ### 20. El Pilar
 Una de las primeras películas de España se rodó en la puerta del Pilar. Un hombre plantó la cámara y grabó a la gente que salía de misa de doce. A los pocos días volvió y rodó otra en el mismo sitio.
 
-- Detalle: La segunda se llama «Saludos», y en 2004 se vendieron en una subasta.
+- Detalle: En la segunda, la gente ya saluda a la cámara con el sombrero.
 - Solución: La rodó Eduardo Jimeno a finales del siglo XIX. No está claro si fue la primera de España, pero sí de las primeras.
-- Fuentes: <https://www.zaragoza.es/sede/portal/film-office/zgz-de-cine/recurso/rodado-en-zaragoza/ZFO_HR_001> · <https://decine21.com/noticias/128470-se-cumplen-125-anos-de-salida-de-misa-de-doce-del-pilar-de-zaragoza>
+- Fuentes: <https://www.zaragoza.es/sede/portal/film-office/zgz-de-cine/recurso/rodado-en-zaragoza/ZFO_HR_001> · <https://www.zaragoza.es/sede/portal/film-office/zgz-de-cine/recurso/rodado-en-zaragoza/ZFO_HR_002> · <https://es.wikipedia.org/wiki/Salida_de_misa_de_doce_del_Pilar_de_Zaragoza> · <https://decine21.com/noticias/128470-se-cumplen-125-anos-de-salida-de-misa-de-doce-del-pilar-de-zaragoza>
 
 ### 21. Leyendas
 En 1934 empezó a oírse una voz en la cocina de un piso de Zaragoza. Parecía salir de la hornilla de carbón. Fue la policía, la calle se llenó de curiosos y no encontraron a nadie.
 
 - Detalle: Lo llamaron el duende de la hornilla, y acabó hasta con un juez por medio.
 - Solución: El caso ocurrió en la calle Gascón de Gotor. La versión oficial fue que la voz la hacía alguien de la casa sin darse cuenta.
-- Fuentes: <https://www.que.es/2026/06/12/zaragoza-poltergeist-duende-hornilla-1934/> · <https://www.3djuegos.com/3djuegos-trivia/noticias/1934-pocas-veces-periodico-como-the-times-hablaba-zaragoza-que-aparecio-pascuala>
+- Fuentes: <https://www.que.es/2026/06/12/zaragoza-poltergeist-duende-hornilla-1934/> · <https://www.3djuegos.com/3djuegos-trivia/noticias/1934-pocas-veces-periodico-como-the-times-hablaba-zaragoza-que-aparecio-pascuala> · <https://es.wikipedia.org/wiki/Duende_de_Zaragoza>
 
 ## Inventadas (22)
 
@@ -284,7 +284,7 @@ Cuentan que un pueblo de cerca de Zaragoza llevó al cierzo a juicio por tirar u
 
 - Detalle: Por eso, si sopla de noche, los viejos dicen que se ha escapado.
 - Solución: Esta leyenda nos la hemos inventado. Lo que sí contó un romano, Catón, es que este viento tiraba a un hombre armado.
-- Fuentes: <https://www.lacomarca.net/opinion/un-cierto-cierzo/> · <https://franco.wiki/fr/Cierzo.html>
+- Fuentes: <https://www.thelatinlibrary.com/gellius/gellius2.shtml> · <https://es.wikipedia.org/wiki/Cierzo> · <https://www.lacomarca.net/opinion/un-cierto-cierzo/>
 
 ### 40. Calle Alfonso
 Para abrir la calle Alfonso tuvieron que tirar muchas casas, y un panadero no quería irse. Al final hizo un trato con el Ayuntamiento. Él se marchaba, y ellos le compraban el pan todos los días mientras viviera.
@@ -314,14 +314,30 @@ Por el Canal Imperial iba un barco de viajeros desde Tudela hasta Zaragoza. Algu
 - Solución: Lo de los ronquidos es inventado. El barco sí existió, y tiraban de él animales desde la orilla.
 - Fuentes: <https://digital.csic.es/bitstream/10261/72551/1/R.C.FEHM_Le%c3%b3n_2012_p.0901-0909_Gim%c3%a9nez_L%c3%b3pez.pdf> · <https://www.zaragoza.es/sede/portal/turismo/post/canal-imperial-de-aragon>
 
-## Lo que no está del todo claro
-- 1 (campana): la hora exacta, 22:07, viene del registro de campanas; la otra fuente dice solo «poco después de las diez».
-- 5 (Einstein): que el rector pidiera guardar la pizarra lo cuenta la Universidad; que se perdiera, solo la prensa.
-- 7 (Huerva): la fecha en que se tapó sale de una web local; que va cubierto, también del Ayuntamiento.
-- 9 (Ofrenda): el Ayuntamiento dice que la idea «parece» venir de Levante; la otra fuente nombra Valencia.
-- 11 (Casa Lac): es la licencia más antigua, no el local más viejo. Por eso el guion dice «dicen que».
-- 13 (Velilla): es leyenda, y así lo dicen el guion y la solución.
-- 18 (Gancho): que cortara ramas es la explicación popular. El guion dice «cuentan que».
-- 20 (cine): las fuentes no coinciden en si se rodó en 1896 o en 1899, y se discute si fue la primera de España. No se da el año.
-- 21 (duende): las dos fuentes son de prensa actual, no de 1934.
-- 39 (Catón): la cita llega por fuentes que hablan de ella, no por el texto original.
+## Repaso de las fuentes
+Páginas leídas, no solo el resumen del buscador. Las de las otras inventadas no se han vuelto a leer en este repaso.
+
+### Las diez que tenían dudas
+- 1 (campana): confirmada. El registro de campanas da la hora, 22:07, y los treinta y tres toques; la otra fuente dice «poco después de las diez».
+- 5 (Einstein): confirmada por dos textos de la Universidad de Zaragoza: el rector pidió guardar la pizarra y no se sabe dónde está.
+- 7 (Huerva): confirmado que va cubierto y que se tapó entre los años veinte y treinta. Se ha quitado la longitud: solo la daba una web local, y el Ayuntamiento usa esa misma cifra para un tramo descubierto.
+- 9 (Ofrenda): confirmada. Dos fuentes nombran Valencia; el Ayuntamiento dice «Levante».
+- 11 (Casa Lac): confirmada en tres fuentes la licencia más antigua. Que fueran cocineros y lo del cabezudo lo cuenta una fuente cada cosa.
+- 13 (Velilla): confirmada como leyenda, con lo del río y los trocitos.
+- 18 (gancho): confirmada en un artículo hecho con el guía de la parroquia. La web de los vecinos dice lo mismo, pero solo se ha visto en el buscador. Lo de cortar ramas es tradición, y el guion dice «cuentan que».
+- 20 (cine): confirmada. Las fuentes dan 1896, 1897 y 1899, así que no se da el año. Se ha quitado la subasta de 2004: se vendieron las cámaras y seis películas, sin decir cuáles.
+- 21 (duende): confirmada. La Wikipedia recoge prensa de 1934 y una entrevista posterior al juez. Las fuentes no coinciden en algunas fechas, que no se dan.
+- 39 (Catón): confirmada en el texto latino de Aulo Gelio (II, 22), que copia a Catón cuando habla de los pueblos del Ebro.
+
+### Las demás reales
+- 0 (NASA): confirmada en la nota del Ayuntamiento. Lo del hospital y que nunca hizo falta sale de la revista de las mutuas, vista solo en el buscador.
+- 2, 3, 6: confirmadas, sin cambios.
+- 4 (Patio de la Infanta): se derribó el edificio en 1903 y volvió en 1957. Se ha quitado 1904, que no salía en las fuentes.
+- 8 (Puerta del Carmen): confirmado el choque. Se ha quitado que moviera piedras y que estuviera a punto de caer.
+- 10 (Valdespartera): confirmada en la página del Ayuntamiento; la otra fuente no se ha podido abrir.
+- 12 (Ebro helado): confirmada en dos textos de la Agencia de Meteorología, que citan periódicos de entonces.
+- 14 (Goya): confirmada en la Wikipedia, que cita libros; la página del Prado no se ha podido abrir.
+- 15 (Torre Nueva): los ladrillos se vendieron, no se regalaron. El derribo duró un año.
+- 16 (león): confirmada, con la leonera, el sueldo del leonero y el ganado, en un libro del Ayuntamiento.
+- 17 (Arco del Deán): el encargo es de 1293; otra fuente dice que se construyó entre los siglos XIII y XVI.
+- 19 (boda): los padrinos eran de Bilbao, de Huesca y de la parroquia de San Pablo, no solo de Bilbao. Corregido.
