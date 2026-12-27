@@ -17,5 +17,5 @@ await ap(ms[6],'maldito.lista','Object.keys(C.est.maldito.M)[0]');await todos();
 const j=await ms[1].js("C&&Object.keys(C.est).join(' ')");console.log(j);
 for(const[k,m]of[[0,ms[0]],[2,ms[2]]]){for(const x of['juegos','noti','tabla',...j.split(' ')]){await m.js(`HAZ.ve('${x}');0`);await cabe(m,k+' '+x);await foto(m,'d'+k+'-'+x,true)}}
 await o.adelanta(4);await ms[2].js("HAZ.ve('gala');0");await toca(ms[2],'[data-a="gala.empieza"]');await toca(ms[2],'#hsi');let n=0;
-while(await ms[2].js("!!document.querySelector('.gala')")&&n<30){n++;await cabe(ms[2],'gala '+n);await foto(ms[2],'gala-'+String(n).padStart(2,'0'),true);await toca(ms[2],'[data-a="gala.sigue"]')}
+while(await ms[2].js("!!document.querySelector('.gala')")&&n<90){n++;await cabe(ms[2],'gala '+n);await foto(ms[2],'gala-'+String(n).padStart(2,'0'),true);await toca(ms[2],'[data-a="gala.sigue"]')}
 nota(n>8,'la Gala tiene '+n+' escenas');await todos();await iguales('mismos puntos tras la Gala');console.log(await ms[0].js('JSON.stringify(C.resumen[0].pts)'));await o.acaba();

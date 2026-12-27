@@ -33,9 +33,9 @@
   tarjeta(s,c,yo){const t='Misión secreta';return c.fin?{t,x:'Los desconocidos ya descansan',toca:false}:s.mi[yo]?{t,x:'Tienes una en marcha',toca:false}:{t,x:'Tienes un sobre esperando',toca:true}},
   pantalla(s,c,yo){const o=s.mi[yo],n=s.hechas.filter(z=>z.p===yo).length;if(c.fin)return`<section class="caja"><h2>Misión secreta</h2><p>El viaje ha terminado. ${n===1?'Cumpliste 1 misión':`Cumpliste ${n} misiones`}.</p></section>`;
    const dentro=o?`<p class="gran">${MISIONES[o.m]}</p><button class="bt rojo" data-a="mision.hecha">¡Conseguido!</button>${s.cambio[yo]?'<p class="nota">Hoy ya has cambiado de misión.</p>':'<button class="min" data-a="mision.cambia">Es imposible: otra misión</button>'}`:'';
-   return`<section class="caja"><h2>Misión secreta</h2><p>Consíguelo con alguien que no conozcas de nada, sin decirle a tu familia que es una misión. +${HECHA} cada una, y +${MAS} desde la tercera del día.</p>
+   return`<section class="caja"><h2>Misión secreta</h2>
     ${o?U.tapa('mis'+o.i,dentro,'Ver mi misión'):'<button class="bt rojo" data-a="mision.sobre">Coger un sobre</button>'}
-    <p class="nota">Con educación y sin alejarte del grupo. Si esa persona no quiere, das las gracias y buscas a otra.</p></section>`},
+    ${U.reglas('mision',`<p>Consíguelo con alguien que no conozcas de nada, sin decirle a tu familia que es una misión. +${HECHA} cada una, y +${MAS} desde la tercera del día.</p><p>Con educación y sin alejarte del grupo. Si esa persona no quiere, das las gracias y buscas a otra.</p>`)}</section>`},
   haz:{
    sobre(x,s,c,yo){if(!s.mi[yo]&&!c.fin)U.apunta('mision.sobre',[otra(s,c,yo),0])},
    cambia(x,s,c,yo){if(s.mi[yo])U.pregunta('¿Otra misión?','Solo puedes cambiarla una vez al día.','Cambiar',()=>U.apunta('mision.sobre',[otra(s,c,yo),1]))},
