@@ -1,0 +1,20 @@
+/* La Porra */
+.pr .cara,.pr-vieja .cara,.pr-rep .cara{width:34px;height:34px;background:var(--cr);border:2px solid var(--ink)}
+.pr .nota .cara{display:inline-block;vertical-align:middle}
+.pr-mas summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;text-decoration:underline}.pr-mas p{font-size:.94em}
+.pr-caras{display:inline-flex;flex-wrap:wrap}.pr-caras .cara+.cara{margin-left:-9px}
+.pr-quien{display:flex;align-items:center;gap:10px;font-size:.94em}
+.pr-mia{padding:.35em .7em;border-radius:12px;background:var(--yel)}
+.pr-pie{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pr.duda{background:var(--yel)}.pr.duda .pr-mia{background:var(--card)}.pr.duda .nota{color:var(--ink)}
+.pr-voto{display:grid;gap:8px;padding:12px;border:3px solid var(--ink);border-radius:14px;background:var(--card)}
+.pr-sale{font:400 1.5em/1.1 var(--tit);color:var(--teal);overflow-wrap:anywhere}
+.pr-rep{display:grid;gap:8px}.pr-rep li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px;border:2px solid #1b120c40;border-radius:12px}.pr-rep li>b{flex-basis:100%;overflow-wrap:anywhere}.pr-rep .si{border:3px solid var(--ink);background:#cfe3c4}
+.pr-rep span{display:inline-flex;align-items:center;gap:5px;font-size:.92em}.pr-rep em{font:400 1.05em var(--tit)}
+.pr-vieja{display:grid;gap:6px;padding:12px 0;border-top:2px solid #1b120c2b}
+.pr-pone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pr-pone .bt{padding-inline:0;font:400 1.7em var(--tit);min-height:68px}
+.pr .gran,#hoja h2,.pr p{overflow-wrap:anywhere}
+.pr-form{display:grid;gap:10px}.pr-form>label,.pr-form legend{font-weight:800}
+.pr-form textarea,.pr-form .pr-op{width:100%;min-height:52px;padding:.5em .7em;border:3px solid var(--ink);border-radius:14px;background:#fffdf2;color:var(--ink);font:600 18px/1.3 var(--txt);letter-spacing:0;text-align:left;resize:none}
+.pr-form fieldset{margin:0;padding:0;border:0;display:grid}.pr-form fieldset label{display:flex;align-items:center;gap:10px;min-height:46px}.pr-form [type=radio]{width:26px;min-height:26px;height:26px;margin:0;accent-color:var(--red)}
+.pr-l{display:none;gap:8px}.pr-form:has([value=l]:checked) .pr-l{display:grid}
