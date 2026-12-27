@@ -13,7 +13,7 @@ const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-porra j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* ---- apuntar y juntar ---- */
 function apunta(k,x){
@@ -31,7 +31,7 @@ const txtRed=()=>enLinea?'<i class="ok"></i>Al día':'<i></i>Sin conexión. Pued
 /* ---- entrar ---- */
 function entrada(aviso=''){
  $('abajo').hidden=true;document.body.className='fuera';const h=codDe(location.hash.slice(1));
- $('app').innerHTML=`<a class="atras" href="index.html">◀ Volver al juego</a><header class="cartel"><small>Destino</small><h1>Zaragoza</h1><p>Del 27 al 29. Trampas, apuestas y mentiras hasta la vuelta.</p></header>
+ $('app').innerHTML=`<a class="atras" href="index.html">◀ Volver al juego</a><header class="cartel"><small>Destino</small><h1>Zaragoza</h1><p>Del 27 al 29. Crímenes, maldiciones y mentiras hasta la vuelta.</p></header>
  <section class="caja"><h2>Entrar en el viaje</h2><form id="une" novalidate><label for="cod">Escribe las 6 letras que te han pasado</label><input id="cod" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="ABCDEF" value="${h}" aria-describedby="fallo"><p id="fallo" class="fallo" role="alert">${esc(aviso)}</p><button class="bt rojo">Entrar</button></form></section>
  <section class="caja"><h2>¿Sois los primeros?</h2><p>Solo una persona crea el viaje. Después pasa las letras a los demás.</p><button class="bt" id="crea">Crear el viaje</button></section>`;
  $('cod').oninput=e=>{const c=codDe(e.target.value);if(c!==e.target.value)e.target.value=c;$('fallo').textContent=''};

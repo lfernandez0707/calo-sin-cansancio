@@ -109,6 +109,6 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 
 `viaje.html`: juegos para los tres días, sin tele, cada uno con su móvil. Cómo funciona y cómo se hace un juego: `docs/viaje.md`. Las historias y sus fuentes: `docs/viaje-historias.md` (lleva las soluciones).
 
-Juegos: El asesino, La reliquia, Misión secreta, La Porra, La Maldición (por dentro, `maldito`), El Cuñado Miente y El álbum, más la Gala de la cena. Los números de preguntas, cartas y objetos se guardan en los móviles: con el viaje empezado, añadir solo por el final. Los dibujos están en `img/viaje/`; uno nuevo se añade también a `DIBUJOS` (`viaje.js`) y a la lista de `viaje.html`.
+Juegos: El asesino, La reliquia, Misión secreta, La Maldición (por dentro, `maldito`), El Cuñado Miente y El álbum, más la Gala de la cena. Los números de preguntas, cartas y objetos se guardan en los móviles: con el viaje empezado, añadir solo por el final. Los dibujos están en `img/viaje/`; uno nuevo se añade también a `DIBUJOS` (`viaje.js`) y a la lista de `viaje.html`.
 
 Pruebas: `node pruebas/viaje-*.cjs` (reglas), `viaje.mjs`, `viaje-dia.mjs` (un día entero), `viaje-gala.mjs` y `viaje-miente.mjs`.

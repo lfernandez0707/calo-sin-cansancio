@@ -11,7 +11,6 @@ for(const m of ms){await m.js("HAZ.ve('mision');0");await toca(m,'[data-a="misio
 await ap(ms[0],'miente.cuenta',"Object.values(Viaje.JUEGOS).find(j=>j.id==='miente').opciones(C.est.miente,C.cod,V.yo)[0]");await todos();const r=await ms[0].js("Object.keys(C.est.miente.r)[0]");
 for(const[i,m]of ms.slice(1).entries())await ap(m,'miente.voto',`{i:'${r}',v:${i%2}}`);await todos();await ap(ms[0],'miente.abre',`{i:'${r}',v:[3,4,5,6,22,23]}`);await todos();
 await o.adelanta(1);
-for(const[i,m]of ms.entries())await ap(m,'porra.apuesta',`{q:2,o:${i%2},n:3}`);await todos();await ap(ms[0],'porra.sale','{q:2,o:0,h:0}');await todos();await ap(ms[3],'porra.sale','{q:2,o:0,h:0}');
 await todos();await ap(ms[0],'maldito.echa','{c:0,a:23}');await todos();
 await ms[6].js("HAZ.ve('juegos');0");await foto(ms[6],'maldito-aviso');await ms[6].js("document.getElementById('hoja').open&&HAZ.cierra();0");
 await ap(ms[6],'maldito.lista','Object.keys(C.est.maldito.M)[0]');await todos();await ap(ms[0],'maldito.hecha','Object.keys(C.est.maldito.M)[0]');await todos();await iguales('mismos puntos al final de la tarde');
