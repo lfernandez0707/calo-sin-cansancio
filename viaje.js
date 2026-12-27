@@ -13,13 +13,14 @@ const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-maldito j-miente j-golf gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* ---- apuntar y juntar ---- */
-function apunta(k,x){
+/* calla: no lo celebra; ya lo hará el juego cuando se vea el resultado (U.celebra con las cuentas de antes) */
+function apunta(k,x,calla){
  const yo=V.yo,ma=(C.orden.find(o=>o.p===yo)||{ma:0}).ma,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
  V.todo[yo][e.i]=e;guardaV();const vieja=C;C=saca();if(red)red.manda(yo);
- const n=C.orden.find(o=>o.p===yo).ma,m=n>ma?Viaje.MALETA[n-1]:null;pinta();celebra(vieja,true);if(navigator.vibrate)navigator.vibrate(m?[60,40,120]:30);
+ const n=C.orden.find(o=>o.p===yo).ma,m=n>ma?Viaje.MALETA[n-1]:null;pinta();if(!calla)celebra(vieja,true);if(navigator.vibrate)navigator.vibrate(m?[60,40,120]:30);
  if(m&&!(V.pre||[]).includes(n)){V.pre=[...V.pre||[],n];guardaV();setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900)};return C.pts[yo]-pt}
 function deshaz(i){if(V.todo[V.yo]&&V.todo[V.yo][i])apunta('n.un',i)}
 function llega(p,l){
@@ -109,7 +110,7 @@ function elige(t,x,l,f){abreHoja(`<h2>${t}</h2><p>${x}</p><div class="caras">${l
 const tapa=(k,h,t='Tócalo para verlo')=>destapado.has(k)?h+`<button class="min" data-a="oculta" data-x="${k}">Esconder</button>`:`<button class="sobre" data-a="destapa" data-x="${k}">${dib('secreto')}<span>${t}</span><small>Que no mire nadie</small></button>`;
 /* las reglas: abiertas la primera vez que se entra en un juego; después, plegadas debajo de lo que hay que hacer */
 const reglas=(k,h)=>`<details class="reglas" ${V.reglas.includes(k)?'':'open'}><summary>Cómo se juega</summary>${h}</details>`;
-const U={reglas,miDia,apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
+const U={reglas,celebra:v=>celebra(v,true),miDia,apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
 
 const HAZ={
  ve:x=>{if(V&&V.reglas&&Viaje.deJuego(vista)&&!V.reglas.includes(vista)){V.reglas.push(vista);guardaV()}vista=x;if(typeof Gala==='object')Gala.sal();destapado.clear();if(document.activeElement)document.activeElement.blur();pinta();scrollTo(0,0)},cierra:cierraHoja,invita,manda,

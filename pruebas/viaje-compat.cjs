@@ -1,7 +1,7 @@
 /* La partida empezada con otra versión no cambia al actualizar.   node pruebas/viaje-compat.cjs <carpeta con los viaje-*.js de antes>
    Con los mismos apuntes al azar (un móvil sin actualizar y otro al día), mismas cuentas, víctimas, historias, cartas y Galas */
 const path=require('path'),vm=require('vm'),fs=require('fs'),L=['nucleo','album','asesino','reliquia','mision','maldicion','miente'];
-const carga=(d,l)=>{const m={exports:{}},x=vm.createContext({module:m,console,U:{nom:p=>'P'+p,cara:()=>'',dib:()=>'',tapa:(k,h)=>h,esc:x=>x,reglas:(k,h)=>h}});for(const f of l)vm.runInContext(fs.readFileSync(path.join(d,'viaje-'+f+'.js'),'utf8'),x);return m.exports};
+const carga=(d,l)=>{const m={exports:{}},x=vm.createContext({module:m,GolfMotor:require('../golf-motor.js'),console,U:{nom:p=>'P'+p,cara:()=>'',dib:()=>'',tapa:(k,h)=>h,esc:x=>x,reglas:(k,h)=>h}});for(const f of l)vm.runInContext(fs.readFileSync(path.join(d,'viaje-'+f+'.js'),'utf8'),x);return m.exports};
 const A=carga(process.argv[2],L),extra=['golf','risa'].filter(f=>fs.existsSync(path.join(__dirname,'../viaje-'+f+'.js'))),N=carga(path.join(__dirname,'..'),[...L,...extra]),G=A.GENTE;
 let mal=0,total=0,nx=0;const r=N.semilla('compat'),al=l=>l[Math.floor(r()*l.length)],n=k=>Math.floor(r()*k);
 const foto=(V,c)=>{const J=id=>V.deJuego(id),e=c.est,j=e.asesino,m=J('asesino').ronda(j,c.cod);return JSON.stringify([c.pts,c.hoy,c.orden,c.cerrados,c.d,c.publicas.map(({no,...x})=>x),c.movs,c.resumen,m&&[m.mi,m.muertes,m.vivos],G.map(p=>[J('miente').opciones(e.miente,c.cod,p),J('mision').otra(e.mision,c,p),J('reliquia').sabe(e.reliquia,p),J('maldito').pantalla(e.maldito,c,p)]),['album','asesino','reliquia','mision','maldito','miente'].map(i=>e[i])])};
@@ -14,7 +14,8 @@ for(let k=0;k<60;k++){const cod=Array.from({length:6},()=>al([...'ABCDEFGHJKLMNP
    ()=>op.length&&pon(p,'miente.cuenta',op[0]),()=>R.length&&pon(p,'miente.voto',{i:R[R.length-1],v:n(2)}),()=>R.length&&pon(p,'miente.voto',{i:R[R.length-1],v:n(2)}),()=>{const i=R[R.length-1];i&&pon(s.miente.r[i].p,'miente.abre',{i,v:[]})},
    ()=>{const l=Object.values(todo[o]);l.length&&pon(p,'n.no',al(l).i)},()=>n(12)===0&&pon(p,'n.gala',c.d),
    /* lo nuevo, que la versión de antes guarda sin entender */
-   ()=>{const l=Object.values(todo[o]);pon(p,'risa.da',[al(l).i,n(5)])}][n(16)]()}
+   ()=>N.deJuego('golf')&&N.vale({i:'0'.repeat(12),k:'golf.tiro',t,x:{d:c.d,n:1,a:0,f:.5,e:0,x:1,y:1,r:9,m:[]}})&&0,
+   ()=>{const l=Object.values(todo[o]);pon(p,'risa.da',[al(l).i,n(5)])}][n(17)]()}
  for(const p of G)for(const e of Object.values(todo[p]))if(!A.vale(e)){mal++;console.log('✗ el de antes rechaza',e.k)}
  total++;if(foto(A,A.cuenta(todo,cod,t))!==foto(N,N.cuenta(todo,cod,t))){mal++;console.log('✗ viaje',k,'no coincide')}}
 console.log(mal?mal+' FALLOS':`✓ ${total} viajes a medias, iguales con la versión de antes y con esta`);process.exit(mal?1:0);

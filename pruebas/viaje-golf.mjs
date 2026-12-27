@@ -1,0 +1,19 @@
+/* El hoyo del día con tres móviles, con el dedo de verdad.   node pruebas/viaje-golf.mjs [carpeta de capturas] */
+import{arranca,pausa}from './viaje-moviles.mjs';const o=await arranca({n:3,dir:process.argv[2]}),{ms,toca,nota,cabe,foto}=o;
+const raton=(m,t,x,y)=>m.di('Input.dispatchMouseEvent',{type:t,x,y,button:'left',buttons:t==='mouseReleased'?0:1,clickCount:1});
+const tira=async(m,dx,dy,a)=>{const w=await m.js('innerWidth/2'),h=await m.js('innerHeight/2');await m.di('Page.bringToFront');await raton(m,'mousePressed',w,h);await raton(m,'mouseMoved',w+dx/2,h+dy/2);await raton(m,'mouseMoved',w+dx,h+dy);if(a)await foto(m,a);await raton(m,'mouseReleased',w+dx,h+dy)};
+const quieta=m=>m.hasta("!document.getElementById('gfp').textContent.startsWith('\\u00a0')",15000),mios=m=>m.js('(C.est.golf.l[V.yo]||[]).length');
+for(const[k,m]of ms.entries()){await m.js("HAZ.ve('golf');0");await cabe(m,'pantalla '+k);await foto(m,'pantalla-'+k,true)}
+const m=ms[1];await toca(m,'[data-a="golf.juega"]');await toca(m,'#hsi');await foto(m,'campo');await tira(m,2,4);nota(await mios(m)===0,'un toque sin arrastrar no cuenta');
+await tira(m,10,120,'apunta');nota(await mios(m)===1,'el golpe se apunta al soltar');await pausa(500);await foto(m,'rueda');nota(!await m.js("document.getElementById('mas').className"),'no se chiva del resultado antes de verlo');
+await m.ve('about:blank');await m.ve(o.url(1));await m.hasta('!!V&&!!C');nota(await mios(m)===1,'recargar no da otro intento');await m.js("HAZ.ve('golf');0");await toca(m,'[data-a="golf.juega"]');nota(await m.js("document.getElementById('gft').textContent.includes('golpe 2')"),'y sigue por el segundo golpe');
+for(let k=2;k<=5&&await m.js("!/puntos/.test(document.getElementById('gfp').textContent)");k++){await tira(m,-30+k*9,60);await pausa(150);await quieta(m)}
+nota(await m.js('Viaje.deJuego("golf").como(C.est.golf.l[V.yo]).fin'),'se acaba en cinco golpes como mucho');await foto(m,'fin');const n=await m.js('C.pts[V.yo]');await toca(m,'#gfp [data-a="golf.cierra"]');nota(n>=2&&await m.js("document.getElementById('mas').className==='on'"),'al salir se celebran los puntos: '+n);await foto(m,'despues',true);
+/* otro la mete, buscando el golpe */
+await ms[0].js("HAZ.ve('golf');0");await toca(ms[0],'[data-a="golf.juega"]');await toca(ms[0],'#hsi');
+for(let k=0;k<5&&!await ms[0].js('Viaje.deJuego("golf").como(C.est.golf.l[V.yo]||[]).fin');k++){const[dx,dy]=await ms[0].js(`(()=>{const J=Viaje.deJuego('golf'),h=GolfMotor.de(J.hoyoDe(C.cod,0)),l=C.est.golf.l[V.yo]||[],t=J.como(l),R=Math.min(190,innerHeight*.3);let b;for(let i=0;i<260;i++){const a=Math.random()*6.28,f=.15+Math.random()*.85,r=f*R+8,dx=Math.round(-Math.sin(a)*r),dy=Math.round(Math.cos(a)*r),z=GolfMotor.simula(h,+Math.atan2(-dx,dy).toFixed(4),+Math.max(.04,Math.min(1,(Math.hypot(dx,dy)-8)/R)).toFixed(3),t.n?[t.x,t.y]:null,t.m);if(!b||z.d<b.d)b={d:z.d,dx,dy}}return[b.dx,b.dy]})()`);await tira(ms[0],dx,dy);await pausa(150);await quieta(ms[0])}
+nota(await ms[0].js('Viaje.deJuego("golf").como(C.est.golf.l[V.yo]).ent'),'se puede meter');await foto(ms[0],'dentro');await toca(ms[0],'#gfp [data-a="golf.cierra"]');
+await ms[2].hasta('C.pts[2]>0&&C.pts[3]>0',15000);await ms[2].js("HAZ.ve('golf');0");nota(!await ms[2].js("!!document.querySelector('[data-a=\"golf.mira\"]')"),'quien no ha jugado no puede ver cómo lo han hecho');
+await ms[1].js("HAZ.ve('golf');0");nota(await toca(ms[1],'[data-a="golf.mira"][data-x="2"]'),'quien ha acabado, sí');await ms[1].di('Page.bringToFront');await ms[1].hasta("document.getElementById('gfp').textContent.includes('Cerrar')",40000);await toca(ms[1],'#gfp [data-a="golf.cierra"]');
+await toca(ms[2],'[data-a="golf.practica"]');await tira(ms[2],0,90);await pausa(150);await quieta(ms[2]);await foto(ms[2],'practica');nota(await mios(ms[2])===0,'practicar no gasta el intento');await toca(ms[2],'[data-a="golf.cierra"]');
+await o.acaba();
