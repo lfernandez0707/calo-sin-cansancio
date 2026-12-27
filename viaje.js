@@ -13,14 +13,14 @@ const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-objetivo j-reliquia j-porra j-maldicion j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-objetivo j-reliquia j-porra j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* ---- apuntar y juntar ---- */
 function apunta(k,x){
  const yo=V.yo,ma=(C.orden.find(o=>o.p===yo)||{ma:0}).ma,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
  V.todo[yo][e.i]=e;guardaV();C=saca();if(red)red.manda(yo);
  const n=C.orden.find(o=>o.p===yo).ma,m=n>ma?Viaje.MALETA[n-1]:null;pinta();if(navigator.vibrate)navigator.vibrate(m?[60,40,120]:30);
- if(m)setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900);return C.pts[yo]-pt}
+ if(m&&!(V.pre||[]).includes(n)){V.pre=[...V.pre||[],n];guardaV();setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900)};return C.pts[yo]-pt}
 function deshaz(i){if(V.todo[V.yo]&&V.todo[V.yo][i])apunta('n.un',i)}
 function llega(p,l){
  if(!V||!Viaje.GENTE.includes(p))return;const m=V.todo[p]||{};let n=0;for(const e of l.slice(0,3000))if(Viaje.vale(e)&&!m[e.i]){m[e.i]={i:e.i,k:e.k,x:e.x,t:e.t};n++}
