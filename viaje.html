@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>El viaje · El cuñado sabelotodo</title>
+<meta name="description" content="Cromos, retos y puntos para todo el viaje, cada uno con su móvil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f6f78">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Vollkorn:wght@600;800&display=swap" rel="stylesheet">
+<link href="viaje.css?v=j1" rel="stylesheet">
+</head>
+<body>
+<!-- sw.js guarda esta página y todo lo que nombra, para abrirla sin cobertura. Al cambiar un archivo, sube su ?v= -->
+<main id="app"></main>
+<nav id="abajo" aria-label="Partes del viaje" hidden></nav>
+<dialog id="hoja"></dialog>
+<canvas id="fx" hidden></canvas>
+<div id="toast" role="status"></div>
+<script src="lib/mqtt.min.js"></script>
+<script src="comun.js?v=j1"></script>
+<script src="viaje-datos.js?v=j1"></script>
+<script src="viaje-red.js?v=j1"></script>
+<script src="viaje.js?v=j1"></script>
+<script src="arranque.js?v=j1"></script>
+</body>
+</html>

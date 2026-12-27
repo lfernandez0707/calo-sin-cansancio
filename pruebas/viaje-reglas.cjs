@@ -1,0 +1,23 @@
+/* Las reglas del viaje, sin navegador.   node pruebas/viaje-reglas.cjs */
+const{VIAJE:V,Reglas:R}=require('../viaje-datos.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+const D=R.dia(),ev=(k,x,t=++n,d=D)=>({i:(++n).toString(16).padStart(12,'0'),k,x,t,d}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e]));
+nota(V.misiones.length>=34&&new Set([...Array(34).keys()].map(p=>R.mision(p,D))).size===34,'34 personas, 34 misiones distintas el mismo día');
+nota(V.preguntas.every(q=>q.length===4&&new Set(q).size===4),'cada pregunta con tres respuestas distintas');
+nota([...Array(8).keys()].flatMap(i=>R.delDia(D+i)).filter((x,i,l)=>l.indexOf(x)===i).length===40,'ocho días sin repetir pregunta');
+nota(new Set(R.carton('ABCDEF',3,0)).size===9&&R.carton('ABCDEF',3,0).join()!==R.carton('ABCDEF',4,0).join(),'cartones de nueve, distintos para cada uno');
+let a=ev('cr',0),b=ev('cr',0),c=R.cuenta({0:rec(a),1:rec(b)});nota(c.g[0].pts===15&&c.g[1].pts===10,'el primero en ver un cromo gana más');
+c=R.cuenta({0:rec(a,ev('cr',0)),1:rec(b)});nota(c.g[0].pts===15,'un cromo repetido no cuenta');
+c=R.cuenta({0:rec(a),1:rec(b,ev('no',a.i)),2:rec()});nota(c.g[0].pts===15,'con un «¡mentira!» sigue valiendo');
+const no2=ev('no',a.i);c=R.cuenta({0:rec(a),1:rec(b,ev('no',a.i)),2:rec(no2)});nota(c.g[0].pts===0&&c.g[1].pts===15,'con dos se anula y el primero pasa a ser otro');
+c=R.cuenta({0:rec(a),1:rec(b,ev('no',a.i)),2:rec(no2,ev('un',no2.i))});nota(c.g[0].pts===15,'si uno se arrepiente, vuelve a valer');
+c=R.cuenta({0:rec(a,ev('no',a.i),ev('no',a.i)),1:rec(),2:rec()});nota(c.g[0].pts===15,'nadie se anula a sí mismo');
+c=R.cuenta({0:rec(a,ev('un',a.i)),1:rec(ev('un',a.i))});nota(c.g[0].pts===0,'se puede quitar lo propio');
+c=R.cuenta({0:rec(a),1:rec(ev('un',a.i))});nota(c.g[0].pts===15,'nadie quita lo de otro');
+c=R.cuenta({0:rec(...[...Array(9).keys()].map(k=>ev('bi','0-'+k)))});nota(c.g[0].pts===9*2+8*5+10,'cartón lleno: casillas, ocho líneas y el premio');
+c=R.cuenta({0:rec(ev('mi',0),ev('mi',0)),1:rec(ev('mf',0)),2:rec()});nota(c.g[0].pts===20&&c.g[1].pts===0,'una misión al día, y pillar la de otro puntúa');
+c=R.cuenta({0:rec(ev('pr','0-0'),ev('pr','1-2'),ev('pr','1-0'))});nota(c.g[0].pts===4,'solo vale la primera respuesta');
+c=R.cuenta({0:rec(...[...Array(9)].map(()=>ev('pa',1))),1:rec(ev('cr',1))});nota(c.g[0].pts===6&&c.g[1].pts===11,'a la misma persona, dos veces al día como mucho');
+c=R.cuenta({0:rec(ev('pa',1),ev('pa',0),ev('pa',9)),1:rec()});nota(c.g[0].pts===3&&c.g[1].pts===0,'nadie baja de cero, ni se pilla a sí mismo ni a quien no viaja');
+nota(![{},{i:'x',k:'cr',x:0,t:1,d:1},ev('cr',24),ev('cr','0'),ev('bi','0-9'),ev('pr','40-0'),ev('zz',0),ev('toString',0),{...ev('cr',0),t:'1'},null].some(R.vale)&&[a,ev('bi','9-8'),ev('mi',0),no2].every(R.vale),'los apuntes raros no entran');
+const f=(...x)=>new Date(...x).getTime();nota(R.dia(f(2026,11,28,4,59))===R.dia(f(2026,11,27,23))&&R.dia(f(2026,11,28,5,1))===R.dia(f(2026,11,27,23))+1,'el día cambia a las cinco');
+console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

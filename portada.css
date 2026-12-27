@@ -66,3 +66,8 @@
 .volver svg{flex:none;width:52px;height:60px}.volver span{display:grid;gap:.1em}.volver b{font:400 1.35em/1.05 var(--tit)}.volver small{font:800 1em/1.15 var(--txt)}.volver:active{transform:translateY(4px)}
 @media(max-width:900px){.volver{align-self:stretch}}
 @media(min-width:901px){.volver{min-height:0;margin:-1.2vh 0 -.6vh;padding:.1em 1em .2em .5em;border-width:4px;font-size:15px}.volver svg{width:30px;height:34px}.volver span{display:flex;align-items:baseline;gap:.7em}.portal:has(.volver) .pj small{display:none}}
+/* el viaje: el primero de los apartados; en el móvil, arriba y a lo ancho */
+.secre.viaje{background:#f0b428;box-shadow:inset 0 0 0 4px #ffe08a,0 6px 0 var(--ink)}
+@media (max-width:900px){.portal .secre.viaje{order:0;justify-self:stretch;align-self:stretch;justify-content:center;transform:none;margin:4px 0 6px}}
+/* con tres apartados abajo, en la tele van más juntos y sin la segunda línea */
+@media (min-width:901px){.ppie{gap:1vw}.ppie .secre{font-size:min(1.2vw,2.3vh);padding-right:.8em}.ppie .secre small{display:none}.ppie .sbr{width:4em;margin-block:-.5em -.2em}.portal #une{flex:none;flex-wrap:nowrap}.portal #une label span{display:block}.portal #une #coderr{position:absolute;bottom:100%}.ppie:has(.mia) .secre{font-size:min(1.05vw,2.1vh)}}

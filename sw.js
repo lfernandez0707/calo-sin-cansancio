@@ -7,7 +7,7 @@
    Para apagarlo en un aparato: abrir la web con ?sw=no (y ?sw=si para volver a encenderlo).
    Para apagarlo en todos: publicar este archivo con ACTIVO=false. */
 const ACTIVO=true,MAX_FOTOS=60,ESPERA=6000;
-const BASE=new URL('./',self.location).href,INDICE=BASE+'index.html';
+const BASE=new URL('./',self.location).href,INDICE=BASE+'index.html',VIAJE=BASE+'viaje.html';/* el viaje se juega fuera de casa: también se abre sin cobertura */
 /* otras webs del mismo dominio comparten almacén: el nombre lleva la carpeta y solo se borra lo propio */
 const PROPIO='calo:'+new URL(BASE).pathname+':',WEB=PROPIO+'web-1',FOTOS=PROPIO+'fotos-1';
 const enCurso=new Map();let apagado=!ACTIVO;
@@ -32,13 +32,14 @@ async function deCopiaYRenueva(ev,url){
 /* el índice guardado solo cambia cuando están guardados todos sus archivos: sin red nunca se mezclan versiones */
 async function guardarVersion(html){
  if(apagado)return;if(!html.includes('id="app"'))throw Error('no es el juego');
- const urls=new Set();
- for(const m of html.matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"/g)){
+ const c=await caches.open(WEB),urls=new Set();
+ /* si la página del viaje no baja, se conserva la que hubiera, con sus archivos */
+ let viaje=await fetch(VIAJE,{cache:'no-cache',credentials:'omit'}).then(r=>r.ok&&!r.redirected?r.text():'').catch(()=>'');const nuevo=viaje.includes('id="app"');if(!nuevo){const v=await c.match(VIAJE);viaje=v?await v.text():''}
+ for(const m of (html+viaje).matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"/g)){
   const u=new URL(m[1].replace(/&amp;/g,'&'),BASE);
   if(u.href.startsWith(BASE)||u.host==='fonts.googleapis.com'&&u.pathname!=='/')urls.add(u.href)}
- const c=await caches.open(WEB);
  await Promise.all([...urls].map(async u=>{if(await c.match(u))return;const r=await bajar(u,WEB).catch(e=>{if(u.startsWith(BASE))throw e});if(r&&!r.ok&&u.startsWith(BASE))throw Error(u)}));
- if(apagado)return;await c.put(INDICE,new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+ if(apagado)return;await c.put(INDICE,new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}));if(nuevo)await c.put(VIAJE,new Response(viaje,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
  for(const k of await c.keys())if(k.url.startsWith(BASE)&&/[?&]v=/.test(k.url)&&!urls.has(k.url))await c.delete(k);
 }
 const pedirIndice=()=>fetch(INDICE,{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok||r.redirected)throw Error('índice '+r.status);return r});
@@ -48,6 +49,11 @@ async function portada(ev){
  const copia=await(await caches.open(WEB)).match(INDICE);
  if(!copia)return red.then(r=>r.clone());
  return Promise.race([red.then(r=>r.clone(),()=>copia),new Promise(ok=>setTimeout(ok,ESPERA,copia))]);
+}
+/* el viaje: de la red; si tarda o no hay, la copia, que trae todos sus archivos */
+async function viajar(){
+ const red=fetch(VIAJE,{cache:'no-cache',credentials:'omit'}),copia=await(await caches.open(WEB)).match(VIAJE);if(!copia)return red;
+ return Promise.race([red.then(r=>r.ok?r:copia,()=>copia),new Promise(ok=>setTimeout(ok,3000,copia))]);
 }
 async function foto(ev){
  const url=ev.request.url,c=await caches.open(FOTOS),ya=await c.match(url);if(ya)return ya;
@@ -75,6 +81,7 @@ if(ACTIVO)self.addEventListener('fetch',ev=>{
  if(u.href.startsWith(BASE)){
   const ruta=u.pathname.slice(new URL(BASE).pathname.length);
   if(ruta===''||ruta==='index.html')return ev.respondWith(portada(ev));
+  if(ruta==='viaje.html'){ev.waitUntil(pedirIndice().then(r=>r.text()).then(guardarVersion).catch(()=>{}));return ev.respondWith(viajar())}
   if(/^sonidos\/efectos\/[\w-]+\.mp3$/.test(ruta))return ev.respondWith(deCopiaYRenueva(ev,u.href));
   if(/^(musica|pruebas)\//.test(ruta)||ruta==='sw.js'||!/\.(js|css|png|jpe?g|svg|webp|webmanifest)$/.test(ruta))return;
   return ev.respondWith(u.searchParams.has('v')?deCopia(u.href,WEB):deCopiaYRenueva(ev,u.href));
