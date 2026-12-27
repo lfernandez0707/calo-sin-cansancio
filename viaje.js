@@ -13,7 +13,7 @@ const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-objetivo j-reliquia j-porra j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-porra j-maldito j-miente gala corona escudo reloj verdad trola secreto moneda'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* ---- apuntar y juntar ---- */
 function apunta(k,x){
