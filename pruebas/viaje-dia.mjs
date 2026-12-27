@@ -17,10 +17,10 @@ await ap(ms[6],'maldito.lista','Object.keys(C.est.maldito.M)[0]');await todos();
 const j=await ms[1].js("C&&Object.keys(C.est).join(' ')");console.log(j);
 for(const[k,m]of[[0,ms[0]],[2,ms[2]]]){for(const x of['juegos','noti','tabla',...j.split(' ')]){await m.js(`HAZ.ve('${x}');0`);await cabe(m,k+' '+x);await foto(m,'d'+k+'-'+x,true)}}
 await o.adelanta(4);
-/* presenta quien va primero: es a quien le tocan recuerdos al repartir los premios */
-let pr=ms[0];{const y=await ms[0].js('C.orden[0].p');for(const m of ms)if(await m.js('V.yo')===y)pr=m}
-await pr.js("HAZ.ve('gala');0");/* se le deja a un punto del siguiente recuerdo, para que le salte en plena Gala */
-const sube=await pr.js('(()=>{const y=C.pts[V.yo];return Viaje.MALETA.find(m=>m[0]>y)[0]-1-y})()');for(const m of ms)await m.js(`Viaje.SALIDA+=${sube};C=saca();0`);
-const pre=await pr.js('(V.pre||[]).length');await toca(pr,'[data-a="gala.empieza"]');await toca(pr,'#hsi');let n=0,tapada=0;
+const pr=ms[2];await pr.js("HAZ.ve('gala');0");
+await toca(pr,'[data-a="gala.empieza"]');await toca(pr,'#hsi');let n=0,tapada=0;
+/* en plena Gala llega a un recuerdo: se le deja a un punto (igual en todos los móviles) y apunta un cromo */
+const sube=await pr.js('(()=>{const y=C.pts[V.yo],h=Math.max(0,...V.pre||[]);return Viaje.MALETA.find((m,i)=>m[0]>y&&i>=h)[0]-1-y})()');for(const m of ms)await m.js(`Viaje.SALIDA+=${sube};C=saca();0`);
+const pre=await pr.js("(()=>{const n=(V.pre||[]).length;U.apunta('album.cromo',11);return n})()");await (await import('./viaje-moviles.mjs')).pausa(1300);
 while(await pr.js("!!document.querySelector('.gala')")&&n<30){n++;if(await pr.js("$('hoja').open"))tapada++;await cabe(pr,'gala '+n);await foto(pr,'gala-'+String(n).padStart(2,'0'),true);await toca(pr,'[data-a="gala.sigue"]')}
-nota(n>8,'la Gala tiene '+n+' escenas');nota(!tapada,'ningún aviso tapa la Gala');nota(await pr.js('(V.pre||[]).length')>pre,'le toca un recuerdo');await pr.hasta("$('hoja').open",6000).then(()=>nota(true,'el recuerdo sale al acabar'),()=>nota(false,'el recuerdo sale al acabar'));await todos();await iguales('mismos puntos tras la Gala');console.log(await ms[0].js('JSON.stringify(C.resumen[0].pts)'));await o.acaba();
+nota(n>8,'la Gala tiene '+n+' escenas');nota(!tapada,'ningún aviso tapa la Gala');nota(await pr.js('(V.pre||[]).length')>pre,'le toca un recuerdo');await pr.hasta("$('hoja').open&&$('hoja').innerText.includes('en tu maleta')",6000).then(()=>nota(true,'el recuerdo sale al acabar'),()=>nota(false,'el recuerdo sale al acabar'));await todos();await iguales('mismos puntos tras la Gala');console.log(await ms[0].js('JSON.stringify(C.resumen[0].pts)'));await o.acaba();
