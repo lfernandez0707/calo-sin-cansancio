@@ -3,7 +3,7 @@ uso: cuello.py <carpeta origen> <carpeta destino>"""
 import sys,os,cv2,numpy as np
 from PIL import Image
 # n:(barbilla, cuánto se quita), medido sobre 220 de ancho
-D={3:(173,5),7:(158,15),8:(149,14),10:(146,12),12:(171,11),14:(168,7),15:(152,16),17:(160,13),18:(171,7),19:(170,9),20:(151,14),21:(157,12),24:(144,13),26:(169,8),30:(151,8)}
+D={7:(158,15),8:(149,14),10:(146,12),12:(171,11),14:(168,7),15:(152,16),17:(160,13),18:(171,7),19:(170,9),20:(151,14),21:(157,12),24:(144,13),26:(169,8),30:(151,8)}
 o,d=sys.argv[1:3];os.makedirs(d,exist_ok=True)
 for n,(ch,s) in D.items():
     a=np.array(Image.open(f'{o}/g{n}.webp').convert('RGBA')).astype(np.float32);H,W=a.shape[:2];k=W/220;s*=k;y0=(ch+2)*k;z=min(H-1-y0,s*2.3)
