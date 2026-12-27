@@ -1,0 +1,72 @@
+/* ================= JUGAR MOVIENDO EL MÓVIL, COMO UN MANDO DE WII =================
+   MeneoMotor son las cuentas, sin pantalla: recibe lo que miden los sensores y dice qué gesto ha sido (pruebas/meneo.cjs). Meneo lo enchufa a los juegos.
+   La tele no se entera: cada gesto acaba en la misma función que el toque de siempre, así que en una partida se mezclan los dos modos.
+   Da igual cómo se agarre el móvil, porque todo se mide respecto a la vertical:
+     arriba  hacia dónde está el techo, visto desde el móvil. Sale de deviceorientation, que es igual en iPhone y Android
+     giro    grados por segundo en cada eje del móvil (devicemotion.rotationRate: alpha es x, beta es y, gamma es z, comprobado en el código de Chrome y de Safari; en deviceorientation es otro orden)
+     acel    aceleración con la gravedad dentro. En iPhone viene con el signo cambiado: por eso se compara antes con `arriba` */
+const MeneoMotor=(()=>{
+ const esc3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],largo=a=>Math.hypot(a[0],a[1],a[2]),uni=a=>{const l=largo(a)||1;return[a[0]/l,a[1]/l,a[2]/l]},cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],aju=(v,a,b)=>Math.max(a,Math.min(b,v)),GR=Math.PI/180;
+ const deAngulos=(be,ga)=>[-Math.cos(be*GR)*Math.sin(ga*GR),Math.sin(be*GR),Math.cos(be*GR)*Math.cos(ga*GR)];
+ const PALA=230,DESCANSO=360,LADO=.3,SUELTO=.17,REPITE=430,TIRON=6.5,TRAS=620;
+ function crea(){
+  const s={up:null,cero:null,l:[],pala:[-1e9,-1e9,-1e9],lado:0,rep:0,salto:-1e9,signo:0,lento:null};
+  return{s,
+   arriba(be,ga){s.up=deAngulos(be,ga);if(!s.cero)s.cero=s.up},
+   /* la postura de ahora es «quieto y recto» */
+   centra(){s.cero=s.up;s.lado=0},
+   /* una medida. Devuelve los gestos que hayan salido: {pala:1|0|null}: raquetazo desde la derecha, desde la izquierda o de arriba abajo; {gira:1|0}; {salta:1} */
+   mide(t,giro,acel){const r=[],up=s.up||[0,1,0];
+    if(giro){const v=esc3(giro,up),w=largo(giro);s.l.push([t,...giro,v]);while(s.l.length&&t-s.l[0][0]>1500)s.l.shift();
+     /* cada sentido descansa por su cuenta: si no, cargar el brazo hacia atrás taparía el golpe bueno */const q=Math.abs(v)>PALA?v>0?1:0:w>PALA*1.7?2:-1;if(q>=0&&t-s.pala[q]>DESCANSO&&(q<2||t-Math.max(...s.pala)>DESCANSO)){s.pala[q]=t;r.push({pala:q<2?q:null,f:w})}else if(q>=0&&q<2&&t-s.pala[q]<DESCANSO)s.pala[q]=Math.max(s.pala[q],t-DESCANSO+120)}
+    if(s.up&&s.cero){const x=this.inclina()[0];if(Math.abs(x)<SUELTO)s.lado=0;else if(Math.abs(x)>LADO){const q=Math.sign(x);if(q!==s.lado||t-s.rep>REPITE){s.lado=q;s.rep=t;r.push({gira:q>0?1:0})}}}
+    if(acel&&s.up){/* el signo, de la media lenta, que es la gravedad */s.lento=s.lento?s.lento.map((v,i)=>v+(acel[i]-v)*.05):[...acel];const m=esc3(s.lento,s.up);if(Math.abs(m)>4)s.signo=Math.sign(m);if(s.signo&&esc3(acel,s.up)*s.signo-9.81>TIRON&&t-s.salto>TRAS){s.salto=t;r.push({salta:1})}}
+    return r},
+   /* cuánto se inclina respecto a la postura de partida: [a la derecha, hacia delante], en senos. Vale con el móvil de pie, tumbado o apaisado */
+   inclina(){const u=s.up,c=s.cero;if(!u||!c)return[0,0];let d=cruz(c,[0,0,1]);d=largo(d)<.35?[1,0,0]:uni(d);const de=uni(cruz(c,d));/* hacia delante, en horizontal */return[-(esc3(u,d)-esc3(c,d)),-(esc3(u,de)-esc3(c,de))]},
+   /* el balanceo del brazo que acaba en t: {pico: grados por segundo, gira: grados a la izquierda (+), rosca: grados de muñeca en el sentido del reloj (+)} */
+   tiro(t,desde=-1e9){const l=s.l.filter(m=>m[0]>=Math.max(t-420,desde)&&m[0]<=t);let pico=0,gira=0,rosca=0;l.forEach((m,i)=>{const w=Math.hypot(m[1],m[2],m[3]);pico=Math.max(pico,w);const dt=i?Math.min(.05,(m[0]-l[i-1][0])/1000):0;if(t-m[0]<260){gira+=m[4]*dt;rosca+=m[2]*dt}});return{pico,gira,rosca}}}}
+ /* del balanceo al tiro de los bolos {a,f,e} y a la fuerza del minigolf; nada si apenas se ha movido */
+ const bolos=q=>q.pico<110?null:{a:aju(Math.abs(q.gira)<9?0:-(q.gira-Math.sign(q.gira)*9)*GR*.16,-.1,.1),f:aju((q.pico-130)/560,.04,1),e:aju(Math.abs(q.rosca)<22?0:(q.rosca-Math.sign(q.rosca)*22)/80,-1,1)},golf=q=>q.pico<26?null:aju((q.pico-16)/520,.05,1);
+ return{crea,bolos,golf,deAngulos}})();
+if(typeof module!=='undefined')module.exports=MeneoMotor;
+
+if(typeof document!=='undefined')window.Meneo=(()=>{
+ const J={padel:['Agárralo como una pala','Da el raquetazo cuando llegue la bola, desde el lado por el que viene.','Da un raquetazo'],trineo:['Agárralo con las dos manos','Inclínalo a los lados para cambiar de carril y da un tirón hacia arriba para saltar.','Inclínalo o da un tirón'],
+  bolos:['Agárralo como una bola','Mantén pulsado el botón, balancea el brazo y suelta al lanzar.','Balancea el brazo'],golf:['Agárralo como un palo','Apunta en la pantalla. Después mantén pulsado, da el golpe y suelta.','Balancea el brazo'],vasos:['Agárralo con la pantalla a la vista','Inclínalo a los lados para elegir vaso y da un tirón hacia arriba para levantarlo.','Inclínalo o da un tirón'],
+  sumo:['Ponlo plano, como una bandeja','Inclínalo hacia donde quieras salir. Cuanto más, más fuerza.','Inclínalo a los lados']};
+ let on=false,ult=0,pide=false,m=MeneoMotor.crea(),coge=null,visto='',cuM=0;const hay=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceOrientationEvent!=='undefined',tactil=()=>matchMedia('(pointer:coarse)').matches||/[?&]meneo=si/.test(location.search);
+ const puede=()=>hay&&isSecureContext!==false&&tactil(),va=()=>on,mio=g=>on&&!!(M&&E&&E.juego===g&&E.fase==='jugar'&&M.dentro&&!env&&yo()&&!yo().ok&&!E.pau);
+ const grados=e=>{if(e.beta===null||e.gamma===null||e.beta===undefined)return;m.arriba(e.beta,e.gamma)};
+ function mueve(e){
+  const r=e.rotationRate,a=e.accelerationIncludingGravity,g=r&&r.alpha!==null&&r.alpha!==undefined?[r.alpha,r.beta,r.gamma]:null;if(!g&&!(a&&a.x!==null))return;ult=Date.now();
+  const l=m.mide(performance.now(),g,a&&a.x!==null?[a.x,a.y,a.z]:null);if(!E||!M||!M.dentro)return;
+  if(l.length&&E.fase==='cartel'&&J[E.juego])probado(l);
+  for(const q of l){if('pala'in q&&mio('padel')&&Padel.menea)Padel.menea(q.pala);if('gira'in q&&mio('trineo'))Trineo.toca(q.gira);if(q.salta&&mio('trineo'))Trineo.toca(2);if('gira'in q&&mio('vasos'))Vasos.gira(q.gira);if(q.salta&&mio('vasos'))Vasos.levanta()}
+  if(mio('sumo')&&m.s.up){const[x,y]=m.inclina();Sumo.inclina(x,y)}}
+ /* en el cartel se puede probar antes de empezar */
+ function probado(l){const e=$('mnp'),g=E.juego;if(!e)return;const q=l[0],t=g==='trineo'||g==='vasos'?q.salta?g==='vasos'?'¡Arriba!':'¡Salto!':'gira'in q?q.gira?'A la derecha':'A la izquierda':'':'gira'in q&&g==='sumo'?'¡Eso es!':'pala'in q&&g!=='sumo'?g==='padel'&&q.pala!==null?q.pala?'¡Golpe desde la derecha!':'¡Golpe desde la izquierda!':'¡Muy bien!':'';if(t){e.textContent=t;e.classList.remove('ya');void e.offsetWidth;e.classList.add('ya');vibra(30)}}
+ async function permiso(){/* solo el iPhone lo pide, y tiene que ser al tocar algo */
+  for(const C of[DeviceMotionEvent,DeviceOrientationEvent])if(typeof C.requestPermission==='function'&&await C.requestPermission()!=='granted')return false;return true}
+ function enchufa(){m=MeneoMotor.crea();addEventListener('devicemotion',mueve);addEventListener('deviceorientation',grados);on=true;ult=0;if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});
+  setTimeout(()=>{if(on&&!ult){suelta();memo('meneo','');toast('Este móvil no deja usar el movimiento. Se juega tocando');pintarM()}},1500)}
+ function suelta(){on=false;coge=null;removeEventListener('devicemotion',mueve);removeEventListener('deviceorientation',grados)}
+ async function pon(v){
+  if(!v){suelta();memo('meneo','no');pintarM();return}if(pide)return;pide=true;let ok=false;try{ok=await permiso()}catch(e){}pide=false;
+  if(!ok){toast('El móvil no ha dado permiso. En el iPhone, cierra la página y ábrela otra vez');return}memo('meneo','si');enchufa();pintarM()}
+ /* quien ya lo usaba: en Android vuelve solo; en el iPhone, al primer toque, porque el permiso se pierde al cerrar la página */
+ function recuerda(){if(!puede()||memo('meneo')!=='si')return;if(typeof DeviceMotionEvent.requestPermission!=='function'){enchufa();return}
+  document.addEventListener('click',async()=>{if(on)return;try{if(await permiso()){enchufa();if(E&&M&&M.dentro)pintarM()}}catch(e){}},{once:true,capture:true})}
+ const boton=()=>!puede()?'':`<button class="btn ghost" data-m="${on?'meneono':'meneosi'}">${on?'Prefiero tocar la pantalla':'Jugar moviendo el móvil'}</button>`;
+ const cartel=g=>!J[g]||!puede()?'':on?`<div class="mn"><b>${J[g][0]}</b><p>${J[g][1]}</p><p class="mnp" id="mnp" role="status">Pruébalo ahora: ${J[g][2].toLowerCase()}</p><small>Agárralo fuerte y deja sitio alrededor.</small>${boton()}</div>`:`<div class="mn"><b>¿Lo usas como mando?</b><p>${J[g][1]}</p><button class="btn big red" data-m="meneosi">Jugar moviendo el móvil</button></div>`;
+ /* mantener pulsado, balancear y soltar: bolos y minigolf */
+ const agarra=(g,t)=>`<button type="button" class="btn big red mna" data-mna="${g}">${t}</button>`;
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-mna]');if(!b||!on||e.isPrimary===false)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}coge={g:b.dataset.mna,t:performance.now(),b};b.classList.add('da');vibra(15)});
+ const deja=e=>{const c=coge;if(!c)return;coge=null;c.b.classList.remove('da');if(e.type==='pointercancel'||!mio(c.g))return;const q=m.tiro(performance.now(),c.t);if(!(c.g==='bolos'?Bolos.lanza(MeneoMotor.bolos(q)):Golf.lanza(MeneoMotor.golf(q))))toast('Muy flojo: balancea el brazo y suelta')};
+ document.addEventListener('pointerup',deja);document.addEventListener('pointercancel',deja);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-mna]'))e.preventDefault()});
+ Object.assign(ACM,{meneosi:()=>pon(true),meneono:()=>pon(false),meneoc:()=>{m.centra();vibra(20)}});
+ /* al empezar a jugar, la postura de ese momento es la recta */
+ const empieza=()=>{const k=E.k+E.juego;if(k!==visto){visto=k;m.centra()}};
+ addEventListener('DOMContentLoaded',recuerda);
+ return{va,puede,pon,cartel,boton,agarra,empieza,centra:()=>m.centra(),n:()=>on?'M':''}})();

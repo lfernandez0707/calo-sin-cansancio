@@ -3,7 +3,7 @@
    Se carga después de todos los juegos y cambia DIB[id] por la imagen. Si la imagen no baja, sale el dibujo de antes.
    Un juego nuevo: su imagen en esa carpeta y su id en LISTA. En cara.html no hay DIB de juegos: se pide con Iconos.de(). */
 const Iconos=(()=>{
- const LISTA=['time','cerca','reto','bicho','quien','dibujo','trola','busca','maletin','subasta','crono','bomba','linea','todo','encuesta','rosco','letras','pesa','porc','cuela','precio',
+ const LISTA=['time','cerca','reto','bicho','quien','dibujo','trola','busca','maletin','subasta','crono','bomba','linea','todo','encuesta','rosco','letras','pesa','porc','cuela','precio','golf',
   'c_maletines','c_robar','c_mentiroso','c_mimica','c_anuncio','c_doblaje','c_sinreir','c_palabra','c_espejo','c_cancion','c_objeto','c_torre','c_suena','c_labios','c_quiensoy','c_cinco','c_telepatia',
   'clave','amigo-invisible','mision','cara','isla'];
  const antes={},falla=new Set(),dir=id=>`img/iconos/${id}.webp`;
