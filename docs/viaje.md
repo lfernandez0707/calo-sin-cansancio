@@ -1,0 +1,34 @@
+# El viaje: cómo está hecho y cómo se añade un juego
+
+Zaragoza, del 27 al 29 de diciembre de 2026. Siete personas, cada una con su móvil: Liam, Joel, Aileen, Gerardo, Elena, Carmen y Blanca. Sin tele y a ratos sin cobertura.
+
+- `viaje-nucleo.js`: las cuentas (`Viaje`). Se ejecuta en node. - `viaje-red.js`: los buzones. - `viaje.js`: la pantalla y las utilidades `U`. - `viaje.css`: el aspecto común.
+- Un juego = `viaje-ID.js` + `viaje-ID.css` (si hace falta) + `pruebas/viaje-ID.cjs` (reglas) . `viaje-album.js` es el ejemplo.
+
+## Apuntes
+Todo es una lista de apuntes que solo crece. `Viaje.cuenta(todo,cod,ahora)` los recorre por orden de hora y reparte puntos. Debe dar lo mismo en todos los móviles: nada de `Math.random` ni `Date.now()` dentro de las cuentas; para sortear, `Viaje.sorteo(semilla,n)` y `Viaje.mezcla(semilla,lista)` con `c.cod` en la semilla. Un apunte puede llegar horas tarde y entrar en medio: no des nada por definitivo.
+
+## Un juego
+    Viaje.juego({id, nombre, orden,
+     nuevo(c)            → estado inicial
+     tipos:{ TIPO:{ vale(x) → ¿el dato es correcto? (llega de fuera: comprobar todo, incluido el tipo)
+                    pasa(s,e,c)   e={i,k,x,t,p}: aplica las reglas; si no toca, no hace nada
+                    duda:true     los demás pueden decir «¡Mentira!»; con dos se anula y no llega a pasa(). Entonces dice(e,c) da el texto
+                    quita:true    quien lo apuntó puede quitarlo } }
+     abre(s,c,d)         empieza el día d (0, 1, 2)
+     cierra(s,c,d,t)     acaba el día d: en la Gala o, si no la hacen, a las cinco. Aquí se salda lo pendiente. Una vez por día
+     escenas(s,c,d)      justo después de cierra: [{t:'título', html, pts:[[persona,n]]}] para la Gala, una por revelación
+     tarjeta(s,c,yo)     → {t,x,toca} en la pestaña «Juegos». Que no cuente secretos: se ve de reojo
+     pantalla(s,c,yo)    → html de su pantalla
+     haz:{ACCION(x,s,c,yo)}   lo que hace <button data-a="ID.ACCION" data-x="…"> })
+En los apuntes el tipo es `ID.TIPO` (minúsculas, 8 letras como mucho cada parte).
+
+`c`: `c.d` día en juego, `c.pts[p]`, `c.hoy[p]`, `c.gente` (los que ya han entrado; pueden faltar), `c.cod`, `c.ahora`, `c.fin`, `c.cerrados`, `c.suma(p,n,'motivo')` (no baja de cero y devuelve lo cobrado), `c.noticia(e,html,{secreta:true})` (la secreta sale tras la Gala). Al hacer la Gala del día 0 empieza en el acto el día 1.
+`U` (solo en pantalla): `U.apunta(k,x)` (devuelve los puntos ganados), `U.deshaz(id)`, `U.pregunta(titulo,texto,si,fn)`, `U.elige(titulo,texto,[personas],fn)`, `U.hoja(html)`, `U.cierra()`, `U.toast(t)`, `U.cara(p)`, `U.nom(p)` (ya escapado), `U.dib(nombre)` (dibujo `img/viaje/nombre.webp`, nada si no existe), `U.tapa(clave,html,'texto')` (tapado hasta que se toca; se vuelve a tapar al salir), `U.pinta()`, `U.esc`.
+Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
+
+## Los puntos
+Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese más de un tercio.
+
+## Pruebas
+`node pruebas/viaje-reglas.cjs` y `node pruebas/viaje.mjs [carpeta] [ID]` (siete móviles; con ID fotografía solo ese juego). Los móviles van de 320 a 390 de ancho.

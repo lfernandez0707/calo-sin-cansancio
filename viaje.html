@@ -12,7 +12,7 @@
 <link rel="icon" href="img/icono192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chango&family=Vollkorn:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Vollkorn:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="viaje.css?v=j1" rel="stylesheet">
 </head>
 <body>
@@ -24,7 +24,10 @@
 <div id="toast" role="status"></div>
 <script src="lib/mqtt.min.js"></script>
 <script src="comun.js?v=j1"></script>
-<script src="viaje-datos.js?v=j1"></script>
+<script src="viaje-nucleo.js?v=j1"></script>
+<!-- juegos: un archivo cada uno -->
+<script src="viaje-album.js?v=j1"></script>
+<!-- fin de juegos -->
 <script src="viaje-red.js?v=j1"></script>
 <script src="viaje.js?v=j1"></script>
 <script src="arranque.js?v=j1"></script>

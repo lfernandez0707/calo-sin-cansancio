@@ -1,0 +1,29 @@
+/* Móviles de mentira para probar el viaje sin salir a internet: arranca(n) abre n personas ya dentro del mismo viaje */
+import fs from 'fs';import os from 'os';import path from 'path';import{spawn}from 'child_process';import http from 'http';import zlib from 'zlib';import{fileURLToPath}from 'url';
+export const pausa=ms=>new Promise(r=>setTimeout(r,ms)),RAIZ=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),GENTE=[2,3,4,5,6,22,23];
+const src=fs.readFileSync(path.join(RAIZ,'pruebas/ejecutar.mjs'),'utf8'),a=src.indexOf('async function navegador'),navegador=new Function('fs','os','path','spawn','pausa','process',src.slice(a,src.indexOf('const notas=[]'))+';return navegador')(fs,os,path,spawn,pausa,process);
+const servir=new Function('http','fs','path','zlib','RAIZ',src.slice(src.indexOf('const TIPOS='),a).replace("'.png':","'.webp':'image/webp','.png':")+';return servir')(http,fs,path,zlib,RAIZ);
+/* servidores de mentira: guardan el último mensaje de cada buzón, como los de verdad; cada ventana, con su memoria (?m=) y su hora (?h=, lo que se adelanta el reloj) */
+const FALSO=`(()=>{const q=new URLSearchParams(location.search),quien=q.get('m')||'0',G=Storage.prototype.getItem,P=Storage.prototype.setItem,R=Storage.prototype.removeItem,k=x=>x.startsWith('calo-viaje')?x+'~'+quien:x;
+if(q.get('h')){const N=Date.now,d=+q.get('h');window.adelanta=ms=>{window.MAS=(window.MAS||0)+ms};Date.now=()=>N()+d+(window.MAS||0)}
+Storage.prototype.getItem=function(x){return G.call(this,k(x))};Storage.prototype.setItem=function(x,v){P.call(this,k(x),v)};Storage.prototype.removeItem=function(x){R.call(this,k(x))};
+window.CORTADO=false;const todos=[];window.corta=v=>{CORTADO=v;todos.forEach(c=>c.pon(!v))};
+window.mqtt={connect(url){const o={},b=new BroadcastChannel(url),c={connected:false,on(e,f){(o[e]=o[e]||[]).push(f)},em(e,...x){(o[e]||[]).forEach(f=>f(...x))},reconnect(){},end(){b.close();c.connected=false;c.fin=true},pon(v){if(c.fin||v===c.connected)return;c.connected=v;c.em(v?'connect':'close')},
+subscribe(t,q,f){c.t=t.slice(0,-1);setTimeout(()=>{f(null,[{qos:1}]);for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n.startsWith('Q'+url+c.t))c.em('message',n.slice(('Q'+url).length),Uint8Array.from(JSON.parse(G.call(localStorage,n))))}},20)},
+publish(t,p,q,f){if(!c.connected)return;P.call(localStorage,'Q'+url+t,JSON.stringify([...p]));b.postMessage([t,[...p]]);setTimeout(()=>{c.em('message',t,p);f&&f(null)},5)}};
+b.onmessage=e=>{if(c.connected&&c.t&&e.data[0].startsWith(c.t))c.em('message',e.data[0],Uint8Array.from(e.data[1]))};todos.push(c);setTimeout(()=>c.pon(!CORTADO),30);return c}}})()`;
+export async function arranca({n=7,dir='',hora=Date.UTC(2026,11,27,11),dentro=true}={}){
+ const T0=Date.now();if(dir)fs.mkdirSync(dir,{recursive:true});const s=await servir();s.cambia=(p,b)=>p.endsWith('/lib/mqtt.min.js')?Buffer.from(FALSO):b;const b=await navegador(),ms=[],o={s,b,ms,mal:0};
+ process.on('uncaughtException',async e=>{console.log('✗ '+e.stack,ms.flatMap(m=>m.consola||[]).slice(0,5));await b.cerrar();process.exit(1)});
+ o.nota=(ok,x)=>{if(!ok)o.mal++;console.log((ok?'✓ ':'✗ ')+x)};o.url=(k,h='')=>s.url+'viaje.html?m='+k+'&h='+(hora-T0)+h;
+ o.foto=async(p,n,todo)=>{if(!dir)return;await p.di('Page.bringToFront');await pausa(400);let r;if(todo){const h=await p.js('document.documentElement.scrollHeight'),w=await p.js('innerWidth');await p.di('Emulation.setDeviceMetricsOverride',{width:w,height:Math.min(h,5000),deviceScaleFactor:1,mobile:true});await pausa(250);r=await p.di('Page.captureScreenshot',{format:'png'});await p.di('Emulation.setDeviceMetricsOverride',{width:w,height:p.alto,deviceScaleFactor:1,mobile:true})}else r=await p.di('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(dir,n+'.png'),Buffer.from(r.data,'base64'))};
+ /* pulsa un botón por su selector; false si no está o está apagado */
+ o.toca=(p,q)=>p.js(`(()=>{const b=document.querySelector(${JSON.stringify(q)});if(!b||b.disabled)return false;b.click();return true})()`);
+ o.cabe=async(p,n)=>{const x=await p.js("(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('se sale a lo ancho');document.querySelectorAll('button,.cromo b,.cromo small,.maleta b,.caras b,h2').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(!e.matches('.cromo')&&e.scrollWidth>e.clientWidth+2&&e.clientWidth)o.push('ancho: '+e.textContent.slice(0,25));if(e.tagName==='BUTTON'&&(e.scrollHeight>e.clientHeight+3||r.height<43))o.push('alto: '+e.textContent.slice(0,25))});return o.slice(0,5).join(' | ')})()");o.nota(!x,n+' cabe'+(x?': '+x:''))};
+ o.movil=async(w=360,h=640)=>{const m=await b.pagina();m.alto=h;await m.di('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});return m};
+ for(let k=0;k<n;k++)ms.push(await o.movil(...[[390,844],[360,640],[320,568]][k%3]));
+ if(dentro){await ms[0].ve(o.url(0));await ms[0].hasta("!!document.getElementById('crea')");await ms[0].js('localStorage.clear();0');await o.toca(ms[0],'#crea');await ms[0].hasta('!!document.querySelector(".caras")');await o.toca(ms[0],`[data-a=soy][data-x="${GENTE[0]}"]`);o.cod=await ms[0].js('V.cod');await o.toca(ms[0],'#hoja [data-a=cierra]');
+  await Promise.all(ms.slice(1).map(async(m,i)=>{await m.ve(o.url(i+1,'#'+o.cod));await m.hasta("!!document.getElementById('une')");await m.js("$('une').requestSubmit();0");await m.hasta('!!V');await o.toca(m,`[data-a=soy][data-x="${GENTE[i+1]}"]`)}));for(const m of ms)await m.hasta(`C.orden.length===${n}`,15000)}
+ /* pasa el tiempo en todos los móviles */
+ o.adelanta=async h=>{for(const m of ms)await m.js(`adelanta(${h*36e5});C=saca();pinta();0`)};
+ o.acaba=async()=>{const er=ms.flatMap(p=>p.consola||[]);o.nota(!er.length,'sin errores en la consola '+er.slice(0,3).join(' | '));console.log(o.mal?o.mal+' FALLOS':'Todo bien');await b.cerrar();process.exit(o.mal?1:0)};return o}
