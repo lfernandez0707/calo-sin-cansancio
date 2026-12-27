@@ -3,37 +3,39 @@
    Todo va por la hora de cada apunte: una apuesta hecha sin cobertura cuenta si se hizo antes de saberse el resultado, llegue cuando llegue. */
 (()=>{
  const G=Viaje.GENTE,PONE=[3,5,10],MIN=PONE[0],AYUDA=3,AYUDA_SUYA=1,TOPE=25,VEN=6,HACE=[0,30,120],SN=['Sí','No'];
- /* [día, se apuesta hasta (hora de Zaragoza), pregunta, qué cuenta, opciones: 'g' la gente, 's' sí o no, o la lista].
+ /* Solo cosas que nadie pueda hacer a posta para ganar: sin querer, de gente de fuera o pura suerte. El 27 se llega por la tarde.
+    [día, se apuesta hasta (hora de Zaragoza), pregunta, qué cuenta, opciones: 'g' la gente, 's' sí o no, o la lista].
     El número se guarda en los móviles: no cambiar el orden, añadir solo por el final. Se enseñan seis: cuando a una se le pasa la hora sin apuestas, entra la siguiente */
  const PORRAS=[
-  [0,21,'¿Cuánto tardaremos en salir del hotel desde el primer «venga, vámonos»?','Se mide con un móvil, hasta que los siete pisen la calle.',['Menos de 5 minutos','De 5 a 10','De 10 a 20','Más de 20']],
-  [0,20.5,'¿Quién será el primero en quejarse del frío?','Tiene que decirlo en la calle y que lo oigan dos.','g'],
-  [0,20,'¿Tendremos que dar media vuelta por habernos equivocado de calle?','Cuenta si se da la vuelta todo el grupo, antes de la cena.','s'],
-  [0,20,'¿Cuántas fotos harán falta hasta que los siete demos una por buena?','La primera foto de los siete juntos.',['Una o dos','Tres','Cuatro o cinco','Más de cinco']],
-  [0,20,'¿Quién dirá primero que tiene hambre?','Vale cualquier forma de decirlo, si lo oyen dos.','g'],
-  [0,22.5,'¿Quién será el último en decidir qué cena?','El último en decírselo al camarero sin cambiar de idea.','g'],
+  [0,20,'¿Qué temperatura marcará el primer termómetro que veamos en la calle?','Vale el de una farmacia, una plaza o una parada.',['3 grados o menos','De 4 a 6','De 7 a 9','10 o más']],
+  [0,22.5,'¿Quién estornudará primero?','Tiene que oírlo otra persona.','g'],
+  [0,20,'¿Oiremos un villancico por la calle antes de cenar?','De un altavoz, una tienda o gente cantando. Los nuestros no cuentan.','s'],
+  [0,22.5,'¿Quién llamará primero a otro por un nombre que no es?','Cuenta aunque se corrija a mitad.','g'],
+  [0,22.5,'¿A quién le pondrán primero su plato en la cena?','Lo decide el camarero. Los platos para compartir no cuentan.','g'],
+  [0,22.5,'¿Nos dirán en la cena que algo de la carta se ha acabado?','Tiene que decirlo el camarero cuando lo pidamos.','s'],
+  [0,23,'¿La cuenta de la cena acabará en par o en impar?','Se miran los euros, sin los céntimos.',['Par','Impar']],
+  [0,22.5,'¿A quién se le caerá algo al suelo primero?','Un cubierto, una servilleta, el móvil… lo que sea.','g'],
+  [0,22,'¿De qué color irá vestido quien nos atienda en la cena?','La parte de arriba del primero que venga a la mesa.',['De negro','De blanco','De otro color']],
+  [0,22.5,'¿Cuánto tardará en llegar la comida desde que pidamos la cena?','Desde que se va el camarero hasta el primer plato. El pan no cuenta.',['Menos de 10 minutos','De 10 a 15','De 15 a 25','Más de 25']],
   [0,22.5,'¿Cómo nos llamará el camarero la primera vez?','La primera palabra que use para todos nosotros.',['Chicos','Familia','Señores','De otra forma']],
-  [0,22.5,'¿Cuánto tardará el primer plato desde que pidamos la cena?','Desde que se va el camarero hasta que hay comida en la mesa.',['Menos de 10 minutos','De 10 a 15','De 15 a 25','Más de 25']],
-  [0,22.5,'¿Brindaremos antes de que alguien pruebe la comida?','Con que uno haya dado un bocado, es que no.','s'],
-  [0,22.5,'¿Quién se levantará primero de la mesa en la cena?','Para lo que sea: ir al baño también cuenta.','g'],
-  [0,23,'¿Cuántos pediremos postre?','Uno para compartir cuenta como un postre.',['Dos o menos','Tres o cuatro','Cinco o más']],
-  [1,9,'¿Quién llegará el último al desayuno?','El último en sentarse a la mesa.','g'],
-  [1,9.5,'¿A qué hora estaremos los siete en la calle?','Los siete a la vez, ya fuera del hotel.',['Antes de las 10:00','De 10:00 a 10:30','De 10:30 a 11:00','Después de las 11:00']],
-  [1,12,'Es el día de los Inocentes. ¿Cuántos picaremos antes de comer?','Pica quien se crea una inocentada, aunque sea un segundo.',['Nadie','Uno','Dos','Tres o más']],
-  [1,17,'¿Cuántos pasos marcará al ir a cenar el móvil que más haya andado?','Se comparan todos los móviles que cuenten pasos.',['Menos de 12.000','De 12.000 a 16.000','De 16.000 a 20.000','Más de 20.000']],
-  [1,13,'¿Quién propondrá primero parar a sentarse?','Desde que salgamos del hotel.','g'],
-  [1,17,'¿Se le volará algo a alguien por culpa del viento?','Un gorro, un papel, una servilleta… Tiene que salir volando.','s'],
-  [1,17,'¿Algún desconocido nos preguntará por dónde se va a un sitio?','Antes de la cena, y sin que lo provoquemos.','s'],
-  [1,14,'¿En cuántos sitios nos sentaremos a tomar algo antes de la cena?','Bares, cafeterías y restaurantes. El desayuno del hotel no cuenta.',['Uno o dos','Tres','Cuatro','Cinco o más']],
-  [1,14,'¿Cuántos belenes veremos hoy?','Los grandes, los de escaparate y los de iglesia.',['Uno o ninguno','Dos o tres','Cuatro o cinco','Más de cinco']],
-  [2,9.5,'¿Quién tendrá primero la maleta cerrada?','Cerrada del todo. Si la vuelve a abrir, pierde el puesto.','g'],
-  [2,10.5,'¿Habrá que volver a la habitación a por algo olvidado?','Cuenta desde que cerremos la última puerta.','s'],
-  [2,10.5,'¿Cuánto nos retrasaremos sobre la hora hablada para dejar el hotel?','Hasta que los siete estén abajo con las maletas.',['Nada, puntuales','Menos de 10 minutos','De 10 a 20','Más de 20']],
-  [2,20,'¿Cuánto tardará alguien en preguntar cuánto queda para llegar?','Desde que arranque el viaje de vuelta.',['Menos de 15 minutos','De 15 a 30','De 30 a 60','Más de una hora']],
-  [2,20,'¿Quién se dormirá primero en el viaje de vuelta?','Ojos cerrados tres minutos y dos testigos.','g'],
-  [2,17,'¿Quién dirá primero que hay que volver a Zaragoza?','Volver otro año, no a por algo olvidado.','g'],
-  [2,14,'¿Cuántas fotos de estos tres días tendrá el móvil que más tenga?','Se mira en la galería, del 27 al 29.',['Menos de 100','De 100 a 200','De 200 a 400','Más de 400']],
-  [2,14,'¿Cuántos volveremos con algo comprado en Zaragoza?','Un recuerdo o un dulce que siga entero al salir.',['Dos o menos','Tres o cuatro','Cinco o más']],
+  [1,9.5,'¿Quién bostezará primero en el desayuno?','Desde que se siente el primero. Taparse la boca no libra.','g'],
+  [1,14,'¿Cuántos Papá Noel trepando por un balcón veremos hoy?','Hasta la cena. Los que cuelgan a medias también cuentan.',['Ninguno','Uno o dos','De tres a cinco','Más de cinco']],
+  [1,14,'¿A quién llamarán primero por teléfono?','Una llamada de alguien que no está en el viaje.','g'],
+  [1,17,'¿Nos pedirá un desconocido que le hagamos una foto?','Antes de la cena y sin ofrecernos nosotros.','s'],
+  [1,14,'¿Quién saldrá primero con los ojos cerrados en una foto de los siete?','Si salen varios a la vez, se mira la siguiente foto.','g'],
+  [1,17,'¿Se nos volará algo por culpa del viento?','Un gorro, un papel, una servilleta… Tiene que salir volando.','s'],
+  [1,14,'¿Cuántos perros con abrigo veremos antes de comer?','Lleva la cuenta uno y los demás vigilan.',['Dos o menos','De tres a cinco','De seis a nueve','Diez o más']],
+  [1,17,'¿Quién buscará primero algo que lleva encima?','Las gafas en la cabeza, el móvil en la mano…','g'],
+  [1,17,'¿Quién dará el primer tropezón?','Un traspié sin caerse. Tienen que verlo dos.','g'],
+  [1,17,'¿Veremos a alguien con algo del Real Zaragoza puesto?','Camiseta, bufanda o gorro. En un escaparate no cuenta.','s'],
+  [2,8,'¿Habrá niebla cuando abramos la cortina?','Sí, si no se ve bien el final de la calle.','s'],
+  [2,10.5,'¿Cuánto sumará la matrícula del primer coche rojo que veamos?','Al salir a la calle. Se suman sus cuatro números.',['Menos de 15','De 15 a 21','Más de 21']],
+  [2,11,'¿Qué nos deseará primero un desconocido?','Un camarero, un dependiente, alguien del hotel…',['Felices fiestas','Feliz año','Feliz Navidad','Solo buenos días']],
+  [2,14,'¿A quién le sonarán primero las tripas?','Tiene que oírlo otra persona.','g'],
+  [2,20,'¿Quién se dormirá primero en el viaje de vuelta?','Ojos cerrados tres minutos y dos testigos. Hacerse el dormido no vale.','g'],
+  [2,13,'¿Veremos una cigüeña antes de irnos?','Volando o en su nido. Un nido vacío no cuenta.','s'],
+  [2,13,'¿En qué idioma estará la primera canción que oigamos en un bar?','La que esté sonando al entrar.',['Español','Inglés','Otro','No habrá música']],
+  [2,14,'¿Quién se equivocará primero de día de la semana?','Decir que hoy es otro día.','g'],
  ];
  /* las cuentas también se hacen sin pantalla (pruebas): entonces no hay U */
  const E=x=>typeof U==='object'?U.esc(x):String(x).replace(/[&<>"']/g,h=>`&#${h.charCodeAt(0)};`),nm=p=>typeof U==='object'?U.nom(p):'#'+p,junta=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];
@@ -90,7 +92,7 @@
    const t=Date.now(),L=c.fin?[]:lista(s,c,t),peso=P=>P.res?4:votos(P).length?P.v[yo]?2:0:abierta(P,t)?P.ap[yo]?2:1:3,mia=Object.values(s.L).find(P=>P.de===yo&&P.d===c.d);
    const antes=Object.values(s.L).filter(P=>P.d<c.d+(c.fin?1:0)&&P.res&&hay(P)).reverse();
    return`<section class="caja"><h2>La Porra${c.fin?'':` del ${['27','28','29'][c.d]}`}</h2><p>Apuesta a lo que va a pasar. Quien acierta recupera lo suyo, se reparte lo que pierden los demás y gana ${AYUDA} de regalo. Vale el resultado en el que coincidan dos.</p>
-    <details class="pr-mas"><summary>Letra pequeña</summary><p>Una apuesta por porra, sin cambios. A ti mismo no te puedes apostar. Como mucho se ganan ${TOPE} puntos en cada una. Si no acierta nadie, o llega la Gala sin resultado, cada uno recupera lo suyo. Si un resultado está mal, dos «¡Mentira!» en el Diario lo tumban.</p></details></section>
+    <details class="pr-mas"><summary>Letra pequeña</summary><p>Tiene que pasar sin querer: si se nota que es a posta, no vale. Una apuesta por porra, sin cambios. A ti mismo no te puedes apostar. Como mucho se ganan ${TOPE} puntos en cada una. Si no acierta nadie, o llega la Gala sin resultado, cada uno recupera lo suyo. Si un resultado está mal, dos «¡Mentira!» en el Diario lo tumban.</p></details></section>
     ${L.sort((a,b)=>peso(a)-peso(b)).map(P=>caja(P,c,yo,t)).join('')}
     ${c.fin||mia?'':`<section class="caja"><h2>Inventa una</h2><p>Una por persona y día. En estas la banca regala ${AYUDA_SUYA}.</p><button class="bt" data-a="porra.escribe">Escribir mi porra</button></section>`}
     ${antes.length?`<section class="caja"><details class="pr-mas"><summary>Porras de otros días</summary>${antes.map(P=>`<div class="pr-vieja"><p>${E(P.t)}</p><p><b>${op(P,P.res.o)}</b></p>${reparto(P)}</div>`).join('')}</details></section>`:''}`},
@@ -103,7 +105,7 @@
    cuando(x,s){const[q,o]=x.split('|'),P=s.L[q];if(!viva(P))return;if(!hay(P))return this.di(x+'|0',s);
     U.hoja(`<p class="gran">${op(P,+o)}</p><h2>¿Desde cuándo se sabe?</h2><p>Lo apostado después se devuelve. Otra persona tiene que confirmarlo.</p><div class="ops">${['Ahora mismo','Desde hace media hora','Desde hace dos horas'].map((t,i)=>`<button class="bt" data-a="porra.di" data-x="${x}|${HACE[i]}">${t}</button>`).join('')}</div><button class="bt" data-a="cierra">Cancelar</button>`)},
    di(x,s){const[q,o,h]=x.split('|');U.cierra();if(!viva(s.L[q]))return;const n=U.apunta('porra.sale',{q:llave(q),o:+o,h:+h});U.toast(n>0?`Te llevas ${puntos(n)}`:'Apuntado')},
-   escribe(){U.hoja(`<h2>Tu porra</h2><form class="pr-form" id="pr-form" novalidate><label for="pr-t">¿Qué va a pasar?</label><textarea id="pr-t" maxlength="90" rows="3" placeholder="¿Quién pedirá croquetas?"></textarea>
+   escribe(){U.hoja(`<h2>Tu porra</h2><form class="pr-form" id="pr-form" novalidate><label for="pr-t">¿Qué va a pasar?</label><textarea id="pr-t" maxlength="90" rows="3" placeholder="¿Quién tendrá hipo primero?"></textarea>
      <fieldset><legend>Se responde con</legend><label><input type="radio" name="pr-o" value="s" checked>Sí o no</label><label><input type="radio" name="pr-o" value="g">Uno de los siete</label><label><input type="radio" name="pr-o" value="l">Mis opciones</label></fieldset>
      <div class="pr-l">${[1,2,3,4].map(i=>`<input class="pr-op" maxlength="24" aria-label="Opción ${i}" placeholder="Opción ${i}${i>2?' (si quieres)':''}">`).join('')}</div>
      <p class="fallo" id="pr-f" role="alert"></p><button type="button" class="bt rojo" data-a="porra.crea">Abrir la porra</button><button type="button" class="bt" data-a="cierra">Cancelar</button></form>`);

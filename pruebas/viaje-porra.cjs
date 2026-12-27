@@ -7,7 +7,7 @@ const ap=(q,o,n,t=T+20*M)=>ev('porra.apuesta',{q,o,n},t),sa=(q,o,t=T+60*M,h=0)=>
 const rico=(i,k=2)=>Array.from({length:k},(_,j)=>ev('album.cromo',i*2+j,T+j)),p=(o,...a)=>cu(o,...a).pts;
 /* 0 tramos, 1 persona, 2 sí o no */
 nota([0,1,2].every(d=>P.filter(x=>x[0]===d).length>=6)&&new Set(P.map(x=>x[2])).size===P.length,'al menos seis por día y ninguna repetida');
-nota(P.every(([d,h,t,m,o])=>h<=23&&t.length<=90&&m&&(o==='g'||o==='s'||o.length>2&&o.every(x=>x.length<=24))),'todas bien escritas');
+nota(P.every(([d,h,t,m,o])=>h<=23&&t.length<=90&&m&&(o==='g'||o==='s'||o.length>1&&o.every(x=>x.length<=24))),'todas bien escritas');
 let a=rico(0),b=rico(1),c=rico(2);
 nota(p({2:rec(...a,ap(2,0,5)),3:rec(...b)})[2]===13,'lo apostado se quita al momento');
 let r=p({2:rec(...a,ap(2,0,10)),3:rec(...b,ap(2,1,10),sa(2,0)),4:rec(...c,ap(2,0,5),sa(2,0))});
@@ -40,7 +40,7 @@ x=cu({2:rec(...a,ap(2,0,10),ap(6,1,3)),3:rec(...b,ap(2,1,10),sa(2,0),sa(6,1),g),
 nota(E.length===3&&E[1].t==='La porra del día'&&E[1].pts[0].join()==='2,13'&&E[2].html.includes('2 porras'),'la Gala cuenta las mejores y el ojo del día');
 nota(cu({2:rec(...a),3:rec(g)}).resumen[0].escenas.length===0,'sin porras no hay escena');
 /* ¡Mentira! */
-let v1=sa(2,0),todo={2:rec(...a,ap(2,0,5)),3:rec(...b,ap(2,1,5),ev('n.no',v1.i,T+99*M)),4:rec(v1),5:rec(sa(2,0)),6:rec(ev('n.no',v1.i,T+99*M))};x=cu(todo);nota(!x.est.porra.L[2].res&&x.pts[2]===13&&x.noticias.some(e=>e.fuera&&e.html.includes('media vuelta')),'dos «¡Mentira!» tumban un resultado');
+let v1=sa(2,0),todo={2:rec(...a,ap(2,0,5)),3:rec(...b,ap(2,1,5),ev('n.no',v1.i,T+99*M)),4:rec(v1),5:rec(sa(2,0)),6:rec(ev('n.no',v1.i,T+99*M))};x=cu(todo);nota(!x.est.porra.L[2].res&&x.pts[2]===13&&x.noticias.some(e=>e.fuera&&e.html.includes('villancico')),'dos «¡Mentira!» tumban un resultado');
 /* inventadas */
 const nv=(x,t=T+M)=>ev('porra.nueva',x,t),N=nv({t:'¿Quién pide <b>croquetas</b>?',o:['Tú & yo','"Nadie"']});
 r=cu({2:rec(...a,N,ap(N.i,0,5)),3:rec(...b,ap(N.i,1,5),sa(N.i,0)),4:rec(sa(N.i,0))});nota(r.pts[2]===18+5+1&&r.pts[3]===13,'una inventada se apuesta igual y la banca da 1');
