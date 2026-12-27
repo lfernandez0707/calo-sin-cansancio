@@ -13,7 +13,7 @@
  /* de mejor a peor: menos golpes, más monedas y, si no entró, más cerca */
  const mejor=(a,b)=>a.ent!==b.ent?(a.ent?-1:1):a.ent?a.n-b.n||b.m.length-a.m.length:a.d-b.d;
  const tabla=l=>Object.keys(l).map(Number).map(p=>[p,como(l[p])]).filter(x=>x[1].fin).sort((a,b)=>mejor(a[1],b[1])||a[0]-b[0]),dice=t=>(t.ent?t.n===1?'¡Hoyo en uno!':`Dentro en ${golpes(t.n)}`:`Se quedó a ${metros(t.d)}`)+(t.m.length?` · ${t.m.length} ${t.m.length===1?'moneda':'monedas'}`:'');
- Viaje.juego({id:'golf',nombre:'El hoyo del día',orden:7,GOLPES,como,puntos,hoyoDe,
+ Viaje.juego({id:'golf',nombre:'El hoyo del día',orden:7,GOLPES,como,puntos,hoyoDe,quita:()=>quita(),
   nuevo:()=>({l:{},dia:[]}),
   tipos:{
    /* un golpe: d día, n cuál, a ángulo y f fuerza (para volver a verlo), y el resultado: e 1 dentro, x,y dónde queda, r lo que falta, m monedas */
@@ -28,7 +28,7 @@
   pantalla(s,c,yo){const m=como(s.l[yo]||[]),q=tabla(s.l),h=hoyoDe(c.cod,c.d);
    const boton=c.fin?'<p class="gran">El campo ha cerrado.</p>':m.fin?`<p class="gran">${dice(m)}</p><p>Mañana, otro hoyo.</p>`:`<p class="gran">${NOMH[h]}</p><button class="bt rojo" data-a="golf.juega">${m.n?`Seguir: golpe ${m.n+1} de ${GOLPES}`:'Jugar mi intento'}</button>`;
    return`<section class="caja"><h2>El hoyo del día</h2>${boton}
-    ${U.reglas('golf',`<p>Arrastra hacia atrás, como un tirachinas, y suelta. Todo lo que se mueve en el campo empieza a moverse cuando golpeas.</p><p>Hay un hoyo al día, el mismo para los siete, y un solo intento de ${GOLPES} golpes. Meterla da ${DA.slice(1).join(', ')} puntos según los golpes, y uno más por moneda. Si no entra, ${NADA}. En la Gala, ${MEJOR} más para el mejor.</p>`)}</section>
+    ${U.reglas('golf',{pasos:['<b>Arrastra hacia atrás</b>, como un tirachinas, y suelta.',`Tienes <b>${GOLPES} golpes</b> para meterla.`,'Pasa por encima de las monedas para llevártelas.'],puntos:[...DA.slice(1).map((n,i)=>['+'+n,i?`en ${i+1} golpes`:'hoyo en uno']),['+1','por moneda, si la metes'],['+'+NADA,'si no entra'],['+'+MEJOR,'al mejor del día, en la Gala']],ojo:['Un hoyo al día, el mismo para los siete, y un solo intento.','Lo que se mueve en el campo arranca cuando golpeas.']})}</section>
     ${q.length?`<section class="caja"><h2>Hoy</h2><ul class="noti">${q.map(([p,t])=>`<li>${U.cara(p)}<div><p><b>${U.nom(p)}</b></p><small>${dice(t)}</small></div>${m.fin||c.fin?`<button class="min" data-a="golf.mira" data-x="${p}">Ver</button>`:''}</li>`).join('')}</ul>${m.fin?'':'<p class="nota">Cuando acabes tu intento podrás ver los de los demás.</p>'}</section>`:''}
     <section class="caja"><h2>Campo de prácticas</h2><p>Para los ratos muertos: todos los hoyos menos el de hoy, sin puntos y las veces que quieras.</p><div class="ops">${LISTA.filter(x=>c.fin||m.fin||x!==h).map(x=>`<button class="bt" data-a="golf.practica" data-x="${x}">${NOMH[x]}${marca(x)}</button>`).join('')}</div></section>`},
   haz:{
@@ -43,9 +43,11 @@
  /* ================= EL CAMPO, a pantalla completa ================= */
  let F=null;
  const tiros=()=>F.o.libre||F.o.mira&&F.o.mira.slice(0,F.va)||(C.d===F.o.dia?C.est.golf.l[V.yo]||[]:[]);
- function sal(){if(!F)return;cancelAnimationFrame(F.raf);clearTimeout(F.reloj);document.getElementById('campo').remove();const v=F.vieja;F=null;U.pinta();if(v)U.celebra(v)}
+ /* cierra el campo sin repintar; devuelve las cuentas de antes de jugar, si queda algo por celebrar. También al cambiar de pantalla o al bajar el telón */
+ function quita(){if(!F)return null;cancelAnimationFrame(F.raf);clearTimeout(F.reloj);document.getElementById('campo').remove();const v=F.vieja||null;F=null;return v}
+ function sal(){const v=quita();U.pinta();if(v)U.celebra(v)}
  function campo(o){
-  if(F){cancelAnimationFrame(F.raf);clearTimeout(F.reloj);document.getElementById('campo').remove()}
+  quita();
   const d=document.createElement('div');d.id='campo';d.innerHTML='<div class="gfc"><b id="gft"></b><button class="min" data-a="golf.cierra">Salir</button></div><canvas id="gfv" aria-label="El hoyo, visto desde arriba. Arrastra hacia atrás y suelta"></canvas><div class="gfp" id="gfp"></div>';document.body.append(d);
   const c=d.querySelector('canvas');F={o,h:H.de(o.h),c,va:0,raf:0,apunta:null,bola:null,rastro:[],mon:[]};
   c.onpointerdown=e=>{if(F.bola||F.o.mira||como(tiros()).fin)return;try{c.setPointerCapture(e.pointerId)}catch(x){}F.apunta={x:e.clientX,y:e.clientY,a:0,f:0}};

@@ -18,10 +18,12 @@ const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 r0 r1 r2 r3 r4 r5 r
 /* ---- apuntar y juntar ---- */
 /* calla: no lo celebra; ya lo hará el juego cuando se vea el resultado (U.celebra con las cuentas de antes) */
 function apunta(k,x,calla){
- const yo=V.yo,ma=(C.orden.find(o=>o.p===yo)||{ma:0}).ma,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
+ const yo=V.yo,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
  V.todo[yo][e.i]=e;guardaV();const vieja=C;C=saca();if(red)red.manda(yo);
- const n=C.orden.find(o=>o.p===yo).ma,m=n>ma?Viaje.MALETA[n-1]:null;pinta();if(!calla)celebra(vieja,true);if(navigator.vibrate)navigator.vibrate(m?[60,40,120]:30);
- if(m&&!(V.pre||[]).includes(n)){V.pre=[...V.pre||[],n];guardaV();setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900)};return C.pts[yo]-pt}
+ pinta();if(navigator.vibrate)navigator.vibrate(30);if(!calla)fiesta(vieja);return C.pts[yo]-pt}
+/* lo que ganas tú: el cartel y, si has llegado a otro escalón, lo de la maleta */
+function fiesta(v){celebra(v,true);const ma=p=>Viaje.MALETA.filter(m=>m[0]<=p).length,n=ma(C.pts[V.yo]),m=n>ma(v.pts[V.yo]||0)?Viaje.MALETA[n-1]:null;
+ if(m&&v.cerrados===C.cerrados&&!(V.pre||[]).includes(n)){if(navigator.vibrate)navigator.vibrate([60,40,120]);V.pre=[...V.pre||[],n];guardaV();setTimeout(()=>{if(!$('hoja').open)premio(m,n-1)},900)}}
 function deshaz(i){if(V.todo[V.yo]&&V.todo[V.yo][i])apunta('n.un',i)}
 function llega(p,l){
  if(!V||!Viaje.GENTE.includes(p))return;const m=V.todo[p]||{};let n=0;for(const e of l.slice(0,3000))if(Viaje.vale(e)&&!m[e.i]){m[e.i]={i:e.i,k:e.k,x:e.x,t:e.t};n++}
@@ -67,7 +69,7 @@ const nuevas=()=>C.publicas.filter(e=>e.p!==V.yo&&!V.leido.includes(e.i));
 function leidas(){const l=C.publicas.map(e=>e.i);if(l.some(i=>!V.leido.includes(i))){V.leido=l;guardaV()}}
 const novedades=()=>{const l=nuevas();return l.length?`<section class="caja nuevo"><h2>${l.length===1?'Ha pasado algo':`Han pasado ${l.length} cosas`}</h2><ul class="noti">${l.slice(0,3).map(e=>`<li class="${e.fuera?'fuera':''}">${carita(e.p)}<div><p><b>${nom(e.p)}</b> ${e.html}.</p><small>${hace(e.t)}</small></div></li>`).join('')}</ul><div class="dos"><button class="bt" data-a="ve" data-x="noti">Ver el diario</button><button class="bt" data-a="visto">Vale</button></div></section>`:''};
 function verJuegos(){const l=Viaje.JUEGOS.filter(j=>!j.oculto).map(j=>[j,j.tarjeta(C.est[j.id],C,V.yo)]),si=l.filter(x=>x[1].toca),no=l.filter(x=>!x[1].toca),pon=l=>`<div class="juegos">${l.map(([j,t])=>{return`<button class="jg j-${j.id} ${t.toca?'toca':''}" data-a="abre" data-x="${j.id}"><span class="jd">${dib('j-'+j.id)}</span><span><b>${t.t}</b><small>${t.x}</small></span></button>`}).join('')}</div>`;
- return cabecera()+solo()+Gala.aviso()+(si.length?`<h2 class="tit">Te toca</h2>${pon(si)}`:'')+novedades()+(no.length?`<h2 class="tit">Cuando quieras</h2>${pon(no)}`:'')}
+ return cabecera()+solo()+Gala.aviso()+(si.length?`<h2 class="tit">Te toca</h2>${pon(si)}`:'')+novedades()+(no.length?`<h2 class="tit">Cuando quieras</h2>${pon(no)}`:'')+`<section class="caja">${reglas('viaje',{pasos:['Juega a lo que quieras durante el día. Lo de <b>«Te toca»</b> es lo que te espera a ti.','Los puntos salen al momento, pero los secretos se guardan.','En la cena, <b>la Gala</b>: un móvil lo destapa todo y sale el Cuñado del Día.','El 29, quien más puntos lleve es el <b>Cuñado de Zaragoza</b>.'],ojo:['Sin cobertura se juega igual: se envía solo al volver.','Si algo del diario no te lo crees, pulsa «¡Mentira!». Con dos, no cuenta.']},'Cómo va el viaje')}</section>`}
 const verJuego=j=>cabecera()+`<button class="atras" data-a="ve" data-x="juegos">◀ Todos los juegos</button>`+j.pantalla(C.est[j.id],C,V.yo);
 function risas(e){const J=Viaje.deJuego('risa'),l=J.de(C.est.risa,e.i),mio=e.p===V.yo;return l.length||!mio&&!C.fin?`<div class="risa">${l.map(([n,q])=>`<span title="${q.map(nom).join(', ')}">${J.CARAS[n]} ${q.map(nom).join(', ')}</span>`).join('')}${mio||C.fin?'':`<button data-a="risa.abre" data-x="${e.i}" aria-label="Reaccionar">☺+</button>`}</div>`:''}
 function noticia(e){const mio=e.p===V.yo,ya=e.no.includes(V.yo);
@@ -91,7 +93,7 @@ function pinta(){
  const j=Viaje.deJuego(vista),t=j?'juegos':vista;document.body.className='dentro'+(j?' en-'+j.id:'');
  /* si están escribiendo, no se les borra: se repinta al salir de la casilla */
  const f=document.activeElement;if(f&&f.closest&&f.closest('#app')&&/^(INPUT|TEXTAREA)$/.test(f.tagName)&&f.dataset.v===vista){f.addEventListener('blur',()=>setTimeout(pinta,200),{once:true});return}
- const telon=Gala.telon();if(telon)document.body.className='dentro telon';
+ const telon=Gala.telon();if(telon){document.body.className='dentro telon';Viaje.deJuego('golf').quita()}
  $('app').innerHTML=`<div class="barra"><a href="index.html">◀ Juego</a><span id="red">${txtRed()}</span></div>`+(telon||(j?verJuego(j):({juegos:verJuegos,noti:verNoti,tabla:verTabla,gala:verGala})[vista]()));if(vista==='noti'&&!telon)leidas();
  $('app').querySelectorAll('input,textarea').forEach(x=>x.dataset.v=vista);
  const n=$('abajo'),nNoti=telon||vista==='noti'?0:nuevas().length;n.hidden=!!telon;n.innerHTML=TABS.map(([k,x])=>`<button data-a="ve" data-x="${k}" ${k===t?'aria-current="page"':''}>${x}${k==='noti'&&nNoti?`<i class="punto">${nNoti>9?'9+':nNoti}</i>`:k==='gala'&&Gala.lista()?'<i class="punto">!</i>':''}</button>`).join('')}
@@ -102,18 +104,20 @@ const cierraHoja=()=>{const d=$('hoja');if(d.open)d.close()};
 function pregunta(t,x,si,f){abreHoja(`<h2>${t}</h2><p>${x}</p><div class="dos"><button class="bt rojo" id="hsi">${si}</button><button class="bt" data-a="cierra">No</button></div>`);$('hsi').onclick=()=>{cierraHoja();f()}}
 function premio([n,t],i){confetti(160);fanfare();abreHoja(`<p class="cuenta">Has llegado a ${pts(n)}</p><div class="dib grande"><em>${n}</em>${dib('r'+i)}</div><h2>${t}</h2><p>Ya está en tu maleta.</p><button class="bt rojo" data-a="cierra">¡Bien!</button>`)}
 const enlace=()=>`${WEBV}viaje.html#${V.cod}`,texto=()=>`¡Viaje a Zaragoza! Abre «El cuñado sabelotodo», toca «El viaje» y escribe estas letras: ${V.cod}`;
-function invita(){V.mio=false;guardaV();abreHoja(`<h2>Pasa las letras</h2><p class="cod grande">${V.cod}</p><p>Cada uno abre el juego en su móvil, toca <b>El viaje</b> y las escribe. También vale el enlace.</p><div class="dos"><button class="bt rojo" data-a="manda">Enviar</button><button class="bt" data-a="cierra">Listo</button></div>`)}
+function invita(){V.mio=false;guardaV();abreHoja(`<h2>Pasa las letras</h2><p class="cod grande">${V.cod}</p>${pasos(['Abrid el juego en cada móvil.','Tocad <b>El viaje</b>.','Escribid las letras. También vale el enlace.'])}<div class="dos"><button class="bt rojo" data-a="manda">Enviar</button><button class="bt" data-a="cierra">Listo</button></div>`)}
 async function manda(){const t=texto();if(navigator.share)try{await navigator.share({text:t,url:enlace()});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t+'\n'+enlace());toast('Copiado. Pégalo en el grupo')}catch(e){toast('No se ha podido copiar. Dicta las letras')}}
 function elige(t,x,l,f){abreHoja(`<h2>${t}</h2><p>${x}</p><div class="caras">${l.map(p=>`<button data-el="${p}">${carita(p)}<b>${nom(p)}</b></button>`).join('')}</div><button class="bt" data-a="cierra">Cancelar</button>`);$('hoja').querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{cierraHoja();f(+b.dataset.el)})}
 /* lo secreto: tapado hasta que se toca, y otra vez al cambiar de pantalla */
 const tapa=(k,h,t='Tócalo para verlo')=>destapado.has(k)?h+`<button class="min" data-a="oculta" data-x="${k}">Esconder</button>`:`<button class="sobre" data-a="destapa" data-x="${k}">${dib('secreto')}<span>${t}</span><small>Que no mire nadie</small></button>`;
 /* las reglas: abiertas la primera vez que se entra en un juego; después, plegadas debajo de lo que hay que hacer */
-const reglas=(k,h)=>`<details class="reglas" ${V.reglas.includes(k)?'':'open'}><summary>Cómo se juega</summary>${h}</details>`;
-const U={reglas,celebra:v=>celebra(v,true),miDia,apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
+/* r: {pasos:['…'], puntos:[['+10','por qué']], ojo:['…']}. fichas: solo la parte de los puntos; las que restan, en rojo */
+const fichas=l=>`<ul class="rf">${l.map(([n,t])=>`<li class="${/^−/.test(n)?'mal':''}"><b>${n}</b><span>${t}</span></li>`).join('')}</ul>`,pasos=l=>`<ol class="rp">${l.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>`;
+const reglas=(k,r,t='Cómo se juega')=>`<details class="reglas" ${V.reglas.includes(k)?'':'open'}><summary>${t}</summary>${r.pasos?pasos(r.pasos):''}${r.puntos?`<h3>Puntos</h3>${fichas(r.puntos)}`:''}${r.ojo?`<div class="ro"><b>Ojo</b><ul>${r.ojo.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</details>`;
+const U={reglas,fichas,pasos,celebra:fiesta,miDia,apunta,deshaz,pregunta,elige,hoja:abreHoja,cierra:cierraHoja,toast,cara:carita,nom,dib,tapa,pinta,esc,ve:x=>HAZ.ve(x)};
 
 const HAZ={
- ve:x=>{if(V&&V.reglas&&Viaje.deJuego(vista)&&!V.reglas.includes(vista)){V.reglas.push(vista);guardaV()}vista=x;if(typeof Gala==='object')Gala.sal();destapado.clear();if(document.activeElement)document.activeElement.blur();pinta();scrollTo(0,0)},cierra:cierraHoja,invita,manda,
+ ve:x=>{const v=Viaje.deJuego('golf').quita();if(v)setTimeout(fiesta,0,v);const r=vista==='juegos'?'viaje':vista;if(V&&V.reglas&&(r==='viaje'||Viaje.deJuego(r))&&!V.reglas.includes(r)){V.reglas.push(r);guardaV()}vista=x;if(typeof Gala==='object')Gala.sal();destapado.clear();if(document.activeElement)document.activeElement.blur();pinta();scrollTo(0,0)},cierra:cierraHoja,invita,manda,
  fuera:()=>{if(red)red.fin();red=null;V=null;localStorage.removeItem(GUARDA);history.replaceState(null,'',location.pathname);entrada()},
  soy:x=>{const p=+x;V.todo[p]?pregunta(`¿Eres ${nom(p)}?`,'Ya hay un móvil con esta cara. Dile que sí solo si has cambiado de móvil: seguirás con sus puntos.','Sí, soy yo',()=>soy(p)):soy(p)},
  cambia:()=>pregunta('¿Cambiar de persona?',`Los puntos de ${nom(V.yo)} no se borran.`,'Cambiar',()=>{delete V.yo;guardaV();pinta();scrollTo(0,0)}),

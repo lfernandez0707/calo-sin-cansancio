@@ -35,7 +35,7 @@
    const dentro=o?`<p class="gran">${MISIONES[o.m]}</p><button class="bt rojo" data-a="mision.hecha">¡Conseguido!</button>${s.cambio[yo]?'<p class="nota">Hoy ya has cambiado de misión.</p>':'<button class="min" data-a="mision.cambia">Es imposible: otra misión</button>'}`:'';
    return`<section class="caja"><h2>Misión secreta</h2>
     ${o?U.tapa('mis'+o.i,dentro,'Ver mi misión'):'<button class="bt rojo" data-a="mision.sobre">Coger un sobre</button>'}
-    ${U.reglas('mision',`<p>Consíguelo con alguien que no conozcas de nada, sin decirle a tu familia que es una misión. +${HECHA} cada una, y +${MAS} desde la tercera del día.</p><p>Con educación y sin alejarte del grupo. Si esa persona no quiere, das las gracias y buscas a otra.</p>`)}</section>`},
+    ${U.reglas('mision',{pasos:['Coge un sobre y lee tu misión <b>en secreto</b>.','Consíguela con alguien a quien <b>no conozcas de nada</b>.','Pulsa «¡Conseguido!» y verán lo que has hecho.'],puntos:[['+'+HECHA,'las dos primeras del día'],['+'+MAS,'desde la tercera']],ojo:['No le digas a tu familia que es una misión.','Con educación. Si no quiere, das las gracias y buscas a otra persona.','Sin alejarte del grupo.']})}</section>`},
   haz:{
    sobre(x,s,c,yo){if(!s.mi[yo]&&!c.fin)U.apunta('mision.sobre',[otra(s,c,yo),0])},
    cambia(x,s,c,yo){if(s.mi[yo])U.pregunta('¿Otra misión?','Solo puedes cambiarla una vez al día.','Cambiar',()=>U.apunta('mision.sobre',[otra(s,c,yo),1]))},
