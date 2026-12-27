@@ -12,7 +12,7 @@
  'Que un músico de la calle te diga cómo se llama la canción','Que alguien te cuente cómo era antes esa calle','Que alguien te recomiende una serie o una película','Haz una reverencia y que alguien te ponga nota del 1 al 10','Que alguien te diga dónde están los mejores churros',
  'Que en el hotel te cuenten lo más raro que se ha olvidado alguien','Que alguien te diga qué haría si le tocara el Gordo','Que alguien te explique quién era Goya en una sola frase','Que en una tienda te digan qué es lo que más se vende','Que alguien intente deletrear “Caesaraugusta”',
  'Que alguien brinde contigo desde otra mesa','Que alguien diga a quién de tu familia te pareces más','Que alguien se una a una foto de familia','Que alguien te enseñe un paso de baile','Que alguien te diga qué le falta a Zaragoza para tener playa'];
- const HECHA=10,MAS=4,BUENAS=2,q=m=>`«${MISIONES[m]}»`,nom=p=>typeof U==='undefined'?'P'+p:U.nom(p),B=p=>`<b>${nom(p)}</b>`;
+ const HECHA=10,MAS=4,BUENAS=2,LINEAS=8,q=m=>`«${MISIONES[m]}»`,nom=p=>typeof U==='undefined'?'P'+p:U.nom(p),B=p=>`<b>${nom(p)}</b>`;
  /* la menos usada entre todos, sin repetir las mías */
  const otra=(s,c,yo)=>{const mias=s.sobres.filter(o=>o.p===yo).map(o=>o.m),l=Viaje.mezcla([c.cod,'mision',yo,mias.length].join('/'),MISIONES.length),sin=l.filter(m=>!mias.includes(m)),n=m=>s.sobres.filter(o=>o.m===m).length;return(sin.length?sin:l).reduce((a,b)=>n(b)<n(a)?b:a)};
  Viaje.juego({id:'mision',nombre:'Misión secreta',orden:3,MISIONES,otra,
@@ -27,9 +27,11 @@
     pasa(s,e,c){const o=s.mi[e.p];if(!o||o.i!==e.x)return;s.mi[e.p]=null;const n=c.suma(e.p,s.hechas.filter(z=>z.d===c.d&&z.p===e.p).length<BUENAS?HECHA:MAS,'Misión secreta');s.hechas.push({d:c.d,p:e.p,m:o.m,n});c.noticia(e,`ha cumplido su misión: ${q(o.m)}`)}}},
   abre(s){s.cambio={}},
   cierra(s,c,d){s.dia[d]=Object.values(s.mi).filter(Boolean);s.mi={}},
-  escenas(s,c,d){const h=s.hechas.filter(z=>z.d===d),l=[];
-   if(h.length)l.push({t:'Misiones cumplidas',html:h.map(z=>`<p>${B(z.p)}: ${q(z.m)}</p>`).join('')+'<p>Que lo cuenten.</p>',pts:c.GENTE.map(p=>[p,h.filter(z=>z.p===p).reduce((a,z)=>a+z.n,0)]).filter(x=>x[1])});
-   if(s.dia[d].length)l.push({t:'Misiones sin cumplir',html:s.dia[d].map(o=>`<p>${B(o.p)}: ${q(o.m)}</p>`).join(''),pts:[]});return l},
+  /* una sola: las cumplidas y, si caben, qué les tocaba a los demás. Todas las cumplidas están en el Diario */
+  escenas(s,c,d){const h=s.hechas.filter(z=>z.d===d),no=s.dia[d],linea=z=>`<p>${B(z.p)}: ${q(z.m)}</p>`,mas=h.length-LINEAS,caben=Math.max(0,5-h.length),resto=no.slice(caben);if(!h.length&&!no.length)return[];
+   return[{t:h.length?'Misiones cumplidas':'Ninguna misión cumplida',html:h.slice(0,LINEAS).map(linea).join('')+(mas>0?`<p>Y ${mas} más, en el Diario.</p>`:'')+(h.length?'<p class="gran">Ahora, que lo cuenten.</p>':'')
+    +(no.length?`<p>${h.length?'Y se':'Se'} quedaron a medias:</p>${no.slice(0,caben).map(linea).join('')}${resto.length?`<p>${caben?'También ':''}${resto.map(o=>B(o.p)).join(', ')}.</p>`:''}`:''),
+    pts:c.GENTE.map(p=>[p,h.filter(z=>z.p===p).reduce((a,z)=>a+z.n,0)]).filter(x=>x[1])}]},
   tarjeta(s,c,yo){const t='Misión secreta';return c.fin?{t,x:'Los desconocidos ya descansan',toca:false}:s.mi[yo]?{t,x:'Tienes una en marcha',toca:false}:{t,x:'Tienes un sobre esperando',toca:true}},
   pantalla(s,c,yo){const o=s.mi[yo],n=s.hechas.filter(z=>z.p===yo).length;if(c.fin)return`<section class="caja"><h2>Misión secreta</h2><p>El viaje ha terminado. ${n===1?'Cumpliste 1 misión':`Cumpliste ${n} misiones`}.</p></section>`;
    const dentro=o?`<p class="gran">${MISIONES[o.m]}</p><button class="bt rojo" data-a="mision.hecha">¡Conseguido!</button>${s.cambio[yo]?'<p class="nota">Hoy ya has cambiado de misión.</p>':'<button class="min" data-a="mision.cambia">Es imposible: otra misión</button>'}`:'';
