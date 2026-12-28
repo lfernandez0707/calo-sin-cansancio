@@ -56,7 +56,7 @@
  /* ---- las normas ---- */
  /* solo hay una clase de maldición, la fuerte. ECHAN: las que echa cada uno al día. FUERTE: el nivel de las cartas de su castigo */
  /* precios de la tienda: subidos el 28 a las 12, pedido por la familia. Lo comprado antes sigue a su precio */
- const SUBE=Date.UTC(2026,11,28,11),NUEVO=Date.UTC(2026,11,28,15,20),precio=t=>t>=SUBE?{norma:30,escudo:20,lengua:15}:{norma:10,escudo:ESCUDO,lengua:10};
+ const SUBE=Date.UTC(2026,11,28,11),NUEVO=Date.UTC(2026,11,28,15,20),/* el escudo, a 15 */BAJA=Date.UTC(2026,11,28,15,23),precio=t=>t>=BAJA?{norma:30,escudo:15,lengua:15}:t>=SUBE?{norma:30,escudo:20,lengua:15}:{norma:10,escudo:ESCUDO,lengua:10};
  /* desde NUEVO, lo que gana quien la echa le duele a la víctima: si no la pilla, pierde. Si la pilla, quien la echó recupera ALGO. Lo echado antes, con las cuentas de antes */
  const PILLA=10,ALGO=10,PIERDE=20,GANA2=20,CUMPLE2=10,NIEGA2=15,CAE2=3,nueva=m=>m.t>=NUEVO,premio=m=>nueva(m)?PILLA:PREMIO,suyo=m=>nueva(m)?GANA2:PREMIO,cada=l=>nueva(l)?CAE2:CAE;
  const PREMIO=10,CUMPLE=8,NIEGA=15,ECHAN=1,FUERTE=2,INTENTOS=3,CHIVA=6,PASALA=10,CAE=2,CAEN=10;

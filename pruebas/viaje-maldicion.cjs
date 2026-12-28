@@ -101,4 +101,5 @@ nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(20,3),la(-1,3),
  nota(hay(30,{5:[q('pilla',w.i,20)]}),'si la pilla, queda libre en el momento');
  const at=q('ata',{a:3,w:0},1);x=B(30,{2:[at],4:[1,2,3,4,5,6].map(i=>q('cae',at.i,1+i))});nota(x.pts[2]===46-15+18&&x.pts[3]===28,'lengua atada: 3 por palabra; con seis ya se gana');
  x=B(24*60,{3:[q('escudo',0,1)],2:[ev('n.gala',1,H+300*M)]});nota(x.d===2&&x.est.maldito.escudo[3]===1,'el escudo sin gastar pasa al 29')}
+{const t=+new Function('return '+src.match(/BAJA=(Date\.UTC\([^)]*\))/)[1])(),f=m=>V.cuenta({2:rec(...Array.from({length:4},(_,j)=>ev('caja.da',j,T+j)),ev('maldito.escudo',0,t+m*M)),3:rec()},'ABCDEF',t+9*M).movs.find(x=>x.que==='Escudo').n;nota(f(-1)===-20&&f(1)===-15,'el escudo baja de 20 a 15')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

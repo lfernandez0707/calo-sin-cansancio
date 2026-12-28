@@ -54,7 +54,7 @@ Desde el 28. `PREG`: diez preguntas de Zaragoza el 28 y otras diez el 29; la bue
 - Es un juego con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta.
 
 ## Las cuentas de La maldición desde `NUEVO`
-Pedidas el 28 por la familia; lo echado antes sigue con las de antes. Mismos precios (30, 20 y 15). Si la víctima no la pilla, pierde 20 y quien la echó recupera los 30 y gana 20; si la pilla, gana 10 y quien la echó recupera 10 (pierde 20). Castigo: +10 cumplirlo, −15 negarse. El escudo que para una se gasta sin dar puntos, y quien la echó pierde los 30; el que sobra del 28 vale el 29. Lengua atada: 3 por palabra.
+Pedidas el 28 por la familia; lo echado antes sigue con las de antes. Mismos precios (30, 20 y 15); el escudo bajó a 15 poco después (`BAJA`). Si la víctima no la pilla, pierde 20 y quien la echó recupera los 30 y gana 20; si la pilla, gana 10 y quien la echó recupera 10 (pierde 20). Castigo: +10 cumplirlo, −15 negarse. El escudo que para una se gasta sin dar puntos, y quien la echó pierde los 30; el que sobra del 28 vale el 29. Lengua atada: 3 por palabra.
 Sin límite de intentos durante la hora: las tres velas se apagan una cada veinte minutos. Solo salen las normas de `SALEN`, en las que hay que descubrir una señal; las de adivinar si vale o no vale se quitaron.
 Solo una persona maldita a la vez (`ocupa`): hasta que la pilla, cumple el castigo o pasa una hora desde que se la echaron. Un reloj arriba lo cuenta hacia atrás para todos. Pasada la hora y diez minutos más, el primer móvil que esté abierto la da por perdida.
 
