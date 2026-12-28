@@ -119,10 +119,10 @@
   return{abre(i,f){if(!d)monta();if(d.open)return;cual=i;alUsar=f;lado='environment';const[t,p,v]=CROMOS[cual];q('#al-t').textContent=t;q('#al-p').textContent=p;q('.al-ficha').innerHTML=`<b>${i+1}</b>${NIVEL[v]} · ${v}<span> ${v===1?'punto':'puntos'}</span>`;q('.al-ficha').className='al-ficha al-n'+v;q('.al-luz').innerHTML=(U.dib('c'+i)||`<b class="al-e">${CROMOS[i][3]||''}</b>`)+'<span>Encendiendo la cámara…</span>';acerca(1);fija(true);d.showModal();enciende()}}})();
 
  /* el que se acaba de pegar: se anima al pintarlo */
- let recien=-1,cuando=0;
+ let recien=-1,cuando=0,hechas=false;/* hechas: cuál de las dos listas se ve */
  const hazFoto=(i,yo)=>Camara.abre(i,async b=>{const cod=V.cod,cabe=await Fotos.guarda(i,b);if(!V||V.cod!==cod||V.yo!==yo)return;
   /* si ya lo tiene (de antes o de otro móvil), la foto es de recuerdo; si se lo anularon, con la nueva se apunta otra vez */
-  recien=i;cuando=Date.now();const n=i in(C.est.album.de[yo]||{})?0:U.apunta('album.foto',i);U.pinta();const el=document.querySelector(`.cromo[data-x="${i}"]`);if(el)el.scrollIntoView({block:'center'});U.toast((n?`+${n} ${n===1?'punto':'puntos'}. ${C.est.album.primero[i]===yo?'¡Antes que nadie!':'Alguien llegó antes que tú'}`:'Foto guardada')+(cabe?'':'. No cabe en el móvil: se verá hasta que cierres la página'))});
+  recien=i;cuando=Date.now();/* se ve pegada en su sitio y luego pasa a «Hechas» */setTimeout(()=>{if(typeof vista!=='undefined'&&vista==='album'&&!document.querySelector('dialog[open]'))U.pinta()},2300);const n=i in(C.est.album.de[yo]||{})?0:U.apunta('album.foto',i);U.pinta();const el=document.querySelector(`.cromo[data-x="${i}"]`);if(el)el.scrollIntoView({block:'center'});U.toast((n?`+${n} ${n===1?'punto':'puntos'}. ${C.est.album.primero[i]===yo?'¡Antes que nadie!':'Alguien llegó antes que tú'}`:'Foto guardada')+(cabe?'':'. No cabe en el móvil: se verá hasta que cierres la página'))});
 
  Viaje.juego({id:'album',nombre:'Álbum',orden:6,CROMOS,NIVEL,
   nuevo:()=>({de:{},primero:{},antes:{}}),
@@ -135,13 +135,16 @@
    pasa:(s,e,c)=>gana(s,e,c,CROMOS[e.x][2],PRIMERO,'tiene la foto de')}},
   /* lo que sale en la pestaña «Juegos»: título, una línea y si le toca hacer algo */
   tarjeta(s,c,yo){const n=Object.keys(s.de[yo]||{}).length;return{t:'El álbum',x:n===CROMOS.length?'¡Completo!':`Tienes ${n} de ${CROMOS.length} cromos`,toca:false}},
-  /* tres páginas, de fácil a difícil: lo que se tiene es una foto pegada; lo que falta, un hueco con su cámara */
+  /* dos listas, «Por hacer» y «Hechas», cada una de fácil a difícil: lo que se tiene es una foto pegada; lo que falta, un hueco con su cámara */
   pantalla(s,c,yo){Fotos.carga(c.cod,yo);const m=s.de[yo]||{},n=Object.keys(m).length,T=CROMOS.length,nuevo=Date.now()-cuando<1600?recien:-1;
    const cromo=i=>{const[t,p]=CROMOS[i],si=i in m,u=si&&Fotos.url(i);return`<button class="cromo ${si?'si':''} ${u?'con':''} ${i===nuevo?'al-pega':''}" data-a="album.toca" data-x="${i}"><span class="dib">${CROMOS[i][3]?`<em class="al-e">${CROMOS[i][3]}</em>`:`<em>${i+1}</em>`}${u?`<img class="al-foto" src="${u}" alt="" decoding="async">`:U.dib('c'+i)}</span>${u?'':`<span class="al-cam">${ICO.cam}</span>`}<b>${t}</b><small>${si?s.primero[i]===yo?'¡Lo tienes, y antes que nadie!':'¡Lo tienes! Alguien llegó antes':p}</small></button>`};
    return`<section class="caja al-tapa"><div class="al-cab"><h2>El álbum</h2><strong>${n}<small>de ${T}</small></strong></div><div class="al-tira" aria-hidden="true">${[1,2,3].map(v=>{const l=CROMOS.map((k,i)=>i).filter(i=>CROMOS[i][2]===v);return`<i style="flex:${l.length}"><u style="width:${100*l.filter(i=>i in m).length/l.length}%"></u></i>`}).join('')}</div>
     <p class="gran">${n===T?'¡Completo! No se te ha escapado nada.':n?'¿Lo tienes delante? Tócalo y hazle la foto.':'Busca, toca el cromo y hazle la foto.'}</p>${n===T?'':`<p class="al-mas"><b>+${PRIMERO}</b>si eres el primero en conseguirlo</p>`}</section>
-    ${[1,2,3].map(v=>{const l=CROMOS.map((k,i)=>i).filter(i=>CROMOS[i][2]===v),y=l.filter(i=>i in m).length;return`<section class="caja al-pag al-n${v}"><header><h3>${PAGINAS[v]}</h3><b>${pts(v)}</b><span>${y===l.length?'¡Todas!':`${y} de ${l.length}`}</span></header><div class="album">${l.map(cromo).join('')}</div></section>`}).join('')}<p class="al-pie al-fin">Tus fotos se quedan en este móvil. Los demás ven que has encontrado un sitio, pero no cuál.</p>`},
+    <div class="al-listas" role="group" aria-label="Qué fotos ver"><button data-a="album.ver" data-x="no" aria-pressed="${!hechas}">Por hacer <b>${T-n}</b></button><button data-a="album.ver" data-x="si" aria-pressed="${hechas}">Hechas <b>${n}</b></button></div>
+    ${hechas&&!n?'<section class="caja"><p class="gran">Aún no tienes ninguna.</p><p>Cuando hagas una foto, la verás aquí.</p></section>':!hechas&&n===T?'<section class="caja"><p class="gran">No te queda ninguna.</p></section>':''}
+    ${[1,2,3].map(v=>{const l=CROMOS.map((k,i)=>i).filter(i=>CROMOS[i][2]===v),y=l.filter(i=>i in m).length,ve=l.filter(i=>hechas?i in m:!(i in m)||i===nuevo);return!ve.length?'':`<section class="caja al-pag al-n${v}"><header><h3>${PAGINAS[v]}</h3><b>${pts(v)}</b><span>${y===l.length?'¡Todas!':`${y} de ${l.length}`}</span></header><div class="album">${ve.map(cromo).join('')}</div></section>`}).join('')}<p class="al-pie al-fin">Tus fotos se quedan en este móvil. Los demás ven que has encontrado un sitio, pero no cuál.</p>`},
   haz:{
+   ver(x){hechas=x==='si';U.pinta()},
    toca(x,s,c,yo){const i=+x;if(!(i in(s.de[yo]||{})))return hazFoto(i,yo);const u=Fotos.url(i),d=u?'':U.dib('c'+i);
     U.hoja(`<h2>${CROMOS[i][0]}</h2>${u?`<button class="al-amplia" data-a="album.amplia" data-x="${i}" aria-label="Ampliar la foto"><img class="al-gran" src="${u}" alt="Tu foto"><span>${ICO.lupa}Ampliar</span></button>`:d?`<div class="dib grande">${d}</div>`:''}${u?'':'<p>Lo tienes, pero su foto no está en este móvil.</p>'}<div class="dos">${u?'':`<button class="bt" data-a="album.otra" data-x="${i}">Hacerle una foto</button>`}<button class="bt rojo" data-a="cierra">Cerrar</button></div><button class="min" data-a="album.quita" data-x="${i}">Quitar del álbum</button>`)},
    amplia(x){const u=Fotos.url(+x);if(u)Lupa(u,CROMOS[+x][0])},

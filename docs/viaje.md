@@ -36,6 +36,7 @@ Quien quita un sitio y lo vuelve a poner cobra 1 menos (`REPITE`); el núcleo av
 César Augusto (5) solo cuenta con foto: los `album.cromo` de ese sitio no dan puntos ni puesto.
 Qué sitio ha encontrado cada uno no lo ven los demás hasta que acaba el viaje (se tapa en `saca()`, en `viaje.js`), y por eso esos apuntes no llevan «¡Mentira!». Al conseguirlo se dice si alguien llegó antes, sin decir quién.
 Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 64 (18 fáciles, 30 medios y 16 difíciles) suman 126 puntos, o 190 si eres siempre el primero.
+- Dos listas, «Por hacer» y «Hechas» (`album.ver`), cada una con sus tres niveles. Una foto recién hecha se ve pegada en su sitio y a los dos segundos pasa a «Hechas».
 - Todos van en la página de su nivel. Van seguidos en la misma cuadrícula; del 24 en adelante, con un emoji en vez de dibujo. Pistas cortas: son tres columnas.
 - `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
 - La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
