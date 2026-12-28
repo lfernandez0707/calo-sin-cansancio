@@ -63,6 +63,9 @@ Seis premios con voto secreto (`oscar.voto` = [premio, persona, por qué]); mand
 - Los dos son juegos con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta. Pruebas: `node pruebas/viaje-bingo.cjs` y `node pruebas/viaje-bingo.mjs [carpeta]`.
 - En el diploma, los premios de `MEJOR` se juntan solos si hay más de siete.
 
+## El juzgado
+Desde el 28. `juicio.pide` = {t, a, n, m}: t es 0 (que me sumen), 1 (que les quiten) o 2 (las dos cosas); a, los otros implicados; n, 5, 10, 15 o 20 puntos; m, qué ha pasado. `juicio.voto` = [denuncia, 1 o 0], secreto y cambiable hasta que se decide; `juicio.dice`, la defensa; `juicio.retira`. No votan ni quien denuncia ni los implicados, y tienen que quedar dos personas de jurado. Se cumple con más de la mitad del jurado (no de los votos) a favor, y se archiva en cuanto ya no se puede llegar. Lo que no se decide sigue al día siguiente. Dos denuncias por persona y día. Va el primero en la lista para que se vea que toca votar. Pruebas: `viaje-juicio.cjs` y `viaje-juicio.mjs`.
+
 ## Las cuentas de La maldición desde `NUEVO`
 Pedidas el 28 por la familia; lo echado antes sigue con las de antes. Mismos precios (30, 20 y 15); el escudo bajó a 15 poco después (`BAJA`). Si la víctima no la pilla, pierde 20 y quien la echó recupera los 30 y gana 20; si la pilla, gana 10 y quien la echó recupera 10 (pierde 20). Castigo: +10 cumplirlo, −15 negarse. El escudo que para una se gasta sin dar puntos, y quien la echó pierde los 30; el que sobra del 28 vale el 29. Lengua atada: 3 por palabra.
 Sin límite de intentos durante la hora: las tres velas se apagan una cada veinte minutos. Solo salen las normas de `SALEN`, en las que hay que descubrir una señal; las de adivinar si vale o no vale se quitaron.
@@ -70,7 +73,7 @@ Desde `ELIGE`, quien la echó escoge el castigo entre tres al azar de los 42 (`m
 En los castigos, «quien te ha maldecido» se cambia por el nombre de quien echó la maldición (`carta`, `amo`).
 Solo una persona maldita a la vez (`ocupa`): hasta que la pilla, cumple el castigo o pasa una hora desde que se la echaron. Un reloj arriba lo cuenta hacia atrás para todos. Pasada la hora y diez minutos más, el primer móvil que esté abierto la da por perdida.
 
-Las normas de `NUEVAS` (del 20 en adelante) salen antes que las de `SALEN`: la víctima no pregunta nada, le pasan cosas raras y descubre qué las provoca. Un móvil sin actualizar las rechaza. `QUITA`: la maldición que le cayó a Elena el 28 hacia las seis y media se anuló, a petición de quien la echó.
+Al echarla se elige entre tres (`ofrece`: de juegos distintos, no cambian al cerrar y volver) o se escribe una (`k:-1`, con `x`, la norma, e `y`, la pista). Se ofrecen las de `SALEN`, que dependen de quien contesta, de dónde está cada uno o de lo que pasa alrededor; las de `LUEGO`, cuando se acaben. En los textos de `NORMAS`, `@` es la víctima: se leen siempre con `nor(m)` y `jue(m)`. Desde `CHIVO`, a quien se chiva le cae la maldición con otra norma. Un móvil sin actualizar rechaza las normas nuevas. `QUITA`: la maldición que le cayó a Elena el 28 hacia las seis y media se anuló, a petición de quien la echó.
 
 ## Los precios de La maldición
 Desde `SUBE` (28 de diciembre, a las 12) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. La Maldición lleva `aparte:true`: sale en la barra de abajo y no en la pila ni en la fila de juegos. Su punto avisa cuando `tarjeta` dice `toca`.
