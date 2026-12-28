@@ -24,6 +24,7 @@ function efecto(cl,h,ms=1300){if(quieto())return;const d=document.createElement(
 function apunta(k,x,calla){
  const yo=V.yo,pt=C.pts[yo],e={i:id(),k,x,t:Date.now()};if(!Viaje.vale(e)){console.error('apunte malo',k,x);return 0}
  V.todo[yo][e.i]=e;guardaV();const vieja=C;C=saca();if(red)red.manda(yo);
+ if(k==='asesino.muere'){const m=Viaje.deJuego('asesino').ronda(C.est.asesino,C.cod),z=m&&m.muertes.find(z=>z.v===yo);if(z){V.caido=m.i+'/'+z.t;guardaV()}}
  pinta();if(k==='asesino.muere')efecto('muerte',`<div>${dib('n-calavera')}<b>¡Fiambre!</b></div>`,1700);if(navigator.vibrate)navigator.vibrate(30);if(!calla)fiesta(vieja);return C.pts[yo]-pt}
 /* lo que ganas tú: el cartel y, si has llegado a otro escalón, lo de la maleta */
 function fiesta(v){celebra(v,true);const ma=p=>Viaje.MALETA.filter(m=>m[0]<=p).length,n=ma(C.pts[V.yo]),m=n>ma(v.pts[V.yo]||0)?Viaje.MALETA[n-1]:null;
@@ -31,7 +32,14 @@ function fiesta(v){celebra(v,true);const ma=p=>Viaje.MALETA.filter(m=>m[0]<=p).l
 function deshaz(i){if(V.todo[V.yo]&&V.todo[V.yo][i])apunta('n.un',i)}
 function llega(p,l){
  if(!V||!Viaje.GENTE.includes(p))return;const m=V.todo[p]||{};let n=0;for(const e of l.slice(0,3000))if(Viaje.vale(e)&&!m[e.i]){m[e.i]={i:e.i,k:e.k,x:e.x,t:e.t};n++}
- const nueva=!V.todo[p];V.todo[p]=m;if(!n&&!nueva)return;guardaV();const vieja=C;C=saca();pinta();celebra(vieja,false)}
+ const nueva=!V.todo[p];V.todo[p]=m;if(!n&&!nueva)return;guardaV();const vieja=C;C=saca();pinta();celebra(vieja,false);caes()}
+/* si otra persona apunta que te ha matado, te sale a ti, y solo a ti. Una vez por muerte: se recuerda en V.caido. No tapa la cámara, el hoyo, la Gala ni otra ventana */
+let caeT=0;
+function caes(){
+ if(!V||!('yo'in V)||!C)return;const s=C.est.asesino,r=s&&Viaje.deJuego('asesino').ronda(s,C.cod),m=r&&r.muertes.find(m=>m.v===V.yo);if(!m)return;const k=r.i+'/'+m.t;if(V.caido===k)return;
+ if(document.hidden||document.querySelector('dialog[open]')||Gala.puesta()||$('campo')||document.body.classList.contains('telon')){clearTimeout(caeT);caeT=setTimeout(caes,900);return}
+ V.caido=k;guardaV();pinta();efecto('muerte',`<div>${dib('n-calavera')}<b>¡Fiambre!</b></div>`,1700);if(navigator.vibrate)navigator.vibrate([90,60,200]);
+ abreHoja(`<h2>Te han matado</h2><p class="gran">Has caído en El asesino. Ya no tienes víctima.</p><p>No se lo digas a nadie: se sabrá en la Gala.</p><button class="bt rojo" data-a="cierra">Vale, guardo el secreto</button><button class="min" data-a="asesino.niega">No es verdad, sigo en pie</button>`)}
 /* lo que se nota al cambiar los puntos: la cifra sube, un cartel dice a quién adelantas y suena. Al cerrarse el día no, que lo cuenta la Gala */
 let cartelT;
 function celebra(v,mio){
@@ -82,7 +90,7 @@ const nuevas=()=>C.publicas.filter(e=>e.p!==V.yo&&!V.leido.includes(e.i));
 function leidas(){const l=C.publicas.map(e=>e.i);if(l.some(i=>!V.leido.includes(i))){V.leido=l;guardaV()}}
 /* la pila de fichas: siempre en el mismo orden, para encontrarlas sin mirar; las que piden algo, más altas */
 function verJuegos(){return cabecera()+`<div class="pila">${solo()}${Viaje.JUEGOS.filter(j=>!j.oculto).map(j=>{const t=j.tarjeta(C.est[j.id],C,V.yo);return`<button class="jg j-${j.id} ${t.toca?'toca':''}" data-a="abre" data-x="${j.id}"><span class="jx"><b ${t.t.length>(t.toca?13:17)?'class="lg"':''}>${t.t}</b><small>${t.x}</small></span>${t.toca?'<em>Te toca</em>':''}<span class="jd">${dib('j-'+j.id)}</span></button>`}).join('')}${Gala.aviso()}</div>`}
-const COMO={pasos:['Juega a lo que quieras durante el día. Lo de <b>«Te toca»</b> es lo que te espera a ti.','Los puntos salen al momento, pero los secretos se guardan.','En la cena, <b>la Gala</b>: un móvil lo destapa todo y sale el Cuñado del Día.','El 29, quien más puntos lleve es el <b>Cuñado de Zaragoza</b>.'],ojo:['Sin cobertura se juega igual: se envía solo al volver.','Si algo del diario no te lo crees, pulsa «¡Mentira!». Con dos, no cuenta.']};
+const COMO={pasos:['Juega a lo que quieras durante el día. Lo de <b>«Te toca»</b> es lo que te espera a ti.','Los puntos salen al momento, pero los secretos se guardan.','En la cena, <b>la Gala</b>: un móvil lo destapa todo y sale el Cuñado del Día.','El 29, quien más puntos lleve es el <b>Cuñado de Zaragoza</b>.'],ojo:['Sin cobertura se juega igual: se envía solo al volver.','Si algo del diario no te lo crees, pulsa «¡Mentira!». Con dos, no cuenta y quien mintió pierde 1 punto.']};
 /* dentro de un juego: volver, tus puntos y la fila para saltar a otro */
 const saltos=id=>`<nav class="saltos" aria-label="Los juegos">${Viaje.JUEGOS.filter(j=>!j.oculto).map(j=>`<button class="j-${j.id}" data-a="ve" data-x="${j.id}" aria-label="${j.nombre}" ${j.id===id?'aria-current="page"':''}>${dib('j-'+j.id)}${j.id!==id&&j.tarjeta(C.est[j.id],C,V.yo).toca?'<i></i>':''}</button>`).join('')}</nav>`;
 const verJuego=j=>`<div class="fijo">${barra(`<button class="atras" data-a="ve" data-x="juegos">${ATRAS}Juegos</button>`,marca())}${saltos(j.id)}</div><header class="heroe"><div style="--n:${Math.max(...j.nombre.split(' ').map(w=>w.length))}">${letras(j.nombre)}</div><span class="hd ${ultima===j.id?'':'nueva'}">${dib('j-'+j.id)}</span></header>`+j.pantalla(C.est[j.id],C,V.yo);
@@ -95,7 +103,7 @@ const noticia=e=>`<li class="j-${deQue(e)} ${e.fuera?'fuera':''} ${V.leido.inclu
 const portada=e=>`<article class="portada j-${deQue(e)} ${e.fuera?'fuera':''}"><span class="pd">${dib('j-'+deQue(e))}</span><p class="pq">${carita(e.p)}<span><b>${nom(e.p)}</b><small>${hace(e.t)}</small></span>${chapa(e)}</p><h2>${nom(e.p)} ${e.html}</h2>${pieDe(e)?`<p class="nota">${pieDe(e)}</p>`:''}<div class="hace">${risas(e)}${duda(e)}</div></article>`;
 function verNoti(){const todas=C.publicas,hay=new Set(todas.map(deQue)),l=todas.filter(e=>!filtro||deQue(e)===filtro).slice(0,60),dias=[...new Set(l.slice(1).map(e=>e.d))];
  return letras('Diario')+(todas.length?`<div class="filtro" role="group" aria-label="Ver solo un juego"><button data-a="filtra" data-x="" aria-pressed="${!filtro}">Todo</button>${Viaje.JUEGOS.filter(j=>hay.has(j.id)).map(j=>`<button class="j-${j.id}" data-a="filtra" data-x="${j.id}" aria-pressed="${filtro===j.id}">${j.nombre}</button>`).join('')}</div>`:'')
- +(l.length?portada(l[0])+dias.map(d=>`<h3 class="fecha">${d===C.d?'Hoy':d===C.d-1?'Ayer':'El '+DIAS[d]}</h3><ul class="noti">${l.slice(1).filter(e=>e.d===d).map(noticia).join('')}</ul>`).join('')+(l.some(e=>e.duda)?'<p class="nota">Si dos personas pulsan «¡Mentira!», no cuenta.</p>':''):`<div class="vacio">${dib('n-diario')}<p class="gran">Aún no ha pasado nada</p><p>La primera noticia puede ser tuya.</p><button class="bt rojo" data-a="ve" data-x="juegos">Ir a los juegos</button></div>`)}
+ +(l.length?portada(l[0])+dias.map(d=>`<h3 class="fecha">${d===C.d?'Hoy':d===C.d-1?'Ayer':'El '+DIAS[d]}</h3><ul class="noti">${l.slice(1).filter(e=>e.d===d).map(noticia).join('')}</ul>`).join('')+(l.some(e=>e.duda)?'<p class="nota">Si dos personas pulsan «¡Mentira!», no cuenta y quien lo apuntó pierde 1 punto.</p>':''):`<div class="vacio">${dib('n-diario')}<p class="gran">Aún no ha pasado nada</p><p>La primera noticia puede ser tuya.</p><button class="bt rojo" data-a="ve" data-x="juegos">Ir a los juegos</button></div>`)}
 /* de dónde sale cada punto, juntando los iguales. El escudo es secreto hasta la Gala: hoy va con las maldiciones */
 const suma=(l,p)=>{const o={};for(const m of l)if(m.p===p){const t=m.que||(Viaje.deJuego(m.j)||{}).nombre||'Otros';o[t]=(o[t]||0)+m.n}return Object.entries(o).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])},cuadro=l=>`<ul class="cuentas">${l.map(([t,n])=>`<li><span>${t}</span><b class="${n<0?'mal':''}">${n>0?'+':'−'}${Math.abs(n)}</b></li>`).join('')}</ul>`;
 function misPuntos(){const l=C.fin?[]:[['Hoy',suma(C.movs.map(m=>m.que==='Escudo'?{...m,que:'Maldición'}:m),V.yo)]];for(const r of C.resumen.slice().reverse())if(r)l.push([DIAN[r.d][0].toUpperCase()+DIAN[r.d].slice(1),suma(r.movs,V.yo)]);return`<section class="caja"><h2>De dónde salen los tuyos</h2>${l.map(([t,x])=>`<h3>${t}</h3>${x.length?cuadro(x):'<p class="nota">Nada todavía.</p>'}`).join('')}</section>`}
@@ -160,7 +168,7 @@ const HAZ={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[g,k]=b.dataset.a.split('.'),j=k&&Viaje.deJuego(g);if(j)j.haz[k](b.dataset.x,C.est[g],C,V.yo);else if(k&&g==='gala')Gala.haz[k](b.dataset.x);else if(g==='ve'||g==='abre')mueve(()=>HAZ.ve(b.dataset.x),b.dataset.x);else if(HAZ[g])HAZ[g](b.dataset.x)});
 $('hoja').addEventListener('click',e=>{if(e.target===$('hoja'))cierraHoja()});
 /* al volver a la app se reconecta, y si ha cambiado el día salen los retos nuevos */
-const despierta=()=>{if(document.hidden||!V)return;if(red)red.despierta();if('yo'in V&&C){const d=C.d+'/'+C.cerrados;C=saca();if(d!==C.d+'/'+C.cerrados){destapado.clear();pinta()}else if(vista==='juegos'&&!$('hoja').open||document.body.classList.contains('telon'))pinta()}mira()};
+const despierta=()=>{if(document.hidden||!V)return;if(red)red.despierta();if('yo'in V&&C){const d=C.d+'/'+C.cerrados;C=saca();if(d!==C.d+'/'+C.cerrados){destapado.clear();pinta()}else if(vista==='juegos'&&!$('hoja').open||document.body.classList.contains('telon'))pinta();caes()}mira()};
 /* una página abierta desde ayer no se entera de que hay versión nueva: se compara con la publicada y se ofrece cambiar */
 let miraT=0,avisada=false;const huella=h=>[...h.matchAll(/(?:src|href)="(viaje[\w-]*\.(?:js|css)\?v=\w+)"/g)].map(m=>m[1]).join();
 function mira(){if(avisada||Date.now()-miraT<10*6e4)return;miraT=Date.now();fetch('viaje.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const a=huella(h);if(!a||a===huella(document.documentElement.outerHTML)||avisada||$('hoja').open||Gala.puesta())return;avisada=true;abreHoja('<h2>Hay novedades en el viaje</h2><p>Se cargan en un momento y no se pierde nada.</p><button class="bt rojo" data-a="recarga">Cargarlas</button><button class="min" data-a="cierra">Luego</button>')}).catch(()=>{})}
@@ -168,6 +176,6 @@ document.addEventListener('visibilitychange',despierta);addEventListener('online
 /* dos ventanas del mismo móvil: se juntan */
 addEventListener('storage',e=>{if(e.key!==GUARDA||!V)return;const o=leeV();if(o&&o.cod===V.cod)for(const p in o.todo)llega(+p,Object.values(o.todo[p]))});
 addEventListener('DOMContentLoaded',()=>{const h=codDe(location.hash.slice(1)),o=leeV();
- if(o&&(!h||h===o.cod||h.length<6)){V=o;C=saca();conecta();return pinta()}
+ if(o&&(!h||h===o.cod||h.length<6)){V=o;C=saca();conecta();pinta();return caes()}
  if(o&&h.length===6){entrada();$('cod').value=h;$('une').onsubmit=e=>{e.preventDefault();const c=codDe($('cod').value);if(c.length===6&&!/[IO]/.test(c))pregunta('¿Cambiar de viaje?',`Este móvil ya está en el viaje ${o.cod}.`,'Cambiar',()=>empieza(c,false))};V=null;return}
  entrada()});

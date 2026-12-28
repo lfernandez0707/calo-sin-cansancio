@@ -39,6 +39,10 @@ global.U={nom:p=>'N'+p,cara:()=>'',reglas:()=>'',tapa:(k,h,t)=>`{${k}}${t}`};con
 {const{o,r}=empieza(),[a,b,c]=ro(o).l;pon(o,b,'gana',[r,a],f(27,12,5));nota(b in ro(o).gana,'apuesta sin cobertura');pon(o,a,'mata',[r,b],f(27,12));nota(!(b in ro(o).gana),'no vale si resulta que ya había una muerte');pon(o,b,'niega',[r],f(27,12,6));nota(!(b in ro(o).gana)&&ve(o,b).includes('asesino.elige'),'si esa muerte se deshace, se puede apostar otra vez')}
 {const{o,r}=empieza();G.forEach((p,i)=>pon(o,p,'gana',[r,G[(i+1)%7]],f(27,10,1)));nota(gala(o).resumen[0].hoy[2]===0,'sin muertes no hay podio ni apuestas que cobrar');pon(o,2,'gana',[r,3],f(28,12));nota(!cu(o,f(28,13)).est.asesino.l.length,'la apuesta de ayer no vale hoy')}
 {const o=nuevo();pon(o,2,'empieza',[2,3,4],f(27,10));const r=ro(o).i;pon(o,5,'gana',[r,2],f(27,10,1));pon(o,2,'gana',[r,5],f(27,10,1));nota(!Object.keys(ro(o).gana).length,'solo apuesta y solo sale quien juega la ronda')}
+/* apuntar una muerte que no fue cuesta un punto, y se cobra en la Gala */
+{const{o,r}=empieza(),[a,b,c,d]=ro(o).l;pon(o,a,'mata',[r,b],f(27,12));pon(o,c,'mata',[r,d],f(27,12,1));pon(o,d,'niega',[r],f(27,12,2));pon(o,c,'mata',[r,d],f(27,12,3));pon(o,b,'niega',[r],f(27,12,4));pon(o,a,'mata',[r,b],f(27,13));nota(J.falsas(cu(o).est.asesino).map(String).sort().join('|')===[[a,1],[c,1]].map(String).sort().join('|'),'cada «sigo en pie» señala a quien apuntó esa muerte');nota(!cu(o).movs.length,'y hasta la Gala no se nota');
+ const g=gala(o),h=g.resumen[0].hoy,e=g.resumen[0].escenas[0];nota(h[a]===5-1&&h[c]===5-1&&/no fue/.test(e.html)&&e.pts.length===2&&e.pts.every(z=>z[1]===4),'pierde uno y la Gala lo cuenta')}
+{const{o,r}=empieza(),[a,b]=ro(o).l;pon(o,b,'muere',[r],f(27,12));pon(o,b,'niega',[r],f(27,12,1));nota(J.falsas(cu(o).est.asesino).join()===b+',1','si se equivoca quien dijo que había muerto, lo paga esa persona')}
 /* cambio */
 {const{o,r}=empieza(),R=ro(o),a=R.l[0];pon(o,a,'cambia',[r,29],f(27,11));pon(o,a,'cambia',[r,28],f(27,11,1));const q=ro(o);nota(q.mi[a].o===29&&q.mi[a].v===R.mi[a].v,'el objeto se cambia una vez, con la misma víctima')}
 /* final */

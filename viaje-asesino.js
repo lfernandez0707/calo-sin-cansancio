@@ -23,6 +23,8 @@
    muertes.push({p,v,o:mi[p].o,t:e.t});mi[p]={...mi[v]}});
   const vivos=l.filter(vivo);return{i:s.r.i,l,mi,muertes,vivos,vivo,cambio,niega,apuesta,gana,fin:vivos.length===1}}
  const mato=(r,p)=>r.muertes.filter(m=>m.p===p).length;
+ /* quién apuntó cada muerte que luego se negó con «sigo en pie»: [[persona, veces]] */
+ const falsas=s=>{const n={},l=s.l,ya=new Set;l.forEach((e,k)=>{if(e.k!=='niega')return;for(let j=k-1;j>=0;j--){const z=l[j];if(!ya.has(j)&&(z.k==='mata'&&z.x===e.p||z.k==='muere'&&z.p===e.p)){ya.add(j);n[z.p]=(n[z.p]||0)+1;return}}});return Object.entries(n).map(([p,k])=>[+p,k])};
  /* el podio: {persona:puesto}. Primero, quien quede en pie; si quedan varios, quienes más hayan matado. Detrás, los demás vivos por muertes, y luego
     los caídos, del último al primero. Un empate que no sea en cabeza cuenta como el peor de sus puestos: si no, seis sin matar serían segundos */
  function podio(r){const x={};if(!r.muertes.length)return x;const nota=p=>r.vivo(p)?100+mato(r,p):r.muertes.findIndex(m=>m.v===p),max=Math.max(...r.l.map(nota));
@@ -31,7 +33,7 @@
  const mete=(s,e,k,x)=>s.l.push({i:e.i,p:e.p,k,x,t:e.t}),deHoy=(s,e)=>s.r&&e.x[0]===s.r.i;
  /* un cartel de «Se busca», para apostar y para la víctima */
  const cartel=p=>`<span class="as-cartel"><i>Se busca</i>${cara(p)}<b>${nom(p)}</b></span>`,filas=l=>`<ul class="as-fila">${l.map(p=>`<li>${cara(p)}<b>${nom(p)}</b></li>`).join('')}</ul>`;
- Viaje.juego({id:'asesino',nombre:'El asesino',orden:1,OBJETOS,ronda,podio,
+ Viaje.juego({id:'asesino',nombre:'El asesino',orden:1,OBJETOS,ronda,podio,falsas,
   nuevo:()=>({r:null,l:[],dia:[]}),
   tipos:{
    /* quienes juegan van en el apunte: así el círculo no cambia si entra alguien después */
@@ -54,10 +56,10 @@
    apuesta:{vale:x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&ID.test(x[0])&&persona(x[1]),
     pasa(s,e,c){if(!deHoy(s,e))return;const r=ronda(s,c.cod);if(r.l.includes(e.p)&&!r.vivo(e.p)&&!(e.p in r.apuesta)&&r.vivo(e.x[1])&&!r.fin)mete(s,e,'apuesta',e.x[1])}}},
   /* premio: solo si queda uno en pie. Si quedan varios, `ganan` es quien más haya matado de ellos: encabeza el podio y vale para las apuestas, pero no lo cobra */
-  cierra(s,c,d){const r=ronda(s,c.cod);s.dia[d]=null;if(r){const n=p=>mato(r,p),puesto=podio(r),paga=r.l.filter(n).map(p=>[p,c.suma(p,MATA*n(p),'El asesino')]),ganan=r.l.filter(p=>puesto[p]===1);
-   s.dia[d]={...r,paga,ganan,puesto,premio:r.fin?ganan.map(p=>[p,c.suma(p,ULTIMO,'El último en pie')]):[],quiniela:r.l.filter(p=>p in r.gana).map(p=>{const a=r.gana[p],v=ACIERTA[puesto[a]-1]||0;return{p,a,n:v&&c.suma(p,v,'Buen ojo en El asesino')}}),fantasmas:r.l.filter(p=>p in r.apuesta).map(p=>{const bien=ganan.includes(r.apuesta[p]);return{p,a:r.apuesta[p],bien,n:bien?c.suma(p,FANTASMA,'Fantasma con buen ojo'):0}})}}s.r=null;s.l=[]},
+  cierra(s,c,d){const r=ronda(s,c.cod);s.dia[d]=null;if(r){const n=p=>mato(r,p),puesto=podio(r),paga=r.l.filter(n).map(p=>[p,c.suma(p,MATA*n(p),'El asesino')]),mal=falsas(s).map(([p,k])=>[p,c.suma(p,-k*Viaje.MIENTE,'Por mentir'),k]),ganan=r.l.filter(p=>puesto[p]===1);
+   s.dia[d]={...r,paga,mal,ganan,puesto,premio:r.fin?ganan.map(p=>[p,c.suma(p,ULTIMO,'El último en pie')]):[],quiniela:r.l.filter(p=>p in r.gana).map(p=>{const a=r.gana[p],v=ACIERTA[puesto[a]-1]||0;return{p,a,n:v&&c.suma(p,v,'Buen ojo en El asesino')}}),fantasmas:r.l.filter(p=>p in r.apuesta).map(p=>{const bien=ganan.includes(r.apuesta[p]);return{p,a:r.apuesta[p],bien,n:bien?c.suma(p,FANTASMA,'Fantasma con buen ojo'):0}})}}s.r=null;s.l=[]},
   escenas(s,c,d){const r=s.dia[d];if(!r)return[];const l=[],pend=r.fin?'':`<p>Quedó pendiente:</p><ul class="as-pend">${r.vivos.map(p=>`<li>${B(p)} → ${B(r.mi[p].v)}, ${OBJETOS[r.mi[p].o]}</li>`).join('')}</ul>`;
-   l.push({t:'Los crímenes del día',html:r.muertes.map(m=>`<p>${hora(m.t)} · ${B(m.p)} mató a ${B(m.v)} con ${OBJETOS[m.o]}.</p>`).join('')||'<p>Ni una sola muerte. Qué familia tan formal.</p>',pts:r.paga});
+   l.push({t:'Los crímenes del día',html:(r.muertes.map(m=>`<p>${hora(m.t)} · ${B(m.p)} mató a ${B(m.v)} con ${OBJETOS[m.o]}.</p>`).join('')||'<p>Ni una sola muerte. Qué familia tan formal.</p>')+r.mal.map(([p,,k])=>`<p>${B(p)} apuntó ${k===1?'una muerte que no fue':k+' muertes que no fueron'}: −${k*Viaje.MIENTE}.</p>`).join(''),pts:Object.entries([...r.paga,...r.mal].reduce((o,[p,n])=>(o[p]=(o[p]||0)+n,o),{})).filter(x=>x[1]).map(([p,n])=>[+p,n])});
    /* el podio, con la cara de quien apostó por cada uno debajo de su escalón */
    if(r.ganan.length){const pts={};for(const[p,n]of[...r.premio,...[...r.quiniela,...r.fantasmas].map(z=>[z.p,z.n])])if(n)pts[p]=(pts[p]||0)+n;
     const escalon=k=>{const l=r.l.filter(p=>r.puesto[p]===k),ap=r.quiniela.filter(z=>l.includes(z.a));return`<div class="as-e${k}">${l.map(p=>`<span>${cara(p)}<b>${nom(p)}</b></span>`).join('')}<div class="as-paso"><i>${k}</i>${ap.length?`<small>+${ACIERTA[k-1]} para</small><span class="as-ap">${ap.map(z=>cara(z.p)).join('')}</span><small>${lista(ap.map(z=>z.p))}</small>`:''}</div></div>`};
@@ -70,7 +72,7 @@
    /* igual para todos: se ve de reojo */
    return{t,x:'No cojas nada de nadie',toca:false}},
   pantalla(s,c,yo){const r=ronda(s,c.cod),caja=x=>`<section class="caja"><h2>El asesino</h2>${x}</section>`,
-    reglas=U.reglas('asesino',{pasos:['Mira en secreto <b>tu víctima</b> y <b>tu objeto</b>.','Dáselo <b>de mano a mano</b>. Si lo coge, muere.','Heredas su víctima y su objeto. ¡A por la siguiente!'],puntos:[['+'+MATA,'por cada muerte'],['+'+ULTIMO,'si eres el único en pie'],...ACIERTA.map((v,k)=>['+'+v,`si tu apuesta acaba ${k+1}.ª`])],ojo:['Los puntos se cobran en la Gala. Hasta entonces, la app no dice quién ha muerto.',`Si a la Gala llegan varios en pie, nadie se lleva los ${ULTIMO}.`,'Dejarlo en la mesa no vale.','Nunca a quien conduce.']});
+    reglas=U.reglas('asesino',{pasos:['Mira en secreto <b>tu víctima</b> y <b>tu objeto</b>.','Dáselo <b>de mano a mano</b>. Si lo coge, muere.','Heredas su víctima y su objeto. ¡A por la siguiente!'],puntos:[['+'+MATA,'por cada muerte'],['+'+ULTIMO,'si eres el único en pie'],...ACIERTA.map((v,k)=>['+'+v,`si tu apuesta acaba ${k+1}.ª`])],ojo:['Los puntos se cobran en la Gala. Hasta entonces, la app no dice quién ha muerto.',`Si a la Gala llegan varios en pie, nadie se lleva los ${ULTIMO}.`,'Dejarlo en la mesa no vale.','Si apuntas una muerte que no es verdad, pierdes 1 punto en la Gala.','Nunca a quien conduce.']});
    if(c.fin)return caja('<p>El viaje ha terminado. Ya puedes coger lo que te den.</p>');
    if(!r){const faltan=c.GENTE.filter(p=>!c.gente.includes(p));return caja('<p class="gran">Alguien va a por ti. Y tú, a por alguien.</p>'+(c.gente.length<MINIMO?`<p class="gran">Hacéis falta ${MINIMO} para empezar.</p>`:`${filas(c.gente)}${faltan.length?`<p class="nota">Aún no ${faltan.length===1?'ha':'han'} entrado: ${lista(faltan)}. Quien llegue después espera a mañana.</p>`:''}<button class="bt rojo" data-a="asesino.empieza">Empezar la ronda</button>`)+reglas)}
    const pie=`<section class="caja"><h2>Juegan hoy</h2>${filas([...r.l].sort((a,b)=>a-b))}<p class="nota">Quién ha caído se sabrá en la Gala.</p></section>`,meHan='<button class="bt" data-a="asesino.muere">Me han matado</button>',
@@ -84,7 +86,7 @@
    return caja(U.tapa(['ases',m.v,m.o].join('-'),`<div class="as-victima">${cartel(m.v)}<p>Tu arma<b>${OBJETOS[m.o]}</b></p></div><button class="bt rojo" data-a="asesino.mata">¡Lo ha cogido!</button>${r.cambio[yo]?'':'<button class="min" data-a="asesino.cambia">No hay manera: otro objeto</button>'}${n?`<p class="nota">Llevas ${llevas}.</p>`:''}${por}`,'Ver mi víctima')+meHan+reglas)+pie},
   haz:{
    empieza(x,s,c){U.pregunta('¿Empezamos?',`Juegan ${lista(c.gente)}. Solo hay una ronda al día.`,'Empezar',()=>U.apunta('asesino.empieza',c.gente))},
-   mata(x,s,c,yo){const r=ronda(s,c.cod),m=r&&r.mi[yo];if(m)U.pregunta(`¿${U.nom(m.v)} lo ha cogido?`,'De tu mano a la suya. Pídele que guarde el secreto.','¡Sí!',()=>{U.apunta('asesino.mata',[s.r.i,m.v]);U.toast('Apuntado. Disimula')})},
+   mata(x,s,c,yo){const r=ronda(s,c.cod),m=r&&r.mi[yo];if(m)U.pregunta(`¿${U.nom(m.v)} lo ha cogido?`,'De tu mano a la suya. Le saldrá en su móvil que ha muerto. Pídele que guarde el secreto.','¡Sí!',()=>{U.apunta('asesino.mata',[s.r.i,m.v]);U.toast('Apuntado. Disimula')})},
    muere(x,s,c,yo){if(s.r)U.pregunta('¿Te han matado?','Nadie más lo verá hasta la Gala. Guarda el secreto.','Sí, he caído',()=>U.apunta('asesino.muere',[s.r.i]))},
    niega(x,s,c,yo){if(s.r)U.pregunta('¿Sigues en pie?','Se borran tu muerte y lo que haya venido detrás.','Sigo en pie',()=>U.apunta('asesino.niega',[s.r.i]))},
    elige(x,s,c,yo){const p=+x;U.hoja(`<h2>¿Todo a ${U.nom(p)}?</h2><div class="as-uno">${cartel(p)}</div><p>Es secreto hasta la Gala y no se puede cambiar.</p><button class="bt rojo" data-a="asesino.apuesta" data-x="${p}">¡Apuesto!</button><button class="min" data-a="cierra">Mejor otra persona</button>`)},

@@ -7,7 +7,7 @@
 const Viaje=(()=>{
  /* números de NOMBRES (comun.js): Liam, Joel, Aileen, Gerardo, Elena, Carmen, Blanca */
  const GENTE=[2,3,4,5,6,22,23],DIAS=['2026-12-27','2026-12-28','2026-12-29'],JUEGOS=[],MALETA=[[25,'Postal arrugada'],[50,'Imán de nevera'],[80,'Llavero del león'],[115,'Castañuelas'],[155,'Taza del cuñado'],[200,'Bola con cierzo'],[250,'Abanico'],[310,'Botijo'],[380,'Chistera de Goya'],[460,'Corona del cierzo']];
- const DUDAN=2,GALA=10,SALIDA=10;/* SALIDA: con lo que empieza cada uno, para poder maldecir desde el primer día */
+ const DUDAN=2,GALA=10,SALIDA=10,MIENTE=1;/* MIENTE: lo que pierde quien apunta algo que no es verdad *//* SALIDA: con lo que empieza cada uno, para poder maldecir desde el primer día */
  /* el día cambia a las cinco de la mañana, hora de Zaragoza. Día 0, el 27. Antes del 27 también es 0 y después del 29 es 2 */
  const CERO=Date.UTC(2026,11,27,4),dia=t=>Math.max(0,Math.min(DIAS.length-1,Math.floor((t-CERO)/864e5))),finDe=d=>d>=DIAS.length-1?Infinity:CERO+(d+1)*864e5;
  const semilla=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507)+0x6d2b79f5|0;let x=h^h>>>13;x=Math.imul(x,3266489909);return((x^x>>>16)>>>0)/4294967296}};
@@ -51,12 +51,12 @@ const Viaje=(()=>{
    if(g==='n'){if(k==='gala'&&e.x===c.d&&c.cerrados===c.d&&gente.length>1){cierra(e.t,e.p);if(c.d<DIAS.length-1)abre(c.d+1)}continue}
    const j=deJuego(g);if(!j||c.cerrados>=DIAS.length)continue;const T=j.tipos[k],no=[...dudas[e.i]||[]],fuera=!!T.duda&&no.length>=DUDAN,n=c.noticias.length;
    /* anulado por «¡Mentira!»: no llega al juego, solo sale tachado */
-   c.jugando=g;const antes=c.pts[e.p];if(!fuera)T.pasa(c.est[g],e,c);else if(T.dice)c.noticia(e,T.dice(e,c));c.jugando='';
+   c.jugando=g;const antes=c.pts[e.p];if(!fuera)T.pasa(c.est[g],e,c);else{if(T.dice)c.noticia(e,T.dice(e,c));c.suma(e.p,-yo.MIENTE,'Por mentir')}c.jugando='';
    for(const x of c.noticias.slice(n)){x.no=no;x.duda=!!T.duda;x.quita=!!T.quita;x.fuera=fuera;x.pts=x.pts||c.pts[e.p]-antes}}
   avanza(ahora);
   /* foto de cómo está todo ahora, para pintar */
   const orden=gente.map(p=>({p,pts:c.pts[p],ma:MALETA.filter(m=>m[0]<=c.pts[p]).length})).sort((a,b)=>b.pts-a.pts||a.p-b.p);orden.forEach((y,i)=>y.pos=i&&orden[i-1].pts===y.pts?orden[i-1].pos:i+1);
   c.orden=orden;c.fin=c.cerrados>=DIAS.length;
   c.publicas=c.noticias.filter(x=>!x.secreta||x.d<c.cerrados).reverse();return c}
- const yo={GENTE,DIAS,JUEGOS,MALETA,DUDAN,GALA,SALIDA,dia,finDe,semilla,sorteo,mezcla,juego,vale,cuenta,deJuego};return yo})();
+ const yo={GENTE,DIAS,JUEGOS,MALETA,DUDAN,GALA,SALIDA,MIENTE,dia,finDe,semilla,sorteo,mezcla,juego,vale,cuenta,deJuego};return yo})();
 if(typeof module!=='undefined'){module.exports=Viaje;globalThis.Viaje=Viaje}

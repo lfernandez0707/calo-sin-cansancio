@@ -27,8 +27,13 @@ En los apuntes el tipo es `ID.TIPO` (minúsculas, 8 letras como mucho cada parte
 `U` (solo en pantalla): `U.apunta(k,x)` (devuelve los puntos ganados), `U.deshaz(id)`, `U.pregunta(titulo,texto,si,fn)`, `U.elige(titulo,texto,[personas],fn)`, `U.hoja(html)`, `U.cierra()`, `U.toast(t)`, `U.cara(p)`, `U.nom(p)` (ya escapado), `U.dib(nombre)` (dibujo `img/viaje/nombre.webp`, nada si no existe), `U.tapa(clave,html,'texto')` (tapado hasta que se toca; se vuelve a tapar al salir), `U.pinta()`, `U.esc`.
 Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
 
+## Mentir
+Con dos «¡Mentira!» lo apuntado no cuenta y quien lo apuntó pierde `Viaje.MIENTE` (1). En El asesino, si la víctima dice «sigo en pie», lo pierde quien apuntó esa muerte, en la Gala. Cambiado el 28, también para el 27.
+Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota.
+
 ## El álbum
-Cada cromo se consigue con una foto hecha en el momento: 2 puntos los fáciles, 3 los medios, 4 los difíciles, y 1 más a quien lo tenga primero. Sin foto no cuenta. Los 24 suman 69 puntos, o 93 si eres siempre el primero.
+Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 32 suman 61 puntos, o 93 si eres siempre el primero.
+- Del 24 en adelante llevan dirección y horario: van juntos en su página (`SITIOS`), con sus puntos al lado.
 - `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
 - La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
 - La foto (1000 px como mucho, JPEG) se guarda solo en ese móvil: IndexedDB `calo-album`, clave `viaje/persona/cromo`. Quitar el cromo la borra, también desde el Diario. Si no cabe, el cromo cuenta y la foto se ve hasta cerrar la página.

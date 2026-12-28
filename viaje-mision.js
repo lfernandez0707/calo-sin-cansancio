@@ -54,5 +54,5 @@
   haz:{
    sobre(x,s,c,yo){if(!mia(s,c,yo)&&!cumplida(s,c,yo)&&!c.fin)U.apunta('mision.sobre',[otra(s,c,yo),0])},
    cambia(x,s,c,yo){if(mia(s,c,yo))U.pregunta('¿Otra misión?','Solo puedes cambiarla una vez al día.','Cambiar',()=>U.apunta('mision.sobre',[otra(s,c,yo),1]))},
-   hecha(x,s,c,yo){const o=mia(s,c,yo);if(o)U.pregunta('¿Conseguido?',`${MISIONES[o.m]}. Ahora la verán todos. Si dos personas dicen «¡Mentira!», no cuenta.`,'¡Sí!',()=>{const n=U.apunta('mision.hecha',o.i);if(n>0)U.toast(`¡Misión cumplida! +${n} puntos`)})}}});
+   hecha(x,s,c,yo){const o=mia(s,c,yo);if(o)U.pregunta('¿Conseguido?',`${MISIONES[o.m]}. Ahora la verán todos. Si dos personas dicen «¡Mentira!», no cuenta y pierdes 1 punto.`,'¡Sí!',()=>{const n=U.apunta('mision.hecha',o.i);if(n>0)U.toast(`¡Misión cumplida! +${n} puntos`)})}}});
 })();
