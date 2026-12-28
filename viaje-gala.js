@@ -43,7 +43,7 @@ const Gala=(()=>{
  /* en la lista de juegos: avisa de que ya se puede hacer, o de que hay una sin ver */
  const falta=()=>{if(Viaje.dia(Date.now())<C.d)return C.d===2?'Mañana, antes de volver a casa.':'Mañana, a partir de las seis de la tarde.';const a=new Date(Date.now()),m=(18-a.getHours())*60-a.getMinutes(),h=Math.floor(m/60);return`Se abre a las seis de la tarde: ${h?`faltan ${h} h${m%60?` y ${m%60} min`:''}`:`faltan ${m} min`}.`};
  const sinVer=()=>{const u=C.resumen[C.cerrados-1];return u&&mano()!==String(u.d)?u:null};
- function aviso(){const u=sinVer(),b=(t,x,toca,a,d)=>`<button class="jg jgala ${toca?'toca':''}" data-a="${a}" data-x="${d}"><span class="jx"><b>${t}</b><small>${x}</small></span>${toca?'<em>Ya se puede</em>':''}<span class="jd">${U.dib('gala')}</span></button>`;
+ function aviso(){const u=sinVer(),b=(t,x,toca,a,d)=>`<button class="jg jgala ${toca?'toca':''}" data-a="${a}" data-x="${d}"><span class="jx"><b ${t.length>(toca?12:17)?'class="lg"':''}>${t}</b><small>${x}</small></span>${toca?'<em>Ya se puede</em>':''}<span class="jd">${U.dib('gala')}</span></button>`;
   return u?b(TITULO[u.d],'Ya se ha destapado todo. Mira qué ha pasado.',true,'gala.ver',u.d):C.fin||C.gente.length<2?'':hora()?b(TITULO[C.d],'Cuando estéis todos en la mesa, empezadla.',C.d<2,'ve','gala'):b(TITULO[C.d],C.d===2?'Hoy todo vale doble. Hacedla antes de volver.':falta(),false,'ve','gala')}
  /* mientras otro presenta la Gala, los demás móviles no cuentan nada: se baja el telón hasta que lo levantan o pasan veinte minutos */
  function telon(){const u=sinVer();if(!u||u.quien===null||u.quien===V.yo||Date.now()-u.t>20*6e4||n>=0)return'';
@@ -60,13 +60,13 @@ const Gala=(()=>{
   const caja=(a,b,w,h,q,f,g)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,q):x.rect(a,b,w,h);if(f){x.fillStyle=f;x.fill()}if(g){x.lineWidth=g;x.strokeStyle='#1b120c';x.stroke()}};
   const pon=(t,a,b,q,f,col,al='center',max=940)=>{x.textAlign=al;x.fillStyle=col;do{x.font=f.replace('%',q);q-=2}while(q>16&&x.measureText(t).width>max);x.fillText(t,a,b)};
   const cara=(p,a,b,q,g)=>{x.save();x.beginPath();x.arc(a,b,q,0,7);x.fillStyle='#fff3d6';x.fill();x.lineWidth=g;x.strokeStyle='#1b120c';x.stroke();x.clip();const i=caras[p];if(i){const k=2*q/Math.min(i.width,i.height);x.drawImage(i,a-i.width*k/2,b-q,i.width*k,i.height*k)}x.restore()};
-  x.fillStyle='#D91F14';x.fillRect(0,0,W,H);caja(36,36,W-72,H-72,44,'#FFF8EF',10);caja(60,60,W-120,H-120,30,null,4);
+  x.fillStyle='#a5432a';x.fillRect(0,0,W,H);caja(36,36,W-72,H-72,44,'#FFF8EF',10);caja(60,60,W-120,H-120,30,null,4);
   if(pilar)x.drawImage(pilar,80,84,190,190);if(leon)x.drawImage(leon,W-270,84,190,190);
-  pon('Diploma de',W/2,140,46,`800 %px ${TXT}`,'#1b120c','center',520);pon(gana.length>1?'Cuñados de':'Cuñado de',W/2,205,64,`%px ${TIT}`,'#D91F14','center',540);pon('Zaragoza',W/2,275,70,`%px ${TIT}`,'#D91F14','center',540);
+  pon('Diploma de',W/2,140,46,`800 %px ${TXT}`,'#1b120c','center',520);pon(gana.length>1?'Cuñados de':'Cuñado de',W/2,205,64,`%px ${TIT}`,'#a5432a','center',540);pon('Zaragoza',W/2,275,70,`%px ${TIT}`,'#a5432a','center',540);
   const q=gana.length>1?Math.min(120,430/gana.length):120,paso=q*2+30;gana.forEach((p,i)=>cara(p,W/2+(i-(gana.length-1)/2)*paso,540,q,9));if(corona)x.drawImage(corona,0,0,300,200,W/2-105,540-q-122,210,140);
   pon(gana.map(N).join(' y '),W/2,750,72,`%px ${TIT}`,'#1b120c');pon(`${orden[0].pts} puntos. Tiene${gana.length>1?'n':''} razón en todo hasta el próximo viaje.`,W/2,800,34,`600 %px ${TXT}`,'#1b120c');
   const m=mejores();x.fillStyle='#1b120c';x.fillRect(110,832,W-220,4);
-  orden.slice(0,7).forEach((o,i)=>{const b=880+i*72;pon(o.pos+'.',150,b+12,34,`%px ${TIT}`,'#D91F14');cara(o.p,215,b,30,4);pon(N(o.p),262,b+12,36,`800 %px ${TXT}`,'#1b120c','left',170);pon(String(o.pts),520,b+12,34,`%px ${TIT}`,'#1b120c','right',110)});
+  orden.slice(0,7).forEach((o,i)=>{const b=880+i*72;pon(o.pos+'.',150,b+12,34,`%px ${TIT}`,'#a5432a');cara(o.p,215,b,30,4);pon(N(o.p),262,b+12,36,`800 %px ${TXT}`,'#1b120c','left',170);pon(String(o.pts),520,b+12,34,`%px ${TIT}`,'#1b120c','right',110)});
   m.forEach(([t,l],i)=>{const b=876+i*72;pon(t,575,b,28,`600 %px ${TXT}`,'#6b5236','left',400);pon(l.map(N).join(', '),575,b+36,36,`800 %px ${TXT}`,'#1b120c','left',400)});
   pon('27 a 29 de diciembre de 2026',W/2,H-82,30,`600 %px ${TXT}`,'#6b5236');return c}
  let foto=null;
