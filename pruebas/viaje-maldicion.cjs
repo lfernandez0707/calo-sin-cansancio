@@ -49,7 +49,7 @@ nota([e,esc(),de('hecha',e),de('niega',e),de('lista',e),de('perdona',e)].every(V
 const todo={2:rec(...a,e,reb),3:rec(...b,esc(),R),4:rec(...c,de('hecha',e),de('niega',R))},gira=o=>Object.fromEntries(Object.entries(o).reverse());nota(JSON.stringify(cu(todo).pts)===JSON.stringify(cu(gira(Object.fromEntries(Object.entries(todo).map(([k,v])=>[k,gira(v)])))).pts),'da igual en qué orden lleguen');
 /* ---- normas secretas ---- */
 const NO=[],src=require('fs').readFileSync(require('path').join(__dirname,'../viaje-maldicion.js'),'utf8');for(const m of src.slice(src.indexOf('const NORMAS=['),src.indexOf('const PALABRAS')).matchAll(/^  \['(\w+)','(.+?)','(.+)'\],$/gm))NO.push(m.slice(1));
-nota(NO.length===10&&new Set(NO.map(x=>x[1])).size===10&&NO.every(x=>x[1].length<=100&&x[2].length<=125),'10 normas distintas, todas fuertes');
+nota(NO.length===20&&new Set(NO.map(x=>x[1])).size===20&&NO.every(x=>x[1].length<=100&&x[2].length<=125),'20 normas distintas');
 const la=(k,a,m=10)=>ev('maldito.lanza',{k,a},T+m*M),N=(o,l,...z)=>cu(o,...z).est.maldito.N[l.i],con=(l,o={})=>({2:rec(...a,l,...o[2]||[]),3:rec(...b,...o[3]||[]),4:rec(...o[4]||[]),5:rec(...o[5]||[])});
 let w=la(0,3);const f3=[de('falla',w,20),de('falla',w,25),de('falla',w,30)];
 nota(p(con(w))[2]===8&&p(con(la(9,3)))[2]===8,'una maldición cuesta 10, sea la que sea');
@@ -80,10 +80,25 @@ x=cu(con(at,{3:c,4:Array.from({length:14},(_,i)=>cae(11+i))}));nota(x.pts[3]===x
 x=cu(con(w,{5:[gala(40)]}));nota(x.est.maldito.N[w.i].fin==='nada'&&x.pts[2]===18+10,'si llega la Gala a mitad, se devuelve');x=cu(con(w,{5:[gala(90)]}));nota(x.est.maldito.N[w.i].fin==='perdida'&&!x.est.maldito.M[w.i]&&x.pts[2]===28+10,'si ya había pasado la hora, la pierde, pero sin castigo');
 x=cu(con(w,{4:[...f3,de('hecha',w,40),gala(100)]}));const Z=x.resumen[0].escenas.filter(q=>q.j==='maldito');nota(Z.length===2&&Z[1].t==='Lo sabíais todos menos uno'&&Z[1].html.includes('Una vez cabe'),'la Gala enseña el castigo y destapa la norma');
 nota(!x.noticias.some(q=>q.k==='maldito.lanza'&&/Una vez cabe/.test(q.html))&&!J.tarjeta(cu(con(w)).est.maldito,cu(con(w)),3).x.includes('Una vez'),'el maldito no puede leer la norma por ahí');
-nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(10,3),la(-1,3),la('0',3),la(0,9),ev('maldito.lanza',null,T),ev('maldito.ata',{a:3,w:99},T),ev('maldito.pasala',{i:'x',a:3},T),ev('maldito.chiva',{i:w.i,p:'4'},T),ev('maldito.falla',3,T)].some(V.vale),'lo raro tampoco entra aquí');
+nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(20,3),la(-1,3),la('0',3),la(0,9),ev('maldito.lanza',null,T),ev('maldito.ata',{a:3,w:99},T),ev('maldito.pasala',{i:'x',a:3},T),ev('maldito.chiva',{i:w.i,p:'4'},T),ev('maldito.falla',3,T)].some(V.vale),'lo raro tampoco entra aquí');
 {const t=con(w,{4:[...f3],3:[pas(5)],5:[de('hecha',w,50)]});nota(JSON.stringify(cu(t).pts)===JSON.stringify(cu(gira(Object.fromEntries(Object.entries(t).map(([k,v])=>[k,gira(v)])))).pts),'da igual en qué orden lleguen, también con normas')}
 /* precios nuevos desde el 28 a mediodía; lo de antes, a su precio */
 {const H=Date.UTC(2026,11,28,11),v=(k,x,t,cajas)=>{const g=Array.from({length:cajas},(_,j)=>ev('caja.da',j,T+j)),r=m=>V.cuenta({2:rec(...g,...m),3:rec(),4:rec()},'ABCDEF',H+9*M).pts[2];return r([])-r([ev(k,x,t)])};
  for(const[k,x,y,z]of[['maldito.lanza',{k:0,a:3},10,30],['maldito.escudo',0,4,20],['maldito.ata',{a:3,w:0},10,15]])nota(v(k,x,H-M,9)===y&&v(k,x,H+M,9)===z,`${k}: ${y} antes del cambio y ${z} después`);
  nota(v('maldito.escudo',0,H+M,0)===0&&v('maldito.ata',{a:3,w:0},H+M,0)===0,'sin llegar al precio nuevo no se compra')}
+/* las cuentas nuevas */
+{const H=+new Function('return '+src.match(/NUEVO=(Date\.UTC\([^)]*\))/)[1])(),q=(k,x,m)=>ev('maldito.'+k,x,H+m*M),g=(k=4)=>Array.from({length:k},(_,j)=>ev('caja.da',n+j,T+j)),B=(m,l)=>V.cuenta({2:rec(...g(),...l[2]||[]),3:rec(...g(),...l[3]||[]),4:rec(...g(),...l[4]||[]),5:rec(...g(),...l[5]||[])},'ABCDEF',H+m*M),F=r=>{for(;;){const e=q('lanza',{k:0,a:3},1);if((V.sorteo('ABCDEF'+e.i,3)===0)===r)return e}};let w=q('lanza',{k:0,a:3},1);/* 36 de la caja y 10 del 27, que empatan todos */
+ let x=B(5,{2:[w]});nota(x.pts[2]===16,'nuevas: echarla cuesta 30');
+ x=B(30,{2:[w],4:[q('pilla',w.i,20)]});nota(x.pts[2]===26&&x.pts[3]===56,'si la pilla, +10, y quien la echó recupera 10');
+ x=B(30,{2:[w],3:[q('rinde',w.i,20)]});nota(x.pts[2]===66&&x.pts[3]===26,'si no la pilla, pierde 20, y quien la echó gana 20');
+ nota(B(40,{2:[w],3:[q('rinde',w.i,20)],4:[q('hecha',w.i,30)]}).pts[3]===36&&B(40,{2:[w],3:[q('rinde',w.i,20),q('niega',w.i,30)]}).pts[3]===11,'cumplir el castigo devuelve 10; negarse quita otros 15');
+ nota(!B(30,{2:[w],4:[5,10,15,20].map(m=>q('falla',w.i,m))}).est.maldito.N[w.i].fin,'sin límite de intentos');
+ x=B(30,{2:[w=F(false)],3:[q('escudo',0,.5)]});nota(x.pts[3]===26&&x.pts[2]===16,'el escudo cuesta 20, para una sin dar puntos, y quien la echó pierde los 30');
+ x=B(30,{2:[w=F(true)],3:[q('escudo',0,.5)]});nota(x.est.maldito.M[w.i].a===2&&x.pts[3]===26,'si rebota, tampoco da puntos, y el castigo es para quien la echó');
+ w=q('lanza',{k:0,a:3},1);const o=m=>q('lanza',{k:1,a:5},m),hay=(m,l,z)=>!!B(m+1,{2:[w],...l,4:[...l[4]||[],z=o(m)]}).est.maldito.N[z.i];
+ nota(!hay(30,{})&&hay(62,{}),'una sola persona maldita: hasta que pasa la hora no se puede echar otra');
+ nota(!hay(30,{3:[q('rinde',w.i,20)]})&&hay(30,{3:[q('rinde',w.i,20)],5:[q('hecha',w.i,25)]})&&hay(62,{3:[q('rinde',w.i,20)]}),'con el castigo pendiente tampoco; al cumplirlo o pasar la hora, sí');
+ nota(hay(30,{5:[q('pilla',w.i,20)]}),'si la pilla, queda libre en el momento');
+ const at=q('ata',{a:3,w:0},1);x=B(30,{2:[at],4:[1,2,3,4,5,6].map(i=>q('cae',at.i,1+i))});nota(x.pts[2]===46-15+18&&x.pts[3]===28,'lengua atada: 3 por palabra; con seis ya se gana');
+ x=B(24*60,{3:[q('escudo',0,1)],2:[ev('n.gala',1,H+300*M)]});nota(x.d===2&&x.est.maldito.escudo[3]===1,'el escudo sin gastar pasa al 29')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);
