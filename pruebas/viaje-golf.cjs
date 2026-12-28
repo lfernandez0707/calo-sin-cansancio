@@ -1,6 +1,6 @@
 /* Reglas de El hoyo del día, sin navegador.   node pruebas/viaje-golf.cjs */
 const V=require('../viaje-nucleo.js'),H=require('../golf-motor.js');require('../viaje-golf.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
-const J=V.deJuego('golf'),G=V.GENTE,f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),T=(d,k,e=0,r=9,m=[])=>({d,n:k,a:.1,f:.5,e,x:1,y:2,r:e?0:r,m});
+Viaje.SALIDA=0;const J=V.deJuego('golf'),G=V.GENTE,f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),T=(d,k,e=0,r=9,m=[])=>({d,n:k,a:.1,f:.5,e,x:1,y:2,r:e?0:r,m});
 const arma=(...l)=>{const o=Object.fromEntries(G.map(p=>[p,{}]));for(const[p,k,x,t]of l){const e={i:(++n).toString(16).padStart(12,'0'),k,x,t};if(!V.vale(e))throw Error('malo '+k);o[p][e.i]=e}return o},cu=(o,t=f(27,17))=>V.cuenta(o,'ABCDEF',t),ti=(p,x,m,d=27)=>[p,'golf.tiro',x,f(d,12,m)];
 {const c=cu(arma(ti(2,T(0,1),1),ti(2,T(0,2,1,0,[0,2]),2)));nota(c.pts[2]-V.SALIDA===12&&c.publicas.length===1,'dentro en dos golpes con dos monedas: 10 + 2')}
 nota(cu(arma(ti(2,T(0,1,1),1))).pts[2]-V.SALIDA===12,'hoyo en uno: 12');nota(cu(arma(ti(2,T(0,1),1),ti(2,T(0,2),2))).pts[2]-V.SALIDA===0,'a medias no cobra');

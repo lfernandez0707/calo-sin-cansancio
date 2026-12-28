@@ -1,9 +1,9 @@
 /* Las reglas de La Maldición, sin navegador.   node pruebas/viaje-maldicion.cjs */
-const V=require('../viaje-nucleo.js');require('../viaje-album.js');require('../viaje-maldicion.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+const V=require('../viaje-nucleo.js');/* de dónde salen los puntos para maldecir: nueve por apunte */V.juego({id:'caja',nombre:'Caja',orden:8,tipos:{da:{vale:()=>true,pasa:(s,e,c)=>{c.suma(e.p,9)}}}});require('../viaje-maldicion.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
 Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const T=Date.UTC(2026,11,27,11),M=6e4,J=V.deJuego('maldito'),CA=J.CARTAS;
 const ev=(k,x,t)=>({i:(++n).toString(16).padStart(12,'0'),k,x,t}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e])),cu=(o,t=T+300*M)=>V.cuenta(o,'ABCDEF',t),p=(o,...a)=>cu(o,...a).pts,s=(o,...a)=>cu(o,...a).est.maldito;
-const rico=(i,k=2)=>Array.from({length:k},(_,j)=>ev('album.cromo',i*2+j,T+j)),echa=(c,a,m=10)=>ev('maldito.echa',{c,a},T+m*M),de=(k,e,m=30)=>ev('maldito.'+k,e.i,T+m*M),esc=(m=5)=>ev('maldito.escudo',0,T+m*M),gala=(m,d=0)=>ev('n.gala',d,T+m*M);
+const rico=(i,k=2)=>Array.from({length:k},(_,j)=>ev('caja.da',i*2+j,T+j)),echa=(c,a,m=10)=>ev('maldito.echa',{c,a},T+m*M),de=(k,e,m=30)=>ev('maldito.'+k,e.i,T+m*M),esc=(m=5)=>ev('maldito.escudo',0,T+m*M),gala=(m,d=0)=>ev('n.gala',d,T+m*M);
 nota(CA.length===42&&new Set(CA.map(x=>x[0])).size===42&&CA.every(x=>x[0].length<=130&&x[1].length<=32),'42 cartas distintas, 14 de cada precio');
 const a=rico(0),b=rico(1),c=rico(2),d=rico(3);let e=echa(0,3),x;
 nota(p({2:rec(...a,e),3:rec(...b)})[2]===14,'echar una suave cuesta 4');nota(p({2:rec(...a,echa(20,3)),3:rec(...b)})[2]===10&&p({2:rec(...a,echa(41,3)),3:rec(...b)})[2]===6,'las otras, 8 y 12');
@@ -12,7 +12,7 @@ nota(p({2:rec(...a,e),3:rec(...b,de('hecha',e))})[3]===18,'uno no da fe de sí m
 nota(p({2:rec(...a,e),3:rec(...b),4:rec(de('hecha',e)),5:rec(de('hecha',e,31))})[3]===21,'dar fe dos veces no paga dos');
 x=p({2:rec(...a,e),3:rec(...b,de('niega',e))});nota(x[3]===12&&x[2]===18,'negarse cuesta 6 y quien la echó recupera sus 4');
 nota(p({2:rec(...a,e,de('niega',e)),3:rec(...b)})[3]===18,'nadie se niega por otro');
-x=cu({2:rec(...a,e),3:rec(ev('album.cromo',2,T),ev('maldito.escudo',0,T+M),ev('maldito.escudo',0,T+2*M)),4:rec(...c)});nota(x.pts[3]===5,'un escudo al día, a 4 puntos');
+x=cu({2:rec(...a,e),3:rec(ev('caja.da',2,T),ev('maldito.escudo',0,T+M),ev('maldito.escudo',0,T+2*M)),4:rec(...c)});nota(x.pts[3]===5,'un escudo al día, a 4 puntos');
 x=p({2:rec(...a,e),3:rec(de('niega',e))});nota(x[3]===0&&x[2]===14,'si no tiene con qué pagar, quien la echó no recupera de la nada');
 nota(s({2:rec(...a,e),3:rec(...b,de('niega',e),echa(5,4,40)),4:rec(...c)}).M[e.i].fin==='negada'&&Object.keys(s({2:rec(...a,e),3:rec(...b,de('niega',e),echa(5,4,40)),4:rec(...c)}).M).length===1,'quien se niega ya no maldice ese día');
 nota(p({2:rec(...a,e,de('perdona',e)),3:rec(...b)})[2]===14&&s({2:rec(...a,e,de('perdona',e)),3:rec(...b)}).M[e.i].fin==='perdon'&&!s({2:rec(...a,e),3:rec(...b,de('perdona',e))}).M[e.i].fin,'solo perdona quien la echó, y no recupera nada');
@@ -49,12 +49,12 @@ nota([e,esc(),de('hecha',e),de('niega',e),de('lista',e),de('perdona',e)].every(V
 const todo={2:rec(...a,e,reb),3:rec(...b,esc(),R),4:rec(...c,de('hecha',e),de('niega',R))},gira=o=>Object.fromEntries(Object.entries(o).reverse());nota(JSON.stringify(cu(todo).pts)===JSON.stringify(cu(gira(Object.fromEntries(Object.entries(todo).map(([k,v])=>[k,gira(v)])))).pts),'da igual en qué orden lleguen');
 /* ---- normas secretas ---- */
 const NO=[],src=require('fs').readFileSync(require('path').join(__dirname,'../viaje-maldicion.js'),'utf8');for(const m of src.slice(src.indexOf('const NORMAS=['),src.indexOf('const PALABRAS')).matchAll(/^  \['(\w+)','(.+?)','(.+)'\],$/gm))NO.push(m.slice(1));
-nota(NO.length===30&&new Set(NO.map(x=>x[1])).size===30&&NO.every(x=>x[1].length<=100&&x[2].length<=125),'30 normas distintas, 10 de cada nivel');
+nota(NO.length===10&&new Set(NO.map(x=>x[1])).size===10&&NO.every(x=>x[1].length<=100&&x[2].length<=125),'10 normas distintas, todas fuertes');
 const la=(k,a,m=10)=>ev('maldito.lanza',{k,a},T+m*M),N=(o,l,...z)=>cu(o,...z).est.maldito.N[l.i],con=(l,o={})=>({2:rec(...a,l,...o[2]||[]),3:rec(...b,...o[3]||[]),4:rec(...o[4]||[]),5:rec(...o[5]||[])});
 let w=la(0,3);const f3=[de('falla',w,20),de('falla',w,25),de('falla',w,30)];
-nota(p(con(w))[2]===14&&p(con(la(10,3)))[2]===10&&p(con(la(20,3)))[2]===6,'las normas cuestan 4, 8 y 12');
-nota(p(con(w,{4:[de('pilla',w)]}))[3]===24&&p(con(w,{4:[de('pilla',w)]}))[2]===14&&!cu(con(w,{4:[de('pilla',w)]})).est.maldito.M[w.i],'si la pilla, gana 6 y se libra');
-x=cu(con(w,{4:f3}));nota(x.pts[2]===18+6&&x.est.maldito.M[w.i].a===3&&x.est.maldito.M[w.i].n===0,'con tres fallos, quien la echó recupera y gana 6, y al otro le cae un castigo suave');
+nota(p(con(w))[2]===8&&p(con(la(9,3)))[2]===8,'una maldición cuesta 10, sea la que sea');
+nota(p(con(w,{4:[de('pilla',w)]}))[3]===28&&p(con(w,{4:[de('pilla',w)]}))[2]===8&&!cu(con(w,{4:[de('pilla',w)]})).est.maldito.M[w.i],'si la pilla, gana 10 y se libra');
+x=cu(con(w,{4:f3}));nota(x.pts[2]===18+10&&x.est.maldito.M[w.i].a===3&&x.est.maldito.M[w.i].n===2,'con tres fallos, quien la echó recupera y gana 10, y al otro le cae un castigo fuerte');
 nota(N(con(w,{4:[f3[0]],5:[de('falla',w,20.3)]}),w).fallos===1&&N(con(w,{4:[f3[0]],5:[de('falla',w,22)]}),w).fallos===2,'el mismo fallo apuntado por dos cuenta una vez');
 nota(!N(con(w,{3:[de('pilla',w),de('falla',w,31)]}),w).fin&&!N(con(w,{3:[de('falla',w)]}),w).fallos,'el maldito no se juzga a sí mismo');
 nota(N(con(w,{3:[de('rinde',w)]}),w).fin==='perdida'&&!N(con(w,{4:[de('rinde',w)]}),w).fin&&N(con(w,{4:[de('rinde',w,75)]}),w).fin==='perdida','se rinde él, o cualquiera cuando pasa la hora');
@@ -62,24 +62,24 @@ nota(N(con(w,{4:[de('pilla',w,75)]}),w).fin==='pillada'&&!N(con(w,{4:[de('pilla'
 const pi=de('pilla',w);nota(!N(con(w,{4:[pi],2:[ev('n.no',pi.i,T+40*M)],5:[ev('n.no',pi.i,T+41*M)]}),w).fin,'con dos «¡Mentira!» sigue en marcha');
 let w2=la(1,4,20);nota(!N(con(w,{3:[w2]}),w2)&&p(con(w,{3:[w2]}))[3]===18,'solo una a la vez, y la que llega segunda no cuesta');
 w2=la(1,4,80);x=cu(con(w,{3:[w2]}));nota(x.est.maldito.N[w.i].fin==='perdida'&&!x.est.maldito.N[w2.i].fin,'si la anterior se quedó sin acabar, se cierra al echar otra');
-w2=la(1,3,40);nota(!N(con(w,{4:[de('pilla',w)],2:[w2]}),w2),'nadie recibe dos al día');w2=la(0,4,40);nota(!N(con(w,{4:[de('pilla',w)],2:[w2]}),w2),'una norma no se repite: ya la saben');
-const w4=la(1,4,40),w5=la(2,5,60);nota(!!N(con(w,{4:[de('pilla',w),de('hecha',w)],5:[de('pilla',w4,50)],2:[w4,w5]}),w4)&&!N(con(w,{4:[de('pilla',w)],5:[de('pilla',w4,50)],2:[w4,w5]}),w5),'dos echadas al día');
+w2=la(1,3,40);nota(!N(con(w,{4:[...c,de('pilla',w),w2]}),w2),'nadie recibe dos al día');w2=la(0,4,40);nota(!N(con(w,{4:[de('pilla',w)],5:[...d,w2]}),w2),'una norma no se repite: ya la saben');
+const w4=la(1,4,40);nota(!N(con(w,{4:[de('pilla',w)],2:[w4]}),w4)&&!!N(con(w,{4:[de('pilla',w)],5:[...d,w4]}),w4),'una echada al día por persona');
 nota(!cu({2:rec(...a,w),3:rec(...b)}).est.maldito.N[w.i],'hacen falta tres personas');
 x=cu(con(w,{2:[ev('maldito.chiva',{i:w.i,p:4},T+20*M)],4:c}));nota(x.pts[4]===12&&x.pts[2]===18&&x.est.maldito.N[w.i].fin==='chivada','el chivato paga 6 y se deshace');nota(!N(con(w,{4:[ev('maldito.chiva',{i:w.i,p:5},T+20*M)]}),w).fin&&!N(con(w,{2:[ev('maldito.chiva',{i:w.i,p:3},T+20*M)]}),w).fin,'solo acusa quien la echó, y no al maldito');
 /* escudo */
-const bl=r=>{for(;;){const e=la(0,3);if((V.sorteo('ABCDEF'+e.i,3)===0)===r)return e}},w6=bl(false),w7=bl(true);x=cu(con(w6,{3:[esc()]}));nota(x.pts[2]===14&&!x.est.maldito.N[w6.i]&&!x.est.maldito.M[w6.i],'el escudo la para');x=cu(con(w7,{3:[esc()]}));nota(x.est.maldito.M[w7.i].a===2&&x.est.maldito.M[w7.i].rebote,'si rebota, el castigo es para quien la echó');
+const bl=r=>{for(;;){const e=la(0,3);if((V.sorteo('ABCDEF'+e.i,3)===0)===r)return e}},w6=bl(false),w7=bl(true);x=cu(con(w6,{3:[esc()]}));nota(x.pts[2]===8&&!x.est.maldito.N[w6.i]&&!x.est.maldito.M[w6.i],'el escudo la para');x=cu(con(w7,{3:[esc()]}));nota(x.est.maldito.M[w7.i].a===2&&x.est.maldito.M[w7.i].rebote,'si rebota, el castigo es para quien la echó');
 /* castigos */
-nota(p(con(w,{4:[...f3,de('hecha',w,40)]}))[3]===21&&p(con(w,{4:f3,3:[de('niega',w,40)]}))[3]===12&&p(con(w,{4:f3,3:[de('niega',w,40)]}))[2]===24,'cumplirlo da 3 y negarse quita 6');
+nota(p(con(w,{4:[...f3,de('hecha',w,40)]}))[3]===26&&p(con(w,{4:f3,3:[de('niega',w,40)]}))[3]===3&&p(con(w,{4:f3,3:[de('niega',w,40)]}))[2]===28,'cumplirlo da 8 y negarse quita 15');
 const pas=(a,m=40)=>ev('maldito.pasala',{i:w.i,a},T+m*M);x=cu(con(w,{4:f3,3:[pas(5)]}));nota(x.pts[3]===8&&x.est.maldito.M[w.i].a===5,'pasarlo cuesta 10');x=cu(con(w,{4:f3,3:[pas(5)],5:[...d,pas(4,41)]}));nota(x.est.maldito.M[w.i].a===5&&x.pts[5]===18,'y no se puede volver a pasar');
-nota(p(con(w,{4:[...f3],3:[de('niega',w,40),la(1,4,50)]}))[3]===12,'quien se niega ya no maldice ese día');
+nota(p(con(w,{4:[...f3],3:[de('niega',w,40),la(1,4,50)]}))[3]===3,'quien se niega ya no maldice ese día');
 /* lengua */
 const at=ev('maldito.ata',{a:3,w:0},T+10*M),cae=(m,q)=>de('cae',at,m);x=cu(con(at,{4:[cae(11),cae(12)],5:[cae(12.05)],3:[cae(14)]}));nota(x.pts[2]===18-10+4&&x.pts[3]===14&&x.est.maldito.L[at.i].n===2,'cada palabra pasa 2 puntos, y la misma no cuenta dos veces');
 nota(p(con(at,{4:[cae(75)]}))[3]===18,'pasada la hora, no');nota(p(con(at,{4:Array.from({length:14},(_,i)=>cae(11+i))}))[3]===0&&p(con(at,{4:Array.from({length:14},(_,i)=>cae(11+i))}))[2]===8+18,'nunca se cobra más de lo que hay');
 x=cu(con(at,{3:c,4:Array.from({length:14},(_,i)=>cae(11+i))}));nota(x.pts[3]===x.pts[2]-28+16&&x.est.maldito.L[at.i].n===10,'diez veces como mucho');
 /* fin del día */
-x=cu(con(w,{5:[gala(40)]}));nota(x.est.maldito.N[w.i].fin==='nada'&&x.pts[2]===18+10,'si llega la Gala a mitad, se devuelve');x=cu(con(w,{5:[gala(90)]}));nota(x.est.maldito.N[w.i].fin==='perdida'&&!x.est.maldito.M[w.i]&&x.pts[2]===24+10,'si ya había pasado la hora, la pierde, pero sin castigo');
-x=cu(con(w,{4:[...f3,de('hecha',w,40),gala(100)]}));const Z=x.resumen[0].escenas.filter(q=>q.j==='maldito');nota(Z.length===2&&Z[1].t==='Lo sabíais todos menos uno'&&Z[1].html.includes('tocando la cara'),'la Gala enseña el castigo y destapa la norma');
-nota(!x.noticias.some(q=>q.k==='maldito.lanza'&&/tocando/.test(q.html))&&!J.tarjeta(cu(con(w)).est.maldito,cu(con(w)),3).x.includes('tocando'),'el maldito no puede leer la norma por ahí');
-nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(30,3),la(-1,3),la('0',3),la(0,9),ev('maldito.lanza',null,T),ev('maldito.ata',{a:3,w:99},T),ev('maldito.pasala',{i:'x',a:3},T),ev('maldito.chiva',{i:w.i,p:'4'},T),ev('maldito.falla',3,T)].some(V.vale),'lo raro tampoco entra aquí');
+x=cu(con(w,{5:[gala(40)]}));nota(x.est.maldito.N[w.i].fin==='nada'&&x.pts[2]===18+10,'si llega la Gala a mitad, se devuelve');x=cu(con(w,{5:[gala(90)]}));nota(x.est.maldito.N[w.i].fin==='perdida'&&!x.est.maldito.M[w.i]&&x.pts[2]===28+10,'si ya había pasado la hora, la pierde, pero sin castigo');
+x=cu(con(w,{4:[...f3,de('hecha',w,40),gala(100)]}));const Z=x.resumen[0].escenas.filter(q=>q.j==='maldito');nota(Z.length===2&&Z[1].t==='Lo sabíais todos menos uno'&&Z[1].html.includes('Una vez cabe'),'la Gala enseña el castigo y destapa la norma');
+nota(!x.noticias.some(q=>q.k==='maldito.lanza'&&/Una vez cabe/.test(q.html))&&!J.tarjeta(cu(con(w)).est.maldito,cu(con(w)),3).x.includes('Una vez'),'el maldito no puede leer la norma por ahí');
+nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(10,3),la(-1,3),la('0',3),la(0,9),ev('maldito.lanza',null,T),ev('maldito.ata',{a:3,w:99},T),ev('maldito.pasala',{i:'x',a:3},T),ev('maldito.chiva',{i:w.i,p:'4'},T),ev('maldito.falla',3,T)].some(V.vale),'lo raro tampoco entra aquí');
 {const t=con(w,{4:[...f3],3:[pas(5)],5:[de('hecha',w,50)]});nota(JSON.stringify(cu(t).pts)===JSON.stringify(cu(gira(Object.fromEntries(Object.entries(t).map(([k,v])=>[k,gira(v)])))).pts),'da igual en qué orden lleguen, también con normas')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

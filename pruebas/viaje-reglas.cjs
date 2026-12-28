@@ -5,14 +5,14 @@ const T0=Date.UTC(2026,11,27,10),H=36e5,ev=(k,x,t=T0+(++n)*1000)=>({i:(++n).toSt
 const f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m);
 nota(V.dia(f(27,23))===0&&V.dia(f(28,4,59))===0&&V.dia(f(28,5))===1&&V.dia(f(29,12))===2&&V.dia(f(26,12))===0&&V.dia(f(31,12))===2,'el día cambia a las cinco');
 nota(V.mezcla('a',9).sort().join()==='0,1,2,3,4,5,6,7,8'&&V.mezcla('a',9).join()===V.mezcla('a',9).join()&&V.mezcla('a',9).join()!==V.mezcla('b',9).join(),'barajar es estable y depende de la semilla');
-let a=ev('album.cromo',0),b=ev('album.cromo',0),c=cu({2:rec(a),3:rec(b)});nota(c.pts[2]===9&&c.pts[3]===6,'el primero en ver un cromo gana más');
-nota(cu({2:rec(a,ev('album.cromo',0))}).pts[2]===9,'un cromo repetido no cuenta');
-nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec()}).pts[2]===9,'con un «¡Mentira!» sigue valiendo');
-const no2=ev('n.no',a.i);c=cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(no2)});nota(c.pts[2]===0&&c.pts[3]===9&&c.noticias[0].fuera,'con dos se anula y el primero pasa a ser otro');
-nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(no2,ev('n.un',no2.i))}).pts[2]===9,'si uno se arrepiente, vuelve a valer');
-nota(cu({2:rec(a,ev('n.un',a.i)),3:rec(ev('n.un',b.i),b)}).pts[2]===0,'se puede quitar lo propio');nota(cu({2:rec(a),3:rec(ev('n.un',a.i))}).pts[2]===9,'nadie quita lo de otro');
+let a=ev('album.cromo',0),b=ev('album.cromo',0),c=cu({2:rec(a),3:rec(b)});nota(c.pts[2]===3&&c.pts[3]===2,'el primero en ver un cromo gana más');
+nota(cu({2:rec(a,ev('album.cromo',0))}).pts[2]===3,'un cromo repetido no cuenta');
+nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec()}).pts[2]===3,'con un «¡Mentira!» sigue valiendo');
+const no2=ev('n.no',a.i);c=cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(no2)});nota(c.pts[2]===0&&c.pts[3]===3&&c.noticias[0].fuera,'con dos se anula y el primero pasa a ser otro');
+nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(no2,ev('n.un',no2.i))}).pts[2]===3,'si uno se arrepiente, vuelve a valer');
+nota(cu({2:rec(a,ev('n.un',a.i)),3:rec(ev('n.un',b.i),b)}).pts[2]===0,'se puede quitar lo propio');nota(cu({2:rec(a),3:rec(ev('n.un',a.i))}).pts[2]===3,'nadie quita lo de otro');
 const g0=ev('n.gala',0,f(27,22)),tras=ev('album.cromo',1,f(27,23));c=cu({2:rec(a,tras),3:rec(b,g0)},f(27,23,30));
-nota(c.cerrados===1&&c.d===1&&c.resumen[0].reyes.join()==='2'&&c.pts[2]===9+10+9&&c.hoy[2]===9,'la Gala cierra el día, corona y lo que viene después es del siguiente');
+nota(c.cerrados===1&&c.d===1&&c.resumen[0].reyes.join()==='2'&&c.pts[2]===3+10+3&&c.hoy[2]===3,'la Gala cierra el día, corona y lo que viene después es del siguiente');
 nota(cu({2:rec(a),3:rec(b,g0,ev('n.gala',0,f(27,23)))},f(27,23,30)).cerrados===1,'dos Galas del mismo día son una');
 c=cu({2:rec(a),3:rec(b)},f(28,12));nota(c.cerrados===1&&c.d===1&&c.resumen[0].quien===null,'sin Gala, el día se cierra solo a las cinco');
 c=cu({2:rec(a),3:rec(b)},f(30,12));nota(!c.fin&&c.d===2,'el último día espera a la Gala final');c=cu({2:rec(a),3:rec(b,ev('n.gala',2,f(29,18)))},f(29,19));nota(c.fin&&c.cerrados===3,'la Gala final acaba el viaje');
@@ -23,10 +23,10 @@ nota(cu({2:rec(a),0:rec(ev('album.cromo',5))}).gente.join()==='2','solo cuentan 
 {const F=(x,t)=>ev('album.foto',x,t),K=V.deJuego('album').CROMOS,p=(...l)=>cu(Object.fromEntries(l.map((r,i)=>[i+2,rec(...r)]))).pts;
  let q=p([F(0),F(3),F(2)],[F(0),F(3),F(2)]);nota(q[2]===3+4+5&&q[3]===2+3+4,'foto: fácil 2, media 3, difícil 4, y 1 más al primero');
  nota(K.length===24&&K.every(k=>[2,3,4].includes(k[2]))&&K.reduce((a,k)=>a+k[2]+1,0)<=108,'24 cromos con su nivel, y todos juntos no pasan de los 108 del álbum de antes');
- q=p([ev('album.cromo',0),F(0)],[F(0)],[ev('album.cromo',0)]);nota(q[2]===9&&q[3]===2&&q[4]===6,'lo ganado antes no cambia, y la foto no lo cobra otra vez');
+ q=p([ev('album.cromo',0),F(0)],[F(0)],[ev('album.cromo',0)]);nota(q[2]===3&&q[3]===2&&q[4]===2,'un cromo de antes vale lo mismo que la foto, y la foto no lo cobra otra vez');
  nota(V.vale(F(23))&&![F(24),F(-1),F('0'),F(1.5),F(null),ev('album.cromo',12)].some(V.vale),'sin foto no se apuntan los cromos nuevos');
  const a=F(1),b=F(1);nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(ev('n.no',a.i))}).pts[3]===3&&cu({2:rec(a,ev('n.un',a.i)),3:rec(b)}).pts[3]===3,'con dos «¡Mentira!», o si lo quita, el primero pasa a ser otro')}
 /* puntos de salida y último día doble */
-{const a=ev('album.cromo',0,f(29,10)),g=ev('n.gala',2,f(29,12)),m=ev('album.cromo',1,f(27,12));let c=cu({2:rec(a,g),3:rec(m)},f(29,13)),r=c.resumen[2];nota(r.doble[2]===9&&!(3 in r.doble)&&c.pts[2]===9+9+10&&r.hoy[2]===9,'lo ganado el último día se suma dos veces, y lo de antes no');
- V.SALIDA=10;c=cu({2:rec(ev('n.hola',0)),3:rec(m)});nota(c.pts[2]===10&&c.hoy[2]===0&&c.pts[3]===19&&c.hoy[3]===9,'se sale con diez, que no cuentan como ganados')}
+{const a=ev('album.cromo',0,f(29,10)),g=ev('n.gala',2,f(29,12)),m=ev('album.cromo',1,f(27,12));let c=cu({2:rec(a,g),3:rec(m)},f(29,13)),r=c.resumen[2];nota(r.doble[2]===3&&!(3 in r.doble)&&c.pts[2]===3+3+10&&r.hoy[2]===3,'lo ganado el último día se suma dos veces, y lo de antes no');
+ V.SALIDA=10;c=cu({2:rec(ev('n.hola',0)),3:rec(m)});nota(c.pts[2]===10&&c.hoy[2]===0&&c.pts[3]===13&&c.hoy[3]===3,'se sale con diez, que no cuentan como ganados')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

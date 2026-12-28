@@ -65,7 +65,7 @@
  const SALIDAS=['Eso depende del día.','¿Y tú por qué preguntas tanto?','Más de lo que la gente cree.','Eso mejor no lo digo aquí.','Como a todo el mundo, supongo.','Yo diría que sí, pero no lo firmo.','Eso lo sabe cualquiera.','Por la tarde, sobre todo.','A mí me lo contaron de otra manera.','Barato no era.','Dos veces, y no quiero una tercera.','Que conteste otro, que lo vio mejor.','Ni mucho ni poco.','Con buen tiempo, sí.'];
 
  /* SENALA: a quien señala bien, si le pillan. LIBRE: a quien no se entera y no le pillan. BALA: si le pillan pero adivina lo que ha pasado */
- const SENALA=5,LIBRE=10,BALA=5,PREGUNTAS=2,RONDAS=5,MINIMO=4,TRAMPA=6,MOT='El que no se ha enterado',ID=/^[0-9a-f]{12}$/;
+ const SENALA=3,LIBRE=6,BALA=3,PREGUNTAS=2,RONDAS=5,MINIMO=4,TRAMPA=6,MOT='El que no se ha enterado',ID=/^[0-9a-f]{12}$/;
  const persona=p=>Viaje.GENTE.includes(p),obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),deR=x=>obj(x)&&typeof x.i==='string'&&ID.test(x.i)&&(x.p===undefined||persona(x.p));
  const juntos=l=>{const n=l.map(p=>U.nom(p));return n.length<2?n[0]||'':n.slice(0,-1).join(', ')+' y '+n[n.length-1]},pt=n=>n===1?'1 punto':n+' puntos';
 
