@@ -138,8 +138,8 @@
   /* quien la echó recupera lo suyo de lo que paga el otro: nunca más de lo que se ha cobrado de verdad */
   if(fin==='negada'){m.cobro=-paga(s,c,m.a,-multa(m),'Maldición sin cumplir');paga(s,c,m.de,Math.min(m.pag,m.cobro),'Maldición sin cumplir');s.cobarde[m.a]=1}
   if(fin==='nada')paga(s,c,m.de,m.pag,'Maldición devuelta')};
- /* la que le echaron a Elena el 28 hacia las seis y media era muy fácil y pidieron cambiarla: mismo apunte, otra norma de otro juego y la hora entera desde CAMBIA[1]. Lo que se apuntó con la vieja no cuenta */
- const CAMBIA=[Date.UTC(2026,11,28,17,11),Date.UTC(2026,11,28,17,45)],DURAS=[22,25,27,24],cambia=(a,t)=>a===6&&t>=CAMBIA[0]&&t<CAMBIA[1],vieja=(m,e)=>m.re&&e.t<m.t;
+ /* la que le echaron a Elena el 28 hacia las seis y media se quitó a petición de quien la echó: como si no se hubiera echado. La norma no vuelve a salir, porque ya la saben */
+ const QUITA=[Date.UTC(2026,11,28,17,11),Date.UTC(2026,11,28,17,44)];
  /* ---- las cuentas de las normas ---- */
  const viva=s=>Object.values(s.N).find(m=>m.fin===''),pasada=(m,t)=>t>=m.t+HORA,normaTxt=m=>`<b>${NORMAS[m.k][1]}</b>`;
  /* el castigo: una de las cartas de su nivel que no haya salido. Sale del apunte, para que no cambie al recontar */
@@ -175,20 +175,19 @@
    niega:{vale:esId,pasa(s,e,c){const m=una(s,c,e.x);if(!m||m.a!==e.p)return;acaba(s,c,m,'negada',e.p);c.noticia(e,`se ha negado a cumplir su maldición${m.cobro?` y paga ${puntos(m.cobro)}`:''}`,{pts:0})}},
    /* ---- normas ---- */
    lanza:{vale:x=>!!x&&typeof x==='object'&&Number.isInteger(x.k)&&x.k>=0&&x.k<NORMAS.length&&G.includes(x.a),
-    pasa(s,e,c){const{k,a}=e.x,p=e.p,n=FUERTE,v=viva(s);if(a===p||c.gente.length<3||!c.gente.includes(a)||s.normas[k]||s.cobarde[p]||hoy(s.echaN,p)>=echan(e.t)||!libre(s,a,e.t)||!c.pts[p]||v&&!pasada(v,e.t)||e.t>=NUEVO&&ocupa(s,e.t))return;
+    pasa(s,e,c){const{k,a}=e.x,p=e.p,n=FUERTE,v=viva(s);if(a===6&&e.t>=QUITA[0]&&e.t<QUITA[1]){s.normas[k]=1;return}if(a===p||c.gente.length<3||!c.gente.includes(a)||s.normas[k]||s.cobarde[p]||hoy(s.echaN,p)>=echan(e.t)||!libre(s,a,e.t)||!c.pts[p]||v&&!pasada(v,e.t)||e.t>=NUEVO&&ocupa(s,e.t))return;
      if(v)cierraN(s,c,v,'perdida',e.t);
      s.echaN[p]=hoy(s.echaN,p)+1;s.recN[a]=1;s.ult=a;const m={i:e.i,k,n,de:p,a,pag:-paga(s,c,p,-precio(e.t).norma,'Maldición'),t:e.t,d:c.d,fin:'',fallos:0,uf:0,visto:{[p]:1}};
      if(s.escudo[a]===1){s.escudo[a]=2;const r=Viaje.sorteo(c.cod+e.i,REBOTA)===0;s.escudos.push({de:p,a,k:0,rebote:r,d:c.d});
       if(!r)return c.noticia(e,`ha querido maldecir a ${nm(a)}, pero llevaba escudo`);
       castiga(s,c,m,p,a,e.t,true);return c.noticia(e,`ha querido maldecir a ${nm(a)} y le ha rebotado: se lleva un castigo`)}
-     s.normas[k]=1;if(cambia(a,e.t)){m.re=1;m.t=CAMBIA[1];m.visto={};m.k=DURAS.find(x=>!s.normas[x]&&NORMAS[x][0]!==NORMAS[k][0])??k;s.normas[m.k]=1}
-     s.N[e.i]=m;c.noticia(e,`ha maldecido a ${nm(a)} con <b>${JUEGO[NORMAS[m.k][0]][0]}</b>${m.re?'. Era muy fácil, así que se ha cambiado y empieza de cero':''}`)}},
-   visto:{vale:esId,pasa(s,e,c){const m=s.N[e.x];if(m&&m.a!==e.p&&!vieja(m,e))m.visto[e.p]=1}},
+     s.normas[k]=1;s.N[e.i]=m;c.noticia(e,`ha maldecido a ${nm(a)} con <b>${JUEGO[NORMAS[m.k][0]][0]}</b>`)}},
+   visto:{vale:esId,pasa(s,e,c){const m=s.N[e.x];if(m&&m.a!==e.p)m.visto[e.p]=1}},
    /* dos cómplices apuntan el mismo fallo: con menos de 45 segundos entre los dos, es uno */
    falla:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);/* en las nuevas, los intentos que quiera */if(!m||nueva(m)||m.a===e.p||pasada(m,e.t)||m.uf&&e.t-m.uf<45e3)return;m.uf=e.t;if(++m.fallos<INTENTOS)return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`cuenta el tercer fallo de ${nm(m.a)}. La norma era: ${normaTxt(m)}`)}},
-   pilla:{vale:esId,duda:true,dice(e,c){const m=c.est.maldito.N[e.x];return m?`dice que ${nm(m.a)} ha pillado la norma`:'dice que han pillado la norma'},pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a===e.p||vieja(m,e)||e.t>m.t+HORA+6e5)return;cierraN(s,c,m,'pillada',e.t);c.noticia(e,`${this.dice(e,c)}: ${normaTxt(m)}`)}},
-   rinde:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||vieja(m,e)||m.a!==e.p&&!pasada(m,e.t))return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`${m.a===e.p?'se rinde':`avisa de que a ${nm(m.a)} se le ha acabado la hora`}. La norma era: ${normaTxt(m)}`)}},
-   chiva:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.p),pasa(s,e,c){const m=normaDe(s,c,e.x.i),p=e.x.p;if(!m||vieja(m,e)||m.de!==e.p||p===m.a||p===m.de||!c.gente.includes(p))return;cierraN(s,c,m,'chivada',e.t);paga(s,c,p,-CHIVA,'Chivato');c.noticia(e,`acusa a ${nm(p)} de chivarse: la maldición de ${nm(m.a)} se deshace`)}},
+   pilla:{vale:esId,duda:true,dice(e,c){const m=c.est.maldito.N[e.x];return m?`dice que ${nm(m.a)} ha pillado la norma`:'dice que han pillado la norma'},pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a===e.p||e.t>m.t+HORA+6e5)return;cierraN(s,c,m,'pillada',e.t);c.noticia(e,`${this.dice(e,c)}: ${normaTxt(m)}`)}},
+   rinde:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a!==e.p&&!pasada(m,e.t))return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`${m.a===e.p?'se rinde':`avisa de que a ${nm(m.a)} se le ha acabado la hora`}. La norma era: ${normaTxt(m)}`)}},
+   chiva:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.p),pasa(s,e,c){const m=normaDe(s,c,e.x.i),p=e.x.p;if(!m||m.de!==e.p||p===m.a||p===m.de||!c.gente.includes(p))return;cierraN(s,c,m,'chivada',e.t);paga(s,c,p,-CHIVA,'Chivato');c.noticia(e,`acusa a ${nm(p)} de chivarse: la maldición de ${nm(m.a)} se deshace`)}},
    /* el castigo se le pasa a otro, una vez */
    pasala:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.a),pasa(s,e,c){const m=una(s,c,e.x.i),a=e.x.a;if(!m||m.a!==e.p||!m.castigo||m.pasado||m.lista||a===e.p||!c.gente.includes(a)||vivas(s,a).length||c.pts[e.p]<PASALA)return;paga(s,c,e.p,-PASALA,'Pásala');m.pasado=e.p;m.a=a;m.t=e.t;c.noticia(e,`le pasa su castigo a ${nm(a)}`)}},
    ata:{vale:x=>!!x&&typeof x==='object'&&G.includes(x.a)&&Number.isInteger(x.w)&&x.w>=0&&x.w<PALABRAS.length,pasa(s,e,c){const{a,w}=e.x,p=e.p;if(a===p||!c.gente.includes(a)||s.ataN[p]||s.recL[a]||c.pts[p]<precio(e.t).lengua)return;s.ataN[p]=1;s.recL[a]=1;paga(s,c,p,-precio(e.t).lengua,'Lengua atada');s.L[e.i]={i:e.i,de:p,a,w,t:e.t,d:c.d,n:0,gana:0,u:0};c.noticia(e,`le ata la lengua a ${nm(a)}: una hora sin decir <b>«${PALABRAS[w]}»</b>`)}},
