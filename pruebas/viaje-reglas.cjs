@@ -1,5 +1,6 @@
 /* Las cuentas del viaje, sin navegador.   node pruebas/viaje-reglas.cjs */
 const V=require('../viaje-nucleo.js');require('../viaje-album.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const T0=Date.UTC(2026,11,27,10),H=36e5,ev=(k,x,t=T0+(++n)*1000)=>({i:(++n).toString(16).padStart(12,'0'),k,x,t}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e])),cu=(o,t=T0+5*H)=>V.cuenta(o,'ABCDEF',t);
 const f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m);
 nota(V.dia(f(27,23))===0&&V.dia(f(28,4,59))===0&&V.dia(f(28,5))===1&&V.dia(f(29,12))===2&&V.dia(f(26,12))===0&&V.dia(f(31,12))===2,'el día cambia a las cinco');
@@ -18,4 +19,7 @@ c=cu({2:rec(a),3:rec(b)},f(30,12));nota(!c.fin&&c.d===2,'el último día espera 
 nota(JSON.stringify(cu({2:rec(a),3:rec(b),4:rec(no2)}).pts)===JSON.stringify(cu({4:rec(no2),3:rec(b),2:rec(a)}).pts),'da igual en qué orden lleguen');
 nota(![{},null,{i:'x',k:'album.cromo',x:0,t:1},ev('album.cromo',99),ev('album.cromo','0'),ev('album.toString',0),ev('n.toString',0),ev('n.gala',3),{...a,t:'1'},{...a,k:'<b>'}].some(V.vale)&&[a,g0,no2].every(V.vale),'los apuntes raros no entran');
 nota(cu({2:rec(a),0:rec(ev('album.cromo',5))}).gente.join()==='2','solo cuentan los siete');
+/* puntos de salida y último día doble */
+{const a=ev('album.cromo',0,f(29,10)),g=ev('n.gala',2,f(29,12)),m=ev('album.cromo',1,f(27,12));let c=cu({2:rec(a,g),3:rec(m)},f(29,13)),r=c.resumen[2];nota(r.doble[2]===9&&!(3 in r.doble)&&c.pts[2]===9+9+10&&r.hoy[2]===9,'lo ganado el último día se suma dos veces, y lo de antes no');
+ V.SALIDA=10;c=cu({2:rec(ev('n.hola',0)),3:rec(m)});nota(c.pts[2]===10&&c.hoy[2]===0&&c.pts[3]===19&&c.hoy[3]===9,'se sale con diez, que no cuentan como ganados')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

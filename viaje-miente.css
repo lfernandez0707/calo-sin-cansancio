@@ -1,0 +1,10 @@
+/* El Cuñado Miente */
+.mi-voy{background:var(--yel)}.mi-voy h2{color:var(--ink)}.mi-voy .cuenta{color:var(--ink)}
+.mi-voto .bt{min-height:76px;font:400 1.2em var(--tit)}
+.mi-quien{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.mi-quien .cara{background:var(--cr);border:3px solid var(--ink)}
+.mi-alto{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}.mi-alto>b:first-child{font-size:1.1em}
+.mi-sello{flex:none;padding:.1em .5em .15em;border:4px solid;border-radius:12px;background:#fff;font:400 1.3em/1.2 var(--tit)}.mi-sello.si{color:#2a6334}.mi-sello.no{color:var(--red)}
+.mi-carta{display:grid;gap:14px;padding:14px 12px;border:3px solid var(--ink);border-radius:14px;background:#fffdf2}
+.mi-guion{display:grid;gap:10px;font-size:1.12em;line-height:1.35}.mi-remate{padding-top:12px;border-top:2px dashed #1b120c66}
+.mi-caras{display:flex;flex-wrap:wrap;gap:8px 12px}.mi-caras>span{display:grid;justify-items:center;gap:2px}.mi-caras .cara{width:46px;height:46px;background:var(--cr);border:2px solid var(--ink)}.mi-caras small{font-size:.78em;font-weight:800;line-height:1.1}.mi-caras.gris .cara{filter:grayscale(1)}
+.mi-vieja{border-top:2px solid #1b120c2b;padding-top:8px}.mi-vieja summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;cursor:pointer;list-style:none}.mi-vieja summary::-webkit-details-marker{display:none}.mi-vieja summary::after{content:'+';font:400 1.5em var(--tit);color:var(--teal)}.mi-vieja[open] summary::after{content:'−'}.mi-vieja .cara{width:44px;height:44px}.mi-vieja b,.mi-vieja small{display:block;line-height:1.15}.mi-vieja p{margin:6px 0 10px}

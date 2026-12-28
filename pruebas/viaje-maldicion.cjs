@@ -1,5 +1,6 @@
 /* Las reglas de La Maldición, sin navegador.   node pruebas/viaje-maldicion.cjs */
 const V=require('../viaje-nucleo.js');require('../viaje-album.js');require('../viaje-maldicion.js');let mal=0,n=0;const nota=(ok,x)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+x)};
+Viaje.SALIDA=0;/* las cuentas de aquí, desde cero */
 const T=Date.UTC(2026,11,27,11),M=6e4,J=V.deJuego('maldito'),CA=J.CARTAS;
 const ev=(k,x,t)=>({i:(++n).toString(16).padStart(12,'0'),k,x,t}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e])),cu=(o,t=T+300*M)=>V.cuenta(o,'ABCDEF',t),p=(o,...a)=>cu(o,...a).pts,s=(o,...a)=>cu(o,...a).est.maldito;
 const rico=(i,k=2)=>Array.from({length:k},(_,j)=>ev('album.cromo',i*2+j,T+j)),echa=(c,a,m=10)=>ev('maldito.echa',{c,a},T+m*M),de=(k,e,m=30)=>ev('maldito.'+k,e.i,T+m*M),esc=(m=5)=>ev('maldito.escudo',0,T+m*M),gala=(m,d=0)=>ev('n.gala',d,T+m*M);
