@@ -47,7 +47,7 @@ const Viaje=(()=>{
   const avanza=t=>{while(c.cerrados<DIAS.length&&t>=finDe(c.d)){if(c.cerrados===c.d)cierra(finDe(c.d),null);abre(c.d+1)}};
   abre(0);
   for(const e of ap){
-   avanza(e.t);const[g,k]=parte(e.k);if(quita.has(e.i)&&(g!=='n'&&(deJuego(g)?.tipos[k]||{}).quita))continue;
+   avanza(e.t);const[g,k]=parte(e.k);if(quita.has(e.i)&&(g!=='n'&&(deJuego(g)?.tipos[k]||{}).quita)){const j=deJuego(g);/* el juego puede recordar lo que se quitó */if(j.quitado&&c.cerrados<DIAS.length)j.quitado(c.est[g],e);continue}
    if(g==='n'){if(k==='gala'&&e.x===c.d&&c.cerrados===c.d&&gente.length>1){cierra(e.t,e.p);if(c.d<DIAS.length-1)abre(c.d+1)}continue}
    const j=deJuego(g);if(!j||c.cerrados>=DIAS.length)continue;const T=j.tipos[k],no=[...dudas[e.i]||[]],fuera=!!T.duda&&no.length>=DUDAN,n=c.noticias.length;
    /* anulado por «¡Mentira!»: no llega al juego, solo sale tachado */

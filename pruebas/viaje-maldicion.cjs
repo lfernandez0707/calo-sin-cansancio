@@ -82,4 +82,8 @@ x=cu(con(w,{4:[...f3,de('hecha',w,40),gala(100)]}));const Z=x.resumen[0].escenas
 nota(!x.noticias.some(q=>q.k==='maldito.lanza'&&/Una vez cabe/.test(q.html))&&!J.tarjeta(cu(con(w)).est.maldito,cu(con(w)),3).x.includes('Una vez'),'el maldito no puede leer la norma por ahí');
 nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(10,3),la(-1,3),la('0',3),la(0,9),ev('maldito.lanza',null,T),ev('maldito.ata',{a:3,w:99},T),ev('maldito.pasala',{i:'x',a:3},T),ev('maldito.chiva',{i:w.i,p:'4'},T),ev('maldito.falla',3,T)].some(V.vale),'lo raro tampoco entra aquí');
 {const t=con(w,{4:[...f3],3:[pas(5)],5:[de('hecha',w,50)]});nota(JSON.stringify(cu(t).pts)===JSON.stringify(cu(gira(Object.fromEntries(Object.entries(t).map(([k,v])=>[k,gira(v)])))).pts),'da igual en qué orden lleguen, también con normas')}
+/* precios nuevos desde el 28 a mediodía; lo de antes, a su precio */
+{const H=Date.UTC(2026,11,28,11),v=(k,x,t,cajas)=>{const g=Array.from({length:cajas},(_,j)=>ev('caja.da',j,T+j)),r=m=>V.cuenta({2:rec(...g,...m),3:rec(),4:rec()},'ABCDEF',H+9*M).pts[2];return r([])-r([ev(k,x,t)])};
+ for(const[k,x,y,z]of[['maldito.lanza',{k:0,a:3},10,30],['maldito.escudo',0,4,20],['maldito.ata',{a:3,w:0},10,15]])nota(v(k,x,H-M,9)===y&&v(k,x,H+M,9)===z,`${k}: ${y} antes del cambio y ${z} después`);
+ nota(v('maldito.escudo',0,H+M,0)===0&&v('maldito.ata',{a:3,w:0},H+M,0)===0,'sin llegar al precio nuevo no se compra')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

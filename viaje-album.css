@@ -1,15 +1,14 @@
 /* El álbum: las tres páginas, las fotos pegadas y la cámara */
-.al-n0{--n:#34567a}.al-n1{--n:#2f6a55}.al-n2{--n:#9a6a24}.al-n3{--n:#8f3a26}
+.al-n1{--n:#2f6a55}.al-n2{--n:#9a6a24}.al-n3{--n:#8f3a26}
 /* la tapa: cuántos llevas, de un vistazo */
 .al-cab{display:flex;justify-content:space-between;align-items:end;gap:10px}.al-cab strong{font:400 4em/.9 var(--tit)}.al-cab h2{display:none}.al-cab small{margin-left:.35em;font:700 .4em var(--txt);}
-.al-tira{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}.al-tira i{height:18px;border-radius:4px;background:#fff3}.al-tira .si{background:var(--yel)}
+.al-tira{display:flex;gap:4px}.al-tira i{height:18px;border-radius:5px;background:#fff3;overflow:hidden}.al-tira u{display:block;height:100%;background:var(--yel)}.dib .al-e,b.al-e{font-family:var(--txt);font-size:42px;line-height:1.2;opacity:1}b.al-e{font-size:min(30vw,18vh)}.cromo:not(.si) .al-e{filter:grayscale(1) opacity(.6)}
 .al-mas{display:flex;align-items:center;gap:8px;line-height:1.2}.al-mas b{flex:none;padding:.05em .45em .12em;border:0;border-radius:99px;background:var(--yel);font:400 1.05em/1.3 var(--tit)}
 /* cada nivel, una página con su cinta */
 .al-pag{padding-top:0;gap:18px;overflow:hidden}.al-pag header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:0 -18px;padding:14px 18px;background:var(--n);color:var(--cr)}.al-pag h3{margin:0;font:400 1.3em/1.1 var(--tit)}.al-pag header b{padding:.1em .6em .15em;border-radius:99px;background:var(--cr);color:var(--n);white-space:nowrap}.al-pag header span{grid-column:1/-1;font-size:.86em;line-height:1.2}
 .al-pag .album{gap:18px 12px}
 /* los sitios para ver, uno por línea: llevan dirección y horario */
 .al-pag h4{margin:0 0 -6px;font:400 1.08em/1.15 var(--tit)}.al-pag .al-sitios{grid-template-columns:minmax(0,1fr);gap:14px}.al-sitios .cromo{grid-template-columns:76px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:3px 12px;text-align:left;align-items:start}.al-sitios .dib{grid-area:1/1/3/2}.al-sitios .cromo b{grid-area:1/2;font-size:1em}.al-sitios .cromo small{grid-area:2/2;font-size:.88em;line-height:1.22}.al-sitios .al-cam{grid-area:1/3/3/4;align-self:center}.al-sitios .cromo.con::before{left:38px;width:36px}
-.al-v{padding:.02em .5em .08em;border-radius:99px;background:var(--n);color:var(--cr);font-style:normal;font-weight:700;white-space:nowrap}
 /* lo que falta es un hueco que pide foto */
 .en-album .al-pag .cromo .dib{background:color-mix(in srgb,var(--n) 9%,#fff);box-shadow:none}.al-pag .cromo:not(.si) .dib img{filter:brightness(0) opacity(.22)}.en-album .al-pag .cromo.si .dib{background:#fff;box-shadow:0 5px 14px #0004}
 .al-pag .cromo>.dib{border-color:color-mix(in srgb,var(--n) 65%,#0000)}.al-cam{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:34px;height:34px;margin-top:1px;border:3px solid var(--card);border-radius:50%;background:var(--n)}.al-cam svg,#al-cam svg{width:19px;height:19px;fill:none;stroke:var(--cr);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.cromo:active .al-cam{transform:scale(.88)}

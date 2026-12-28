@@ -32,13 +32,18 @@ Con dos «¡Mentira!» lo apuntado no cuenta y quien lo apuntó pierde `Viaje.MI
 Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota. Ni el Diario ni la Gala cuentan quién ha muerto ni quién ha sido: solo quién gana la ronda. Antes sale `crimen()` (`viaje-asesino.js`), también a quien mata: 4,2 s, sin sonido, se salta tocando. Cada objeto tiene su dibujo y su forma de morir en `ARMAS`, en el orden de `OBJETOS`.
 
 ## El álbum
+Quien quita un sitio y lo vuelve a poner cobra 1 menos (`REPITE`); el núcleo avisa al juego de lo quitado con `quitado(s,e)`.
+César Augusto (5) solo cuenta con foto: los `album.cromo` de ese sitio no dan puntos ni puesto.
 Qué sitio ha encontrado cada uno no lo ven los demás hasta que acaba el viaje (se tapa en `saca()`, en `viaje.js`), y por eso esos apuntes no llevan «¡Mentira!». Al conseguirlo se dice si alguien llegó antes, sin decir quién.
-Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 32 suman 61 puntos, o 93 si eres siempre el primero.
-- Del 24 en adelante llevan dirección y horario: van juntos en su página (`SITIOS`), con sus puntos al lado.
+Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 64 (18 fáciles, 30 medios y 16 difíciles) suman 126 puntos, o 190 si eres siempre el primero.
+- Todos van en la página de su nivel. Del 24 en adelante llevan grupo (`GRUPOS`: sitios, detalles escondidos, comer y beber, muy de aquí) y salen en lista debajo de los que tienen dibujo, con un emoji.
 - `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
 - La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
 - La foto (1000 px como mucho, JPEG) se guarda solo en ese móvil: IndexedDB `calo-album`, clave `viaje/persona/cromo`. Quitar el cromo la borra, también desde el Diario. Si no cabe, el cromo cuenta y la foto se ve hasta cerrar la página.
-- Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su número.
+- Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su emoji, el quinto dato.
+
+## Los precios de La maldición
+Desde `SUBE` (28 de diciembre) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
 
 ## Los puntos
 Cada uno sale con `Viaje.SALIDA` (10), que no cuentan como ganados. Lo ganado el último día se suma otra vez al cerrar la Gran Final (`resumen[2].doble`). Como mucho dos escenas por juego y día en la Gala.

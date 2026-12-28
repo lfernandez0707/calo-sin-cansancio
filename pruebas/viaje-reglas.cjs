@@ -22,11 +22,15 @@ nota(cu({2:rec(a),0:rec(ev('album.cromo',5))}).gente.join()==='2','solo cuentan 
 /* el álbum con foto: 1, 2 o 3 según lo difícil que sea, y 1 más al primero. Los apuntes de antes (album.cromo) valen lo que valían */
 {const F=(x,t)=>ev('album.foto',x,t),K=V.deJuego('album').CROMOS,p=(...l)=>cu(Object.fromEntries(l.map((r,i)=>[i+2,rec(...r)]))).pts;
  let q=p([F(0),F(3),F(2)],[F(0),F(3),F(2)]);nota(q[2]===2+3+4&&q[3]===1+2+3,'foto: fácil 1, media 2, difícil 3, y 1 más al primero');
- nota(K.length===32&&K.every((k,i)=>[1,2,3].includes(k[2])&&(i<24?k.length===3:[0,1].includes(k[3])))&&K.reduce((a,k)=>a+k[2]+1,0)===93&&K.slice(24).map(k=>k[2]).join('')==='21312323'&&new Set(K.map(k=>k[0])).size===32,'32 cromos con su nivel, sin repetir, y todos juntos 93 como mucho');
+ nota(K.length===64&&K.every((k,i)=>[1,2,3].includes(k[2])&&(i<24?k.length===3:k.length===5&&[0,1,2,3].includes(k[3])))&&K.slice(24,32).map(k=>k[2]).join('')==='21312323'&&new Set(K.map(k=>k[0])).size===64,'64 cromos con su nivel, sin repetir');
  q=p([ev('album.cromo',0),F(0)],[F(0)],[ev('album.cromo',0)]);nota(q[2]===2&&q[3]===1&&q[4]===1,'un cromo de antes vale lo mismo que la foto, y la foto no lo cobra otra vez');
  q=p([F(24),F(31)],[F(24)]);nota(q[2]===3+4&&q[3]===2,'los sitios con dirección puntúan como los demás');
- nota(V.vale(F(23))&&V.vale(F(31))&&![F(32),F(-1),F('0'),F(1.5),F(null),ev('album.cromo',12)].some(V.vale),'sin foto no se apuntan los cromos nuevos');
+ nota(V.vale(F(23))&&V.vale(F(63))&&![F(64),F(-1),F('0'),F(1.5),F(null),ev('album.cromo',12)].some(V.vale),'sin foto no se apuntan los cromos nuevos');
  const a=F(1),b=F(1);nota(cu({2:rec(a),3:rec(b,ev('n.no',a.i)),4:rec(ev('n.no',a.i))}).pts[3]===2&&cu({2:rec(a,ev('n.un',a.i)),3:rec(b)}).pts[3]===2,'con dos «¡Mentira!», o si lo quita, el primero pasa a ser otro')}
+/* César Augusto, solo con foto */
+{const a=ev('album.cromo',5,f(27,18)),b=ev('album.foto',5,f(28,10)),d=ev('album.foto',5,f(28,11)),c=cu({2:rec(a,d),3:rec(b),4:rec(ev('album.cromo',5,f(27,19)))},f(28,12)),A=c.est.album;nota(c.hoy[2]===2&&c.hoy[3]===3&&c.pts[4]===0&&A.primero[5]===3&&!(5 in(A.de[4]||{})),'César Augusto: lo de ayer sin foto no cuenta, y el orden es el de las fotos')}
+/* quitar y volver a poner */
+{const a=ev('album.cromo',3,f(27,18)),b=ev('album.foto',3,f(28,10)),u=ev('n.un',a.i,f(28,9)),h=o=>cu(o,f(28,12)).hoy;nota(h({2:rec(a,u)})[2]===0,'quitar un sitio resta sus puntos');nota(h({2:rec(a,u,b)})[2]===2,'si se vuelve a poner, vale uno menos');nota(h({2:rec(a,u,b),3:rec(ev('album.foto',3,f(28,9)))})[2]===1,'y sin el extra si otra persona llegó antes');nota(h({2:rec(b)})[2]===3,'quien no ha quitado nada cobra entero');const x=ev('album.foto',0,f(28,8));nota(h({2:rec(x,ev('n.un',x.i,f(28,9)),ev('album.foto',0,f(28,10))),3:rec(ev('album.foto',0,f(28,9)))})[2]===0,'y nunca resta')}
 /* mentir cuesta uno */
 {const a=ev('album.foto',5),d=ev('album.foto',0,f(27,9)),c=cu({2:rec(d,a),3:rec(ev('n.no',a.i)),4:rec(ev('n.no',a.i))});nota(c.pts[2]===2-1&&c.noticias.find(x=>x.i===a.i).pts===-1,'con dos «¡Mentira!» no cuenta y se pierde un punto');nota(cu({2:rec(a),3:rec(ev('n.no',a.i)),4:rec(ev('n.no',a.i))}).pts[2]===0,'sin puntos no se baja de cero');nota(cu({2:rec(d,a,ev('n.un',a.i)),3:rec(ev('n.no',a.i)),4:rec(ev('n.no',a.i))}).pts[2]===2,'si lo quita quien lo apuntó, no pierde nada')}
 /* puntos de salida y último día doble */
