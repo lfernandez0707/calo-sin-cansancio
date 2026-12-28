@@ -2,8 +2,8 @@
 .qte{position:relative;width:var(--l);height:var(--l);margin:auto;--l:min(60vw,46vh);flex:none}
 .qte>svg,.qtf{position:absolute;left:0;width:100%}.qte>svg{bottom:0;height:auto;overflow:visible}
 .qtf{top:0;height:78%;overflow:hidden}.qtf>*{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translate(-50%,110%);visibility:hidden}
-.qtf>.qt-cunado{height:100%}
-.qte[data-s=calcetin] .qt-calcetin,.qte[data-s=reno] .qt-reno,.qte[data-s=carbon] .qt-carbon,.qte[data-s=nieve] .qt-nieve,.qte[data-s=bola] .qt-bola,.qte[data-s=cunado] .qt-cunado{visibility:visible;transform:translate(-50%,0);animation:qtsube .11s steps(3,jump-start)}
+.qtf>.qt-cunado,.qtf>.qt-sombra{height:100%}.qtf>.qt-sombra{filter:brightness(0) opacity(.88)}
+.qte[data-s=calcetin] .qt-calcetin,.qte[data-s=pato] .qt-pato,.qte[data-s=gato] .qt-gato,.qte[data-s=tostada] .qt-tostada,.qte[data-s=pez] .qt-pez,.qte[data-s=sombra] .qt-sombra,.qte[data-s=cunado] .qt-cunado{visibility:visible;transform:translate(-50%,0);animation:qtsube .11s steps(3,jump-start)}
 @keyframes qtsube{from{transform:translate(-50%,55%)}}
 .qtt{transform-origin:12% 45%}.qte:not([data-s=""],[data-s=cuenta]) .qtt{transform:translate(-9%,-24%) rotate(-24deg)}
 .qte:is([data-s=""],[data-s=cuenta])>svg{animation:qttiembla .34s steps(2,jump-none) infinite alternate}
@@ -13,10 +13,16 @@
 /* tele */
 .card.qtk{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;text-align:center}.qtk .qte{--l:calc(var(--z)*42vh);margin:calc(var(--z)*9vh) 0 0}.qtx{flex:0 1 44vw}.qtx p{margin:.4em 0 0}
 .entele .qtx .ans{font-size:calc(var(--z)*min(10vh,5.7vw));line-height:1.1;white-space:nowrap}body:has(.qth) #actor{display:none}.qtk:has([data-s=cunado]){background:var(--yel)}
+/* en la tele, el regalo en 3D (sin 3D, el dibujo) */
+.qt3{position:relative;flex:none;width:calc(var(--z)*50vh);height:calc(var(--z)*50vh)}.qt3>canvas{position:absolute;inset:0;width:100%;height:100%;border:5px solid var(--ink);border-radius:24px;box-sizing:border-box}.qtk .qt3>.qte{margin:0;--l:calc(var(--z)*50vh)}.qt3:has(>canvas)>.qte{position:absolute;inset:0;pointer-events:none}.qt3:has(>canvas)>.qte>:not(.qtn){visibility:hidden!important}
+/* en la tele, las caras de quien ya ha pulsado */
+.qtv{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:calc(var(--z)*12vh);margin-top:2vh}.qtv span{display:grid;justify-items:center;gap:2px;animation:qtv .3s ease-out both}.qtv span>svg,.qtv span>img{width:calc(var(--z)*8vh);height:calc(var(--z)*8vh);border:4px solid var(--ink);border-radius:50%;background:var(--c);overflow:hidden}
+.qtv b{font:800 calc(var(--z)*2.6vh)/1 var(--txt);padding:3px 8px;border:3px solid var(--ink);border-radius:99px;background:#fff6dc}.qtv .mal b{background:var(--red);color:#fff}.qtv .mal>:first-child{filter:grayscale(1)}.qtv .uno b{background:var(--yel)}
+@keyframes qtv{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
 /* móvil: todo el botón es la caja */
 .qtb{display:grid;align-content:center;justify-items:center;gap:6px;width:100%;min-height:min(62vh,560px);padding:54px 8px 14px;border:6px solid var(--ink);border-radius:26px;background:#1f6f78;color:#fff6dc;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .qtb .qte{--l:min(70vw,40vh,360px);pointer-events:none}.qtb strong{font:400 min(11.5vw,9vh,60px)/1.1 var(--tit);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
 .qtb strong+strong,.qtb.ya strong{display:none}.qtb.ya strong+strong{display:block}.qtb.ya{background:#c8281c}
 .qtp{text-align:center;margin:8px 0 0}.qtz{text-align:center}.qtz.mal h2{color:var(--red)}
 @media (orientation:landscape) and (max-height:500px){.enmovil .qtb{min-height:70vh;padding-top:40px}.qtb .qte{--l:min(50vh,300px)}}
-@media (prefers-reduced-motion:reduce){.qte *,.qte>svg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.qte *,.qte>svg,.qtv span{animation:none!important}}

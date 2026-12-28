@@ -121,7 +121,7 @@ class Sala{
    if(J==='time'&&a!==String(it.a))this.falla(`${donde}: sale ${a} y era ${it.a}`);if(J==='cerca'&&a!==G.d.sol)this.falla(`${donde}: sale ${a} y era ${G.d.sol}`);
    if((J==='quien'||J==='bicho')&&(a!==G.d.sol||Object.values(G.d.votos).reduce((x,y)=>x+y,0)!==Object.keys(R).length))this.falla(donde+': los votos no cuadran');
    for(const r of this.robots){const id=r.M&&r.M.id,di=(r.dicho||{})[J==='bicho'?this.kVoto:G.k]||[],v=R[id];if(v===undefined)continue;
-    const mismo=x=>J==='maletin'||J==='encuesta'||J==='cuela'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&J!=='crono'&&J!=='quieto'&&J!=='asoma'&&J!=='golf'&&J!=='rosco'&&J!=='letras'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
+    const mismo=x=>J==='maletin'||J==='encuesta'||J==='cuela'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&J!=='crono'&&J!=='quieto'&&J!=='asoma'&&J!=='golf'&&J!=='rosco'&&J!=='letras'&&J!=='duelo'&&J!=='ninja'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
     if(J==='cerca'&&!fl.some(t=>t.startsWith(r.nombre)&&t.replace(/\D/g,'').includes(String(v))))this.falla(`${donde}: la cifra de ${r.nombre} no sale bien`);
     const E=r.E;if(E&&E.k===G.k&&E.fase==='reveal'&&(((E.d.pts||{})[id]||0)!==(pts[id]||0)||r.yo.si!==G.j[id].s))this.falla(`${donde}: ${r.nombre} ve otros puntos en su móvil`)}
    const fi=q('#fichas .fi');if(fi.length!==this.n)this.falla(`${donde}: el marcador enseña ${fi.length} de ${this.n}`);
@@ -748,6 +748,11 @@ const CASOS={
  'isla-fiesta':{t:'La isla con trineos, bolos y sumo',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['trineo','bolos','sumo'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'sumo-lento':{t:'El sumo sin el hilo directo, todo por internet',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['sumo'];pintar();emitir()",juegos:['sumo']}},
  helados:{t:'La torre de helado con cinco móviles y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['helados'];pintar();emitir()",juegos:['helados']}},
+ pesca:{t:'La pesca con cinco móviles, por el hilo directo y con mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['pesca'];pintar();emitir()",juegos:['pesca']}},
+ 'pesca-lento':{t:'La pesca sin el hilo directo, todo por internet, con un móvil por equipo',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['pesca'];pintar();emitir()",juegos:['pesca']}},
+ duelo:{t:'El duelo con cinco móviles que juegan con el dedo y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['duelo'];pintar();emitir()",juegos:['duelo']}},
+ ninja:{t:'El ninja de la fruta con cuatro móviles que cortan con el dedo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['ninja'];pintar();emitir()",juegos:['ninja']}},
+ fantasmas:{t:'Los fantasmas con cinco móviles y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['fantasmas'];pintar();emitir()",juegos:['fantasmas']}},
  sumo:{t:'El sumo con seis móviles, por el hilo directo',n:6,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['sumo'];pintar();emitir()",juegos:['sumo']}},
  'padel-lento':{t:'El pádel sin el hilo directo, todo por internet',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['padel'];pintar();emitir()",juegos:['padel']}},
  'isla-golf':{t:'La isla con el minigolf y el pádel',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['golf','padel'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
@@ -770,7 +775,7 @@ const CASOS={
   c.marco.contentWindow.__vieja=1;c.marco.contentWindow.location.reload();await hasta(()=>!c.marco.contentWindow.__vieja&&c.q('.qtb .qte'),9000,'el móvil recargado vuelve al regalo');
   if(await hasta(()=>[b,d].every(r=>ve(r)==='cunado'),16000,'sale el cuñado')){comprueba(!!b.q('.qtb.ya'),'y el móvil dice ¡YA!');await pausa(250);toca(b,'[data-quieto]');await pausa(200);toca(d,'[data-quieto]');toca(c,'[data-quieto]');
    await hasta(()=>res(b)&&res(d),3000);const x=res(b).ms,y=res(d).ms;comprueba(x>=200&&x<700&&y>x+120&&y<1200,'tiempos medidos en el móvil: '+x+' y '+y);
-   await enFase(s,'reveal');const p=G().d.pts;comprueba(p[b.M.id]>p[d.M.id]&&!p[a.M.id],'más turrones a quien antes; quien picó, nada '+JSON.stringify(p));
+   await enFase(s,'reveal');s.vigila()/* que apunte la ronda antes de anular: si no, puede verla ya corregida */;const p=G().d.pts;comprueba(p[b.M.id]>p[d.M.id]&&!p[a.M.id],'más turrones a quien antes; quien picó, nada '+JSON.stringify(p));
    T("Mando.abre();Mando.haz.anu('"+b.M.id+"')");await pausa(400);const p2=G().d.pts;comprueba(!p2[b.M.id]&&p2[d.M.id]>=p[d.M.id],'anular a la primera respuesta reparte otra vez '+JSON.stringify(p2));T("Mando.haz.anu('"+b.M.id+"')");await pausa(300);comprueba(G().d.pts[b.M.id]===p[b.M.id],'y quitar la anulación lo deja igual');T('Mando.sigue()')}
   /* cambiar por otra: la misma ronda con otro guion */
   await hasta(()=>G().fase==='jugar'&&G().ronda===2,20000,'la segunda ronda llega sola');const g1=JSON.stringify(G().d.a),k1=G().k;T('cambiar()');await pausa(500);comprueba(G().ronda===2&&G().k!==k1&&JSON.stringify(G().d.a)!==g1&&!Object.keys(G().resp).length,'cambiar por otra: misma ronda, otro guion');

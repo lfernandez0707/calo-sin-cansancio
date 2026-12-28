@@ -1,0 +1,65 @@
+/* los juegos de saber y calcular: el plató (plato.js) y lo propio de «El que más se acerque», TimeGuesser y «Reto relámpago» (saber.js) */
+.entele .juego>.plato{grid-column:1/-1;position:relative;height:clamp(78px,14vh,190px);margin-block:-.4vh;border:4px solid var(--ink);border-radius:16px;overflow:hidden;background:linear-gradient(#3a2c55,#1b1430)}
+.plato>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:699px),(max-width:860px) and (max-aspect-ratio:3/2),(max-width:860px) and (max-height:395px){.entele .juego>.plato{display:none}}
+/* con carteles: más alta; los concursantes arriba y cada fila, en el frente de su atril */
+.entele .juego>.plato.con{height:clamp(116px,20.5vh,280px)}
+/* con los carteles hace falta sitio: el marcador del juego, más bajito */
+.entele .juego:has(>.plato.con)>.rdt{font-size:min(1.3vw,2.25vh);padding-block:.1em .16em;border-width:3px}.entele .juego:has(>.plato.con){gap:.8vh}
+.plato .carteles{position:absolute;inset:auto 0 6px;height:46%}.plato .carteles .fl>b{padding-right:2.6em}
+.plato .carteles .fl{position:absolute;bottom:0;transform:translateX(-50%);box-sizing:border-box;height:100%;margin:0;display:grid;grid-template:"b" auto "s" 1fr "e" auto/minmax(0,1fr);align-items:center;gap:0;padding:.2em .45em;border:3px solid var(--ink);border-radius:12px;background:#fff8e6;color:var(--ink);box-shadow:inset 0 -.35em 0 var(--c);font-size:clamp(12px,2.3vh,30px);line-height:1.05;animation:cartel .45s cubic-bezier(.2,1.6,.4,1) calc(var(--i,0)*.12s) both}
+.plato .carteles .fl>b{grid-area:b;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c);filter:brightness(.8)}
+.plato .carteles .fl>span{grid-area:s;font:900 1.55em/1 var(--tit,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.plato .carteles .fl>i{position:absolute;top:-.6em;right:-.35em;z-index:2;font-style:normal;font-weight:900;font-size:1.3em;padding:.12em .35em;border:3px solid var(--ink);border-radius:99px;background:#f0b428;color:var(--ink)}
+.plato .carteles .fl>em{grid-area:e;font-size:.8em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.plato .carteles .fl.gana{background:#f4ffe8;box-shadow:inset 0 -.35em 0 var(--c),0 0 0 3px #f0b428}
+.plato .carteles .fl:is(.pasa,.atras.pasa){background:#f3e2dc}.plato .carteles .fl.pasa span{text-decoration:line-through;text-decoration-thickness:.12em}
+.plato .carteles .fl.lg>span{font-size:1.15em}.plato .carteles .fl.lg2>span{font-size:.95em;white-space:normal;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@keyframes cartel{from{transform:translateX(-50%) translateY(115%) rotate(-6deg)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.plato .carteles .fl{animation:none}}
+/* ---- la recta de «El que más se acerque» ---- */
+.recta{position:relative;width:100%;height:calc(max(.6,var(--z))*3.9em);margin:0;font-size:calc(max(.8,var(--z))*1.15em)}
+.recta .rl{position:absolute;left:3%;right:3%;bottom:.9em;height:.32em;border-radius:99px;background:var(--ink)}
+.recta .rm{position:absolute;left:var(--x);bottom:calc(1.25em + var(--y)*1.05em);width:1.6em;height:1.6em;display:grid;place-items:center;transform:translateX(-50%);border:3px solid var(--ink);border-radius:50%;background:var(--c);color:#fff;font:900 1em/1 var(--tit,inherit);text-shadow:0 1px 0 var(--ink);z-index:2}
+.recta .rm::after{content:"";position:absolute;top:100%;left:50%;width:3px;height:calc(var(--y)*1.05em + .35em);background:var(--ink);transform:translateX(-50%)}
+.recta.abre .rm{animation:rmva .9s cubic-bezier(.4,0,.2,1) both}
+@keyframes rmva{from{left:var(--de)}to{left:var(--x)}}
+.recta .rd{position:absolute;left:var(--l);width:var(--w);bottom:calc(.9em - var(--y)*.2em - .3em);height:.26em;border-radius:99px;background:var(--c);transform-origin:left;animation:rdva .6s ease-out calc(1.7s + var(--k)*.012s) both}
+@keyframes rdva{from{transform:scaleX(0)}}
+.recta .ra{position:absolute;left:var(--x);bottom:.55em;width:.32em;height:calc(100% - .6em);transform:translateX(-50%);background:#f0b428;border:2px solid var(--ink);border-radius:4px;z-index:3;animation:rava .7s cubic-bezier(.3,1.6,.5,1) .9s both}
+.recta .ra u{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding:.05em .45em;border:3px solid var(--ink);border-radius:10px;background:#f0b428;color:var(--ink);font:900 .95em/1.1 var(--tit,inherit);text-decoration:none;white-space:nowrap}
+@keyframes rava{from{transform:translate(-50%,-140%);opacity:0}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.recta :is(.rm,.rd,.ra){animation:none!important}}
+/* ---- TimeGuesser ---- */
+.juego:has(>.plato)>.centro>.tgw img{max-height:calc(100dvh - 17em - 15vh)}
+.tg2 .map{max-height:calc(var(--z)*34vh)}
+.tg2.abre .treal{transform-box:fill-box;transform-origin:center;animation:trea .6s cubic-bezier(.3,1.7,.5,1) calc(.3s - var(--t)) both}
+@keyframes trea{from{transform:scale(0)}}
+.tg2.abre .tln{stroke-dasharray:1;animation:tlna .7s ease-out calc(.8s + var(--k)*.12s - var(--t)) both}
+@keyframes tlna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.tgl{margin:.25em 0 0;font-size:calc(max(.7,var(--z))*.9em)}.tgl b,.tgb .tl,.tgb .ta{color:#fff;border-radius:6px;padding:0 .3em}.tl{background:#1f6f78}.ta{background:#c8641c}
+.tgb{display:flex;align-items:center;gap:.35em;text-decoration:none;grid-column:1/-1;width:100%}
+.tgb kbd{flex:1;display:flex;height:.7em;font:inherit;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff8e6}.tgb u{display:block;height:100%;padding:0!important;border-radius:0!important;transform-origin:left}
+.tgb small{font-weight:900;font-size:.85em;min-width:3.4em;text-align:right}
+.tg2.abre .tgb u.tl,.plato.f-reveal .tgb u.tl{animation:tgpb .7s ease-out calc(.9s - var(--t,0s)) both}.tg2.abre .tgb u.ta,.plato.f-reveal .tgb u.ta{animation:tgpb .7s ease-out calc(1.9s - var(--t,0s)) both}
+@keyframes tgpb{from{transform:scaleX(0)}}
+.plato.d-time .carteles{height:50%}.plato.d-time .carteles .fl{row-gap:.15em}.plato.d-time .carteles .fl>em{display:none}.plato.d-time .carteles .fl{grid-template:"b" auto "s" 1fr "g" auto "e" auto/minmax(0,1fr)}.plato .carteles .fl .tgb{grid-area:g}
+.plato.d-time .carteles .fl>span{font-size:1em;line-height:1.25;align-self:start}
+.plato.d-time.f-reveal .carteles .fl{animation-delay:calc(.3s + var(--i,0)*.15s)}.plato.d-time.f-reveal .carteles .fl>i{animation:tgpa .4s ease-out calc(2.8s + var(--i,0)*.15s) both}@keyframes tgpa{from{opacity:0;transform:scale(.3)}}
+@media (prefers-reduced-motion:reduce){.tg2 :is(.treal,.tln),.tgb u,.plato .carteles .fl>i{animation:none!important}}
+/* ---- Reto relámpago: la nube de palabras ---- */
+.nube{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .35em;margin:.35em 0;font-size:calc(max(.7,var(--z))*1.25em)}.nube.mucha{font-size:calc(max(.6,var(--z))*1em)}
+.nube .ch{position:relative;display:inline-flex;align-items:center;gap:.3em;padding:.08em .5em .12em;border:3px solid var(--ink);border-radius:12px;background:var(--c);color:#fff;font-weight:800;line-height:1.15;animation:chva .35s cubic-bezier(.3,1.6,.5,1) calc(.2s + var(--k)*.07s - var(--t,0s)) both}
+.nube .ch.mal{background:#e9dfcc;color:var(--mut,#6b5a40);text-decoration:line-through;text-decoration-thickness:.14em;text-decoration-color:var(--red,#a8261c)}
+.nube .ch i{display:inline-flex;gap:.1em;font-style:normal}.nube .ch i b{display:grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--c);color:#fff;font-size:.7em;text-decoration:none}
+@keyframes chva{from{transform:scale(.2);opacity:0}}
+.plato.d-reto .carteles .fl{animation-delay:calc(1s + var(--i,0)*.15s)}
+@media (prefers-reduced-motion:reduce){.nube .ch{animation:none}}
+/* ---- móvil: el teclado de la cifra ---- */
+.tecl #cif{text-align:center;font-size:1.7em;caret-color:transparent}
+.tecl .teclas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:4px}
+.tecl .teclas button{min-height:clamp(46px,8vh,62px);border:3px solid var(--ink);border-radius:14px;background:#fff8e6;color:var(--ink);font:900 1.45em/1 var(--tit,inherit);box-shadow:0 4px 0 var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tecl .teclas button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);background:#f0b428}
+.tecl .teclas [data-k="⌫"]{background:#f3e2dc}
+/* móvil bajo (320×568) con pregunta larga: que la última fila no quede bajo «Enviar» */
+@media (max-height:660px){.mov:has(.tecl) .pm h2{font-size:19px;line-height:1.1}.tecl #cif{font-size:1.3em;padding-block:.1em}.tecl #cifv{margin:2px 0;font-size:14px}.tecl .teclas{gap:5px}.tecl .teclas button{min-height:38px;font-size:1.25em}}

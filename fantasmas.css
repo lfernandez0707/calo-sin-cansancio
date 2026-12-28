@@ -1,0 +1,8 @@
+/* Los fantasmas. La tele usa las cajas del minigolf (golf.css) y los números del pádel (padel.css) */
+.faw{position:relative;overflow:hidden;width:100%;height:min(66vh,600px);height:min(66dvh,600px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box;background:#15122b}.faw canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
+#fac{z-index:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.faw+.btn{margin-top:10px}
+.fa0{display:block;width:100%;margin:0 0 8px;padding:.35em .6em;font-size:.8rem;line-height:1.2}
+.fa0+.faw{height:min(60vh,580px);height:min(60dvh,580px)}.faw:has(+.fab){height:min(50vh,520px);height:min(50dvh,520px)}.fab{display:block;width:100%;min-height:84px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.fab.da{transform:scale(.97);filter:brightness(1.25)}
+.far{position:absolute;z-index:3;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:.2em .7em;border:4px solid var(--ink);border-radius:16px;background:#c9b8ff;color:var(--ink);font:400 min(3vw,5.4vh)/1.1 var(--tit);white-space:nowrap;animation:fara .45s}.far[hidden]{display:none}@keyframes fara{0%{transform:translateX(-50%) scale(.4)}60%{transform:translateX(-50%) scale(1.15)}}
+[data-fa] span{display:inline-block}[data-fa] span.sube{animation:fasu .5s}@keyframes fasu{40%{transform:scale(1.5);color:#ffd94a}}
+@media (prefers-reduced-motion:reduce){.far,[data-fa] span.sube{animation:none}}

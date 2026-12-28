@@ -63,13 +63,27 @@ class Robot{
   if(E.fase==='jugar'&&E.juego==='padel'){/* da el raquetazo a su hora, más o menos, por el camino de verdad; una de cada ocho se le va */
    const x=lee(this.marco,"(()=>{const d=E.d,q=Padel.quien(d,M.id),b=d.bo;if(E.pau)return 0;if(d.f==='lista')return d.ca[M.id]?0:'l'+Math.floor(Compas.movil()/3000);if(!q)return 0;const s=d.f==='saque'&&d.sq[0]===q[0]&&d.sq[1]===q[1]&&Compas.movil()>d.t0+800;if(s)return's'+d.np;return d.f==='bola'&&b.id===M.id&&Compas.movil()>b.tb-60?'b'+b.n:0})()");if(!x||x===this.dada)return;this.dada=x;
    if(x[0]!=='b'||Math.random()>.12){lee(this.marco,`Padel.menea({f:${280+Math.floor(Math.random()*560)},hace:${Math.floor(Math.random()*160)-60}})`);this.respuestas++}return}
+  if(E.fase==='jugar'&&E.juego==='pesca'){/* pesca con el dedo: mantiene y suelta para lanzar, toca al picar y recoge según tire el pez; a veces se equivoca */
+   const z=this.q('#psz.tq');if(!z||yo.ok)return otra(300);const f=lee(this.marco,"(e=>e?e.f+(e.f==='lucha'&&e.ri%2||e.f==='glucha'&&PescaMotor.gTira(PescaMotor.gigante(E.d.s),e.n)?'t':''):'')(Pesca.yoP.e)"),W=z.ownerDocument.defaultView,d=t=>{z.dispatchEvent(new W.PointerEvent(t,{bubbles:true,cancelable:true,button:0,isPrimary:true,pointerId:1}));this.dedo=t==='pointerdown'};
+   if(f==='lanza'){if(!this.dedo){d('pointerdown');return otra(300+Math.random()*900)}d('pointerup');this.respuestas++;return otra(400)}
+   if(f==='pica'||f==='gespera'&&Math.random()<.25){if(!this.dedo)d('pointerdown');return otra(150)}
+   if(f==='lucha'||f==='glucha'){if(this.dedo&&Math.random()<.12)d('pointerup');else if(!this.dedo)d('pointerdown');return otra(200)}
+   if(this.dedo)d('pointerup');return otra(220)}
   if(E.fase==='jugar'&&E.juego==='sumo'){/* pisa con los botones de verdad: casi siempre alterna, y a veces repite para girar */
    const n=this.pies=(this.pies||0)+1,b=this.q(`[data-sup="${Math.random()<.25?1:n%2}"]`);if(b){b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:1+n%2,isPrimary:!(n%2)}));this.respuestas++}return otra(120)}
-  if(E.fase==='jugar'&&E.juego==='helados'){/* arrastra el cucurucho hacia la próxima bola buena */
-   const c=this.q('#hec');if(!c)return;const q=lee(this.marco,"(()=>{const y=Helados.yoH,s=y.s,H=HeladosMotor;if(!s)return 0;const g=H.guion(E.d.s),n=g.c.slice(s.i).find(c=>c[2]!=='b');return n&&n[0]-s.t<2?Math.max(-.2,Math.min(.2,(s.x+n[1]-H.cima(s)[0])/H.ANCHO-y.mano)):0})()")||0,V=c.ownerDocument.defaultView,r=c.getBoundingClientRect(),x=r.left+r.width/2,o=(t,x)=>c.dispatchEvent(new V.PointerEvent(t,{bubbles:true,cancelable:true,isPrimary:true,pointerId:1,clientX:x,clientY:r.top+90}));
+  if(E.fase==='jugar'&&E.juego==='helados'){/* inclina el cucurucho al contrario de como se vence */
+   const c=this.q('#hec');if(!c)return;const q=lee(this.marco,"(()=>{const y=Helados.yoH,s=y.s;return s?Math.max(-1,Math.min(1,-(2.2*s.a+1.5*s.va)))-y.mano:0})()")||0,V=c.ownerDocument.defaultView,r=c.getBoundingClientRect(),x=r.left+r.width/2,o=(t,x)=>c.dispatchEvent(new V.PointerEvent(t,{bubbles:true,cancelable:true,isPrimary:true,pointerId:1,clientX:x,clientY:r.top+90}));
    o('pointerdown',x);o('pointermove',x+q*c.clientWidth*.36);o('pointerup',x);this.respuestas++;return otra(110)}
+  if(E.fase==='jugar'&&E.juego==='fantasmas'){/* juega por dentro, como la mano: apunta adonde pita, aprieta al tenerlo, lo trae a la tele y tira al revés */
+   if(!lee(this.marco,'!!window.faBot'))lee(this.marco,"(()=>{const F=FantasmasMotor,st={y:0,p:0,ey:0,ep:0,te:0},e=4+Math.random()*6;window.faBot=(s,g)=>{if(s.t>st.te){st.te=s.t+.6;st.ey=(Math.random()-.5)*2*e;st.ep=(Math.random()-.5)*e}let ty=0,tp=0,b=false;const tr=v=>[s.ry-v[0]*F.TIRA*1.15,s.rp-v[1]*F.TIRA*1.15];if(s.f==='busca'||s.f==='co'&&s.cf==='busca'){ty=s.gy+st.ey;tp=s.gp+st.ep;b=F.lejos(st.y,st.p,ty,tp)<5}else if(s.f==='lleva')b=true;else if(s.f==='parte'){[ty,tp]=F.copia(s,g.f[s.i][4]);b=true}else if(s.f==='lucha'){[ty,tp]=tr(F.tira(s,g));b=true}else if(s.f==='co'){const C=F.comun(g,s.t);if(C){[ty,tp]=tr(F.tiraCo(g,C,s.t));b=true}}const l=Math.hypot(ty-st.y,tp-st.p),m=Math.min(l,100*F.DT);if(l>1e-6){st.y+=(ty-st.y)/l*m;st.p+=(tp-st.p)/l*m}return{y:st.y,p:st.p,b}}})()");
+   this.respuestas++;return otra(1500)}
   if(E.fase==='jugar'&&E.juego==='quieto'){/* espera al cuñado y pulsa; de vez en cuando pica */
    if(yo.ok)return;const e=this.q('.qtb .qte'),s=e&&e.dataset.s;if(e&&s!=='cuenta'&&(s==='cunado'||s&&Math.random()<.03)){const b=this.q('[data-quieto]');b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));this.respuestas++}return otra(180+Math.random()*250)}
+  if(E.fase==='jugar'&&E.juego==='duelo'){/* sin sensores: apoya el dedo en la cartuchera y, al «¡YA!», desliza hacia arriba; a veces se adelanta */
+   if(yo.ok)return;const z=this.q('#dlz.toca');if(!z)return otra(200);const s=z.dataset.s,W=this.marco.contentWindow,ev=(t,y)=>{const r=z.getBoundingClientRect();z.dispatchEvent(new W.PointerEvent(t,{bubbles:true,cancelable:true,button:0,pointerId:5,isPrimary:true,clientX:r.left+r.width/2,clientY:r.top+r.height*y}))};
+   if(s==='enfunda'){ev('pointerdown',.85);return otra(150)}if(s==='ya'||s==='quieto'&&Math.random()<.02){ev('pointermove',.5);ev('pointermove',.2);this.respuestas++;return otra(400)}return otra(60)}
+  if(E.fase==='jugar'&&E.juego==='ninja'){/* sin sensores: desliza el dedo cuando toca cortar, de lado o de arriba abajo; a veces corta la bota */
+   if(yo.ok)return;const z=this.q('#njz.toca');if(!z)return otra(200);const s=z.dataset.s;if(s==='corta'||s==='gig'||s==='mala'&&Math.random()<.1){const W=this.marco.contentWindow,r=z.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,d=Math.random()<.5,o=(t,a,b)=>z.dispatchEvent(new W.PointerEvent(t,{bubbles:true,cancelable:true,button:0,pointerId:6,isPrimary:true,clientX:a,clientY:b}));o('pointerdown',x,y);o('pointermove',d?x+80:x,d?y:y+80);o('pointerup',d?x+80:x,d?y:y+80);this.respuestas++;return otra(s==='gig'?180:450)}return otra(60)}
   if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;if(E.juego==='vasos'&&lee(this.marco,'Compas.movil()<E.d.fin'))return otra(500);const v=this.contesta(E,M);
@@ -132,11 +146,13 @@ class Robot{
   if(g==='crono')return{x:1};
   if(g==='quieto')return{f:''};
   if(g==='golf')return{a:+(Math.random()*.6-.3).toFixed(4),f:+(.4+Math.random()*.5).toFixed(3)};
+  if(g==='duelo')return{r:E.d.du.map(()=>({f:'n'}))};
+  if(g==='ninja')return{q:E.d.o.map(()=>0),g:0};
   if(g==='maquina')return{q:Array.from({length:14},()=>Math.floor(Math.random()*4))};
   if(g==='trineo')return{to:Array.from({length:12},(_,i)=>[60+i*150+Math.floor(Math.random()*90),Math.floor(Math.random()*3)])};
   if(g==='bolos')return{x:+(Math.random()*.6-.3).toFixed(3),a:+(Math.random()*.03-.015).toFixed(4),f:+(.4+Math.random()*.5).toFixed(3),e:0};
 
-  if(g==='vasos')return{i:Math.random()<.75?lee(this.marco,'FiestaMotor.Vasos.acaba(E.d)[E.d.b[M.id]]'):Math.floor(Math.random()*E.d.v),ms:Math.floor(Math.random()*5000)};
+  if(g==='vasos')return{i:Math.random()<.75?lee(this.sala.tele,`Vasos.donde(G.d,${JSON.stringify(M.id)})`):Math.floor(Math.random()*E.d.v),ms:Math.floor(Math.random()*5000)};
   if(g==='asoma')return{i:Math.random()<.7?lee(this.sala.tele,'G.it.a'):Math.floor(Math.random()*4),ms:5000};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);

@@ -15,4 +15,9 @@ body.entele:has(.crnt),body.entele:has(.crnt)::before,body.entele:has(.crnt)::af
 .crnn{font:400 min(19vw,84px)/1 var(--tit);color:var(--ink);font-variant-numeric:tabular-nums;min-height:1em}.crnn.ciego{opacity:.35}
 .crnb{width:min(74vw,40vh,320px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);background:radial-gradient(circle at 36% 28%,#ffffff55,#0000 42%),#1f6f78;box-shadow:0 10px 0 var(--ink);color:#fff6dc;font:400 min(9vw,5.6vh,40px)/1.1 var(--tit);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;touch-action:none;cursor:pointer;margin-bottom:10px}
 .crnb.va{background:radial-gradient(circle at 36% 28%,#ffffff55,#0000 42%),#c8281c}.crnb:active{transform:translateY(7px);box-shadow:0 3px 0 var(--ink)}
-@media (prefers-reduced-motion:reduce){.crns .fl{animation:none!important}}
+.crnr{position:relative;box-sizing:border-box;width:94%;align-self:center;height:calc(var(--z)*20vh);margin:.3em auto 1.4em;border-bottom:5px solid var(--ink);background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#1b120c33 calc(10% - 2px) 10%)}
+.crnr>i{position:absolute;top:-4px;bottom:-14px;width:6px;margin-left:-3px;background:var(--red)}.crnr>i b{position:absolute;bottom:-1.3em;left:50%;transform:translateX(-50%);font:800 calc(var(--z)*3vh)/1 var(--txt);color:var(--red);white-space:nowrap}
+.crnr>u{position:absolute;bottom:-1.3em;transform:translateX(-50%);text-decoration:none;font:700 calc(var(--z)*2.4vh)/1 var(--txt);opacity:.6}
+.crnr>span{position:absolute;width:calc(var(--z)*8vh);height:calc(var(--z)*8vh);margin-left:calc(var(--z)*-4vh);border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--c)}.crnr>span>*{display:block;width:100%;height:100%;object-fit:cover}.crnr>span.pasa{filter:grayscale(1);opacity:.75}
+.crns .crnr>span{animation:crncae .45s cubic-bezier(.3,1.5,.5,1) both!important;animation-delay:calc(.5s + var(--i)*var(--cada))!important}@keyframes crncae{from{opacity:0;transform:translateY(-120%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.crns .fl,.crns .crnr>span{animation:none!important}}

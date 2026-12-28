@@ -77,7 +77,7 @@ function oirM(m){
  mvGuarda();pintarM();marca();
 }
 function mvReenvia(){if(!pend||!E||!redM||pend.k!==E.k||pend.f!==E.fase||!redM.vivo()||Date.now()-pend.t<1500)return;pend.n++;pend.t=Date.now();redM.decir({t:'r',id:M.id,k:pend.k,v:pend.v})}
-function manda(v){const p=yo();env={k:E.k,f:E.fase,v,ok:false};pend={k:E.k,f:E.fase,v,n:0,t:0,corr:!!(p&&p.ok)};edita=false;vibra(30);mvReenvia();mvGuarda();pintarM()}
+function manda(v){const p=yo();Saber.guarda(v);env={k:E.k,f:E.fase,v,ok:false};pend={k:E.k,f:E.fase,v,n:0,t:0,corr:!!(p&&p.ok)};edita=false;vibra(30);mvReenvia();mvGuarda();pintarM()}
 function mvRepManda(){const p=E&&yo(),r=M.rp;if(p&&r&&E.fase==='elegir'&&r.k===E.k&&(E.d.rep||{})[M.id]!==r.i&&(E.d.elige||[]).includes(M.id))redM.decir({t:'repre',id:M.id,k:r.k,i:r.i})}
 const mvDice=o=>{if(!redM||!redM.vivo()){toast('Sin conexión. Espera un momento.');return false}redM.decir(o);return true};
 
@@ -124,7 +124,7 @@ function mvFormulario(){
  const g=E.juego,d=E.d;
  if(E.fase==='votar')return pregunta('¿Quién es el impostor?')+gente(false)+(edita?mvDejar():'');
  if(g==='time')return `<div class="pm"><h2>¿Dónde y cuándo?</h2>${tiempo()}</div><div class="tg"><button class="fotob" data-m="foto" aria-label="Ampliar la foto"><img class="fm" src="${esc(d.img)}" alt="La foto de la tele"><span aria-hidden="true">Ampliar</span></button><div id="mvmapa"></div><div class="anos"><label for="ano">¿En qué año?</label><div class="yr"><button class="btn ghost" data-m="ano" data-d="-1" aria-label="Un año menos">−</button><input id="ano" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${bor.y||mvANO}"><button class="btn ghost" data-m="ano" data-d="1" aria-label="Un año más">+</button></div><input type="range" id="anor" min="1850" max="${mvHASTA}" value="${bor.y||mvANO}" aria-label="Año, deslizador"><div class="siglos" aria-hidden="true">${[1850,1900,1950,2000].map(a=>`<span style="left:${(a-1850)/(mvHASTA-1850)*100}%">${a}</span>`).join('')}</div></div></div>${mvEnviar('time')}`;
- if(g==='cerca')return pregunta(d.q)+`<div class="uno"><input id="cif" class="tin" inputmode="decimal" autocomplete="off" enterkeyhint="send" aria-label="Tu cifra" aria-describedby="cifv" placeholder="Tu cifra" value="${esc(bor.v||'')}"><p class="note" id="cifv">${mvCifra(bor.v)}</p></div>${mvEnviar('cerca')}`;
+ if(g==='cerca')return Saber.formCerca(d);
  if(g==='precio')return Precio.form();
  if(g==='amigo'){const pr=d.prota===M.id;const m=mvRepDe(E.js.find(x=>x.id===d.prota));return pregunta(m?pr?m.n+', di la verdad':'¿Qué va a contestar '+m.n+'?':pr?'Te toca decir la verdad':'¿Qué va a contestar?')+`<p class="qm">${esc(d.q)}</p><input id="txt" class="tin" maxlength="80" autocomplete="off" enterkeyhint="send" aria-label="Tu respuesta" placeholder="${pr?'Tu respuesta sincera':'Lo que crees que dirá'}" value="${esc(bor.v||'')}">${mvEnviar('amigo')}`}
  if(g==='reto')return pregunta('Escribe 5: '+d.q)+`<div class="cinco">${[0,1,2,3,4].map(i=>`<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="${i<4?'next':'send'}" aria-label="Respuesta ${i+1} de 5" placeholder="${i+1}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div>${mvEnviar('reto')}`;
@@ -156,7 +156,7 @@ function pintarM(){
  if(!arma){
  if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.',2);
  if(f==='gira')h=espera('Girando…','¿Qué tocará?',7);
- if(f==='cartel'){const m=Meneo.cartel(g);h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.')+m;if(m)h=`<div class="mnc">${h}</div>`}
+ if(f==='cartel'){const m=Meneo.cartel(g);h=`<div class="dm">${m&&Meneo.demo(g)||DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.')+m;if(m)h=`<div class="mnc">${h}</div>`}
  if(f==='elegir')h=mvElegir(p);
  if(f==='jugar'||f==='votar'){
   if(E.des&&p.ok&&!env){h=espera('Desempate','Juegan solo los empatados. Mira la tele.',4);clave='desempate'}
@@ -184,7 +184,7 @@ function pintarM(){
  if(g==='subasta'&&!E.susp&&['jugar','votar','juicio'].includes(f))[h,clave]=Subasta.movil();
  else if(g==='rosco'&&!d.tipo&&!E.susp&&['jugar','juicio'].includes(f))[h,clave]=Rosco.movil();
  else if(f==='juicio'&&g!=='busca'&&!Cara.es(g)){
-  if(d.vt)h='';else if(d.juez!==M.id)h=espera('Toca decidir','Mira la tele.',E.susp?6:4);
+  if(d.vt)h='';else if(d.juez!==M.id)h=Saber.susp(g)||espera('Toca decidir','Mira la tele.',E.susp?6:4);
   else if(g==='quien')h=Rondas.manoMovil();
   else if(g==='amigo')h=`<h2>¿Quién ha acertado?</h2><p class="qm">${esc(d.q)}</p>${d.op.map(o=>`<button class="juz ${o.si?'si':''}" data-m="juez" data-id="${esc(o.id)}" data-si="${o.si?'':1}" aria-pressed="${!!o.si}" ${o.id===M.id&&!E.jf?'disabled':''}><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id&&!E.jf?' (lo tuyo se marca en la tele)':''}</span><b>${esc(o.tx)}</b><i>${o.si?'✓ Acierto':'No'}</i></button>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`;
   else h=`<h2>¿Algo que no valga?</h2><p>Categoría: ${esc(d.q)}. Toca para tachar. Lo repetido ya no cuenta.</p>${d.op.map(o=>`<div class="tach"><span>${esc((E.js.find(x=>x.id===o.id)||{}).n||'')}${o.id===M.id&&!E.jf?' (lo tuyo se marca en la tele)':''}</span>${o.items.map((x,i)=>`<button class="${x.no||x.rep?'no':''}" ${x.rep||o.id===M.id&&!E.jf?'disabled':''} data-m="tacha" data-id="${esc(o.id)}" data-i="${i}" data-no="${x.no?'':1}">${esc(x.tx)}</button>`).join('')||'<em>En blanco</em>'}</div>`).join('')}<button class="btn big red" data-m="listo">Dar los turrones</button>`}

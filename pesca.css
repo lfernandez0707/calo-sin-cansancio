@@ -1,1 +1,22 @@
-/* pesca */
+/* La pesca. La tele usa las cajas del minigolf (golf.css) y los rótulos del pádel (padel.css); lo suyo empieza por ps */
+/* tele: el reloj, la lista, el rótulo del gigante y las fotos */
+.psr{margin:0 0 .3em;padding:.12em .5em;width:max-content;border:4px solid var(--ink);border-radius:14px;background:var(--cr);color:var(--ink);font:400 2.1em/1 var(--tit)}.psr.gig{background:#e0402f;color:#fff;animation:psla .8s infinite alternate}
+@keyframes psla{to{transform:scale(1.06)}}
+.gfs .psn{flex:none;margin-left:auto;margin-right:.45em;padding:0 .35em 0 1.55em;border-radius:99px;background:#fff3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M2 12q12-12 26-2l10-7v18l-10-7Q14 24 2 12Z' fill='%23fff6dc'/%3E%3C/svg%3E") .3em 50%/1.05em auto no-repeat;font-style:normal;font-weight:800;white-space:nowrap}.gfs .psn:empty{display:none}.gfs>div.lucha{outline:4px solid #ffd94a;outline-offset:-2px}
+.psg{position:absolute;z-index:3;left:50%;top:10%;transform:translateX(-50%) rotate(-3deg);padding:.15em .6em;border:6px solid var(--ink);border-radius:20px;background:#ffd94a;color:var(--ink);font:400 min(5vw,8vh)/1.05 var(--tit);white-space:nowrap;pointer-events:none;animation:psgi 3.2s ease-out forwards}.psg[hidden]{display:none}
+@keyframes psgi{0%{transform:translateX(-50%) scale(.2) rotate(-12deg)}18%{transform:translateX(-50%) scale(1.12) rotate(2deg)}75%{opacity:1;transform:translateX(-50%) rotate(-3deg)}100%{opacity:0;transform:translateX(-50%) translateY(-60%) rotate(-3deg)}}
+.pso{position:absolute;z-index:3;inset:0;pointer-events:none}.pso .psfo{position:absolute;top:1.5%;left:50%;margin-left:calc(min(15vw,13em)/-2)}
+.psfo{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:.4em;width:min(15vw,13em);box-sizing:border-box;padding:.3em;border:4px solid var(--ink);border-left:12px solid var(--c);border-radius:8px;background:#fffaf0;color:var(--ink);box-shadow:0 6px 0 #1b120c55;transform:rotate(2deg);animation:psfo .45s ease-out;font-size:min(1.05vw,1.9vh)}.psfo:nth-child(2){transform:rotate(-2deg)}.psfo p{margin:0;display:grid;line-height:1.1}
+.psfo svg{width:100%;height:auto;aspect-ratio:10/7;border:3px solid var(--ink);border-radius:4px;background:linear-gradient(#a6d6ec,#56a9c9);box-sizing:border-box}.psfo b{font:400 1.25em/1.05 var(--tit)}.psfo span{font-weight:800;white-space:nowrap}
+@keyframes psfo{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.08) rotate(5deg)}}
+/* móvil: toda la pantalla es el lago; arriba lo que pasa, en grande */
+.psz{position:relative;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;width:100%;height:min(74vh,620px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.pstx{margin:0;padding:.2em .3em;border:5px solid var(--ink);border-radius:18px;background:var(--cr);color:var(--ink);font:400 min(7.6vw,34px)/1.05 var(--tit);text-align:center;text-wrap:balance;transition:background .15s}
+.psz[data-f=pica] .pstx,.psz[data-f=nada] .pstx{background:#e0402f;color:#fff}.psz[data-f=foto] .pstx{background:#ffd94a}.psz[data-f=gespera] .pstx,.psz[data-f=glucha] .pstx{background:#1b120c;color:#ffd94a}.psz[data-f=cuenta] .pstx{font-size:min(16vw,64px)}
+.psz[data-f=pica] .pstx{animation:pspi .18s infinite alternate}@keyframes pspi{to{transform:scale(1.05) rotate(-1deg)}}
+#psc{display:block;width:100%;height:100%;min-height:0;border:5px solid var(--ink);border-radius:22px;box-sizing:border-box}
+.psp{min-height:2.5em;margin:0;font-weight:700;text-align:center;line-height:1.25}.psm{min-height:1.2em;margin:0;font-weight:800;text-align:center;opacity:.8}
+.psf{position:absolute;left:50%;top:44%;width:min(70%,280px);padding:10px 10px 14px;border:5px solid var(--ink);border-radius:8px;background:#fffaf0;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 0 #1b120c55;animation:psff .4s ease-out;pointer-events:none}.psf[hidden]{display:none}
+.psf svg{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:4px;background:linear-gradient(#a6d6ec,#56a9c9);box-sizing:border-box}
+@keyframes psff{0%{transform:translate(-50%,-50%) scale(.2) rotate(-25deg)}70%{transform:translate(-50%,-50%) scale(1.08) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.psr.gig,.psg,.psfo,.psf,.psz[data-f=pica] .pstx{animation:none}}

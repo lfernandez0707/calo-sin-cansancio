@@ -9,30 +9,32 @@ const Escena3D=(()=>{
  function falla(e){if(mal)return;mal=true;console.warn('Sin 3D',e||'');para();if(cv)cv.remove();if(alFallar)alFallar()}
  function carga(){
   if(!puede())return Promise.reject(Error('sin 3D'));if(T)return Promise.resolve(T);
-  return bajando=bajando||import('./lib/tres.js').then(m=>{T=m;R=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});cv=R.domElement;cv.className='lienzo3d';cv.setAttribute('aria-hidden','true');R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+  return bajando=bajando||import('./lib/tres.js').then(m=>{T=m;R=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});cv=R.domElement;cv.className='lienzo3d';cv.setAttribute('aria-hidden','true');R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;Luz3D.inicia(T,R);
    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();falla('se ha perdido el lienzo')});return T}).catch(e=>{bajando=null;falla(e);throw e})}
  /* cuánto se afina: 1 es un punto por punto. En una tele de 4K no hace falta más, y si va a tirones se baja */
  function mide(){const p=cv&&cv.parentNode;if(!p||!cam)return;const w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;R.setPixelRatio([Math.min(1.5,devicePixelRatio||1),.8,.55][baja]);R.setSize(w,h,false);an=w;al=h;cam.aspect=w/h;cam.updateProjectionMatrix();if(dos)dos.cams.forEach(c=>{c.aspect=w/2/h;c.updateProjectionMatrix()})}
  /* f(t, dt), en segundos, antes de cada cuadro. pp, pantalla partida: {va(): si toca partirla, cams: [izquierda, derecha], antes(k): justo antes de pintar cada mitad} */
  function pon(donde,escena,camara,f,pp=null){
-  if(mal||!R)return false;esc1=escena;cam=camara;cada=f;dos=pp;if(cv.parentNode!==donde){donde.prepend(cv);if(obs)obs.disconnect();if(typeof ResizeObserver!=='undefined'){obs=new ResizeObserver(mide);obs.observe(donde)}}mide();
+  if(mal||!R)return false;Luz3D.viste(escena);esc1=escena;cam=camara;cada=f;dos=pp;if(cv.parentNode!==donde){donde.prepend(cv);if(obs)obs.disconnect();if(typeof ResizeObserver!=='undefined'){obs=new ResizeObserver(mide);obs.observe(donde)}}mide();
   if(!raf){ult=0;cu=suma=0;raf=requestAnimationFrame(cuadro)}return true}
  function cuadro(t){
-  raf=0;if(!cv||!cv.isConnected||!esc1){return}const dt=ult?(t-ult)/1000:0;ult=t;
-  try{if(cada)cada(t/1000,Math.min(.1,dt));if(dos&&dos.va()){R.setScissorTest(true);dos.cams.forEach((c,k)=>{R.setViewport(k*an/2,0,an/2,al);R.setScissor(k*an/2,0,an/2,al);dos.antes(k);R.render(esc1,c)});R.setScissorTest(false);R.setViewport(0,0,an,al)}else R.render(esc1,cam)}catch(e){falla(e);return}
+  raf=0;if(!cv||!cv.isConnected||!esc1){return}if(performance.now()<cla){raf=requestAnimationFrame(cuadro);return}const dt=ult?(t-ult)/1000:0;ult=t;
+  try{if(cada)cada(t/1000,Math.min(.1,dt));sacude(performance.now(),1);if(Luz3D.pinta(esc1,cam,dos,baja,t/1000));else if(dos&&dos.va()){R.setScissorTest(true);dos.cams.forEach((c,k)=>{R.setViewport(k*an/2,0,an/2,al);R.setScissor(k*an/2,0,an/2,al);dos.antes(k);R.render(esc1,c)});R.setScissorTest(false);R.setViewport(0,0,an,al)}else R.render(esc1,cam)}catch(e){falla(e);return}
   /* la primera media docena no cuenta: se están preparando los colores. Con la pestaña tapada, tampoco */
-  if(!fijo&&dt&&dt<1&&++cu>6){suma+=dt;if(cu>=46){const m=suma/40;cu=6;suma=0;if(m>.055){if(baja<2){baja++;cu=0;if(baja===2)R.shadowMap.enabled=false,esc1.traverse(o=>{if(o.material)o.material.needsUpdate=true});mide()}else if(m>.08){falla('va a tirones');return}}}}
+  if(!fijo&&dt&&dt<1&&++cu>6){suma+=dt;if(cu>=46){const m=suma/40;cu=6;suma=0;if(m>(baja?.055:.026)){if(baja<2){baja++;cu=0;if(baja===2)R.shadowMap.enabled=false,esc1.traverse(o=>{if(o.material)o.material.needsUpdate=true});mide()}else if(m>.08){falla('va a tirones');return}}}}
   raf=requestAnimationFrame(cuadro)}
+ /* un golpe: la imagen se clava tres cuadros y la cámara da una sacudida de dos décimas. f: de 0 a 1. Con «reducir movimiento», nada */
+ let gol=0,gf=0,cla=0;const golpe=f=>{if(!raf||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const n=performance.now();if(n-gol<260)return;gol=n;gf=Math.min(1,f);cla=n+(f>=.7?48:0)};
+ const sacude=(t,k)=>{const u=(t-gol)/210;if(u<0||u>1)return;const c=dos&&dos.va()?dos.cams:[cam],a=(1-u)*(1-u)*gf*.0075*k;c.forEach(q=>{const w=t*.06;q.rotation.x+=Math.sin(w*1.7)*a;q.rotation.z+=Math.sin(w*2.3+1)*a*1.2;q.rotation.y+=Math.sin(w*1.3+2)*a})};
  function para(){cancelAnimationFrame(raf);raf=0;esc1=cam=cada=dos=null}
  function libera(e){if(!e)return;e.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map&&!m.map.fija)m.map.dispose();m.dispose()})})}
 
- /* ---- piezas con el aire de los dibujos: colores planos en tres tonos y contorno de tinta ---- */
- let tonos=null;const TINTA=0x1b120c;
- const mat=(c,x={})=>{if(!tonos){tonos=new T.DataTexture(new Uint8Array([110,190,255]),3,1,T.RedFormat);tonos.minFilter=tonos.magFilter=T.NearestFilter;tonos.needsUpdate=true;tonos.fija=1}return new T.MeshToonMaterial({color:c,gradientMap:tonos,...x})};
+ /* ---- piezas: el material de luz3d.js y un contorno fino de tinta ---- */
+ const TINTA=0x1b120c,mat=(c,x={})=>Luz3D.mat(c,x);
  let tinta=null;
  /* g: la forma. borde: grosor del contorno; se dibuja la misma forma un poco hinchada y vista por dentro */
  function pieza(g,m,borde=.05,sombra=true){
-  const o=new T.Mesh(g,typeof m==='object'?m:mat(m));o.castShadow=sombra;o.receiveShadow=true;if(borde){const q=hinchada(g,borde);tinta=tinta||new T.MeshBasicMaterial({color:TINTA,side:T.BackSide});const b=new T.Mesh(q,tinta.clone());b.material.side=T.BackSide;o.add(b)}return o}
+  const o=new T.Mesh(g,typeof m==='object'?m:mat(m));o.castShadow=sombra;o.receiveShadow=true;if(borde){const q=hinchada(g,borde*.45);tinta=tinta||new T.MeshBasicMaterial({color:TINTA,side:T.BackSide});const b=new T.Mesh(q,tinta.clone());b.material.side=T.BackSide;o.add(b)}return o}
  /* cada punto se separa hacia fuera desde el centro de su forma: vale también para las esquinas de las cajas */
  function hinchada(g,k){
   const q=g.clone(),p=q.attributes.position,n=q.attributes.normal,m={};for(let i=0;i<p.count;i++){const c=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>Math.round(v*1e3)).join(),s=m[c]=m[c]||[0,0,0];s[0]+=n.getX(i);s[1]+=n.getY(i);s[2]+=n.getZ(i)}
@@ -51,5 +53,5 @@ const Escena3D=(()=>{
   const L=160,c=document.createElement('canvas');c.width=c.height=L;const g=c.getContext('2d'),x=new T.CanvasTexture(c);x.colorSpace=T.SRGBColorSpace;
   const pinta=i=>{g.clearRect(0,0,L,L);g.beginPath();g.arc(L/2,L/2,L/2-3,0,7);g.fillStyle='#1b120c';g.fill();g.beginPath();g.arc(L/2,L/2,L/2-9,0,7);g.fillStyle=color;g.fill();g.save();g.beginPath();g.arc(L/2,L/2,L/2-22,0,7);g.fillStyle='#fff6dc';g.fill();g.clip();if(i&&i.naturalWidth){const w=L-34,h=w*i.naturalHeight/i.naturalWidth;g.drawImage(i,(L-w)/2,22+Math.min(0,(L-44-h)*.12),w,h)}g.restore();x.needsUpdate=true};
   pinta();const i=new Image();i.onload=()=>pinta(i);i.src=fuente(html);const s=new T.Sprite(new T.SpriteMaterial({map:x,depthTest:false,transparent:true}));s.scale.set(lado,lado,1);s.renderOrder=9;return s}
- return{puede,hay:()=>!mal,carga,pon,para,libera,mat,pieza,funde,cara,fuente,get T(){return T},siFalla(f){alFallar=f},nivel:()=>baja}
+ return{puede,hay:()=>!mal,carga,pon,para,libera,mat,pieza,funde,cara,fuente,get T(){return T},siFalla(f){alFallar=f},nivel:()=>baja,golpe}
 })();

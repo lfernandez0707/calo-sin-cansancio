@@ -1,1 +1,28 @@
-/* duelo */
+/* El duelo: en la tele, los avisos encima de la calle; en el móvil, una pantalla grande que se lee sin mirarla mucho */
+.dla{position:absolute;z-index:3;left:50%;top:1.2%;translate:-50% 0;pointer-events:none}.dla b{display:block;padding:.15em .7em .25em;border:5px solid var(--ink);border-radius:18px;background:var(--cr);color:var(--ink);font:400 min(3.1vw,5.6vh)/1.05 var(--tit);white-space:nowrap;animation:dlsa .25s steps(4) both}
+.dlb{position:absolute;z-index:3;left:50%;bottom:4%;translate:-50% 0;pointer-events:none;width:max-content;max-width:94%}.dlb b{display:block;padding:.12em .7em .2em;border:5px solid var(--ink);border-radius:18px;background:var(--c,var(--yel));color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke;font:400 min(3.6vw,6.8vh)/1.05 var(--tit);text-align:center;text-wrap:balance;animation:dlsa .3s steps(5) both}
+.dlb b.moj{background:#4aa6c8}.dlb .dll{background:var(--red);font-size:min(4.2vw,8vh);white-space:nowrap}.dlb .dll.l0::before{content:'← '}.dlb .dll.l1::after{content:' →'}
+.dla[hidden],.dlb[hidden],.dln[hidden],.dlt[hidden]{display:none}.gft.dlt{z-index:4;max-width:60%}
+.dln{position:absolute;z-index:3;left:50%;top:4%;translate:-50% 0;color:var(--yel);font:400 min(9vw,17vh)/1 var(--tit);-webkit-text-stroke:min(.45vw,7px) var(--ink);paint-order:stroke;pointer-events:none;white-space:nowrap;animation:dlsa .2s steps(4) both}
+/* en el silencio, franjas de cine */
+#fim.dlcine::before,#fim.dlcine::after{content:'';position:absolute;z-index:2;left:0;right:0;height:11%;background:#000;pointer-events:none;animation:dlfr .35s ease-out both}#fim.dlcine::before{top:0}#fim.dlcine::after{bottom:0}@keyframes dlfr{from{height:0}}
+/* el chorro del que gana, en la cara de quien mira */
+.dlm{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 40%,#7fd4ffcc 0 7%,transparent 7.5%),radial-gradient(circle at 62% 30%,#7fd4ffaa 0 5%,transparent 5.5%),radial-gradient(circle at 48% 62%,#7fd4ffbb 0 9%,transparent 9.5%),radial-gradient(circle at 75% 70%,#7fd4ff99 0 4%,transparent 4.5%),radial-gradient(circle at 20% 75%,#7fd4ff99 0 5%,transparent 5.5%)}
+.dlm.va{animation:dlmo 1.6s ease-out both}
+@keyframes dlmo{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(6%)}}
+@keyframes dlsa{from{transform:scale(.5)}to{transform:scale(1)}}
+.dlg{font-size:1.35em}.gfs .agua{opacity:.7;background:#4aa6c8}
+/* móvil */
+.dlz{position:relative;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;align-items:center;gap:6px;height:min(66vh,560px);margin:0;padding:12px 10px 18px;border:5px solid var(--ink);border-radius:28px;box-sizing:border-box;background:#3a2a22;color:var(--cr);text-align:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color .12s}
+.dlz .dlv{margin:0;font:800 min(18px,4.6vw)/1.2 var(--txt);opacity:.9}.dlz .dli{width:min(34vw,150px);height:min(34vw,150px)}.dlz svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.dlz b{font:400 min(14.5vw,78px)/1.02 var(--tit);-webkit-text-stroke:6px var(--ink);paint-order:stroke;color:#fff;white-space:nowrap}.dlz small{min-height:1.3em;font:800 min(20px,5.4vw)/1.25 var(--txt)}
+.dlz[data-s=enfunda]{background:var(--yel);color:var(--ink)}.dlz:is([data-s=enfunda],[data-s=ama]) b{white-space:normal;text-wrap:balance}.dlz[data-s=enfunda] .dli{animation:dlba .8s ease-in-out infinite}
+.dlz[data-s=listo]{background:#2f8a3e}.dlz[data-s=quieto]{background:#2b2a35}.dlz[data-s=ama]{background:#7a3b6b}.dlz[data-s=ama] b{font-size:min(12vw,62px)}
+.dlz[data-s=ya]{background:var(--red)}.dlz[data-s=ya] b{font-size:min(25vw,130px)}.dlz[data-s=bien]{background:#c98a1e}.dlz[data-s=moja]{background:#4aa6c8}.dlz[data-s=mal],.dlz[data-s=nada]{background:#5a5f6b}.dlz[data-s=fin]{background:#3a2a22}
+.dlz[data-s=quieto] b,.dlz[data-s=moja] b,.dlz[data-s=mal] b,.dlz[data-s=nada] b{font-size:min(12.5vw,66px)}
+.dlz.toca::after{content:'';position:absolute;left:50%;bottom:10px;width:56px;height:8px;translate:-50% 0;border-radius:6px;background:currentColor;opacity:.5}
+.dlq{margin:10px 0 0;text-align:center;font-weight:700}
+@keyframes dlba{50%{transform:translateY(10%)}}
+@media (prefers-reduced-motion:reduce){.dla b,.dlb b,.dlz .dli{animation:none!important}.dlm.va{animation:none}}
+/* los tiempos van al final de cada fila: el cuñado se aparta para no taparlos */
+body.entele:has(#dlp) #actor{display:none}

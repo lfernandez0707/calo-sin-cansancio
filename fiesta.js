@@ -33,7 +33,7 @@ const Fiesta=(()=>{
 
  /* ---- los pasos de los bolos y los vasos ---- */
  /* echa a andar lo que ha pasado; al acabar llama a revelar(), que pasa al siguiente */
- function echa(id,dur,antes=900){const q=quieto();G.paso=1;DUR=dur;T0=performance.now()+(q?0:antes);clearTimeout(tPaso);fase('suspense');if(!q)drumroll(antes/1000);tPaso=setTimeout(revelar,q?1500:antes+dur*1000+1300)}
+ function echa(id,dur,antes=900){const q=quieto();G.paso=1;DUR=dur;T0=performance.now()+(q?0:antes);clearTimeout(tPaso);fase('suspense');if(!q&&antes)drumroll(antes/1000);tPaso=setTimeout(revelar,q?1500:antes+dur*1000+1300)}
  /* segundos desde que empezó a moverse: menos de 0, aún no; 99, ya está todo quieto */
  const reloj=()=>G.fase==='suspense'?quieto()?99:(performance.now()-T0)/1000:G.fase==='jugar'?-1:99,dura=()=>DUR;
  /* otro tiro. ya: a quién no le toca tirar */

@@ -1,1 +1,19 @@
-/* ninja */
+/* El ninja de la fruta. En la tele usa los avisos del duelo (.dln, .dlb, en duelo.css); aquí, sus colores y el móvil */
+.njb b.dir{background:#1f6f78;font-size:min(3.4vw,6.4vh);white-space:nowrap}.njb b.mal{background:var(--red)}.njb b.gig{position:relative;background:#2f8a3e;padding-bottom:.5em;font-size:min(3vw,5.6vh)}
+.njb b.gig i{position:absolute;left:.6em;right:.6em;bottom:.18em;height:.22em;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,var(--yel) calc(var(--k,0)*100%),#0004 0)}
+.gfs .njc{background:var(--yel);color:var(--ink);font-style:normal}
+/* móvil: una diana grande con lo que viene; el aro se cierra cuando hay que cortar */
+.njz{position:relative;display:grid;grid-template-rows:1fr auto auto auto;justify-items:center;align-items:center;gap:4px;height:min(66vh,560px);margin:0;padding:12px 10px 16px;border:5px solid var(--ink);border-radius:28px;box-sizing:border-box;overflow:hidden;background:#2b2a35;color:var(--cr);text-align:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color .12s}
+.njz .nja{grid-row:1;grid-column:1;align-self:center;width:min(52vw,230px);height:min(52vw,230px);border:9px solid #fffaf0;border-radius:50%;box-sizing:border-box;opacity:.85}
+.njz .njv{position:relative;z-index:1;grid-row:1;grid-column:1;font:400 min(15vw,80px)/1 var(--tit);-webkit-text-stroke:6px var(--ink);paint-order:stroke;color:#fff;white-space:nowrap}.njz small{font:800 min(21px,5.6vw)/1.25 var(--txt)}
+.njz .njk{font:800 min(18px,4.8vw)/1.2 var(--txt);opacity:.9}
+.njz[data-s=viene]{background:#7a3b6b}.njz[data-s=corta]{background:#2f8a3e}.njz[data-s=corta] .nja{border-color:var(--yel)}.njz[data-s=mala]{background:var(--red)}.njz[data-s=mala] .nja{display:none}
+.njz[data-s=gig]{background:#1f6f78}.njz[data-s=gig] .nja,.njz[data-s=cuenta] .nja,.njz[data-s=fin] .nja{display:none}.njz[data-s=cuenta] .njv{font-size:min(30vw,150px)}
+.njt{position:absolute;left:50%;top:9%;translate:-50% 0;padding:.08em .5em .15em;border:4px solid var(--ink);border-radius:14px;background:var(--cr);color:var(--ink);font:400 min(9vw,44px)/1.1 var(--tit);white-space:nowrap;opacity:0;pointer-events:none}
+.njt.va{animation:njva .9s ease-out both}.njt.q2{background:var(--yel)}.njt.q1{background:#7fd48a}.njt.q0{background:#b9c2cc}.njt.qm{background:var(--red);color:#fff}
+@keyframes njva{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.1)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.njz.toca::after{content:'↔ ↕';position:absolute;right:12px;bottom:8px;font:800 16px var(--txt);opacity:.5}
+.njq{margin:10px 0 0;text-align:center;font-weight:700}
+@media (prefers-reduced-motion:reduce){.njt.va{animation:none;opacity:1}}
+/* con muchos, la lista llega abajo: el cuñado se aparta para no taparla */
+body.entele:has(#njp .gfs.muchos) #actor{display:none}

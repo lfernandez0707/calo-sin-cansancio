@@ -49,7 +49,8 @@ try{
   nota(await pg.js(`dichos.length===3&&dichos.every(o=>o.t==='pad'&&o.ms===dichos[0].ms&&o.f===520)`),'cada raquetazo se manda tres veces, por si se pierde: '+await pg.js('JSON.stringify(dichos[0])'))}
  if(toca('nucas')){/* las cabezas de la familia, de espaldas */await tele();await empieza(16,1);await espera3();await pg.js(`G.d.f='saque';G.d.sq=[1,0];G.d.t0=1e9;G.d.gp=-1;G.d.ul={n:1,id:'j0',a:[0,0],q:2,t:0};G.d.tx={n:1,a:'x',b:0};G.d.gp=0;const l=G.orden.slice();G.d.b=[l,[]];G.pausa=0;clearInterval(0);pintar();0`);for(let i=0;i<16;i+=2){await pg.js(`G.d.pj=[[G.d.b[0][${i}],G.d.b[0][${i+1}]],['','']];0`);await pausa(1300);await saca('nucas-'+i)}}
  if(toca('maquina')){/* el pádel de antes, aparte: está en la lista de juegos y en la isla */await tele();nota(await pg.js(`!!JUEGOS.find(j=>j.id==='maquina')&&!!JUEGOS.find(j=>j.id==='padel')`),'están los dos: '+await pg.js(`JSON.stringify(JUEGOS.filter(j=>/maquina|padel/.test(j.id)).map(j=>[j.id,j.nombre||j.n||j.t,j.isla,j.nuevo]))`));
-  for(const n of[4,8]){await pg.js(`mesa(${n},0);juega('maquina',1);G.hasta=Date.now()+G.d.dura;pintar();0`);await pausa(4800);await cabe('maquina'+n)}
+  for(const n of[4,5,8]){await pg.js(`mesa(${n},0);juega('maquina',1);G.hasta=Date.now()+G.d.dura;pintar();0`);await pausa(4800);await cabe('maquina'+n)}
+  await pg.js(`G.hasta=Date.now()+G.d.dura-G.d.b.at(-1)[0]+1000;0`);await pausa(500);await cabe('maquina-oro')
   await pg.js(`G.orden.forEach((id,i)=>oir({t:'r',id,k:G.k,v:{q:G.d.b.map((b,n)=>(n+i)%4)}}));0`);await pg.hasta(`G.fase==='reveal'`,9000);await pausa(900);await cabe('maquina-final')}
  if(toca('reglas')){await tele('no');await empieza(3);
   nota(await pg.js(`(()=>{const m=x=>{const n=G.d.nb||0;oir({t:'pad',id:'j1',k:G.k,ms:Compas.tele(),g:1,f:400,...x});return true};m({k:'otra'});m({id:'nadie'});m({ms:'x'});m({ms:9e9});m({f:null});return G.d.f==='lista'})()`),'los mensajes sin sentido no hacen nada');
