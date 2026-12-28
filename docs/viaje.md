@@ -42,7 +42,7 @@ Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese
 `node pruebas/viaje-reglas.cjs` y `node pruebas/viaje.mjs [carpeta] [ID]` (siete móviles; con ID fotografía solo ese juego). `node pruebas/viaje-album.mjs [carpeta]` prueba la cámara del álbum con la de mentira de Chrome. Los móviles van de 320 a 390 de ancho.
 
 ## Cambiar algo con el viaje empezado
-`cuenta` lo recalcula todo desde el principio, así que un cambio de reglas cambia el pasado. No se tocan los puntos, el orden de los juegos ni la longitud de `OBJETOS`, `HISTORIAS` y `CARTAS` (entran en los sorteos). Un tipo de apunte nuevo dentro de un juego que ya existe lo rechaza un móvil sin actualizar; un juego con `id` nuevo, no: lo guarda sin contarlo. Mientras alguien no actualice verá otros puntos; al actualizar coinciden.
+`cuenta` lo recalcula todo desde el principio, así que un cambio de reglas cambia el pasado. No se tocan los puntos (única excepción, pedida por la familia el 28: El asesino, 5 y 10; Misión secreta, 10 y una al día, también para el 27), el orden de los juegos ni la longitud de `OBJETOS`, `HISTORIAS` y `CARTAS` (entran en los sorteos). Un tipo de apunte nuevo dentro de un juego que ya existe lo rechaza un móvil sin actualizar; un juego con `id` nuevo, no: lo guarda sin contarlo. Mientras alguien no actualice verá otros puntos; al actualizar coinciden.
 `node pruebas/viaje-compat.cjs <carpeta con los viaje-*.js publicados>` compara las cuentas de las dos versiones con partidas al azar.
 
 ## Lo que se ve
