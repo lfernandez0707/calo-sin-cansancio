@@ -1,0 +1,6 @@
+/* Los Óscar del viaje */
+.j-oscar,.en-oscar{--jc:#3b2a1a;--jt:#ffe3a1}
+.os{gap:12px}.osp{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:66px;padding:8px 14px 8px 12px;border:0;border-radius:18px;background:var(--cr);color:var(--ink);text-align:left}
+.osp i{font-size:28px;font-style:normal;line-height:1;text-align:center}.osp b{display:block;font-size:1.06em;line-height:1.15}.osp small{display:block;font-size:.86em;line-height:1.2;opacity:.78}.osp strong{font-weight:700}.osp.ya{background:var(--yel)}.osp .cara{width:46px;height:46px}
+.osv{display:grid;gap:8px;margin:0;padding:0;list-style:none;text-align:left}.osv small{display:block;overflow-wrap:anywhere}
+.osf{display:grid;gap:12px}.osf label{font-weight:700}.osf small{font-weight:500;opacity:.75}.osf textarea{min-height:50px;padding:10px 14px;font:600 17px/1.25 var(--txt);text-align:left;resize:none}

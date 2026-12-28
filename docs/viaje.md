@@ -53,6 +53,16 @@ Desde el 28. `PREG`: diez preguntas de Zaragoza el 28 y otras diez el 29; la bue
 - `quiz.pon` = una pregunta propia por persona y día, con tres respuestas; `quiz.di` = contestarla. 2 puntos a quien acierta y 1 a quien la puso por cada fallo, 3 como mucho. No caducan hasta el final. No se pueden quitar.
 - Es un juego con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta.
 
+## El bingo del cuñado
+Desde el 28. Un cartón de 3×3 por persona y día, sorteado de 48 frases (cuatro fáciles, tres medias y dos raras; las del 29 no repiten las del 28). `FACIL`, `MEDIO` y `RARO` entran en el sorteo: no se tocan con el viaje empezado.
+- `bingo.oye` = [día, frase, quién] marca una casilla, sin salir en el Diario; se puede quitar. `bingo.linea` = [día, línea] y `bingo.pleno` = día son las que puntúan y admiten «¡Mentira!». Si después se quita una casilla, la línea deja de valer.
+- 2 por línea, 2 más la primera del día y 6 el cartón entero: 24 como mucho. En la Gala, quién cantó primero y a quién más se le ha oído.
+
+## Los Óscar del viaje
+Seis premios con voto secreto (`oscar.voto` = [premio, persona, por qué]); manda el último y no vale votarse. Nada sale antes de la Gran Final, donde se reparte en `cierra`: 2 por premio ganado y 1 por votar a quien gana, con dos votos como mínimo. El porqué se lee sin decir quién lo escribió.
+- Los dos son juegos con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta. Pruebas: `node pruebas/viaje-bingo.cjs` y `node pruebas/viaje-bingo.mjs [carpeta]`.
+- En el diploma, los premios de `MEJOR` se juntan solos si hay más de siete.
+
 ## Las cuentas de La maldición desde `NUEVO`
 Pedidas el 28 por la familia; lo echado antes sigue con las de antes. Mismos precios (30, 20 y 15); el escudo bajó a 15 poco después (`BAJA`). Si la víctima no la pilla, pierde 20 y quien la echó recupera los 30 y gana 20; si la pilla, gana 10 y quien la echó recupera 10 (pierde 20). Castigo: +10 cumplirlo, −15 negarse. El escudo que para una se gasta sin dar puntos, y quien la echó pierde los 30; el que sobra del 28 vale el 29. Lengua atada: 3 por palabra.
 Sin límite de intentos durante la hora: las tres velas se apagan una cada veinte minutos. Solo salen las normas de `SALEN`, en las que hay que descubrir una señal; las de adivinar si vale o no vale se quitaron.
@@ -72,7 +82,7 @@ Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese
 `node pruebas/viaje-reglas.cjs` y `node pruebas/viaje.mjs [carpeta] [ID]` (siete móviles; con ID fotografía solo ese juego). `node pruebas/viaje-album.mjs [carpeta]` prueba la cámara del álbum con la de mentira de Chrome. Los móviles van de 320 a 390 de ancho.
 
 ## Cambiar algo con el viaje empezado
-`cuenta` lo recalcula todo desde el principio, así que un cambio de reglas cambia el pasado. No se tocan los puntos (única excepción, pedida por la familia el 28: El asesino, 5 y 10; Misión secreta, 10 y una al día; La reliquia, 5 por colarla; El que no se ha enterado, 3 y 6; los cromos sin foto, como los de foto; todo también para el 27. Las maldiciones de norma son todas fuertes, a 10, y una por persona al día (desde el 28 a las 17:55, cada uno echa las que quiera y recibe una al día); las cartas del 27 siguen a su precio), el orden de los juegos ni la longitud de `OBJETOS`, `HISTORIAS` y `CARTAS` (entran en los sorteos). Un tipo de apunte nuevo dentro de un juego que ya existe lo rechaza un móvil sin actualizar; un juego con `id` nuevo, no: lo guarda sin contarlo. Mientras alguien no actualice verá otros puntos; al actualizar coinciden.
+`cuenta` lo recalcula todo desde el principio, así que un cambio de reglas cambia el pasado. No se tocan los puntos (única excepción, pedida por la familia el 28: El asesino, 5 y 10; Misión secreta, 10 y una al día; La reliquia, 5 por colarla; El que no se ha enterado, 3 y 6; los cromos sin foto, como los de foto; todo también para el 27. Las maldiciones de norma son todas fuertes, a 10, y una por persona al día (desde el 28 a las 17:55, cada uno echa las que quiera y recibe una al día; desde las 18:40, `SEGUIDA`, recibe las que sean, pero no dos seguidas); las cartas del 27 siguen a su precio), el orden de los juegos ni la longitud de `OBJETOS`, `HISTORIAS` y `CARTAS` (entran en los sorteos). Un tipo de apunte nuevo dentro de un juego que ya existe lo rechaza un móvil sin actualizar; un juego con `id` nuevo, no: lo guarda sin contarlo. Mientras alguien no actualice verá otros puntos; al actualizar coinciden.
 `node pruebas/viaje-compat.cjs <carpeta con los viaje-*.js publicados>` compara las cuentas de las dos versiones con partidas al azar.
 
 ## Lo que se ve

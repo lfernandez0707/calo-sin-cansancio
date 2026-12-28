@@ -68,7 +68,7 @@ class Sala{
   if(!u||u.c!==c){this.fases.push({c,fase:G.fase,juego:G.juego,ronda:G.ronda,t:ahora,vistos:new Set()});
    if(G.fase==='reveal')this.pts={...G.d.pts};if(G.fase==='isla'&&G.isla.paso==='orden')(this.notas=this.notas||[]).push([G.isla.hechos.at(-1),G.isla.orden.map(o=>o.id+':'+o.dados.length).join(' '),this.pts||{}]);
    if(G.fase==='jugar')apunta(`${this.id}: ${G.juego} ${G.ronda}`);
-   if(G.fase==='reveal'&&G.juego==='padel'){const n=Object.values(G.d.es).reduce((a,x)=>a+x.g,0);apunta(`${this.id}: pádel, ${n} golpes, ${G.d.ju.join(' a ')}`);if(n<5)comprueba(false,this.id+': en el pádel llegan los raquetazos')}
+   if(G.fase==='reveal'&&G.juego==='padel'){const n=Object.values(G.d.es).reduce((a,x)=>a+x.g,0);apunta(`${this.id}: pádel, ${n} golpes, ${G.d.ju.join(' a ')}, ${lee(this.tele,'Directo.cuantos()')} móviles por el hilo directo, retrasos ${JSON.stringify(Object.values(G.d.la||{}))}`);if(n<5)comprueba(false,this.id+': en el pádel llegan los raquetazos')}
    if(G.fase==='reveal'&&!G.prueba){const x=G.d.res||G.d.votos||{};this.rondas.push({des:!!G.desem,juego:G.juego,ronda:G.ronda,resp:Object.keys(G.resp).length,presentes:G.desem?G.desem.ids.length:G.juego==='busca'?G.d.sale.length:this.jn-this.ausentes.size/* en el desempate solo contestan los empatados */,suma:G.desem?0:Object.values(G.d.pts||{}).reduce((a,b)=>a+b,0)})}/* el turrón de oro del desempate va aparte */
    if(G.fase==='podio')apunta(this.id+': podio');if(this.op.lupa)this.lupa(G,c);return}
   for(const r of this.robots)if(!u.vistos.has(r)){const E=r.E;if(E&&E.fase===G.fase&&E.k===G.k){u.vistos.add(r);if(!r.quieto)this.retrasos.push(ahora-u.t)}}
@@ -746,6 +746,7 @@ const CASOS={
  vasos:{t:'Los vasos con un móvil por equipo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['vasos'];pintar();emitir()",juegos:['vasos']}},
  'isla-vasos':{t:'La isla con los vasos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['vasos'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'isla-fiesta':{t:'La isla con trineos, bolos y sumo',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['trineo','bolos','sumo'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
+ 'padel-lento':{t:'El pádel sin el hilo directo, todo por internet',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['padel'];pintar();emitir()",juegos:['padel']}},
  'isla-golf':{t:'La isla con el minigolf y el pádel',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['golf','padel'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'reflejos-eq':{t:'Los juegos de reflejos con un móvil por equipo y mensajes perdidos',n:3,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['quieto','asoma'];pintar();emitir()",juegos:['quieto','asoma']}},
  'isla-reflejos':{t:'La isla con los juegos de reflejos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['quieto','asoma'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},

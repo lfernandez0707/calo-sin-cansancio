@@ -34,7 +34,7 @@ const MeneoMotor=(()=>{
 if(typeof module!=='undefined')module.exports=MeneoMotor;
 
 if(typeof document!=='undefined')window.Meneo=(()=>{
- const J={padel:['Agárralo como una pala','Da el raquetazo justo cuando llegue la bola, desde el lado por el que viene. A los globos, de arriba abajo.','Da un raquetazo'],trineo:['Agárralo con las dos manos','Inclínalo a los lados para cambiar de carril y da un tirón hacia arriba para saltar.','Inclínalo o da un tirón'],
+ const J={padel:['Agárralo como una pala','Da el raquetazo cuando te llegue la bola. Da igual el lado: si le das pronto va a la izquierda, y si le das tarde, a la derecha.','Da un raquetazo'],maquina:['Agárralo como una pala','Da el raquetazo cuando llegue la bola, desde el lado por el que viene.','Da un raquetazo'],trineo:['Agárralo con las dos manos','Inclínalo a los lados para cambiar de carril y da un tirón hacia arriba para saltar.','Inclínalo o da un tirón'],
   bolos:['Agárralo como una bola','Mantén pulsado el botón, balancea el brazo y suelta al lanzar.','Balancea el brazo'],golf:['Agárralo como un palo','Apunta en la pantalla. Después mantén pulsado, da el golpe y suelta.','Balancea el brazo'],vasos:['Agárralo con la pantalla a la vista','Inclínalo a los lados para elegir vaso y da un tirón hacia arriba para levantarlo.','Inclínalo o da un tirón'],
   sumo:['Ponlo plano, como una bandeja','Inclínalo hacia donde quieras salir. Cuanto más, más fuerza.','Inclínalo a los lados']};
  let on=false,ult=0,pide=false,roto=false/* no hay sensores o no ha dado permiso */,prest=false/* puesto por el pádel a quien prefiere tocar */,m=MeneoMotor.crea(),coge=null,visto='',cuM=0;const hay=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceOrientationEvent!=='undefined',tactil=()=>matchMedia('(pointer:coarse)').matches||/[?&]meneo=si/.test(location.search);
@@ -44,12 +44,12 @@ if(typeof document!=='undefined')window.Meneo=(()=>{
   const r=e.rotationRate,a=e.accelerationIncludingGravity,g=r&&r.alpha!==null&&r.alpha!==undefined?[r.alpha,r.beta,r.gamma]:null;if(!g&&!(a&&a.x!==null))return;ult=Date.now();
   const l=m.mide(performance.now(),g,a&&a.x!==null?[a.x,a.y,a.z]:null);if(!E||!M||!M.dentro)return;
   if(l.length&&E.fase==='cartel'&&J[E.juego])probado(l);
-  for(const q of l){if('pala'in q&&mio('padel')&&Padel.menea)raqueta(q.pala);if('gira'in q&&mio('trineo'))Trineo.toca(q.gira);if(q.salta&&mio('trineo'))Trineo.toca(2);if('gira'in q&&mio('vasos'))Vasos.gira(q.gira);if(q.salta&&mio('vasos'))Vasos.levanta()}
+  for(const q of l){if('pala'in q&&mio('padel')&&Padel.menea)raqueta(q.pala);if('pala'in q&&mio('maquina'))Maquina.menea(q.pala);if('gira'in q&&mio('trineo'))Trineo.toca(q.gira);if(q.salta&&mio('trineo'))Trineo.toca(2);if('gira'in q&&mio('vasos'))Vasos.gira(q.gira);if(q.salta&&mio('vasos'))Vasos.levanta()}
   if(mio('sumo')&&m.s.up){const[x,y]=m.inclina();Sumo.inclina(x,y)}}
- /* en el pádel cuenta la fuerza: el gesto salta al empezar, y el pico llega unas centésimas después */
- const raqueta=g=>{const t=performance.now(),de=m;vibra(20);setTimeout(()=>{if(mio('padel'))Padel.menea({...de.raquetazo(t,g),hace:performance.now()-t})},120)};
+ /* en el pádel cuenta la fuerza: el gesto salta al empezar, y el pico llega unas centésimas después. A la tele se le avisa ya, para que el muñeco se mueva a la vez */
+ const raqueta=g=>{const t=performance.now(),de=m;Padel.empieza();setTimeout(()=>{if(mio('padel'))Padel.menea({...de.raquetazo(t,g),hace:performance.now()-t})},75)};
  /* en el cartel se puede probar antes de empezar */
- function probado(l){const e=$('mnp'),g=E.juego;if(!e)return;const q=l[0],t=g==='trineo'||g==='vasos'?q.salta?g==='vasos'?'¡Arriba!':'¡Salto!':'gira'in q?q.gira?'A la derecha':'A la izquierda':'':'gira'in q&&g==='sumo'?'¡Eso es!':'pala'in q&&g!=='sumo'?g==='padel'&&q.pala!==null?q.pala?'¡Golpe desde la derecha!':'¡Golpe desde la izquierda!':'¡Muy bien!':'';if(t){e.textContent=t;e.classList.remove('ya');void e.offsetWidth;e.classList.add('ya');vibra(30)}}
+ function probado(l){const e=$('mnp'),g=E.juego;if(!e)return;const q=l[0],t=g==='trineo'||g==='vasos'?q.salta?g==='vasos'?'¡Arriba!':'¡Salto!':'gira'in q?q.gira?'A la derecha':'A la izquierda':'':'gira'in q&&g==='sumo'?'¡Eso es!':'pala'in q&&g!=='sumo'?g==='maquina'&&q.pala!==null?q.pala?'¡Golpe desde la derecha!':'¡Golpe desde la izquierda!':'¡Muy bien!':'';if(t){e.textContent=t;e.classList.remove('ya');void e.offsetWidth;e.classList.add('ya');vibra(30)}}
  async function permiso(){/* solo el iPhone lo pide, y tiene que ser al tocar algo */
   for(const C of[DeviceMotionEvent,DeviceOrientationEvent])if(typeof C.requestPermission==='function'&&await C.requestPermission()!=='granted')return false;return true}
  function enchufa(){m=MeneoMotor.crea();addEventListener('devicemotion',mueve);addEventListener('deviceorientation',grados);on=true;roto=false;ult=0;if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});

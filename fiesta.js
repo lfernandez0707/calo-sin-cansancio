@@ -7,7 +7,7 @@ const Fiesta=(()=>{
  let mundo=null,cua=0,T0=0,DUR=0;
  const suelta=()=>{if(mundo){Escena3D.libera(mundo.e);mundo=null}};
  /* el mundo de un juego se levanta una vez y dura mientras no cambie su clave */
- function levanta(cl,f){if(mundo&&mundo.cl===cl)return mundo;suelta();Golf.sueltaMundo();Padel.suelta();mundo=f();mundo.cl=cl;return mundo}
+ function levanta(cl,f){if(mundo&&mundo.cl===cl)return mundo;suelta();Golf.sueltaMundo();Padel.suelta();if(typeof Maquina!=="undefined")Maquina.suelta();mundo=f();mundo.cl=cl;return mundo}
  const pantalla=(id,lado,x='',tit='')=>{anda(id);return `<div class="gfz"><div class="gfm" id="fim">${tit?`<p class="gft">${tit}</p>`:''}${x}</div><div class="gfl">${lado}</div></div>`};
  /* tres(donde) monta el 3D; plano(ctx,ancho,alto,segundos) pinta el mismo juego sin él, cuadro a cuadro */
  function anda(id){

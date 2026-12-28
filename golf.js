@@ -75,7 +75,7 @@ const Golf=(()=>{
   montana:{cielo:0x9cc9e6,suelo:0xe9f3f9,t:'nieve',v:[0x4f9a4a,0x5fae58],va:[0x2f7a45,0xfff6dc],pie:0x9c948c,luz:[1.35,1.9],nieva:1,
    grandes:c=>[[c.iglesia,1.05,1],[c.cabana,1.1],[c.pista,.95],[c.cabana,1]],cosas:c=>[[c.abeto,1.15,1],[c.casa,1,0,1,1],[c.abeto,1,1,1],[c.muneco,1],[c.abeto,1.3,1],[c.roca,1,0,1],[c.cabana,.95],[c.abeto,.95,1],[c.arbusto,1,0,1],[c.regalo,.9,0xc8281c]]}};
  function levanta(d){
-  const T=Escena3D.T,{mat,pieza}=Escena3D,h=hoyo(d),L=limites(h),cl=d.h+d.es;if(mundo&&mundo.cl===cl)return mundo;if(mundo){Escena3D.libera(mundo.e);mundo=null}if(typeof Padel!=='undefined')Padel.suelta();
+  const T=Escena3D.T,{mat,pieza}=Escena3D,h=hoyo(d),L=limites(h),cl=d.h+d.es;if(mundo&&mundo.cl===cl)return mundo;if(mundo){Escena3D.libera(mundo.e);mundo=null}if(typeof Padel!=='undefined')Padel.suelta();Maquina.suelta();
   const e=new T.Scene(),TE=TEMA[h.t]||TEMA.fabrica,noche=new T.Color(TE.cielo),al=L.y1-L.y0,deco=new T.Group(),V=(x,y,z=0)=>new T.Vector3(x,z,-y);e.background=noche;e.fog=new T.Fog(noche,48,120);
   e.add(new T.HemisphereLight(TE.noche?0xcfdcff:0xffffff,0x7b6a58,TE.luz[0]));const sol=new T.DirectionalLight(0xffeccb,TE.luz[1]);const am=Math.max(al,L.x1-L.x0)/2+3;sol.position.set(L.x0-9,24,-al/2+13);sol.target.position.set(0,0,-al/2);sol.castShadow=true;sol.shadow.mapSize.set(3072,3072);Object.assign(sol.shadow.camera,{left:-am,right:am,top:am,bottom:-am,near:1,far:80});sol.shadow.bias=-.0012;sol.shadow.normalBias=.03;e.add(sol,sol.target);
   /* la hierba: cuadritos a dos verdes, con la altura de las lomas. Los que caen en el agua no están */

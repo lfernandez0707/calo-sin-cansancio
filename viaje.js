@@ -14,7 +14,7 @@ const saca=()=>{const c=Viaje.cuenta(V.todo,V.cod,Date.now());if(!c.fin)c.public
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
-const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-maldito j-miente j-golf j-quiz gala corona escudo reloj verdad trola secreto moneda n-juegos n-diario n-puntos n-gala n-foto n-calavera n-lupa n-megafono'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
+const DIBUJOS=new Set('c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 j-album j-asesino j-mision maldicion j-reliquia j-maldito j-miente j-golf j-quiz j-bingo j-oscar gala corona escudo reloj verdad trola secreto moneda n-juegos n-diario n-puntos n-gala n-foto n-calavera n-lupa n-megafono'.split(' ')),dib=n=>DIBUJOS.has(n)?`<img src="img/viaje/${n}.webp" alt="" loading="lazy">`:'';
 
 /* adornos: no tocan las cuentas ni tapan los botones, y no salen si el móvil pide menos movimiento */
 const quieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
