@@ -176,7 +176,13 @@ function mira(){if(avisada||Date.now()-miraT<10*6e4)return;miraT=Date.now();fetc
 document.addEventListener('visibilitychange',despierta);addEventListener('online',despierta);setInterval(despierta,60000);
 /* dos ventanas del mismo móvil: se juntan */
 addEventListener('storage',e=>{if(e.key!==GUARDA||!V)return;const o=leeV();if(o&&o.cod===V.cod)for(const p in o.todo)llega(+p,Object.values(o.todo[p]))});
-addEventListener('DOMContentLoaded',()=>{const h=codDe(location.hash.slice(1)),o=leeV();
+/* Samsung Internet oscurece los colores aunque la página pida solo claro, y desde aquí no se puede evitar: se explica cómo quitarlo, una sola vez */
+function oscuro(){
+ if(!/SamsungBrowser/i.test(navigator.userAgent))return;try{if(localStorage.getItem('calo-oscuro'))return}catch(e){return}
+ if(!V||!('yo'in V)||!C||document.hidden||document.querySelector('dialog[open],.as-crimen')||Gala.puesta()||$('campo')||document.body.classList.contains('telon'))return setTimeout(oscuro,1500);
+ try{localStorage.setItem('calo-oscuro','1')}catch(e){}
+ abreHoja(`<h2>¿Lo ves oscuro?</h2><p>El navegador de Samsung cambia los colores. Para verlo bien:</p>${pasos(['Toca los <b>tres puntos</b> o las <b>tres rayas</b> del navegador, abajo a la derecha.','Toca <b>«Modo claro»</b>. Si no sale, búscalo en Ajustes.'])}<p class="nota">No se pierde nada. Si ya lo ves claro, no hagas nada.</p><button class="bt rojo" data-a="cierra">Entendido</button>`)}
+addEventListener('DOMContentLoaded',()=>{setTimeout(oscuro,1200);const h=codDe(location.hash.slice(1)),o=leeV();
  if(o&&(!h||h===o.cod||h.length<6)){V=o;C=saca();conecta();pinta();return caes()}
  if(o&&h.length===6){entrada();$('cod').value=h;$('une').onsubmit=e=>{e.preventDefault();const c=codDe($('cod').value);if(c.length===6&&!/[IO]/.test(c))pregunta('¿Cambiar de viaje?',`Este móvil ya está en el viaje ${o.cod}.`,'Cambiar',()=>empieza(c,false))};V=null;return}
  entrada()});
