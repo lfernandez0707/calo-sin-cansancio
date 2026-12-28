@@ -1,10 +1,10 @@
 /* La Gala: en la cena, un móvil hace de presentador y va destapando lo que ha pasado en el día. Al empezarla se cierra el día en todos los móviles.
    Las escenas las pone cada juego (escenas, en docs/viaje.md); aquí van el orden, el podio y el Cuñado del Día */
 const Gala=(()=>{
- let n=-1,dia=0,tapado=false,t0=0,red=0;const RITMO=900;const TITULO=['La primera Gala','La segunda Gala','La Gran Final'],pide=['Hacedla en la cena de hoy.','Hacedla en la cena de hoy.','Hacedla antes de volver a casa: es la última.'];
+ let n=-1,dia=0,tapado=false,t0=0,red=0;const RITMO=900;const TITULO=['La primera Gala','La segunda Gala','La Gran Final'],pide=['Hacedla en la cena de hoy.','Esta noche, desde las once.','Esta noche, desde las once: es la última.'];
  const juntos=l=>{const x=l.map(p=>nom(p));return x.length<2?x[0]||'':x.slice(0,-1).join(', ')+' y '+x[x.length-1]},signo=v=>(v>0?'+':'')+v;
- /* a partir de las seis de la tarde; el último día, desde por la mañana. Recién hecha una, la siguiente no se puede empezar hasta mañana */
- const hora=()=>{const h=new Date(Date.now()).getHours();return Viaje.dia(Date.now())>=C.d&&(C.d===2||h>=18||h<5)};
+ /* desde cuándo se puede hacer cada una, en hora UTC (Zaragoza, una más): la primera a las seis de la tarde; las otras dos, a las once de la noche, pedido por la familia el 28 */
+ const ABRE=[Date.UTC(2026,11,27,17),Date.UTC(2026,11,28,22),Date.UTC(2026,11,29,22)],hora=()=>Date.now()>=ABRE[C.d];
  const mano=()=>{try{return localStorage.getItem('calo-viaje-gala-'+V.cod)||''}catch(e){return ''}},apuntaVista=d=>{try{localStorage.setItem('calo-viaje-gala-'+V.cod,String(d))}catch(e){}};
  /* por dónde va quien presenta: si se sale o se recarga la página, puede seguir */
  const CLAVE=()=>'calo-viaje-gala-paso-'+V.cod,guardaPaso=()=>{try{n>0?localStorage.setItem(CLAVE(),dia+':'+n):localStorage.removeItem(CLAVE())}catch(e){}},paso=()=>{try{const[d,k]=(localStorage.getItem(CLAVE())||'').split(':').map(Number);return k>0&&C.resumen[d]&&k<lista(C.resumen[d]).length?[d,k]:null}catch(e){return null}};
@@ -43,10 +43,10 @@ const Gala=(()=>{
   +(C.fin?'<section class="caja"><h2>El diploma</h2><p>Una imagen con el campeón y lo mejor del viaje, para guardarla o pasarla al grupo.</p><button class="bt rojo" data-a="gala.diploma">Ver el diploma</button></section>':'')
   +(hechas.length?`<section class="caja"><h2>${C.fin?'Las Galas':'Galas anteriores'}</h2>${hechas.map(x=>`<button class="bt" data-a="gala.ver" data-x="${x.d}">${TITULO[x.d]}${x.reyes.length?`: ${juntos(x.reyes)}`:''}</button>`).join('')}</section>`:'')}
  /* en la lista de juegos: avisa de que ya se puede hacer, o de que hay una sin ver */
- const falta=()=>{if(Viaje.dia(Date.now())<C.d)return C.d===2?'Mañana, antes de volver a casa.':'Mañana, a partir de las seis de la tarde.';const a=new Date(Date.now()),m=(18-a.getHours())*60-a.getMinutes(),h=Math.floor(m/60);return`Se abre a las seis de la tarde: ${h?`faltan ${h} h${m%60?` y ${m%60} min`:''}`:`faltan ${m} min`}.`};
+ const falta=()=>{const q=C.d?'las once de la noche':'las seis de la tarde';if(Viaje.dia(Date.now())<C.d)return`Mañana, a partir de ${q}.`;const m=Math.max(1,Math.ceil((ABRE[C.d]-Date.now())/6e4)),h=Math.floor(m/60);return`Se abre a ${q}: ${h?`faltan ${h} h${m%60?` y ${m%60} min`:''}`:`faltan ${m} min`}.`};
  const sinVer=()=>{const u=C.resumen[C.cerrados-1];return u&&mano()!==String(u.d)?u:null};
  function aviso(){const u=sinVer(),b=(t,x,toca,a,d)=>`<button class="jg jgala ${toca?'toca':''}" data-a="${a}" data-x="${d}"><span class="jx"><b ${t.length>(toca?12:17)?'class="lg"':''}>${t}</b><small>${x}</small></span>${toca?'<em>Ya se puede</em>':''}<span class="jd">${U.dib('gala')}</span></button>`;
-  return u?b(TITULO[u.d],'Ya se ha destapado todo. Mira qué ha pasado.',true,'gala.ver',u.d):C.fin||C.gente.length<2?'':hora()?b(TITULO[C.d],'Cuando estéis todos en la mesa, empezadla.',C.d<2,'ve','gala'):b(TITULO[C.d],C.d===2?'Hoy todo vale doble. Hacedla antes de volver.':falta(),false,'ve','gala')}
+  return u?b(TITULO[u.d],'Ya se ha destapado todo. Mira qué ha pasado.',true,'gala.ver',u.d):C.fin||C.gente.length<2?'':hora()?b(TITULO[C.d],'Cuando estéis todos juntos, empezadla.',true,'ve','gala'):b(TITULO[C.d],C.d===2?`Hoy todo vale doble. ${falta()}`:falta(),false,'ve','gala')}
  /* mientras otro presenta la Gala, los demás móviles no cuentan nada: se baja el telón hasta que lo levantan o pasan veinte minutos */
  function telon(){const u=sinVer();if(!u||u.quien===null||u.quien===V.yo||Date.now()-u.t>20*6e4||n>=0)return'';
   return`<section class="gala telon"><div class="gd">${U.dib('gala')}</div><h2>${TITULO[u.d]}</h2><div class="gh"><div class="gc">${U.cara(u.quien)}</div><p class="gran">Mirad el móvil de ${U.nom(u.quien)}.</p><p>Está destapando todo lo de hoy. Aquí no sale nada hasta que acabe.</p></div><div class="gb"><button class="bt rojo" data-a="gala.sube" data-x="${u.d}">Ya ha acabado</button></div></section>`}
@@ -74,7 +74,7 @@ const Gala=(()=>{
  let foto=null;
  async function diploma(){const c=await pinta(),b=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!b)return U.toast('Este móvil no ha podido hacer el diploma');foto=new File([b],'diploma-zaragoza.png',{type:'image/png'});const u=URL.createObjectURL(b);
   U.hoja(`<h2>El diploma</h2><img class="diploma" src="${u}" alt="Diploma del viaje con la clasificación"><div class="dos"><button class="bt rojo" data-a="gala.comparte">Compartir</button><button class="bt" data-a="cierra">Cerrar</button></div><a class="min" href="${u}" download="diploma-zaragoza.png">Guardar la imagen</a>`)}
- const mensaje=()=>`🎭 ${TITULO[C.d]} de «El viaje», ${C.d===2?'antes de volver a casa':'esta noche en la cena'}. Abrid todos la app un momento antes, para que llegue lo último. Se destapa todo.`;
+ const mensaje=()=>`🎭 ${TITULO[C.d]} de «El viaje», ${C.d?'esta noche a partir de las once':'esta noche en la cena'}. Abrid todos la app un momento antes, para que llegue lo último. Se destapa todo.`;
  const haz={
   async recuerda(){const text=mensaje();if(navigator.share)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(text);U.toast('Copiado. Pégalo en el grupo')}catch(e){U.toast('No se ha podido copiar')}},
   diploma,
@@ -89,4 +89,4 @@ const Gala=(()=>{
    if(!quieto()&&Date.now()-t0<dura(s)){t0=Date.now()-dura(s)-1e4;golpes.forEach(clearTimeout);return U.pinta()}
    if(n<l.length-1)return entra(n+1);const d=dia;n=-1;guardaPaso();U.ve('tabla');U.miDia(d)},
   atras(){if(n>0){entra(n-1);clearTimeout(red);red=0;tapado=false;t0-=1e5;golpes.forEach(clearTimeout);U.pinta()}}};
- return{pantalla,aviso,haz,telon,lista:()=>!!sinVer()||!C.fin&&C.d<2&&hora()&&C.gente.length>1,sal(){n=-1;clearTimeout(red);red=0;golpes.forEach(clearTimeout)},puesta:()=>n>=0}})();
+ return{pantalla,aviso,haz,telon,lista:()=>!!sinVer()||!C.fin&&hora()&&C.gente.length>1,sal(){n=-1;clearTimeout(red);red=0;golpes.forEach(clearTimeout)},puesta:()=>n>=0}})();

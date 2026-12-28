@@ -78,6 +78,7 @@ Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese
 - `celebra(antes, mio)`: el cartel de puntos y adelantamientos. Se calla al cerrarse el día, que lo cuenta la Gala. `U.apunta(k,x,true)` no celebra: lo hace luego el juego con `U.celebra(cuentas de antes)`.
 - `U.reglas(id,{pasos,puntos,ojo})`: las reglas en pasos numerados, puntos en fichas y avisos; abiertas la primera vez y luego plegadas. Sueltos, `U.pasos` y `U.fichas`. Primero va lo que hay que hacer.
 - `oculto:true` en un juego: no sale en la lista (`viaje-risa.js`, las reacciones del diario).
+- Cada Gala se abre a su hora (`ABRE`, en `viaje-gala.js`): la segunda y la tercera, a las once de la noche. Si no se hace la segunda antes de las cinco de la mañana, el día se cierra solo.
 - La Gala sale por pasos; lo que devuelve `intriga` se tapa hasta «¡Destápalo!». Mientras uno presenta, los demás móviles tienen el telón bajado (20 minutos como mucho).
 - Al volver a la app se mira si hay versión nueva (compara los `?v=` de `viaje.html`) y se ofrece recargar.
 - `viaje-golf.js`: el hoyo del día. El apunte lleva el resultado de cada golpe; las cuentas nunca vuelven a simularlo.

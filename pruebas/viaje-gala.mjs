@@ -1,5 +1,5 @@
 /* Las tres Galas con siete móviles.   node pruebas/viaje-gala.mjs [carpeta de capturas] */
-import{arranca,pausa}from './viaje-moviles.mjs';const o=await arranca({n:7,dir:process.argv[2],hora:Date.UTC(2026,11,27,20)}),{ms,toca,nota,cabe,foto}=o;
+import{arranca,pausa}from './viaje-moviles.mjs';const o=await arranca({n:7,dir:process.argv[2],hora:Date.UTC(2026,11,27,22,30)}),{ms,toca,nota,cabe,foto}=o;
 const cromo=async(m,i)=>{await o.cromo(m,i);if(await m.js("$('hoja').open"))await toca(m,'#hoja [data-a=cierra]')};
 const pasa=async(m,pre)=>{let n=0;while(await m.js("!!document.querySelector('.gala')")&&n<90){await cabe(m,pre+' '+(n+1));await foto(m,pre+'-'+(n+1),true);n++;await toca(m,'[data-a="gala.sigue"]')}return n};
 for(const d of[0,1,2]){
