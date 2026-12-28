@@ -98,7 +98,7 @@ const nivelar=id=>Object.values(G.rep).forEach(c=>{const o=lista().filter(p=>p.i
 /* turrones de entrada: las del último; por equipos, la media del suyo, para que ni gane ni pierda */
 function entrada(e){const l=lista();if(!l.length||G.fase==='sala')return 0;const q=porEquipos()?l.filter(p=>p.e===e):[];if(q.length)return Math.round(q.reduce((a,p)=>a+p.s,0)/q.length);return G.fin||G.final&&G.fase==='reveal'?0:Math.min(...l.map(p=>p.s))}
 const juegan=()=>G.juego==='busca'?Busca.salen():dentro().filter(p=>(!G.desem||G.desem.ids.includes(p.id))&&!(G.juego==='trola'&&G.d.prota===p.id)&&(G.juego!=='bicho'||Impostor.juega(p))&&(G.juego!=='encuesta'||Encuesta.juega(p))&&(G.juego!=='cuela'||Cuela.juega(p)));/* quien cuenta no vota */
-const puedeCambiar=()=>G.fase==='jugar'&&!['trola','maletin','crono','bomba','quieto','asoma','padel','maquina','trineo','vasos','sumo'].includes(G.juego)&&G.juego!=='rosco'&&G.juego!=='letras'&&G.juego!=='pesa'&&(G.juego!=='bicho'||G.d.sub==='mira')&&!G.desem&&(Pulsador.va()?Pulsador.puede()&&G.cambios<2:Cara.va()?(G.d.paso||'')[0]==='s':G.juego==='subasta'?G.cambios<6&&!G.d.prota:G.cambios<2&&Object.keys(G.resp).length*2<Math.max(1,G.n||lista().length));
+const puedeCambiar=()=>G.fase==='jugar'&&!['trola','maletin','crono','bomba','quieto','asoma','padel','maquina','trineo','vasos','sumo'].includes(G.juego)&&!Fiesta.directo(G.juego)&&G.juego!=='rosco'&&G.juego!=='letras'&&G.juego!=='pesa'&&(G.juego!=='bicho'||G.d.sub==='mira')&&!G.desem&&(Pulsador.va()?Pulsador.puede()&&G.cambios<2:Cara.va()?(G.d.paso||'')[0]==='s':G.juego==='subasta'?G.cambios<6&&!G.d.prota:G.cambios<2&&Object.keys(G.resp).length*2<Math.max(1,G.n||lista().length));
 const quedan=()=>G.hasta?Math.max(0,Math.ceil((G.hasta-(G.pausa||Date.now()))/1000)):0;/* G.pausa: desde cuándo está parado, en mando.js */
 const nuevaPartida=()=>({codigo:Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[b%24]).join(''),fase:'sala',j:{},orden:[],hechos:[],ord:{},pos:{},ronda:0,k:'0',resp:{},d:{},n:0,tot:0,v:0,...reparto(),cfg:cfgNormal(),fuera:{},paso:0,final:false,nota:'',ant:null,mov:{},con:{},deja:{},sin:[]});
 /* la familia: un personaje solo lo lleva una persona, la primera que lo coge, aunque se quede sin conexión.
@@ -182,7 +182,7 @@ function emitir(){
  const es={t:'e',v:G.v,sa:sinArb()?1:0,son:sonidoMovil(),fase:faseMovil(),juego:G.juego,nombre:g?g.name:'',k:G.k,ronda:G.ronda,seg:quedan(),jf:Jefe.paraMovil(),cap:capitan(),d:secreto()?{q:G.d.q}:G.d,jun:Equipos.puede()?1:0,pe:G.cfg.pe?1:0,isla:Isla.va()?Isla.paraMovil():undefined,susp:secreto()?1:0,rondas:rondas(),llena:G.orden.length>=AFORO?1:0,final:G.final?1:0,uno:unMovil()?1:0,eq:eq.map(e=>({i:e.i,n:e.n,c:e.c,s:e.s})),mq:Object.keys(G.meq||{}).map(Number),
   pau:G.pausa?1:0,ani:Animar.on()?1:0,prueba:Probar.paraMovil(),camb:puedeCambiar()?1:0,des:G.desem?1:0,/* en el desempate, quien no juega figura como contestado */
   va:Varios.para(),otros:Juntos.con(),fam:familia(),js:lista().map(p=>{const x=mia(p);return {id:p.id,n:p.n,c:p.c,f:p.f,ses:p.ses,s:x&&!Isla.va()?x.s:Rondas.de1(p),pos:x?puestoEn(cl,x):0,si:p.s,e:p.e,...(unMovil()?{m:p.m||[],cp:p.cp||'',listo:p.listo?1:0,ya:p.ya||[]}:{}),...(p.g?{g:p.g,mo:p.mote||'',pm:p.pm?1:0,fe:p.fe}:{}),racha:p.racha||0,on:vivo(p),ok:G.resp[p.id]!==undefined||!!G.desem&&!G.desem.ids.includes(p.id)}}),sig:G.fase==='juicio'?'':textoSeguir(),sal:['ronda','juego'].filter(puedeSaltar)};
- red.decir(es);if(Padel.va()||Sumo.va())Directo.alMovil(es);
+ red.decir(es);if(Padel.va()||Sumo.va()||Compas.va()&&Fiesta.directo(G.juego))Directo.alMovil(es);
 }
 const acabado=()=>!disponibles().length;
 function textoSeguir(){const is=Isla.seguir();if(is!==null)return is;const tr=Trola.seguir()??Encuesta.seguir()??Cara.seguir()??Bomba.seguir()??Letras.seguir()??Pulsador.seguir();if(tr!==null)return tr;return Subasta.boton()||Rosco.boton()||{sala:dentro().length>1&&!sinFormar().length?'¡Empezar!':'',elegir:G.fase==='elegir'&&porElegir().length?'Que decida la suerte':'',ruleta:acabado()?'Ver el podio':'¡Girar la ruleta!',gira:'',cartel:'¡A jugar!',jugar:Pesa.espera()?'Siguiente pareja':G.juego==='bicho'?Impostor.texto():G.juego==='busca'?'Cerrar la búsqueda':G.juego==='maletin'?'Acabar ya el tiempo':G.juego==='crono'?'Cerrar los intentos':'Cerrar ya las respuestas',votar:'Cerrar la votación',juicio:'Dar los turrones',suspense:'Enseñar ya',reveal:G.desem?'Ver el podio':Rondas.otra()?(ultima(G.ronda+1)?'A la última ronda':G.juego==='trola'?'Que cuente otra persona':G.juego==='maletin'?'Siguiente pareja':G.juego==='crono'?'Otro intento':G.juego==='busca'?'Siguiente encargo':G.juego==='subasta'?'Siguiente reto':G.juego==='rosco'?'Siguiente rosco':G.juego==='golf'?'Siguiente hoyo':G.juego==='padel'?'Siguiente tanda':G.juego==='trineo'?'Siguiente bajada':G.juego==='sumo'?'Otra vez al hielo':Cara.va()||Bomba.va()||G.juego==='quieto'||G.juego==='asoma'||Pulsador.va()?'Siguiente ronda':'Siguiente pregunta'):acabado()?'Ver el podio':'Ver clasificación',tabla:acabado()?'Ver el podio':'A la ruleta',podio:G.paso<3?'Enseñar ya':'Jugar otra vez'}[G.fase]||''}
@@ -348,7 +348,7 @@ function cerrarPronto(){
  if(G.juego==='encuesta'&&Encuesta.pronto())return;
  if(G.juego==='bicho'&&G.fase==='jugar'&&!Impostor.espera()){Impostor.manda1();return}
  if(juegan().every(p=>G.resp[p.id]!==undefined)){cerrar();return}
- if(Quieto.va()){Quieto.pronto();return}if(Asoma.va()||Padel.va()||Maquina.va()||Trineo.va()||Sumo.va()){cerrar();return}
+ if(Quieto.va()){Quieto.pronto();return}if(Asoma.va()||Padel.va()||Maquina.va()||Trineo.va()||Sumo.va()||Compas.va()&&Fiesta.directo(G.juego)){cerrar();return}
  if(G.hasta&&quedan()<=5)return;G.hasta=Date.now()+5000;G.tot=5;sello('¡Últimos 5 segundos!');if(G.fase==='votar')pintar();emitir();
 }
 function limpiar(){
@@ -656,7 +656,7 @@ function pintar(){
  if(f==='jugar'&&g.id==='quieto')h=Quieto.tele();
  if(f==='jugar'&&g.id==='asoma')h=Asoma.tele();
  if(f==='jugar'&&g.id==='padel')h=`<section class="hoja juego">${cab(g.name)}${Padel.tele()}</section>`;
- if(f==='jugar'&&Fiesta.de(g.id))h=`<section class="hoja juego">${cab(g.name)}${Fiesta.de(g.id).tele()}${['trineo','sumo'].includes(g.id)?'':reloj()}</section>`;
+ if(f==='jugar'&&Fiesta.de(g.id))h=`<section class="hoja juego">${cab(g.name)}${Fiesta.de(g.id).tele()}${['trineo','sumo'].includes(g.id)||Fiesta.directo(g.id)?'':reloj()}</section>`;
  if(f==='jugar'&&g.id==='golf')h=`<section class="hoja juego">${cab(g.name)}${Golf.tele()}${reloj()}</section>`;
  if(f==='votar')h=g.id==='dibujo'?Dibujo.teleVota():Impostor.teleVota();
  if((f==='jugar'||f==='votar')&&g.id==='trola')h=Trola.tele();

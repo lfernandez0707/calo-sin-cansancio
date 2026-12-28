@@ -1,0 +1,15 @@
+/* La torre de helado: que se pueda, que cueste y que quien juega bien gane.   node pruebas/helados.cjs */
+const H=require('../helados.js');let mal=0;const nota=(ok,t)=>{if(!ok)mal++;console.log((ok?'✓ ':'✗ ')+t)},med=l=>l.slice().sort((a,b)=>a-b)[l.length>>1];
+/* quien juega mira la próxima bola buena y va hacia ella; compensa lo torcida que está la torre. re: lo que tarda en reaccionar; pulso: cuánto tiembla; sua: lo brusco que es; salva: cuánto mueve el cucurucho hacia donde se vence la torre, como con una escoba en la mano */
+const juega=(sem,m)=>{const g=H.guion(sem),A=H.azar(sem*7+m.k),s=H.crea();let mano=0,ve=0,ob=0,tr=0,buf=[],caidas=0,may=0;
+ while(s.t<H.TOTAL){const[tx,ty]=H.cima(s),n=g.c.slice(s.i).find(c=>m.come||c[2]!=='b'),b=g.c.slice(s.i,s.i+3).find(c=>c[2]==='b');if(n){const falta=n[0]-s.t-ty/H.CAE;ob=falta<1.5?s.x+(n[1]-tx)+(m.lista&&s.b.length>2?-Math.sign(s.b.slice(1).reduce((a,b)=>a+b.o,0))*-.12:0):0}
+  if(m.quieto)ob=0;buf.push(ob);const v=buf.length>m.re*60?buf.shift():0;ve+=(m.sua*m.sua*(v-mano)-2*m.sua*ve)*H.DT;mano+=ve*H.DT+(m.salva||0)*(s.a*1.2+s.va*.5)*H.DT*s.b.length*.35;tr+=(A()-.5)*m.pulso*.5-tr*.1;const o=H.pasito(s,g,(mano+tr)/H.ANCHO);if(o.cae)caidas++;may=Math.max(may,s.b.length)}return{p:H.puntos(s),n:s.b.length,m:may,c:caidas}};
+const T={bien:{k:1,re:.18,pulso:.03,sua:4.5,lista:1,salva:1},normal:{k:2,re:.3,pulso:.08,sua:7,salva:.4},torpe:{k:3,re:.45,pulso:.2,sua:14},quieto:{k:4,re:.1,pulso:.02,sua:5,quieto:1}},r={};
+for(const q in T){const l=Array.from({length:200},(_,i)=>juega(i+1,T[q]));r[q]={p:med(l.map(x=>x.p)),n:med(l.map(x=>x.n)),m:med(l.map(x=>x.m)),c:l.reduce((a,x)=>a+x.c,0)/200,mx:Math.max(...l.map(x=>x.m))};console.log('   '+q+': '+JSON.stringify(r[q]))}
+nota(r.bien.p>r.normal.p&&r.normal.p>r.torpe.p&&r.torpe.p>=2&&r.quieto.p<r.normal.p,'cuanto mejor se juega, más puntos, y quien juega mal también se lleva algo');
+nota(r.bien.m>=12&&r.normal.c>=.8&&r.torpe.c>1.5&&r.normal.m>=8,'crece bastante, y a casi todos se les cae alguna vez');
+nota(Array.from({length:300},(_,i)=>H.guion(i)).every(g=>g.c.at(-1)[2]==='g'&&g.c.length>22&&g.c.length<48&&g.c.every((c,i)=>Math.abs(c[1])<=H.ANCHO*1.05&&(!i||c[0]>=g.c[i-1][0]-1e-9))&&g.v.length>=3&&g.v.length<=6&&g.v.every((v,i)=>v[1]>v[0]&&v[1]<46&&Math.abs(v[2])>=.6&&Math.abs(v[2])<=1.4&&(!i||v[0]-g.v[i-1][1]>=2.3))),'todos los guiones: en orden, al alcance y con la guinda al final, y de tres a seis ráfagas separadas');
+nota(JSON.stringify(H.guion(5))===JSON.stringify(H.guion(5))&&JSON.stringify(juega(5,T.bien))===JSON.stringify(juega(5,T.bien)),'lo mismo da siempre lo mismo');
+{const s=H.crea(),g={c:[],v:[]};s.b=Array.from({length:14},()=>({k:'f',o:0}));let c=0;for(let i=0;i<240;i++)c+=H.pasito(s,g,0).cae||0;nota(!c,'recta y quieta, no se cae sola');for(let i=0;i<360;i++)c+=H.pasito(s,g,i%90<45?1:-1).cae||0;nota(c>4,'a meneos, se cae: '+c);
+ const l=H.lee(H.texto({b:[{k:'f',o:-.33},{k:'g',o:.1}]}));nota(l[0].o===-.33&&l[1].k==='g'&&!H.lee(['x1'])&&!H.lee(['f999'])&&!H.lee('f1'),'lo que se manda se lee igual, y lo raro no entra')}
+console.log(mal?mal+' FALLOS':'Todo bien');process.exitCode=mal?1:0;

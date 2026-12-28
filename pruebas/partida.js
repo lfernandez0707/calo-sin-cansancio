@@ -747,6 +747,7 @@ const CASOS={
  'isla-vasos':{t:'La isla con los vasos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['vasos'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'isla-fiesta':{t:'La isla con trineos, bolos y sumo',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['trineo','bolos','sumo'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'sumo-lento':{t:'El sumo sin el hilo directo, todo por internet',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['sumo'];pintar();emitir()",juegos:['sumo']}},
+ helados:{t:'La torre de helado con cinco móviles y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['helados'];pintar();emitir()",juegos:['helados']}},
  sumo:{t:'El sumo con seis móviles, por el hilo directo',n:6,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['sumo'];pintar();emitir()",juegos:['sumo']}},
  'padel-lento':{t:'El pádel sin el hilo directo, todo por internet',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['padel'];pintar();emitir()",juegos:['padel']}},
  'isla-golf':{t:'La isla con el minigolf y el pádel',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['golf','padel'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},

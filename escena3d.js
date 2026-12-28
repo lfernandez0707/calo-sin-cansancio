@@ -1,5 +1,5 @@
 /* ================= ESCENA 3D: un solo lienzo para todo lo que la tele pinta en tres dimensiones =================
-   La biblioteca (lib/tres.js, three.js recortado; cómo se hace, en CONTINUAR.md) solo se baja cuando un juego la pide, y nunca en los móviles.
+   La biblioteca (lib/tres.js, three.js recortado; cómo se hace, en CONTINUAR.md) solo se baja cuando un juego la pide, y en los móviles, solo en los juegos que la usan ahí (los helados).
    La tele rehace #app en cada pantalla: el lienzo no se tira, se vuelve a colgar donde toque con pon().
    Si no hay WebGL2, si no baja o si va a tirones, hay() pasa a falso, y quien la usa pinta su versión plana. `?3d=no` en la dirección la apaga en ese aparato y `?3d=si` la enciende. */
 const Escena3D=(()=>{

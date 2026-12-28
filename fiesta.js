@@ -3,7 +3,7 @@
    por Fiesta.de(G.juego). Las cuentas están en fiesta-motor.js. Los de varios pasos (bolos y vasos) van como el minigolf: cada tiro lleva su G.k, y es
    jugar → suspense (se ve lo que pasa) → jugar… y al último, reveal. Lo que ha pasado no se guarda en su sitio hasta `sigue`: así, si la tele se recarga a medias, se repite igual. */
 const Fiesta=(()=>{
- const J={},reg=(id,o)=>{J[id]=o},de=id=>J[id]||null,es=id=>typeof G!=='undefined'&&!!G&&G.juego===id;
+ const J={},reg=(id,o)=>{J[id]=o},de=id=>J[id]||null,/* directo:1, los que se juegan en tiempo real: llevan reloj propio (Compas), la tele se lo cuenta a los móviles por el hilo directo y nadie puede cerrarlos con un roce */directo=id=>!!(J[id]&&J[id].directo),es=id=>typeof G!=='undefined'&&!!G&&G.juego===id;
  let mundo=null,cua=0,T0=0,DUR=0;
  const suelta=()=>{if(mundo){Escena3D.libera(mundo.e);mundo=null}};
  /* el mundo de un juego se levanta una vez y dura mientras no cambie su clave */
@@ -43,5 +43,5 @@ const Fiesta=(()=>{
  const primero=d=>Object.keys(d.ord||{}).filter(i=>G.j[i]).sort((a,b)=>d.ord[b]-d.ord[a]);
  const lista1=(l,f,cl='')=>`<div class="gfs ${l.length>6?'muchos':''} ${l.length>12?'mil':''} ${cl}">${l.map(f).join('')}</div>`;
  const final=(d,tx)=>{const l=primero(d);return `<h2>${esc(d.sol||'')}</h2><div class="filas gff ${l.length>3?'muchos':''} ${l.length>6?'mil':''}">${l.map((i,k)=>fila(i,tx(i),0,k)).join('')||'<p class="note">Nadie ha jugado</p>'}</div>`};
- return{reg,de,es,levanta,suelta,pantalla,pon,escena,gente,firma,color,quienes,acerca,echa,reloj,dura,otro,reparte,primero,lista1,final}
+ return{reg,de,directo,es,levanta,suelta,pantalla,pon,escena,gente,firma,color,quienes,acerca,echa,reloj,dura,otro,reparte,primero,lista1,final}
 })();
