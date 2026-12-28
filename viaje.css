@@ -72,7 +72,7 @@ button.yo{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px
 .en-mision .sobre{position:relative;aspect-ratio:8/5;align-content:end;padding-bottom:22px;border-radius:10px;background:linear-gradient(to bottom right,#0000 calc(50% - 1px),#b98a4c 50%,#0000 calc(50% + 1px)) 0 0/50% 56% no-repeat,linear-gradient(to bottom left,#0000 calc(50% - 1px),#b98a4c 50%,#0000 calc(50% + 1px)) 100% 0/50% 56% no-repeat,#e3b878;color:var(--ink)}.en-mision .sobre img{position:absolute;top:34%;left:50%;width:64px;translate:-50%;padding:8px;border-radius:50%;background:var(--red)}
 .en-mision .prin>.gran{padding:20px 18px;border-radius:10px;background:#f3e6d0;color:var(--ink)}
 /* el cuñado miente: bocadillos */
-.en-miente .caja:not(.prin){border-radius:26px 26px 26px 4px}.en-miente .caja.prin:not(:has(.reglas)){padding:22px 18px;border-radius:26px 26px 26px 4px;background:var(--card);--jt:var(--ink);--jc:var(--cr)}
+
 /* el golf: hierba segada */
 .en-golf{background:repeating-linear-gradient(180deg,#0000 0 90px,#a7d42c 90px 180px) var(--jc)}
 /* noticias y listas */
@@ -154,6 +154,8 @@ button.yo{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px
 
 /* ---- el hoyo del día, a pantalla completa ---- */
 #campo{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));background:#0f5a3c;color:var(--cr);touch-action:none;user-select:none;-webkit-user-select:none;--jt:var(--cr);--jc:var(--ink)}#campo canvas{display:block;width:100%;height:100%;min-height:0;touch-action:none}.gfc{display:flex;justify-content:space-between;align-items:center;gap:10px}.gfp{display:grid;gap:8px;min-height:44px;align-content:center;text-align:center}.gfp .rojo{border-color:var(--yel);background:var(--yel);color:var(--ink)}
+
+@keyframes sello{from{opacity:0;transform:scale(2.4) rotate(-9deg)}}@keyframes entra{from{opacity:0;transform:translateY(26px)}}@keyframes sube{from{opacity:0;transform:translateY(40px)}}@keyframes hechizo{from{opacity:0;transform:scale(2) rotate(8deg)}}@keyframes llama{0%,88%,100%{transform:none}92%{transform:rotate(-7deg)}96%{transform:rotate(6deg)}}
 
 /* ---- de la ficha a su pantalla ---- */
 .ficha::before{content:"";position:fixed;z-index:-1;inset:0;background:var(--jc);view-transition-name:ficha}
