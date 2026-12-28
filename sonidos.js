@@ -100,7 +100,7 @@ window.Sonidos=(()=>{
  function tema(id){const t=TEMAS[id];pedido=t?id:null;return t?t.de:id}
  const caracter=id=>{let j;try{j=JUEGOS.find(j=>j.id===id)}catch(e){}const t=j&&j.musica||CARACTER[id];return TEMAS[t]?t:/^c_/.test(id||'')?'risa':'tranquilo'};
  /* la isla que se está viendo: la de quien juega o, entre rondas, la de quien va delante. El mismo reparto que isla.js */
- function islaDe(s){const l=s.f||[],n=s.n||40,k=Math.min(3,Math.max(1,Math.round(n/40))),o=(s.orden||[])[s.i]||{},f=!['mapa','orden'].includes(s.paso)&&l.find(x=>x.id===(s.paso==='anda'&&s.anda&&s.anda[0]?s.anda[0].id:o.id))||l.slice().sort((a,b)=>b.pos-a.pos)[0]||{pos:0};
+ function islaDe(s){const l=s.f||[],n=s.n||40,k=Math.min(3,Math.max(1,Math.round(n/40))),o=(s.orden||[])[s.i]||{},f=!['mapa','orden','pronos'].includes(s.paso)&&l.find(x=>x.id===(s.paso==='anda'&&s.anda&&s.anda[0]?s.anda[0].id:o.id))||l.slice().sort((a,b)=>b.pos-a.pos)[0]||{pos:0};
   return{t:['isla','feria','montana'].slice(-k)[Math.min(k-1,Math.floor(f.pos/Math.ceil(n/k)))],f}}
  /* qué tema toca ahora mismo */
  function auto(){

@@ -91,7 +91,7 @@ const mvSalta=()=>{const l=E.sal||[],k=E.k+E.fase,q=M.salta&&M.salta.k===k?M.sal
  return (l.includes('ronda')&&E.fase!=='elegir'?'<button class="btn big red" data-m="otra">Cambiar por otra</button>':'')+(l.includes('ronda')?'<button class="btn" data-m="saltasi" data-q="ronda">Saltar esta ronda, sin turrones</button>':'')+(l.includes('juego')?'<button class="btn" data-m="salta" data-q="juego">Saltar el juego entero</button>':'')+'<button class="btn ghost" data-m="salta" data-q="">Volver</button>'};
 /* lo que no es la acción del momento, plegado; al cambiar de pantalla se cierra solo */
 const mvPliega=h=>{const si=M.vaj===E.k+E.fase||M.vson;return (si?h:'')+`<button class="btn ghost" data-m="aj" aria-expanded="${!!si}">${si?'Cerrar los ajustes':'Ajustes de la partida'}</button>`};
-const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase)||E.fase==='isla'&&!['mapa','orden'].includes(E.isla.paso);return E.cap===M.id&&E.son&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>${E.jf?'Eres el jefe de la sala':'Llevas el mando'}</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)||E.juego==='letras'&&E.d.tu===M.id))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&Cara.es(E.juego)&&E.d.paso==='s0'?'<button class="btn ghost" data-m="otra">Volver a sortear</button>':''}${mvPliega(`${E.fase==='jugar'&&!['trola','maletin','crono','bomba'].includes(E.juego)&&E.juego!=='rosco'&&E.juego!=='letras'&&E.juego!=='pesa'&&!(E.juego==='pulsador'&&(E.d.n||E.d.paso!=='listo'||E.d.re))&&!Cara.es(E.juego)?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:'Cambiar encargo',bicho:'Cambiar palabra'}[E.juego]||'Cambiar pregunta')+'</button>':''}${E.fase==='isla'&&E.isla.camb?'<button class="btn ghost" data-m="otra">Cambiar por otra</button>':''}${mvSalta()}${mvSonido()}`)}${Jefe.movil()}</div>`:''};
+const mando=()=>{const juega=['jugar','votar','elegir'].includes(E.fase)||E.fase==='isla'&&!['mapa','orden','pronos'].includes(E.isla.paso);return E.cap===M.id&&E.son&&!(E.fase==='juicio'&&E.d.juez===M.id)?`<div class="mandom"><span>${E.jf?'Eres el jefe de la sala':'Llevas el mando'}</span>${E.sig&&!(E.fase==='jugar'&&(E.juego==='trola'&&E.d.prota===M.id||E.juego==='maletin'&&Maletin.sale(M.id)||E.juego==='letras'&&E.d.tu===M.id))?`<button class="btn ${juega?'ghost':'big red'}" data-m="sig">${esc(E.sig)}</button>`:''}${E.fase==='jugar'&&Cara.es(E.juego)&&E.d.paso==='s0'?'<button class="btn ghost" data-m="otra">Volver a sortear</button>':''}${mvPliega(`${E.fase==='jugar'&&!['trola','maletin','crono','bomba'].includes(E.juego)&&E.juego!=='rosco'&&E.juego!=='letras'&&E.juego!=='pesa'&&!(E.juego==='pulsador'&&(E.d.n||E.d.paso!=='listo'||E.d.re))&&!Cara.es(E.juego)?'<button class="btn ghost" data-m="otra">'+({subasta:'Cambiar reto',busca:'Cambiar encargo',bicho:'Cambiar palabra'}[E.juego]||'Cambiar pregunta')+'</button>':''}${E.fase==='isla'&&E.isla.camb?'<button class="btn ghost" data-m="otra">Cambiar por otra</button>':''}${mvSalta()}${mvSonido()}`)}${Jefe.movil()}</div>`:''};
 /* el sonido de la tele, desde el móvil que lleva el mando */
 const mvSonido=()=>{const s=E.son;if(!M.vson)return '<button class="btn ghost" data-m="son" data-a="abre">Sonido de la tele</button>';
  const f=(k,t)=>`<div class="mvson"><b>${t}</b><button class="btn" data-m="son" data-a="${k}" data-v="${Math.max(0,s[k]-10)}" aria-label="Bajar ${t.toLowerCase()}" ${s[k]<=0?'disabled':''}>−</button><output>${s[k]} %</output><button class="btn" data-m="son" data-a="${k}" data-v="${Math.min(100,s[k]+10)}" aria-label="Subir ${t.toLowerCase()}" ${s[k]>=100?'disabled':''}>+</button></div>`;
@@ -156,7 +156,7 @@ function pintarM(){
  if(!arma){
  if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.',2);
  if(f==='gira')h=espera('Girando…','¿Qué tocará?',7);
- if(f==='cartel')h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.');
+ if(f==='cartel'){const m=Meneo.cartel(g);h=`<div class="dm">${DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.')+m;if(m)h=`<div class="mnc">${h}</div>`}
  if(f==='elegir')h=mvElegir(p);
  if(f==='jugar'||f==='votar'){
   if(E.des&&p.ok&&!env){h=espera('Desempate','Juegan solo los empatados. Mira la tele.',4);clave='desempate'}
@@ -173,6 +173,9 @@ function pintarM(){
  if(g==='crono'&&f==='jugar')[h,clave]=Crono.movil(p);
  if(g==='quieto'&&f==='jugar')[h,clave]=Quieto.movil(p);
  if(g==='asoma'&&f==='jugar')[h,clave]=Asoma.movil(p);
+ if(g==='golf'&&f==='jugar')[h,clave]=Golf.movil(p);
+ if(g==='padel'&&f==='jugar')[h,clave]=Padel.movil(p);
+ if(Fiesta.de(g)&&f==='jugar')[h,clave]=Fiesta.de(g).movil(p);
  if(g==='bomba'&&f==='jugar')[h,clave]=Bomba.movil();
  if((g==='pulsador'||g==='rosco'&&d.tipo)&&f==='jugar')[h,clave]=Pulsador.movil();
  if(g==='letras'&&f==='jugar')[h,clave]=Letras.movil();
@@ -191,6 +194,9 @@ function pintarM(){
  if(f==='reveal'&&g==='crono')h+=Crono.pie();
  if(f==='reveal'&&g==='quieto')h+=Quieto.pie();
  if(f==='reveal'&&g==='asoma')h+=Asoma.pie();
+ if(f==='reveal'&&g==='golf')h+=Golf.pie();
+ if(f==='reveal'&&g==='padel')h+=Padel.pie();
+ if(f==='reveal'&&Fiesta.de(g))h+=Fiesta.de(g).pie();
  if(f==='reveal'&&g==='linea')h+=Linea.pie();
  if(f==='reveal'&&g==='encuesta')h+=Encuesta.pie();
  if(f==='reveal'&&g==='porc')h+=Porc.pie(M.id);

@@ -1,0 +1,24 @@
+/* El bolsillo de la isla: pronóstico, comodines y racha. Todo empieza por ib */
+.ibi{display:block;flex:none;width:2em;height:2em}.ibi.gr{width:4.2em;height:4.2em;animation:isca .4s .5s steps(6) both}
+.isd.truc .ca,.isd.rtd.truc .ca{fill:#e2574a}
+/* en el marcador, sobre la cara: así el nombre no pierde sitio */
+.ispu li{position:relative}.ispu li>.ibi{position:absolute;left:1.55em;bottom:-.12em;width:1.25em;height:1.25em}
+/* el orden de tirada, más apretado cuando además se pronostica */
+.iscar:has(.ibq){padding:.35em .9em .5em}.iscar:has(.ibq)>h2{font-size:1.5em}.iscar:has(.ibq) .isor{margin-top:.15em}.iscar:has(.ibq) .isor>div{gap:.1em;padding:.15em .2em .3em}.iscar:has(.ibq) .isor b{font-size:1.25em}.iscar:has(.ibq) .isor .cs .cara{height:2.4em}.iscar:has(.ibq) .isor small{font-size:.74em}.iscar:has(.ibq) .isds .isd{width:2.3em;height:2.3em}
+.ibra{display:flex;align-items:center;justify-content:center;gap:.5em;text-align:left;margin:.2em 0}.ibra .ibi{width:1.8em;height:1.8em}
+#islad .ibra{margin:0;padding:.35em .5em;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font:700 .95em/1.15 var(--txt)}
+.ibq{margin-top:.3em}.ibq b{display:block;font:400 1.05em/1.1 var(--tit);white-space:nowrap}.ibq span{font:700 .95em/1.2 var(--txt)}.iscar .ibra{font-size:.95em;margin:.35em 0 0}
+#ibpro{display:flex;justify-content:center;flex-wrap:wrap;gap:.5em;margin-top:.25em}.ibpa{display:flex;align-items:center;gap:.25em;padding:.2em .5em;border:3px solid var(--ink);border-radius:99px;background:#1b120c18}.ibpa.ya{background:var(--yel);animation:isca .4s steps(6) both}.ibpa i{font:800 1.1em var(--txt)}.ibpa .isro{width:1.7em;height:1.7em}.ibpa u{display:grid;place-items:center;width:1.7em;height:1.7em;text-decoration:none;font:400 1.1em var(--tit)}
+.ibgs{display:flex;justify-content:center;gap:.6em;margin-top:.4em}.ibgs>div{flex:0 1 13em;display:grid;justify-items:center;align-content:start;gap:.2em;padding:.5em .4em;border:4px solid var(--ink);border-radius:20px;background:linear-gradient(#ffffff2e,#0000 45%),var(--c);color:var(--cr);animation:isca .4s calc(var(--i)*.25s) steps(6) backwards}.ibgs .isro{width:3em;height:3em}.ibgs b{font:400 1.15em/1.1 var(--tit)}.ibgs small{font:700 .85em/1.15 var(--txt);text-wrap:balance}.ibgs strong{font:800 1.05em/1.1 var(--txt)}
+/* móvil: los cuatro botones del pronóstico, a la vista en 360×640 */
+.isds.gr:has(~.ibop){display:none}.enmovil :is(h2):has(~.ibop){font-size:24px;margin:2px 0 4px}
+.ibco{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:8px 12px;border:4px solid var(--ink);border-radius:18px;background:var(--card)}.ibco .ibi{width:44px;height:44px}.ibco p{margin:0;display:grid;text-align:left;font:700 15px/1.25 var(--txt)}.ibco b{font:400 19px/1.1 var(--tit)}
+.ibh{margin:6px 0 2px;font:400 23px/1.15 var(--tit);text-align:center;text-wrap:balance}.ibs{margin:0 0 8px;text-align:center;font:700 16px/1.25 var(--txt)}.ibya{margin:12px 0;text-align:center;font:700 18px/1.3 var(--txt)}
+.ibop .btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin:0 0 5px;padding:3px 14px;color:var(--cr);text-align:left;overflow-wrap:anywhere}.ibop .isds{flex:none}.ibop .isds .isd{width:38px;height:38px}
+.ibus{display:flex!important;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left}.ibus .ibi,.ibbo .ibi{width:42px;height:42px}.ibus span,.ibbo p span{display:grid}.ibus small,.ibbo small{font:700 14px/1.2 var(--txt)}.ibus b,.ibbo p b{font:400 19px/1.1 var(--tit)}
+.ibbo{display:grid;gap:6px;margin-bottom:12px;padding:8px 10px 10px;border:4px solid var(--ink);border-radius:18px;background:var(--card)}.ibbo p{display:flex;align-items:center;gap:12px;margin:0;text-align:left}.ibbo .btn{width:100%;margin:0;min-height:48px;color:var(--cr)}
+.espera .ibi{width:96px;height:96px;margin:6px auto}
+.ibay p{display:grid;grid-template-columns:auto 1fr;gap:0 .5em;align-items:center;margin:.3em 0}.ibay .ibi{grid-row:span 2}
+@media (prefers-reduced-motion:reduce){.ibi.gr,.ibpa.ya,.ibgs>div{animation:none}}
+/* con el turno puesto, la columna tiene que caber entera con cuatro equipos */
+.istu .isro.gr{width:3.6em;height:3.6em;margin:.25em .4em .1em}

@@ -6,7 +6,7 @@ const J=V.deJuego('reliquia'),f=(d,h,m=0)=>Date.UTC(2026,11,d,h-1,m),ID=()=>(++n
 const arma=(...l)=>{const o=Object.fromEntries(G.map(p=>[p,{}])),ids=[];for(const[p,k,x,h,m=0,d=27]of l){const e={i:ID(),k:(k==='no'||k==='gala'||k==='un'?'n.':'reliquia.')+k,x:typeof x==='function'?x(ids):x,t:f(d,h,m)};if(!V.vale(e))throw Error('malo '+k);o[p][e.i]=e;ids.push(e.i)}return o};
 const cu=(o,t=f(27,21),cod='ABCDEF')=>V.cuenta(o,cod,t),fin=(o,cod)=>{o[23].abcdefabcdef={i:'abcdefabcdef',k:'n.gala',x:0,t:f(27,22)};return cu(o,f(27,22,1),cod)},dia=c=>c.est.reliquia.dia[0],qn=o=>J.camino(cu(o).est.reliquia).q,sb=(o,p)=>J.sabe(cu(o).est.reliquia,p);
 const E=[2,'empieza',0,10];
-global.U={esc:x=>x,nom:p=>'N'+p,cara:()=>'',tapa:(k,h,t)=>`{${k}}${h}`};const ve=(o,p,t)=>{const c=cu(o,t),s=c.est.reliquia;return J.pantalla(s,c,p).replace(/[0-9a-f]{12}/g,'·')+JSON.stringify(J.tarjeta(s,c,p))+c.pts[p]+JSON.stringify(c.publicas.map(({i,...x})=>x))};
+global.U={reglas:()=>'',esc:x=>x,nom:p=>'N'+p,cara:()=>'',tapa:(k,h,t)=>`{${k}}${h}`};const ve=(o,p,t)=>{const c=cu(o,t),s=c.est.reliquia;return J.pantalla(s,c,p).replace(/[0-9a-f]{12}/g,'·')+JSON.stringify(J.tarjeta(s,c,p))+c.pts[p]+JSON.stringify(c.publicas.map(({i,...x})=>x))};
 {const c=cu(arma());nota(G.filter(p=>J.tarjeta(c.est.reliquia,c,p).toca).length===1,'antes de empezar le toca a una sola persona');nota(J.primero({}, {cod:'A',d:0,GENTE:G,gente:[5]})===5,'y es alguien que ya ha entrado')}
 {const o=arma(E,[3,'empieza',1,10,5]);nota(qn(o)===2&&cu(o).noticias.length===1,'si dos empiezan a la vez, vale la primera')}
 /* secreto */

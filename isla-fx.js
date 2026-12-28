@@ -30,7 +30,7 @@ const IslaFx=(()=>{
  /* ---- el dado: un cubo dibujado punto a punto en un lienzo, sin 3D del navegador (hay teles que lo aplanan y salían dos papeles).
     El número ya está sorteado: aquí solo se elige en qué postura acaba, con esa cara arriba ---- */
  const PUN={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},RAD=Math.PI/180,TINTA='#1b120c',DT=1750;
- const TONO={'':[255,250,240],normal:[255,250,240],oro:[247,191,47],plata:[207,214,220],bronce:[222,146,82]};
+ const TONO={'':[255,250,240],normal:[255,250,240],oro:[247,191,47],plata:[207,214,220],bronce:[222,146,82],truc:[226,87,74]};
  const mul=(A,B)=>A.map(f=>[0,1,2].map(j=>f[0]*B[0][j]+f[1]*B[1][j]+f[2]*B[2][j])),ap=(A,p)=>A.map(f=>f[0]*p[0]+f[1]*p[1]+f[2]*p[2]);
  const gira=(x,y,z,g)=>{const c=Math.cos(g*RAD),s=Math.sin(g*RAD),k=1-c;return[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]]};
  /* cada cara: hacia dónde mira y sus dos lados */

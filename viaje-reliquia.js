@@ -71,14 +71,14 @@
   tarjeta(s,c,yo){const t='La reliquia';if(c.fin)return{t,x:'Ya descansa en paz',toca:false};if(viva(s))return{t,x:'Alguien la lleva encima. ¿Y si eres tú?',toca:false};const p=primero(s,c);return p===yo?{t,x:'Te toca conseguirla',toca:true}:{t,x:`${U.nom(p)} tiene que conseguirla`,toca:false}},
   pantalla(s,c,yo){
    if(c.fin)return`<section class="caja"><h2>La reliquia</h2><p>El viaje ha terminado.${s.ini===null?'':` Se la queda <b>${U.nom(s.ini)}</b>, para siempre.`}</p></section>`;
-   const reglas=`<p>Cuélasela a alguien en el bolsillo, la capucha o la mochila sin que se entere: +${CUELA} en la Gala. Allí salen las horas malditas del día, y quien la tuviera paga ${PAGA} por cada una.</p>`;
-   if(!viva(s)){const p=primero(s,c),mia=p===yo;return`<section class="caja"><h2>La reliquia</h2>${reglas}<p class="gran">${mia?'Te toca conseguirla':`Le toca conseguirla a ${U.nom(p)}`}</p>
+   const reglas=U.reglas('reliquia',{pasos:['Si la tienes, <b>cuélasela</b> a alguien en el bolsillo, la capucha o la mochila.','Apúntalo aquí. Nadie se entera.','Si te la encuentras encima, <b>calla</b>, apúntalo y cuélasela a otro.'],puntos:[['+'+CUELA,'por colarla'],['+'+PILLA,'por pillar a alguien colándola'],['−'+PAGA,'si la llevas en una hora maldita']],ojo:['Las horas malditas son secretas: salen en la Gala.',`Colarla cuenta si tardan ${MARGEN/6e4} minutos o más en encontrarla.`]});
+   if(!viva(s)){const p=primero(s,c),mia=p===yo;return`<section class="caja"><h2>La reliquia</h2><p class="gran">${mia?'Te toca conseguirla':`Le toca conseguirla a ${U.nom(p)}`}</p>
      <p>Lo mejor, un adoquín de caramelo, con su papel. ¿No hay? Una nuez, un tapón o un sobre de azúcar. Enséñasela a todos y empieza.</p>
-     <button class="bt ${mia?'rojo':''}" data-a="reliquia.empieza">${mia?'Ya la tengo':'La he conseguido yo'}</button></section>`}
+     <button class="bt ${mia?'rojo':''}" data-a="reliquia.empieza">${mia?'Ya la tengo':'La he conseguido yo'}</button>${reglas}</section>`}
    const r=sabe(s,yo),dentro=r.q==='tengo'?`<p class="gran">La tienes tú.</p><p>Cuélasela a alguien. Si te pilla, te la quedas y pruebas otra vez.</p><button class="bt rojo" data-a="reliquia.cuela">¡Colada!</button>${r.i?'<button class="min" data-a="reliquia.borra">No la tengo, me he equivocado</button>':''}`
     :`<p class="gran">${r.q==='di'?`Se la colaste a ${U.nom(r.a)} a las ${hora(r.t)}.`:'No sabes quién la tiene.'}</p><p>${r.q==='di'?'Desde entonces, a saber.':'Mírate bien los bolsillos.'}</p><button class="bt rojo" data-a="reliquia.halla">¡La llevo encima!</button>${r.q==='di'?'<button class="min" data-a="reliquia.borra">Quitar este apunte</button>':''}`;
-   return`<section class="caja"><h2>La reliquia</h2><p class="cuenta">Hoy es: ${COSAS[s.cosa].toLowerCase()}</p>${reglas}${U.tapa('rel'+r.q+(r.i||''),dentro,'¿Dónde está?')}
-    <p class="nota">Si la encuentras, calla: apúntalo y cuélasela a otra persona. Cuenta si tarda ${MARGEN/6e4} minutos o más en encontrarla.</p></section>
+   return`<section class="caja"><h2>La reliquia</h2><p class="cuenta">Hoy es: ${COSAS[s.cosa].toLowerCase()}</p>${U.tapa('rel'+r.q+(r.i||''),dentro,'¿Dónde está?')}
+    ${reglas}</section>
    <section class="caja"><h2>¿Ha pasado algo?</h2><button class="bt" data-a="reliquia.pilla">He pillado a alguien colándola</button><button class="bt" data-a="reliquia.fin">Ya no hay reliquia</button></section>`},
   haz:{
    empieza(x,s,c,yo){U.hoja(`<h2>¿Qué es?</h2><div class="ops">${COSAS.map((t,i)=>`<button class="bt" data-a="reliquia.cosa" data-x="${i}">${t}</button>`).join('')}<button class="min" data-a="cierra">Aún no la tengo</button></div>`)},

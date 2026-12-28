@@ -1,8 +1,8 @@
-/* ================= COMPÁS: la tele y los móviles, a la vez, en los juegos que van enseñando cosas («¡Quieto… ya!» y «¿Quién asoma?») =================
+/* ================= COMPÁS: la tele y los móviles, a la vez, en los juegos que van enseñando cosas («¡Quieto… ya!», «¿Quién asoma?», «El pádel», «Los trineos» y «Los vasos») =================
    La tele manda en cada mensaje cuánto lleva la ronda (G.d.va). El móvil calcula con eso cuándo empezó y se queda con el mensaje que menos ha tardado.
    Sale de G.hasta, así que parar la partida, alargarla o recargar la tele lo mueve todo a la vez. */
 const Compas=(()=>{
- const JUEGO=['quieto','asoma'],va=()=>!!G&&JUEGO.includes(G.juego)&&G.fase==='jugar'&&!G.desem;
+ const JUEGO=['quieto','asoma','padel','trineo','vasos'],va=()=>!!G&&JUEGO.includes(G.juego)&&G.fase==='jugar'&&!G.desem;
  const tele=()=>G.d.dura-(G.hasta-(G.pausa||Date.now())),pon=()=>{if(va())G.d.va=Math.round(tele())};
  let k='',v=0,ini=0;
  function oye(){if(!E||E.v===v&&E.k===k)return;const b=Date.now()-E.d.va;if(E.k!==k||E.pau||b<ini||b-ini>1500)ini=b;k=E.k;v=E.v}
