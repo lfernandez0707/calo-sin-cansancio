@@ -27,6 +27,10 @@ for(const ios of[0,1])for(const hz of[60,100])for(const pose in POSE){const n=(i
  {const g=mueve({pose,ios,hz,ms:3000,w:t=>[25*Math.sin(t/300),20*Math.sin(t/210),30*Math.sin(t/260)],a:t=>[Math.sin(t/90),Math.sin(t/70),2*Math.sin(t/80)]}).g.filter(x=>'pala'in x||x.salta);if(g.length)q.push('temblar '+JSON.stringify(g))}
  if(ve)for(const[u,i,s]of[[[0,1,0],0,1],[[0,1,0],0,-1],[[-1,0,0],1,1],[[-1,0,0],1,-1]]){const r=mueve({pose,ios,hz,ms:300,w:()=>u.map(x=>x*s*80)}).m.inclina();if(r[i]*s<.3||Math.abs(r[1-i])>.12)q.push('bandeja '+u+' '+s+': '+r)}
  nota(!q.length,n+(q.join(' | ')||'raquetazos, giros, saltos y bandeja'))}
+/* el pádel: la fuerza y si ha sido de arriba abajo, 120 ms después del disparo */
+{const q=[],golpe=(pose,ios,w)=>{const m=M.crea(),l=[];let ult=null;const g=mueve({pose,ios,m,ms:260,w}).g.filter(x=>'pala'in x)[0];return g?m.raquetazo(g.t+5000,g.pala):null};
+ for(const ios of[0,1])for(const pose in POSE){const f=[290,450,800].map(p=>golpe(pose,ios,t=>[0,0,onda(t,60,260,p)])),a=golpe(pose,ios,t=>[-onda(t,60,260,750),0,onda(t,60,260,240)]);if(f.some(x=>!x||x.g!==1)||!(f[0].f<340&&f[1].f>380&&f[1].f<560&&f[2].f>640)||!a||a.g!==null||a.f<640)q.push(pose+' '+JSON.stringify([f,a]))}
+ nota(!q.length,'pádel: flojo, normal, fuerte y remate, en todas las posturas '+q.join(' | '))}
 /* bolos y minigolf: péndulo con el brazo */
 const brazo=(pico,o={})=>{const m=M.crea();mueve({pose:'como pala',m,ms:700,w:t=>[onda(t,0,300,-pico*.5)+onda(t,300,700,pico),0,(o.gira||0)*onda(t,300,700,1)],...o.x});return m.tiro(5000+(o.en||560),5000)};
 {const l=[150,250,400,600,900].map(p=>M.bolos(brazo(p))),f=l.map(x=>x&&x.f);nota(l.every(Boolean)&&f.every((x,i)=>!i||x>=f[i-1])&&f[0]<.15&&f[4]===1&&l.every(x=>Math.abs(x.a)<.02),'bolos: más brazo, más fuerza, y derecha '+JSON.stringify(f.map(x=>+x.toFixed(2))));

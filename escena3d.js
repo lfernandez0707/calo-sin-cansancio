@@ -3,7 +3,7 @@
    La tele rehace #app en cada pantalla: el lienzo no se tira, se vuelve a colgar donde toque con pon().
    Si no hay WebGL2, si no baja o si va a tirones, hay() pasa a falso, y quien la usa pinta su versión plana. `?3d=no` en la dirección la apaga en ese aparato y `?3d=si` la enciende. */
 const Escena3D=(()=>{
- let T=null,R=null,cv=null,esc1=null,cam=null,cada=null,raf=0,mal=false,bajando=null,alFallar=null,ult=0,cu=0,suma=0,baja=0,obs=null,fijo=false;
+ let T=null,R=null,cv=null,esc1=null,cam=null,cada=null,raf=0,mal=false,bajando=null,alFallar=null,ult=0,cu=0,suma=0,baja=0,obs=null,fijo=false,dos=null,an=0,al=0;
  try{const q=/[?&]3d=(no|si)/.exec(location.search);if(q)localStorage.setItem('calo-3d',q[1]);const v=localStorage.getItem('calo-3d');if(v==='no')mal=true;fijo=v==='si'/* pase lo que pase */}catch(e){}
  const puede=()=>{if(mal)return false;if(cv)return true;try{const c=document.createElement('canvas'),g=c.getContext('webgl2',{failIfMajorPerformanceCaveat:false});if(!g)mal=true;else{const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}}catch(e){mal=true}return!mal};
  function falla(e){if(mal)return;mal=true;console.warn('Sin 3D',e||'');para();if(cv)cv.remove();if(alFallar)alFallar()}
@@ -12,18 +12,18 @@ const Escena3D=(()=>{
   return bajando=bajando||import('./lib/tres.js').then(m=>{T=m;R=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});cv=R.domElement;cv.className='lienzo3d';cv.setAttribute('aria-hidden','true');R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();falla('se ha perdido el lienzo')});return T}).catch(e=>{bajando=null;falla(e);throw e})}
  /* cuánto se afina: 1 es un punto por punto. En una tele de 4K no hace falta más, y si va a tirones se baja */
- function mide(){const p=cv&&cv.parentNode;if(!p||!cam)return;const w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;R.setPixelRatio([Math.min(1.5,devicePixelRatio||1),.8,.55][baja]);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
- /* f(t, dt), en segundos, antes de cada cuadro */
- function pon(donde,escena,camara,f){
-  if(mal||!R)return false;esc1=escena;cam=camara;cada=f;if(cv.parentNode!==donde){donde.prepend(cv);if(obs)obs.disconnect();if(typeof ResizeObserver!=='undefined'){obs=new ResizeObserver(mide);obs.observe(donde)}}mide();
+ function mide(){const p=cv&&cv.parentNode;if(!p||!cam)return;const w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;R.setPixelRatio([Math.min(1.5,devicePixelRatio||1),.8,.55][baja]);R.setSize(w,h,false);an=w;al=h;cam.aspect=w/h;cam.updateProjectionMatrix();if(dos)dos.cams.forEach(c=>{c.aspect=w/2/h;c.updateProjectionMatrix()})}
+ /* f(t, dt), en segundos, antes de cada cuadro. pp, pantalla partida: {va(): si toca partirla, cams: [izquierda, derecha], antes(k): justo antes de pintar cada mitad} */
+ function pon(donde,escena,camara,f,pp=null){
+  if(mal||!R)return false;esc1=escena;cam=camara;cada=f;dos=pp;if(cv.parentNode!==donde){donde.prepend(cv);if(obs)obs.disconnect();if(typeof ResizeObserver!=='undefined'){obs=new ResizeObserver(mide);obs.observe(donde)}}mide();
   if(!raf){ult=0;cu=suma=0;raf=requestAnimationFrame(cuadro)}return true}
  function cuadro(t){
   raf=0;if(!cv||!cv.isConnected||!esc1){return}const dt=ult?(t-ult)/1000:0;ult=t;
-  try{if(cada)cada(t/1000,Math.min(.1,dt));R.render(esc1,cam)}catch(e){falla(e);return}
+  try{if(cada)cada(t/1000,Math.min(.1,dt));if(dos&&dos.va()){R.setScissorTest(true);dos.cams.forEach((c,k)=>{R.setViewport(k*an/2,0,an/2,al);R.setScissor(k*an/2,0,an/2,al);dos.antes(k);R.render(esc1,c)});R.setScissorTest(false);R.setViewport(0,0,an,al)}else R.render(esc1,cam)}catch(e){falla(e);return}
   /* la primera media docena no cuenta: se están preparando los colores. Con la pestaña tapada, tampoco */
   if(!fijo&&dt&&dt<1&&++cu>6){suma+=dt;if(cu>=46){const m=suma/40;cu=6;suma=0;if(m>.055){if(baja<2){baja++;cu=0;if(baja===2)R.shadowMap.enabled=false,esc1.traverse(o=>{if(o.material)o.material.needsUpdate=true});mide()}else if(m>.08){falla('va a tirones');return}}}}
   raf=requestAnimationFrame(cuadro)}
- function para(){cancelAnimationFrame(raf);raf=0;esc1=cam=cada=null}
+ function para(){cancelAnimationFrame(raf);raf=0;esc1=cam=cada=dos=null}
  function libera(e){if(!e)return;e.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map&&!m.map.fija)m.map.dispose();m.dispose()})})}
 
  /* ---- piezas con el aire de los dibujos: colores planos en tres tonos y contorno de tinta ---- */

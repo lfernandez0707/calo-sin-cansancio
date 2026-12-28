@@ -215,7 +215,7 @@ function pintarM(){
  if(nuevo){const dl=$('mvfoto');if(dl&&dl.open)dl.close();document.body.classList.remove('mvtapa')}
  if(mvPon('mvcuerpo',h,clave)&&$('mvmapa'))mvMapa($('mvmapa'));
  Dibujo.monta();Subasta.monta();Linea.monta();Rosco.monta();Letras.monta();
- mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()?'':Probar.mando(mando));mvMira();Animar.movil();
+ mvPon('mvmando',arma||Crono.corriendo()||Bomba.quema()||f==='jugar'&&g==='padel'/* el móvil es la pala: un roce cerraría el partido. Se corta desde la tele */?'':Probar.mando(mando));mvMira();Animar.movil();
  if(nuevo){mvFir.lugar=lugar;scrollTo(0,0);const c=$('mvcuerpo');if(!c.contains(document.activeElement)){const t=c.querySelector('[data-foco],h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 }
 

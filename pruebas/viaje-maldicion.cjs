@@ -86,6 +86,9 @@ nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(20,3),la(-1,3),
 {const H=Date.UTC(2026,11,28,11),v=(k,x,t,cajas)=>{const g=Array.from({length:cajas},(_,j)=>ev('caja.da',j,T+j)),r=m=>V.cuenta({2:rec(...g,...m),3:rec(),4:rec()},'ABCDEF',H+9*M).pts[2];return r([])-r([ev(k,x,t)])};
  for(const[k,x,y,z]of[['maldito.lanza',{k:0,a:3},10,30],['maldito.escudo',0,4,20],['maldito.ata',{a:3,w:0},10,15]])nota(v(k,x,H-M,9)===y&&v(k,x,H+M,9)===z,`${k}: ${y} antes del cambio y ${z} después`);
  nota(v('maldito.escudo',0,H+M,0)===0&&v('maldito.ata',{a:3,w:0},H+M,0)===0,'sin llegar al precio nuevo no se compra')}
+/* desde REPITE se puede echar más de una al día; recibir, una */
+{const H=+new Function('return '+src.match(/REPITE=(Date\.UTC\([^)]*\))/)[1])(),q=(k,x,m)=>ev('maldito.'+k,x,H+m*M),g=()=>Array.from({length:9},(_,j)=>ev('caja.da',j,T+j)),hay=(m0,a)=>{const w=q('lanza',{k:4,a:3},m0),z=q('lanza',{k:5,a},m0+20);return!!V.cuenta({2:rec(...g(),w,z),3:rec(...g()),4:rec(...g(),q('pilla',w.i,m0+10)),5:rec(...g())},'ABCDEF',H+(m0+21)*M).est.maldito.N[z.i]};
+ nota(!hay(-30,5)&&hay(1,5)&&!hay(1,3),'quien maldice puede volver a maldecir el mismo día, pero no a la misma víctima')}
 /* las cuentas nuevas */
 {const H=+new Function('return '+src.match(/NUEVO=(Date\.UTC\([^)]*\))/)[1])(),q=(k,x,m)=>ev('maldito.'+k,x,H+m*M),g=(k=4)=>Array.from({length:k},(_,j)=>ev('caja.da',n+j,T+j)),B=(m,l)=>V.cuenta({2:rec(...g(),...l[2]||[]),3:rec(...g(),...l[3]||[]),4:rec(...g(),...l[4]||[]),5:rec(...g(),...l[5]||[])},'ABCDEF',H+m*M),F=r=>{for(;;){const e=q('lanza',{k:0,a:3},1);if((V.sorteo('ABCDEF'+e.i,3)===0)===r)return e}};let w=q('lanza',{k:0,a:3},1);/* 36 de la caja y 10 del 27, que empatan todos */
  let x=B(5,{2:[w]});nota(x.pts[2]===16,'nuevas: echarla cuesta 30');

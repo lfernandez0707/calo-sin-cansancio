@@ -191,7 +191,7 @@ const refresca=()=>{if(G.fase==='sala'||G.fase==='ruleta')pintar();else fichas()
 const dudas={},avisos={};
 /* la misma persona con otro identificador (otro navegador): se cambia allí donde salga */
 function cambiarId(v,n){
- const d=G.d,k=o=>{if(o&&o[v]!==undefined){o[n]=o[v];delete o[v]}},q=(o,c)=>{if(o&&o[c]===v)o[c]=n},l=a=>a&&a.forEach((x,i)=>{if(x===v)a[i]=n});
+ Padel.cambiaId(v,n);const d=G.d,k=o=>{if(o&&o[v]!==undefined){o[n]=o[v];delete o[v]}},q=(o,c)=>{if(o&&o[c]===v)o[c]=n},l=a=>a&&a.forEach((x,i)=>{if(x===v)a[i]=n});
  [G.j,G.resp,d.pts,d.res,d.votos,d.por,d.v,d.ac,d.ra,d.mr,G.des,G.mov,G.ant,d.rep,...Object.values(G.rep)].forEach(k);Cara.cambiaId(v,n);Isla.cambiaId(v,n);Encuesta.cambiaId(v,n);Rosco.cambiaId(v,n);Letras.cambiaId(v,n);Cuela.cambiaId(v,n);Juntos.cambia(v,n);l(G.orden);l(d.elige);[d.sale,d.van,d.no].forEach(l);q(d,'ori');
  if(G.todo)[G.todo.mon,G.todo.bor,d.mon,d.pone,d.queda,d.pierde].forEach(k);l(d.resc);
  if(G.juego==='quien'||G.juego==='bicho')Object.keys(G.resp).forEach(i=>q(G.resp,i));
