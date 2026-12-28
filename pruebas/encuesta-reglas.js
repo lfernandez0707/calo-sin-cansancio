@@ -28,7 +28,8 @@
  /* ---- partidas ---- */
  let tres=0;/* las partidas de arriba, con sus rondas (una por bando); lo demás lleva guion de tres */
  const nueva=(n,eq,dur)=>{G=nuevaPartida();G.cfg.eq=eq;G.cfg.dur=dur||'normal';if(tres)G.cfg.rondas=3;
-  for(let i=0;i<n;i++){oir({t:'hola',id:'b'+i,n:'N'+i});const p=G.j['b'+i];p.e=eq>1?i%eq:0;if(eq===1){p.m=['p','q'].map((x,j)=>({i:'@'+(i*2+j+1),n:x+i,f:'@1'}));p.listo=true}}
+  for(let i=0;i<n;i++)oir({t:'hola',id:'b'+i,n:'N'+i});/* los equipos, después: cada «hola» vuelve a asentarlos */
+  G.cfg.eq=eq;for(let i=0;i<n;i++){const p=G.j['b'+i];p.e=eq>1?i%eq:0;if(eq===1){p.m=['p','q'].map((x,j)=>({i:'@'+(i*2+j+1),n:x+i,f:'@1'}));p.listo=true}}
   G.hechos=['encuesta'];G.juego='encuesta';G.ronda=0;G.fase='cartel';emitir()};
  const quieta=()=>{clearTimeout(cierre);cierre=0},escribe=f=>{lista().forEach((p,i)=>responder(p,G.d.qs.map((_,q)=>f?f(i,q):'zzz'+i)));quieta();cerrar()};
  const tapada=()=>G.enc.pan.P.find(x=>!x.vis),di=(v,id,n)=>oir({t:'enc',id:id||G.d.va,k:G.k,n:n===undefined?G.d.turno:n,v}),falla=()=>di('qwxk'+G.d.turno+'bcd'),acaba=()=>{if(G.d.paso==='robo')cerrar();if(G.d.paso==='fin')cerrar()};

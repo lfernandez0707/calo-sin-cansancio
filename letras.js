@@ -202,11 +202,13 @@ Zapatos junto a la ventana`};
  function filas(pan,cols){const F=[[]];let i=0;pan.split(' ').forEach(w=>{const l=[...w].map((c,k)=>[c,i+k]),u=F[F.length-1];if(u.length&&u.length+1+l.length>cols)F.push(l);else{if(u.length)u.push([' ',-1]);u.push(...l)}i+=w.length+1});return F}
  /*SIGUE*/
  const VISTOS='calo-letras';
- /* no se repite en la partida ni en la siguiente: se gastan todas y, al acabarse, se siguen guardando las 40 últimas */
+ /* no se repite en la partida ni en la siguiente: se gastan todas y, al acabarse, se siguen guardando las 40 últimas.
+    Cada ronda de un mismo juego, de otro tipo (refrán, comida…): dos seguidas del mismo parecen la misma pregunta */
  function frase(){
   let v=[];try{v=JSON.parse(localStorage.getItem(VISTOS))||[]}catch(e){}if(!Array.isArray(v))v=[];
   let l=MAZO.filter(x=>!v.includes(x.f));if(!l.length){v=v.slice(-40);l=MAZO.filter(x=>!v.includes(x.f))}
-  const x=l[Math.floor(Math.random()*l.length)];try{localStorage.setItem(VISTOS,JSON.stringify([...v,x.f]))}catch(e){}return x}
+  const c=G.hechos.length+'-'+G.codigo,h=G.letp&&G.letp.c===c?G.letp:G.letp={c,l:[]},ot=()=>l.filter(x=>!h.l.includes(x.p));let o=ot();if(!o.length){h.l=h.l.slice(-2);o=ot()}if(o.length)l=o;
+  const x=l[Math.floor(Math.random()*l.length)];h.l.push(x.p);try{localStorage.setItem(VISTOS,JSON.stringify([...v,x.f]))}catch(e){}return x}
 
  /* ================= TELE ================= */
  /* el rodillo: diez de las doce casillas dan algo */
@@ -371,16 +373,61 @@ Zapatos junto a la ventana`};
   const fall=d.pul?d.ba.filter(o=>o.ids.length&&o.ids.every(i=>d.fu.includes(i))):[];
   const chapas=d.pul?`<div class="ltba ltfu ${fall.length>4?'muchos':''}">${fall.length?`<em>Ya no pulsan:</em>${fall.slice(0,8).map(o=>`<span style="--c:${o.c}">${esc(o.n)}</span>`).join('')}${fall.length>8?`<em>y ${fall.length-8} más</em>`:''}`:''}</div>`:d.rap?'':`<div class="ltba ${d.ba.filter(o=>o.ids.length).length>4?'muchos':''}">${d.ba.map((o,i)=>o.ids.length?`<span class="${i===d.b&&d.tu?'va':''}" style="--c:${o.c}">${esc(o.n)} <b>${o.din}</b></span>`:'').join('')}</div>`;
   return `<p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<div class="ltab"><div class="ltq" style="--c:${b.c||'var(--ink)'}">${p&&q!=='c'?caraDe(p):''}<div><p class="lema">${tit}</p>${q==='v'?`<p class="note">Por <b>${cobra}</b>. Quien administra dice si es esa.</p>`:''}${q==='j'||q==='v'?`<p class="row"><button class="btn sm red" data-lt="si">Sí, es esa</button><button class="btn sm ghost" data-lt="no">No era esa</button></p>`:`<p class="note">${sub||'&nbsp;'}</p>`}</div></div>${d.car?'':rodillo()}</div>${chapas}`}
- const tele=()=>`<section class="hoja juego lt">${cab(juego('letras').name)}<div class="centro"><div class="ltz" id="ltz">${cuerpo()}</div></div><div id="ltre" class="${G.hasta?'':'sin'}">${reloj()}</div></section>`;
+ const tele=()=>{if(T3())pon3();return `<section class="hoja juego lt ${T3()?'t3':''}">${cab(juego('letras').name)}<div class="centro"><div class="ltw">${T3()?`<div class="lt3" id="lt3"><p class="lt3q">${esc(G.d.q)}</p></div>`:''}<div class="ltz" id="ltz">${cuerpo()}</div></div></div><div id="ltre" class="${G.hasta?'':'sin'}">${reloj()}</div></section>`};
  /* se cambia solo lo de dentro: repintar toda la hoja reiniciaría animaciones y movería al cuñado */
  function ve(){
   const e=$('ltz');if(!mia())return;if(e){e.innerHTML=cuerpo();$('ltre').className=G.hasta?'':'sin';const n=$('tnum');n.textContent=quedan();n.classList.toggle('low',!!G.hasta&&quedan()<=5);$('tbar').style.width='100%';encaja();fichas();pasarPinta()}emitir()}
  function resultado(){
   const d=G.d,b=d.ba[d.vb],nu=ani==='fin'+G.k?[]:d.nu;ani='fin'+G.k;
   const l=d.ba.filter(o=>o.ids.some(i=>G.j[i])).map(o=>({o,n:(d.pts||{})[o.ids.find(i=>G.j[i])]||0})).filter(e=>e.n);
-  return `<div class="ltz"><p class="ltpi">${esc(d.q)}</p>${panel(d.pan,nu)}<p class="lema">${b?`${esc(b.m||b.e!==undefined?(nom(d.gan)?nom(d.gan)+' resuelve para '+b.n:b.n):b.n+' resuelve')}`:'No la ha resuelto nadie'}</p><div class="ltba">${l.map(({o,n})=>`<span class="${o===b?'va':''}" style="--c:${o.c}">${esc(o.n)}${o.din?` (${o.din})`:''} <b>+${n}</b></span>`).join('')}</div></div>`}
+  if(T3())pon3();return `<div class="ltz ${T3()?'t3':''}"><p class="ltpi">${esc(d.q)}</p>${T3()?`<div class="lt3" id="lt3"><p class="lt3q">${esc(d.q)}</p></div>`:''}${panel(d.pan,nu)}<p class="lema">${b?`${esc(b.m||b.e!==undefined?(nom(d.gan)?nom(d.gan)+' resuelve para '+b.n:b.n):b.n+' resuelve')}`:'No la ha resuelto nadie'}</p><div class="ltba">${l.map(({o,n})=>`<span class="${o===b?'va':''}" style="--c:${o.c}">${esc(o.n)}${o.din?` (${o.din})`:''} <b>+${n}</b></span>`).join('')}</div></div>`}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b||!mia()||eligiendo||!'jv'.includes(que()))return;A();juzga(b.dataset.lt==='si')});
 
+ /* ---- el panel en 3D, solo en la tele: las casillas giran al salir su letra, y delante, cada uno tras su pulsador ----
+    Solo pinta: lee G.d (el panel con «_», nunca la frase) cada cuadro. Si no hay 3D, el panel de siempre (.ltpan) sigue ahí debajo */
+ const T3=()=>typeof Escena3D!=='undefined'&&Escena3D.puede(),TOPE3=8,AN=1.02,AL=1.28;
+ let m3=null;
+ function pon3(){cancelAnimationFrame(pon3.f);pon3.f=requestAnimationFrame(()=>{const d=$('lt3');if(!d||!G||G.juego!=='letras'||!T3())return;
+  Escena3D.siFalla(()=>{m3=null;if(G&&G.juego==='letras')pintar()});Escena3D.carga().then(()=>{if(!d.isConnected||G.juego!=='letras')return;
+   const l=lista().length<=TOPE3?orden3():[],m=m3=Fiesta.levanta('letras'+G.k+Fiesta.firma(l),()=>crea3(l));Escena3D.pon(d,m.e,m.cam,(t,dt)=>{if(d.isConnected&&G.juego==='letras')cuadro3(m,d,t,dt)})}).catch(()=>{})})}
+ const orden3=()=>{const l=lista();if(porEquipos())l.sort((a,b)=>a.e-b.e);return l.map(p=>p.id)};
+ const letraT={};/* una textura por letra, con la letra de los títulos */
+ function textura(c){if(letraT[c])return letraT[c];const T=Escena3D.T,k=document.createElement('canvas');k.width=128;k.height=160;const g=k.getContext('2d');g.fillStyle='#f7efd9';g.fillRect(0,0,128,160);
+  g.fillStyle='#1b120c';g.textAlign='center';g.textBaseline='middle';g.font=`118px ${getComputedStyle(document.body).getPropertyValue('--tit')||'sans-serif'}`;g.fillText(c,64,90);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.fija=1;/* sirve para todas las frases: que no la tire libera() */return letraT[c]=t}
+ function crea3(l){
+  const A=Fiesta.escena({cielo:0x43305c,suelo:0x6a4630,cerca:60,lejos:140,luz:12,ang:30}),{e,T}=A,C=Cosas3D,q=C.G3(),F=filas(G.d.pan,COLS),nf=F.length,BY=(l.length?1.75:0)+nf*AL/2+.55;/* solo las filas que lleva la frase: casillas más grandes */
+  /* el marco del panel, con su fila de bombillas, y el escenario */
+  C.pz(q,C.caja(COLS*AN+1.1,nf*AL+1.1,.5),0xc2701f,0,BY,-.35,.05);C.pz(q,C.caja(COLS*AN+.3,nf*AL+.3,.1),0x1b120c,0,BY,-.06,0);
+  C.pz(q,C.caja(40,.5,7),0x5a3a26,0,-.25,1.5,.03);C.pz(q,C.caja(40,.12,.3),0xf0b428,0,.04,4.9,0);
+  /* las casillas sin letra: verdes y quietas, como en la tele de siempre */
+  const cas=[];
+  for(let r=0;r<nf;r++){const fi=F[r],x0=fi?Math.floor((COLS-fi.length)/2):0;for(let c=0;c<COLS;c++){const x=(c-(COLS-1)/2)*AN,y=BY+((nf-1)/2-r)*AL,v=fi&&fi[c-x0];
+   if(v&&v[1]>=0)cas.push({i:v[1],x,y});else C.pz(q,C.caja(AN*.9,AL*.9,.12),0x4fae62,x,y,.02,0)}}
+  e.add(Escena3D.funde(q));
+  const tapa=Escena3D.mat(0x38a9b8),canto=Escena3D.mat(0x237984),geo=C.caja(AN*.9,AL*.9,.26);
+  cas.forEach(o=>{const m=new T.Mesh(geo,[canto,canto,canto,canto,tapa,new T.MeshBasicMaterial({color:0xffffff})]);m.position.set(o.x,o.y,.1);m.castShadow=true;e.add(m);Object.assign(o,{m,a:0,va:0,en:0,brillo:0})});
+  const bom=Array.from({length:34},(_,k)=>{const b=new T.Mesh(C.bola(.13,8),new T.MeshBasicMaterial({color:0xffe08a}));const w=COLS*AN+1.1,h=nf*AL+1.1,p=k/34*2*(w+h);let x,y;if(p<w){x=-w/2+p;y=h/2}else if(p<w+h){x=w/2;y=h/2-(p-w)}else if(p<2*w+h){x=w/2-(p-w-h);y=-h/2}else{x=-w/2;y=-h/2+(p-2*w-h)}b.position.set(x,BY+y,-.05);e.add(b);return b});
+  /* cada uno tras su atril, con el pulsador encima */
+  const gen=l.map((id,j)=>{const g=Fiesta.gente(id,.7),c=Fiesta.color(G.j[id].c),o=new T.Group(),at=C.G3();C.pz(at,C.caja(1.2,.7,.6),c,0,.35,.55,.04);C.pz(at,C.caja(1.3,.08,.7),0xfff6dc,0,.72,.55,.02);
+   const pu=new T.Mesh(new T.SphereGeometry(.22,14,8,0,Math.PI*2,0,Math.PI/2),new T.MeshBasicMaterial({color:0x8a2a1e}));pu.position.set(0,.76,.55);o.add(g.g,Escena3D.funde(at),pu);o.position.set(0,0,1.6);e.add(o);
+   const nodos=[];g.g.traverse(x=>nodos.push(x));return{id,q:g.q,o,pu,j,x:null,ges:'quieto'}});
+  A.cam.fov=30;return{...A,cas,bom,gen,vis:'',sal:0,nf,BY}}
+ function cuadro3(m,d,t0,dt){
+  const D=G.d,q=quieto(),t=q?0:t0,w=d.clientWidth||1,h=d.clientHeight||1,cam=m.cam,pan=D.pan||'',gente=m.gen.length>0;
+  /* encuadre: el panel entero y, si están, los de delante */
+  const ancho=COLS*AN+2.2,arriba=m.BY+m.nf*AL/2+1.05,abajo=gente?-.25:m.BY-m.nf*AL/2-.7,alto=arriba-abajo,cy=(arriba+abajo)/2,tf=Math.tan(cam.fov*Math.PI/360),dist=Math.max(alto/2/tf,ancho/2/(tf*w/h))+.4;
+  cam.aspect=w/h;cam.position.set(0,cy+.6,dist+2.4);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();
+  /* las que acaban de salir giran una detrás de otra */
+  let n=0,nuevas=0;m.cas.forEach(o=>{const v=pan[o.i];if(v&&v!=='_'&&!o.va){o.va=1;o.m.material[5].map=textura(v);o.m.material[5].needsUpdate=true;o.en=t0+(m.ya?n++*.09:0);o.brillo=m.ya?1:0;nuevas++}});if(!m.ya)m.ya=1;if(nuevas)m.sal=t0;
+  m.cas.forEach(o=>{const k=o.va?Math.max(0,Math.min(1,(t0-o.en)/.45)):0,e=q?o.va:k<1?1-Math.pow(1-k,3)*Math.cos(k*5):1;o.m.rotation.y=Math.PI*e;o.m.position.z=.1+Math.sin(Math.PI*k)*.5;
+   if(o.brillo>0&&k>=1){o.brillo=Math.max(0,o.brillo-dt*.8);}o.m.material[5].color.setRGB(1,1-o.brillo*.18,1-o.brillo*.75)});
+  /* las bombillas corren mientras salen letras y se vuelven locas al acabar */
+  const fin=G.fase==='reveal',vivo=fin||t0-m.sal<1.2;m.bom.forEach((b,k)=>{const on=q?k%2:vivo?(Math.floor(t*(fin?14:9))+k)%3===0:(Math.floor(t*1.5)+k)%2;b.material.color.setHex(on?0xfff0a8:0x8a5a28)});
+  if(!gente)return;
+  const fi=[...document.querySelectorAll('#fichas>.fi')],r=d.getBoundingClientRect(),ids=orden3(),N=m.gen.length,anchoV=2*(dist+.8)*tf*w/h,paso=Math.min(2,anchoV/Math.max(1,N)),pts=D.pts||{},mx=Math.max(0,...Object.values(pts));
+  m.gen.forEach((g,i)=>{const k=ids.indexOf(g.id),e=N<=6&&fi[k]?fi[k].getBoundingClientRect():null,x=e?((e.left+e.width/2-r.left)/w-.5)*anchoV:(i-(N-1)/2)*paso;g.x=g.x===null||q?x:g.x+(x-g.x)*Math.min(1,dt*8);g.o.position.x=g.x;g.o.scale.setScalar(Math.min(.86,paso/1.6));g.o.visible=!!G.j[g.id]&&k>=0;
+   const tu=D.tu===g.id&&'vrj'.includes((D.paso||'')[0]),fu=(D.fu||[]).includes(g.id),ges=fin?(!pts[g.id]?'triste':pts[g.id]===mx?'salta':'quieto'):tu?'salta':fu?'triste':'quieto';g.q.vive(t,ges);
+   g.pu.material.color.setHex(tu?(Math.sin(t0*14)>0||q?0xff3a24:0xffb02a):fu?0x3a3030:0x8a2a1e)})}
  /* ================= MÓVIL ================= */
  let Q=null,visto='',cuando=0;/* Q: lo último que se ha tocado y la tele aún no ha contestado */
  const manda1=()=>{Q.t=Date.now();redM.decir({t:'let',id:M.id,k:Q.k,n:Q.n,a:Q.a,v:Q.v,ms:Q.ms})};

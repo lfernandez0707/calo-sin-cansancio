@@ -6,10 +6,10 @@
    En los de cifras (CARTEL), al destapar las filas de cada uno pasan a ser el cartel de su atril: la tarjeta se queda con la pregunta y la respuesta, a lo grande.
    Hasta 8 jugadores; con más, o sin 3D, no se pone la franja y todo queda como antes. tele.js llama a Plato.pon() al final de pintar().
    Otro juego se apunta desde su archivo, cargue antes o después que este:  (self.PlatoAlta=self.PlatoAlta||{}).mio={tema:[pared,franjas,atril,bombillas],cartel:true,ges:id=>…}
-   Pide una hoja «.hoja.juego>.centro» y fases jugar, suspense, reveal o juicio; enciende la luz de quien está en G.resp, y al revelar mira G.d.pts. Con cartel,
+   Pide una hoja «.hoja.juego>.centro» y fases jugar, votar, suspense, reveal o juicio; enciende la luz de quien está en G.resp, y al revelar mira G.d.pts. Con cartel,
    las filas «.filas>.fl[data-id]» (las de fila()) suben a los atriles en el destape. ges(id), si la pone, devuelve 'salta' o 'triste' mientras se juega. */
 const Plato=(()=>{
- const JUEGOS=['time','cerca','reto','precio','porc','pesa','linea','todo'],FASES=['jugar','suspense','reveal','juicio'];
+ const JUEGOS=['time','cerca','reto','precio','porc','pesa','linea','todo'],FASES=['jugar','votar','suspense','reveal','juicio'];
  /* los que se apuntan de fuera (ver arriba) */
  const alta=()=>(typeof self!=='undefined'&&self.PlatoAlta)||{},de=j=>JUEGOS.includes(j)||!!alta()[j];
  /* pared, franjas, atril y bombillas de cada juego */
@@ -63,14 +63,14 @@ const Plato=(()=>{
    const c=d.querySelector(`.carteles>.fl[data-id="${CSS.escape(g.id)}"]`);if(c){const cw=Math.min(w*.97/n,w*.3)-8;c.style.width=cw+'px';c.style.left=Math.max(cw/2+4,Math.min(w-cw/2-4,(g.x/ancho+.5)*w)).toFixed(1)+'px'}});
   /* quién ha contestado, quién cobra */
   const R=G.resp||{},pts=G.d&&G.d.pts||{},mx=Math.max(0,...Object.values(pts));
-  m.gen.forEach((g,i)=>{const ya=f==='jugar'?R[g.id]!==undefined:1;if(f==='jugar'&&ya&&!g.ok){g.salto=t0}g.ok=ya?1:0;
-   let ges='quieto';if(f==='jugar'&&t0-g.salto<.7)ges='salta';
+  m.gen.forEach((g,i)=>{const jv=f==='jugar'||f==='votar',ya=jv?R[g.id]!==undefined:1;if(jv&&ya&&!g.ok){g.salto=t0}g.ok=ya?1:0;
+   let ges='quieto';if(jv&&t0-g.salto<.7)ges='salta';
    /* ¿Qué pesa más?: en cada pareja, al salir las cifras, salta quien acierta y se viene abajo quien falla */
-   const pv=G.juego==='pesa'&&f==='jugar'&&G.d.paso==='ver'?(G.d.v||{})[g.id]:undefined;const xg=f==='jugar'&&(alta()[G.juego]||{}).ges,ex=xg?xg(g.id):'';if(pv!==undefined)ges=pv===G.d.ok?'salta':'triste';else if(ex==='salta'||ex==='triste')ges=ex;const vb=pv!==undefined?pv===G.d.ok:ex==='salta'?true:ex==='triste'?false:undefined;if(f==='reveal'){const p=pts[g.id]||0;ges=!p?'triste':p===mx?'salta':'aplaude'}
+   const pv=G.juego==='pesa'&&f==='jugar'&&G.d.paso==='ver'?(G.d.v||{})[g.id]:undefined;const xg=(jv||f==='juicio')&&(alta()[G.juego]||{}).ges,ex=xg?xg(g.id):'';if(pv!==undefined)ges=pv===G.d.ok?'salta':'triste';else if(ex==='salta'||ex==='triste')ges=ex;const vb=pv!==undefined?pv===G.d.ok:ex==='salta'?true:ex==='triste'?false:undefined;if(f==='reveal'){const p=pts[g.id]||0;ges=!p?'triste':p===mx?'salta':'aplaude'}
    gesto(g,ges==='aplaude'?'quieto':ges);g.k=Math.min(1,g.k+dt*(q?99:4));mezcla(g,ges==='aplaude'?t*1.6:t);
    if(ges==='aplaude'&&!q)g.q.g.position.y=.05+Math.abs(Math.sin(t*6+i))*.08;else g.q.g.position.y=.05;
    /* la luz: apagada, encendida al contestar; en el destape parpadean en ronda; al revelar, verde si cobra y roja si no */
    const L=m.c||TEMA.cerca,on=f==='suspense'?(Math.floor(t*6)%Math.max(2,n))===i||q:f==='reveal'?1:g.ok;g.luz.material.color.setHex(f==='reveal'?(pts[g.id]?0x5fe07a:0xe0402f):vb!==undefined?(vb?0x5fe07a:0xe0402f):on?L[3]:0x6b5a40);
-   g.bom.forEach((b,k)=>b.material.color.setHex(f==='reveal'&&pts[g.id]===mx&&mx?((Math.floor(t*8)+k)%2?L[3]:0xffffff):on&&f!=='jugar'?L[3]:L[2]))});
+   g.bom.forEach((b,k)=>b.material.color.setHex(f==='reveal'&&pts[g.id]===mx&&mx?((Math.floor(t*8)+k)%2?L[3]:0xffffff):on&&!jv?L[3]:L[2]))});
   m.franjas.forEach((x,i)=>{x.material.opacity=q?.5:.38+.2*Math.sin(t*(f==='suspense'?7:1.4)+i*.9)})}
  return{JUEGOS,pon,es,get mundo(){return mundo}}})();

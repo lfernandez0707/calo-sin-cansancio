@@ -24,3 +24,12 @@
 .mov .sbt h2{font:800 21px/1.22 var(--txt);color:var(--ink);-webkit-text-stroke:0;letter-spacing:0}.sbt .sbn{font-size:1.35em}
 #mvcuerpo:has(#sbcif){row-gap:9px}#mvcuerpo:has(#sbcif) .btn{margin-bottom:2px}
 .mov .sbt~.espera,.mov .espera:has(+.tuya){padding:2vh 0}:is(.sbt~.espera,.espera:has(+.tuya)) .mvpose{height:26vh}.sbk{margin-top:4px}
+/* la escalera de la puja y la cuenta del martillo */
+.sbe{position:relative;width:min(70%,34em);height:calc(var(--z)*2.2vh);margin:calc(var(--z)*3.4vh) 0 calc(var(--z)*1.6vh);border:3px solid var(--ink);border-radius:999px;background:#e8d9b4}
+.sbe>i{position:absolute;inset:0 auto 0 0;width:max(var(--x),2%);border-radius:999px;background:var(--c);transition:width .5s cubic-bezier(.3,1.6,.5,1)}
+.sbe>s{position:absolute;top:-35%;left:var(--x);width:6px;height:170%;margin-left:-3px;border-radius:3px;background:var(--c);border:2px solid var(--ink);box-sizing:border-box}
+.sbe>span{position:absolute;top:120%;left:0;font:800 calc(var(--z)*2.3vh)/1 var(--txt);color:var(--ink)}.sbe>span:last-of-type{left:auto;right:0}
+.sbe>b{position:absolute;bottom:130%;left:var(--x);transform:translateX(-50%);white-space:nowrap;font:400 calc(var(--z)*2.6vh)/1 var(--tit);color:var(--grn);transition:left .5s}
+.sbg.nueva{animation:sbsube .45s cubic-bezier(.3,1.7,.5,1)}@keyframes sbsube{from{transform:scale(.6) rotate(-4deg)}}
+.sbya{color:var(--red)}.sbm1{transform:scale(1.1)}.sbm2{transform:scale(1.25)}.sbm3{transform:scale(1.45);animation:sbtiembla .3s infinite}@keyframes sbtiembla{50%{transform:scale(1.45) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.sbg.nueva,.sbm3{animation:none}.sbe>i,.sbe>b{transition:none}}

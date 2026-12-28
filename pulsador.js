@@ -8,7 +8,7 @@
    Con árbitro se dice en voz alta y lo juzga quien administra. Lo que diga no puede bajar más de TOPE de lo que ha tardado en llegar. */
 const Pulsador=(()=>{
  const TANDA=4,ESPERA=250,TOPE=800,SEG=5,ELIGE=14,ELIGE_ROSCO=9,/* en el rosco son cuatro palabras sueltas; en lo demás, cuatro títulos que hay que leer */GRACIA=3000,PREMIO=[4,2,1],CLAVE='calo-pulsador';
- const TIPO={cancion:['¿Qué canción es?','Suena un trozo de una canción',32],peli:['¿Qué película es?','Una película contada a nuestra manera',26],refran:['Acaba el refrán','El principio de un refrán',20],rosco:['El rosco','Una definición por letra',16],quien:['¿Quién es?','Tres pistas, de la más difícil a la más fácil',34],suena:['¿Qué suena?','Un ruido',22]};
+ const TIPO={cancion:['¿Qué canción es?','Suena un trozo de una canción',32],peli:['¿Qué película es?','Una película contada a nuestra manera',26],refran:['Acaba el refrán','El principio de un refrán',20],rosco:['El rosco','Una definición por letra',12],quien:['¿Quién es?','Tres pistas, de la más difícil a la más fácil',34],suena:['¿Qué suena?','Un ruido',22]};
  /* El rosco se juega con este mismo pulsador, salvo que se elija el de dos bandos (G.cfg.rosco). Una letra es una cosa de la tanda */
  const ros=()=>G.juego==='rosco',conRosco=()=>!G.cfg.rosco||sinArb();/* el de dos bandos necesita juez */
  const va=()=>!!G&&(G.juego==='pulsador'||ros()&&conRosco())&&!G.desem,jugando=()=>va()&&G.fase==='jugar'&&!!G.pul,en=s=>jugando()&&G.d.paso===s;
@@ -68,9 +68,9 @@ const Pulsador=(()=>{
   calla();G.it=null;G.hasta=0;G.tot=0;const t=tipo(),l=coge(t,TANDA);let res=[];if(t==='cancion'){Object.keys(CARGA).forEach(u=>{CARGA[u].a.pause();delete CARGA[u]});res=mezcla(CANTADAS.filter(x=>!leeU().includes(x.r)&&!l.includes(x))).slice(0,2);[...l,...res].forEach(baja);const p=mezcla(privadas())[0];if(p)l[1+Math.floor(Math.random()*(TANDA-1))]=p}
   G.pul={l,res,x:null,pos:0,q:0,c:{},t:0,queda:0};G.d={paso:'listo',v:0,n:-1,de:l.length,tipo:t,tit:TIPO[t][0],ac:{},hist:[],no:[]};music(null);siguiente(3600);if(G.final){sello('¡Turrones dobles!');fanfare()}}
  const pon=o=>{Object.assign(G.d,o,{v:G.d.v+1});pintar();emitir()};
- const limpia={tu:'',tn:'',tc:'',quien:'',sol:'',tarde:0,gana:'',ver:'',ops:null,qp:''};
+ const limpia={tu:'',tn:'',tc:'',quien:'',sol:'',tarde:0,gana:'',ver:'',ops:null,qp:'',rms:-1,por:-1,pn:''};
  function siguiente(ms){const P=G.pul,n=G.d.n+1;if(n>=P.l.length){paga();return}
-  P.x=P.l[n];P.pos=0;P.c={};P.q=ms||(ros()?900:2200+Math.random()*1600);P.queda=0;G.hasta=0;const x=P.x;G.d.no=[];if(ros())G.d.pi=(x.c?'Contiene la ':'Empieza por ')+x.l;if(fase0())pon({...limpia,dijo:'',paso:'listo',n,q:'',pis:[]});else{Object.assign(G.d,limpia,{dijo:'',n,v:G.d.v+1,q:'',pis:[]});fase('jugar')}}
+  P.x=P.l[n];P.pos=0;P.c={};P.q=ms||(ros()?700:2200+Math.random()*1600);P.queda=0;G.hasta=0;const x=P.x;G.d.no=[];if(ros())G.d.pi=(x.c?'Contiene la ':'Empieza por ')+x.l;if(fase0())pon({...limpia,dijo:'',paso:'listo',n,q:'',pis:[]});else{Object.assign(G.d,limpia,{dijo:'',n,v:G.d.v+1,q:'',pis:[]});fase('jugar')}}
  const fase0=()=>G.fase==='jugar'&&G.d.n>=0;
  const segundos=()=>Math.round(TIPO[G.d.tipo][2]*RITMO[G.cfg.ritmo].x);
  function ya(){const P=G.pul;if(!P.queda&&!P.pos&&G.d.tipo==='cancion')P.x=P.l[G.d.n]=vale(P.x);const x=P.x,s=P.queda?Math.max(9,P.queda):segundos();P.c={};P.t=Date.now();P.q=0;G.tot=segundos();G.hasta=Date.now()+s*1000;music(null);
@@ -86,15 +86,16 @@ const Pulsador=(()=>{
   const b=bando(p),P=G.pul,ha=Date.now()-P.t;if((G.d.no||[]).includes(b))return;ms=ms>=0?ms:ha;ms=Math.max(0,ha-TOPE,Math.min(ms,ha));
   const primero=!Object.keys(P.c).length;if(P.c[b]===undefined||ms<P.c[b].ms)P.c[b]={ms,p:p.id,m:id||''};if(primero){corta();P.q=ESPERA;setTimeout(reloj1,ESPERA+5)}}
  function decide(){const P=G.pul,l=Object.keys(P.c).filter(b=>suyo(b)).sort((a,b)=>P.c[a].ms-P.c[b].ms);if(!l.length){P.c={};P.q=0;suena();return}
-  const b=suyo(l[0]),c=P.c[l[0]],p=G.j[c.p]||b.js[0],de=p.g&&p.g.find(m=>m.t===c.m);P.c={};P.q=0;P.queda=quedan();const ops=sinArb()&&c.m?opciones4():null;G.tot=ops?ros()?ELIGE_ROSCO:ELIGE:SEG;G.hasta=Date.now()+G.tot*1000;
-  pon({paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,quien:porEquipos()?p.n:de&&p.g.length>1?de.n:'',cara:p.id,ver:'',ops,qp:ops?c.m:''});golpe()}
+  const b=suyo(l[0]),c=P.c[l[0]],p=G.j[c.p]||b.js[0],de=p.g&&p.g.find(m=>m.t===c.m),P0=P.c;P.c={};P.q=0;P.queda=quedan();const ops=sinArb()&&c.m?opciones4():null;G.tot=ops?ros()?ELIGE_ROSCO:ELIGE:SEG;G.hasta=Date.now()+G.tot*1000;
+  const s2=l[1]&&P0[l[1]];/* lo rápido que ha sido y por cuánto ha ganado: se ve en la tele */
+  pon({paso:'pulsado',tu:b.id,tn:b.n,tc:b.c,quien:porEquipos()?p.n:de&&p.g.length>1?de.n:'',cara:p.id,ver:'',ops,qp:ops?c.m:'',rms:Math.round(c.ms),por:s2?Math.round(s2.ms-c.ms):-1,pn:s2?(suyo(l[1])||{}).n||'':''});golpe()}
  /* la buena y tres del mismo tipo, mezcladas */
  function opciones4(){const x=G.pul.x,T=G.d.tipo,l=ros()?Rosco.parecidas(x):mezcla((x.u||x.au?CANTADAS:PULSA[T]).map(o=>o.r).filter(r=>r!==x.r));return mezcla([x.r,...l.slice(0,3)])}
  const golpe=()=>{if(S.muted)return;tone(196,.5,'square',.16);tone(98,.6,'sawtooth',.14);hit(0,.5,.12,900)};
  function acierta(){if(!en('pulsado'))return;const d=G.d,b=d.tu;G.hasta=0;d.ac[b]=(d.ac[b]||0)+1;d.hist.push({s:G.pul.x.r,b,n:d.tn,c:d.tc});acaba({gana:b});if(ros())ding();else{fanfare();sello('¡Sí!');papelillos(70)}}
  function falla(dijo){if(!en('pulsado'))return;G.hasta=0;const d=G.d;d.no=[...(d.no||[]),d.tu];buzz();if(!pueden().length||d.ver)nadie();else{sello('¡Rebote!');G.pul.q=typeof dijo==='string'?1900:700;pon({...limpia,paso:'listo',re:1,dijo:typeof dijo==='string'?dijo:''})}}
  function nadie(){const d=G.d;G.hasta=0;corta();d.hist.push({s:G.pul.x.r,b:'',n:'',c:''});acaba({gana:''})}
- function acaba(o){const x=G.pul.x;corta();G.pul.q=ros()?2600:5200;pon({...limpia,re:0,paso:'sabido',tn:G.d.tn,tc:G.d.tc,cara:G.d.cara,...o,sol:x.r,o:x.o||''})}
+ function acaba(o){const x=G.pul.x;corta();G.pul.q=ros()?1900:5200;pon({...limpia,re:0,paso:'sabido',tn:G.d.tn,tc:G.d.tc,cara:G.d.cara,...o,sol:x.r,o:x.o||''})}
  /* cobran los tres primeros por aciertos; a igualdad, lo mismo */
  function paga(){
   calla();const d=G.d,l=bandos().map(b=>({b,x:d.ac[b.id]||0})).filter(o=>o.x),orden=[...new Set(l.map(o=>o.x))].sort((a,b)=>b-a),pts={};
@@ -127,6 +128,7 @@ const Pulsador=(()=>{
 
  /* ---- pantallas de la tele ---- */
  const seta=(c,cls='')=>`<svg class="pus ${cls}" viewBox="0 0 240 190" aria-hidden="true" stroke="#1b120c" stroke-width="7" stroke-linejoin="round"><ellipse cx="120" cy="150" rx="108" ry="34" fill="#574a37"/><path d="M12 132v18c0 19 48 34 108 34s108-15 108-34v-18" fill="#d3a03c"/><ellipse cx="120" cy="132" rx="108" ry="34" fill="#f0b428"/><g class="cap"><path d="M42 112v14c0 13 35 24 78 24s78-11 78-24v-14Z" fill="${c}"/><path d="M42 112C42 52 76 22 120 22s78 30 78 90c0 13-35 24-78 24s-78-11-78-24Z" fill="${c}"/><path d="M68 84c4-24 18-38 38-42" fill="none" stroke="#fff6dc" stroke-width="10" stroke-linecap="round"/></g></svg>`;
+ const seg=ms=>(ms/1000).toFixed(2).replace('.',','),reac=()=>{const d=G.d;return d.rms>=50?`<p class="pur">En ${seg(d.rms)} s${d.por>=0?`, ${d.por<10?'por un pelo':seg(d.por)+' s'} antes que ${esc(d.pn)}`:''}</p>`:''};
  const boton=(k,t,c)=>`<button class="btn ${c||'sm ghost'}" data-pu="${k}">${t}</button>`;
  const marcador=()=>{const d=G.d,l=bandos();return `<div class="pum ${l.length>8?'m16':l.length>4?'m8':''}">${l.map(b=>{const no=(d.no||[]).includes(b.id),n=d.ac[b.id]||0;return `<button data-pu="toca" data-id="${esc(b.id)}" class="${no?'no':''} ${d.tu===b.id?'si':''}" style="--c:${b.c}" ${d.paso!=='suena'||no?'disabled':''} aria-label="Pulsa ${esc(b.n)}"><b>${esc(b.n)}</b><i>${n}</i></button>`}).join('')}</div>`};
  function tele(){
@@ -135,7 +137,7 @@ const Pulsador=(()=>{
   const pista=d.pis&&d.pis.length?`<ol class="pup">${d.pis.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:d.q?`<p class="puq">${esc(d.q)}</p>`:'';
   if(s==='listo'){c=`<div class="pud">${seta('#c8281c')}<div><p class="q2">${esc(d.tit)}</p><div class="ans m">${d.re?'¡Rebote! Atentos…':'Atentos…'}</div>${d.dijo?`<p class="puq">No era «${esc(d.dijo)}»</p>`:''}<p class="note">Pulsad cuando lo sepáis. Quien se adelanta, dos segundos de castigo.</p></div></div>`}
   if(s==='suena'){c=`<div class="pud">${d.oye?`<div class="puo" aria-hidden="true">${'<i></i>'.repeat(7)}</div>`:seta('#c8281c','late')}<div><p class="q2">${esc(d.tit)}</p>${pista||`<div class="ans m">¡Escuchad!</div>`}${d.oye&&S.muted?'<p class="note"><b>La tele está sin sonido.</b> Quitad el silencio.</p>':''}</div></div>`;pie='<span class="note">Sin móvil: tocad aquí el nombre de quien levante antes la mano.</span>'+mirar()}
-  if(s==='pulsado'){c=`<div class="pud tu" style="--c:${d.tc}">${p?`<div class="puc">${caraDe(p)}</div>`:''}<div><p class="q2">${d.quien?esc(d.quien)+', por':'Ha pulsado'}</p><div class="ans m">${esc(d.tn)}</div>${d.ver?`<p class="puq">Era: <b>${esc(d.ver)}</b></p>`:`<p class="puq">${d.ops?d.tarde?'¡Tiempo!':'Está eligiendo en su móvil…':d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':'¡Dilo en voz alta!'}</p>`}</div></div>`;
+  if(s==='pulsado'){c=`<div class="pud tu" style="--c:${d.tc}">${p?`<div class="puc">${caraDe(p)}</div>`:''}<div><p class="q2">${d.quien?esc(d.quien)+', por':'Ha pulsado'}</p><div class="ans m">${esc(d.tn)}</div>${reac()}${d.ver?`<p class="puq">Era: <b>${esc(d.ver)}</b></p>`:`<p class="puq">${d.ops?d.tarde?'¡Tiempo!':'Está eligiendo en su móvil…':d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':'¡Dilo en voz alta!'}</p>`}</div></div>`;
    if(!d.ops)pie=`<div class="puj">${boton('si','✓ Ha acertado','big red')}${boton('no','✗ No','big')}</div>${d.ver?'':boton('ver','No lo sabemos: enseñar la respuesta')}${mirar()}`}
   if(s==='sabido')c=`<div class="pud"><div class="pue">${d.gana?seta(d.tc):seta('#8a7a60','triste')}</div><div><p class="q2">${d.gana?`Punto para <b>${esc(d.tn)}</b>`:'Esta vez, nadie. Era…'}</p><div class="ans m">${esc(d.sol)}</div>${d.o?`<p class="note">También vale: ${esc(d.o)}</p>`:''}</div></div>`;
   return hoja(c,pie,s)}
@@ -148,17 +150,41 @@ const Pulsador=(()=>{
  function anillo(){
   const d=G.d,L=[...d.ls],n=L.length,R=84,r=n>12?8.4:15,fin=G.fase==='reveal';
   return `<svg class="rza" viewBox="-6 -6 212 212" role="img" aria-label="${d.hist.filter(h=>h.b).length} letras acertadas de ${n}">${L.map((c,i)=>{const a=i/n*Math.PI*2-Math.PI/2,x=100+R*Math.cos(a),y=100+R*Math.sin(a),h=d.hist[i],ya=!fin&&i===d.n,q=ya?r*1.3:r;return `<g class="${h?h.b?'si':'no':ya?'ya':''}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" ${h&&h.b?`style="fill:${h.c}"`:''}/><text x="${x.toFixed(1)}" y="${(y+q*.42).toFixed(1)}" font-size="${(q*1.25).toFixed(1)}">${c}</text></g>`}).join('')}<text class="rzl" x="100" y="128">${fin?'':L[d.n]||''}</text></svg>`}
+ /* ---- el rosco en 3D, solo en la tele: un anillo de fichas que se encienden del color de quien acierta. Solo pinta, desde G.d; sin 3D, el de siempre ---- */
+ const T3=()=>typeof Escena3D!=='undefined'&&Escena3D.puede();
+ function pon3(){cancelAnimationFrame(pon3.f);pon3.f=requestAnimationFrame(()=>{const d=$('rz3');if(!d||!ros()||!T3())return;
+  Escena3D.siFalla(()=>{if(ros())pintar()});Escena3D.carga().then(()=>{if(!d.isConnected||!ros())return;const m=Fiesta.levanta('rosco'+G.k+G.d.ls,crea3);Escena3D.pon(d,m.e,m.cam,(t,dt)=>{if(d.isConnected&&ros())cuadro3(m,t,dt)})}).catch(()=>{})})}
+ const ficha=(c,k,r,fo)=>{/* r: en la tapa de un cilindro la letra sale de lado. fo: color de fondo, y entonces la letra clara con borde, como en la versión plana */const x=document.createElement('canvas');x.width=x.height=k;const g=x.getContext('2d');g.fillStyle=fo||'#fff';g.fillRect(0,0,k,k);g.textAlign='center';g.textBaseline='middle';
+  g.font=`800 ${k*.62}px ${getComputedStyle(document.body).getPropertyValue('--txt')||'serif'}`;if(fo){g.lineWidth=k*.09;g.strokeStyle='#1b120c';g.lineJoin='round';g.strokeText(c,k/2,k*.55);g.fillStyle='#fffaf0'}else g.fillStyle='#1b120c';g.fillText(c,k/2,k*.55);const t=new Escena3D.T.CanvasTexture(x);t.colorSpace=Escena3D.T.SRGBColorSpace;if(r){t.center.set(.5,.5);t.rotation=r}return t};
+ function crea3(){
+  const T=Escena3D.T,e=new T.Scene(),L=[...G.d.ls],n=L.length,R=n>12?4.6:3.2,cam=new T.PerspectiveCamera(30,1,.1,100);e.background=new T.Color(0x1d3a6b);e.add(new T.HemisphereLight(0xffffff,0x6b5236,1.5));const sol=new T.DirectionalLight(0xfff0d8,1.4);sol.position.set(-3,5,9);e.add(sol);
+  const ani=new T.Group();e.add(ani);const canto=Escena3D.mat(0x1b120c),geo=new T.CylinderGeometry(n>12?.6:.95,n>12?.6:.95,.22,32);geo.rotateX(Math.PI/2);
+  const fs=L.map((c,i)=>{const a=Math.PI/2-i/n*Math.PI*2,m=new T.Mesh(geo,[canto,new T.MeshBasicMaterial({map:ficha(c,128,Math.PI/2),color:0xd9cba6}),new T.MeshBasicMaterial({map:ficha(c,128,Math.PI/2),color:0xd9cba6})]);m.position.set(R*Math.cos(a),R*Math.sin(a),0);ani.add(m);return{m,c,a,st:'',t:-9}});
+  /* la letra de ahora, grande en el centro: gira al cambiar */
+  const gran=new T.Mesh(new T.CircleGeometry(1.9,48),new T.MeshBasicMaterial({map:ficha(L[0],256),color:0xf0b428,transparent:true}));e.add(gran);
+  return{e,cam,ani,fs,gran,R,n,le:L[0],lt:-9}}
+ function cuadro3(m,t0,dt){
+  const d=G.d,q=quieto(),t=q?0:t0,fin=G.fase==='reveal',T=Escena3D.T,cv=m.cam,w=(Escena3D.T&&$('rz3')||{}).clientWidth||1,h=($('rz3')||{}).clientHeight||1;
+  cv.aspect=w/h;const tf=Math.tan(cv.fov*Math.PI/360),r=m.R+1.6;cv.position.set(0,0,r/tf/Math.min(1,w/h));cv.lookAt(0,0,0);cv.updateProjectionMatrix();
+  m.ani.rotation.x=q?0:Math.sin(t*.5)*.12;m.ani.rotation.y=q?0:Math.sin(t*.37)*.16;
+  m.fs.forEach((f,i)=>{const hh=d.hist[i],ya=!fin&&i===d.n,st=hh?hh.b?'si':'no':ya?'ya':'';if(st!==f.st){f.st=st;f.t=t0;const c=st==='si'?0xffffff:st==='no'?0x8a7a60:st==='ya'?0xf0b428:0xd9cba6;[1,2].forEach(k=>{const mt=f.m.material[k];if(st==='si'){mt.map.dispose();mt.map=ficha(f.c,128,Math.PI/2,hh.c);mt.needsUpdate=true}mt.color.setHex(c)})}
+   const k=q?1:Math.min(1,(t0-f.t)/.6),M=f.m;M.rotation.set(0,0,0);M.position.z=0;M.scale.setScalar(1);
+   if(st==='ya'){M.scale.setScalar(1.3+(q?0:Math.sin(t*4)*.06));M.position.z=.8}
+   else if(st==='si'&&k<1)M.rotation.y=Math.PI*2*(1-Math.pow(1-k,3));else if(st==='no'&&k<1)M.position.x=m.R*Math.cos(f.a)+Math.sin(k*30)*.15*(1-k);
+   if(st!=='no'||k>=1)M.position.x=m.R*Math.cos(f.a);if(fin&&!q)M.position.z=Math.max(0,Math.sin(t*3-i*.45))*.5});
+  const le=fin?'':d.ls[d.n]||'';if(le!==m.le){m.le=le;m.lt=t0;if(le){m.gran.material.map.dispose();m.gran.material.map=ficha(le,256)}}m.gran.visible=!!le;
+  const k=q?1:Math.min(1,(t0-m.lt)/.5);m.gran.rotation.y=(1-k)*Math.PI;m.gran.scale.setScalar(.6+.4*k+(q?0:Math.sin(t*2.2)*.03))}
  function teleRosco(){
   const d=G.d,s=d.paso;let c='',pie='';
   if(s==='listo')c=`<p class="q2">${d.re?'¡Rebote!':d.n?'Siguiente letra':'¡Atentos!'}</p><div class="ans m">${d.re?'Siguen los demás':'Con la '+d.ls[d.n]}</div>${d.dijo?`<p class="q2">No era «${esc(d.dijo)}»</p>`:''}${d.n||d.re?'':`<p class="note">El primero que pulse ${sinArb()?'elige la respuesta en su móvil':'contesta en voz alta'}.</p>`}`;
   if(s==='suena'){c=`<p class="rzp">${esc(d.pi)}</p><p class="puq">${esc(d.q)}</p>`;pie=mirar()}
-  if(s==='pulsado'){c=`<p class="rzp">${esc(d.pi)}</p><p class="rzq">${esc(G.pul.x.q)}</p><div class="ans m" style="color:${d.tc}">${esc(d.tn)}</div><p class="q2">${d.ver?`Era: <b>${esc(d.ver)}</b>`:d.ops?d.tarde?'¡Tiempo!':'Está eligiendo en su móvil…':d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':(d.quien?esc(d.quien)+': ':'')+'¡Dilo en voz alta!'}</p>`;
+  if(s==='pulsado'){c=`<p class="rzp">${esc(d.pi)}</p><p class="rzq">${esc(G.pul.x.q)}</p><div class="ans m" style="color:${d.tc}">${esc(d.tn)}</div>${reac()}<p class="q2">${d.ver?`Era: <b>${esc(d.ver)}</b>`:d.ops?d.tarde?'¡Tiempo!':'Está eligiendo en su móvil…':d.tarde?'¡Tiempo! ¿Lo ha dicho bien?':(d.quien?esc(d.quien)+': ':'')+'¡Dilo en voz alta!'}</p>`;
    if(!d.ops)pie=`<div class="puj">${boton('si','✓ Ha acertado <kbd>A</kbd>','big red')}${boton('no','✗ No <kbd>N</kbd>','big')}</div>${mirar()}`}
   if(s==='sabido')c=`<p class="q2">${d.gana?`¡Sí! Letra para <b>${esc(d.tn)}</b>`:'Nadie. Era…'}</p><div class="ans m">${esc(d.sol)}</div>${d.o?`<p class="note">También vale: ${esc(d.o)}</p>`:''}`;
-  return hoja(`<div class="rzo">${anillo()}<div class="rzc">${c}</div></div>`,pie,s)}
+  if(T3())pon3();return hoja(`<div class="rzo">${T3()?'<div class="rz3" id="rz3"></div>':anillo()}<div class="rzc">${c}</div></div>`,pie,s)}
  function finRosco(){
   const d=G.d,l=bandos().map(b=>({b,x:d.ac[b.id]||0})).sort((a,b)=>b.x-a.x).slice(0,6);
-  return `<div class="card puf"><div class="rzo">${anillo()}<div class="rzc"><div class="ans m">${esc(d.sol)}</div><ol class="rzm">${l.map(({b,x})=>{const n=(d.pts||{})[b.js[0].id];return `<li style="--c:${b.c}"><i>${x}</i><b>${esc(b.n)}</b><span>${n?'+'+n:''}</span></li>`}).join('')}</ol></div></div></div>`}
+  if(T3())pon3();return `<div class="card puf"><div class="rzo">${T3()?'<div class="rz3" id="rz3"></div>':anillo()}<div class="rzc"><div class="ans m">${esc(d.sol)}</div><ol class="rzm">${l.map(({b,x})=>{const n=(d.pts||{})[b.js[0].id];return `<li style="--c:${b.c}"><i>${x}</i><b>${esc(b.n)}</b><span>${n?'+'+n:''}</span></li>`}).join('')}</ol></div></div></div>`}
  /* quien arbitra desde la tele y no la sabe: se ve solo mientras se aprieta. No viaja a los móviles */
  const mirar=()=>'';/* de enseñarla se ocupa chuleta.js, para todos los juegos */
  const tapa=()=>{const e=$('puver');if(e)e.remove()};
@@ -229,5 +255,7 @@ const Pulsador=(()=>{
  {const j=juego('rosco'),m=j.mando,p=j.pasos;Object.defineProperties(j,{mando:{configurable:true,get:()=>typeof G!=='undefined'&&G&&va()?MANDO:m},
   pasos:{configurable:true,get:()=>typeof G!=='undefined'&&G&&!conRosco()?p:['Van saliendo las letras, cada una con su definición. Quien la sepa, que pulse en su móvil.',''+(sinArb()?'Quien pulsa antes elige en su móvil entre cuatro palabras: nueve segundos. Corrige la tele.':'Quien pulsa antes tiene cinco segundos para decirla en voz alta. Quien administra dice si vale, en la tele.'),'Si falla, rebote: pueden pulsar los demás. Si nadie la acierta, la letra se apaga.','Cada letra se queda del color de quien la acierta. Quien más tenga, 5 turrones; el segundo, 3, y el tercero, 1.']}});
   const r=Rosco.rondas;Rosco.rondas=()=>conRosco()?1:r()}
+ /* en el plató 3D de los juegos de saber (plato.js), si está: salta quien ha pulsado o acierta y se viene abajo quien ya no puede pulsar */
+ (self.PlatoAlta=self.PlatoAlta||{}).pulsador={tema:[0x3a1414,0x5a1f1f,0xf0b428,0xff5a3a],ges:id=>{const p=G.j[id],d=G.d;if(!p||!d||!d.paso)return '';const b=bando(p);return d.tu===b&&d.paso==='pulsado'||d.gana===b&&d.paso==='sabido'?'salta':(d.no||[]).includes(b)?'triste':''}};
  return{respuesta:()=>jugando()&&G.pul&&G.pul.x&&G.d.paso!=='sabido'?{r:G.pul.x.r,o:G.pul.x.o||''}:null,cambia,conRosco,va,tele,fin,movil,plantea,oye,llega,quita,vence,cierra,avanza,acierta,falla,seguir,pasa,puede:()=>en('listo')&&!G.d.n&&!G.d.re,mueve:()=>activo(),calla,notas}
 })();

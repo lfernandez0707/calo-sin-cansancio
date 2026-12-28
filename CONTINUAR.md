@@ -129,6 +129,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `Meneo.demo(id)`: el gesto animado del cartel (`GES` en `meneo.js`; un juego nuevo pone `g` en su `Meneo.apunta`). `Escena3D.golpe(f)`: sacudida y parón; la llama sola `hit()` en los golpes gordos y graves.
 - `corro.js`: la gente en 3D en un escenario, solo en la tele, para impostor, trola, quién, cuela, busca y maletín. Cada juego dice en `ESTADO[id]` el foco, los carteles y los gestos; nunca lee lo secreto. Sin 3D o con más de 10 queda la pantalla plana. CSS en `impostor.css`.
 - Las hojas de estilo se cargan todas juntas: una clase corta sin acotar (`.ve`, `.trt`) estropea otro juego. Acótala siempre a su pantalla.
+- Letras y rosco llevan su propia escena 3D (`pon3`, `crea3` y `cuadro3` en `letras.js`; `#rz3` en `pulsador.js`); el panel solo lee `G.d.pan`, nunca la frase. Pulsador, subasta y encuesta usan el plató con `PlatoAlta`. En la encuesta, el otro bando escribe su robo durante el panel y se queda en su móvil hasta el robo.
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.

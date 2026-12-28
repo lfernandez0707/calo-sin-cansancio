@@ -22,3 +22,5 @@
 
 /* elegir entre cuatro, en el móvil de quien ha pulsado */
 .pu4{display:grid;gap:10px;width:100%;margin-top:10px}.pu4 .btn{margin:0;width:100%;min-height:62px;font-size:20px;line-height:1.15;white-space:normal;text-align:left;overflow-wrap:anywhere}.puz.op4{min-height:0;padding:12px}.puz.op4 span{font-size:22px}
+.rz3{position:relative;height:40vh;aspect-ratio:1;border:4px solid var(--ink);border-radius:50%;overflow:hidden;box-sizing:border-box;box-shadow:0 5px 0 var(--ink);background:#1d3a6b}.rz3>canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
+.pur{margin:.15em 0 0;font:800 calc(var(--z)*1.05em)/1.2 var(--txt);color:var(--ink);opacity:.85}

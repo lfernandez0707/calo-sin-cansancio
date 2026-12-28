@@ -271,7 +271,7 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
  const escrita=()=>{const v=$('txt').value.trim();if(!clave(v)){mvFalla('Escribe una respuesta.',$('txt'));return ''}if(dicha(v)){mvFalla('Esa ya se ha dicho. Prueba otra.',$('txt'));return ''}return v};
  ACM.encuesta=()=>{
   if(E.fase==='jugar'){const v=E.d.qs.map((_,i)=>$('r'+i).value.trim());if(!v.some(clave)){mvFalla('Contesta al menos una.',$('r0'));return}manda(v.map(t=>t||'—'));return}
-  const v=escrita();if(v)mio()?lanza(v):manda(v)};
+  if(E.d.paso==='panel'&&!mio())return;/* el robo que se va escribiendo no se manda hasta que haya robo */const v=escrita();if(v)mio()?lanza(v):manda(v)};
  ACM.enpaso=()=>lanza('');
  ACM.enjun=()=>{jun=jun?'':'1';pintarM()};
  ACM.enuna=b=>{const t=b.dataset.v;if(jun==='1')jun='1'+t;else if(jun.slice(1)===t)jun='1';else{if(!mvDice({t:'enc',id:M.id,k:E.k,a:'junta',x:jun.slice(1),y:t}))return;jun=''}vibra(15);pintarM()};
@@ -284,15 +284,18 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
    return[`<div class="pm"><h2>Contesta rápido</h2>${tiempo()}</div><div class="enf">${d.qs.map((q,i)=>`<label for="r${i}">${esc(q)}</label><input id="r${i}" maxlength="${E.uno?90:40}" autocomplete="off" enterkeyhint="${i<d.qs.length-1?'next':'send'}" placeholder="${E.uno?'Una por persona, con comas':'Tu respuesta'}" value="${esc((bor.r||[])[i]||'')}">`).join('')}</div><p class="note">Nadie sabrá quién ha puesto qué.</p>${mvEnviar('encuesta')}`,'form'+edita+E.k]}
   const van=d.bn.ids.includes(M.id),q=`<p class="qm">${esc(d.q)}</p>`;
   if(s==='panel'){
-   if(bor.tn!==d.turno){bor.tn=d.turno;bor.v='';if(mio())vibra([60,40,60]);mvGuarda()}
+   if(bor.tn!==d.turno){bor.tn=d.turno;if(van)bor.v='';/* el del otro bando guarda su robo */if(mio())vibra([60,40,60]);mvGuarda()}
    const u=d.ult&&d.ult.rep&&mio()?`<p class="note">«${esc(d.ult.tx)}» ya se había dicho. Prueba otra.</p>`:'';
    if(mio()){if(enCamino())return[espera('Enviando…','Mira la tele.'),'t'+d.turno+'yendo'];
     return[`<div class="pm"><h2>${E.uno?'Contesta '+esc(d.per):'¡Te toca!'}</h2>${tiempo()}</div>${q}${u}${campo('¿Qué habrán dicho?')}${mvEnviar('encuesta')}<button class="btn ghost" data-m="enpaso">No se me ocurre</button>${hoja(d)}`,'t'+d.turno+E.k]}
-   return[`<h2>${van?'Ayuda a '+esc(d.per):'Le toca a '+esc(d.per)}</h2>${q}<p>${van?'Es de tu bando: dile ideas en voz alta.':'Piensa una para el robo, sin decirla.'}</p>${hoja(d)}<p class="note">Fallos: ${d.f} de ${FALLOS}</p>`,'pan'+d.turno+E.k+JSON.stringify(d.ab)]}
+   if(van)return[`<h2>Ayuda a ${esc(d.per)}</h2>${q}<p>Es de tu bando: dile ideas en voz alta.</p>${hoja(d)}<p class="note">Fallos: ${d.f} de ${FALLOS}</p>`,'pan'+d.turno+E.k+JSON.stringify(d.ab)];
+   /* el otro bando no espera mano sobre mano: va escribiendo su robo, que se queda en su móvil hasta que haya robo. Lo de arriba se pone al día sin repintar, para no cerrar el teclado */
+   const viva=`<h2>Le toca a ${esc(d.per)}</h2>${hoja(d)}<p class="note">Fallos: ${d.f} de ${FALLOS}. A los ${FALLOS}, robáis.</p>`,e=$('enviva');if(e&&e.dataset.h!==viva){e.dataset.h=viva;e.innerHTML=viva}
+   return[`<div id="enviva">${viva}</div>${q}<p>Ve escribiendo tu robo: una que crees que falta. Nadie la ve; sale si hay robo.</p>${campo('Tu robo, en secreto')}`,'panr'+E.k]}
   if(s==='robo'){
    if(van)return[espera('¡Os quieren robar!','Mira la tele.',4),'rob'+E.k];
    if((env||p.ok)&&!edita)return[`<div class="espera enviada"><h2>${pend?'Enviando…':'¡Robo enviado!'}</h2>${env?`<p class="tuya"><span>Tu respuesta</span><b>${esc(env.v)}</b></p>`:''}${tiempo()}<button class="btn ghost" data-m="corrige">Corregir</button></div>`,'enviada'+!!pend+E.k+(env?env.v:'')];
-   return[`<div class="pm"><h2>¡Roba una!</h2>${tiempo()}</div>${q}${campo('Una que falte')}${mvEnviar('encuesta')}${hoja(d)}`,'rob'+edita+E.k]}
+   return[`<div class="pm"><h2>¡Roba una!</h2>${tiempo()}</div>${q}${campo('Una que falte')}${bor.v?'<p class="note">La que ibas pensando. Cámbiala si ya ha salido.</p>':''}${mvEnviar('encuesta')}${hoja(d)}`,'rob'+edita+E.k]}
   return[espera('Mira la tele','Ahora sale el panel entero.',4),'fin'+E.k]}
  /* al revelar, quien lleva el mando puede juntar dos parecidas */
  function pie(){
@@ -313,5 +316,7 @@ Di algo que se hace con los pies > andar/caminar, chutar/dar patadas/fútbol, ba
   mas:()=>{const d=G.d,u=d.ult;if(!juega()||!['panel','robo'].includes(d.paso)||!u||u.rep)return[];
    return u.ok?[{t:'La última no valía',f:()=>{if(u.i>=0)G.enc.pan.P[u.i].vis=0;d.ac=Math.max(0,d.ac-1);d.f++;d.ult={tx:u.tx,de:u.de,ok:0};saca();siguiente()}}]
     :[{t:'Dar por buena la última',f:()=>{d.f=Math.max(0,d.f-1);d.ac++;d.mal=d.mal.filter(x=>x!==u.tx);d.ult={tx:u.tx||'La última',de:u.de,ok:1,i:-1};d.paso='panel';G.resp={};siguiente()}}]}};
+ /* en el plató 3D de los juegos de saber (plato.js), si está: mientras se escribe, se enciende quien ya ha contestado; en el panel salta quien tiene el turno */
+ (self.PlatoAlta=self.PlatoAlta||{}).encuesta={tema:[0x0d3b34,0x125248,0x9fe0d0,0x7ff0d8],ges:id=>G.d&&G.d.paso==='panel'&&G.d.va===id?'salta':''};/* ges en el panel, si el plató acepta la fase votar */
  return{BANCO,clave,agrupa,busca,plantea,cierra,recibe,oye,junta,juega:juegaP,quita,cambiaId,seguir:seguirT,pasar,pronto,espera:quieta,tele,fin,movil,pie}
 })();

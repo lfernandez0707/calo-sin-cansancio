@@ -202,13 +202,16 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
  /* ---- pantallas de la tele ---- */
  const caras=()=>G.d.act.filter(i=>G.j[i]).slice(0,4).map(i=>caraDe(G.j[i])).join('');
  const color=()=>porEquipos()?(EQUIPOS[(G.j[G.d.prota]||{}).e]||{}).c:(G.j[G.d.prota]||{}).c;
+ /* la escalera de la puja, del mínimo al máximo: cada puja deja su marca del color de quien la hizo, y el premio crece con ella */
+ function escala(){const d=G.d,r=d.rt,x=v=>((v-r.mn)/Math.max(1,r.mx-r.mn)*100).toFixed(1),m=manda0(),cl=id=>porEquipos()?(EQUIPOS[(G.j[id]||{}).e]||{}).c:(G.j[id]||{}).c;
+  return `<div class="sbe" aria-hidden="true"><i style="--x:${m?x(m.v):0}%;--c:${color()||'var(--yel)'}"></i>${d.pu.slice(1).map(o=>`<s style="--x:${x(o.v)}%;--c:${cl(o.id)}"></s>`).join('')}<span>${r.mn}</span><span>${r.mx}</span><b style="--x:${m?x(m.v):0}%">${dobla(premio(r,m?m.v:r.mn))} turrones</b></div>`}
  function vaPuja(){
   const d=G.d,m=manda0(),des=d.des.length?`<p class="note">Descansa ${esc(nombre(d.des[0]))}, por ganar la anterior</p>`:'';
-  return m?`<div class="sbg" style="--c:${color()}"><span class="sbc">${caras()}</span><b class="ans">${m.v}</b><span class="sbd">${esc(d.quien)}</span></div><p class="lema" id="sbvoz">${m.v===d.rt.mx?'¡No se puede prometer más!':'¿Quién da más?'}</p>${d.pu.length>1?`<p class="note">Antes: ${d.pu.slice(1).map(o=>`${esc(o.n)}, ${o.v}`).join(' · ')}</p>`:des}`
-   :`<p class="lema">¿Quién se atreve? Desde ${d.rt.mn}</p><p class="note">Pujad en el móvil. A igual cifra, gana quien pujó primero.</p>${des}`}
+  return m?`<div class="sbg nueva" style="--c:${color()}"><span class="sbc">${caras()}</span><b class="ans">${m.v}</b><span class="sbd">${esc(d.quien)}</span></div>${escala()}<p class="lema" id="sbvoz">${m.v===d.rt.mx?'¡No se puede prometer más!':'¿Quién da más?'}</p>${d.pu.length>1?`<p class="note">Antes: ${d.pu.slice(1).map(o=>`${esc(o.n)}, ${o.v}`).join(' · ')}</p>`:des}`
+   :`${escala()}<p class="lema">¿Quién se atreve? Desde ${d.rt.mn}</p><p class="note">Pujad en el móvil. A igual cifra, gana quien pujó primero.</p>${des}`}
  const telePuja=()=>`<div class="card sbp"><div class="q">${fraseH(G.d.rt)}</div><div id="sbv">${vaPuja()}</div></div>`;
  /* «a la una, a las dos…» mientras se agota la puja */
- setInterval(()=>{if(!mia()||G.fase!=='jugar'||!manda0()||!G.hasta)return;const e=$('sbvoz'),q=quedan();if(!e||manda0().v===G.d.rt.mx)return;const t=q>5?'¿Quién da más?':q>3?'¡A la una…!':q>1?'¡A las dos…!':'¡Y a las tres!';if(e.textContent!==t)e.textContent=t},250);
+ setInterval(()=>{if(!mia()||G.fase!=='jugar'||!manda0()||!G.hasta)return;const e=$('sbvoz'),q=quedan();if(!e||manda0().v===G.d.rt.mx)return;const t=q>5?'¿Quién da más?':q>3?'¡A la una…!':q>1?'¡A las dos…!':'¡Y a las tres!';if(e.textContent!==t){e.textContent=t;e.className='lema'+(q>5?'':' sbya sbm'+Math.min(3,Math.max(1,Math.ceil((6-q)/2))));if(q<=5&&!S.muted)hit(0,.35,.25,q>1?700:420)}},250);
  const bandos=()=>{const r=Object.entries(G.d.res||{}).filter(([i])=>G.j[i]),q=(v,t)=>{const l=r.filter(x=>x[1]===v);return l.length?`<p><b>${t}</b> ${l.map(([i])=>esc(G.j[i].n)).join(', ')}</p>`:''};return r.length?`<div class="cobros sbb">${q('si','Creen que sí')}${q('no','Creen que no')}</div>`:''};
  const marcador=()=>{const d=G.d,v=manda0().v;return d.rt.t==='c'?`<b class="ans">${d.c}<small> de ${v}</small></b>`:d.est==='fin'?`<b class="ans m">${logrado()?'¡Conseguido!':'No ha podido ser'}</b>`:`<b class="ans">${v}${d.rt.t==='a'?'<small> segundos</small>':''}</b>`};
  function tele(){
@@ -225,7 +228,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
  document.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(!b||!mia()||eligiendo||G.fase!=='juicio')return;A();const a=b.dataset.sb;if(a==='anula')anula();else if(a==='mas'||a==='menos')aplica('',G.d.c+(a==='mas'?1:-1));else aplica(a)});
 
  /* ================= MÓVIL ================= */
- let P=null,J=null,ultS=0,freno=0,pasoT=0,pasoE='';/* P: puja sin confirmar · J: lo último que ha marcado el juez */
+ let P=null,J=null,ultS=0,freno=0,pasoT=0,pasoE='',sup={};/* sup: la cifra y si ganaba yo, la última vez que se miró *//* P: puja sin confirmar · J: lo último que ha marcado el juez */
  const cifra=()=>((E.d.pu||[])[0]||{}).v,soy=()=>E.d.act.includes(M.id),nJ=id=>(E.js.find(x=>x.id===id)||{}).n||'';
  const dicePuja=()=>{P.t=Date.now();redM.decir({t:'r',id:M.id,k:P.k,v:P.v==='paso'?'paso':{p:P.v}})};
  const cuenta=()=>J&&J.k===E.k&&J.s>(E.d.sq||0)?J.c:E.d.c||0;
@@ -242,6 +245,7 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
   if(E.fase==='jugar'&&$('sbcif')){
    const r=d.rt,c=cifra(),gano=soy(),tope=c===r.mx,prox=c===undefined?r.mn:Math.min(r.mx,c+r.p),p=yo()||{};
    if(P&&P.k===E.k&&c>=P.v){if(c===P.v&&!gano)toast('Se te ha adelantado '+d.quien);P=null}
+   /* quien iba ganando se entera al momento de que le han pasado */if(sup.k===E.k&&sup.yo&&!gano&&c>sup.c){vibra([70,40,70]);toast(`¡${d.quien} sube a ${c}!`)}sup={k:E.k,c,yo:gano};
    if(!vale(r,bor.sb)||bor.sb<prox){if(bor.sb!==undefined&&!gano){freno=Date.now()+400;setTimeout(monta,420)}bor.sb=prox;mvGuarda()}
    const espera0=!!P&&P.k===E.k&&P.v!=='paso',no=gano||tope||espera0||Date.now()<freno;
    pon('sbcif',''+(gano?c:bor.sb));pon('sbyo',gano?`${E.uno||E.eq.length?'Vais ganando':'Vas ganando'} con ${c}`:c===undefined?'Nadie ha pujado todavía':`Gana ${d.quien} con ${c}`);$('sbyo').className=gano?'llego':'yendo';
@@ -288,4 +292,6 @@ Decir # letras del abecedario al revés, desde la Z 6-26/2`)];
   mas:()=>{const d=G.d;if(!mia())return[];if(G.fase==='jugar'&&manda0())return[{t:'Quitar la última puja',f:()=>{d.act.forEach(x=>delete G.resp[x]);d.pu.shift();const m=manda0();d.prota=m?m.id:'';d.act=m?bando(m.id):[];d.quien=m?m.n:'';d.act.forEach(x=>G.resp[x]=m.v);if(!m)delete d.prota;reloj0(s(PUJA));ve()}}];
    return G.fase==='juicio'?[{t:'Lo ha conseguido',f:()=>{logra(1);paga()}},{t:'No lo ha conseguido',f:()=>{logra(0);paga()}}]:[]}};
  function logra(si){const d=G.d,v=manda0().v;d.ok=si?1:0;if(d.rt.t==='c')d.c=si?Math.max(d.c||0,v):Math.min(d.c||0,v-1)}
+ /* en el plató 3D de los juegos de saber (plato.js), si está: se encienden los que pujan y salta quien manda; al acabar, salta o se viene abajo */
+ (self.PlatoAlta=self.PlatoAlta||{}).subasta={tema:[0x3b2410,0x5a3618,0xd3a03c,0xffd27a],ges:id=>{const d=G.d;if(!mia()||!(d.act||[]).includes(id))return '';return G.fase==='juicio'&&d.est==='fin'?logrado()?'salta':'triste':'salta'}};
  return{RETOS,frase,vale,premio,plantea,recibe,cierra,juez,relevo,boton,avanza,vence,juzga,quita,telePuja,tele,resultado,movil,monta}})();
