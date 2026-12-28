@@ -9,7 +9,8 @@ const codDe=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
 const nuevoCod=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),n=>LETRAS[n%LETRAS.length]).join('');
 const nom=p=>esc(NOMBRES[p]||'Alguien'),carita=(p,c='')=>`<img class="cara ${c}" src="img/corto/g${+p+1}.webp?c=9" alt="">`;
 const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,'0')).join('');
-const saca=()=>Viaje.cuenta(V.todo,V.cod,Date.now());
+/* qué sitio del álbum ha encontrado cada uno solo lo ve esa persona hasta que acabe el viaje: si se supiera, los demás lo marcarían sin haberlo visto */
+const saca=()=>{const c=Viaje.cuenta(V.todo,V.cod,Date.now());if(!c.fin)c.publicas=c.publicas.map(e=>e.p!==V.yo&&e.k.startsWith('album.')?{...e,html:'ha encontrado un sitio del álbum',duda:false}:e);return c};
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:m<2880?'ayer':`hace ${Math.round(m/1440)} días`};
 const pts=n=>`${n} ${Math.abs(n)===1?'punto':'puntos'}`;
 /* se rellena al hacer los dibujos: los nombres de img/viaje */
@@ -37,9 +38,9 @@ function llega(p,l){
 let caeT=0;
 function caes(){
  if(!V||!('yo'in V)||!C)return;const s=C.est.asesino,r=s&&Viaje.deJuego('asesino').ronda(s,C.cod),m=r&&r.muertes.find(m=>m.v===V.yo);if(!m)return;const k=r.i+'/'+m.t;if(V.caido===k)return;
- if(document.hidden||document.querySelector('dialog[open]')||Gala.puesta()||$('campo')||document.body.classList.contains('telon')){clearTimeout(caeT);caeT=setTimeout(caes,900);return}
- V.caido=k;guardaV();pinta();efecto('muerte',`<div>${dib('n-calavera')}<b>¡Fiambre!</b></div>`,1700);if(navigator.vibrate)navigator.vibrate([90,60,200]);
- abreHoja(`<h2>Te han matado</h2><p class="gran">Has caído en El asesino. Ya no tienes víctima.</p><p>No se lo digas a nadie: se sabrá en la Gala.</p><button class="bt rojo" data-a="cierra">Vale, guardo el secreto</button><button class="min" data-a="asesino.niega">No es verdad, sigo en pie</button>`)}
+ if(document.hidden||document.querySelector('dialog[open]')||Gala.puesta()||$('campo')||document.querySelector('.as-crimen')||document.body.classList.contains('telon')){clearTimeout(caeT);caeT=setTimeout(caes,900);return}
+ V.caido=k;guardaV();pinta();
+ Viaje.deJuego('asesino').crimen(V.yo,m.o,()=>abreHoja(`<h2>Te han matado</h2><p class="gran">Has caído en El asesino. Ya no tienes víctima.</p><p>No se lo digas a nadie.</p><button class="bt rojo" data-a="cierra">Vale, guardo el secreto</button><button class="min" data-a="asesino.niega">No es verdad, sigo en pie</button>`))}
 /* lo que se nota al cambiar los puntos: la cifra sube, un cartel dice a quién adelantas y suena. Al cerrarse el día no, que lo cuenta la Gala */
 let cartelT;
 function celebra(v,mio){

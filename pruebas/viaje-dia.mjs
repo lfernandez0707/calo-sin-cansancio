@@ -6,6 +6,8 @@ for(const m of ms)await m.js("document.getElementById('hoja').open&&HAZ.cierra()
 /* el asesino: tres muertes en cadena */
 await ap(ms[0],'asesino.empieza','C.gente');await todos();
 for(let k=0;k<3;k++){const[p,v]=await ms[0].js("(()=>{const G=Viaje.GENTE,s=C.est.asesino,J=Object.values(Viaje.JUEGOS).find(j=>j.id==='asesino'),r=J.ronda(s,C.cod),p=r.vivos[0];return[p,r.mi[p].v]})()");await ap(de(p),'asesino.mata',`[C.est.asesino.r.i,${v}]`);await todos()}
+/* a quien ha muerto le sale el crimen: se salta tocando y se cierra el aviso */
+for(const m of ms){await m.di('Page.bringToFront');await (await import('./viaje-moviles.mjs')).pausa(1100);await m.js("document.querySelectorAll('.as-crimen').forEach(e=>e.click());cierraHoja();0")}
 await ap(ms[1],'reliquia.empieza','0');await todos();await ap(ms[1],'reliquia.cuela','[4,0]');
 for(const m of ms){await m.js("HAZ.ve('mision');0");await toca(m,'[data-a="mision.sobre"]')}for(const m of ms.slice(0,4)){await ap(m,'mision.hecha','C.est.mision.mi[V.yo].i')}await todos();
 await ap(ms[0],'miente.cuenta',"Object.values(Viaje.JUEGOS).find(j=>j.id==='miente').opciones(C.est.miente,C.cod,V.yo)[0]");await todos();const r=await ms[0].js("Object.keys(C.est.miente.r)[0]");

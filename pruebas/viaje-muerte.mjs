@@ -3,8 +3,12 @@ import{arranca,pausa}from './viaje-moviles.mjs';const o=await arranca({n:4,dir:p
 const R="Viaje.deJuego('asesino').ronda(C.est.asesino,C.cod)",sale=m=>m.js("$('hoja').open&&$('hoja').textContent.includes('Te han matado')");
 await ms[0].hasta('C.gente.length===4');await ms[0].js("apunta('asesino.empieza',C.gente);0");for(const m of ms)await m.hasta('!!C.est.asesino.r');
 const l=await ms[0].js(R+'.l'),de=p=>ms[[2,3,4,5].indexOf(p)],[a,b,c,d]=l.map(de);
+/* el objeto se lee: el texto no es del color del fondo */
+await a.di('Page.bringToFront');await a.js(`apunta('asesino.gana',[C.est.asesino.r.i,${l[3]}]);HAZ.ve('asesino');0`);await toca(a,'[data-a="destapa"]');await pausa(400);
+const lum=x=>{const c=x.match(/[\d.]+/g).slice(0,3).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},col=await a.js("[getComputedStyle(document.querySelector('.as-victima p b')).color,getComputedStyle(document.body).backgroundColor,document.querySelector('.as-victima p b').textContent]"),[x,y]=[lum(col[0]),lum(col[1])].sort((p,q)=>q-p);
+nota((x+.05)/(y+.05)>3&&col[2].length>3,'se lee a quién y con qué: '+col[2]);await cabe(a,'víctima');await foto(a,'victima',true);await cabe(d,'asesino');
 /* mata desde su pantalla, sin haber apostado nadie más */
-await a.js(`apunta('asesino.gana',[C.est.asesino.r.i,${l[2]}]);HAZ.ve('asesino');0`);await b.js("HAZ.ve('asesino');0");
+await a.js("HAZ.ve('asesino');0");await b.js("HAZ.ve('asesino');0");
 await b.di('Page.bringToFront');await a.js(`apunta('asesino.mata',[C.est.asesino.r.i,${l[1]}]);0`);
 await b.hasta("$('hoja').open&&$('hoja').textContent.includes('Te han matado')",12000);nota(true,'a la víctima le salta el aviso');await pausa(1900);await cabe(b,'aviso');await foto(b,'muerte-aviso');
 nota(!await sale(a)&&!await sale(c)&&!await sale(d),'a los demás no les sale nada');nota(await b.js("$('app').textContent.includes('Has muerto')&&!$('app').textContent.includes('Ver mi víctima')"),'y ya no tiene víctima');

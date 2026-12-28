@@ -29,9 +29,10 @@ Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
 
 ## Mentir
 Con dos «¡Mentira!» lo apuntado no cuenta y quien lo apuntó pierde `Viaje.MIENTE` (1). En El asesino, si la víctima dice «sigo en pie», lo pierde quien apuntó esa muerte, en la Gala. Cambiado el 28, también para el 27.
-Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota.
+Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota. Ni el Diario ni la Gala cuentan quién ha muerto ni quién ha sido: solo quién gana la ronda. Antes sale `crimen()` (`viaje-asesino.js`), también a quien mata: 4,2 s, sin sonido, se salta tocando. Cada objeto tiene su dibujo y su forma de morir en `ARMAS`, en el orden de `OBJETOS`.
 
 ## El álbum
+Qué sitio ha encontrado cada uno no lo ven los demás hasta que acaba el viaje (se tapa en `saca()`, en `viaje.js`), y por eso esos apuntes no llevan «¡Mentira!». Al conseguirlo se dice si alguien llegó antes, sin decir quién.
 Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 32 suman 61 puntos, o 93 si eres siempre el primero.
 - Del 24 en adelante llevan dirección y horario: van juntos en su página (`SITIOS`), con sus puntos al lado.
 - `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
