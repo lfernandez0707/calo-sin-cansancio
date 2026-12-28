@@ -15,7 +15,7 @@ await todos();await ap(ms[0],'maldito.echa','{c:0,a:23}');await todos();
 await ms[6].js("HAZ.ve('juegos');0");await foto(ms[6],'maldito-aviso');await ms[6].js("document.getElementById('hoja').open&&HAZ.cierra();0");
 await ap(ms[6],'maldito.lista','Object.keys(C.est.maldito.M)[0]');await todos();await ap(ms[0],'maldito.hecha','Object.keys(C.est.maldito.M)[0]');await todos();await iguales('mismos puntos al final de la tarde');
 const j=await ms[1].js("C&&Object.keys(C.est).join(' ')");console.log(j);
-for(const[k,m]of[[0,ms[0]],[2,ms[2]]]){for(const x of['juegos','noti','tabla',...j.split(' ')]){await m.js(`HAZ.ve('${x}');0`);await cabe(m,k+' '+x);await foto(m,'d'+k+'-'+x,true)}}
+for(const[k,m]of[[0,ms[0]],[2,ms[2]]]){for(const x of['juegos','noti','tabla',...j.split(' ')]){await m.js(`HAZ.ve('${x}');if($('hoja').innerText.includes('en tu maleta'))U.cierra();0`);await cabe(m,k+' '+x);await foto(m,'d'+k+'-'+x,true)}}
 await o.adelanta(4);
 const pr=ms[2];await pr.js("HAZ.ve('gala');0");
 await toca(pr,'[data-a="gala.empieza"]');await toca(pr,'#hsi');let n=0,tapada=0;
