@@ -75,6 +75,18 @@
   fantasma:['El fantasma','Hay un fantasma detrás de alguien. Todos lo ven menos tú. ¿Cómo saben dónde está?','«¿Dónde está el fantasma?»'],
   bomba:['La bomba','Pide que la enciendan. Contarán tres, dos, uno… y explotará alguien. ¿Cómo se sabe a quién le toca?','«Enciende la bomba»'],
   mente:['Leer la mente','Uno se aleja. Tú señalas a una persona sin que lo vea. Al volver, siempre sabe quién es. ¿Cómo lo hace?','«Ya puedes volver»'],
+  /* sin preguntar nada: pasan cosas raras alrededor y hay que descubrir qué las provoca. Pedidas el 28 por la familia */
+  estatua:['Las estatuas','De repente, todos se quedan congelados unos segundos. ¿Qué haces tú para que pase?','Haz vida normal, con los ojos bien abiertos'],
+  eco:['El eco','Lo que te contestan suena raro. ¿Qué tienen todas las respuestas?','Haz vida normal, con los ojos bien abiertos'],
+  viajero:['El objeto viajero','Hay un objeto que cambia de manos delante de ti. ¿Cuál es, y qué haces tú para que se mueva?','Haz vida normal, con los ojos bien abiertos'],
+  publico:['El público','A veces te aplauden, y no es por guapura. ¿Qué has dicho?','Haz vida normal, con los ojos bien abiertos'],
+  usted:['De usted','Unas veces te hablan de tú y otras de usted. ¿De qué depende?','Haz vida normal, con los ojos bien abiertos'],
+  abece:['La cadena','Todas las frases que te dicen siguen un orden. ¿Cuál?','Haz vida normal, con los ojos bien abiertos'],
+  secreto:['Los cuchicheos','Cuchichean delante de ti, y de pronto paran. ¿Qué haces tú para que empiecen?','Haz vida normal, con los ojos bien abiertos'],
+  espejo:['El espejo','Alguien te imita, y no siempre es la misma persona. ¿Quién, y por qué?','Haz vida normal, con los ojos bien abiertos'],
+  musical:['El musical','Algunas respuestas te llegan cantadas. ¿Qué llevaba lo que has dicho?','Haz vida normal, con los ojos bien abiertos'],
+  techo:['El techo','De golpe, todos miran al techo. ¿Qué acaba de pasar?','Haz vida normal, con los ojos bien abiertos'],
+  brindis:['El brindis','Brindan por las cosas más absurdas. ¿Qué haces tú para que empiecen?','Haz vida normal, con los ojos bien abiertos'],
   raro:['Algo haces','Haces algo sin darte cuenta y a los demás les pasa algo raro. ¿Qué es lo que lo provoca?','«¿Es cuando yo…?»'],
  };
  /* [juego, la norma, cómo se hace bien]. El número se guarda en los móviles: no cambiar el orden */
@@ -99,8 +111,20 @@
   ['mente','Quien pregunta «¿quién es?» se pone en la misma postura que la persona elegida.','Quien vuelve compara brazos, piernas y manos. Cambiad de postura cada vez.'],
   ['magia','El bueno es el que se señala justo después de algo negro.','Quien se aleja lo sabe. Otro va preguntando «¿es este?» por varias cosas.'],
   ['numero','Son los dedos que tenga a la vista quien coloca los palillos.','Los palillos dan igual. Deja la mano en la mesa o en la pierna, como si nada.'],
+  ['estatua','Cuando se toca la cara o el pelo, os quedáis congelados tres segundos.','A media frase, con la comida en el aire. Luego seguís como si nada.'],
+  ['eco','Quien le contesta empieza con la última palabra que ha oído.','«¿Vamos al hotel?» «Hotel, sí, buena idea.» Sin reírse.'],
+  ['viajero','Cada vez que se ríe, un objeto cambia de manos.','Elegid una servilleta, un mechero o un gorro. Pasadlo a la vista de todos, sin decir nada.'],
+  ['publico','Cuando dice un número, todos aplaudís.','Vale una hora, un precio o «dos cafés». Un aplauso corto y seguís hablando.'],
+  ['usted','Si os mira a los ojos, le habláis de usted. Si no, de tú.','«¿Quiere usted pan?» «Toma, pan.» Con toda la educación del mundo.'],
+  ['abece','Cada frase que le decís empieza por la letra siguiente: A, B, C…','«Ahora voy.» «Bueno, vale.» «Claro.» Entre todos. Si os perdéis, volved a la A.'],
+  ['secreto','Cuando mira el móvil, dos de vosotros empezáis a cuchichear.','Tapaos la boca, como si fuera algo gordo. Paráis en cuanto lo suelta.'],
+  ['espejo','Le imita quien está a su izquierda: postura, manos, todo.','Si cambia de sitio, cambia quien imita. Despacio, sin pasarse.'],
+  ['musical','Si lo que dice lleva un «no», le contestáis cantando.','Una frase corta, con cualquier canción. Si no lleva «no», habláis normal.'],
+  ['techo','Cuando alguien dice su nombre, todos miráis al techo.','Decidlo de vez en cuando, sin que cante. Dos segundos mirando arriba y ya está.'],
+  ['brindis','Cuando deja algo en la mesa, alguien propone un brindis absurdo.','«¡Por los calcetines!» Vale un vaso, el móvil o el tenedor. Sin mesa, chocad las manos.'],
  ];
  /* las que siguen saliendo: las de «¡Pum!» y compañía, donde hay que descubrir la señal. Las de adivinar si vale o no vale se quitaron el 28 */
+ /* primero salen estas; las de SALEN, cuando se acaben */const NUEVAS=[20,21,22,23,24,25,26,27,28,29,30];
  const SALEN=[4,5,6,10,11,12,13,14,15,16,17,18,19];
  const PALABRAS=['vale','bueno','pues','frío','no','yo','mira','luego','claro','ahora','comer','foto','móvil','hotel','venga','espera','gracias','perdón','verdad','nada','calle','aquí','hambre','qué'];
  const E=x=>typeof U==='object'?U.esc(x):String(x),nm=p=>typeof U==='object'?U.nom(p):'#'+p,HEX=/^[0-9a-f]{12}$/,nivel=k=>Math.floor(k/POR),puntos=n=>`${n} ${n===1?'punto':'puntos'}`,esId=x=>typeof x==='string'&&HEX.test(x);
@@ -114,6 +138,8 @@
   /* quien la echó recupera lo suyo de lo que paga el otro: nunca más de lo que se ha cobrado de verdad */
   if(fin==='negada'){m.cobro=-paga(s,c,m.a,-multa(m),'Maldición sin cumplir');paga(s,c,m.de,Math.min(m.pag,m.cobro),'Maldición sin cumplir');s.cobarde[m.a]=1}
   if(fin==='nada')paga(s,c,m.de,m.pag,'Maldición devuelta')};
+ /* la que le echaron a Elena el 28 hacia las seis y media era muy fácil y pidieron cambiarla: mismo apunte, otra norma de otro juego y la hora entera desde CAMBIA[1]. Lo que se apuntó con la vieja no cuenta */
+ const CAMBIA=[Date.UTC(2026,11,28,17,11),Date.UTC(2026,11,28,17,45)],DURAS=[22,25,27,24],cambia=(a,t)=>a===6&&t>=CAMBIA[0]&&t<CAMBIA[1],vieja=(m,e)=>m.re&&e.t<m.t;
  /* ---- las cuentas de las normas ---- */
  const viva=s=>Object.values(s.N).find(m=>m.fin===''),pasada=(m,t)=>t>=m.t+HORA,normaTxt=m=>`<b>${NORMAS[m.k][1]}</b>`;
  /* el castigo: una de las cartas de su nivel que no haya salido. Sale del apunte, para que no cambie al recontar */
@@ -155,13 +181,14 @@
      if(s.escudo[a]===1){s.escudo[a]=2;const r=Viaje.sorteo(c.cod+e.i,REBOTA)===0;s.escudos.push({de:p,a,k:0,rebote:r,d:c.d});
       if(!r)return c.noticia(e,`ha querido maldecir a ${nm(a)}, pero llevaba escudo`);
       castiga(s,c,m,p,a,e.t,true);return c.noticia(e,`ha querido maldecir a ${nm(a)} y le ha rebotado: se lleva un castigo`)}
-     s.normas[k]=1;s.N[e.i]=m;c.noticia(e,`ha maldecido a ${nm(a)} con <b>${JUEGO[NORMAS[k][0]][0]}</b>`)}},
-   visto:{vale:esId,pasa(s,e,c){const m=s.N[e.x];if(m&&m.a!==e.p)m.visto[e.p]=1}},
+     s.normas[k]=1;if(cambia(a,e.t)){m.re=1;m.t=CAMBIA[1];m.visto={};m.k=DURAS.find(x=>!s.normas[x]&&NORMAS[x][0]!==NORMAS[k][0])??k;s.normas[m.k]=1}
+     s.N[e.i]=m;c.noticia(e,`ha maldecido a ${nm(a)} con <b>${JUEGO[NORMAS[m.k][0]][0]}</b>${m.re?'. Era muy fácil, así que se ha cambiado y empieza de cero':''}`)}},
+   visto:{vale:esId,pasa(s,e,c){const m=s.N[e.x];if(m&&m.a!==e.p&&!vieja(m,e))m.visto[e.p]=1}},
    /* dos cómplices apuntan el mismo fallo: con menos de 45 segundos entre los dos, es uno */
    falla:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);/* en las nuevas, los intentos que quiera */if(!m||nueva(m)||m.a===e.p||pasada(m,e.t)||m.uf&&e.t-m.uf<45e3)return;m.uf=e.t;if(++m.fallos<INTENTOS)return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`cuenta el tercer fallo de ${nm(m.a)}. La norma era: ${normaTxt(m)}`)}},
-   pilla:{vale:esId,duda:true,dice(e,c){const m=c.est.maldito.N[e.x];return m?`dice que ${nm(m.a)} ha pillado la norma`:'dice que han pillado la norma'},pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a===e.p||e.t>m.t+HORA+6e5)return;cierraN(s,c,m,'pillada',e.t);c.noticia(e,`${this.dice(e,c)}: ${normaTxt(m)}`)}},
-   rinde:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a!==e.p&&!pasada(m,e.t))return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`${m.a===e.p?'se rinde':`avisa de que a ${nm(m.a)} se le ha acabado la hora`}. La norma era: ${normaTxt(m)}`)}},
-   chiva:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.p),pasa(s,e,c){const m=normaDe(s,c,e.x.i),p=e.x.p;if(!m||m.de!==e.p||p===m.a||p===m.de||!c.gente.includes(p))return;cierraN(s,c,m,'chivada',e.t);paga(s,c,p,-CHIVA,'Chivato');c.noticia(e,`acusa a ${nm(p)} de chivarse: la maldición de ${nm(m.a)} se deshace`)}},
+   pilla:{vale:esId,duda:true,dice(e,c){const m=c.est.maldito.N[e.x];return m?`dice que ${nm(m.a)} ha pillado la norma`:'dice que han pillado la norma'},pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||m.a===e.p||vieja(m,e)||e.t>m.t+HORA+6e5)return;cierraN(s,c,m,'pillada',e.t);c.noticia(e,`${this.dice(e,c)}: ${normaTxt(m)}`)}},
+   rinde:{vale:esId,pasa(s,e,c){const m=normaDe(s,c,e.x);if(!m||vieja(m,e)||m.a!==e.p&&!pasada(m,e.t))return;cierraN(s,c,m,'perdida',e.t);c.noticia(e,`${m.a===e.p?'se rinde':`avisa de que a ${nm(m.a)} se le ha acabado la hora`}. La norma era: ${normaTxt(m)}`)}},
+   chiva:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.p),pasa(s,e,c){const m=normaDe(s,c,e.x.i),p=e.x.p;if(!m||vieja(m,e)||m.de!==e.p||p===m.a||p===m.de||!c.gente.includes(p))return;cierraN(s,c,m,'chivada',e.t);paga(s,c,p,-CHIVA,'Chivato');c.noticia(e,`acusa a ${nm(p)} de chivarse: la maldición de ${nm(m.a)} se deshace`)}},
    /* el castigo se le pasa a otro, una vez */
    pasala:{vale:x=>!!x&&typeof x==='object'&&esId(x.i)&&G.includes(x.a),pasa(s,e,c){const m=una(s,c,e.x.i),a=e.x.a;if(!m||m.a!==e.p||!m.castigo||m.pasado||m.lista||a===e.p||!c.gente.includes(a)||vivas(s,a).length||c.pts[e.p]<PASALA)return;paga(s,c,e.p,-PASALA,'Pásala');m.pasado=e.p;m.a=a;m.t=e.t;c.noticia(e,`le pasa su castigo a ${nm(a)}`)}},
    ata:{vale:x=>!!x&&typeof x==='object'&&G.includes(x.a)&&Number.isInteger(x.w)&&x.w>=0&&x.w<PALABRAS.length,pasa(s,e,c){const{a,w}=e.x,p=e.p;if(a===p||!c.gente.includes(a)||s.ataN[p]||s.recL[a]||c.pts[p]<precio(e.t).lengua)return;s.ataN[p]=1;s.recL[a]=1;paga(s,c,p,-precio(e.t).lengua,'Lengua atada');s.L[e.i]={i:e.i,de:p,a,w,t:e.t,d:c.d,n:0,gana:0,u:0};c.noticia(e,`le ata la lengua a ${nm(a)}: una hora sin decir <b>«${PALABRAS[w]}»</b>`)}},
@@ -237,10 +264,10 @@
  /* ---- pantalla ---- */
  const atadas=(s,c,t)=>Object.values(s.L).filter(l=>l.d===c.d&&t<=l.t+HORA&&l.n<CAEN),reloj=t=>new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
  /* la siguiente maldición: la misma para todos. La norma no sale hasta echarla: la próxima víctima podría estar mirando */
- const sig=(s,c)=>Viaje.mezcla(c.cod+'/norma2',SALEN).find(k=>!s.normas[k]);
+ const sig=(s,c)=>[...Viaje.mezcla(c.cod+'/norma3',NUEVAS),...Viaje.mezcla(c.cod+'/norma2',SALEN)].find(k=>!s.normas[k]);
  const puedeN=(s,c,yo,k)=>!c.fin&&(!viva(s)||pasada(viva(s),Date.now()))&&!ocupa(s,Date.now())&&!s.normas[k]&&!s.cobarde[yo]&&hoy(s.echaN,yo)<echan(Date.now())&&c.gente.length>2&&c.pts[yo]>=precio(c.ahora).norma;
  const TRAZO={caja:'<path d="M8 20 24 27 40 20 24 13ZM8 20V36L24 43V27M40 20V36L24 43"/><path d="M8 20 3 13 19 6 24 13 29 6 45 13 40 20"/>',maleta:'<rect x="6" y="15" width="36" height="26" rx="5"/><path d="M17 15V8h14v7M15 15v26M33 15v26"/>',bar:'<path d="M10 12h22v20a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7ZM32 17h5a5 5 0 0 1 0 12h-5M15 6v2M21 4v4M27 6v2M7 44h28"/>',tijeras:'<circle cx="13" cy="37" r="6"/><circle cx="35" cy="37" r="6"/><path d="M17 32 34 5M31 32 14 5"/>',pum:'<path d="M4 20h25a4 4 0 0 1 0 8H20v6a7 7 0 0 1-7 7H4M38 24h7M36 15l6-5M36 33l6 5"/>',mal:'<circle cx="24" cy="24" r="18"/><path d="m14 17 6 4-6 4M34 17l-6 4 6 4M15 35q3-5 6 0t6 0 6 0"/>',copia:'<path d="M31 6a18 18 0 1 0 11 27A19 19 0 0 1 31 6ZM35 14h9M39 9v10"/>',numero:'<path d="M10 5v12a5 5 0 0 0 10 0V5M15 5v38M35 43V5q-8 6-7 21h7"/>',magia:'<path d="M14 34 18 7h15l3 27M5 36q19 9 38 0-3-4-8-3M16 24q9 4 18 0"/>',ladron:'<path d="M6 20q18-9 36 0-2 12-10 12-5 0-8-6-3 6-8 6-8 0-10-12ZM15 23h4M29 23h4"/>',corona:'<path d="M7 38 4 14l11 9 9-15 9 15 11-9-3 24ZM9 31h30"/>',anillo:'<circle cx="24" cy="30" r="13"/><path d="m16 5h16l4 6-12 9-12-9Z"/>',fantasma:'<path d="M9 43V21a15 15 0 0 1 30 0v22l-5-5-5 5-5-5-5 5-5-5ZM19 21v3M29 21v3"/>',bomba:'<circle cx="20" cy="30" r="14"/><path d="m29 19 5-5q4-4 7 0M41 5v3M45 9h-2"/>',mente:'<path d="M15 43v-8Q6 30 7 19 9 6 24 6t17 15q0 10-8 14v8M18 20q0-6 6-6t6 6q0 4-6 6v3M24 34v1"/>',raro:'<path d="M3 24q21-28 42 0-21 28-42 0Z"/><circle cx="24" cy="24" r="7"/>',lengua:'<path d="M5 18q9-9 19-4 10-5 19 4-5 15-19 15T5 18ZM8 42 40 5"/>'};
- const ico=j=>`<svg class="ma-ico" viewBox="0 0 48 48" aria-hidden="true">${TRAZO[j]}</svg>`,/* una vela por intento; en las nuevas no hay límite y se apaga una cada veinte minutos */gasta=m=>nueva(m)?Math.max(0,Math.min(3,Math.floor((Date.now()-m.t)/12e5))):m.fallos,velas=m=>`<div class="ma-velas" role="img" aria-label="Velas encendidas: ${3-gasta(m)} de 3">${[0,1,2].map(i=>`<i class="${i<3-gasta(m)?'':'no'}"></i>`).join('')}</div>`;
+ const ico=j=>`<svg class="ma-ico" viewBox="0 0 48 48" aria-hidden="true">${TRAZO[j]||`<text x="24" y="37" font-size="36" text-anchor="middle" style="fill:#17120e;stroke:none;font-family:sans-serif">${EMO[j]||'⚡'}</text>`}</svg>`,EMO={estatua:'🗿',eco:'📣',viajero:'🧤',publico:'👏',usted:'🎩',abece:'🔤',secreto:'🤫',espejo:'👯',musical:'🎤',techo:'👆',brindis:'🥂'},/* una vela por intento; en las nuevas no hay límite y se apaga una cada veinte minutos */gasta=m=>nueva(m)?Math.max(0,Math.min(3,Math.floor((Date.now()-m.t)/12e5))):m.fallos,velas=m=>`<div class="ma-velas" role="img" aria-label="Velas encendidas: ${3-gasta(m)} de 3">${[0,1,2].map(i=>`<i class="${i<3-gasta(m)?'':'no'}"></i>`).join('')}</div>`;
  const normaCarta=m=>{const[j,x,y]=NORMAS[m.k];return`<div class="ma-norma"><small>${JUEGO[j][0]}</small><p>${x}</p><p>${y}</p></div>`};
  /* el reloj de todos: cuánto le queda a la persona maldita, que es lo que falta para poder maldecir a otra */
  const falta=h=>{const q=Math.max(0,Math.ceil((h-Date.now())/1000));return`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`};

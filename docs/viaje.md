@@ -70,6 +70,8 @@ Desde `ELIGE`, quien la echó escoge el castigo entre tres al azar de los 42 (`m
 En los castigos, «quien te ha maldecido» se cambia por el nombre de quien echó la maldición (`carta`, `amo`).
 Solo una persona maldita a la vez (`ocupa`): hasta que la pilla, cumple el castigo o pasa una hora desde que se la echaron. Un reloj arriba lo cuenta hacia atrás para todos. Pasada la hora y diez minutos más, el primer móvil que esté abierto la da por perdida.
 
+Las normas de `NUEVAS` (del 20 en adelante) salen antes que las de `SALEN`: la víctima no pregunta nada, le pasan cosas raras y descubre qué las provoca. Un móvil sin actualizar las rechaza. `CAMBIA`: la norma que tenía Elena el 28 a las seis y media se cambió por otra, con la hora desde el principio.
+
 ## Los precios de La maldición
 Desde `SUBE` (28 de diciembre, a las 12) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. La Maldición lleva `aparte:true`: sale en la barra de abajo y no en la pila ni en la fila de juegos. Su punto avisa cuando `tarjeta` dice `toca`.
 Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
