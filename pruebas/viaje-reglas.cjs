@@ -22,7 +22,7 @@ nota(cu({2:rec(a),0:rec(ev('album.cromo',5))}).gente.join()==='2','solo cuentan 
 /* el álbum con foto: 1, 2 o 3 según lo difícil que sea, y 1 más al primero. Los apuntes de antes (album.cromo) valen lo que valían */
 {const F=(x,t)=>ev('album.foto',x,t),K=V.deJuego('album').CROMOS,p=(...l)=>cu(Object.fromEntries(l.map((r,i)=>[i+2,rec(...r)]))).pts;
  let q=p([F(0),F(3),F(2)],[F(0),F(3),F(2)]);nota(q[2]===2+3+4&&q[3]===1+2+3,'foto: fácil 1, media 2, difícil 3, y 1 más al primero');
- nota(K.length===64&&K.every((k,i)=>[1,2,3].includes(k[2])&&(i<24?k.length===3:k.length===5&&[0,1,2,3].includes(k[3])))&&K.slice(24,32).map(k=>k[2]).join('')==='21312323'&&new Set(K.map(k=>k[0])).size===64,'64 cromos con su nivel, sin repetir');
+ nota(K.length===64&&K.every((k,i)=>[1,2,3].includes(k[2])&&(i<24?k.length===3:k.length===4&&typeof k[3]==='string'))&&K.slice(24,32).map(k=>k[2]).join('')==='21312323'&&new Set(K.map(k=>k[0])).size===64,'64 cromos con su nivel, sin repetir');
  q=p([ev('album.cromo',0),F(0)],[F(0)],[ev('album.cromo',0)]);nota(q[2]===2&&q[3]===1&&q[4]===1,'un cromo de antes vale lo mismo que la foto, y la foto no lo cobra otra vez');
  q=p([F(24),F(31)],[F(24)]);nota(q[2]===3+4&&q[3]===2,'los sitios con dirección puntúan como los demás');
  nota(V.vale(F(23))&&V.vale(F(63))&&![F(64),F(-1),F('0'),F(1.5),F(null),ev('album.cromo',12)].some(V.vale),'sin foto no se apuntan los cromos nuevos');

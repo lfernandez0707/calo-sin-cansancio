@@ -104,7 +104,7 @@
  /* de quién es la maldición x, si sigue viva y es de hoy */
  const una=(s,c,x)=>{const m=s.M[x];return m&&m.d===c.d&&m.fin===''?m:null};
 
- Viaje.juego({id:'maldito',nombre:'La Maldición',orden:4,CARTAS,
+ Viaje.juego({id:'maldito',nombre:'La Maldición',orden:4,aparte:true,CARTAS,
   /* M: maldiciones por apunte. echadas, recibidas, escudo y cobarde son del día */
   nuevo:()=>({N:{},normas:{},echaN:{},recN:{},L:{},ataN:{},recL:{},M:{},usadas:{},neto:[],escudos:[],echadas:{},recibidas:{},par:{},escudo:{},cobarde:{}}),
   tipos:{

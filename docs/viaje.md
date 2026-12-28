@@ -36,14 +36,17 @@ Quien quita un sitio y lo vuelve a poner cobra 1 menos (`REPITE`); el núcleo av
 César Augusto (5) solo cuenta con foto: los `album.cromo` de ese sitio no dan puntos ni puesto.
 Qué sitio ha encontrado cada uno no lo ven los demás hasta que acaba el viaje (se tapa en `saca()`, en `viaje.js`), y por eso esos apuntes no llevan «¡Mentira!». Al conseguirlo se dice si alguien llegó antes, sin decir quién.
 Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2 los medios, 3 los difíciles, y 1 más a quien lo tenga primero (cambiado el 28 por la familia, también para el 27). Los 64 (18 fáciles, 30 medios y 16 difíciles) suman 126 puntos, o 190 si eres siempre el primero.
-- Todos van en la página de su nivel. Del 24 en adelante llevan grupo (`GRUPOS`: sitios, detalles escondidos, comer y beber, muy de aquí) y salen en lista debajo de los que tienen dibujo, con un emoji.
+- Todos van en la página de su nivel. Van seguidos en la misma cuadrícula; del 24 en adelante, con un emoji en vez de dibujo. Pistas cortas: son tres columnas.
 - `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
 - La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
 - La foto (1000 px como mucho, JPEG) se guarda solo en ese móvil: IndexedDB `calo-album`, clave `viaje/persona/cromo`. Quitar el cromo la borra, también desde el Diario. Si no cabe, el cromo cuenta y la foto se ve hasta cerrar la página.
-- Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su emoji, el quinto dato.
+- Zoom al hacer la foto: dos dedos o el botón «1×» (1, 2, 4; hasta 5). Es digital: se escala el vídeo y se recorta al disparar. La página no se amplía mientras la cámara está abierta.
+- La foto se amplía a toda pantalla (`Lupa`): dos dedos, dos toques o la rueda; con un dedo se mueve. Los gestos son eventos de puntero, con `touch-action:none`.
+- Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su emoji, el cuarto dato.
 
 ## Los precios de La maldición
-Desde `SUBE` (28 de diciembre) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
+Desde `SUBE` (28 de diciembre) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. La Maldición lleva `aparte:true`: sale en la barra de abajo y no en la pila ni en la fila de juegos. Su punto avisa cuando `tarjeta` dice `toca`.
+Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
 
 ## Los puntos
 Cada uno sale con `Viaje.SALIDA` (10), que no cuentan como ganados. Lo ganado el último día se suma otra vez al cerrar la Gran Final (`resumen[2].doble`). Como mucho dos escenas por juego y día en la Gala.

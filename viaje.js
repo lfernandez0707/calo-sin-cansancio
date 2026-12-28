@@ -69,7 +69,7 @@ function quien(){
 function soy(p){V.yo=p;if(!V.todo[p]){V.todo[p]={};const e={i:id(),k:'n.hola',x:0,t:Date.now()};V.todo[p][e.i]=e}guardaV();C=saca();red.manda(p);vista='juegos';pinta();scrollTo(0,0);if(V.mio)invita()}
 
 /* ---- pantallas ---- */
-const TABS=[['juegos','Juegos','M5 3h14a2 2 0 0 1 2 2v1.5H3V5a2 2 0 0 1 2-2zM3 8.5h18V12H3zM3 14h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['noti','Diario','M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'],['tabla','Puntos','M9 3h6v18H9zM2 10h6v11H2zM16 14h6v7h-6z'],['gala','Gala','M12 1.8l3.1 6.6 7.1.9-5.2 4.9 1.3 7.1L12 17.9l-6.3 3.4L7 14.2 1.8 9.3l7.1-.9z']],destapado=new Set();
+const TABS=[['juegos','Juegos','M5 3h14a2 2 0 0 1 2 2v1.5H3V5a2 2 0 0 1 2-2zM3 8.5h18V12H3zM3 14h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['maldito','Maldición','M13.6 1.6L3.8 13.6h6.3L8.7 22.4 20.2 9.8h-6.9z'],['noti','Diario','M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'],['tabla','Puntos','M9 3h6v18H9zM2 10h6v11H2zM16 14h6v7h-6z'],['gala','Gala','M12 1.8l3.1 6.6 7.1.9-5.2 4.9 1.3 7.1L12 17.9l-6.3 3.4L7 14.2 1.8 9.3l7.1-.9z']],destapado=new Set();
 const DIAN=['día 1','día 2','día 3'],DIAS=['domingo 27','lunes 28','martes 29'];
 const ATRAS='<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>';
 /* título gigante, letra a letra. nueva: se anima solo al llegar a la pantalla */
@@ -89,12 +89,14 @@ const solo=()=>C.orden.length<2?`<section class="caja solo"><h2>Estás solo en e
 /* lo que ha hecho el resto y aún no se ha visto en este móvil. V.leido: las noticias ya vistas */
 const nuevas=()=>C.publicas.filter(e=>e.p!==V.yo&&!V.leido.includes(e.i));
 function leidas(){const l=C.publicas.map(e=>e.i);if(l.some(i=>!V.leido.includes(i))){V.leido=l;guardaV()}}
+/* La Maldición va en la barra de abajo (`aparte`), no con los demás juegos */
+const enPila=()=>Viaje.JUEGOS.filter(j=>!j.oculto&&!j.aparte);
 /* la pila de fichas: siempre en el mismo orden, para encontrarlas sin mirar; las que piden algo, más altas */
-function verJuegos(){return cabecera()+`<div class="pila">${solo()}${Viaje.JUEGOS.filter(j=>!j.oculto).map(j=>{const t=j.tarjeta(C.est[j.id],C,V.yo);return`<button class="jg j-${j.id} ${t.toca?'toca':''}" data-a="abre" data-x="${j.id}"><span class="jx"><b ${t.t.length>(t.toca?13:17)?'class="lg"':''}>${t.t}</b><small>${t.x}</small></span>${t.toca?'<em>Te toca</em>':''}<span class="jd">${dib('j-'+j.id)}</span></button>`}).join('')}${Gala.aviso()}</div>`}
+function verJuegos(){return cabecera()+`<div class="pila">${solo()}${enPila().map(j=>{const t=j.tarjeta(C.est[j.id],C,V.yo);return`<button class="jg j-${j.id} ${t.toca?'toca':''}" data-a="abre" data-x="${j.id}"><span class="jx"><b ${t.t.length>(t.toca?13:17)?'class="lg"':''}>${t.t}</b><small>${t.x}</small></span>${t.toca?'<em>Te toca</em>':''}<span class="jd">${dib('j-'+j.id)}</span></button>`}).join('')}${Gala.aviso()}</div>`}
 const COMO={pasos:['Juega a lo que quieras durante el día. Lo de <b>«Te toca»</b> es lo que te espera a ti.','Los puntos salen al momento, pero los secretos se guardan.','En la cena, <b>la Gala</b>: un móvil lo destapa todo y sale el Cuñado del Día.','El 29, quien más puntos lleve es el <b>Cuñado de Zaragoza</b>.'],ojo:['Sin cobertura se juega igual: se envía solo al volver.','Si algo del diario no te lo crees, pulsa «¡Mentira!». Con dos, no cuenta y quien mintió pierde 1 punto.']};
 /* dentro de un juego: volver, tus puntos y la fila para saltar a otro */
-const saltos=id=>`<nav class="saltos" aria-label="Los juegos">${Viaje.JUEGOS.filter(j=>!j.oculto).map(j=>`<button class="j-${j.id}" data-a="ve" data-x="${j.id}" aria-label="${j.nombre}" ${j.id===id?'aria-current="page"':''}>${dib('j-'+j.id)}${j.id!==id&&j.tarjeta(C.est[j.id],C,V.yo).toca?'<i></i>':''}</button>`).join('')}</nav>`;
-const verJuego=j=>`<div class="fijo">${barra(`<button class="atras" data-a="ve" data-x="juegos">${ATRAS}Juegos</button>`,marca())}${saltos(j.id)}</div><header class="heroe"><div style="--n:${Math.max(...j.nombre.split(' ').map(w=>w.length))}">${letras(j.nombre)}</div><span class="hd ${ultima===j.id?'':'nueva'}">${dib('j-'+j.id)}</span></header>`+j.pantalla(C.est[j.id],C,V.yo);
+const saltos=id=>`<nav class="saltos" aria-label="Los juegos">${enPila().map(j=>`<button class="j-${j.id}" data-a="ve" data-x="${j.id}" aria-label="${j.nombre}" ${j.id===id?'aria-current="page"':''}>${dib('j-'+j.id)}${j.id!==id&&j.tarjeta(C.est[j.id],C,V.yo).toca?'<i></i>':''}</button>`).join('')}</nav>`;
+const verJuego=j=>`<div class="fijo">${barra(j.aparte?'<span></span>':`<button class="atras" data-a="ve" data-x="juegos">${ATRAS}Juegos</button>`,marca())}${j.aparte?'':saltos(j.id)}</div><header class="heroe"><div style="--n:${Math.max(...j.nombre.split(' ').map(w=>w.length))}">${letras(j.nombre)}</div><span class="hd ${ultima===j.id?'':'nueva'}">${dib('j-'+j.id)}</span></header>`+j.pantalla(C.est[j.id],C,V.yo);
 function risas(e){const J=Viaje.deJuego('risa'),l=J.de(C.est.risa,e.i),mio=e.p===V.yo;return l.length||!mio&&!C.fin?`<div class="risa">${l.map(([n,q])=>`<span title="${q.map(nom).join(', ')}">${J.CARAS[n]} ${q.map(nom).join(', ')}</span>`).join('')}${mio||C.fin?'':`<button data-a="risa.abre" data-x="${e.i}" aria-label="Reaccionar">☺+</button>`}</div>`:''}
 /* ---- el Diario: lo último en grande y lo demás por días. Se puede ver un solo juego ---- */
 let filtro='';const deQue=e=>e.k.split('.')[0],horaDe=t=>new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
@@ -127,12 +129,12 @@ function pinta(){
  const telon=Gala.telon();if(telon){document.body.className='dentro telon';Viaje.deJuego('golf').quita()}
  $('app').innerHTML=red_()+(telon||(j?verJuego(j):({juegos:verJuegos,noti:verNoti,tabla:verTabla,gala:verGala})[vista]()));if(vista==='noti'&&!telon)leidas();if(j&&!telon)arregla(j);ultima=vista;
  $('app').querySelectorAll('input,textarea').forEach(x=>x.dataset.v=vista);
- const n=$('abajo'),nNoti=telon||vista==='noti'?0:nuevas().length;n.hidden=!!telon;n.innerHTML=TABS.map(([k,x,g])=>`<button data-a="ve" data-x="${k}" ${k===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g}"/></svg><span>${x}</span>${k==='noti'&&nNoti?`<i class="punto">${nNoti>9?'9+':nNoti}</i>`:k==='gala'&&Gala.lista()?'<i class="punto">!</i>':''}</button>`).join('')}
+ const n=$('abajo'),nNoti=telon||vista==='noti'?0:nuevas().length;llama=k=>{const a=!telon&&!Gala.puesta()&&k!==vista&&Viaje.deJuego(k);return a&&a.tarjeta(C.est[k],C,V.yo).toca};n.hidden=!!telon;n.innerHTML=TABS.map(([k,x,g])=>`<button data-a="ve" data-x="${k}" ${k===(j&&j.aparte?j.id:t)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g}"/></svg><span>${x}</span>${k==='noti'&&nNoti?`<i class="punto">${nNoti>9?'9+':nNoti}</i>`:k==='gala'&&Gala.lista()||llama(k)?'<i class="punto">!</i>':''}</button>`).join('')}
 
 /* el nombre ya está en grande arriba: se quita de la primera caja, que pasa a ir directamente sobre el color */
 function arregla(j){const l=[...$('app').querySelectorAll('.caja')],h=l.map(c=>c.querySelector(':scope>h2')).find(h=>h&&h.textContent.toLowerCase().includes(j.nombre.toLowerCase()));if(h){h.parentNode.classList.add('prin');h.remove()}else if(l[0])l[0].classList.add('prin')}
 /* de la ficha a su pantalla y al revés: la misma ficha crece o encoge. Donde no se puede, cambia sin más */
-function mueve(f,x){const d=document,de=vista,j=Viaje.deJuego(x),k=Viaje.deJuego(de);if(!d.startViewTransition||quieto()||d.hidden||!(j&&de==='juegos'||k&&x==='juegos'))return f();
+function mueve(f,x){const d=document,de=vista,j=Viaje.deJuego(x),k=Viaje.deJuego(de);if(j&&j.aparte||k&&k.aparte||!d.startViewTransition||quieto()||d.hidden||!(j&&de==='juegos'||k&&x==='juegos'))return f();
  const pon=(id,si)=>{const b=d.querySelector('.pila .j-'+id);if(b){b.style.viewTransitionName=si?'ficha':'';const i=b.querySelector('.jd');i.style.viewTransitionName=si?'dibujo':''}},pag=si=>{const i=d.querySelector('.hd');d.body.classList.toggle('ficha',si);if(i)i.style.viewTransitionName=si?'dibujo':''};
  j?pon(j.id,true):pag(true);const t=d.startViewTransition(()=>{d.body.classList.remove('ficha');f();j?pag(true):pon(k.id,true)});t.finished.finally(()=>{pag(false);if(k)pon(k.id,false)});t.ready.catch(()=>{})}
 

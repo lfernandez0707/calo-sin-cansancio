@@ -2,13 +2,11 @@
 .al-n1{--n:#2f6a55}.al-n2{--n:#9a6a24}.al-n3{--n:#8f3a26}
 /* la tapa: cuántos llevas, de un vistazo */
 .al-cab{display:flex;justify-content:space-between;align-items:end;gap:10px}.al-cab strong{font:400 4em/.9 var(--tit)}.al-cab h2{display:none}.al-cab small{margin-left:.35em;font:700 .4em var(--txt);}
-.al-tira{display:flex;gap:4px}.al-tira i{height:18px;border-radius:5px;background:#fff3;overflow:hidden}.al-tira u{display:block;height:100%;background:var(--yel)}.dib .al-e,b.al-e{font-family:var(--txt);font-size:42px;line-height:1.2;opacity:1}b.al-e{font-size:min(30vw,18vh)}.cromo:not(.si) .al-e{filter:grayscale(1) opacity(.6)}
+.al-tira{display:flex;gap:4px}.al-tira i{height:18px;border-radius:5px;background:#fff3;overflow:hidden}.al-tira u{display:block;height:100%;background:var(--yel)}.dib .al-e,b.al-e{font-family:var(--txt);font-size:52px;line-height:1.2;opacity:1}b.al-e{font-size:min(30vw,18vh)}.cromo:not(.si) .al-e{filter:grayscale(1) opacity(.6)}
 .al-mas{display:flex;align-items:center;gap:8px;line-height:1.2}.al-mas b{flex:none;padding:.05em .45em .12em;border:0;border-radius:99px;background:var(--yel);font:400 1.05em/1.3 var(--tit)}
 /* cada nivel, una página con su cinta */
 .al-pag{padding-top:0;gap:18px;overflow:hidden}.al-pag header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:0 -18px;padding:14px 18px;background:var(--n);color:var(--cr)}.al-pag h3{margin:0;font:400 1.3em/1.1 var(--tit)}.al-pag header b{padding:.1em .6em .15em;border-radius:99px;background:var(--cr);color:var(--n);white-space:nowrap}.al-pag header span{grid-column:1/-1;font-size:.86em;line-height:1.2}
 .al-pag .album{gap:18px 12px}
-/* los sitios para ver, uno por línea: llevan dirección y horario */
-.al-pag h4{margin:0 0 -6px;font:400 1.08em/1.15 var(--tit)}.al-pag .al-sitios{grid-template-columns:minmax(0,1fr);gap:14px}.al-sitios .cromo{grid-template-columns:76px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:3px 12px;text-align:left;align-items:start}.al-sitios .dib{grid-area:1/1/3/2}.al-sitios .cromo b{grid-area:1/2;font-size:1em}.al-sitios .cromo small{grid-area:2/2;font-size:.88em;line-height:1.22}.al-sitios .al-cam{grid-area:1/3/3/4;align-self:center}.al-sitios .cromo.con::before{left:38px;width:36px}
 /* lo que falta es un hueco que pide foto */
 .en-album .al-pag .cromo .dib{background:color-mix(in srgb,var(--n) 9%,#fff);box-shadow:none}.al-pag .cromo:not(.si) .dib img{filter:brightness(0) opacity(.22)}.en-album .al-pag .cromo.si .dib{background:#fff;box-shadow:0 5px 14px #0004}
 .al-pag .cromo>.dib{border-color:color-mix(in srgb,var(--n) 65%,#0000)}.al-cam{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:34px;height:34px;margin-top:1px;border:3px solid var(--card);border-radius:50%;background:var(--n)}.al-cam svg,#al-cam svg{width:19px;height:19px;fill:none;stroke:var(--cr);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.cromo:active .al-cam{transform:scale(.88)}
@@ -21,6 +19,12 @@
 .al-pie{font-size:.84em;line-height:1.2;text-align:center}.al-fin{color:var(--cr);text-wrap:balance}
 /* en grande, como una foto en papel */
 .al-gran{display:block;max-width:100%;max-height:54vh;margin:4px auto;border:10px solid #fffdf2;border-bottom-width:34px;border-radius:4px;box-shadow:0 6px 22px #0004;transform:rotate(-1.2deg)}#hoja .dos>:only-child{grid-column:1/-1}
+/* tocarla la abre a toda pantalla, para ampliarla */
+.al-amplia{position:relative;display:block;width:max-content;max-width:100%;margin:0 auto;padding:0;border:0;background:none}.al-amplia span{position:absolute;right:16px;bottom:44px;display:flex;align-items:center;gap:5px;padding:.3em .8em .35em .6em;border-radius:99px;background:#17120ecc;color:#fff8ef;font-weight:700;font-size:.86em}
+.al-amplia svg,#al-lupa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#al-lupa{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0a08;color:#fff8ef;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#al-lupa[open]{display:grid;place-items:center}
+#al-lupa img{display:block;max-width:100vw;max-height:100vh;max-height:100dvh;-webkit-touch-callout:none;pointer-events:none}#al-lupa img.suave{transition:transform .22s ease-out}
+#al-lupa button{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;background:#17120ecc;color:#fff8ef}#al-lupa p{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:.35em 1em .42em;border-radius:99px;background:#17120ecc;font-size:.88em;font-weight:600;white-space:nowrap;pointer-events:none}#al-lupa.cerca p{display:none}
 /* la cámara: un cromo a toda pantalla */
 #al-cam{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#2f6a55;color:var(--cr);overflow:hidden}
 #al-cam[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:12px}
@@ -38,6 +42,9 @@
 .al-disp{width:88px;height:88px;padding:6px;border:0;border-radius:50%;background:var(--cr);box-shadow:none}.al-disp i{display:block;height:100%;border:0;border-radius:50%;background:var(--red)}.al-disp:active{transform:translateY(4px);box-shadow:none}[data-f=espera] .al-disp i{background:#a08f75}
 #al-cam:is([data-f=espera],[data-f=viva],[data-f=flash]) .al-1,#al-cam[data-f=hecha] .al-2,#al-cam[data-f=mal] .al-3{display:grid}
 [data-f=espera] .al-luz,:is([data-f=viva],[data-f=flash]) video,[data-f=viva] .al-mira,[data-f=hecha] .al-hecha,[data-f=mal] .al-mal{visibility:visible}[data-f=mal] :is(.al-pie,.al-carta header p){display:none}
+/* el zoom: un botón en el marco, y los dos dedos amplían la imagen y no la página */
+#al-cam,#al-cam *{touch-action:none}#al-cam :is(.al-mal,.al-mal *,.al-carta header,.al-carta header *){touch-action:pan-y}
+.al-ve .al-zoom{inset:auto auto 12px 50%;transform:translateX(-50%);display:grid;place-items:center;width:auto;min-width:56px;height:48px;padding:0 12px;border:2px solid #fff8ef;border-radius:99px;background:#17120ecc;color:#fff8ef;font-weight:700}#al-cam[data-f=viva] .al-zoom{visibility:visible}
 /* con el móvil tumbado, los mandos van al lado */
 @media (orientation:landscape) and (max-height:520px){#al-cam[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) 150px}.al-carta{max-width:none;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,150px);gap:6px 10px}.al-ve{grid-area:1/1/3/2}.al-ficha{grid-area:1/2;white-space:nowrap}.al-ficha span{display:none}.al-carta header{grid-area:2/2;padding:0;overflow:auto}.al-carta h2{font-size:1.02em}#al-cam footer{align-content:center}.al-1{grid-template-columns:1fr;gap:4px}.al-disp{order:-1}#al-cam .dos{grid-template-columns:1fr}#al-cam .dos .rojo{order:-1}.al-1 button:not(.al-disp){min-height:52px}}
 @media (max-width:350px){.al-pag .album{gap:16px 9px}}
