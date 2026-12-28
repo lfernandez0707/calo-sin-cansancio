@@ -4,7 +4,7 @@
 .trs0 .cara{height:min(27vh,220px)}.trs{padding:9px 12px 12px}.trs b{font-size:36px}.trl~.manda{position:static}.trs.verdad{background:#2f6b3a}.trs.trola{background:var(--red)}
 .trl{display:grid;gap:8px}.trl button{min-height:52px;padding:8px 14px;border:4px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);font:800 19px/1.15 var(--txt);text-align:left}
 .trl button::first-letter{text-transform:uppercase}.trl [aria-pressed=true]{background:var(--yel)}
-.tra{background:var(--card);border:4px dashed var(--ink);border-radius:16px;padding:10px 14px}.tra span{font:400 17px/1.2 var(--guion,var(--tit));color:var(--red)}.tra p{margin:4px 0 8px;font-size:19px;line-height:1.25}.tra .btn{font-size:16px;margin-bottom:6px}
+.enmovil div.tra{position:static;inset:auto;transform:none;opacity:1;font:inherit;color:inherit;white-space:normal;background:var(--card);border:4px dashed var(--ink);border-radius:16px;padding:10px 14px}.tra span{font:400 17px/1.2 var(--guion,var(--tit));color:var(--red)}.tra p{margin:4px 0 8px;font-size:19px;line-height:1.25}.tra .btn{font-size:16px;margin-bottom:6px}
 .trx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trx .btn{padding-inline:.4em}
 .mov .qm::first-letter{text-transform:uppercase}
 .trz{display:grid;gap:16px}.trz button{min-height:min(22vh,150px);border:5px solid var(--ink);border-radius:26px;color:var(--cr);font:400 40px/1 var(--tit);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;box-shadow:inset 0 .16em 0 #ffffff40,0 7px 0 var(--ink)}
@@ -22,3 +22,9 @@
 .trc>div{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .5em}.trc span{display:grid;justify-items:center;width:4.6em;animation:entra .5s calc(var(--i)*70ms) steps(6) backwards}.trc .cara{height:3.1em}.trc span b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9em;line-height:1.1;color:var(--c)}
 .trc.si{background:var(--yel);box-shadow:0 5px 0 var(--ink)}.trc.no{opacity:.62}.entele .trk .cobros p{margin:.25em 0 0}
 @media (prefers-reduced-motion:reduce){.trc span{animation:none}}
+/* con el corro en 3D (corro.js): los votos van encima de cada uno, así que fuera las columnas y el texto más corto */
+.entele .con3d .trv{display:none}.entele .con3d .trk .trt{font-size:min(2.6vw,4.6vh)}.entele .con3d .trd{font-size:min(3.4vw,6vh)}.entele .con3d .trd b{border-width:4px}
+/* isla-retos.css tiene una regla .ve suelta (la verja de la cima) que dejaba el botón «Verdad» absoluto y enorme, tapando el voto */
+.trz .ve,.trd .ve{position:static;inset:auto;width:auto;height:auto;margin:0;z-index:auto}.trz .ve{min-height:min(22vh,150px)}
+/* el trineo tiene su propia .trt, colocada encima de todo (fiesta.css) */
+:is(.trk,.enmovil) p.trt{position:static;height:auto;pointer-events:auto}

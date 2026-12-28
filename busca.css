@@ -23,3 +23,6 @@
 .buz{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:10px;border:4px solid var(--ink);border-radius:16px;background:var(--card)}.buz b{grid-column:1/-1;font:400 22px/1.1 var(--tit);overflow-wrap:anywhere}.buz small{font:italic 16px/1.1 var(--txt)}
 .buz [data-m=juez][aria-pressed=false]{background:var(--red);color:#fff}.buz.no b{text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){.bul .ya{animation:none}}
+/* con el corro en 3D (corro.js): quien busca corre en el escenario; aquí, el encargo y los botones, más juntos */
+.entele .con3d .buc .note{font-size:.8em;margin-top:.1em}.entele .con3d .buc .q2{margin:.2em 0 0}
+.entele .con3d .bul{--co:6;font-size:.72em;margin:.2em 0}.entele .con3d .bul .cara{height:2em}.entele .con3d .buc .q{font-size:min(3vw,5.2vh)}

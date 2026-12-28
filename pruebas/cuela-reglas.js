@@ -22,7 +22,7 @@
  oir({t:'cuela',id:'b3',k:G.k,a:'idea'});ok(v.t.includes(G.d.ideas.b3),'«Dame una idea» da una trola de la casa');dice(3,G.d.ideas.b3);para();cerrar();
  const ca=G.cue.ops.find(x=>x.t==='un calamar gigante'),ve=G.cue.ops.find(x=>x.si),hi=G.cue.ops.find(x=>x.t.includes('hola'));ok(ca.de.join()==='b0,b1','las trolas iguales se juntan');
  ok(!document.querySelector('.cuo b b')&&document.querySelector('.cuo').textContent.includes('<b onclick'),'el HTML sale como texto');
- ok(U.d.ops.every(x=>x.length===2)&&!('de' in U.d)&&!JSON.stringify(U.d).includes('casa')&&U.d.ops.length===4,'a los móviles solo van clave y texto');
+ ok(U.d.ops.every(x=>x.length===2)&&!('de' in U.d)&&!JSON.stringify(U.d).includes('"casa"')&&U.d.ops.length===4,'a los móviles solo van clave y texto');
  vota(0,ca.k);ok(!G.resp.b0&&G.d.suya.b0===ca.k,'la propia no se puede votar');vota(0,ve.k);vota(1,hi.k);vota(2,ca.k);vota(3,ca.k);para();
  Cuela.borra(hi.k);ok(!G.cue.ops.some(x=>x.k===hi.k)&&!G.resp.b1&&G.resp.b2&&G.cue.ops.length>=4,'al quitar una respuesta se borran sus votos y quedan al menos cuatro');vota(1,ve.k);para();
  cambiarId('b0','q0');cola();ok(JSON.stringify(G.d.pts)===JSON.stringify({q0:6,b1:6})||G.d.pts.q0===6&&G.d.pts.b1===6&&Object.keys(G.d.pts).length===2,'cobran los dos autores y quien acierta, también tras cambiar de identificador');clearTimeout(tPaso);revelar();

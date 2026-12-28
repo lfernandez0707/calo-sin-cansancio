@@ -187,7 +187,7 @@ const Trola=(()=>{
  function movil(p){
   if(cuento())return cuentaM(p);
   const d=E.d,s=d.paso,x=E.js.find(q=>q.id===d.prota),n=(mvRepDe(x)||x||{n:''}).n,k='tr'+s+E.k+d.tema;
-  if(s==='piensa')return[espera0(esc(n)+' prepara su historia','Atención: puede ser verdad o puede ser trola.'),k];
+  if(s==='piensa')return[espera0(esc(n)+' prepara su historia','Puede ser verdad o puede ser trola. Ve pensando qué le vas a preguntar.'),k];
   if(s==='cuenta')return[espera0('Escucha a '+esc(n),d.tema?esc(d.tema.replace(/^./,c=>c.toUpperCase()))+'.':'Fíjate en los detalles.'),k];
   if(s==='pregunta')return[`<div class="pm"><h2>Interroga a ${esc(n)}</h2>${tiempo()}</div><p>Pregunta en voz alta. Por ejemplo:</p><ul class="trq">${PIDE.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`,k];
   if(s==='abre')return[espera0('Votos cerrados','Mira la tele.'),k];

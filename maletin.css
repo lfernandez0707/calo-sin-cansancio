@@ -8,7 +8,7 @@
 .mlq b{display:block;font:400 1.5em/1.1 var(--tit);color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mlq .largo{font-size:1.12em}.mlq span{display:block;line-height:1.15}
 .entele .mlb{height:calc(var(--z)*29vh);aspect-ratio:240/232}
 .entele .juego:has(>.rdt) .mlb{height:calc(var(--z)*23vh)}.mlv{display:grid;justify-items:center;text-align:center;line-height:1.15}.mlv b{font:400 4.4em/1 var(--tit);color:var(--yel);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}.mlv small{margin-top:.5em;font-size:.85em}
-.mla{font-size:.95em;line-height:1.15;max-width:100%}.mla i,.gana .mlq span{font:400 1em var(--tit);color:var(--red)}
+.mla{font-size:.95em;line-height:1.15;max-width:100%;position:relative;z-index:3}.mla i,.gana .mlq span{font:400 1em var(--tit);color:var(--red)}
 /* cartel */
 .mlm2{display:grid;place-items:center}.dm .mlm2{width:min(58vw,260px)}
 /* móvil */
@@ -26,3 +26,5 @@ body:has(.cruce) #actor{opacity:0}
 @keyframes mlsale{0%{transform:scale(.6,0)}65%{transform:scale(1.08,1.25)}100%{transform:none}}
 .rev .gana .mlb{animation:mlbota .6s .8s steps(5) 4 alternate}@keyframes mlbota{to{transform:translateY(-4%) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.mlb,.rev .mlt,.rev .mlx{animation:none!important}}
+/* con el escenario en 3D (corro.js): las maletas y la gente van en él, aquí solo el texto */
+.entele .con3d .mlp{display:none}.entele .con3d>.mlz{align-self:start}

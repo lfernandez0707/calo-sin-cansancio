@@ -7,3 +7,12 @@
 .secreto.tapado{width:100%;border:0;transform:none;padding:12vh 12px}.secreto.tapado span{display:block;font:italic 18px var(--txt)}.secreto.tapado b{font-size:32px}
 /* tres ajustes en una fila */
 #pand .dosc{gap:0 1em}#pand .dosc .seg button{padding-inline:.6em}
+/* el corro (corro.js), también para ¿Verdad o trola? y ¿Quién de nosotros?: el texto arriba, más corto, y el escenario en el resto */
+.entele .centro.con3d{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:1.2vh;align-content:stretch}
+.con3d>.corro{position:relative;min-height:0;align-self:stretch;justify-self:stretch;border:var(--bd);border-radius:var(--rr);overflow:hidden;background:#2a1018;box-shadow:0 .5vh 0 var(--ink)}
+.corro>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.entele .con3d>.card{padding:1.2vh 1.4em;align-self:start}.entele .con3d>.card .q{font-size:min(3.1vw,5.4vh);line-height:1.05}.entele .con3d>.card .q2{font-size:1.15em}.entele .con3d>.card .note{margin:.2em 0 0}
+.entele .con3d .imt .prota .cara,.entele .con3d .prota .cara{display:none}.entele .con3d .reps{display:none}
+.entele .con3d>.corro{min-height:26vh}.entele .con3d>.card .ans{font-size:min(4.2vw,7.4vh);line-height:1}.entele .con3d .icat{font-size:1.25em}.entele .con3d>.card .filas{display:none}.entele .con3d>.card .cobros{margin-top:.3em}
+.imq{font:400 1.1em/1 var(--tit);color:var(--c);filter:brightness(.8)}
+.entele .juego:has(>.rdt) .con3d>.card .ans{font-size:min(3.2vw,5.6vh)}.entele .juego:has(>.rdt) .con3d>.corro{min-height:22vh}

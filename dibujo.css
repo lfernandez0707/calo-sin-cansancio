@@ -33,3 +33,11 @@
 .dbg figcaption span{white-space:nowrap}.mini figcaption{font-size:.74em}.mini .nu{font-size:1em}
 .dbg.uno figcaption{font-size:1.35em}.dbg .gana .dbs{border-color:var(--red);box-shadow:0 0 0 5px var(--yel)}
 @media (prefers-reduced-motion:reduce){.dbg figure{animation:none}}
+/* el suspense: un foco amarillo pasa de un retrato a otro y, con el redoble, tiemblan todos */
+.susp .dbg figure .dbs{animation:dbfoco 1.8s calc(var(--i)*.45s) steps(1) infinite}
+@keyframes dbfoco{0%{box-shadow:0 0 0 6px var(--yel),0 0 2em #ffd23a;transform:scale(1.04)}25%,100%{box-shadow:none;transform:none}}
+.susp.redoble .dbg figure{animation:temb .14s calc(var(--i)*40ms) infinite}
+@media (prefers-reduced-motion:reduce){.susp .dbg figure .dbs,.susp.redoble .dbg figure{animation:none}}
+/* con cinco o más, la vuelta del foco es más larga para que no se enciendan dos a la vez */
+.susp .dbg:has(figure:nth-child(5)) figure .dbs{animation-duration:3.6s;animation-name:dbfoco2}
+@keyframes dbfoco2{0%{box-shadow:0 0 0 6px var(--yel),0 0 2em #ffd23a;transform:scale(1.04)}12.5%,100%{box-shadow:none;transform:none}}

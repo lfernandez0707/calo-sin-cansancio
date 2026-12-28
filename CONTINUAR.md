@@ -127,6 +127,8 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - El duelo (`duelo.js`; `duelo.cjs`, `duelo.mjs`) y el ninja (`ninja.js`; `ninja.cjs`, `ninja.mjs`): cada móvil mide con su reloj. Umbrales en `DueloMotor.U` y `NinjaMotor.U`, sin probar con un móvil de verdad. Un juego directo lee `Compas.movil()` también en pausa.
 - Vasos: `Vasos.MS`, `PASOS` y `LEJOS` marcan el ritmo; el destape nunca pasa de `Vasos.antes(n)`. Bolos: el brazo en directo va por `Directo` y solo se ve; el tiro hacia atrás se repite una vez.
 - `Meneo.demo(id)`: el gesto animado del cartel (`GES` en `meneo.js`; un juego nuevo pone `g` en su `Meneo.apunta`). `Escena3D.golpe(f)`: sacudida y parón; la llama sola `hit()` en los golpes gordos y graves.
+- `corro.js`: la gente en 3D en un escenario, solo en la tele, para impostor, trola, quién, cuela, busca y maletín. Cada juego dice en `ESTADO[id]` el foco, los carteles y los gestos; nunca lee lo secreto. Sin 3D o con más de 10 queda la pantalla plana. CSS en `impostor.css`.
+- Las hojas de estilo se cargan todas juntas: una clase corta sin acotar (`.ve`, `.trt`) estropea otro juego. Acótala siempre a su pantalla.
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.

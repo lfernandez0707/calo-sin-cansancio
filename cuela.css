@@ -34,3 +34,5 @@
 .cul b,.cul span{display:block;overflow-wrap:anywhere}.cul b{color:var(--red)}.cul .cero{opacity:.72}
 
 @media (prefers-reduced-motion:reduce){.cuo div,.cues>*,.cup span,.cuq.ya{animation:none}}
+/* con el corro en 3D (corro.js): quién ha picado se ve en el escenario */
+.entele .con3d .cup{display:none}.entele .con3d>.card .cud{font-size:min(2.6vw,4.6vh)}.entele .con3d .cuq{margin-top:.3em}
