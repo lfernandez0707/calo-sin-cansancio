@@ -27,12 +27,19 @@ En los apuntes el tipo es `ID.TIPO` (minúsculas, 8 letras como mucho cada parte
 `U` (solo en pantalla): `U.apunta(k,x)` (devuelve los puntos ganados), `U.deshaz(id)`, `U.pregunta(titulo,texto,si,fn)`, `U.elige(titulo,texto,[personas],fn)`, `U.hoja(html)`, `U.cierra()`, `U.toast(t)`, `U.cara(p)`, `U.nom(p)` (ya escapado), `U.dib(nombre)` (dibujo `img/viaje/nombre.webp`, nada si no existe), `U.tapa(clave,html,'texto')` (tapado hasta que se toca; se vuelve a tapar al salir), `U.pinta()`, `U.esc`.
 Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
 
+## El álbum
+Cada cromo se consigue con una foto hecha en el momento: 2 puntos los fáciles, 3 los medios, 4 los difíciles, y 1 más a quien lo tenga primero. Sin foto no cuenta. Los 24 suman 69 puntos, o 93 si eres siempre el primero.
+- `album.foto` es el apunte de ahora. `album.cromo` es el de antes de las fotos: solo los 12 primeros, a 6 y 3 más; se conserva para que lo ganado así no cambie. Un móvil sin actualizar rechaza `album.foto` y verá menos puntos hasta que se actualice.
+- La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
+- La foto (1000 px como mucho, JPEG) se guarda solo en ese móvil: IndexedDB `calo-album`, clave `viaje/persona/cromo`. Quitar el cromo la borra, también desde el Diario. Si no cabe, el cromo cuenta y la foto se ve hasta cerrar la página.
+- Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su número.
+
 ## Los puntos
 Cada uno sale con `Viaje.SALIDA` (10), que no cuentan como ganados. Lo ganado el último día se suma otra vez al cerrar la Gran Final (`resumen[2].doble`). Como mucho dos escenas por juego y día en la Gala.
 Un día normal deja unos 60–90 puntos entre todos los juegos: que ninguno pese más de un tercio.
 
 ## Pruebas
-`node pruebas/viaje-reglas.cjs` y `node pruebas/viaje.mjs [carpeta] [ID]` (siete móviles; con ID fotografía solo ese juego). Los móviles van de 320 a 390 de ancho.
+`node pruebas/viaje-reglas.cjs` y `node pruebas/viaje.mjs [carpeta] [ID]` (siete móviles; con ID fotografía solo ese juego). `node pruebas/viaje-album.mjs [carpeta]` prueba la cámara del álbum con la de mentira de Chrome. Los móviles van de 320 a 390 de ancho.
 
 ## Cambiar algo con el viaje empezado
 `cuenta` lo recalcula todo desde el principio, así que un cambio de reglas cambia el pasado. No se tocan los puntos, el orden de los juegos ni la longitud de `OBJETOS`, `HISTORIAS` y `CARTAS` (entran en los sorteos). Un tipo de apunte nuevo dentro de un juego que ya existe lo rechaza un móvil sin actualizar; un juego con `id` nuevo, no: lo guarda sin contarlo. Mientras alguien no actualice verá otros puntos; al actualizar coinciden.
