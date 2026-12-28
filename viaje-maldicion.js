@@ -43,7 +43,7 @@
   ['Eres el mayordomo de quien te ha maldecido: ábrele las puertas y dale siempre la razón.','Media hora'],
   ['Recita un poema sobre este viaje, inventado y con rima. No vale rimar en «-ado».','Ocho versos'],
   ['Ni una palabra: todo con gestos.','Un cuarto de hora'],
-  ['Cambia tu gorro, bufanda o abrigo con la persona que diga el grupo.','Media hora'],
+  ['Cambia tu gorro, bufanda o abrigo con quien te ha maldecido.','Media hora'],
   ['Eres el nuevo rey de Aragón: da tu discurso de Navidad y promete tres cosas a tu pueblo.','Dos minutos'],
   ['Camina a cámara lenta mientras te cantas tú la música de fondo.','Veinte pasos por la acera'],
   ['Eres el muñeco de un ventrílocuo: solo dices lo que te sople al oído quien te ha maldecido.','Cinco minutos'],
@@ -51,7 +51,7 @@
   ['Presenta a la familia como las estrellas de un circo, de uno en uno y con redoble.','Seis artistas'],
   ['Defiende muy en serio que la Tierra es una croqueta y contesta a las preguntas del público.','Dos minutos'],
   ['Con cada palmada de quien te ha maldecido te quedas quieto como una estatua, hasta la siguiente. Nunca al cruzar.','Tres veces'],
-  ['Desfila con lo que llevas puesto mientras otro comenta el modelito.','Ida y vuelta'],
+  ['Desfila con lo que llevas puesto mientras quien te ha maldecido comenta el modelito.','Ida y vuelta'],
  ];
  /* ---- las normas ---- */
  /* solo hay una clase de maldición, la fuerte. ECHAN: las que echa cada uno al día. FUERTE: el nivel de las cartas de su castigo */
@@ -104,6 +104,8 @@
  const SALEN=[4,5,6,10,11,12,13,14,15,16,17,18,19];
  const PALABRAS=['vale','bueno','pues','frío','no','yo','mira','luego','claro','ahora','comer','foto','móvil','hotel','venga','espera','gracias','perdón','verdad','nada','calle','aquí','hambre','qué'];
  const E=x=>typeof U==='object'?U.esc(x):String(x),nm=p=>typeof U==='object'?U.nom(p):'#'+p,HEX=/^[0-9a-f]{12}$/,nivel=k=>Math.floor(k/POR),puntos=n=>`${n} ${n===1?'punto':'puntos'}`,esId=x=>typeof x==='string'&&HEX.test(x);
+ /* el castigo que es con otra persona es siempre con quien echó la maldición, y sale su nombre. Si se lo han pasado justo a quien la echó, con quien se lo pasó */
+ const CON='quien te ha maldecido',amo=m=>m.de===m.a&&m.pasado?m.pasado:m.de,dosEn=m=>CARTAS[m.k][0].includes(CON),carta=m=>CARTAS[m.k][0].replace(CON,nm(amo(m)));
  const vivas=(s,p)=>Object.values(s.M).filter(m=>m.fin===''&&(p===undefined||m.a===p)),hoy=(o,p)=>o[p]||0,paga=(s,c,p,n,q)=>{const v=c.suma(p,n,q),N=s.neto[c.d]=s.neto[c.d]||{};N[p]=(N[p]||0)+v;return v};
  /* las cartas echadas con la primera versión siguen a su precio de entonces */
  const gana=m=>m.castigo?m.nu?CUMPLE2:CUMPLE:GANA[m.n],multa=m=>m.castigo?m.nu?NIEGA2:NIEGA:PAGA[m.n];
@@ -172,13 +174,13 @@
    /* la norma que siga en marcha: si se le acabó la hora, no la pilló, y ya sin castigo; si no, se deshace */
    const v=viva(s);if(v)cierraN(s,c,v,pasada(v,t)?'perdida':'nada',t,true)},
   escenas(s,c,d){
-   const L=Object.values(s.M).filter(m=>m.d===d),mejor=l=>l.sort((a,b)=>b.n-a.n||a.t-b.t)[0],out=[],q=k=>`<p><b>«${E(CARTAS[k][0])}»</b></p>`;
+   const L=Object.values(s.M).filter(m=>m.d===d),mejor=l=>l.sort((a,b)=>b.n-a.n||a.t-b.t)[0],out=[],q=m=>`<p><b>«${carta(m)}»</b></p>`;
    const v={};L.filter(m=>m.fin==='hecha').forEach(m=>v[m.a]=(v[m.a]||0)+1);
    const r=mejor(L.filter(m=>m.rebote)),x=s.escudos.find(x=>x.d===d&&!x.rebote),no=mejor(L.filter(m=>m.fin==='negada'&&m!==r)),si=mejor(L.filter(m=>m.fin==='hecha'&&m!==r));
    if(x&&!r)out.push({t:'El escudo del día',html:`<p><b>${nm(x.a)}</b> llevaba escudo y <b>${nm(x.de)}</b> se quedó sin puntos y sin risas.</p>`,pts:[]});
-   if(no)out.push({t:'Me niego',html:`<p><b>${nm(no.a)}</b> prefirió pagar antes que esto:</p>${q(no.k)}`,pts:no.cobro?[[no.a,-no.cobro]]:[]});
-   if(r)out.push({t:'¡Rebote!',html:`<p><b>${nm(r.a)}</b> quiso maldecir a <b>${nm(r.de)}</b> y le tocó a su propia cara:</p>${q(r.k)}`,pts:r.fin==='hecha'?[[r.a,gana(r)]]:[]});
-   if(si)out.push({t:'La maldición del día',html:`<p>Obra de <b>${nm(si.de)}</b>. La cumplió <b>${nm(si.a)}</b>:</p>${q(si.k)}${v[si.a]>1?`<p>Y no fue la única: cumplió ${v[si.a]}.</p>`:''}`,pts:[[si.a,gana(si)]]});
+   if(no)out.push({t:'Me niego',html:`<p><b>${nm(no.a)}</b> prefirió pagar antes que esto:</p>${q(no)}`,pts:no.cobro?[[no.a,-no.cobro]]:[]});
+   if(r)out.push({t:'¡Rebote!',html:`<p><b>${nm(r.a)}</b> quiso maldecir a <b>${nm(r.de)}</b> y le tocó a su propia cara:</p>${q(r)}`,pts:r.fin==='hecha'?[[r.a,gana(r)]]:[]});
+   if(si)out.push({t:'La maldición del día',html:`<p>Obra de <b>${nm(si.de)}</b>. La cumplió <b>${nm(si.a)}</b>:</p>${q(si)}${v[si.a]>1?`<p>Y no fue la única: cumplió ${v[si.a]}.</p>`:''}`,pts:[[si.a,gana(si)]]});
    /* y la mejor norma, con el secreto a la vista: como mucho dos en total, que la Gala no puede hacerse larga */
    const L2=Object.values(s.L).filter(l=>l.d===d&&l.n>1).sort((a,b)=>b.n-a.n)[0],j=Object.values(s.N).filter(m=>m.d===d&&(m.fin==='perdida'||m.fin==='pillada')).sort((a,b)=>b.n-a.n||(a.fin==='perdida'?-1:1)||a.t-b.t)[0];
    if(L2&&!out.length)out.push({t:'Lengua atada',html:`<p><b>${nm(L2.a)}</b> no podía decir <b>«${PALABRAS[L2.w]}»</b>. Lo dijo ${L2.n} veces.</p>`,pts:L2.gana?[[L2.de,L2.gana],[L2.a,-L2.gana]]:[]});
@@ -190,10 +192,10 @@
   pantalla(s,c,yo){avisa(s,c,yo);
    const t=Date.now(),cas=c.fin?[]:vivas(s,yo),otros=c.fin?[]:vivas(s).filter(m=>m.a!==yo),v=c.fin?null:viva(s),le=c.fin?[]:atadas(s,c,t),pt=c.pts[yo],val=precio(c.ahora),oc=c.fin?null:ocupa(s,t);
    const no=s.cobarde[yo]?'Te negaste a un castigo: hoy ya no puedes maldecir.':hoy(s.echaN,yo)>=ECHAN?'Hoy ya has echado la tuya. Mañana, otra.':sig(s,c)===undefined?'Ya no quedan maldiciones. Las habéis gastado todas.':c.gente.length<3?'Hacen falta al menos tres personas en el viaje.':'';
-   const fin=[...Object.values(s.N).filter(m=>m.fin&&(m.d===c.d||c.fin)).map(m=>({a:m.a,t:m.tf,x:`${JUEGO[NORMAS[m.k][0]][0]}: ${NORMAS[m.k][1]}`,q:{pillada:'la pilló',perdida:'no la pilló',nada:'no dio tiempo',chivada:'hubo un chivato'}[m.fin]})),...Object.values(s.M).filter(m=>m.fin&&(m.d===c.d||c.fin)).map(m=>({a:m.a,t:m.t,x:CARTAS[m.k][0],q:{hecha:'cumplió el castigo',negada:'no quiso',perdon:'le perdonaron',nada:'no dio tiempo'}[m.fin]}))].sort((a,b)=>b.t-a.t);
+   const fin=[...Object.values(s.N).filter(m=>m.fin&&(m.d===c.d||c.fin)).map(m=>({a:m.a,t:m.tf,x:`${JUEGO[NORMAS[m.k][0]][0]}: ${NORMAS[m.k][1]}`,q:{pillada:'la pilló',perdida:'no la pilló',nada:'no dio tiempo',chivada:'hubo un chivato'}[m.fin]})),...Object.values(s.M).filter(m=>m.fin&&(m.d===c.d||c.fin)).map(m=>({a:m.a,t:m.t,x:carta(m),q:{hecha:'cumplió el castigo',negada:'no quiso',perdon:'le perdonaron',nada:'no dio tiempo'}[m.fin]}))].sort((a,b)=>b.t-a.t);
    return`${c.fin?'':crono(oc,yo)}${cas.length?castigo(cas[0],cas.length,c,s):''}${v?v.a===yo?victima(v,t):complice(v,c,yo,t):''}
     ${le.map(l=>lengua(l,yo)).join('')}
-    ${otros.map(m=>`<section class="caja ma-otro"><p class="ma-quien">${U.cara(m.a)}<span><b>${U.nom(m.a)}</b> tiene castigo${m.lista?' y dice que ya está':''}</span></p><p class="ma-que">${CARTAS[m.k][0]}</p><p class="nota">${CARTAS[m.k][1]}</p><button class="bt ${m.lista?'rojo':''}" data-a="maldito.hecha" data-x="${m.i}">Lo ha cumplido</button>${m.de===yo?`<button class="min" data-a="maldito.perdona" data-x="${m.i}">Perdonar</button>`:''}</section>`).join('')}
+    ${otros.map(m=>`<section class="caja ma-otro"><p class="ma-quien">${U.cara(m.a)}<span><b>${U.nom(m.a)}</b> tiene castigo${m.lista?' y dice que ya está':''}</span></p><p class="ma-que">${carta(m)}</p>${dosEn(m)&&amo(m)===yo?'<p class="cuenta">Este castigo es contigo: te toca a ti.</p>':''}<p class="nota">${CARTAS[m.k][1]}</p><button class="bt ${m.lista?'rojo':''}" data-a="maldito.hecha" data-x="${m.i}">Lo ha cumplido</button>${m.de===yo?`<button class="min" data-a="maldito.perdona" data-x="${m.i}">Perdonar</button>`:''}</section>`).join('')}
     ${c.fin?'':v?'':`<section class="caja ma-mesa"><h2>¿A quién vas a volver loco?</h2><p>Todos sabrán una norma secreta menos esa persona.</p>${no?`<p class="cuenta">${no}</p>`:''}${no?'':`<button class="bt rojo" data-a="maldito.carta" data-x="${sig(s,c)}" ${oc||pt<val.norma?'disabled':''}>Echar una maldición: −${val.norma}</button>${pt<val.norma?`<p class="nota">Te faltan ${puntos(val.norma-pt)}.</p>`:''}`}</section>`}
     ${c.fin?'':`<section class="caja"><h2>La tienda</h2><button class="ma-cosa" data-a="maldito.escudo" ${s.escudo[yo]||pt<val.escudo?'disabled':''}><span>${U.dib('escudo')}</span><span><b>Escudo</b><small>${s.escudo[yo]===1?'Lo llevas puesto. Que no se note':s.escudo[yo]?'Ya lo has gastado hoy':c.ahora>=NUEVO?`Si te maldicen, la para y el otro pierde ${val.norma}. Una de cada tres rebota`:'Para la próxima maldición. Una de cada tres rebota'}</small></span><strong>${val.escudo}</strong></button>
      <button class="ma-cosa" data-a="maldito.lengua" ${s.ataN[yo]||pt<val.lengua?'disabled':''}><span>${ico('lengua')}</span><span><b>Lengua atada</b><small>${s.ataN[yo]?'Hoy ya le has atado la lengua a alguien':`Prohíbele una palabra a alguien y gana ${CAE2} cada vez que se le escape`}</small></span><strong>${val.lengua}</strong></button></section>`}
@@ -250,7 +252,7 @@
    ${ab?`${normaCarta(m)}<button class="min" data-a="oculta" data-x="${k}">Esconder</button>`:`<button class="ma-sello" data-a="maldito.mira" data-x="${m.i}">${ico(NORMAS[m.k][0])}<b>Ver la norma</b><small>Que no mire ${U.nom(m.a)}</small></button>`}
    ${velas(m)}${ya?`<button class="bt rojo" data-a="maldito.rinde" data-x="${m.i}">Se acabó la hora: ¡castigo!</button>`:`${nueva(m)?'':`<button class="bt" data-a="maldito.falla" data-x="${m.i}">Ha fallado</button>`}<button class="bt rojo" data-a="maldito.pilla" data-x="${m.i}">¡La ha pillado!</button><p class="nota">${nueva(m)?'Puede probar las veces que quiera hasta':'Hasta'} las ${reloj(m.t+HORA)}. Si os pregunta por la norma, ni una palabra.</p>`}
    ${mio?`${faltan.length?`<p class="ma-faltan"><span>${faltan.map(p=>U.cara(p)).join('')}</span>${faltan.length===1?'Falta por enterarse':'Faltan por enterarse'}</p>`:'<p class="cuenta">Ya lo saben todos.</p>'}<button class="min" data-a="maldito.chiva" data-x="${m.i}">Alguien se ha chivado</button>`:''}</section>`}
- const castigo=(m,n,c,s)=>`<section class="caja ma-yo"><p class="ma-ceja">${m.rebote?`${U.nom(m.de)} llevaba escudo: te ha rebotado`:m.pasado?`Te lo pasa ${U.nom(m.pasado)}`:m.castigo?'No la has pillado':`De parte de ${U.nom(m.de)}`}</p><h2>¡Castigo!</h2><p class="ma-grande">${CARTAS[m.k][0]}</p><p class="ma-hasta">${CARTAS[m.k][1]}</p>${m.lista?'<p class="cuenta">Falta que alguien diga que te ha visto.</p>':`<button class="bt rojo" data-a="maldito.lista" data-x="${m.i}">Ya lo he cumplido: +${gana(m)}</button>${m.castigo&&!m.pasado?`<button class="bt" data-a="maldito.pasala" data-x="${m.i}" ${c.pts[m.a]<PASALA?'disabled':''}>Pasárselo a otro: −${PASALA}</button>`:''}<button class="min" data-a="maldito.niega" data-x="${m.i}">Me niego y pago ${multa(m)}</button>`}${n>1?'<p class="nota">Y hay otro esperando detrás.</p>':''}</section>`;
+ const castigo=(m,n,c,s)=>`<section class="caja ma-yo"><p class="ma-ceja">${m.rebote?`${U.nom(m.de)} llevaba escudo: te ha rebotado`:m.pasado?`Te lo pasa ${U.nom(m.pasado)}`:m.castigo?'No la has pillado':`De parte de ${U.nom(m.de)}`}</p><h2>¡Castigo!</h2><p class="ma-grande">${carta(m)}</p><p class="ma-hasta">${CARTAS[m.k][1]}</p>${m.lista?'<p class="cuenta">Falta que alguien diga que te ha visto.</p>':`<button class="bt rojo" data-a="maldito.lista" data-x="${m.i}">Ya lo he cumplido: +${gana(m)}</button>${m.castigo&&!m.pasado?`<button class="bt" data-a="maldito.pasala" data-x="${m.i}" ${c.pts[m.a]<PASALA?'disabled':''}>Pasárselo a otro: −${PASALA}</button>`:''}<button class="min" data-a="maldito.niega" data-x="${m.i}">Me niego y pago ${multa(m)}</button>`}${n>1?'<p class="nota">Y hay otro esperando detrás.</p>':''}</section>`;
  const lengua=(l,yo)=>{const mia=l.a===yo;return`<section class="caja ma-leng ${mia?'mia':''}"><p class="ma-ceja">${mia?'Lengua atada':`${U.nom(l.a)} no puede decir`}</p><p class="ma-prohi"><span>${PALABRAS[l.w]}</span></p><p>${mia?`Cada vez que se te escape, ${cada(l)} puntos para ${U.nom(l.de)}.`:l.n?`Se le ha escapado ${l.n===1?'una vez':l.n+' veces'}.`:'Todavía no ha caído.'} Hasta las ${reloj(l.t+HORA)}.</p>${mia?'':`<button class="bt rojo" data-a="maldito.cae" data-x="${l.i}">¡La ha dicho!</button>`}</section>`};
  /* lo que sale encima de todo al abrir la app, al volver a ella o al llegar. La base no tiene un aviso para esto: se hace al pintar la tarjeta y al volver */
  const vistas=new Set();
@@ -260,7 +262,7 @@
   if(v&&!en&&!pasada(v,t)){const[ti,,fr]=JUEGO[NORMAS[v.k][0]];
    if(v.a===yo)L.push(['n'+v.i,`<div class="ma-aviso"><div class="ma-dib">${U.dib('maldicion')}</div><h2>Te han maldecido</h2><p>Todos saben por qué. <b>Tú no.</b></p><button class="bt rojo" data-a="maldito.voy">Averiguarlo</button></div>`]);
    else if(!v.visto[yo])L.push(['n'+v.i,`<div class="ma-aviso"><p class="ma-ceja">Eres cómplice</p><div class="ma-cara">${U.cara(v.a)}</div><h2>Maldición para ${U.nom(v.a)}</h2><p>Tapa el móvil: vas a ver la norma secreta.</p><button class="bt rojo" data-a="maldito.mira" data-x="${v.i}">Ver la norma</button></div>`])}
-  if(!en){const m=vivas(s,yo).find(m=>!m.lista);if(m)L.push(['c'+m.i+m.a,`<div class="ma-aviso"><p class="ma-ceja">${m.rebote?'¡Rebote!':m.pasado?`Te lo pasa ${U.nom(m.pasado)}`:'Te toca'}</p><h2>¡Castigo!</h2><p class="ma-grande">${CARTAS[m.k][0]}</p><p class="ma-hasta">${CARTAS[m.k][1]}</p><button class="bt rojo" data-a="maldito.voy">Acepto mi destino</button></div>`]);
+  if(!en){const m=vivas(s,yo).find(m=>!m.lista);if(m)L.push(['c'+m.i+m.a,`<div class="ma-aviso"><p class="ma-ceja">${m.rebote?'¡Rebote!':m.pasado?`Te lo pasa ${U.nom(m.pasado)}`:'Te toca'}</p><h2>¡Castigo!</h2><p class="ma-grande">${carta(m)}</p><p class="ma-hasta">${CARTAS[m.k][1]}</p><button class="bt rojo" data-a="maldito.voy">Acepto mi destino</button></div>`]);
    const l=atadas(s,c,t).find(l=>l.a===yo);if(l)L.push(['l'+l.i,`<div class="ma-aviso"><p class="ma-ceja">${U.nom(l.de)} te ha atado la lengua</p><p class="ma-prohi"><span>${PALABRAS[l.w]}</span></p><p>Una hora sin decirla. Cada vez que se te escape, pierdes ${cada(l)}.</p><button class="bt rojo" data-a="cierra">Ni una palabra</button></div>`])}
   return L.find(x=>!vistas.has(x[0]))}
  let cita=0;
