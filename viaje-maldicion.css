@@ -51,3 +51,5 @@
 /* el reloj de todos */
 .ma-crono{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:20px;background:var(--ink);color:var(--cr)}.ma-crono .cara{width:46px;height:46px;background:var(--cr)}.ma-crono b{display:block;line-height:1.15}.ma-crono small{display:block;margin-top:2px;font-size:.84em;line-height:1.2;opacity:.85}.ma-crono strong{min-width:2.4em;font:400 min(11vw,44px)/1 var(--tit);color:var(--yel);text-align:right;font-variant-numeric:tabular-nums}
 .ma-crono.libre{grid-template-columns:minmax(0,1fr);background:#2f6a55}
+.ma-ops{display:grid;gap:10px}.ma-ops button{display:grid;gap:4px;min-height:64px;padding:12px 16px;border:0;border-radius:16px;background:var(--yel);color:var(--ink);text-align:left}.ma-ops b{line-height:1.2;overflow-wrap:anywhere}.ma-ops small{font-size:.86em;opacity:.8}
+.ma-yo .bt:not(.rojo){color:var(--cr);border-color:currentColor}

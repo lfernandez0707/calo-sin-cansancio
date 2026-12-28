@@ -105,4 +105,11 @@ nota([w,at,pas(5),de('visto',w),de('cae',w)].every(V.vale)&&![la(20,3),la(-1,3),
 nota(CA.filter(x=>x[0].includes('quien te ha maldecido')).length===5&&!CA.some(x=>/\botro\b|diga el grupo/.test(x[0].replace('cuenta otro',''))),'los castigos con otra persona son con quien echó la maldición');
 {const pinta=(de,a,pas)=>{const U0=global.U;global.U={nom:p=>'N'+p,cara:()=>'',dib:()=>'',tapa:(k,h)=>h,reglas:()=>'',esc:x=>x};const m={i:'x',k:30,n:2,de,a,pasado:pas,castigo:true,nu:true,fin:'',d:1,t:0,hasta:0},c=cu({2:rec(...a_),3:rec(),4:rec()},Date.UTC(2026,11,28,17));c.est.maldito.M={x:m};const h=q=>J.pantalla(c.est.maldito,c,q);const o=[h(a),h(de===a?pas:de)];global.U=U0;return o},a_=[ev('caja.da',0,T)];
  let h=pinta(2,3);nota(h[0].includes('mayordomo de N2')&&h[1].includes('Este castigo es contigo'),'sale el nombre de quien la echó, y a esa persona se le avisa');h=pinta(2,2,3);nota(h[0].includes('mayordomo de N3'),'si se lo pasan a quien la echó, es con quien se lo pasó')}
+{const H=+new Function('return '+src.match(/ELIGE=(Date\.UTC\([^)]*\))/)[1])(),q=(k,x,m)=>ev('maldito.'+k,x,H+m*M),g=()=>Array.from({length:4},(_,j)=>ev('caja.da',j,T+j)),B=(m,l)=>V.cuenta({2:rec(...g(),...l[2]||[]),3:rec(...g(),...l[3]||[]),4:rec(...g(),...l[4]||[])},'ABCDEF',H+m*M).est.maldito,w=q('lanza',{k:4,a:3},1),fin=q('rinde',w.i,5),m0=B(6,{2:[w],3:[fin]}).M[w.i];
+ nota(m0.ops.length===3&&new Set(m0.ops).size===3&&m0.k===m0.ops[0],'tres castigos distintos para escoger');const e=k=>q('pena',{i:w.i,k},8),o=m0.ops[2];
+ const u=B(9,{2:[w,e(o)],3:[fin]});nota(u.M[w.i].k===o&&u.usadas[o]&&!u.usadas[m0.ops[0]],'vale el que escoge quien la echó');
+ nota(B(9,{2:[w],3:[fin,e(o)]}).M[w.i].k===m0.k&&B(9,{2:[w],3:[fin],4:[e(o)]}).M[w.i].k===m0.k,'no lo escoge nadie más');
+ nota(B(30,{2:[w,q('pena',{i:w.i,k:o},16)],3:[fin]}).M[w.i].k===m0.k,'a los diez minutos se queda el primero');nota(B(30,{2:[w,e(o),q('pena',{i:w.i,k:m0.ops[1]},9)],3:[fin]}).M[w.i].k===o,'y no se cambia dos veces');
+ const n=new Set;for(let i=0;i<400;i++){const w=q('lanza',{k:4,a:3},1);B(6,{2:[w],3:[q('rinde',w.i,5)]}).M[w.i].ops.forEach(k=>n.add(k))}nota(n.size===42,'salen los 42');
+ nota(![{i:'x',k:1},{i:w.i,k:42},{i:w.i,k:'1'},null].some(x=>V.vale(q('pena',x,1))),'lo raro no entra')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);
