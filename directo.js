@@ -2,7 +2,7 @@
    Los mensajes de siempre van y vienen por los servidores de red.js, y tardan entre una y cinco décimas. Para el pádel es demasiado: aquí se abre además un canal WebRTC
    entre cada móvil y la tele, que en el mismo wifi tarda unas milésimas. El apretón de manos va por red.js, ya cifrado. Es un atajo y nada depende de él: todo se manda
    también por el camino de siempre, y si el wifi no deja, se juega igual con algo más de retraso.
-   Por el canal solo entran raquetazos ('pad') hacia la tele y el estado ('e') hacia el móvil. */
+   Por el canal solo entran raquetazos ('pad') y toques de los trineos y el sumo ('fie') hacia la tele y el estado ('e') hacia el móvil. */
 const Directo=(()=>{
  const puede=typeof RTCPeerConnection!=='undefined',CFG={iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]},TOPE=60000;
  let hilos={},yo=null,pide=0,veces=0;
@@ -19,7 +19,7 @@ const Directo=(()=>{
  /* ---- tele: contesta a quien esté en la sala ---- */
  async function propone(m){
   if(!puede||!G.j[m.id]||typeof m.s!=='string'||m.s.length>TOPE||typeof m.n!=='string'||hilos[m.id]&&hilos[m.id].n===m.n)return;cierra(hilos[m.id]);const pc=new RTCPeerConnection(CFG),id=m.id,h=hilos[id]={pc,n:m.n};
-  pc.ondatachannel=e=>{h.dc=e.channel;h.dc.onmessage=e=>lee(e.data,x=>{if(x.t==='pad'&&x.id===id&&G.j[id])Padel.oye(x)})};
+  pc.ondatachannel=e=>{h.dc=e.channel;h.dc.onmessage=e=>lee(e.data,x=>{if(x.id!==id||!G.j[id])return;if(x.t==='pad')Padel.oye(x);else if(x.t==='fie'){const f=Fiesta.de(G.juego);if(f&&f.oye)f.oye(x)}})};
   try{await pc.setRemoteDescription({type:'offer',sdp:m.s});await pc.setLocalDescription(await pc.createAnswer());await lista(pc);if(hilos[id]===h&&red)red.decir({t:'rtcr',id,n:h.n,s:pc.localDescription.sdp})}catch(e){cierra(h);delete hilos[id]}}
  const manda=(h,o)=>{if(!abierto(h))return false;try{h.dc.send(JSON.stringify(o));return true}catch(e){return false}};
  if(typeof document!=='undefined')setInterval(()=>{if(typeof M!=='undefined'&&M&&M.dentro&&!M.echado)movil()},1000);

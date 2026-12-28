@@ -1,6 +1,6 @@
 /* ================= LO COMÚN DE LOS TRINEOS, LOS BOLOS Y EL SUMO =================
    Cada juego se apunta con Fiesta.reg(id,{plantea,recibe,cierra,tele,fin,movil,pie, y si hacen falta oye, sigue, suelta, suelto}); tele.js y movil.js solo preguntan
-   por Fiesta.de(G.juego). Las cuentas están en fiesta-motor.js. Los de varios pasos (bolos y sumo) van como el minigolf: cada tiro lleva su G.k, y es
+   por Fiesta.de(G.juego). Las cuentas están en fiesta-motor.js. Los de varios pasos (bolos y vasos) van como el minigolf: cada tiro lleva su G.k, y es
    jugar → suspense (se ve lo que pasa) → jugar… y al último, reveal. Lo que ha pasado no se guarda en su sitio hasta `sigue`: así, si la tele se recarga a medias, se repite igual. */
 const Fiesta=(()=>{
  const J={},reg=(id,o)=>{J[id]=o},de=id=>J[id]||null,es=id=>typeof G!=='undefined'&&!!G&&G.juego===id;
@@ -31,7 +31,7 @@ const Fiesta=(()=>{
  const quienes=()=>(G.orden||[]).filter(i=>G.j[i]).slice(0,16);
  const acerca=(cam,m,x,y,z,a,b,c,k)=>{if(!m.mira)m.mira=[a,b,c],k=1;const p=cam.position;p.set(p.x+(x-p.x)*k,p.y+(y-p.y)*k,p.z+(z-p.z)*k);m.mira=m.mira.map((v,i)=>v+([a,b,c][i]-v)*k);cam.lookAt(...m.mira)};
 
- /* ---- los pasos de los bolos y el sumo ---- */
+ /* ---- los pasos de los bolos y los vasos ---- */
  /* echa a andar lo que ha pasado; al acabar llama a revelar(), que pasa al siguiente */
  function echa(id,dur,antes=900){const q=quieto();G.paso=1;DUR=dur;T0=performance.now()+(q?0:antes);clearTimeout(tPaso);fase('suspense');if(!q)drumroll(antes/1000);tPaso=setTimeout(revelar,q?1500:antes+dur*1000+1300)}
  /* segundos desde que empezó a moverse: menos de 0, aún no; 99, ya está todo quieto */
@@ -41,7 +41,7 @@ const Fiesta=(()=>{
  /* reparte por x, de más a menos, y suma la propina: {id:[turrones, por qué]} */
  function reparte(d,x,prop={}){const l=Object.keys(x).filter(i=>G.j[i]);d.ord=Object.fromEntries(l.map(i=>[i,x[i]]));const pts=l.length?Reglas.cercania(l.map(i=>({id:i,x:x[i]})),Math.max(G.n||0,l.length),deEquipos()):{};d.por={};l.forEach(i=>{const p=prop[i];if(p&&p[0]){pts[i]=(pts[i]||0)+p[0];d.por[i]=p[1]+': +'+p[0]}});repartir(pts)}
  const primero=d=>Object.keys(d.ord||{}).filter(i=>G.j[i]).sort((a,b)=>d.ord[b]-d.ord[a]);
- const lista1=(l,f,cl='')=>`<div class="gfs ${l.length>6?'muchos':''} ${cl}">${l.map(f).join('')}</div>`;
+ const lista1=(l,f,cl='')=>`<div class="gfs ${l.length>6?'muchos':''} ${l.length>12?'mil':''} ${cl}">${l.map(f).join('')}</div>`;
  const final=(d,tx)=>{const l=primero(d);return `<h2>${esc(d.sol||'')}</h2><div class="filas gff ${l.length>3?'muchos':''} ${l.length>6?'mil':''}">${l.map((i,k)=>fila(i,tx(i),0,k)).join('')||'<p class="note">Nadie ha jugado</p>'}</div>`};
  return{reg,de,es,levanta,suelta,pantalla,pon,escena,gente,firma,color,quienes,acerca,echa,reloj,dura,otro,reparte,primero,lista1,final}
 })();

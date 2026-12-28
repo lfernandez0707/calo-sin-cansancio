@@ -20,7 +20,7 @@ for(const ios of[0,1])for(const hz of[60,100])for(const pose in POSE){const n=(i
   /* cargar el brazo antes y dejarlo volver después: el golpe bueno tiene que estar entre los que salen */
   const c=mueve({pose,ios,hz,ms:1600,w:t=>[0,0,s*(onda(t,100,300,-420)+onda(t,320,560,700)+onda(t,700,1000,-300))]}).g.filter(x=>x.pala===l);if(c.length!==1||c[0].t<320||c[0].t>450)q.push('con el brazo cargado '+l+' '+JSON.stringify(c))}
  {const g=mueve({pose,ios,hz,w:t=>[-onda(t,100,350,650),0,0]}).g.filter(x=>'pala'in x);if(g.length!==1||g[0].pala!==null)q.push('de arriba abajo '+JSON.stringify(g))}
- /* inclinar solo se usa con la pantalla a la vista: en trineos y sumo */const ve=pose!=='como pala'&&pose!=='boca abajo';
+ /* inclinar solo se usa con la pantalla a la vista: en trineos y vasos */const ve=pose!=='como pala'&&pose!=='boca abajo';
  if(ve)for(const s of[1,-1]){const g=mueve({pose,ios,hz,ms:900,w:t=>t<250?[0,s*110,0]:[0,0,0]}).g.filter(x=>'gira'in x);if(!g.length||g.some(x=>x.gira!==(s>0?1:0))||g[0].t>250)q.push('inclinar '+s+JSON.stringify(g));
   const z=mueve({pose,ios,hz,ms:900,w:t=>t<250?[0,s*110,0]:t<500?[0,-s*110,0]:[0,0,0]}).g.filter(x=>'gira'in x);if(z.length!==1)q.push('inclinar y volver '+z.length)}
  {const g=mueve({pose,ios,hz,ms:900,a:t=>[0,0,onda(t,100,220,14)-onda(t,220,360,12)]}).g;if(g.filter(x=>x.salta).length!==1||g.some(x=>'gira'in x))q.push('tirón '+JSON.stringify(g))}
@@ -36,6 +36,7 @@ const brazo=(pico,o={})=>{const m=M.crea();mueve({pose:'como pala',m,ms:700,w:t=
 {const l=[150,250,400,600,900].map(p=>M.bolos(brazo(p))),f=l.map(x=>x&&x.f);nota(l.every(Boolean)&&f.every((x,i)=>!i||x>=f[i-1])&&f[0]<.15&&f[4]===1&&l.every(x=>Math.abs(x.a)<.02),'bolos: más brazo, más fuerza, y derecha '+JSON.stringify(f.map(x=>+x.toFixed(2))));
  const a=M.bolos(brazo(400,{gira:160})),b=M.bolos(brazo(400,{gira:-160}));nota(a.a<-.02&&b.a>.02,'bolos: cruzar el brazo la desvía hacia ese lado '+[a.a.toFixed(3),b.a.toFixed(3)]);
  const r=s=>{const m=M.crea();mueve({pose:'de pie',m,del:1,ms:700,w:t=>[-onda(t,300,700,300),s*onda(t,350,650,320),0]});return M.bolos(m.tiro(5600,5000)).e};nota(r(1)>.2&&r(-1)<-.2,'bolos: girar la muñeca da efecto '+[r(1).toFixed(2),r(-1).toFixed(2)]);
+ {const q=[];for(const p of[250,400,700]){const j=M.bolos(brazo(p,{x:{ms:1500},gira:160})),b=[0,1,2].map(i=>M.bolos(brazo(p,{en:[560,900,1300][i],x:{ms:1500},gira:160}))),z=[560,900,1300].map(en=>M.golf(brazo(p,{en,x:{ms:1500}})));if(b.some(x=>!x||Math.abs(x.f-j.f)>.08||x.a>-.015)||z.some(x=>!x||Math.abs(x-z[0])>.08))q.push(p+JSON.stringify([b,z]))}nota(!q.length,'bolos y minigolf: soltar tarde, hasta seis décimas después, da el mismo tiro '+q.join(' | '))}
  nota(M.bolos(brazo(0))===null&&M.golf(brazo(0))===null,'sin mover el brazo no se tira');
  const g=[40,80,160,300,500,700].map(p=>M.golf(brazo(p)));nota(g.every(Boolean)&&g.every((x,i)=>!i||x>=g[i-1])&&g[0]<.1&&g[5]===1,'minigolf: del toquecito al golpe fuerte '+JSON.stringify(g.map(x=>+x.toFixed(2))))}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

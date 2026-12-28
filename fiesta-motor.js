@@ -48,20 +48,40 @@ const FiestaMotor=(()=>{
   tira(t,pie){const s=this.sale(t,pie);while(!s.fin)this.pasito(s);return{pie:s.p.map(p=>p.cae===0?1:0),t:+s.t.toFixed(2)}},
   limpia:v=>v&&['x','a','f','e'].every(k=>Number.isFinite(v[k]))?{x:+Math.max(-1,Math.min(1,v.x)).toFixed(3),a:+Math.max(-.16,Math.min(.16,v.a)).toFixed(4),f:+Math.max(0,Math.min(1,v.f)).toFixed(3),e:+Math.max(-1,Math.min(1,v.e)).toFixed(3)}:null};
 
- /* ---- SUMO ---- todos salen disparados a la vez sobre una placa de hielo que encoge en cada turno. g: [{id,x,y,r,m}]. tiros: {id:{a,f}}. t: el turrón gordo, [x,y] o nada */
- const Sumo={TURNOS:6,VM:12.5,FR:3,R0:n=>5.6+n*.28,radio(n,t){return this.R0(n)*(1-(1-[1,.86,.73,.6,.48,.36][Math.min(6,t)-1])*(1+Math.max(0,n-8)*.035))},
-  sale(g,tiros,R,turron){return{t:0,R,tu:turron||null,come:'',suena:0,fin:0,g:g.map(p=>{const v=tiros[p.id];return{...p,vx:v?Math.sin(v.a)*v.f*this.VM:0,vy:v?Math.cos(v.a)*v.f*this.VM:0,cae:0,de:'',dt:-9}})}},
+ /* ---- SUMO ---- en directo: cada luchador anda con dos piernas. La derecha empuja hacia delante y lo gira un poco a la izquierda; la izquierda, al revés. Alternando se va
+    recto y deprisa; repitiendo la misma se gira. El hielo se rompe por el borde cada pocos segundos hasta que no caben dos.
+    Todo el estado es un objeto {t, e: trozo de hielo, g:[luchadores], tu: turrón}, que vive en G.d.f: así sobrevive a recargar la tele. Rumbo h: 0 es arriba, y crece hacia la derecha.
+    Ajustes: GIRO, lo que gira cada paso; PASO, lo que empuja; COJO, lo que empuja repetir pierna; ENTRE, segundos entre pasos para que empujen del todo; ROCE, lo que frena el hielo;
+    CHOQUE, lo que sale despedido el otro; AYUDA, cuánto endereza solo hacia el rival que tiene delante; SUELTO, segundos en los que un empujón te puede tirar */
+ const Sumo={GIRO:.34,PASO:1.5,COJO:.4,ENTRE:.18,MIN:.07,ROCE:1.75,CHOQUE:1.9,AYUDA:.22,SUELTO:1.1,DT:1/60,CORTES:[10,16,22,28,34,40],FIN:.55,TOPE:52,TURRON:[9,24],
+  R0:n=>5.2+n*.27,radio(n,e){return e>=6?this.FIN:this.R0(n)*(1-(1-[1,.87,.75,.62,.48,.33][e])*(1+Math.max(0,n-8)*.03))},
+  corro(ids){const n=ids.length,R=this.R0(n)*.62;return ids.map((id,i)=>{const a=i/n*Math.PI*2+Math.PI;return{id,x:+(Math.sin(a)*R).toFixed(3),y:+(Math.cos(a)*R).toFixed(3),h:+Math.atan2(-Math.sin(a),-Math.cos(a)).toFixed(3),vx:0,vy:0,r:.62,m:1,u:-1,tp:-9,n:0,cae:0,rota:0,de:'',dt:-9}})},
+  /* w: los dos sitios donde saldrá el turrón gordo */
+  crea(ids,w=[[0,0],[0,0]]){return{t:0,e:0,n:ids.length,w,tu:null,k:0,come:'',g:this.corro(ids)}},
+  vivos:s=>s.g.filter(p=>!p.cae),
+  /* una pisada: 0 izquierda, 1 derecha. false si aún no puede */
+  pisa(s,id,q){
+   const p=s.g.find(p=>p.id===id);if(!p||p.cae)return true;const d=s.t-p.tp;if(d<this.MIN-1e-6)return false;
+   const l=Math.min(1,d/this.ENTRE),f=this.PASO*l*(p.u===q?this.COJO:1),gi=this.GIRO*(.1+.9*l);p.h+=(q?-1:1)*gi;
+   /* si tiene un rival delante, el cuerpo se le va un poco hacia él */
+   let b=null,bd=.8;for(const o of s.g){if(o===p||o.cae||Math.hypot(o.x-p.x,o.y-p.y)>5)continue;/* se mira desde el rumbo de en medio, no desde el ladeado */const a=Math.atan2(o.x-p.x,o.y-p.y)-(p.h+(q?.5:-.5)*gi),w=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(w)<bd){bd=Math.abs(w);b=w}}
+   if(b!==null&&p.u!==q)p.h+=b*this.AYUDA;const me=p.h+(q?.5:-.5)*gi;/* empuja hacia el rumbo de en medio: así, alternando, va recto */
+   p.vx+=Math.sin(me)*f;p.vy+=Math.cos(me)*f;p.h=+Math.atan2(Math.sin(p.h),Math.cos(p.h)).toFixed(3);p.u=q;p.tp=s.t;p.n++;return true},
+  /* un paso de reloj. Devuelve lo que ha sonado: {golpe: con qué fuerza, cae:[ids], rompe, come, sale} */
   pasito(s){
-   if(s.fin)return s;const D=1/120,G=s.g;s.t+=D;s.suena=0;let quieto=true;
-   for(const p of G){if(p.cae){continue}const v=Math.hypot(p.vx,p.vy),k=v?Math.max(0,1-this.FR*D/v):0;p.vx*=k;p.vy*=k;p.x+=p.vx*D;p.y+=p.vy*D;if(v>.05)quieto=false;
-    if(s.tu&&Math.hypot(p.x-s.tu[0],p.y-s.tu[1])<p.r+.45){s.tu=null;s.come=p.id;p.r=.92;p.m=2.4}}
-   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const p=G[i],q=G[j];if(p.cae||q.cae)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.001,r=p.r+q.r;if(d>=r)continue;const nx=dx/d,ny=dy/d,v=(p.vx-q.vx)*nx+(p.vy-q.vy)*ny,o=r-d,mt=p.m+q.m;p.x-=nx*o*q.m/mt;p.y-=ny*o*q.m/mt;q.x+=nx*o*p.m/mt;q.y+=ny*o*p.m/mt;
-    if(v>0){const f=1.95*v/(1/p.m+1/q.m);const ep=Math.hypot(p.vx,p.vy),eq=Math.hypot(q.vx,q.vy);p.vx-=f/p.m*nx;p.vy-=f/p.m*ny;q.vx+=f/q.m*nx;q.vy+=f/q.m*ny;if(v>.6){if(ep>=eq||p.m>q.m){q.de=p.id;q.dt=s.t}if(eq>=ep||q.m>p.m){p.de=q.id;p.dt=s.t}s.suena=Math.max(s.suena,v)}}}
-   for(const p of G)if(!p.cae&&Math.hypot(p.x,p.y)>s.R){p.cae=s.t;s.suena=Math.max(s.suena,3)}
-   if(quieto||s.t>8)s.fin=1;return s},
-  /* {g: cómo quedan, come: quién se come el turrón, t} */
-  empuja(g,tiros,R,turron){const s=this.sale(g,tiros,R,turron);while(!s.fin)this.pasito(s);return{t:+s.t.toFixed(2),come:s.come,g:s.g.map(p=>({id:p.id,x:+p.x.toFixed(3),y:+p.y.toFixed(3),r:p.r,m:p.m,cae:+p.cae.toFixed(3),de:p.cae&&s.t&&p.de?p.de:''}))}},
-  corro(ids){const n=ids.length,R=this.R0(n)*.62;return ids.map((id,i)=>{const a=i/n*Math.PI*2+Math.PI;return{id,x:+(Math.sin(a)*R).toFixed(3),y:+(Math.cos(a)*R).toFixed(3),r:.62,m:1}})}};
+   const D=this.DT,G=s.g,o={golpe:0,cae:[]};s.t=+(s.t+D).toFixed(4);const k=Math.exp(-this.ROCE*D);
+   if(s.k<2&&s.t>=this.TURRON[s.k]){s.tu=s.w[s.k].map(v=>v*(s.k?.45:1));s.k++;o.sale=1}
+   if(s.e<this.CORTES.length&&s.t>=this.CORTES[s.e]){s.e++;o.rompe=1}const R=this.radio(s.n,s.e);
+   for(const p of G){if(p.cae)continue;p.vx*=k;p.vy*=k;p.x+=p.vx*D;p.y+=p.vy*D;if(s.tu&&Math.hypot(p.x-s.tu[0],p.y-s.tu[1])<p.r+.45){s.tu=null;s.come=p.id;p.r=.86;p.m=2;o.come=p.id}}
+   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const p=G[i],q=G[j];if(p.cae||q.cae)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.001,r=p.r+q.r;if(d>=r)continue;const nx=dx/d,ny=dy/d,vp=p.vx*nx+p.vy*ny,vq=-(q.vx*nx+q.vy*ny),v=vp+vq,l=r-d,mt=p.m+q.m;p.x-=nx*l*q.m/mt;p.y-=ny*l*q.m/mt;q.x+=nx*l*p.m/mt;q.y+=ny*l*p.m/mt;if(v<=0)continue;
+    /* quien va más lanzado empuja más de lo que recibe */const f=v/(1/p.m+1/q.m),fq=f*(vp>=vq?this.CHOQUE:1)*1.35,fp=f*(vq>=vp?this.CHOQUE:1)*1.35;p.vx-=fp/p.m*nx;p.vy-=fp/p.m*ny;q.vx+=fq/q.m*nx;q.vy+=fq/q.m*ny;
+    if(v>.5){if(vp>=vq*.8){q.de=p.id;q.dt=s.t}if(vq>=vp*.8){p.de=q.id;p.dt=s.t}o.golpe=Math.max(o.golpe,v)}}
+   for(const p of G){if(p.cae)continue;let l=Math.hypot(p.x,p.y);/* andando no se cae nadie: se frena en el borde. Al agua se va por un empujón de hace nada o porque se rompe el hielo */if(l>R-.08&&!o.rompe&&s.t-p.dt>this.SUELTO){const a=p.x/l,b=p.y/l,v=p.vx*a+p.vy*b;if(v>0){p.vx-=a*v;p.vy-=b*v}p.x=a*(R-.08);p.y=b*(R-.08);l=R-.08}if(l>R){p.cae=s.t;p.rota=o.rompe?1:0;p.lj=+l.toFixed(2);if(s.t-p.dt>2.5)p.de='';o.cae.push(p.id)}['x','y','vx','vy'].forEach(c=>p[c]=+p[c].toFixed(4))}
+   return o},
+  acabado(s){return this.vivos(s).length<2||s.t>=this.TOPE},
+  /* de más a menos: quien sigue en pie, por lo cerca que está del centro; los demás, por lo que han aguantado */
+  orden(s){return Object.fromEntries(s.g.map(p=>[p.id,+(p.cae?p.cae-(p.lj||0)*.001:1e4-Math.hypot(p.x,p.y)).toFixed(4)]))},
+  empujes(s){const o={};s.g.forEach(p=>{if(p.cae&&p.de&&p.de!==p.id)o[p.de]=(o[p.de]||0)+1});return o}};
  /* ---- LOS VASOS ---- v vasos en 1, 2 o 3 filas. s: los pasos; cada uno son una o varias parejas de sitios que se cruzan a la vez. b: en qué vaso empieza cada bola.
     Tiempos en milisegundos: hasta VE se ven las bolas, en BAJA bajan los vasos y en T0 empiezan los cruces. */
  const Vasos={VE:3000,BAJA:450,T0:3900,DX:1.5,DY:3,

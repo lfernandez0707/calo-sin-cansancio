@@ -90,7 +90,7 @@ const Trineo=(()=>{
  const pasoM=()=>Math.max(0,Math.floor((Compas.movil()-CUENTA)*.06));
  function toca(q){
   if(!Compas.mio('trineo')||env||yo().ok||E.pau)return;memoria();const n=pasoM();if(n<1||yoT.e.fin)return;M3.hasta(pista(E.d),yoT.to,yoT.e,n);if(q<2&&(q?yoT.e.c>1:yoT.e.c<1)||q===2&&(yoT.e.sa||yoT.e.no))return;/* lo que no hace nada no se apunta */
-  yoT.to.push([yoT.e.n,q]);memo('trineo',JSON.stringify({k:E.k,to:yoT.to}));if(redM&&redM.vivo())redM.decir({t:'fie',id:M.id,k:E.k,to:yoT.to});vibra(q===2?18:9)}
+  yoT.to.push([yoT.e.n,q]);memo('trineo',JSON.stringify({k:E.k,to:yoT.to}));{const m={t:'fie',id:M.id,k:E.k,to:yoT.to};Directo.alTele(m);if(redM&&redM.vivo())redM.decir(m)}vibra(q===2?18:9)}
  function corre(){
   cancelAnimationFrame(cuM);const f=()=>{
    if(!Compas.mio('trineo')||env)return;const c=$('trc');if(!c)return;memoria();const p=pista(E.d),t=Compas.movil(),e=yoT.e,ch=e.ch,tu=e.tu;

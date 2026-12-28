@@ -9,7 +9,9 @@
 #boc{height:min(50vh,440px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box;cursor:grab}.bot{display:flex;gap:.25em;margin-left:auto}.bot i{min-width:2em;padding:.1em .25em;box-sizing:border-box;border:2px solid var(--ink);border-radius:7px;background:var(--cr);color:var(--ink);font:800 .75em/1.25 var(--txt);text-align:center}.gfs.muchos .bot i{padding-block:0}
 .gfs span.bot{font:inherit}.bot i:empty{display:none}
 /* sumo */
-#suc{height:min(46vh,340px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box}
+.suz{position:relative;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.suz .note{margin:0 0 10px;text-align:center;font-weight:700}
+.sup{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:min(62vh,520px)}.sub1{display:grid;align-content:center;justify-items:center;gap:14px;min-width:0;margin:0;padding:8px;border:5px solid var(--ink);border-radius:28px;color:#fff;background:#1f6f8f;box-shadow:0 8px 0 var(--ink);font:400 min(23px,5.2vw)/1 var(--tit);touch-action:none;-webkit-tap-highlight-color:transparent}.sub1.der{background:#c8281c}.sub1 svg{height:min(26vh,190px);max-width:80%;fill:#fff6dc;stroke:var(--ink);stroke-width:4;overflow:visible;pointer-events:none}.sub1.izq svg{transform:rotate(-7deg)}.sub1.der svg{transform:scaleX(-1) rotate(-7deg)}.sub1.da{transform:translateY(7px);box-shadow:0 1px 0 var(--ink);filter:brightness(1.3)}
+.gfs .gfo{margin-left:auto}.gfs .gfo:empty{display:none}.gfs.muchos.mil{font-size:.6em;gap:.14em}.gfs.muchos.mil>div{padding-block:.12em}
 /* jugar moviendo el móvil (meneo.js) */
 .mn{display:grid;gap:8px;justify-items:center;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:4px solid var(--ink);border-radius:20px;background:var(--cr);color:var(--ink);text-align:center}.mn p{margin:0}.mn b{font-size:1.15em}.mn .btn{margin:0}
 .mnp{padding:.45em .9em;border-radius:12px;background:#f0b428;font-weight:800}.mnp.ya{animation:mnya .5s;background:#2f8a3e;color:#fff}@keyframes mnya{40%{transform:scale(1.14)}}
