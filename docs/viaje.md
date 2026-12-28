@@ -29,7 +29,7 @@ Clases: `.caja .bt .bt.rojo .min .dos .gran .cuenta .nota .prohi .caras .dib`.
 
 ## Mentir
 Con dos «¡Mentira!» lo apuntado no cuenta y quien lo apuntó pierde `Viaje.MIENTE` (1). En El asesino, si la víctima dice «sigo en pie», lo pierde quien apuntó esa muerte, en la Gala. Cambiado el 28, también para el 27.
-Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota. Ni el Diario ni la Gala cuentan quién ha muerto ni quién ha sido: solo quién gana la ronda. Antes sale `crimen()` (`viaje-asesino.js`), también a quien mata: 4,2 s, sin sonido, se salta tocando. Cada objeto tiene su dibujo y su forma de morir en `ARMAS`, en el orden de `OBJETOS`.
+Al apuntar una muerte, a la víctima le salta un aviso (`caes()`, en `viaje.js`) una vez; a nadie más se le nota. Ni el Diario ni la Gala cuentan quién ha muerto ni quién ha sido: solo quién gana la ronda. Antes sale `crimen()` (`viaje-asesino.js`), también a quien mata: 4,2 s, sin sonido, se salta tocando. Cada objeto tiene su dibujo y su forma de morir en `ARMAS`, en el orden de `OBJETOS`. La ronda del 28 empezada antes de las 12:30 se reinició (`REINICIA`): mismo apunte, otro número de ronda, y lo apuntado con el viejo no cuenta.
 
 ## El álbum
 Quien quita un sitio y lo vuelve a poner cobra 1 menos (`REPITE`); el núcleo avisa al juego de lo quitado con `quitado(s,e)`.

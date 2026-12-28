@@ -46,6 +46,12 @@ global.U={nom:p=>'N'+p,cara:()=>'',reglas:()=>'',tapa:(k,h,t)=>`{${k}}${t}`};con
 nota(J.ARMAS.length===J.OBJETOS.length&&J.ARMAS.every(a=>/^.+[cde]$/u.test(a)),'cada objeto tiene su dibujo y su forma de matar');
 /* cambio */
 {const{o,r}=empieza(),R=ro(o),a=R.l[0];pon(o,a,'cambia',[r,29],f(27,11));pon(o,a,'cambia',[r,28],f(27,11,1));const q=ro(o);nota(q.mi[a].o===29&&q.mi[a].v===R.mi[a].v,'el objeto se cambia una vez, con la misma víctima')}
+/* el reinicio del 28 */
+{let bien=true;for(let k=0;k<300;k++){const o=nuevo(),l=V.mezcla('re'+k,G).slice(0,3+k%5),r=pon(o,l[0],'empieza',l,f(28,10)),t=f(28,14),viejo=J.ronda({r:{i:r,l:[...l].sort((a,b)=>a-b)},l:[]},'ABCDEF'),q=ro(o,t);
+  pon(o,viejo.l[0],'mata',[r,viejo.mi[viejo.l[0]].v],f(28,11));pon(o,l[1],'gana',[r,l[0]],f(28,10,5));pon(o,l[1],'muere',[r],f(28,11,5));const z=ro(o,t);
+  if(!/^[0-9a-f]{12}$/.test(q.i)||q.i===r||q.l.length!==l.length||q.l.some(p=>q.mi[p].v===viejo.mi[p].v)||z.muertes.length||Object.keys(z.gana).length||JSON.stringify(z)!==JSON.stringify(q))bien=false;
+  pon(o,q.l[0],'mata',[q.i,q.mi[q.l[0]].v],f(28,13));if(ro(o,t).muertes.length!==1)bien=false}nota(bien,'la ronda del 28 se reinicia: otra víctima para todos, sin las muertes ni las apuestas de antes, y se puede jugar (300 rondas)');
+ const o=nuevo(),r=pon(o,2,'empieza',G,f(28,12,30));nota(ro(o,f(28,14)).i===r,'la que empiece después no se toca');const p=nuevo(),r2=pon(p,2,'empieza',G,f(27,10));nota(ro(p).i===r2,'ni la del 27')}
 /* final */
 {const{o,r}=empieza([2,3,4]),[a,b,c]=ro(o).l;pon(o,a,'mata',[r,b],f(27,12));pon(o,a,'mata',[r,c],f(27,13));nota(ro(o).fin&&ro(o).vivos[0]===a,'queda uno: se acaba la ronda');pon(o,a,'mata',[r,a],f(27,14));nota(ro(o).vivos.length===1,'nadie se mata a sí mismo');pon(o,b,'empieza',[2,3,4],f(27,15));nota(ro(o).fin,'solo una ronda al día');
  const g=gala(o);nota(g.pts[a]===5+5+10+10&&g.pts[b]===0,'dos muertes y último en pie: 20, más el Cuñado del Día');nota(!g.est.asesino.r&&g.resumen[0].escenas.length===1&&/la ronda de hoy/.test(g.resumen[0].escenas[0].html),'la Gala dice quién gana y deja sitio a la ronda siguiente');
@@ -62,6 +68,6 @@ for(const quien of['mata','muere']){const{o,r}=empieza(),l=ro(o).l;G.forEach((p,
  for(let k=0;k<16;k++){const q=ro(o),t=f(27,11)+az('t'+k,600)*6e4,p=q.l[az('p'+k,n)],c=az('c'+k,10);if(c<4)pon(o,p,'mata',[r,q.mi[p].v===p?q.l[0]:q.mi[p].v],t);else if(c<5)pon(o,p,'mata',[r,q.l[az('x'+k,n)]],t);else if(c<7)pon(o,p,'muere',[r],t);else if(c<9)pon(o,p,'niega',[r],t);else pon(o,p,'cambia',[r,az('o'+k,30)],t);
   const z=ro(o);vistas++;if(!z.vivos.length)mal++;if(z.vivos.length<2)continue;let x=z.vivos[0];const paso=new Set;while(!paso.has(x)){paso.add(x);x=z.mi[x].v}if(x!==z.vivos[0]||paso.size!==z.vivos.length||z.vivos.some(p=>z.mi[p].v===p||!z.vivo(z.mi[p].v)))mal++}}
  nota(!mal&&vistas===6400,'a nadie le toca nunca matarse a sí mismo ni a quien ya ha caído (6.400 situaciones)')}
-nota(J.OBJETOS.length===30&&new Set(J.OBJETOS).size===30&&!J.OBJETOS.some(x=>/servilleta|cuchara|tenedor|vaso|plato|pan$|botella|móvil/.test(x)),'30 objetos distintos, sin los que se cogen sin pensar');
+nota(J.OBJETOS.length===30&&new Set(J.OBJETOS).size===30&&!J.OBJETOS.some(x=>/mandarina|moneda|servilleta|cuchara|tenedor|vaso|plato|pan$|botella|móvil/.test(x)),'30 objetos distintos, sin los que se cogen sin pensar');
 const ev=(k,x)=>({i:ID(),k:'asesino.'+k,x,t:f(27,12)}),r0='00000000000a';nota(![ev('empieza',[2,3]),ev('empieza',[2,2,3]),ev('empieza',[0,2,3]),ev('empieza','234'),ev('mata',[r0,0]),ev('mata',[3,3]),ev('mata',null),ev('muere',0),ev('apuesta',[r0,0]),ev('apuesta',[r0,'2']),ev('apuesta',2),ev('gana',[r0,0]),ev('gana',[r0,'2']),ev('gana',2),ev('gana',[r0]),ev('muere',['<b>']),ev('cambia',[r0,99]),ev('cambia',[r0,'1'])].some(V.vale),'los datos raros no entran');
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

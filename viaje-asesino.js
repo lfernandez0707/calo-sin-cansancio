@@ -4,9 +4,9 @@
    Los puntos se pagan en la Gala, y antes ninguna pantalla puede contar una muerte que no sea la propia (ni cuántos quedan, ni que la ronda ha acabado).
    Antes de la primera muerte, cada uno apuesta en secreto por quién ganará la ronda. */
 (()=>{
- /* su número se guarda en los móviles: añadir solo por el final. Todos cuestan parecido: se consiguen en el hotel, en una tienda o en la calle, pero nadie los coge sin pensar
-    (nada de cubiertos, vasos, pan o servilletas, que en la mesa se pasan solos). Lista cambiada el 28, pedido por la familia */
- const OBJETOS=['un rollo de papel higiénico','un guante','una bufanda','un gorro','unas gafas de sol','un cargador','una hoja de árbol','una piedrecita','un mapa','un paraguas','una bolsa vacía','la tarjeta de la habitación','un bolígrafo','un calcetín limpio','un libro o una revista','un reloj','una pulsera o un collar','un jabón del hotel','una postal','un imán de recuerdo','unos auriculares','una batería externa','un tique de compra','un bote de crema','un cepillo de dientes','una mandarina','una pajita','una moneda','un pintalabios','un llavero'];
+ /* siempre 30, y su número se guarda en los móviles: no mover ninguno. Todos de dificultad media: cosas de uso personal que se llevan encima, están en el hotel o se compran al lado,
+    y que otra persona solo coge si le das un motivo. Nada de comida ni de lo que se coge sin pensar (monedas, tiques, cubiertos, vasos) ni cosas raras. Cambiada el 28, pedido por la familia */
+ const OBJETOS=['una libreta','un guante','una bufanda','un gorro','unas gafas de sol','un cargador','una camiseta','una baraja de cartas','un mapa','un paraguas','una mochila o un bolso','la tarjeta de la habitación','un bolígrafo','una cartera o un monedero','un libro o una revista','un reloj','una pulsera o un collar','un neceser','una postal','un imán de recuerdo','unos auriculares','una batería externa','una chaqueta','un bote de crema','una bolsa de tela','unas gafas o su funda','un adorno de Navidad','una goma del pelo','un pintalabios o un cacao','unas llaves'];
  const MATA=5,ULTIMO=10,FANTASMA=6,ACIERTA=[5,3,1],MINIMO=3;
  const nom=p=>typeof U==='undefined'?'P'+p:U.nom(p),cara=p=>typeof U==='undefined'?'':U.cara(p),B=p=>`<b>${nom(p)}</b>`,ID=/^[0-9a-f]{12}$/,persona=p=>Number.isInteger(p)&&Viaje.GENTE.includes(p),lista=l=>l.map(nom).join(', ').replace(/, ([^,]*)$/,' y $1');
  const hora=t=>{const d=new Date(t+36e5);return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0')};/* Zaragoza en diciembre: UTC+1 */
@@ -23,6 +23,9 @@
    if(e.k==='niega'||!vivo(v)||k<niega[v])return;const p=l.find(p=>vivo(p)&&mi[p].v===v);if(p===undefined||p===v||e.k==='mata'&&p!==e.p)return;
    muertes.push({p,v,o:mi[p].o,t:e.t});mi[p]={...mi[v]}});
   const vivos=l.filter(vivo);return{i:s.r.i,l,mi,muertes,vivos,vivo,cambio,niega,apuesta,gana,fin:vivos.length===1}}
+ /* la ronda del 28 empezada antes de las 12:30 se reinicia, pedido por la familia: mismas personas, otro número de ronda y, con él, otro círculo y otros objetos. Lo apuntado
+    en la de antes (muertes y apuestas) lleva el número viejo y ya no cuenta. A nadie le vuelve a tocar la víctima que tenía */
+ const REINICIA=[Date.UTC(2026,11,28,4),Date.UTC(2026,11,28,11,30)],otraVez=(i,l,cod)=>{const de=i=>ronda({r:{i,l},l:[]},cod).mi,a=de(i);let n;for(let k=0;k<200;k++){const z=Viaje.semilla([cod,'reinicia',i,k].join('/'));n=Array.from({length:12},()=>Math.floor(z()*16).toString(16)).join('');const b=de(n);if(l.every(p=>b[p].v!==a[p].v))break}return n};
  const mato=(r,p)=>r.muertes.filter(m=>m.p===p).length;
  /* quién apuntó cada muerte que luego se negó con «sigo en pie»: [[persona, veces]] */
  const falsas=s=>{const n={},l=s.l,ya=new Set;l.forEach((e,k)=>{if(e.k!=='niega')return;for(let j=k-1;j>=0;j--){const z=l[j];if(!ya.has(j)&&(z.k==='mata'&&z.x===e.p||z.k==='muere'&&z.p===e.p)){ya.add(j);n[z.p]=(n[z.p]||0)+1;return}}});return Object.entries(n).map(([p,k])=>[+p,k])};
@@ -36,7 +39,7 @@
  const cartel=p=>`<span class="as-cartel"><i>Se busca</i>${cara(p)}<b>${nom(p)}</b></span>`,filas=l=>`<ul class="as-fila">${l.map(p=>`<li>${cara(p)}<b>${nom(p)}</b></li>`).join('')}</ul>`;
  /* el crimen, en dibujos: el objeto de verdad acaba con la víctima. Lo ven ella y quien la mata, cada cual en su móvil, sin sonido para que nadie lo note.
     Un dibujo y una forma de morir por objeto, en el orden de OBJETOS: cae encima, sale disparado o se enrosca */
- const ARMAS=['🧻e','🧤e','🧣e','🧢e','🕶️d','🔌e','🍂e','🪨c','🗺️e','☂️d','🛍️e','💳d','🖊️d','🧦e','📖c','⌚d','📿e','🧼c','✉️d','🧲d','🎧e','🔋c','🧾e','🧴c','🪥d','🍊c','🥤c','🪙d','💄d','🗝️d'],MODO={c:['cae','¡PUM!'],d:['vuela','¡ZAS!'],e:['ata','¡CRAC!']};
+ const ARMAS=['📓c','🧤e','🧣e','🧢e','🕶️d','🔌e','👕e','🃏d','🗺️e','☂️d','🎒c','💳d','🖊️d','👛c','📖c','⌚d','📿e','👝c','✉️d','🧲d','🎧e','🔋c','🧥e','🧴c','🛍️c','👓d','🎄c','🎀e','💄d','🔑d'],MODO={c:['cae','¡PUM!'],d:['vuela','¡ZAS!'],e:['ata','¡CRAC!']};
  function crimen(v,o,fin){const a=ARMAS[o]||'🎁c',[modo,ruido]=MODO[a.slice(-1)],d=document.createElement('div');let ya=false;const acaba=()=>{if(ya)return;ya=true;d.remove();fin()};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
   d.className='as-crimen as-'+modo;d.setAttribute('aria-hidden','true');d.innerHTML=`<i class="as-foco"></i><div class="as-pobre">${cara(v)}<u>✕</u><u>✕</u></div><span class="as-arma">${a.slice(0,-1)}</span><b class="as-ruido">${ruido}</b><span class="as-alma">👻</span><p class="as-rotulo"><b>¡Fiambre!</b><small>${nom(v)}, con ${OBJETOS[o]}</small></p>`;
@@ -46,7 +49,7 @@
   tipos:{
    /* quienes juegan van en el apunte: así el círculo no cambia si entra alguien después */
    empieza:{vale:x=>Array.isArray(x)&&x.length>=MINIMO&&x.length<=Viaje.GENTE.length&&x.every(persona)&&new Set(x).size===x.length,
-    pasa(s,e,c){if(s.r)return;s.r={i:e.i,t:e.t,l:[...e.x].sort((a,b)=>a-b)};c.noticia(e,`ha empezado la ronda de El asesino: juegan ${lista(s.r.l)}. No cojas nada de nadie`)}},
+    pasa(s,e,c){if(s.r)return;const l=[...e.x].sort((a,b)=>a-b),re=e.t>=REINICIA[0]&&e.t<REINICIA[1];s.r={i:re?otraVez(e.i,l,c.cod):e.i,t:e.t,l};c.noticia(e,`ha empezado la ronda de El asesino${re?', y se ha reiniciado con otras víctimas y otros objetos':''}: juegan ${lista(l)}. No cojas nada de nadie`)}},
    /* [ronda, víctima]. Lo apunta quien mata. Secreto */
    mata:{vale:x=>Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&ID.test(x[0])&&persona(x[1]),
     pasa(s,e,c){if(!deHoy(s,e))return;const n=ronda(s,c.cod).muertes.length;mete(s,e,'mata',e.x[1]);if(ronda(s,c.cod).muertes.length<=n)s.l.pop()}},
