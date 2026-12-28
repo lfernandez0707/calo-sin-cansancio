@@ -1,0 +1,12 @@
+/* El quiz. Con el reloj en marcha se quita el título, para que las cuatro respuestas quepan sin bajar */
+.heroe:has(+.qz .qt){display:none}
+.j-quiz,.en-quiz{--jc:#7a3b5e;--jt:#fff8ef}
+.qz{gap:16px}.qz .ops .bt{min-height:62px}
+.qt{height:12px;border-radius:99px;background:#fff8ef40;overflow:hidden}.qt i{display:block;height:100%;border-radius:99px;background:var(--yel);transform-origin:0 50%;animation:qt linear both}@keyframes qt{to{transform:scaleX(0)}}
+.qs{display:grid;gap:6px;padding:16px 18px;border-radius:18px;background:var(--cr);color:var(--ink)}.qs b{font-size:1.3em;line-height:1.15}
+.qg{display:grid;gap:6px;margin:0;padding:0;list-style:none}.qg li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center}.qg .cara{width:40px;height:40px}.qg strong{font:400 1.6em/1 var(--tit)}
+.qp{display:grid;gap:12px;padding-top:16px;border-top:2px solid #17120e1f}.qp .gran{overflow-wrap:anywhere}.qp .bt{overflow-wrap:anywhere}.qp.ya{gap:4px;overflow-wrap:anywhere}
+.qa{display:flex;align-items:center;gap:10px;font-weight:700}.qa .cara{flex:none;width:36px;height:36px}.qa span{min-width:0}
+.qf{display:grid;gap:12px}.qf fieldset{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}.qf legend,.qf label{margin-bottom:8px;padding:0;font-weight:700}.qf label{margin:0}
+.qf textarea,.qf input[type=text]{min-height:50px;padding:10px 14px;font:600 17px/1.25 var(--txt);letter-spacing:0;text-align:left}.qf textarea{resize:none}.qr{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}.qf input[type=radio]{width:26px;height:26px;min-height:0;margin:0 9px;accent-color:var(--ink)}
+@media (max-height:700px){.fijo:has(~.qz .qt) .saltos{display:none}.qz:has(.qt){gap:10px}.qz .qt+.gran{font-size:1.25em}.qz .ops{gap:8px}.qz .ops .bt{min-height:52px}}

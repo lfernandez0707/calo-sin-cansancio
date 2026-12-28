@@ -45,6 +45,12 @@ Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2
 - La foto se amplía a toda pantalla (`Lupa`): dos dedos, dos toques o la rueda; con un dedo se mueve. Los gestos son eventos de puntero, con `touch-action:none`.
 - Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su emoji, el cuarto dato.
 
+## El quiz
+Desde el 28. `PREG`: diez preguntas de Zaragoza el 28 y otras diez el 29; la buena es siempre la 0 y cada persona las ve en otro orden (preguntas y respuestas). 1 punto por acierto, 20 segundos. Las del día se pierden al hacer la Gala.
+- `quiz.r` = [día, pregunta, respuesta], -1 si se acabó el tiempo. Vale la primera. La pregunta abierta y su hora se guardan en `calo-quiz`: recargar no da más tiempo.
+- `quiz.pon` = una pregunta propia por persona y día, con tres respuestas; `quiz.di` = contestarla. 2 puntos a quien acierta y 1 a quien la puso por cada fallo, 3 como mucho. No caducan hasta el final. No se pueden quitar.
+- Es un juego con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta.
+
 ## Los precios de La maldición
 Desde `SUBE` (28 de diciembre) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. La Maldición lleva `aparte:true`: sale en la barra de abajo y no en la pila ni en la fila de juegos. Su punto avisa cuando `tarjeta` dice `toca`.
 Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
