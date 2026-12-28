@@ -71,11 +71,52 @@ body{background:var(--jc,var(--teal));transition:background-color .35s}
 #hoja[open]{animation:abre .28s cubic-bezier(.3,1.4,.5,1)}@keyframes abre{from{transform:translateY(24px) scale(.94);opacity:0}}
 .nace img{animation:sube .6s .2s cubic-bezier(.3,1.6,.5,1) both}.ma-aviso .ma-dib img{animation:hechizo .9s .1s cubic-bezier(.3,1.5,.5,1) both}@keyframes hechizo{0%{transform:scale(.2) rotate(-200deg);opacity:0}70%{transform:scale(1.1) rotate(10deg);opacity:1}}
 .efecto{position:fixed;z-index:60;inset:0;pointer-events:none;overflow:hidden}
-.muerte{display:grid;place-items:center;background:#8f1810cc;animation:apaga 1.7s both}.muerte b{padding:.05em .35em .12em;border:8px solid var(--cr);border-radius:18px;color:var(--cr);font:400 min(15vw,84px)/1.1 var(--tit);animation:sello .4s .1s cubic-bezier(.3,1.5,.5,1) both}@keyframes sello{from{transform:scale(3) rotate(14deg);opacity:0}to{transform:rotate(-8deg)}}@keyframes apaga{0%{opacity:0}10%,72%{opacity:1}100%{opacity:0}}
+.muerte{display:grid;place-items:center;background:#8f1810cc;animation:apaga 1.7s both}.muerte b{padding:.05em .35em .12em;border:8px solid var(--cr);border-radius:18px;color:var(--cr);font:400 min(12.4vw,80px)/1.1 var(--tit);animation:sello .4s .1s cubic-bezier(.3,1.5,.5,1) both}@keyframes sello{from{transform:scale(3) rotate(14deg);opacity:0}to{transform:rotate(-8deg)}}@keyframes apaga{0%{opacity:0}10%,72%{opacity:1}100%{opacity:0}}
 .telon i{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 88%,#00000055),repeating-linear-gradient(90deg,#8f1810 0 18px,#a51d13 18px 34px,#7c130c 34px 46px);border-bottom:14px solid var(--yel);animation:corre 1.4s .45s cubic-bezier(.6,0,.3,1) both}.telon i:first-child{left:0;transform-origin:0 0}.telon i:last-child{right:0;transform-origin:100% 0}@keyframes corre{to{transform:scaleX(.03)}}
 .gala.nueva>*{animation:entra .4s both}.gala.nueva>:nth-child(2){animation-delay:.1s}.gala.nueva>:nth-child(3){animation-delay:.22s}.gala.nueva>.gp{animation-delay:.5s}.gala.nueva>.dos,.gala.nueva>.nota{animation:none}@keyframes entra{from{opacity:0;transform:translateY(16px)}}
-/* fondo: rayos de feria muy suaves, quietos detrás de todo */
-body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(circle at 50% 0,#0000 30%,#1b120c59),repeating-conic-gradient(from 0deg at 50% -8%,#ffffff12 0 7deg,#0000 0 14deg);pointer-events:none}
+/* fondos: dibujos quietos detrás de todo. El de dentro va en gris y coge el color de cada juego */
+body::before{content:"";position:fixed;z-index:-1;inset:0;background:url(img/viaje/f-noche.webp) 50% 100%/cover;mix-blend-mode:luminosity;opacity:.55;pointer-events:none}
+.fuera{background:#1f6f78}.fuera::before{background-image:url(img/viaje/f-entrada.webp);mix-blend-mode:normal;opacity:1}
 .sube{display:flex;justify-content:space-between;align-items:end;margin-bottom:-34px}.sube .atras{margin-bottom:26px}.sube img{display:block;position:relative;z-index:1;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 3px 0 #1b120c73);}.sube.nueva img{animation:asoma .5s cubic-bezier(.3,1.5,.5,1) both}.sube+.caja{padding-top:26px}@keyframes asoma{from{transform:translateY(46px) scale(.7);opacity:0}}
 .maleta .dib em{font-size:min(6vw,1.6em)}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+.gala:not(.rey){background:linear-gradient(#3a0806a6,#3a080680) ,url(img/viaje/f-teatro.webp) 50% 50%/100% 100%,#5b0f0a}
+.baul{border-width:3px;padding:52px 26px 30px;background:url(img/viaje/f-maleta.webp) 50%/100% 100%,#ecd6a2;box-shadow:0 4px 0 var(--ink)}.baul::before{display:none}
+/* ==== menú: seis carteles a la vez ==== */
+#app{padding-bottom:calc(104px + env(safe-area-inset-bottom));gap:12px}.barra{min-height:36px;margin:-4px 0 -6px}.yo .cara{width:60px;height:60px}
+.juegos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.jg[class*=" j-"]{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:2px;justify-items:center;align-items:start;min-height:0;padding:5px 7px 8px;text-align:center;overflow:visible;border-radius:18px;background:radial-gradient(circle at 50% 30%,#fff6dc59,#0000 46%),repeating-conic-gradient(from 0deg at 50% 30%,#ffffff14 0 12deg,#0000 0 24deg) var(--jc);background-color:var(--jc);color:var(--cr)}
+.jg[class*=" j-"] .jd{align-self:auto;display:block;border:0;background:none}.jg[class*=" j-"] .jd img{width:54px;height:54px;filter:drop-shadow(0 2px 0 #1b120c80)}
+.jg[class*=" j-"]>span:last-child{padding:0}.jg[class*=" j-"] b{font-size:min(4.3vw,21px);line-height:1.02;color:var(--cr);overflow-wrap:break-word}
+.jg[class*=" j-"] small{grid-column:1/-1;align-self:start;margin:0;font-size:min(3.75vw,16px);line-height:1.13;min-height:0;text-wrap:balance}
+.jg.toca[class*=" j-"]{border-color:var(--ink);outline:4px solid var(--yel);outline-offset:-1px}
+.ya{position:absolute;top:-10px;right:5px;padding:.08em .5em .14em;border:3px solid var(--ink);border-radius:99px;background:var(--yel);color:var(--ink);font:800 13px/1.25 var(--txt);transform:rotate(3deg)}
+.tira{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border:4px solid var(--ink);border-radius:18px;background:var(--red);color:var(--cr);text-align:left;box-shadow:0 5px 0 var(--ink)}.tira img{display:block;width:52px;height:52px;object-fit:contain}.tira b{display:block;font:400 1.05em/1.1 var(--tit);color:var(--yel)}.tira small{display:block;font-size:.86em;line-height:1.15}.doble{padding:8px 12px;font-size:.92em}
+/* ==== barra de abajo con iconos ==== */
+#abajo{gap:4px;padding-top:0;border-top:4px solid var(--ink);background:var(--card)}
+#abajo button{position:relative;display:grid;justify-items:center;align-content:end;gap:1px;min-height:68px;padding:0 0 5px;border-radius:0;color:var(--ink);font-size:min(3.55vw,15px)}
+.ni{position:relative;display:grid;place-items:center;width:46px;height:42px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.ni img{width:38px;height:38px;object-fit:contain}
+#abajo [aria-current]{background:none;color:var(--red)}#abajo [aria-current] .ni{width:58px;height:58px;margin-top:-20px;border:4px solid var(--ink);border-radius:50%;background:var(--yel);transform:translateY(-3px)}#abajo [aria-current] .ni img{width:42px;height:42px}
+.ni i{position:absolute;top:-3px;right:-6px;min-width:22px;height:22px;padding:0 5px;border:2px solid var(--ink);border-radius:99px;background:var(--red);color:var(--cr);font:800 13px/18px var(--txt);text-align:center}.ni .pun{right:0;min-width:16px;width:16px;height:16px;padding:0}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* ==== el Diario ==== */
+.diario{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px;padding:16px 14px 18px;border:4px solid var(--ink);border-radius:6px;background:linear-gradient(#fff8e2,#f3e4bb);box-shadow:5px 6px 0 -1px #e3cf9b,5px 6px 0 3px var(--ink)}
+.diario header{padding-bottom:8px;border-bottom:6px double var(--ink);text-align:center}.diario header small{font-size:.8em;font-weight:800;color:var(--mut)}.diario header h2{margin:2px 0;color:var(--ink);font-size:min(5.4vw,32px);line-height:1.05;white-space:nowrap}.diario header p{font-size:.9em;font-style:italic}
+.filtro{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:5px}.filtro button{display:grid;place-items:center;min-height:44px;padding:2px;border:3px solid #0000;border-radius:12px;background:var(--jc,var(--teal));color:var(--cr);font-weight:800;font-size:.86em}.filtro button:first-child{padding:2px 9px}.filtro img{width:100%;max-width:36px;height:34px;object-fit:contain}.filtro [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--yel)}.filtro :disabled{opacity:.35;filter:grayscale(1)}
+.portada{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--ink)}.portada .foto{position:relative;display:grid;place-items:center;height:112px;border:3px solid var(--ink);border-radius:4px;background:radial-gradient(circle at 50% 50%,#fff6dc80,#0000 60%),repeating-conic-gradient(from 0deg at 50% 50%,#ffffff1f 0 10deg,#0000 0 20deg) var(--jc,var(--teal));transform:rotate(-2deg)}.portada .foto>img:first-child{width:90px;height:90px;object-fit:contain}.portada .cara{position:absolute;right:-9px;bottom:-9px;width:48px;height:48px;border:3px solid var(--ink);background:var(--cr)}
+.portada small{font-weight:800;color:var(--red);font-size:.82em}.portada h3{margin:2px 0 0;font:800 1.14em/1.14 var(--txt);text-wrap:pretty}.portada .pie{grid-column:1/-1}.portada.fuera h3{text-decoration:line-through;opacity:.6}.portada .pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:.88em}.portada .pie:empty{display:none}
+.diario h4{margin:4px 0 -4px;font:400 1.1em var(--tit);color:var(--red)}
+.diario .noti li{grid-template-columns:50px minmax(0,1fr) auto;align-items:start;padding:11px 0}.quien{position:relative;width:48px}.quien i{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--jc,var(--teal))}.quien i:empty{display:none}.quien i img{width:21px;height:21px;object-fit:contain}
+.noti li.nueva{background:linear-gradient(90deg,#f0b42866,#f0b42800);box-shadow:-14px 0 0 #f0b42866}.noti li>div{display:grid;gap:5px;justify-items:start}
+.chapa{padding:.02em .42em .08em;border:3px solid var(--ink);border-radius:10px;background:#cfe6b9;font:400 1.02em/1.3 var(--tit)}.chapa.mal{background:#ffc9ba}.nulo{color:var(--red)}
+.duda{display:inline-flex;align-items:center;gap:5px;min-height:44px;background:#fffdf2}.duda img{width:26px;height:26px}
+.vacio{display:grid;gap:10px;justify-items:center;padding:14px 0;text-align:center}.vacio img{width:130px}
+.muerte>div{display:grid;justify-items:center}.muerte img{width:min(40vw,190px);animation:bota .6s .2s both}
+@media (min-width:480px){.juegos{gap:18px 16px}.jg[class*=" j-"] .jd img{width:92px;height:92px}}
+.maleta .dib img{filter:brightness(0) opacity(.2)}.maleta .si .dib img{filter:none}.maleta .dib:has(img) em{display:none}.baul .maleta>div:not(.si) b{color:var(--mut)}
+.sig{font-size:min(3.9vw,17px)}
+.fuera .cartel{background:#1f6f78d1}.nuevo{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 14px}.nuevo p{font-size:.92em;line-height:1.2}.nuevo b{display:block}.nuevo .bt{width:auto;font-size:.95em}
+.fuera #app:has(.cartel){min-height:100vh;align-content:start}
+.diario header small{font-size:min(3.5vw,15px);white-space:nowrap}
+/* móviles bajos: los seis juegos caben sin deslizar */
+@media (max-height:720px) and (max-width:479px){#app{gap:9px}.juegos{gap:11px 9px}.jg[class*=" j-"]{padding:3px 6px 6px;gap:1px}.jg[class*=" j-"] .jd img{width:44px;height:44px}.jg[class*=" j-"] b{font-size:min(4.1vw,19px)}.jg[class*=" j-"] small{font-size:min(3.6vw,15px);line-height:1.1}.yo .cara{width:52px;height:52px}}

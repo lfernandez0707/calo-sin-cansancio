@@ -28,7 +28,7 @@ const Gala=(()=>{
  /* en la lista de juegos: avisa de que ya se puede hacer, o de que hay una sin ver */
  const hoyDoble=()=>C.d===2&&!C.fin?'<p class="doble">Hoy todo vale doble: se suma en la Gran Final.</p>':'';
  function aviso(){const u=C.resumen[C.cerrados-1],sin=u&&mano()!==String(u.d);
-  return hoyDoble()+(sin?`<button class="jg toca" data-a="gala.ver" data-x="${u.d}"><span class="jd">${U.dib('gala')}</span><span><b>${TITULO[u.d]}</b><small>Ya se ha destapado todo. Mira qué ha pasado.</small></span></button>`:!C.fin&&hora()&&C.gente.length>1?`<button class="jg" data-a="ve" data-x="gala"><span class="jd">${U.dib('gala')}</span><span><b>${TITULO[C.d]}</b><small>Cuando estéis todos en la mesa, empezadla.</small></span></button>`:'')}
+  return hoyDoble()+(sin?`<button class="tira toca" data-a="gala.ver" data-x="${u.d}"><span class="jd">${U.dib('gala')}</span><span><b>${TITULO[u.d]}</b><small>Ya se ha destapado todo. Mira qué ha pasado.</small></span></button>`:!C.fin&&hora()&&C.gente.length>1?`<button class="tira" data-a="ve" data-x="gala"><span class="jd">${U.dib('gala')}</span><span><b>${TITULO[C.d]}</b><small>Cuando estéis todos en la mesa, empezadla.</small></span></button>`:'')}
  /* lo mejor del viaje: en cada juego, quien más puntos ha sacado con él */
  const MEJOR=[['asesino','Más peligroso'],['reliquia','Manos más largas'],['mision','Don de gentes'],['maldito','Más sufrido'],['miente','Más cuñado'],['album','Mejor turista']];
  const mejores=()=>MEJOR.map(([j,t])=>{const n={};C.resumen.forEach(r=>r&&r.movs.forEach(m=>{if(m.j===j&&m.n>0)n[m.p]=(n[m.p]||0)+m.n}));const m=Math.max(0,...Object.values(n));return m?[t,Object.keys(n).map(Number).filter(p=>n[p]===m)]:null}).filter(Boolean);
@@ -62,4 +62,4 @@ const Gala=(()=>{
   ver(x){dia=+x;n=0;apuntaVista(dia);telon();U.ve('gala');n=0;ult='';U.pinta()},
   sigue(){const l=lista(C.resumen[dia]);n=n>=l.length-1?-1:n+1;U.pinta();scrollTo(0,0);if(navigator.vibrate)navigator.vibrate(20)},
   atras(){n=Math.max(0,n-1);U.pinta()}};
- return{pantalla,aviso,haz,sal(){n=-1},puesta:()=>n>=0}})();
+ return{pantalla,aviso,haz,sal(){n=-1},puesta:()=>n>=0,/* hay una sin ver, o ya se puede empezar la de hoy */toca:()=>{const u=C.resumen[C.cerrados-1];return u&&mano()!==String(u.d)||!C.fin&&hora()&&C.gente.length>1}}})();
