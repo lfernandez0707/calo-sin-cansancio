@@ -106,7 +106,7 @@
   const fl=flechas.map(([p,a],i)=>{const[x,y]=xy[p],[u,w]=a?xy[a]:[50,48],d=Math.hypot(u-x,w-y)||1,f=10/d,h=(a?12:17)/d;return'<path style="--i:'+i+'" d="M'+[x+(u-x)*f,y+(w-y)*f].map(n=>n.toFixed(1))+'L'+[u-(u-x)*h,w-(w-y)*h].map(n=>n.toFixed(1))+'" marker-end="url(#mi-p)" pathLength="1"/>'}).join('');
   return'<div class="mi-mesa n'+l.length+'"><i class="mi-tabla"></i>'+(fl?'<svg viewBox="0 0 100 100" aria-hidden="true"><marker id="mi-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>'+fl+'</svg>':'')
    +l.map(p=>{const o=cara(p),h=U.cara(p)+'<b>'+U.nom(p)+'</b>'+(o.b||''),s='style="left:'+xy[p][0].toFixed(1)+'%;top:'+xy[p][1].toFixed(1)+'%"';return o.a?'<button class="mi-p '+(o.c||'')+'" '+s+' data-a="miente.'+o.a+'" data-x="'+o.x+'" aria-pressed="'+!!o.si+'"'+(o.t?' aria-label="'+o.t+'"':'')+'>'+h+'</button>':'<span class="mi-p '+(o.c||'')+'" '+s+'>'+h+'</span>'}).join('')+'<div class="mi-centro">'+centro+'</div></div>'}
- const fichas=n=>'<i class="mi-fi" aria-label="'+(PREGUNTAS-n)+' preguntas por hacer">'+[...Array(PREGUNTAS).keys()].map(k=>'<u class="'+(k<PREGUNTAS-n?'':'ya')+'">?</u>').join('')+'</i>';
+ const fichas=n=>'<i class="mi-fi" aria-label="'+(PREGUNTAS-n)+' preguntas por hacer">'+[...Array(PREGUNTAS).keys()].map(k=>'<u class="'+(k<PREGUNTAS-n?'':'mi-ya')+'">?</u>').join('')+'</i>';
  const carta=(r,p)=>{const S=SITUACIONES[r.s],no=r.q===0||r.q===p,[f,x]=apoyo(r,p);
   return'<div class="mi-carta"><div class="mi-nube"><small>Lo que ha pasado</small><h2>'+(no?'No tienes ni idea':S[0])+'</h2><p>'+(no?'Una pista: '+S[5][0].toLowerCase()+S[5].slice(1)+' Disimula.':S[4])+'</p></div><i></i><i></i>'+U.cara(p)+'<div class="mi-ayuda"><p><small>Si no sabes qué decir</small>«'+f+'»</p><p><small>Si te preguntan</small>«'+x+'»</p></div></div><button class="bt rojo" data-a="cierra">Ya está. Esconder</button>'};
  const presta=(r,yo)=>como===null?'<button class="min" data-a="miente.presta">Alguien está sin conexión</button>':'';
@@ -114,7 +114,7 @@
 
  function habla(s,r,p){
   const vi=s.vi[r.i]||{},pr=s.pr[r.i]||{},falta=r.g.filter(q=>!vi[q]),mias=PREGUNTAS-(pr[p]||0),em=empieza(r);
-  return'<section class="caja mi-ronda"><button class="mi-sobre'+(vi[p]?' ya':'')+'" data-a="miente.mira"><span>'+U.dib('secreto')+'</span><b>'+(vi[p]?'Verlo otra vez':'Mira lo que ha pasado')+'</b><small>Que no lo vea nadie</small></button>'
+  return'<section class="caja mi-ronda"><button class="mi-sobre'+(vi[p]?' mi-ya':'')+'" data-a="miente.mira"><span>'+U.dib('secreto')+'</span><b>'+(vi[p]?'Verlo otra vez':'Mira lo que ha pasado')+'</b><small>Que no lo vea nadie</small></button>'
    +mesa(r.g,p,falta.length?'<b>Mirad todos el móvil</b><small>'+(falta.length===1?'Falta '+U.nom(falta[0]):'Faltan '+falta.length)+'</small>':'<b>Empieza '+U.nom(em)+'</b><small>Luego, quien quiera</small>',q=>({c:(vi[q]?'':'gris')+(!falta.length&&q===em?' foco':''),b:fichas(pr[q]||0)}))
    +(mias?'<button class="bt mi-pre" data-a="miente.pregunta"><u>?</u><span>Gastar una pregunta<small>'+(mias===1?'Te queda una':'Tienes '+mias)+'. Hazla en voz alta a quien quieras</small></span></button>':'<p class="cuenta">Ya no te quedan preguntas. Ahora, a aguantar las de los demás.</p>')
    +'<button class="bt rojo" data-a="miente.senala">¡A señalar!</button>'+presta(r)+'</section>'}
