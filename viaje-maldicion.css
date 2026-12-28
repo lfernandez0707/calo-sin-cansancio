@@ -56,3 +56,5 @@
 /* elegir entre tres o escribirla */
 .ma-tres button{grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}.ma-tres .ma-ico{font-size:46px}.ma-tres small{display:block;margin-top:3px;font-size:.88em;line-height:1.25}#hoja .ma-tres .ma-mia{background:#0000;border:2.5px dashed currentColor}
 .ma-form{display:grid;gap:8px}.ma-form label{margin-top:6px;font-weight:700}.ma-form small{font-size:.86em;line-height:1.25;opacity:.75}.ma-form textarea{min-height:50px;padding:10px 14px;font:600 17px/1.25 var(--txt);text-align:left;resize:none}
+/* a quién más se le oculta la norma */
+.ma-aq{margin:18px 0 4px;font-size:1.15em}.ma-ocu{margin:12px 0 18px}.ma-ocu small{font-size:.82em}.ma-ocu [aria-pressed=true]{background:#17120e;color:#f3ead2;box-shadow:0 0 0 3px #e3b45c}.ma-ocu [aria-pressed=true] .cara{filter:grayscale(1) brightness(.6)}

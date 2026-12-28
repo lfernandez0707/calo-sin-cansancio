@@ -1,0 +1,13 @@
+/* La Maldición: ocultar la norma a más gente, con cuatro móviles.   node pruebas/viaje-maldicion-oculta.mjs [carpeta de capturas] */
+import{arranca,pausa}from './viaje-moviles.mjs';const o=await arranca({n:4,dir:process.argv[2],hora:Date.UTC(2026,11,28,18,30)}),{ms,toca,nota,cabe,foto}=o,ve=(m,v)=>m.js(`HAZ.cierra();HAZ.ve('${v}');0`);
+/* ocultar la norma a alguien más: lo elige quien la echa */
+for(const x of ms)await x.js('Viaje.SALIDA=60;C=saca();pinta();0');
+{const yo=await ms[0].js('V.yo'),ids=await Promise.all(ms.map(x=>x.js('V.yo'))),[a,q,r]=JSON.parse(await ms[0].js("JSON.stringify((l=>[l.find(p=>p!==C.est.maldito.ult),...l.filter(p=>p!==l.find(p=>p!==C.est.maldito.ult))])(C.gente.filter(p=>p!==V.yo)))"));
+ await ms[0].js('Viaje.SALIDA=60;C=saca();0');await ve(ms[0],'maldito');await toca(ms[0],'[data-a="maldito.carta"]');await toca(ms[0],'.ma-tres button');await toca(ms[0],`[data-a="maldito.a"][data-x$="|${a}"]`);await toca(ms[0],`.ma-ocu [data-x="${q}"]`);await cabe(ms[0],'ocultar');await foto(ms[0],'ocultar');
+ await toca(ms[0],`.ma-ocu [data-x="${r}"]`);nota(await ms[0].js("document.querySelectorAll('.ma-ocu [aria-pressed=true]').length")===1,'no deja quedarse sin cómplices');await toca(ms[0],'#hsi');await pausa(1800);await cabe(ms[0],'echada con oculto');await foto(ms[0],'ocultar-echada');
+ const mq=ms[ids.indexOf(q)],mr=ms[ids.indexOf(r)],mv=ms[ids.indexOf(a)],viva="Object.values(C.est.maldito.N).find(m=>m.fin==='')";nota(await ms[0].js(`JSON.stringify(${viva}.o)`)===`[${q}]`,'se guarda a quién se la ocultan');
+ for(const x of[mq,mr,mv])await x.hasta(`!!${viva}`,15000);const sec=await ms[0].js("document.querySelector('.ma-norma p').textContent");
+ await mq.js("HAZ.cierra();HAZ.ve('juegos');0");await mq.di('Page.bringToFront');await pausa(1200);await cabe(mq,'aviso a oscuras');await foto(mq,'oscuras-aviso');nota(await mq.js("!document.querySelector('#hoja [data-a=\"maldito.mira\"]')"),'el aviso no ofrece ver la norma');
+ for(const[x,n]of[[mq,'oscuras'],[mr,'complice-o'],[mv,'victima-o']]){await ve(x,'maldito');await x.js("document.querySelectorAll('.reglas').forEach(d=>d.open=true);0");await cabe(x,n);await foto(x,n,true)}
+ nota(!(await mq.js("document.body.textContent")).includes(sec)&&await mq.js("!document.querySelector('[data-a=\"maldito.pilla\"],[data-a=\"maldito.mira\"]')&&$('app').textContent.includes('tampoco te lo cuentan')"),'a quien se la ocultan no le sale la norma por ningún lado');nota(await mr.js("!!document.querySelector('[data-a=\"maldito.mira\"]')&&$('app').textContent.includes('Tampoco la sabe')"),'el cómplice puede verla y sabe a quién no contársela')}
+await o.acaba();
