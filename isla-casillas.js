@@ -4,10 +4,11 @@
    En isla-casillas.css el estado sin animación es el final de cada escena. */
 const Casillas=(()=>{
  const I=IslaMotor,veces=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),cas=n=>n===1?'1 casilla':n+' casillas',M=I.MAQUINA;
- const TIT={juntos:'El trineo compartido',doble:'Doble o nada',nevada:'La nevada',trueque:'El trueque',cepo:'La trampa',cinta:'Cinta rápida',maquina:'Máquina de regalos'};
+ const TIT={juntos:'El trineo compartido',doble:'Doble o nada',nevada:'La nevada',trueque:'El trueque',cepo:'La trampa',cinta:'Cinta rápida',maquina:'Máquina de regalos',canon:'El cañón',marea:'La marea',teleferico:'El teleférico',alud:'El alud'};
  const LEY={juntos:`Eliges equipo y avanzáis ${I.JUNTOS} los dos`,doble:'Te plantas o tiras: par, repites avance; impar, vuelves atrás',nevada:'La ronda siguiente, un solo dado normal para todos',trueque:'Cambias tu próximo dado de premio con quien elijas',
-  cepo:`Se esconde más adelante: el primero que caiga, atrás ${I.CEPO}`,cinta:'Te lleva a la siguiente casilla especial',maquina:`Tres cajas: avanza ${M.mas}, atrás ${-M.menos} o repite tirada`};
- const COL={juntos:'#b8432f',doble:'#24344d',nevada:'#5aa9c9',trueque:'#96651c',cepo:'#54632b',pillado:'#54632b',cinta:'#d9681d',maquina:'#a3346b'};
+  cepo:`Se esconde más adelante: el primero que caiga, atrás ${I.CEPO}`,cinta:'Te lleva a la siguiente casilla especial',maquina:`Tres cajas: avanza ${M.mas}, atrás ${-M.menos} o repite tirada`,
+  canon:`Sales disparado: avanza de ${I.CANON[0]} a ${I.CANON[1]}`,marea:`Todos avanzan ${I.MAREA[0]}, menos quien va primero: atrás ${I.MAREA[1]}`,teleferico:`Te sube hasta quien va justo delante, de ${I.TELE[0]} a ${I.TELE[1]}`,alud:`Atrás ${I.ALUD} a todos los que van por delante`};
+ const COL={juntos:'#b8432f',doble:'#24344d',nevada:'#5aa9c9',trueque:'#96651c',cepo:'#54632b',pillado:'#54632b',cinta:'#d9681d',maquina:'#a3346b',canon:'#3a4152',marea:'#1b7f96',teleferico:'#b3262e',alud:'#6f8fae'};
  const cepo='<path d="M-11-4Q-10 9 0 9T11-4L7.500 2 4-4 0 3-4-4-7.500 2Z" fill="#fff6dc" stroke-width="1.600"/><path d="M-4-9H4" fill="none" stroke-width="2.600"/><circle cy="-9" r="2.600" fill="#fff6dc" stroke="none"/>';
  const ICO={
   juntos:'<path d="M-9 3H8M-6 3v5M5 3v5M-11 8H9q4 0 3-5" fill="none" stroke-width="2.800"/><g fill="#fff6dc" stroke="none"><circle cx="-5" cy="-6" r="3.200"/><circle cx="3.500" cy="-6" r="3.200"/><path d="M-9 2a4 4 0 0 1 8 0ZM-.5 2a4 4 0 0 1 8 0Z"/></g>',
@@ -16,7 +17,11 @@ const Casillas=(()=>{
   trueque:'<rect x="-11" y="-9" width="9" height="9" rx="2" fill="#f7bf2f" stroke="none"/><rect x="2" y="0" width="9" height="9" rx="2" fill="#cfd6dc" stroke="none"/><path d="M1-7q7-1 7 4M-1 7q-7 1-7-4" fill="none" stroke-width="2.600"/>',
   cepo,pillado:cepo,
   cinta:'<rect x="-11" y="2" width="22" height="7" rx="3.500" fill="none" stroke-width="2.600"/><path d="M-9-5h5M-3-9 3-4-3 1M4-9l6 5-6 5" fill="none" stroke-width="2.800"/>',
-  maquina:'<rect x="-9" y="-2" width="18" height="11" rx="2" fill="#fff6dc" stroke="none"/><path d="M-6-2v-6H6v6" fill="none" stroke-width="2.800"/><path d="M-4 3.500H4" stroke="#a3346b" stroke-width="3"/><path d="M9 1h3v-5" fill="none" stroke-width="2.400"/>'};
+  maquina:'<rect x="-9" y="-2" width="18" height="11" rx="2" fill="#fff6dc" stroke="none"/><path d="M-6-2v-6H6v6" fill="none" stroke-width="2.800"/><path d="M-4 3.500H4" stroke="#a3346b" stroke-width="3"/><path d="M9 1h3v-5" fill="none" stroke-width="2.400"/>',
+  canon:'<path d="M-9 3 5-7l5 6-14 9Z" fill="#fff6dc" stroke-width="1.600"/><circle cx="-4" cy="6" r="4.600" fill="#3a4152" stroke-width="2.600"/><path d="M8-10l1.500-2M12-6l2-1" stroke-width="2.200"/>',
+  marea:'<path d="M-11 6q4-4 7.500 0t7.500 0 7 0" fill="none" stroke-width="2.800"/><path d="M-10 0Q-6-11 3-10q8 1 7 8-4-5-7-2-2 3 1 4Z" fill="#fff6dc" stroke-width="1.600"/>',
+  teleferico:'<path d="M-11-6 11-11" fill="none" stroke-width="2.400"/><path d="M0-8.500V-3" stroke-width="2.400"/><path d="M-8-3H8V7q0 2-2 2H-6q-2 0-2-2Z" fill="#fff6dc" stroke="none"/><path d="M-5 0h4v4h-4ZM1 0h4v4H1Z" fill="#b3262e" stroke="none"/>',
+  alud:'<circle cx="3" cy="2" r="7.500" fill="#fff6dc" stroke="none"/><path d="M0 0q3-3 6 0" stroke="#6f8fae" fill="none" stroke-width="2"/><path d="M-11-9l5 4M-11-2l4 2M-11 6l4-1" fill="none" stroke-width="2.600"/>'};
  const mia=t=>!!ICO[t],hayFabrica=n=>n>=80;
  const dado=v=>`<b class="cldd">${v}</b>`;
 
@@ -30,9 +35,13 @@ const Casillas=(()=>{
    cepo:[TIT.cepo,c.pon?`Queda escondida más adelante. El primero que caiga vuelve ${I.CEPO} casillas atrás. ¿Dónde está? No se dice.`:'No queda sitio para esconderla: avanza 1 casilla.'],
    pillado:['¡Una trampa!',`${c.de===I.actual(s)?'Era la suya':s.f.some(f=>f.id===c.de)?`La había puesto ${quien(c.de).n}`:'Estaba escondida aquí'}. Atrás ${cas(I.CEPO)}.`],
    cinta:[TIT.cinta,'Le lleva hasta la siguiente casilla especial.'],
-   maquina:[TIT.maquina,`Tres cajas cerradas. En una, avanza ${M.mas}; en otra, atrás ${-M.menos}${c.cajas&&!c.cajas.includes('otra')?'':', y en otra, repite tirada'}.`]}[c.t]||['',''])}
+   maquina:[TIT.maquina,`Tres cajas cerradas. En una, avanza ${M.mas}; en otra, atrás ${-M.menos}${c.cajas&&!c.cajas.includes('otra')?'':', y en otra, repite tirada'}.`],
+   canon:[TIT.canon,`¡Fuego! ${yo} sale volando y avanza ${cas(c.q||0)}.`],
+   teleferico:[TIT.teleferico,c.con?`Sube ${cas(c.q||0)}, en busca de ${quien(c.con).n}.`:`Va en cabeza: solo sube ${cas(c.q||0)}.`],
+   marea:[TIT.marea,(c.l||[]).length?`Todos avanzan ${I.MAREA[0]}, menos quien va primero: ${(c.l||[]).map(i=>quien(i).n).join(' y ')}, atrás ${I.MAREA[1]}.`:`Vais todos a la par: avanzáis ${I.MAREA[0]}.`],
+   alud:[TIT.alud,(c.l||[])[0]===I.actual(s)?`No hay nadie delante, así que le cae encima: atrás ${cas(I.ALUD)}.`:`Se lleva atrás ${cas(I.ALUD)} a quien va por delante: ${(c.l||[]).map(i=>quien(i).n).join(', ').replace(/, ([^,]*)$/,' y $1')}.`]}[c.t]||['',''])}
  /* al caer siempre se lee qué pasa cuando no es evidente; en las que se elige lo explica la pantalla siguiente */
- const siempre=c=>c.t==='pillado'||c.t==='nevada'||['trueque','cepo','juntos'].includes(c.t)&&!c.ops&&!c.pon;
+ const siempre=c=>['canon','marea','teleferico','alud'].includes(c.t)||c.t==='pillado'||c.t==='nevada'||['trueque','cepo','juntos'].includes(c.t)&&!c.ops&&!c.pon;
 
  /* ---- elegir, en la tele. x: {yo, tira, op:[{id,n,c,cara}], cuenta} ---- */
  const caja=(i,k='',c='')=>`<div class="clca c${i} ${c}" style="--i:${i}"><i class="lo"></i><i class="cu"></i><i class="tp"></i><b>${i+1}</b>${k?`<strong>${k}</strong>`:''}</div>`;
@@ -64,7 +73,8 @@ const Casillas=(()=>{
   const c=s.c||{};if(!mia(c.t))return false;
   if(p==='casilla'){({juntos:()=>[784,988,784,988,1175].forEach((f,i)=>tone(f,.09,'square',.05,i*.11)),doble:()=>drumroll(.8),nevada:()=>{hit(0,.5,1.3,3800);[1568,1319,1175,988].forEach((f,i)=>tone(f,.4,'sine',.12,.1+i*.2))},
     trueque:()=>{tone(523,.15,'triangle',.18);tone(784,.15,'triangle',.18,.12);tone(523,.2,'triangle',.18,.24)},cepo:()=>[330,294,330,262].forEach((f,i)=>tone(f,.13,'triangle',.18,i*.17)),pillado:()=>{hit(0,.9,.12,2600);tone(196,.4,'sawtooth',.13,.1);tone(147,.5,'sawtooth',.13,.3)},
-    cinta:()=>{for(let i=0;i<8;i++)hit(i*.1,.25,.05,700+i*160)},maquina:()=>{for(let i=0;i<6;i++)hit(i*.14,.35,.07,i%2?420:900);tone(1047,.35,'triangle',.18,.9)}}[c.t])();return true}
+    cinta:()=>{for(let i=0;i<8;i++)hit(i*.1,.25,.05,700+i*160)},maquina:()=>{for(let i=0;i<6;i++)hit(i*.14,.35,.07,i%2?420:900);tone(1047,.35,'triangle',.18,.9)},
+    canon:()=>{for(let i=0;i<6;i++)hit(i*.12,.18,.05,3200);hit(.9,1,.5,240);tone(70,.6,'sine',.35,.9)},marea:()=>{hit(0,.5,1.2,700);hit(.5,.7,1,1400)},teleferico:()=>[392,494,587,784].forEach((f,i)=>tone(f,.22,'triangle',.15,i*.2)),alud:()=>{hit(0,.6,1.3,180);tone(62,1.2,'sawtooth',.14);hit(.7,.8,.6,500)}}[c.t])();return true}
   if(p==='elige'){ding();return true}
   if(p==='eligefin'){if(c.t==='trueque')fanfare();
    if(c.t==='maquina'){const k=c.cajas[+c.el];drumroll(.6);setTimeout(()=>k==='menos'?buzz():fanfare(),700)}
@@ -99,5 +109,7 @@ const Casillas=(()=>{
   cepo:x=>`<svg class="clce" viewBox="-14 -10 28 20" aria-hidden="true"><g stroke="#1b120c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">${cepo}</g></svg><div class="tfi">${x.caras[0]}</div>`,
   cinta:x=>`<div class="clba"></div><div class="tfi">${x.caras[0]}</div>`,
   maquina:()=>`<div class="clmaq">${maquina()}<div class="clcs">${veces(3,i=>caja(i))}</div></div>`};
- return{hay:{fab:false}/* lo pone isla.js */,TIT,LEY,COL,ICO,mia,hayFabrica,FAB:['cinta','maquina'],letrero,siempre,elige,elegido,nieve,suena,paraMovil,movil,espera,tuto}
+ /* cuáles pueden salir con n casillas: cada isla, las suyas */
+ const caben=n=>t=>{const v=I.PROPIAS.findIndex(l=>l.includes(t));return v<0||v<Math.round(n/40)&&(v!==1||Casillas.hay.fab)};
+ return{hay:{fab:false}/* lo pone isla.js */,TIT,LEY,COL,ICO,mia,caben,hayFabrica,FAB:['cinta','maquina'],letrero,siempre,elige,elegido,nieve,suena,paraMovil,movil,espera,tuto}
 })();

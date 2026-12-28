@@ -4,11 +4,12 @@ const J=V.deJuego('miente'),S=J.SITUACIONES,G=V.GENTE,COD='ABCDEF',T0=Date.UTC(2
 const ev=(k,x,t)=>({i:(++n).toString(16).padStart(12,'0'),k:'miente.'+k,x,t}),gala=(d,t)=>({...ev('x',d,t),k:'n.gala'}),rec=(...l)=>Object.fromEntries(l.map(e=>[e.i,e])),cu=(o,t=T0+60*M)=>V.cuenta({...Object.fromEntries(G.map(p=>[p,{}])),...o},COD,t),pts=(c,p)=>c.pts[p]-V.SALIDA,todas=c=>c.est.miente.or.map(i=>c.est.miente.ro[i]);
 /* ---- los textos ---- */
 nota(S.length>=40&&new Set(S.map(x=>x[0])).size===S.length,S.length+' situaciones, ninguna repetida');
-nota(S.every(x=>x.length===7&&J.CLASES[x[1]]&&[0,1,2].includes(x[2])&&x[6].length===4&&/\.$/.test(x[3])),'todas completas');
+nota(S.every(x=>x.length===8&&J.CLASES[x[1]]&&[0,1,2].includes(x[2])&&x[6].length===4&&/\.$/.test(x[3])),'todas completas');
 nota(S.every(x=>x[0].length>=30&&x[0].length<=62),'las situaciones caben en la nube '+S.filter(x=>x[0].length<30||x[0].length>62).map(x=>x[0]+' '+x[0].length));
 nota(S.every(x=>x[2]===1?/^Pasó de verdad/.test(x[3]):x[2]===2?/leyenda/.test(x[3]):/^Inventad/.test(x[3])),'al final se dice si pasó, si es leyenda o si es inventado');
 const fr=[...S.flatMap(x=>x[6]),...Object.values(J.CLASES).flat(),...J.SALIDAS];nota(new Set(fr).size===fr.length&&fr.every(f=>f.length>=12&&f.length<=62),fr.length+' frases de apoyo, cortas y sin repetir '+fr.filter((f,i)=>f.length<12||f.length>62||fr.indexOf(f)!==i));
 const pal=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]{5,}/g)?.filter(w=>!/^(nadie|gente|tienen?|tienes)$/.test(w))||[],raiz=w=>w.slice(0,5),chiva=S.flatMap(x=>[...x[6],x[5],...J.CLASES[x[1]]].filter(f=>pal(f).some(w=>pal(x[0]).some(y=>raiz(y)===raiz(w)))).map(f=>x[0]+' → '+f));nota(!chiva.length,'ninguna frase dice una palabra de su situación '+chiva.join(' | '));
+nota(S.every(x=>x[7].length>=150&&x[7].length<=265&&/[.]$/.test(x[7]))&&new Set(S.map(x=>x[7])).size===S.length,'cada una con su historia entera para el final '+S.filter(x=>x[7].length<150||x[7].length>265).map(x=>x[7].length+' '+x[0]));
 nota(S.every(x=>x[4].length>=35&&x[4].length<=66&&/\.$/.test(x[4])&&x[5].length>=18&&x[5].length<=52&&/\.$/.test(x[5]))&&new Set(S.map(x=>x[5])).size===S.length,'cada una con su detalle para quien lo sabe y su pista para quien no '+S.filter(x=>x[4].length<35||x[4].length>66||x[5].length>52).map(x=>x[4]+x[4].length+x[5]));
 nota(Object.keys(J.CLASES).every(k=>S.filter(x=>x[1]===k).length>=5),'cinco o más de cada clase');
 /* ---- una ronda ---- */
@@ -40,7 +41,7 @@ c=cu({2:rec(a,gala(1,T0+9*M))},T0+10*M);nota(todas(c)[0].fin==='nada'&&!c.resume
  nota(todas(c).length===7&&c.resumen[1].hoy[4]===J.RONDAS*J.LIBRE,'solo puntúan '+J.RONDAS+' rondas al día');nota(e.length===1&&e[0].pts.join()==='4,'+J.RONDAS*J.LIBRE&&e[0].t==='El mejor disimulo','una sola escena por día, con los puntos sumados')}
 /* ---- lo que ve cada uno ---- */
 let igual=true,rep=true,dice=true;for(let k=0;k<400;k++){const r={i:(k*7919).toString(16).padStart(12,'0'),g:G,s:k%S.length,q:k%8===7?0:G[k%7],fin:''},f=G.map(p=>J.apoyo(r,p));if(new Set(f.map(x=>x[0])).size!==7||new Set(f.map(x=>x[1])).size!==7||f.flat().some(x=>!x))rep=false;
- for(const p of G){const h=J.carta(r,p),no=r.q===0||r.q===p;if(no===h.includes(S[r.s][0])||no!==h.includes('No tienes ni idea')||no===h.includes(S[r.s][4])||no!==/Una pista/.test(h))dice=false;if(h.replace(/<h2>.*?<\/h2><p>.*?<\/p>/,'').replace(/«.*?»/g,'')!==J.carta({...r,q:G[(G.indexOf(p)+1)%7]},p).replace(/<h2>.*?<\/h2><p>.*?<\/p>/,'').replace(/«.*?»/g,''))igual=false}
+ for(const p of G){const h=J.carta(r,p),no=r.q===0||r.q===p;if(no===h.includes(S[r.s][0])||no!==h.includes('No tienes ni idea')||no===h.includes(S[r.s][4])||h.includes(S[r.s][7].slice(0,30))||no!==/Una pista/.test(h))dice=false;if(h.replace(/<h2>.*?<\/h2><p>.*?<\/p>/,'').replace(/«.*?»/g,'')!==J.carta({...r,q:G[(G.indexOf(p)+1)%7]},p).replace(/<h2>.*?<\/h2><p>.*?<\/p>/,'').replace(/«.*?»/g,''))igual=false}
  const o=J.balas({or:[],ro:{}},r);if(o.length!==6||new Set(o).size!==6||!o.includes(r.s))rep=false}
 nota(rep,'en cada ronda, frases distintas para los siete y seis opciones en la bala');nota(dice,'solo quien no se entera se queda sin saberlo');nota(igual,'las dos cartas tienen la misma forma');
 /* ---- el reparto ---- */

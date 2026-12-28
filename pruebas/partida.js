@@ -120,7 +120,7 @@ class Sala{
    if(J==='time'&&a!==String(it.a))this.falla(`${donde}: sale ${a} y era ${it.a}`);if(J==='cerca'&&a!==G.d.sol)this.falla(`${donde}: sale ${a} y era ${G.d.sol}`);
    if((J==='quien'||J==='bicho')&&(a!==G.d.sol||Object.values(G.d.votos).reduce((x,y)=>x+y,0)!==Object.keys(R).length))this.falla(donde+': los votos no cuadran');
    for(const r of this.robots){const id=r.M&&r.M.id,di=(r.dicho||{})[J==='bicho'?this.kVoto:G.k]||[],v=R[id];if(v===undefined)continue;
-    const mismo=x=>J==='maletin'||J==='encuesta'||J==='cuela'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&J!=='crono'&&J!=='quieto'&&J!=='asoma'&&J!=='rosco'&&J!=='letras'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
+    const mismo=x=>J==='maletin'||J==='encuesta'||J==='cuela'?true:J==='time'?x.y===v.y:JSON.stringify(x)===JSON.stringify(v);if(J!=='subasta'&&J!=='crono'&&J!=='quieto'&&J!=='asoma'&&J!=='golf'&&J!=='rosco'&&J!=='letras'&&!di.some(mismo))this.falla(`${donde}: a la tele le llega otra cosa de ${r.nombre}: ${JSON.stringify(v)} / ${JSON.stringify(di)}`);
     if(J==='cerca'&&!fl.some(t=>t.startsWith(r.nombre)&&t.replace(/\D/g,'').includes(String(v))))this.falla(`${donde}: la cifra de ${r.nombre} no sale bien`);
     const E=r.E;if(E&&E.k===G.k&&E.fase==='reveal'&&(((E.d.pts||{})[id]||0)!==(pts[id]||0)||r.yo.si!==G.j[id].s))this.falla(`${donde}: ${r.nombre} ve otros puntos en su móvil`)}
    const fi=q('#fichas .fi');if(fi.length!==this.n)this.falla(`${donde}: el marcador enseña ${fi.length} de ${this.n}`);
@@ -726,7 +726,7 @@ const CASOS={
   const r1=re();await s.cambia(r1,true);await pausa(1500);await s.cambia(r1,false);comprueba(await hasta(()=>r1.q('#animar button'),20000),'tras recargar el de reserva, siguen');
   await en('casilla');await s.recargaTele();lee(s.tele,'Isla.prisa(3)');const m0=vistos;comprueba(await hasta(()=>vistos>m0,40000),'tras recargar la tele, siguen asomando');
   await hasta(()=>s.G.fase==='podio',400000);clearInterval(dedo);comprueba(max>0&&max<=6,'nunca más de seis a la vez: '+max+' ('+toques+' toques)')}},
- 'isla-duelos':{t:'La isla: dos duelos con apuestas (en persona y El maletín) y uno contra todos, desde los móviles, con recarga en medio',n:6,op:{isla:1,irregular:true,juegos:['cerca','c_sinreir','maletin','trola'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
+ 'isla-duelos':{t:'La isla: dos duelos con apuestas (en persona y El maletín), desde los móviles, con recarga en medio',n:6,op:{isla:1,irregular:true,juegos:['cerca','c_sinreir','maletin','trola'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(4);ajustar('eq','3');emitir()"},async eventos(s){
   const I=()=>s.G.isla,en=(p,ms=120000)=>hasta(()=>s.G.fase==='isla'&&p.includes(I().paso),ms,'paso '+p),cae=c=>lee(s.tele,`(()=>{const s=G.isla,a=s.orden[s.i].id;s.f.forEach((f,i)=>f.pos=20+i*3);s.c=${c};s.paso='casilla';Isla.avanza()})()`),vistos=[];
   for(let k=0;k<2;k++){
    await en(['turno']);cae("{t:'duelo',con:s.f.find(f=>f.id!==a).id}");comprueba(I().paso==='apuesta','duelo '+(k+1)+': primero se apuesta');
@@ -737,8 +737,15 @@ const CASOS={
    comprueba(await hasta(()=>s.G.fase==='isla',180000),'  '+j+' acaba y se vuelve a la isla');const g=I().c&&I().c.gana;comprueba(!I().mini&&(!g||du.includes(g)),'  gana '+(g||'nadie'));
    if(I().paso==='duelofin')await hasta(()=>I().paso!=='duelofin',20000,'sigue');if(I().paso==='premio'){const v=s.robots.find(r=>r.M.id===I().pre.id);comprueba(await hasta(()=>I().paso!=='premio'||v.q('[data-a=roba]'),8000),'  quien gana elige premio en su móvil')}}
   comprueba(new Set(vistos).size===2,'los dos duelos son de juegos distintos: '+vistos);
-  await en(['turno']);const a=I().orden[I().i].id;cae("{t:'contra'}");await hasta(()=>s.G.juego==='trola'&&s.G.fase==='jugar',30000,'empieza ¿Verdad o trola?');comprueba('e'+s.G.j[s.G.d.prota].e===a,'uno contra todos: cuenta alguien de la ficha que ha caído');
-  comprueba(await hasta(()=>s.G.fase==='isla',200000),'y al acabar se vuelve a la isla');apunta('  '+JSON.stringify(I().c));comprueba(I().paso!=='contrafin'||I().c.ella||I().c.caza.length,'con votos, sale quién avanza')}},
+  /* sin «¿Verdad o trola?» en la isla no hay casilla de uno contra todos */
+  comprueba(!lee(s.tele,"G.isla.cas.includes('contra')"),'la isla no trae casillas de uno contra todos')}},
+ golf:{t:'El minigolf con un móvil por equipo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['golf'];pintar();emitir()",juegos:['golf']}},
+ padel:{t:'El pádel con un móvil por equipo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['padel'];pintar();emitir()",juegos:['padel']}},
+ fiesta:{t:'Trineos, bolos y sumo con un móvil por equipo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['trineo','bolos','sumo'];pintar();emitir()",juegos:['trineo','bolos','sumo']}},
+ vasos:{t:'Los vasos con un móvil por equipo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['vasos'];pintar();emitir()",juegos:['vasos']}},
+ 'isla-vasos':{t:'La isla con los vasos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['vasos'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
+ 'isla-fiesta':{t:'La isla con trineos, bolos y sumo',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['trineo','bolos','sumo'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
+ 'isla-golf':{t:'La isla con el minigolf y el pádel',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['golf','padel'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'reflejos-eq':{t:'Los juegos de reflejos con un móvil por equipo y mensajes perdidos',n:3,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"G.cfg.juegos=['quieto','asoma'];pintar();emitir()",juegos:['quieto','asoma']}},
  'isla-reflejos':{t:'La isla con los juegos de reflejos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['quieto','asoma'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);emitir()"}},
  'isla-nuevos1':{t:'La isla con los juegos nuevos, por equipos',n:4,op:{isla:1,irregular:true,vistos:1,juegos:['crono','porc','precio','linea','pesa'],antes:"G.cfg.isla=1;G.cfg.dur='corta';G.cfg.ritmo='rapido';Isla.prisa(5);ajustar('eq','2');emitir()"}},

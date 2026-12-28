@@ -29,6 +29,7 @@ const Ajustes=(()=>{
     ${fila('Sonido',seg('son','Sonido',SINO,S.muted?0:1))}
     ${fila('Volumen y canciones',bot('musica','Abrir'))}
     ${pideLlena&&(pleno()||!esLlena())?fila('Pantalla completa',seg('llena','Pantalla completa',SINO,pleno()?1:0)):''}
+    ${Isla.on()&&Isla3D.puede()?fila('Isla en 3D',seg('isla3d','Isla en 3D',SINO,Isla3D.quiere()?1:0)):''}
     ${fila('Animar desde el móvil',seg('ani','Animar desde el móvil',SINO,Animar.on()?1:0))}
    </section>
    <section class="ajb"><h3>La gente</h3><div>${bot('gente',Gentes()+' y código QR')}${lista().length?bot('jefe',Jefe.nombre()?'Jefe: '+esc(Jefe.nombre()):'Elegir jefe de la sala'):''}${Equipos.puede()?bot('equipos','¿Quién juega con quién?'):''}</div></section>
@@ -47,7 +48,7 @@ const Ajustes=(()=>{
 
  const pon=(k,v)=>{if(!vale(k))return;if(enSala()||libre())ajustar(k,v);else{G.cfg[k]=k==='ritmo'?v:+v;guardar();emitir()}};
  const HAZ={cierra,isla:v=>pon('isla',v),dur:v=>pon('dur',v),ritmo:v=>pon('ritmo',v),arb:v=>pon('arb',v),va:v=>pon('va',v),
-  son:v=>{if(S.muted===!+v)return;silencio(!+v);emitir()},musica:()=>panelMusica(),
+  son:v=>{if(S.muted===!+v)return;silencio(!+v);emitir()},musica:()=>panelMusica(),isla3d:v=>{Isla3D.pone(+v);if(G.fase==='isla')Isla.pinta()},
   llena:v=>{if(+v)llenar();else if(pleno())(document.exitFullscreen||document.webkitExitFullscreen).call(document)},
   ani:v=>{if(Animar.on()!==!!+v)Animar.cambia();guardar();emitir()},
   juegos:()=>{cierra();abrirPanel('ajustes')},gente:()=>{cierra();abrirPanel('gente')},equipos:()=>{cierra();Equipos.abre()},

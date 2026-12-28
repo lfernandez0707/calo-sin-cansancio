@@ -1,0 +1,25 @@
+/* Trineos, bolos y sumo. La tele usa las cajas del minigolf (golf.css) y los rótulos del pádel (padel.css); lo suyo empieza por tr, bo y su */
+/* trineos */
+.trt{position:absolute;z-index:2;left:7%;right:7%;top:16px;height:40px;pointer-events:none}.trt>i{position:absolute;left:0;right:0;top:15px;height:12px;border:3px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,var(--cr) 97%,var(--red) 97%);box-sizing:border-box}.trt span{position:absolute;top:0;width:38px;height:38px;margin-left:-19px;border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--c);transition:left .2s linear;box-sizing:border-box}.trt span>*{width:100%;height:auto;display:block}
+.trw{position:relative;width:100%}.trw canvas{display:block;width:100%;height:min(52vh,460px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none}
+.trm{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;width:100%;margin-top:10px}.trb{min-height:78px;margin:0;border:5px solid var(--ink);border-radius:20px;background:#2f6f9a;color:#fff;font:800 28px/1 var(--txt);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.trb.sal{background:var(--red);font:400 19px/1 var(--tit)}.trb.da{filter:brightness(1.35);transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.trt span{transition:none}}
+.gff.muchos.mil{gap:2px}.gff.muchos.mil .fl{font-size:min(.95vw,1.68vh)}.gfl:has(.mil) h2{font-size:1em;margin:0 0 .2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* bolos */
+#boc{height:min(50vh,440px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box;cursor:grab}.bot{display:flex;gap:.25em;margin-left:auto}.bot i{min-width:2em;padding:.1em .25em;box-sizing:border-box;border:2px solid var(--ink);border-radius:7px;background:var(--cr);color:var(--ink);font:800 .75em/1.25 var(--txt);text-align:center}.gfs.muchos .bot i{padding-block:0}
+.gfs span.bot{font:inherit}.bot i:empty{display:none}
+/* sumo */
+#suc{height:min(46vh,340px);border:5px solid var(--ink);border-radius:22px;box-sizing:border-box}
+/* jugar moviendo el móvil (meneo.js) */
+.mn{display:grid;gap:8px;justify-items:center;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:4px solid var(--ink);border-radius:20px;background:var(--cr);color:var(--ink);text-align:center}.mn p{margin:0}.mn b{font-size:1.15em}.mn .btn{margin:0}
+.mnp{padding:.45em .9em;border-radius:12px;background:#f0b428;font-weight:800}.mnp.ya{animation:mnya .5s;background:#2f8a3e;color:#fff}@keyframes mnya{40%{transform:scale(1.14)}}
+.mna{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mna.da{background:#2f8a3e;transform:translateY(3px)}
+.mnc .dm{height:112px;min-height:0;margin:4px auto;flex:none}.mnc .dm>*{height:100%;width:auto;max-width:100%;max-height:112px}.mnc .espera{min-height:0;padding:0;margin:0;flex:none}
+.mn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.mn2 .btn{margin:0;width:100%;padding-inline:6px;font-size:15px}
+.gfa.mn1{grid-template-columns:1fr}
+/* los vasos */
+.gfs .vapu{display:flex;align-items:center;gap:.3em;margin-left:auto}.vapu i{flex:none;width:.95em;height:.95em;border:3px solid var(--ink);border-radius:50%;box-sizing:border-box;background:#0003}.vapu .va-si{background:#ffd94a}.vapu .va-no{background:var(--ink)}.gfs.muchos .vapu i{border-width:2px}.gfs+.gfg{margin-top:.7em}
+.vavs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px 6px;width:100%;margin-block:12px}.vavs button{display:grid;justify-items:center;align-content:center;gap:8px;min-width:0;min-height:min(19vh,128px);margin:0;padding:6px 1px;border:4px solid transparent;border-radius:16px;background:none;color:var(--ink);font:800 20px/1 var(--txt);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vavs svg{width:100%;max-width:58px;overflow:visible;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}.vavs circle{fill:var(--c);opacity:0}.vavs path{fill:#e0402f;transition:transform .3s}.vavs .r{fill:none;stroke:#fff6dc;stroke-width:5}
+.va-ve .va-mia circle{opacity:1}.va-ve .va-mia path{transform:translateY(-28px)}.va-ve button:not(.va-mia),.va-mueve button{opacity:.45}.va-elige button{border-color:var(--ink);background:var(--cr)}.va-elige button.da{background:#ffd94a;transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.vavs path{transition:none}}

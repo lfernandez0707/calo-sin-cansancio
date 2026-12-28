@@ -32,7 +32,7 @@ class Robot{
   if(E.fase==='jugar'&&E.juego==='bicho'&&E.d.sub!=='debate')return;
   if(E.juego==='trola'&&(E.fase==='jugar'||E.fase==='votar'&&(E.d.prota===M.id||E.d.paso==='abre'))){/* quien cuenta ve su papel, elige tema y va pasando; los demás escuchan */
    if(E.d.prota===M.id&&(this.toca('[data-m=trve]')||!this.q('[data-m=trte][aria-pressed=true]')&&this.toca('[data-m=trte]')||this.toca('[data-m=trsi]')))this.respuestas++;return otra(600)}
-  if(E.fase==='isla'){/* tira, contesta y, si lleva el mando, sigue */
+  if(E.fase==='isla'){if(E.isla.paso==='orden'&&this.toca(uno(['[data-a=p0]','[data-a=p1]'])))return otra(700);if(E.isla.paso==='turno'&&this.toca(uno(['[data-a=usa]','[data-a=b0]'])))return otra(700);/* tira, contesta y, si lleva el mando, sigue */
    if(this.q('#iscif')){this.pon('#iscif',Math.floor(Math.random()*300));this.toca('[data-a=cifra]')}else if(!this.toca(uno(this.q('[data-a=a0]')?['[data-a=a0]','[data-a=a1]']:this.q('[data-a=el0]')?['[data-a=el0]','[data-a=el1]']:this.q('[data-a=roba]')?['[data-a=roba]','[data-a=avanza]']:['[data-a=op0]','[data-a=op1]','[data-a=op2]','[data-a=op3]']))&&!this.toca('[data-a=tira]')&&E.cap===M.id&&['mapa','orden'].includes(E.isla.paso)&&this.sala.puedeSeguir(E,this))this.toca('[data-m=sig]');return otra(700)}
   if(E.juego==='encuesta'&&(E.fase==='jugar'||E.fase==='votar')){/* contesta, adivina en su turno (a veces acierta) y roba */
    if(yo.ok||!this.q('[data-m=encuesta]'))return;const n=E.fase==='jugar'?(E.d.qs||[]).length:0,x=this.dice||(this.sala.G.enc.pan?uno([...this.sala.G.enc.pan.P.map(o=>o.tx),'zapatero','cocodrilo azul','tornillo']):'pan');
@@ -64,7 +64,7 @@ class Robot{
    if(yo.ok)return;const e=this.q('.qtb .qte'),s=e&&e.dataset.s;if(e&&s!=='cuenta'&&(s==='cunado'||s&&Math.random()<.03)){const b=this.q('[data-quieto]');b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,isPrimary:true}));this.respuestas++}return otra(180+Math.random()*250)}
   if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
-   if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;const v=this.contesta(E,M);
+   if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;if(E.juego==='vasos'&&lee(this.marco,'Compas.movil()<E.d.fin'))return otra(500);const v=this.contesta(E,M);
    if(!this.intentos&&!v)this.avisos.add('no encuentra cómo contestar en '+E.juego);
    if(this.intentos>1&&!v)lee(this.marco,`manda(${JSON.stringify(this.valor(E,M))})`);
    this.respuestas++;return otra(3500)}
@@ -123,6 +123,12 @@ class Robot{
   if(g==='busca')return 1;
   if(g==='crono')return{x:1};
   if(g==='quieto')return{f:''};
+  if(g==='golf')return{a:+(Math.random()*.6-.3).toFixed(4),f:+(.4+Math.random()*.5).toFixed(3)};
+  if(g==='trineo')return{to:Array.from({length:12},(_,i)=>[60+i*150+Math.floor(Math.random()*90),Math.floor(Math.random()*3)])};
+  if(g==='bolos')return{x:+(Math.random()*.6-.3).toFixed(3),a:+(Math.random()*.03-.015).toFixed(4),f:+(.4+Math.random()*.5).toFixed(3),e:0};
+  if(g==='sumo')return{a:+(Math.random()*6-3).toFixed(4),f:+(.2+Math.random()*.4).toFixed(3)};
+  if(g==='vasos')return{i:Math.random()<.75?lee(this.marco,'FiestaMotor.Vasos.acaba(E.d)[E.d.b[M.id]]'):Math.floor(Math.random()*E.d.v),ms:Math.floor(Math.random()*5000)};
+  if(g==='padel')return{q:Array.from({length:14},()=>Math.floor(Math.random()*4))};
   if(g==='asoma')return{i:Math.random()<.7?lee(this.sala.tele,'G.it.a'):Math.floor(Math.random()*4),ms:5000};
   if(g==='linea')return lee(this.marco,'Linea.desordena(Linea.RONDAS[0]).o');
   if(g==='todo')return E.d.ops.map((_,i)=>i?0:5);
@@ -144,6 +150,8 @@ class Robot{
   if(g==='maletin'&&M.id===E.d.decide)return this.toca(`[data-m=mlo][data-v=${v.o}]`)&&this.toca('[data-m=mltrato]');
   if(E.fase==='votar'||g==='quien'||g==='maletin')return this.toca(this.q(`[data-m=vota][data-id="${v}"]`));
   if(g==='pesa')return this.toca(`[data-m=petoca][data-i="${v}"]`);
+  if(g==='golf'){const w=this.marco.contentWindow,z=lee(this.marco,'Golf.mira');z.a=v.a;z.f=v.f;lee(this.marco,'Golf.dibuja()');return this.toca('[data-m=golf]')}
+  if(g==='padel'||g==='trineo'||g==='bolos'||g==='sumo'||g==='vasos'){lee(this.marco,`manda(${JSON.stringify(v)})`);return true}
   if(g==='asoma')return this.toca(`[data-m=asoma][data-i="${v.i}"]`);
   const envia=()=>this.toca(`[data-m=${g}]`);
   if(g==='busca')return this.toca('[data-m=tengo]');

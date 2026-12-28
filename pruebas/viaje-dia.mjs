@@ -21,6 +21,6 @@ const pr=ms[2];await pr.js("HAZ.ve('gala');0");
 await toca(pr,'[data-a="gala.empieza"]');await toca(pr,'#hsi');let n=0,tapada=0;
 /* en plena Gala llega a un recuerdo: se le deja a un punto (igual en todos los móviles) y apunta un cromo */
 const sube=await pr.js('(()=>{const y=C.pts[V.yo],h=Math.max(0,...V.pre||[]);return Viaje.MALETA.find((m,i)=>m[0]>y&&i>=h)[0]-1-y})()');for(const m of ms)await m.js(`Viaje.SALIDA+=${sube};C=saca();0`);
-const pre=await pr.js("(()=>{const n=(V.pre||[]).length;U.apunta('album.cromo',11);return n})()");await (await import('./viaje-moviles.mjs')).pausa(1300);
-while(await pr.js("!!document.querySelector('.gala')")&&n<30){n++;if(await pr.js("$('hoja').open"))tapada++;await cabe(pr,'gala '+n);await foto(pr,'gala-'+String(n).padStart(2,'0'),true);await toca(pr,'[data-a="gala.sigue"]')}
+const pre=await pr.js("(()=>{const n=(V.pre||[]).length;U.apunta('album.foto',11);return n})()");await (await import('./viaje-moviles.mjs')).pausa(1300);
+while(await pr.js("!!document.querySelector('.gala')")&&n<90){n++;if(await pr.js("$('hoja').open"))tapada++;await cabe(pr,'gala '+n);await foto(pr,'gala-'+String(n).padStart(2,'0'),true);await toca(pr,'[data-a="gala.sigue"]')}
 nota(n>8,'la Gala tiene '+n+' escenas');nota(!tapada,'ningún aviso tapa la Gala');nota(await pr.js('(V.pre||[]).length')>pre,'le toca un recuerdo');await pr.hasta("$('hoja').open&&$('hoja').innerText.includes('en tu maleta')",6000).then(()=>nota(true,'el recuerdo sale al acabar'),()=>nota(false,'el recuerdo sale al acabar'));await todos();await iguales('mismos puntos tras la Gala');console.log(await ms[0].js('JSON.stringify(C.resumen[0].pts)'));await o.acaba();

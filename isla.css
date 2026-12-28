@@ -5,6 +5,8 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .iscen,.iscam,.isfon,.ismapa{position:absolute;inset:0;width:100%;height:100%}.isfon{object-fit:cover}.iscam{transform-origin:0 0;transition:transform .55s ease-in-out}.iscen.cruza{animation:iscruza .8s ease-out}@keyframes iscruza{from{opacity:0;transform:scale(1.06)}}
 .isnu{font:400 13px var(--tit);text-anchor:middle;fill:var(--ink)}.sua{fill:#3a2412}.isnp{font-size:16px;fill:var(--cr);paint-order:stroke;stroke:#1b120c!important;stroke-width:3px!important}
 .ispe *{stroke:#1b120c;stroke-width:7.5px}.isf.fuera{display:none}
+/* el tablero en 3D (isla3d.js) */
+.is3d{position:absolute;inset:0;background:#2f93a6}.is3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ispro{fill:#fff3a8;stroke:#f0b428;stroke-width:5;animation:ispro 1s ease-in-out infinite alternate}@keyframes ispro{from{opacity:.35}to{opacity:.95}}
 .isbri{animation:isbri 5s ease-in-out infinite;opacity:0}@keyframes isbri{0%,55%,100%{opacity:0;transform:translateX(-8px)}75%{opacity:.75;transform:translateX(8px)}}
 .isdes path{animation:isdes 3.4s ease-in-out infinite}@keyframes isdes{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}78%{opacity:.9;transform:scale(1.15) rotate(35deg)}}
@@ -26,7 +28,7 @@ body[data-fase=isla] #app{position:fixed;inset:0;margin:0;padding:min(1.4vh,12px
 .isds{display:flex;justify-content:center;gap:.4em}.isds .isd{width:2.7em;height:2.7em}
 .isbo{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3em;justify-content:center}.isbo .big{width:100%;font-size:1.35em}.isbo .sm{font:800 .9em var(--txt);padding-inline:.8em}
 .isd .so{fill:#1b120c}.isd .ca{fill:#fffaf0;stroke:#1b120c;stroke-width:6}.isd circle{fill:#1b120c}.isd text{font:400 50px var(--tit);text-anchor:middle;fill:#1b120c}.isd.oro .ca{fill:#f7bf2f}.isd.plata .ca{fill:#cfd6dc}.isd.bronce .ca{fill:#d98b4a}
-#iscar{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:min(1.9vw,3.4vh)}#iscar:empty{display:none}
+#iscar{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:min(1.9vw,3.4vh)}#iscar:empty{display:none}.isla:has(.is3d) #iscar.p-casilla>.iscar{animation-delay:1.25s}
 .iscar{max-width:78%;text-align:center;padding:.7em 1.3em .8em;border:6px solid var(--ink);border-radius:30px;background:var(--papel),var(--card);box-shadow:0 9px 0 #1b120c;animation:isca .4s steps(6) both}.iscar.ancho{width:86%;max-width:none;box-sizing:border-box}@keyframes isca{0%{transform:scale(.5);opacity:0}65%{transform:scale(1.06,.95);opacity:1}}
 .iscar h2{margin:.05em 0;font-size:2em;line-height:1.1}.iscar p{margin:.2em 0;font:700 1.15em/1.22 var(--txt);text-wrap:balance}.iscar .q{font-size:1.35em;font-weight:800}.iscar .isi{width:4em;height:4em}.ancho>.isi{width:2.6em;height:2.6em}
 .isti{display:flex;align-items:center;gap:.5em;filter:drop-shadow(0 10px 0 #1b120c55)}.isti .isd{width:min(17vw,30vh);height:auto}.isti b{font:400 4em var(--tit);color:var(--yel);-webkit-text-stroke:.12em var(--ink);paint-order:stroke fill}.isti .tot{font-size:7em;animation:isca .4s steps(6) both}
