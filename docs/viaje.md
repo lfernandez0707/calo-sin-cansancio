@@ -42,11 +42,13 @@ Cada cromo se consigue con una foto hecha en el momento: 1 punto los fáciles, 2
 - La cámara va dentro de la página (`getUserMedia`), en su propia ventana `#al-cam`; no se usa `<input type="file">` porque deja elegir de la galería. Se apaga al cerrar, al cambiar de pantalla y al esconderse la página.
 - La foto (1000 px como mucho, JPEG) se guarda solo en ese móvil: IndexedDB `calo-album`, clave `viaje/persona/cromo`. Quitar el cromo la borra, también desde el Diario. Si no cabe, el cromo cuenta y la foto se ve hasta cerrar la página.
 - Zoom al hacer la foto: dos dedos o el botón «1×» (1, 2, 4; hasta 5). Es digital: se escala el vídeo y se recorta al disparar. La página no se amplía mientras la cámara está abierta.
+- «Hacer un mural con mis fotos» (`viaje-mural.js`, en «Hechas»): una imagen con las fotos que hay en ese móvil, para compartirla. No la manda sola.
 - La foto se amplía a toda pantalla (`Lupa`): dos dedos, dos toques o la rueda; con un dedo se mueve. Los gestos son eventos de puntero, con `touch-action:none`.
 - Cromos nuevos, solo por el final de `CROMOS`. Mientras no tengan dibujo (`img/viaje/cN.webp` y su nombre en `DIBUJOS`) sale su emoji, el cuarto dato.
 
 ## El quiz
 Desde el 28. `PREG`: diez preguntas de Zaragoza el 28 y otras diez el 29; la buena es siempre la 0 y cada persona las ve en otro orden (preguntas y respuestas). 1 punto por acierto, 20 segundos. Las del día se pierden al hacer la Gala.
+- Cinco rondas al día: la 0 es la de Zaragoza (`PREG`) y las otras cuatro van por temas (`viaje-quiz-temas.js`, `quiz.t` = [día, ronda, pregunta, respuesta]), con 1 punto cada dos aciertos. En total, 100 preguntas y hasta 30 puntos al día sin contar las de la familia.
 - `quiz.r` = [día, pregunta, respuesta], -1 si se acabó el tiempo. Vale la primera. La pregunta abierta y su hora se guardan en `calo-quiz`: recargar no da más tiempo.
 - `quiz.pon` = una pregunta propia por persona y día, con tres respuestas; `quiz.di` = contestarla. 2 puntos a quien acierta y 1 a quien la puso por cada fallo, 3 como mucho. No caducan hasta el final. No se pueden quitar.
 - Es un juego con `id` nuevo: un móvil sin actualizar guarda los apuntes y no los cuenta.

@@ -11,11 +11,13 @@ const Gala=(()=>{
  /* varias horas malditas que no paga nadie, en una sola escena */
  const junta=l=>{const o=[];for(const s of l){const u=o[o.length-1],h=s.j==='reliquia'&&/^Hora maldita: /.test(s.t)&&!s.pts.length;if(!h){o.push(s);continue}const x=s.html.replace('<p>',`<p>${s.t.slice(14)} · `);if(u&&u.gratis){u.html+=x;u.t='Horas malditas sin pagar'}else o.push({...s,gratis:1,una:s,html:x})}return o.map(s=>s.gratis&&s.t!=='Horas malditas sin pagar'?s.una:s)};
  /* lo que se tapa hasta que lo destapa quien presenta, con lo que se lee mientras */
- const intriga=s=>s.j==='reliquia'?/^Hora maldita: /.test(s.t)?s.pts.length&&'Alguien la llevaba encima y le toca pagar.':/ahora/.test(s.t)?'Que nadie se mire los bolsillos todavía.':'':s.j==='asesino'?s.pts.length&&'¿Quién se lleva la ronda de hoy?':'';
+ const intriga=s=>s.j==='reliquia'?/^Hora maldita: /.test(s.t)?s.pts.length&&'Alguien la llevaba encima y le toca pagar.':/ahora/.test(s.t)?'Que nadie se mire los bolsillos todavía.':'':s.j==='asesino'?s.pts.length&&'¿Quién se lleva la ronda de hoy?':s.j==='quiz'?s.pts.length&&'¿Quién sabe más de Zaragoza?':'';
  function lista(r){const fin=r.d===2,orden=Object.keys(r.pts).map(Number).filter(p=>C.gente.includes(p)).sort((a,b)=>r.pts[b]-r.pts[a]||a-b),malos=C.gente.map(p=>[p,r.hoy[p]]).sort((a,b)=>a[1]-b[1]),peor=malos[0],max=orden.length?r.pts[orden[0]]:0,gana=orden.filter(p=>r.pts[p]===max);
   const l=[{t:TITULO[r.d],html:'<p class="gran">Buenas noches, familia. Hoy se sabe todo.</p><p>Deja el móvil donde lo vean los demás y ve tocando «Siguiente».</p>',cl:'abre',dib:'gala'}];
   l.push(...junta(r.escenas).map(s=>({...s,dib:'j-'+s.j,sus:intriga(s)})));
   const doble=Object.keys(r.doble||{}).map(Number);if(doble.length)l.push({t:'¡Hoy todo valía doble!',sus:'Queda una sorpresa para el último día.',html:'<p>Lo ganado hoy se vuelve a sumar. A ver quién remonta.</p>',pts:doble.sort((a,b)=>r.doble[b]-r.doble[a]).map(p=>[p,r.doble[p]]),dib:'moneda'});
+  /* lo mejor de los tres días, antes de la clasificación */
+  const premios=fin?mejores():[];if(premios.length)l.push({t:'Los premios del viaje',html:premios.map(([t,g])=>`<p>${t}: <b>${juntos(g)}</b></p>`).join(''),dib:'moneda'});
   /* la boina va en la misma pantalla que la corona, para no alargar */
   const boina=C.gente.length>2&&peor&&malos[1][1]>peor[1]?`<p>La boina de plomo es para <b>${U.nom(peor[0])}</b>, con ${peor[1]===1?'1 punto':peor[1]+' puntos'}.</p>`:'';
   if(r.reyes.length)l.push({t:r.reyes.length>1?'Cuñados del Día':'El Cuñado del Día',cl:'rey',sus:`Con ${r.hoy[r.reyes[0]]} puntos en un solo día…`,html:`<div class="gc">${r.reyes.map(p=>U.cara(p)).join('')}</div><p class="gran">${juntos(r.reyes)}</p><p>${r.hoy[r.reyes[0]]} puntos hoy, y ${Viaje.GALA} más de premio.</p>${boina}`,dib:'corona'});
@@ -49,7 +51,7 @@ const Gala=(()=>{
  function telon(){const u=sinVer();if(!u||u.quien===null||u.quien===V.yo||Date.now()-u.t>20*6e4||n>=0)return'';
   return`<section class="gala telon"><div class="gd">${U.dib('gala')}</div><h2>${TITULO[u.d]}</h2><div class="gh"><div class="gc">${U.cara(u.quien)}</div><p class="gran">Mirad el móvil de ${U.nom(u.quien)}.</p><p>Está destapando todo lo de hoy. Aquí no sale nada hasta que acabe.</p></div><div class="gb"><button class="bt rojo" data-a="gala.sube" data-x="${u.d}">Ya ha acabado</button></div></section>`}
  /* lo mejor del viaje: en cada juego, quien más puntos ha sacado con él */
- const MEJOR=[['reliquia','Manos más largas'],['mision','Don de gentes'],['maldito','Más sufrido'],['miente','Más cuñado'],['album','Mejor turista'],['golf','Mejor pulso']];
+ const MEJOR=[['reliquia','Manos más largas'],['mision','Don de gentes'],['maldito','Más sufrido'],['miente','Más cuñado'],['album','Mejor turista'],['golf','Mejor pulso'],['quiz','Más sabelotodo']];
  const mejores=()=>MEJOR.map(([j,t])=>{const n={};C.resumen.forEach(r=>r&&r.movs.forEach(m=>{if(m.j===j&&m.n>0)n[m.p]=(n[m.p]||0)+m.n}));const m=Math.max(0,...Object.values(n));return m?[t,Object.keys(n).map(Number).filter(p=>n[p]===m)]:null}).filter(Boolean);
  const trae=u=>new Promise(ok=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}),sinHtml=t=>{const d=document.createElement('div');d.innerHTML=t;return d.textContent};
  /* el diploma se pinta aquí mismo: no sale del móvil hasta que alguien lo comparte */
