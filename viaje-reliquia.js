@@ -5,7 +5,7 @@
 (()=>{
  /* su número se guarda en los móviles: añadir solo por el final */
  const COSAS=['Un adoquín de caramelo','Una nuez','Un tapón de botella','Un sobre de azúcar'],RATOS=[[0,'Ahora mismo'],[30,'Hace media hora'],[60,'Hace una hora'],[120,'Hace dos horas']];
- const CUELA=10,TOPE=3,PAGA=6,PILLA=6,PILLAS=2,COME=5,MARGEN=10*6e4,LINEAS=8,H=36e5;
+ const CUELA=5,TOPE=3,PAGA=6,PILLA=6,PILLAS=2,COME=5,MARGEN=10*6e4,LINEAS=8,H=36e5;
  const nom=p=>typeof U==='undefined'?'P'+p:U.nom(p),B=p=>`<b>${nom(p)}</b>`,persona=p=>Number.isInteger(p)&&Viaje.GENTE.includes(p);
  const hora=t=>{const d=new Date(t+H);return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0')};/* Zaragoza en diciembre: UTC+1 */
  const lista=o=>Object.entries(o).map(([p,n])=>[+p,n]);/* {persona:puntos} → pts de una escena */

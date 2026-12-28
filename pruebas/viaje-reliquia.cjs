@@ -15,7 +15,7 @@ global.U={reglas:()=>'',esc:x=>x,nom:p=>'N'+p,cara:()=>'',tapa:(k,h,t)=>`{${k}}$
  const c=fin(d);nota(c.publicas.length===3,'tras la Gala, sí')
  const x=ve(a,4)+ve(b,4);nota(!/colaste|La tienes/.test(x),'quien no sabe nada no ve pistas')}
 /* cadena */
-{const o=arma(E,[2,'cuela',[3,0],12],[3,'halla',0,13],[3,'cuela',[4,0],14]),c=fin(o),r=dia(c);nota(r.q===4&&r.colas.every(z=>z.ok&&z.n===10),'dos coladas buenas: 10 cada una');nota(r.horas.length===3&&r.horas.every(h=>h.t>=f(27,10)&&h.t<=f(27,22)),'tres horas malditas dentro del rato jugado');
+{const o=arma(E,[2,'cuela',[3,0],12],[3,'halla',0,13],[3,'cuela',[4,0],14]),c=fin(o),r=dia(c);nota(r.q===4&&r.colas.every(z=>z.ok&&z.n===5),'dos coladas buenas: 5 cada una');nota(r.horas.length===3&&r.horas.every(h=>h.t>=f(27,10)&&h.t<=f(27,22)),'tres horas malditas dentro del rato jugado');
  nota(r.horas.every(h=>h.p===(h.t<f(27,12)?2:h.t<f(27,14)?3:4)),'paga quien la tenía a esa hora');nota(c.d===1&&c.est.reliquia.ini===4&&J.sabe(c.est.reliquia,4).q==='tengo','al día siguiente la tiene quien se descubrió en la Gala')}
 nota(JSON.stringify(dia(fin(arma(E))))===JSON.stringify(dia(fin(arma(E)))),'las horas salen iguales en todos los móviles');
 {const o=arma(E,[2,'cuela',[3,0],12],[4,'cuela',[5,0],13]);nota(qn(o)===3,'quien no la tiene no puede colarla');nota(qn(arma(E,[2,'cuela',[2,0],12]))===2,'ni a sí mismo')}
@@ -26,7 +26,7 @@ nota(JSON.stringify(dia(fin(arma(E))))===JSON.stringify(dia(fin(arma(E)))),'las 
 {const o=arma(E,[3,'pilla',2,12],[4,'no',i=>i[1],12,5],[5,'no',i=>i[1],12,6]);nota(!dia(fin(o)).pillas.length,'dos «¡Mentira!» anulan la pillada')}
 /* contradicciones y retrasos */
 {const o=arma(E,[3,'halla',0,13]);nota(qn(o)===3&&sb(o,2).q==='tengo','la encuentran sin que se haya apuntado: la tiene quien la encuentra, y al otro no se le chiva');
- const p=arma(E,[3,'halla',0,13],[3,'cuela',[4,0],14],[2,'cuela',[3,0],15]),r=dia(fin(p));nota(r.q===4&&r.colas.length===2&&r.colas.every(z=>z.n===10),'si lo apunta después, cobra y la reliquia no salta hacia atrás')}
+ const p=arma(E,[3,'halla',0,13],[3,'cuela',[4,0],14],[2,'cuela',[3,0],15]),r=dia(fin(p));nota(r.q===4&&r.colas.length===2&&r.colas.every(z=>z.n===5),'si lo apunta después, cobra y la reliquia no salta hacia atrás')}
 {const o=arma(E,[2,'cuela',[3,120],14]),s=cu(o).est.reliquia;nota(J.camino(s).colas[0].t===f(27,12),'«hace dos horas» cuenta desde entonces');nota(J.camino(cu(arma(E,[2,'cuela',[3,120],11])).est.reliquia).colas[0].t>f(27,10),'pero nunca antes de haberla tenido')}
 {const o=arma(E,[3,'halla',0,13],[2,'cuela',[5,0],14]);nota(qn(o)===5,'si dos apuntes se contradicen, manda el último')}
 /* perderla, comérsela, borrar */

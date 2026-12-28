@@ -6,8 +6,8 @@
  ['Murallas romanas','Piedras muy viejas al lado del Mercado Central',2],['Torreón de la Zuda','Una torre cuadrada junto a las murallas',3],['Mercado Central','Un edificio lleno de puestos de comida',2],['Teatro romano','Unas gradas romanas que se ven desde la calle San Jorge',3],['La Bola del Mundo','El planeta entero, en una punta de la plaza del Pilar',2],['El belén gigante','Figuras de tamaño real en la plaza del Pilar. Cierra de 14 a 16 h',2],
  ['Pista de hielo','Gente patinando en la plaza del Pilar',2],['Monumento a los Sitios','Piedra y bronce, muy alto, en la plaza de los Sitios',4],['Puerta del Carmen','Una puerta sin muralla, con marcas de cañonazos',4],['Torre de la Magdalena','Ladrillo con cerámica verde y blanca, en la plaza de la Magdalena',4],['Frutas de Aragón','Fruta con chocolate, envuelta en papel de colores',3],['El tranvía','Para al lado de las murallas',2]];
  const NIVEL={2:'Fácil',3:'Media',4:'Difícil'},PAGINAS={2:'Fáciles',3:'Medias',4:'Difíciles'},PRIMERO=1;
- /* `cromo` es el apunte de antes de las fotos: solo los 12 primeros, a 6 y 3 más. Ya nadie lo hace, pero lo ganado así no cambia. Los de ahora son `foto` */
- const VIEJOS=12,VE=6,PRI=3;
+ /* `cromo` es el apunte de antes de las fotos: solo los 12 primeros. Ya nadie lo hace. Valía 6 y 3 más; desde el 28 vale lo mismo que una foto. Los de ahora son `foto` */
+ const VIEJOS=12;
  const gana=(s,e,c,n,mas,frase)=>{const m=s.de[e.p]=s.de[e.p]||{};if(e.x in m)return;m[e.x]=e.i;const pri=!(e.x in s.primero);if(pri)s.primero[e.x]=e.p;c.suma(e.p,n+(pri?mas:0),'Álbum');c.noticia(e,`${frase} <b>${CROMOS[e.x][0]}</b>${pri?' antes que nadie':''}`)};
  const num=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
 
@@ -86,7 +86,7 @@
   nuevo:()=>({de:{},primero:{}}),
   tipos:{cromo:{vale:x=>num(x,VIEJOS),duda:true,quita:true,
    dice:e=>`dice que ha visto <b>${CROMOS[e.x][0]}</b>`,
-   pasa:(s,e,c)=>gana(s,e,c,VE,PRI,'ha visto')},
+   pasa:(s,e,c)=>gana(s,e,c,CROMOS[e.x][2],PRIMERO,'ha visto')},
    foto:{vale:x=>num(x,CROMOS.length),duda:true,quita:true,
    dice:e=>`dice que tiene la foto de <b>${CROMOS[e.x][0]}</b>`,
    pasa:(s,e,c)=>gana(s,e,c,CROMOS[e.x][2],PRIMERO,'tiene la foto de')}},
