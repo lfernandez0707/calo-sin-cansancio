@@ -2,6 +2,20 @@
    lo anota como aviso y contesta por detrás para que la partida siga. */
 const lee=(m,c)=>{try{return m.contentWindow.eval(c)}catch(e){return undefined}};
 const uno=a=>a[Math.floor(Math.random()*a.length)];
+/* ¡Visto y no visto! con el dedo: el gesto de cada prueba, hecho dentro del móvil con sus propios relojes (frotar, deslizar, girar la rueda, la bandeja…) */
+const MICRO=`window.__mh=window.__mh||(id=>{const z=document.getElementById('mcz');if(!z)return;const r=z.getBoundingClientRect(),W=r.width,cx=r.left+W/2,cy=r.top+r.height/2,P=Micro.ahora().p,ahora=Compas.movil(),
+ ev=(q,x,y,n=1)=>z.dispatchEvent(new PointerEvent(q==='d'?'pointerdown':q==='m'?'pointermove':'pointerup',{bubbles:true,cancelable:true,button:0,isPrimary:n===1,pointerId:n,clientX:cx+x*W,clientY:cy+y*W})),at=(t,f)=>setTimeout(f,Math.max(0,t));
+ if(id==='agita'||id==='cava'){const n=id==='cava'?40:26;at(0,()=>ev('d',-.2,0));for(let i=0;i<n;i++)at(20+i*30,()=>ev('m',i%2?.2:-.2,0));at(40+n*30,()=>ev('u',0,0));if(id==='cava'){at(120+n*30,()=>ev('d',0,0));at(1500+n*30,()=>ev('u',0,0))}}
+ else if(id==='sopa'){ev('d',0,.1);at(P.c-ahora+200,()=>ev('u',0,.1))}
+ else if(id==='tortilla')[0,250].forEach(t=>{at(t,()=>ev('d',0,.3));at(t+60,()=>ev('m',0,.1));at(t+120,()=>ev('u',0,.05))});
+ else if(id==='bocaabajo'){ev('d',-.2,0,1);ev('d',.2,0,2);at(900,()=>{ev('u',.2,0,2);ev('u',-.2,0,1)})}
+ else if(id==='salero')for(let i=0;i<7;i++){at(i*90,()=>ev('d',0,0));at(i*90+40,()=>ev('u',0,0))}
+ else if(id==='telefono'){ev('d',-.32,0);at(60,()=>ev('m',-.1,0));at(120,()=>ev('m',.25,0));at(160,()=>ev('u',.25,0))}
+ else if(id==='foto'){ev('d',0,-.3);at(60,()=>ev('m',0,-.05));at(120,()=>ev('m',0,.25));at(160,()=>ev('u',0,.25))}
+ else if(id==='caja'){ev('d',.3,0);for(let k=1;k<=12;k++){const a=k/12*Math.PI*.6;at(k*40,()=>ev('m',.3*Math.cos(a),.3*Math.sin(a)))}for(let k=11;k>=0;k--){const a=k/12*Math.PI*.6;at(520+(11-k)*40,()=>ev('m',.3*Math.cos(a),.3*Math.sin(a)))}at(1050,()=>ev('u',.3,0))}
+ else if(id==='bandeja'){ev('d',0,0);const f=()=>{const s=Micro.yoM.st,t=Compas.movil();if(!s||s.mal||s.lt===undefined||t>=P.c){ev('u',0,0);return}const w=t>=s.v0?(t<s.tc||t>=s.td?1:-1)*s.w/(MicroMotor.U.BANDEJA*9.8/4):0,ob=Math.max(-.45,Math.min(.45,-(.9*s.x+.55*s.v)-w));ev('m',ob/.45*MicroMotor.U.DEDO_BANDEJA,0);setTimeout(f,40)};f()}
+ else if(id==='martillo')P.b.forEach(b=>{at(b-ahora+(Math.random()*80-40),()=>ev('d',0,0));at(b-ahora+60,()=>ev('u',0,0))});
+ else if(id==='mosca'){at(P.tl-ahora+200+Math.random()*300,()=>ev('d',0,0));at(P.tl-ahora+600,()=>ev('u',0,0))}})`;
 class Robot{
  constructor(sala,nombre,marco){Object.assign(this,{sala,nombre,marco,clave:'',t0:0,espera:0,intentos:0,quieto:false,familia:sala.robots.length%2===0,respuestas:0,avisos:new Set()})}
  get E(){return lee(this.marco,'E')}
@@ -70,6 +84,9 @@ class Robot{
    if(f==='pica'||f==='gespera'&&Math.random()<.25){if(!this.dedo)d('pointerdown');return otra(150)}
    if(f==='lucha'||f==='glucha'){if(this.dedo&&Math.random()<.12)d('pointerup');else if(!this.dedo)d('pointerdown');return otra(200)}
    if(this.dedo)d('pointerup');return otra(220)}
+  if(E.fase==='jugar'&&E.juego==='micro'){/* en cada prueba hace su gesto con el dedo; una de cada siete se despista */
+   if(!this.q('#mcz.tq')||yo.ok)return otra(300);const a=lee(this.marco,"(x=>x&&x.p&&(x.q==='orden'||x.q==='prueba')&&x.t>=x.p.a+120&&x.i===x.p.i?x.p.i+':'+x.p.id:'')(Micro.ahora())");
+   if(!a||a===this.mc)return otra(120);this.mc=a;if(Math.random()<1/7)return otra(300);lee(this.marco,MICRO+";__mh('"+a.split(':')[1]+"')");this.respuestas++;return otra(300)}
   if(E.fase==='jugar'&&E.juego==='sumo'){/* pisa con los botones de verdad: casi siempre alterna, y a veces repite para girar */
    const n=this.pies=(this.pies||0)+1,b=this.q(`[data-sup="${Math.random()<.25?1:n%2}"]`);if(b){b.dispatchEvent(new b.ownerDocument.defaultView.PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:1+n%2,isPrimary:!(n%2)}));this.respuestas++}return otra(120)}
   if(E.fase==='jugar'&&E.juego==='helados'){/* inclina el cucurucho al contrario de como se vence */

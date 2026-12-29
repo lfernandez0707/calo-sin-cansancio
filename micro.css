@@ -1,0 +1,26 @@
+/* ¡Visto y no visto! La tele usa las cajas del minigolf (golf.css) y el reloj de la pesca (pesca.css); lo suyo empieza por mc */
+/* tele: la orden en grande encima del plató, el reloj de cada prueba y la lista */
+.mco{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;gap:.1em;width:max-content;max-width:92%;box-sizing:border-box;padding:.12em .55em .2em;border:6px solid var(--ink);border-radius:26px;background:var(--mc,#2a2350);color:#fff6dc;transform:translate(-50%,-50%);text-align:center;pointer-events:none;box-shadow:0 10px 0 #1b120c66}
+.mco[hidden]{display:none}.mco b{font:400 min(6.4vw,11vh)/1 var(--tit);-webkit-text-stroke:min(.35vw,6px) var(--ink);paint-order:stroke;text-wrap:balance}.mco small{font:800 min(2vw,3.6vh)/1.15 var(--txt)}.mco small:empty{display:none}
+.mco.orden{animation:mcen .35s cubic-bezier(.2,1.6,.4,1)}.mco.final.orden{animation:mcen .35s cubic-bezier(.2,1.6,.4,1),mcla .5s .4s infinite alternate}
+.mco.prueba{top:3%;transform:translate(-50%,0);padding:.05em .5em .1em;border-width:5px;box-shadow:0 6px 0 #1b120c55}.mco.prueba b{font-size:min(4.2vw,7.4vh);-webkit-text-stroke-width:min(.22vw,4px)}.mco.prueba small{font-size:min(1.5vw,2.7vh)}
+.mco.cuenta{background:transparent;border:0;box-shadow:none}.mco.cuenta b{font-size:min(20vw,36vh);color:var(--yel)}.mco.cuenta small{padding:.1em .6em;border:4px solid var(--ink);border-radius:14px;background:var(--cr);color:var(--ink)}
+.mco.anuncio{transform:translate(-50%,-50%) rotate(-4deg);animation:mcan .5s cubic-bezier(.2,1.6,.4,1)}.mco.anuncio b{color:var(--yel)}
+@keyframes mcen{from{transform:translate(-50%,-50%) scale(.3)}}@keyframes mcan{from{transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}}@keyframes mcla{to{transform:translate(-50%,-50%) scale(1.06)}}
+.mcb{position:absolute;z-index:3;left:4%;right:4%;bottom:4%;height:min(1.6vw,2.8vh);border:4px solid var(--ink);border-radius:99px;background:#1b120c88;overflow:hidden;pointer-events:none;opacity:calc(var(--u,0)*40)}
+.mcb i{display:block;height:100%;width:calc(var(--u,0)*100%);background:var(--cr);border-radius:99px}.mcb.poco i{background:#ff8a6a}
+.mcpum{position:absolute;z-index:3;right:6%;top:42%;color:var(--yel);font:400 min(6vw,11vh)/1 var(--tit);-webkit-text-stroke:min(.3vw,5px) var(--ink);paint-order:stroke;opacity:0;pointer-events:none;transform:rotate(8deg)}.mcpum.ya{animation:mcpu .45s ease-out}
+@keyframes mcpu{0%{opacity:1;transform:rotate(8deg) scale(1.5)}60%{opacity:1;transform:rotate(8deg) scale(1)}100%{opacity:0}}
+.mcr{margin:0 0 .3em;padding:.1em .5em;width:max-content;border:4px solid var(--ink);border-radius:12px;background:var(--cr);color:var(--ink);font:800 1.05em/1.2 var(--txt)}.mcr:empty{display:none}
+.gfs .mck{flex:none;margin-left:auto;margin-right:.45em;font-style:normal;font-weight:800;white-space:nowrap;opacity:.9}.gfs .mck:empty{display:none}
+.gfs>div[data-mc]{transition:box-shadow .2s}.gfs>div.bien{box-shadow:0 0 0 4px #5fae4a}.gfs>div.mal{box-shadow:0 0 0 4px #e0402f;opacity:.85}
+/* móvil: toda la pantalla, del color de la prueba; arriba la orden, en medio el dibujo y abajo cómo se hace */
+.mcz{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px;width:100%;height:min(78vh,640px);box-sizing:border-box;padding:8px 10px 12px;border:5px solid var(--ink);border-radius:24px;background:var(--mc,#2a2350);color:#fff6dc;transition:background .2s;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.mcn{margin:0;font-weight:800;font-size:.95em;text-align:center;opacity:.85}
+.mct{grid-row:2;grid-column:1;margin:0;font:400 min(60px,calc(82vw / var(--l,8)))/1 var(--tit);overflow-wrap:normal;word-break:keep-all;hyphens:none;color:#fff6dc;-webkit-text-stroke:min(1.6vw,7px) var(--ink);paint-order:stroke;text-align:center;text-wrap:balance}
+/* la orden, el anuncio y la cuenta, en grande y en medio */.mcz:is([data-f=orden],[data-f=anuncio],[data-f=cuenta],[data-f=hueco],[data-f=fin]) .mct{grid-row:2/4;align-self:center;font-size:min(108px,calc(84vw / var(--l,8)))}
+.mcz[data-f=cuenta] .mct{font-size:min(40vw,180px);color:var(--yel)}.mcz[data-f=orden] .mct{animation:mcmo .3s cubic-bezier(.2,1.6,.4,1)}.mcz[data-f=anuncio] .mct{color:var(--yel);animation:mcmo .4s cubic-bezier(.2,1.6,.4,1)}.mcz[data-f=hueco] .mct{align-self:start;margin-top:8%}
+@keyframes mcmo{from{transform:scale(.3)}}
+#mcc{grid-row:3;grid-column:1;display:block;width:100%;height:100%;min-height:0}.mcp{grid-row:4}
+.mcp{min-height:2.4em;margin:0;padding:.2em .4em;border-radius:14px;background:#1b120c55;font:800 min(5.4vw,22px)/1.2 var(--txt);text-align:center;text-wrap:balance}.mcp:empty{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mcpum.ya{animation:none}.mco.orden,.mco.anuncio,.mco.final.orden,.mcz[data-f=orden] .mct,.mcz[data-f=anuncio] .mct{animation:none}}
