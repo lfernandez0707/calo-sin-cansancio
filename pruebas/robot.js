@@ -61,6 +61,7 @@ class Robot{
    if(this.q('[data-crono=ya]')){dedo('[data-crono=ya]');this.respuestas++;return otra(this.sala.op.prisa?900+Math.random()*1500:E.d.obj*10-1800+Math.random()*2400)}
    dedo('[data-crono=para]');return otra(1500)}
   if(E.fase==='jugar'&&E.juego==='padel'){/* da el raquetazo a su hora, más o menos, por el camino de verdad; una de cada ocho se le va */
+   if(!this.brazo){this.brazo=1;/* y mueve el móvil sin parar, como uno de verdad: la postura va por el hilo directo */lee(this.marco,"setInterval(()=>{const a=performance.now()/1000;if(typeof Padel!=='undefined'&&typeof E!=='undefined'&&E&&E.juego==='padel')Padel.postura({s:{l:[[performance.now(),0,0,0,90*Math.sin(a*4)]],up:[.2*Math.sin(a*2),.5+.4*Math.sin(a*3),.8]}})},16)")}
    const x=lee(this.marco,"(()=>{const d=E.d,q=Padel.quien(d,M.id),b=d.bo;if(E.pau)return 0;if(d.f==='lista')return d.ca[M.id]?0:'l'+Math.floor(Compas.movil()/3000);if(!q)return 0;const s=d.f==='saque'&&d.sq[0]===q[0]&&d.sq[1]===q[1]&&Compas.movil()>d.t0+800;if(s)return's'+d.np;return d.f==='bola'&&b.id===M.id&&Compas.movil()>b.tb-60?'b'+b.n:0})()");if(!x||x===this.dada)return;this.dada=x;
    if(x[0]!=='b'||Math.random()>.12){lee(this.marco,`Padel.menea({f:${280+Math.floor(Math.random()*560)},hace:${Math.floor(Math.random()*160)-60}})`);this.respuestas++}return}
   if(E.fase==='jugar'&&E.juego==='pesca'){/* pesca con el dedo: mantiene y suelta para lanzar, toca al picar y recoge según tire el pez; a veces se equivoca */

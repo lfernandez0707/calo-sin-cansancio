@@ -3,6 +3,8 @@
    no el dibujo, para que siga igual sin 3D, en pausa o al recargar. Usa Compas (quieto.js), así que G.d.dura y G.hasta no se tocan a medias.
    El móvil no decide: por cada raquetazo manda {t:'pad',id,k,ms,f} con la hora de su reloj, tres veces por si se pierde, y a la vez por el hilo directo (directo.js), que es el que suele llegar antes.
    Para que el golpe se note en la mano al momento, el móvil hace la misma cuenta que la tele (PadelMotor.juzga) y suena, vibra y lo dice sin esperar.
+   El brazo vivo: el móvil manda además su postura por el hilo directo, unas 20 veces por segundo y solo si el canal está vacío ({t:'pad',po:[arriba x,y,z, giro lateral],n}).
+   La tele la guarda aparte (pos, nunca en G.d) y el muñeco lleva la pala igual, suavizada; al golpear hace el gesto del lado que ha dado el móvil. Si no llega, la animación de siempre.
    La tele va partida: a la izquierda, la pista vista desde el campo del bando 0; a la derecha, desde el del 1. Así cada uno mira su mitad, juega desde su sitio y ve a los rivales
    de cara. Izquierda y derecha son las de cada jugador en su mitad: en el mundo, las del bando 1 van al revés (sd). Sin 3D se pinta lo mismo desde arriba. */
 const Padel=(()=>{
@@ -10,21 +12,25 @@ const Padel=(()=>{
  const es=()=>typeof G!=='undefined'&&!!G&&G.juego==='padel',va=()=>Compas.va()&&es();
  function plantea(){
   const l=dentro().map(p=>p.id),e=porEquipos()?equipos():[],dos=e.length===2,eq=dos?Object.fromEntries(e.flatMap((x,k)=>x.js.map(p=>[p.id,k]))):null,isla=Isla.va();
-  gs=[];mov={};return{q:'El partido de pádel',bn:dos?e.map(x=>({n:x.n,c:x.c})):BANDO,...Q.crea(l,{eq,mf:Object.fromEntries(l.filter(i=>mfs[i]).map(i=>[i,mfs[i]])),co:Object.fromEntries(l.filter(i=>corr[i]).map(i=>[i,corr[i]])),...(isla?{meta:1,lim:75000,dura:150000}:{})})}}
+  gs=[];mov={};pos={};return{q:'El partido de pádel',bn:dos?e.map(x=>({n:x.n,c:x.c})):BANDO,...Q.crea(l,{eq,mf:Object.fromEntries(l.filter(i=>mfs[i]).map(i=>[i,mfs[i]])),co:Object.fromEntries(l.filter(i=>corr[i]).map(i=>[i,corr[i]])),...(isla?{meta:1,lim:75000,dura:150000}:{})})}}
  const recibe=()=>null,nom=i=>i&&G.j[i]?G.j[i].n:'El cuñado',viva=i=>!!G.j[i]&&vivo(G.j[i]);
 
  /* ================= TELE: el reloj del partido ================= */
- let gs=[],mov={},corr={},mfs={},rel=0;/* mov: el último raquetazo de cada uno, solo para dibujarlo */
+ let gs=[],mov={},pos={},corr={},mfs={},rel=0;/* mov: el último raquetazo de cada uno, y pos, la postura de su móvil: solo para dibujarlos */
  function oye(m){
-  if(!va()||m.k!==G.k||!G.j[m.id])return;if(m.ini){mov[m.id]={t:performance.now()};return}if(!Number.isFinite(m.ms)||!Number.isFinite(m.f))return;const t=Compas.tele();if(Math.abs(m.ms-t)>3000||gs.some(x=>x.id===m.id&&x.ms===m.ms))return;
-  gs=gs.filter(x=>x.ms>t-6000);gs.push({id:m.id,ms:m.ms,f:Math.max(0,Math.min(2500,m.f))});Q.llega(G.d,m.id,t-m.ms);if(!mov[m.id]||performance.now()-mov[m.id].t>400)mov[m.id]={t:performance.now()};late()}
+  if(!va()||m.k!==G.k||!G.j[m.id])return;if(m.po){postura1(m);return}if(m.ini){mov[m.id]={t:performance.now(),g:m.g===0||m.g===1?m.g:null};return}if(!Number.isFinite(m.ms)||!Number.isFinite(m.f))return;const t=Compas.tele();if(Math.abs(m.ms-t)>3000||gs.some(x=>x.id===m.id&&x.ms===m.ms))return;
+  gs=gs.filter(x=>x.ms>t-6000);gs.push({id:m.id,ms:m.ms,f:Math.max(0,Math.min(2500,m.f)),p:Number.isFinite(m.p)?Math.max(-180,Math.min(180,m.p)):0});Q.llega(G.d,m.id,t-m.ms);if(!mov[m.id]||performance.now()-mov[m.id].t>400)mov[m.id]={t:performance.now(),...(m.g===0||m.g===1||m.g===null?{g:m.g}:{})};late()}
  function late(){
   if(!va()||!G.d.pj){clearInterval(rel);rel=0;return}if(G.pausa||!G.hasta)return;const t=Compas.tele(),e=Q.tic(G.d,t,gs,{viva});if(!e)return;
   suena(e);if(e==='cierra'){cerrar();return}const u=G.d.ul;if(u&&!u.id&&/golpe|remate|saca/.test(e))mov[u.a]={t:performance.now()};corr={...corr,...G.d.co};mfs={...mfs,...G.d.mf};marca();emitir()}
  const arranca=()=>{if(!rel)rel=setInterval(late,40)};
+ /* la postura: solo se guarda. Lo viejo (el canal no va en orden) no vale; c cuenta las seguidas, para no encender y apagar el brazo */
+ function postura1(m){const p=m.po;if(!Array.isArray(p)||p.length!==4||!p.every(Number.isFinite)||!Number.isFinite(m.n))return;const v=pos[m.id],a=performance.now();if(v&&m.n<=v.n&&v.n-m.n<2000)return;const l=Math.hypot(p[0],p[1],p[2]);if(l<.5||l>1.5)return;
+  pos[m.id]={u:[p[0]/l,p[1]/l,p[2]/l],h:Math.max(-150,Math.min(150,p[3])),n:m.n,t:a,c:v&&a-v.t<600?Math.min(9,v.c+1):1}}
+ const conPostura=id=>{const v=pos[id];return v&&performance.now()-v.t<600&&v.c>=2?v:null};
  function suena(e){
   if(S.muted)return;const d=G.d;if(e==='prueba'){tone(784,.12,'triangle',.14);return}if(e==='saque'){tone(523,.1,'triangle',.12);tone(659,.12,'triangle',.12,.1)}
-  else if(e==='saca'||/golpe/.test(e)){const f=d.bo&&(d.bo.k==='b'||d.bo.k==='f');hit(0,f?.55:.34,.06,f?520:1100);if(d.ul&&d.ul.q===3)tone(988,.1,'triangle',.09);if(d.bo&&'fci'.includes(d.bo.k))drumroll(.5)}
+  else if(e==='saca'||/golpe/.test(e)){const f=d.bo&&(d.bo.k==='b'||d.bo.k==='f');hit(0,f?.55:.34,.06,f?520:1100);if(d.bo&&d.bo.al){tone(523,.12,'sine',.1);tone(784,.22,'sine',.1,.1)}if(d.ul&&d.ul.q===3)tone(988,.1,'triangle',.09);if(d.bo&&'fci'.includes(d.bo.k))drumroll(.5)}
   else if(e==='remate'){hit(0,.8,.12,380);fanfare()}else if(e==='fuera'){tone(330,.16,'square',.06);tone(247,.26,'square',.06,.14)}else if(e==='fin'){fanfare();papelillos(200)}}
  /* el resultado sale entero de G.d: cerrar dos veces da lo mismo */
  function cierra(){
@@ -33,15 +39,15 @@ const Padel=(()=>{
   d.por={};const mx=Math.max(0,...l.map(val)),me=l.filter(i=>val(i)===mx);d.me='';/* los puntos son de la pareja: da igual quién haya hecho cada uno. La mejor pala es solo un título */if(han&&l.length>2&&me.length===1)d.me=me[0];
   d.ord=Object.fromEntries(l.map(i=>[i,g<0||en(i)===g?1:0]));/* el puesto en la isla: también de la pareja */d.sol=!han?'Nadie ha jugado':g<0?'¡Empate!':'¡Ganan '+minus(d.bn[g].n)+'!';repartir(pts)}
  const minus=s=>/^Los? /.test(s)?s[0].toLowerCase()+s.slice(1):s;
- const cambiaId=(v,n)=>{if(es()&&G.d.pj)G.d=Q.cambia(G.d,v,n)};
+ const cambiaId=(v,n)=>{if(es()&&G.d.pj)G.d=Q.cambia(G.d,v,n);if(pos[v]){pos[n]=pos[v];delete pos[v]}};
 
  /* ---- dónde está la bola. m.de: de dónde salía cuando la tele se enteró ---- */
- const ALTO={n:2.1,g:5.6,b:.75,d:2.3,f:1,c:1.9,i:2},QUEDA=260,jug=()=>G.d.b?G.d.b.flat().filter(i=>G.j[i]):[],sitio=Q.casa,sd=(b,l)=>(l?1:-1)*(b?-1:1),toque=b=>[b.x,b.k==='g'?2.5:1.1,b.z];
+ const ALTO={n:2.1,g:5.6,b:.75,d:2.3,f:1,c:1.9,i:2},QUEDA=260,jug=()=>G.d.b?G.d.b.flat().filter(i=>G.j[i]):[],sitio=Q.casa,sd=(b,l)=>(l?1:-1)*(b?-1:1),toque=b=>[b.x,b.k==='g'&&!b.al?2.5:1.1,b.z];
  function bola(b,t,de){
   let[x1,y1,z1]=toque(b);const k=(t-b.s)/(b.tb-b.s),h=b.a[0]?-1:1;
   if(b.k==='w'){const q=Math.min(1.3,k*1.15),z=(b.a[0]?1:-1)*19;return[de[0]+(b.l?5:-5)*q,Math.max(.2,de[1]+Math.sin(Math.min(1,q)*Math.PI*.8)*7),de[2]+(z-de[2])*q]}
-  if(k<=1){const B=.74,x=de[0]+(x1-de[0])*k+(b.k==='c'?Math.sin(k*Math.PI*2)*2.6*(1-k*.4):0),z=de[2]+(z1-de[2])*k;if(b.k==='g')return[x,de[1]+(y1-de[1])*k+Math.sin(k*Math.PI)*ALTO.g,z];
-   return[x,k<B?de[1]+(.18-de[1])*k/B+Math.sin(k/B*Math.PI)*ALTO[b.k]:.18+(y1-.18)*Math.sin((k-B)/(1-B)*Math.PI/2),z]}
+  if(k<=1){const B=.74,x=de[0]+(x1-de[0])*k+(b.k==='c'?Math.sin(k*Math.PI*2)*2.6*(1-k*.4):0),z=de[2]+(z1-de[2])*k;if(b.k==='g'&&!b.al)return[x,de[1]+(y1-de[1])*k+Math.sin(k*Math.PI)*ALTO.g,z];
+   return[x,k<B?de[1]+(.18-de[1])*k/B+Math.sin(k/B*Math.PI)*(b.al?7.5:ALTO[b.k]):.18+(y1-.18)*Math.sin((k-B)/(1-B)*Math.PI/2),z]}
   /* al llegar se queda un instante a tiro: lo que tarda en saberse si le han dado */const qu=t-b.tb;if(qu<QUEDA)return[x1,y1-qu/QUEDA*.12,z1+h*.45*qu/QUEDA];
   /* se pasa: bota en el cristal del fondo y vuelve, cada vez más baja */z1+=h*.45;const w=(qu-QUEDA)/1000,f=h*8.7,v=w<.38?z1+(f-z1)*w/.38:f-h*Math.min(4.5,(w-.38)*4.2);return[x1,Math.max(.18,w<.38?y1+Math.sin(w/.38*Math.PI)*.5:.18+Math.abs(Math.cos((w-.38)*4.6))*y1*Math.max(0,1-(w-.38)*.75)),v]}
  const quien=(d,i)=>{for(const b of[0,1])for(const s of[0,1])if((d.pj[b]||[])[s]===i&&i)return[b,s];return null};
@@ -80,6 +86,17 @@ const Padel=(()=>{
   const gente=l.map(id=>alguien(id,D.b[0].includes(id)?0:1)),cunados=[0,1].map(b=>[0,1].map(()=>alguien('',b)));
   const bo=Escena3D.pieza(new T.SphereGeometry(.2,16,12),0xd8e83a,.045);bo.visible=false;e.add(bo);const cola=Array.from({length:12},(_,i)=>{const m=new T.Mesh(new T.SphereGeometry(.17*(1-i/14),8,6),new T.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.5*(1-i/12),depthWrite:false}));m.visible=false;e.add(m);return m});
   return mundo={cl,e,l,fondo,cams:[0,1].map(()=>new T.PerspectiveCamera(37,1.2,.1,170)),gente,cunados,bo,cola,rastro:[],ficha:aro(.55,.09,0xffffff),cierra:aro(1,.07,0xffd94a),foco:aro(.95,.1,0xffd94a),golpe:aro(.4,.07,0xffffff),gt:9,cam:new T.PerspectiveCamera(37,1.6,.1,170),nb:-1,de:[0,1.2,0],p:[0,1.2,0],vu:0}}
+ /* el brazo vivo: la pala en la mano derecha, como el móvil. En ejes del muñeco: x a su izquierda, y arriba, z hacia la red.
+    La punta sube lo que sube la del móvil (el, grados), gira sobre sí misma como él (ro) y va hacia los lados con el giro lateral (h). El brazo acompaña, más recogido.
+    Al golpear, el gesto (derecha, revés, o de abajo arriba) sigue al del móvil y después vuelve a la postura; todo se suaviza, así que no hay saltos */
+ const GRA=Math.PI/180,giro=(a,b)=>((b-a+540)%360)-180;
+ function mano(p,v,B,mo,w,dt){
+  const T=Escena3D.T,ar=p.q.brazo[0],u=v.u,hz=Math.hypot(u[0],u[2]);let el=Math.asin(Math.max(-1,Math.min(1,u[1])))/GRA,h=-40+v.h,ro=hz>.25?Math.atan2(u[0],u[2])/GRA:p.br?p.br.ro:0,k=1-Math.exp(-dt*14);
+  if(mo&&w<.34){const e=(1-Math.cos(w/.34*Math.PI))/2,g=mo.g!==undefined?mo.g:B?B.l:1;k=1-Math.exp(-dt*30);if(g===null){if(B&&B.k==='g'&&!B.al){el=85-110*e;h=-15}else{el=-40+120*e;h=-15}}else{h=g?-110+190*e:95-190*e;el=5+20*e}}
+  if(!p.br)p.br={el,h,ro};const q=p.br;q.el+=(el-q.el)*k;q.h+=(h-q.h)*k;q.ro+=giro(q.ro,ro)*k;
+  const ea=Math.max(-70,Math.min(65,q.el*.6-25))*GRA,ha=Math.max(-120,Math.min(120,q.h*.8))*GRA,V=(x,y,z)=>new T.Vector3(x,y,z),Qa=(e,a)=>new T.Quaternion().setFromAxisAngle(e,a);
+  /* devuelve adónde van el brazo y la pala (en la mano); quien llama los pone, de golpe o suavizando */const aq=new T.Quaternion().setFromUnitVectors(V(0,-1,0),V(Math.sin(ha)*Math.cos(ea),Math.sin(ea),Math.cos(ha)*Math.cos(ea)));
+  return[aq,V(0,-.56,0),aq.clone().invert().multiply(Qa(V(0,1,0),q.h*GRA)).multiply(Qa(V(1,0,0),(90-q.el)*GRA)).multiply(Qa(V(0,1,0),q.ro*GRA))]}
  const COL=[0xe0402f,0xb9c2cc,0x5fe07a,0xffd94a],TONO={n:0xd8e83a,g:0xd8e83a,b:0xff7a3a,d:0x9fe8ff,f:0xff4a1c,w:0xffc21a,c:0xc77dff,i:0xeef6ff};
  function enTres(d){
   const m=levanta(jug());m.nb=-1;let partida=true;
@@ -88,11 +105,17 @@ const Padel=(()=>{
    const usa=new Set(),ban=[0,0],sit=(p,x,z,b,s)=>{p.g.visible=true;usa.add(p);if(p.nuevo){p.nuevo=0;p.x=x;p.z=z}const dx=x-p.x,dz=z-p.z,l=Math.hypot(dx,dz),v=Math.min(l,dt*(s<0?5:9.5));if(l>.02){p.x+=dx/l*v;p.z+=dz/l*v}p.g.position.set(p.x,s<0?.05:0,p.z);return l>.18};
    const da=(p,b,s)=>{const[x,z]=fin&&gana>=0&&p.b===gana?[(s?1.5:-1.5),2.8]:fin?[(s?3.6:-3.6),-3.4]:meta(D,b,s,t),corre=sit(p,x,z,b,s),suya=B&&D.f==='bola'&&B.a[0]===b&&B.a[1]===s,saca=D.f==='saque'&&jugando&&D.sq[0]===b&&D.sq[1]===s,mo=mov[p.id||[b,s]],w=mo?(pn-mo.t)/1000:9;
     if(suya)p.lado=B.l;const ce=gana===b&&(fin||D.f==='punto'),tr=gana>=0&&!ce,al=fin||b?0:Math.PI;p.giro+=(al-p.giro)*Math.min(1,dt*7);p.banco=0;
+    /* con postura, la pala va en la mano; si no, como siempre. Al cambiar de una a otra (cada punto, o si deja de llegar) la pala cambia de padre sin moverse y va llegando a su sitio */
+    const v=p.q&&jugando&&/lista|saque|bola/.test(D.f)&&conPostura(p.id),ar=p.q&&p.q.brazo[0],E3=Escena3D.T;if(ar&&!!v!==!!p.modo){if(p.aq)ar.quaternion.copy(p.aq);(v?ar:p.g).attach(p.pa);p.mz=pn+320;p.br=null}p.modo=!!v;
     if(p.q){p.q.vive(ahora,ce?'salta':tr?'triste':corre?'anda':'quieto');}else p.cu.position.y=ce?Math.abs(Math.sin(ahora*5))*.4:corre?Math.abs(Math.sin(ahora*14))*.12:0;
-    const sg=sd(fin?0:b,p.lado),gi=w<.34?Math.sin(w/.34*Math.PI):0,pre=suya?Math.max(0,1-Math.abs(B.tb-t)/600):0,arr=suya&&B.k==='g',fr=b?1:-1;p.pa.position.set(sg*(.78-gi*.3),ce?1.9:arr?1.75+pre*.4-gi*.7:.8+pre*.2+gi*.4,fr*(.3+gi*.55-pre*.2));p.pa.rotation.set(arr?fr*(gi*1.7-pre*.5):fr*gi*.9,fr*sg*gi*.9,sg*(-.55-pre*.5+gi*1.5));
+    const sv=ar&&pn<p.mz&&p.aq,k=1-Math.exp(-dt*16);let pp,pq;
+    if(v){const r=mano(p,v,suya?B:null,mo,w,dt);ar.quaternion.copy(sv?p.aq.clone().slerp(r[0],k):r[0]);pp=r[1];pq=r[2]}
+    else{if(ar){ar.rotation.y=0;if(sv){const q=ar.quaternion.clone();ar.quaternion.copy(p.aq).slerp(q,k)}}
+     const sg=sd(fin?0:b,p.lado),gi=w<.34?Math.sin(w/.34*Math.PI):0,pre=suya?Math.max(0,1-Math.abs(B.tb-t)/600):0,arr=suya&&B.k==='g'&&!B.al,fr=b?1:-1;pp=new E3.Vector3(sg*(.78-gi*.3),ce?1.9:arr?1.75+pre*.4-gi*.7:.8+pre*.2+gi*.4,fr*(.3+gi*.55-pre*.2));pq=new E3.Quaternion().setFromEuler(new E3.Euler(arr?fr*(gi*1.7-pre*.5):fr*gi*.9,fr*sg*gi*.9,sg*(-.55-pre*.5+gi*1.5)))}
+    if(sv){p.pa.position.lerp(pp,k);p.pa.quaternion.slerp(pq,k)}else{p.pa.position.copy(pp);p.pa.quaternion.copy(pq)}if(ar)p.aq=(p.aq||new E3.Quaternion()).copy(ar.quaternion);
     p.le.visible=true;p.le.material.opacity=1;p.pi.visible=true;p.g.scale.setScalar(1.12);if(suya||saca){m.foco.visible=true;m.foco.position.set(p.x,.03,p.z);m.foco.scale.setScalar(1+Math.sin(ahora*9)*.08)}};
    m.foco.visible=false;D.pj.forEach((q,b)=>q.forEach((id,s)=>{const p=id?m.gente.find(p=>p.id===id):m.cunados[b][s];if(p)da(p,b,s)}));
-   /* los demás, en el banquillo, mirando */m.gente.forEach(p=>{if(usa.has(p))return;const n=ban[p.b]++,la=n%2?1:-1,k=n>>1;sit(p,la*8.1,(p.b?-1:1)*(2.2+k*1.7),p.b,-1);p.g.scale.setScalar(.92);p.banco=la;p.q.vive(ahora,gana===p.b?'salta':gana>=0?'triste':'quieto');p.pa.position.set(.7,.55,.2);p.pa.rotation.set(0,0,-2.6);p.pi.visible=false;p.le.visible=ban[p.b]<5});
+   /* los demás, en el banquillo, mirando */m.gente.forEach(p=>{if(usa.has(p))return;if(p.pa.parent!==p.g){p.g.attach(p.pa);p.q.brazo[0].rotation.y=0;p.br=null;p.modo=false}const n=ban[p.b]++,la=n%2?1:-1,k=n>>1;sit(p,la*8.1,(p.b?-1:1)*(2.2+k*1.7),p.b,-1);p.g.scale.setScalar(.92);p.banco=la;p.q.vive(ahora,gana===p.b?'salta':gana>=0?'triste':'quieto');p.pa.position.set(.7,.55,.2);p.pa.rotation.set(0,0,-2.6);p.pi.visible=false;p.le.visible=ban[p.b]<5});
    [...m.gente,...m.cunados.flat()].forEach(p=>{if(!usa.has(p)&&!p.id){p.g.visible=false;p.nuevo=1}});
    /* la bola */const u=D.ul;if(B&&B.n!==m.nb){if(m.nb<0&&t-B.s>400){const o=sitio(B.de[0],B.de[1]);m.de=[o[0],1.2,o[1]]}else m.de=m.p.slice();if(u&&u.q){m.gt=0;m.gc=COL[u.q];m.gg=.6+u.q*.35;m.golpe.position.set(m.p[0],m.p[1],m.p[2]);if(u.q===3&&(B.k==='b'||B.k==='f'||B.k==='w'))m.vu=.28}m.nb=B.n;m.rastro=[]}
    let v=!!B,cs=null;if(B){m.p=bola(B,t,m.de);if(D.f==='punto'&&t-B.tb>3200)v=false;if(B.k==='i'&&D.f==='bola'){const k=(t-B.s)/(B.tb-B.s);if(k>.22&&k<.8)v=false}}else if(jugando&&D.f==='saque'){const p=[...m.gente,...m.cunados.flat()].find(p=>usa.has(p)&&p.id===D.pj[D.sq[0]][D.sq[1]]&&p.b===D.sq[0]);if(p){v=true;p.lado=1;m.p=[p.x+sd(p.b,1)*.7,1.1+toss(D,t)*2.1,p.z+(p.b?.4:-.4)];m.nb=D.nb||0;cs=p}}
@@ -136,13 +159,18 @@ const Padel=(()=>{
  let cuM=0,ulv='',dicho='';const tocando=()=>!Meneo.puede()||Meneo.falla();
  const jugando1=()=>Compas.mio('padel')&&!E.pau&&!!E.d.pj&&(E.d.f==='lista'||!!quien(E.d,M.id));
  /* en cuanto se mueve el brazo: que el muñeco se mueva a la vez. Solo por el hilo directo */
- const empieza=()=>{if(jugando1())Directo.alTele({t:'pad',ini:1,id:M.id,k:E.k})};
+ const empieza=g=>{pend=performance.now()+150;if(jugando1())Directo.alTele({t:'pad',ini:1,id:M.id,k:E.k,g})};
+ /* la postura, para el brazo vivo: m.s.up y el giro lateral (lo que se ha girado alrededor de la vertical, que vuelve solo a cero). Unas 20 veces por segundo,
+    solo por el hilo directo, solo si está vacío y nunca entre que empieza un raquetazo y sale su mensaje: el golpe nunca espera */
+ let pend=0,pt=0,pgi=0,pz=0,pn=0;
+ function postura(m){const l=m.s.l,x=l[l.length-1],u=m.s.up;if(!x||!u)return;if(x[0]!==pt){const dt=pt?Math.min(.05,Math.max(0,(x[0]-pt)/1000)):0;pt=x[0];pgi=Math.max(-150,Math.min(150,pgi*Math.exp(-dt/.9)+x[4]*dt))}
+  const a=performance.now();if(a-pz<50||a<pend||!Directo.va()||!jugando1())return;pz=a;Directo.suelto({t:'pad',id:M.id,k:E.k,po:[...u.map(v=>Math.round(v*100)/100),Math.round(pgi)],n:++pn})}
  /* el raquetazo: {f: fuerza, hace: cuántos ms hace que empezó} */
  function menea(x){
-  if(!jugando1())return;const d=E.d,m={t:'pad',id:M.id,k:E.k,ms:Math.round(Compas.movil()-(x.hace||0)),f:Math.round(x.f)};Directo.alTele(m);[0,170,430].forEach(q=>setTimeout(()=>{if(redM&&E&&E.k===m.k)redM.decir(m)},q));
+  if(!jugando1())return;const d=E.d,m={t:'pad',id:M.id,k:E.k,ms:Math.round(Compas.movil()-(x.hace||0)),f:Math.round(x.f),...(Number.isFinite(x.p)?{p:Math.round(x.p),g:x.g}:{})};Directo.alTele(m);pend=0;[0,170,430].forEach(q=>setTimeout(()=>{if(redM&&E&&E.k===m.k)redM.decir(m)},q));
   const e=$('pdz');if(e){e.classList.remove('da');void e.offsetWidth;e.classList.add('da')}
   /* lo que se nota en la mano: silbido al aire y, si le ha dado, golpe */const r=d.f==='bola'?Q.juzga(d,m):null;
-  if(r&&(Q.firme(d,r)||r.e>0)){poc(r.q);dicho=E.k+d.bo.n;dice(NOM[r.q],r.q)}else if(d.f==='saque'&&d.sq[0]===(quien(d,M.id)||[])[0]&&d.pj[d.sq[0]][d.sq[1]]===M.id)poc(2);else{hit(0,.12,.12,700);vibra(15)}}
+  if(r&&(Q.firme(d,r)||r.e>0)){poc(r.q);dicho=E.k+d.bo.n;if(r.gl&&r.q>1&&!(d.bo.k==='g'&&!d.bo.al)){tone(523,.1,'sine',.12);tone(784,.18,'sine',.12,.08);dice('¡Globo!',r.q)}else dice(NOM[r.q],r.q)}else if(d.f==='saque'&&d.sq[0]===(quien(d,M.id)||[])[0]&&d.pj[d.sq[0]][d.sq[1]]===M.id)poc(2);else{hit(0,.12,.12,700);vibra(15)}}
  const poc=q=>{hit(0,.7,.05,[600,800,1200,1500][q]);if(q===3)tone(988,.14,'triangle',.16);vibra(q===3?[45,25,70]:45)};
  const dice=(t,q)=>{const e=$('pdt');if(!e)return;e.textContent=t;e.className='pdt q'+q;void e.offsetWidth;e.classList.add('va')};
  /* sin sensores, un toque vale por un raquetazo normal */
@@ -151,7 +179,7 @@ const Padel=(()=>{
   const d=E.d,q=quien(d,M.id),mb=d.b[0].includes(M.id)?0:1,B=d.bo,t=Compas.movil();if(E.pau)return['','Partido en pausa',''];if(d.f==='lista')return d.ca[M.id]?['bien','¡Te veo!','Tu campo es el de la '+(mb?'derecha':'izquierda')]:['tuya','¡Prueba la pala!',tocando()?'Toca la pista':'Da un raquetazo'];if(d.f==='fin')return d.gana===mb?['bien','¡Habéis ganado!','']:['mal','Habéis perdido',''];
   if(d.f==='punto')return d.gp===mb?['bien',d.cj?'¡Juego vuestro!':'¡Punto vuestro!','']:['mal',d.cj?'Juego para ellos':'Punto para ellos',''];if(!q)return['','Al banquillo','Sales en el próximo cambio'];
   if(d.f==='saque')return d.sq[0]===q[0]&&d.sq[1]===q[1]?['tuya','¡Sacas tú!','Dale cuando la bola esté arriba']:['','Espera…',d.sq[0]===q[0]?'Saca tu pareja':'Sacan ellos'];
-  if(B&&d.f==='bola'&&B.a[0]===q[0]&&B.a[1]===q[1]&&t<B.tb+1200)return['tuya'+('bfci'.includes(B.k)?' fue':B.k==='g'?' glo':''),B.k==='g'?'¡Remata!':'¡Tuya!',{b:'¡Cañonazo!',f:'¡Bola de fuego!',c:'¡Lleva efecto!',i:'¡Es fantasma!',g:'Dale fuerte',d:'¡Dejada!'}[B.k]||'Pronto, a la izquierda. Tarde, a la derecha'];return['','Espera…',B&&B.a[0]===q[0]?'Va para tu pareja':'La tienen ellos']}
+  if(B&&d.f==='bola'&&B.a[0]===q[0]&&B.a[1]===q[1]&&t<B.tb+1200)return['tuya'+('bfci'.includes(B.k)?' fue':B.k==='g'&&!B.al?' glo':''),B.k==='g'&&!B.al?'¡Remata!':'¡Tuya!',B.al?'Globo alto: devuélvela':{b:'¡Cañonazo!',f:'¡Bola de fuego!',c:'¡Lleva efecto!',i:'¡Es fantasma!',g:'Dale fuerte',d:'¡Dejada!'}[B.k]||'Pronto, a la izquierda. Tarde, a la derecha'];return['','Espera…',B&&B.a[0]===q[0]?'Va para tu pareja':'La tienen ellos']}
  function corre(){
   cancelAnimationFrame(cuM);const f=()=>{
    if(!Compas.mio('padel'))return;const c=$('pdz');if(!c||!E.d.pj)return;const[cl,a,b]=estado(),d=E.d,h=cl+a+b;if(c.dataset.h!==h){const antes=c.dataset.h||'';c.dataset.h=h;c.className='pdz '+cl;c.querySelector('b').textContent=a;c.querySelector('small').textContent=b;if(cl.startsWith('tuya')&&!antes.startsWith('tuya'))vibra([35,40,35])}
@@ -169,10 +197,10 @@ const Padel=(()=>{
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-pdl]'))e.preventDefault()});
  const pie=()=>{const r=(E.d.res||{})[(yo()||{}).id];return!r||!r.g?'':`<p>${r.g} ${r.g===1?'golpe':'golpes'}, ${r.p} ${r.p===1?'perfecto':'perfectos'}${E.d.me===M.id?'. ¡La mejor pala del partido!':'.'}</p>`};
 
- const PASOS=['Un partido, dos contra dos. La tele se parte en dos: cada pareja mira su mitad. Si sois más, entráis por turnos; si faltáis, juega el cuñado.','El móvil es la pala y los muñecos corren solos. Da el raquetazo cuando el aro se cierre: pronto va a la izquierda, tarde a la derecha.','Fuerte es cañonazo y flojo, dejada. Los globos se rematan. Con cuatro golpes perfectos se llena el turbo y sale una bola especial.'];
+ const PASOS=['Un partido, dos contra dos. La tele se parte en dos: cada pareja mira su mitad. Si sois más, entráis por turnos; si faltáis, juega el cuñado.','El móvil es la pala y los muñecos corren solos. Da el raquetazo cuando el aro se cierre: pronto va a la izquierda, tarde a la derecha.','Fuerte es cañonazo y flojo, dejada. De abajo arriba, con la punta al techo, globo: bien dado te salva, mal dado te lo rematan. Cuatro perfectos llenan el turbo: bola especial.'];
  JUEGOS.push({id:'padel',min:2,seg:150,mas:10,grupo:'movil',moviles:'equipo',rondas:1,isla:'todos',musica:'rapido',que:'Un partido dos contra dos, con el móvil de raqueta',tono:['rapido','mueve'],name:'El pádel',wl:['El','pádel'],color:'#2a6fb5',
   pasos:[...PASOS,'Los puntos son de la pareja: los dos cobráis lo mismo, haga quien haga cada punto. Cobra más la que gana.'],eqp:[...PASOS,'Cobra el equipo que gana, y todos lo mismo.']});
  JUEGOS.at(-1).mando={contestan:()=>[]};
  DIB.padel=()=>dibu('<g transform="rotate(32 100 100)"><ellipse cx="100" cy="74" rx="52" ry="58" fill="#2a6fb5" stroke-width="7"/><path d="M88 130h24v52H88Z" fill="#1b120c" stroke-width="6"/><g fill="#fff6dc" stroke="none"><circle cx="100" cy="74" r="7"/><circle cx="78" cy="56" r="7"/><circle cx="122" cy="56" r="7"/><circle cx="78" cy="94" r="7"/><circle cx="122" cy="94" r="7"/></g></g><circle cx="42" cy="42" r="23" fill="#d8e83a" stroke-width="6"/><path d="M24 34q16 10 10 28" stroke="#fffaf0" stroke-width="5"/>');
- return{va,es,plantea,recibe,oye,late,cierra,tele,fin,movil,pie,golpea,menea,empieza,suelta,cambiaId,quien}
+ return{va,es,plantea,recibe,oye,late,cierra,tele,fin,movil,pie,golpea,menea,empieza,postura,posturas:()=>Object.keys(pos).length,/* para las pruebas */mundo:()=>mundo,suelta,cambiaId,quien}
 })();

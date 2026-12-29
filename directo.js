@@ -2,7 +2,7 @@
    Los mensajes de siempre van y vienen por los servidores de red.js, y tardan entre una y cinco décimas. Para el pádel es demasiado: aquí se abre además un canal WebRTC
    entre cada móvil y la tele, que en el mismo wifi tarda unas milésimas. El apretón de manos va por red.js, ya cifrado. Es un atajo y nada depende de él: todo se manda
    también por el camino de siempre, y si el wifi no deja, se juega igual con algo más de retraso.
-   Por el canal solo entran raquetazos ('pad') y toques de los trineos y el sumo ('fie') hacia la tele y el estado ('e') hacia el móvil. */
+   Por el canal solo entran raquetazos y la postura del móvil ('pad') y toques de los trineos y el sumo ('fie') hacia la tele y el estado ('e') hacia el móvil. */
 const Directo=(()=>{
  const puede=typeof RTCPeerConnection!=='undefined',CFG={iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]},TOPE=60000;
  let hilos={},yo=null,pide=0,veces=0;
@@ -23,5 +23,5 @@ const Directo=(()=>{
   try{await pc.setRemoteDescription({type:'offer',sdp:m.s});await pc.setLocalDescription(await pc.createAnswer());await lista(pc);if(hilos[id]===h&&red)red.decir({t:'rtcr',id,n:h.n,s:pc.localDescription.sdp})}catch(e){cierra(h);delete hilos[id]}}
  const manda=(h,o)=>{if(!abierto(h))return false;try{h.dc.send(JSON.stringify(o));return true}catch(e){return false}};
  if(typeof document!=='undefined')setInterval(()=>{if(typeof M!=='undefined'&&M&&M.dentro&&!M.echado)movil()},1000);
- return{propone,responde,alTele:o=>manda(yo,o),alMovil:o=>Object.values(hilos).forEach(h=>manda(h,o)),cuantos:()=>Object.values(hilos).filter(abierto).length,va:()=>abierto(yo),con:id=>abierto(hilos[id])}
+ return{propone,responde,alTele:o=>manda(yo,o),/* lo que puede perderse (la postura del pádel): solo si el canal está vacío, para no hacer esperar a un golpe */suelto:o=>!!yo&&abierto(yo)&&!yo.dc.bufferedAmount&&manda(yo,o),alMovil:o=>Object.values(hilos).forEach(h=>manda(h,o)),cuantos:()=>Object.values(hilos).filter(abierto).length,va:()=>abierto(yo),con:id=>abierto(hilos[id])}
 })();

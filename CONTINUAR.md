@@ -130,6 +130,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - `corro.js`: la gente en 3D en un escenario, solo en la tele, para impostor, trola, quién, cuela, busca y maletín. Cada juego dice en `ESTADO[id]` el foco, los carteles y los gestos; nunca lee lo secreto. Sin 3D o con más de 10 queda la pantalla plana. CSS en `impostor.css`.
 - Las hojas de estilo se cargan todas juntas: una clase corta sin acotar (`.ve`, `.trt`) estropea otro juego. Acótala siempre a su pantalla.
 - Letras y rosco llevan su propia escena 3D (`pon3`, `crea3` y `cuadro3` en `letras.js`; `#rz3` en `pulsador.js`); el panel solo lee `G.d.pan`, nunca la frase. Pulsador, subasta y encuesta usan el plató con `PlatoAlta`. En la encuesta, el otro bando escribe su robo durante el panel y se queda en su móvil hasta el robo.
+- Pádel, brazo y globo: el móvil manda su postura solo por `Directo.suelto` (canal vacío, nunca durante un golpe) y la tele la guarda fuera de `G.d`. El globo es dar de abajo arriba (`raquetazo().p` ≥ `PadelMotor.GLOBO`, 25°). En `meneo.js`, cada muestra `s.l` guarda en `[5]` lo que sube la punta (pádel) y en `[6]` la mano hacia delante (bolos). Pruebas: `padel.mjs brazo` y `globo`.
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.

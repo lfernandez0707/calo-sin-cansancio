@@ -31,6 +31,18 @@ for(const ios of[0,1])for(const hz of[60,100])for(const pose in POSE){const n=(i
 {const q=[],golpe=(pose,ios,w)=>{const m=M.crea(),l=[];let ult=null;const g=mueve({pose,ios,m,ms:260,w}).g.filter(x=>'pala'in x)[0];return g?m.raquetazo(g.t+5000,g.pala):null};
  for(const ios of[0,1])for(const pose in POSE){const f=[290,450,800].map(p=>golpe(pose,ios,t=>[0,0,onda(t,60,260,p)])),a=golpe(pose,ios,t=>[-onda(t,60,260,750),0,onda(t,60,260,240)]);if(f.some(x=>!x||x.g!==1)||!(f[0].f<340&&f[1].f>380&&f[1].f<560&&f[2].f>640)||!a||a.g!==null||a.f<640)q.push(pose+' '+JSON.stringify([f,a]))}
  nota(!q.length,'pádel: flojo, normal, fuerte y remate, en todas las posturas '+q.join(' | '))}
+/* el globo del pádel: la punta sube durante el golpe. Se mide como en el móvil, 75 ms después del disparo, y decide PadelMotor.GLOBO, igual en el móvil y en la tele.
+   Si salen dos gestos (cargar y golpear), el pádel se queda con el más fuerte: aquí también */
+{const P=require('../padel-motor.js'),q=[],sube=o=>{const a=mueve({...o,ms:900}).g.filter(x=>'pala'in x);if(!a.length)return null;let mejor=null;for(const e0 of a){const m=M.crea(),l=mueve({...o,m,ms:e0.t+80}).g.filter(x=>'pala'in x),e=l[l.length-1];if(!e)continue;const r=m.raquetazo(e.t+5000,e.pala);if(!mejor||r.f>mejor.f)mejor=r}return mejor&&mejor.p};
+ /* [es globo, desde qué agarres: 1 todos, 0 solo con la punta mirando a la tele, 2 todos menos con la punta ya baja, que al bajarla más pasaría por debajo] */
+ const G={'derecha':[0,1,t=>[0,0,onda(t,60,260,450)]],'revés fuerte':[0,1,t=>[0,0,-onda(t,60,260,800)]],'derecha que sube':[0,1,t=>{const k=onda(t,60,260,500);return[k*Math.sin(25*GR),0,k*Math.cos(25*GR)]}],'derecha que sube de otro modo':[0,1,t=>{const k=onda(t,60,260,600);return[0,k*Math.sin(30*GR),k*Math.cos(30*GR)]}],
+  'remate':[0,1,t=>[-onda(t,60,260,750),0,onda(t,60,260,240)]],'remate cargando antes':[0,1,t=>[onda(t,0,200,300)-onda(t,250,450,750),0,0]],'subir el brazo con ganas y rematar':[0,1,t=>[onda(t,0,200,500)-onda(t,230,430,800),0,0]],
+  'bajar el brazo con ganas y dar el globo':[1,2,t=>[-onda(t,0,250,500)+onda(t,260,510,600),0,0]],'bajar el brazo y dar el globo':[1,1,t=>[-onda(t,0,200,350)+onda(t,260,510,600),0,0]],
+  'globo flojo':[1,0,t=>[onda(t,60,310,420),0,0]],'globo fuerte':[1,0,t=>[onda(t,60,310,750),0,0]],'globo cruzado':[1,0,t=>{const k=onda(t,60,310,650);return[k*.8,0,k*.6]}]};
+ /* la punta mirando a la tele: más baja, recta o algo alta, y la pantalla hacia arriba, a un lado o hacia abajo; y además los agarres de antes */
+ const po=['como pala','a 45','tumbado'];for(const e of[-40,-10,15])for(const r of[0,90,-90,180]){const n='punta '+e+'/'+r;POSE[n]=por(eje([1,0,0],e*GR),eje([0,1,0],r*GR));po.push(n)}
+ for(const pose of po)for(const k in G){const d=G[k][1];if(!d&&!pose.startsWith('punta')||d===2&&pose.startsWith('punta -40'))continue;for(const[hz,ios]of[[60,0],[100,1]]){const p=sube({pose,w:G[k][2],hz,ios});if(p===null||(p>=P.GLOBO)!==!!G[k][0])q.push(pose+' '+k+' '+hz+'Hz: '+p)}}
+ nota(!q.length,'pádel: el globo (dar de abajo arriba) sale con la punta baja o cargando antes, y nunca en derechas, reveses o remates, aunque se cargue el brazo '+q.slice(0,6).join(' | '))}
 /* bolos y minigolf: péndulo con el brazo */
 const brazo=(pico,o={})=>{const m=M.crea();mueve({pose:'como pala',m,ms:700,w:t=>[onda(t,0,300,-pico*.5)+onda(t,300,700,pico),0,(o.gira||0)*onda(t,300,700,1)],...o.x});return m.tiro(5000+(o.en||560),5000)};
 {const l=[150,250,400,600,900].map(p=>M.bolos(brazo(p))),f=l.map(x=>x&&x.f);nota(l.every(Boolean)&&f.every((x,i)=>!i||x>=f[i-1])&&f[0]<.15&&f[4]===1&&l.every(x=>Math.abs(x.a)<.02&&x.e===0),'bolos: más brazo, más fuerza, y derecha y sin efecto '+JSON.stringify(f.map(x=>+x.toFixed(2))));

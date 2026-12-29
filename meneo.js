@@ -22,13 +22,18 @@ const MeneoMotor=(()=>{
     /* lo de delante, visto desde el móvil, gira al revés que él; ad: a qué velocidad va la mano hacia delante (+) o hacia atrás (-) */
     let ad=0;if(giro&&s.fw){const dt=s.tf?Math.min(.05,(t-s.tf)/1000):0,o=giro.map(x=>x*GR),c=cruz(o,s.fw);let f=s.fw.map((x,i)=>x-c[i]*dt);const k=esc3(f,up);f=uni(f.map((x,i)=>x-k*up[i]));s.fw=f;ad=esc3(giro,cruz(f,up))}
     /* la postura del brazo, solo para verla en la tele: grados hacia delante y de muñeca, sumando el giro y volviendo poco a poco a cero para que no se desvíe */if(giro&&s.tf&&s.ang!==undefined){const dt=Math.min(.05,(t-s.tf)/1000),k=1-dt*1.2;s.ang=aju((s.ang+(s.fw?ad:giro[0])*dt)*k,-120,120);s.rol=aju((s.rol+(s.fw?esc3(giro,s.fw):giro[1])*dt)*k,-90,90)}if(giro)s.tf=t;
-    if(giro){const v=esc3(giro,up),w=largo(giro);s.l.push([t,...giro,v,ad]);while(s.l.length&&t-s.l[0][0]>1500)s.l.shift();
-     /* cada sentido descansa por su cuenta: si no, cargar el brazo hacia atrás taparía el golpe bueno */const q=Math.abs(v)>PALA?v>0?1:0:w>PALA*1.7?2:-1;if(q>=0&&t-s.pala[q]>DESCANSO&&(q<2||t-Math.max(...s.pala)>DESCANSO)){s.pala[q]=t;r.push({pala:q<2?q:null,f:w})}else if(q>=0&&q<2&&t-s.pala[q]<DESCANSO)s.pala[q]=Math.max(s.pala[q],t-DESCANSO+120)}
+    if(giro){const v=esc3(giro,up),w=largo(giro),su=(giro[0]*up[2]-giro[2]*up[0])/Math.sqrt(Math.max(.04,1-up[1]*up[1]))/* grados por segundo que sube la punta */;/* [5]: la punta que sube (pádel); [6]: la mano hacia delante (bolos) */s.l.push([t,...giro,v,su,ad]);while(s.l.length&&t-s.l[0][0]>1500)s.l.shift();
+     /* cada sentido descansa por su cuenta: si no, cargar el brazo hacia atrás taparía el golpe bueno */const q=Math.abs(v)>PALA?v>0?1:0:w>PALA*1.7?2:-1;
+     /* de arriba abajo o de abajo arriba: mientras gire hacia el mismo lado es el mismo golpe (aunque la punta pase por abajo); si da la vuelta, es otro. Así subir el brazo no tapa el remate, ni bajarlo, el globo */
+     if(q===2){const mismo=s.gv&&esc3(giro,s.gv)>0&&t-s.pala[2]<DESCANSO;s.gv=giro;if(mismo)s.pala[2]=Math.max(s.pala[2],t-DESCANSO+120);else if(t-Math.max(s.pala[0],s.pala[1])>DESCANSO){s.pala[2]=t;r.push({pala:null,f:w})}}
+     else if(q>=0&&t-s.pala[q]>DESCANSO){s.pala[q]=t;r.push({pala:q,f:w})}else if(q>=0&&t-s.pala[q]<DESCANSO)s.pala[q]=Math.max(s.pala[q],t-DESCANSO+120)}
     if(s.up&&s.cero){const x=this.inclina()[0];if(Math.abs(x)<SUELTO)s.lado=0;else if(Math.abs(x)>LADO){const q=Math.sign(x);if(q!==s.lado||t-s.rep>REPITE){s.lado=q;s.rep=t;r.push({gira:q>0?1:0})}}}
     if(acel&&s.up){/* el signo, de la media lenta, que es la gravedad */s.lento=s.lento?s.lento.map((v,i)=>v+(acel[i]-v)*.05):[...acel];const m=esc3(s.lento,s.up);if(Math.abs(m)>4)s.signo=Math.sign(m);if(s.signo&&esc3(acel,s.up)*s.signo-9.81>TIRON&&t-s.salto>TRAS){s.salto=t;r.push({salta:1})}}
     return r},
-   /* el raquetazo que se disparó en t, visto un momento después: {f: el pico, en grados por segundo; g: 1 desde la derecha, 0 desde la izquierda, null de arriba abajo} */
-   raquetazo(t,g){let w=0,v=0;s.l.forEach(m=>{if(m[0]<t-30||m[0]>t+140)return;const q=Math.hypot(m[1],m[2],m[3]);if(q>w){w=q;v=m[4]}});const alto=Math.abs(v)<w*.5;return{f:Math.round(w),g:alto?null:g===null?v>0?1:0:g}},
+   /* el raquetazo que se disparó en t, visto un momento después: {f: el pico, en grados por segundo; g: 1 desde la derecha, 0 desde la izquierda, null de arriba abajo o de abajo arriba; p: cuánto ha subido la punta} */
+   raquetazo(t,g){let w=0,v=0,su=0,pi=null;s.l.forEach(m=>{if(m[0]<t-30||m[0]>t+140)return;const q=Math.hypot(m[1],m[2],m[3]);if(q>w){w=q;v=m[4];pi=m}});const alto=Math.abs(v)<w*.5;
+    /* cuánto ha subido la punta en el golpe, en grados: solo mientras gira hacia el mismo lado que en el pico, para que no cuente lo que se cargó antes */if(pi)s.l.forEach((m,i)=>{if(i&&m[0]>=t-200&&m[0]<=t+140&&m[1]*pi[1]+m[2]*pi[2]+m[3]*pi[3]>0)su+=(m[5]||0)*Math.min(.05,(m[0]-s.l[i-1][0])/1000)});
+    /* p: grados que ha subido la punta en el golpe. El pádel decide con eso si es un globo */return{f:Math.round(w),g:alto?null:g===null?v>0?1:0:g,p:Math.round(su)}},
    /* cuánto se inclina respecto a la postura de partida: [a la derecha, hacia delante], en senos. Vale con el móvil de pie, tumbado o apaisado */
    inclina(){const u=s.up,c=s.cero;if(!u||!c)return[0,0];let d=cruz(c,[0,0,1]);d=largo(d)<.35?[1,0,0]:uni(d);const de=uni(cruz(c,d));/* hacia delante, en horizontal */return[-(esc3(u,d)-esc3(c,d)),-(esc3(u,de)-esc3(c,de))]},
    /* el balanceo del brazo que acaba en t: {pico: grados por segundo, gira: grados a la izquierda (+), rosca: grados de muñeca en el sentido del reloj (+)} */
@@ -36,7 +41,7 @@ const MeneoMotor=(()=>{
     /* casi nadie suelta justo a tiempo: si el brazo ya se había parado, se mira el último balanceo de verdad de los 1,2 segundos anteriores */
     const fu=m=>Math.hypot(m[1],m[2],m[3]),de=(a,b)=>s.l.filter(m=>m[0]>=Math.max(a,desde)&&m[0]<=b),max=l=>l.reduce((a,m)=>Math.max(a,fu(m)),0),an=de(t-1200,t),tope=max(an);if(tope>60&&max(de(t-180,t))<tope*.3){const u=an.filter(m=>fu(m)>=tope*.45).pop();if(u)t=Math.min(t,u[0]+60)}
     const l=de(t-420,t);let pico=0,gira=0,rosca=0;l.forEach((m,i)=>{const w=Math.hypot(m[1],m[2],m[3]);pico=Math.max(pico,w);const dt=i?Math.min(.05,(m[0]-l[i-1][0])/1000):0;if(t-m[0]<260){gira+=m[4]*dt;rosca+=m[2]*dt}});
-    /* hacia atrás: al soltar, la mano iba deprisa hacia atrás (casi tanto como el pico). Un tiro normal se suelta yendo hacia delante */const u=l.filter(m=>t-m[0]<110),ad=u.length?u.reduce((a,m)=>a+(m[5]||0),0)/u.length:0;
+    /* hacia atrás: al soltar, la mano iba deprisa hacia atrás (casi tanto como el pico). Un tiro normal se suelta yendo hacia delante */const u=l.filter(m=>t-m[0]<110),ad=u.length?u.reduce((a,m)=>a+(m[6]||0),0)/u.length:0;
     return{pico,gira,rosca,atras:pico>150&&ad<-pico*.55?1:0}}}}
  /* del balanceo al tiro de los bolos {a,f,e} y a la fuerza del minigolf; nada si apenas se ha movido */
  const bolos=q=>q.pico<110?null:{...q.atras?{atras:1}:{},a:aju(Math.abs(q.gira)<9?0:-(q.gira-Math.sign(q.gira)*9)*GR*.16,-.1,.1),f:aju((q.pico-130)/560,.04,1),e:aju(Math.abs(q.rosca)<22?0:(q.rosca-Math.sign(q.rosca)*22)/80,-1,1)},golf=q=>q.pico<26?null:aju((q.pico-16)/520,.05,1);
@@ -44,11 +49,11 @@ const MeneoMotor=(()=>{
 if(typeof module!=='undefined')module.exports=MeneoMotor;
 
 if(typeof document!=='undefined')window.Meneo=(()=>{
- const J={padel:['Agárralo como una pala','Da el raquetazo cuando te llegue la bola. Da igual el lado: si le das pronto va a la izquierda, y si le das tarde, a la derecha.','Da un raquetazo'],maquina:['Agárralo como una pala','Da el raquetazo cuando llegue la bola, desde el lado por el que viene.','Da un raquetazo'],trineo:['Agárralo con las dos manos','Inclínalo a los lados para cambiar de carril y da un tirón hacia arriba para saltar.','Inclínalo o da un tirón'],
+ const J={padel:['Agárralo como una pala','Da el raquetazo cuando te llegue la bola. Da igual el lado: si le das pronto va a la izquierda, y si le das tarde, a la derecha. De abajo arriba, con la punta al techo, es un globo.','Da un raquetazo'],maquina:['Agárralo como una pala','Da el raquetazo cuando llegue la bola, desde el lado por el que viene.','Da un raquetazo'],trineo:['Agárralo con las dos manos','Inclínalo a los lados para cambiar de carril y da un tirón hacia arriba para saltar.','Inclínalo o da un tirón'],
   bolos:['Agárralo como una bola','Mantén pulsado el botón, balancea el brazo y suelta al lanzar.','Balancea el brazo'],golf:['Agárralo como un palo','Apunta en la pantalla. Después mantén pulsado, da el golpe y suelta.','Balancea el brazo'],vasos:['Agárralo con la pantalla a la vista','Inclínalo a los lados para elegir vaso y da un tirón hacia arriba para levantarlo.','Inclínalo o da un tirón']};
  /* un juego nuevo se enchufa solo, desde su archivo: Meneo.apunta(id,{t:[cómo se agarra, qué se hace, qué probar], siempre: se juega siempre así, como el pádel, b:[título, botón] para pedir permiso,
     gesto(q,m): un gesto suelto (lo que devuelve `mide`), sigue(m): en cada medida, con m.inclina() y m.s.up, y prueba(l,m): qué decir en el cartel al probarlo, o ''}) */
- const X={padel:{siempre:1,b:['Tu móvil es la pala','Coger la pala']}},apunta=(id,o)=>{J[id]=o.t;X[id]=o},siempre=g=>!!(X[g]&&X[g].siempre);
+ const X={padel:{siempre:1,b:['Tu móvil es la pala','Coger la pala'],sigue:m=>Padel.postura(m)}},apunta=(id,o)=>{J[id]=o.t;X[id]=o},siempre=g=>!!(X[g]&&X[g].siempre);
  let on=false,ult=0,pide=false,roto=false/* no hay sensores o no ha dado permiso */,prest=false/* puesto por el pádel a quien prefiere tocar */,m=MeneoMotor.crea(),coge=null,visto='',cuM=0;const hay=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceOrientationEvent!=='undefined',tactil=()=>matchMedia('(pointer:coarse)').matches||/[?&]meneo=si/.test(location.search);
  const puede=()=>hay&&isSecureContext!==false&&tactil(),va=()=>on,mio=g=>on&&!!(M&&E&&E.juego===g&&E.fase==='jugar'&&M.dentro&&!env&&yo()&&!yo().ok&&!E.pau);
  const grados=e=>{if(e.beta===null||e.gamma===null||e.beta===undefined)return;m.arriba(e.beta,e.gamma)};
@@ -61,7 +66,7 @@ if(typeof document!=='undefined')window.Meneo=(()=>{
   {const x=X[E.juego];if(x&&mio(E.juego)){if(x.gesto)for(const q of l)x.gesto(q,m);if(x.sigue)x.sigue(m)}}
   for(const q of l){if('pala'in q&&mio('padel')&&Padel.menea)raqueta(q.pala);if('pala'in q&&mio('maquina'))Maquina.menea(q.pala);if('gira'in q&&mio('trineo'))Trineo.toca(q.gira);if(q.salta&&mio('trineo'))Trineo.toca(2);if('gira'in q&&mio('vasos'))Vasos.gira(q.gira);if(q.salta&&mio('vasos'))Vasos.levanta()}}
  /* en el pádel cuenta la fuerza: el gesto salta al empezar, y el pico llega unas centésimas después. A la tele se le avisa ya, para que el muñeco se mueva a la vez */
- const raqueta=g=>{const t=performance.now(),de=m;Padel.empieza();setTimeout(()=>{if(mio('padel'))Padel.menea({...de.raquetazo(t,g),hace:performance.now()-t})},75)};
+ const raqueta=g=>{const t=performance.now(),de=m;Padel.empieza(g);setTimeout(()=>{if(mio('padel'))Padel.menea({...de.raquetazo(t,g),hace:performance.now()-t})},75)};
  /* en el cartel se puede probar antes de empezar */
  function probado(l){const e=$('mnp'),g=E.juego;if(!e)return;const q=l[0],t=g==='trineo'||g==='vasos'?q.salta?g==='vasos'?'¡Arriba!':'¡Salto!':'gira'in q?q.gira?'A la derecha':'A la izquierda':'':'pala'in q?g==='maquina'&&q.pala!==null?q.pala?'¡Golpe desde la derecha!':'¡Golpe desde la izquierda!':'¡Muy bien!':'';canta(t)}
  let dijo='',cuando=0;function canta(t){const e=$('mnp');if(!e||!t||t===dijo&&Date.now()-cuando<700)return;dijo=t;cuando=Date.now();{e.textContent=t;e.classList.remove('ya');void e.offsetWidth;e.classList.add('ya');vibra(30)}}
