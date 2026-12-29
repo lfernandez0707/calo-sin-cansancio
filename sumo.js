@@ -1,4 +1,4 @@
-/* ================= EL SUMO EN EL HIELO: en directo, y quien se cae queda fuera =================
+/* ================= EL SUMO EN EL HIELO: en directo. Quien cae al agua pronto vuelve nadando; desde la mitad, queda fuera =================
    El móvil son las dos piernas: un botón para la izquierda y otro para la derecha. Alternando se corre recto; repitiendo una se gira (FiestaMotor.Sumo, con los ajustes arriba).
    La partida entera es G.d.f y la lleva la tele con un reloj propio (`late`), como en el pádel; el dibujo solo la pinta. El móvil no calcula nada: manda sus pisadas,
    {t:'fie', s: carga de la página, n: cuántas lleva, u: las últimas, '0101…'}, por el hilo directo y también por el camino de siempre. Con la cuenta y las últimas, da igual
@@ -17,10 +17,10 @@ const Sumo=(()=>{
  function late(){
   if(!va()||!G.d.f){clearInterval(rel);rel=0;return}if(G.pausa||!G.hasta)return;mira();const t=Compas.tele(),f=G.d.f;if(t<CUENTA){ul=t;return}if(!ul)ul=t;/* al recargar la tele se sigue desde donde estaba */
   if(S.acabado(f)){if(!fz)fz=t;if(t-fz>ACABA)cerrar();return}
-  resto+=Math.min(1,Math.max(0,(t-ul)/1000));ul=t;let golpe=0,cae=0;
-  while(resto>=S.DT&&!S.acabado(f)){resto-=S.DT;Object.keys(cola).forEach(i=>{const q=cola[i].q;if(q.length&&S.pisa(f,i,q[0]))q.shift()});const o=S.pasito(f);golpe=Math.max(golpe,o.golpe);if(o.cae.length)cae=1;
+  resto+=Math.min(1,Math.max(0,(t-ul)/1000));ul=t;let golpe=0,cae=0;const t0=f.t;
+  while(resto>=S.DT&&!S.acabado(f)){resto-=S.DT;Object.keys(cola).forEach(i=>{const q=cola[i].q;if(q.length&&S.pisa(f,i,q[0]))q.shift()});const o=S.pasito(f);golpe=Math.max(golpe,o.golpe);if(o.cae.length||o.vuelve.length)cae=1;if(o.vuelve.length)tone(523,.12,'triangle',.16);
    if(o.rompe)hit(0,.5,.4,900);if(o.come){tone(520,.1,'triangle',.2);tone(780,.2,'triangle',.2,.09)}else if(o.sale)tone(660,.15,'triangle',.14)}
-  if(golpe>.8&&t-uh>70){uh=t;hit(0,Math.min(.6,golpe*.075),.09,golpe>4?300:700)}if(cae){rotula();emitir()}}
+  if(golpe>.8&&t-uh>70){uh=t;hit(0,Math.min(.6,golpe*.075),.09,golpe>4?300:700)}/* desde aquí, quien cae se queda fuera */if(t0<S.VUELTA&&f.t>=S.VUELTA&&!S.acabado(f)){sello('¡Ya no se vuelve!');tone(330,.25,'sawtooth',.12);cae=1}if(cae){rotula();emitir()}}
  let uh=0;const arranca=()=>{if(!rel)rel=setInterval(late,40)};
  /* sale entero de G.d.f: cerrar dos veces da lo mismo */
  function cierra(){
@@ -52,9 +52,9 @@ const Sumo=(()=>{
    const tur=f.tu;m.tu.visible=!!tur;if(tur){m.tu.position.set(tur[0],.04+Math.abs(Math.sin(t0*2.4))*.16,-tur[1]);m.tu.rotation.y=t0*.9}
    const pr=fin?Fiesta.primero(D)[0]:'';
    m.gen.forEach(g=>{const p=L.find(p=>p.id===g.id);if(!p){g.o.visible=g.fl.visible=false;return}
-    if(p.cae)g.tc+=dt;else g.tc=0;const c=p.cae?g.tc+.001:0,v=Math.hypot(p.vx,p.vy),q=g.h===null?1:Math.min(1,dt*20);let x=p.x,y=0,z=-p.y;
-    if(c){const e=Math.hypot(p.x,p.y)||1,u=Math.min(c,.8);x+=(p.vx*.5+p.x/e)*u;z-=(p.vy*.5+p.y/e)*u;y=c<.62?1.2*c-4.6*c*c:-1.25+Math.sin(t0*3+g.j)*.06;if(!g.ag&&c>.5&&c<2){g.ag=1;gotas(m,x,z);hit(0,.4,.35,600)}if(c>1.9){g.o.visible=g.fl.visible=false;return}}else g.ag=0;
-    const giro=Math.PI-p.h;if(g.h===null)g.h=giro;g.h+=Math.atan2(Math.sin(giro-g.h),Math.cos(giro-g.h))*Math.min(1,dt*14);g.o.visible=true;g.o.position.set(c?x:g.o.position.x+(x-g.o.position.x)*q,y,c?z:g.o.position.z+(z-g.o.position.z)*q);
+    const vu=!p.cae&&g.tc>0;if(p.cae)g.tc+=dt;else g.tc=0;const c=p.cae?g.tc+.001:0,v=Math.hypot(p.vx,p.vy),q=g.h===null?1:Math.min(1,dt*20);let x=p.x,y=0,z=-p.y;
+    if(c){const e=Math.hypot(p.x,p.y)||1,u=Math.min(c,.8);x+=(p.vx*.5+p.x/e)*u;z-=(p.vy*.5+p.y/e)*u;y=c<.62?1.2*c-4.6*c*c:-1.25+Math.sin(t0*3+g.j)*.06;if(!g.ag&&c>.5&&c<2){g.ag=1;gotas(m,x,z);hit(0,.4,.35,600)}/* quien vuelve se queda flotando hasta subir */if(c>1.9&&!p.vu){g.o.visible=g.fl.visible=false;return}}else g.ag=0;
+    const giro=Math.PI-p.h;if(g.h===null)g.h=giro;g.h+=Math.atan2(Math.sin(giro-g.h),Math.cos(giro-g.h))*Math.min(1,dt*14);/* al volver aparece en su sitio, sin deslizarse, y parpadea mientras no se le puede empujar */g.o.visible=!(p.in>f.t)||quieto()||Math.sin(t0*26)>-.4;if(vu){g.h=giro;g.fo=0;g.fa=0}g.o.position.set(c||vu?x:g.o.position.x+(x-g.o.position.x)*q,y,c||vu?z:g.o.position.z+(z-g.o.position.z)*q);
     /* las piernas del muñeco van con los botones: cada pisada adelanta la suya */if(p.n!==g.n){g.n=p.n;g.fo=Math.ceil(g.fa/Math.PI-.5+.01);if(((g.fo%2)+2)%2!==(p.u===1?0:1))g.fo++;g.fo=(g.fo+.5)*Math.PI}if(g.fo)g.fa+=(g.fo-g.fa)*Math.min(1,dt*16);
     g.k+=(p.r/.62-g.k)*Math.min(1,dt*5);g.o.scale.setScalar(g.k);const la=p.n&&f.t-p.tp<.3?(p.u===1?1:-1)*.13:0;g.la=(g.la||0)+(la-(g.la||0))*Math.min(1,dt*14);g.o.rotation.set(0,fin&&pr===g.id?0:g.h,c?Math.sin(c*7)*.35:g.la,'YXZ');
     g.fl.visible=!c&&!fin;g.fl.position.set(g.o.position.x,0,g.o.position.z);g.fl.rotation.y=g.h;g.fl.scale.setScalar(g.k*(jug?1:1+Math.abs(Math.sin(t0*5))*.12));
@@ -70,9 +70,9 @@ const Sumo=(()=>{
   f.g.forEach(p=>{if(!G.j[p.id]||p.cae)return;const r=p.r*k;g.save();g.translate(X(p.x),Y(p.y));g.rotate(p.h);g.beginPath();g.moveTo(0,-r*2);g.lineTo(r*.65,-r*1.15);g.lineTo(-r*.65,-r*1.15);g.closePath();g.fillStyle=G.j[p.id].c;g.fill();g.lineWidth=3;g.strokeStyle='#1b120c';g.stroke();g.restore();cara1(g,X(p.x),Y(p.y),r,G.j[p.id])})}
  const cara1=(g,x,y,r,p,yo1)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=p.c;g.fill();g.lineWidth=yo1?5:3;g.strokeStyle=yo1?'#ffd94a':'#1b120c';g.stroke();if(yo1){g.beginPath();g.arc(x,y,r+3.5,0,7);g.lineWidth=2.5;g.strokeStyle='#1b120c';g.stroke()}g.fillStyle='#fff6dc';g.font=`800 ${r*1.05}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText([...p.n.replace(/^Equipo /,'')][0]||'',x,y+1)};
  /* al caer, se apaga su nombre */
- function rotula(){const f=G.d.f,e=S.empujes(f);f.g.forEach(p=>{const q=document.querySelector(`[data-su="${CSS.escape(p.id)}"]`);if(!q)return;q.querySelector('.gfo').textContent=e[p.id]||'';if(p.cae&&!q.classList.contains('agua')){q.classList.add('ya','agua');q.lastElementChild.textContent='Al agua'}})}
+ function rotula(){const f=G.d.f,e=S.empujes(f);f.g.forEach(p=>{const q=document.querySelector(`[data-su="${CSS.escape(p.id)}"]`);if(!q)return;q.querySelector('.gfo').textContent=e[p.id]||'';const tx=!p.cae?'En pie':p.vu?'Nadando':'Al agua';q.classList.toggle('agua',!!p.cae);q.classList.toggle('ya',!!p.cae&&!p.vu);if(q.lastElementChild.textContent!==tx)q.lastElementChild.textContent=tx})}
  function tele(){arranca();mira();const f=G.d.f,x=S.orden(f),e=S.empujes(f),l=f.g.map(p=>p.id).filter(i=>G.j[i]).sort((a,b)=>x[b]>5e3&&x[a]>5e3?0:x[b]-x[a]);
-  return Fiesta.pantalla(ID,`<h2>${rondas()>1?`Combate ${G.ronda} de ${rondas()}`:'¡Al hielo!'}</h2>${Fiesta.lista1(l,i=>{const c=x[i]<5e3;return`<div data-su="${esc(i)}" class="${c?'agua':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b><i class="gfo" title="Rivales al agua">${e[i]||''}</i><span>${c?'Al agua':'En pie'}</span></div>`})}${l.length>6?'':'<p class="gfg">Izquierda, derecha, izquierda… para correr. La misma pierna varias veces, para girar.</p>'}`,'<b class="pdn" id="sun0" hidden></b>')}
+  return Fiesta.pantalla(ID,`<h2>${rondas()>1?`Combate ${G.ronda} de ${rondas()}`:'¡Al hielo!'}</h2>${Fiesta.lista1(l,i=>{const c=x[i]<5e3;const p=f.g.find(p=>p.id===i),na=p&&p.cae&&p.vu;return`<div data-su="${esc(i)}" class="${c?'agua':''}${c&&!na?' ya':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b><i class="gfo" title="Rivales al agua">${e[i]||''}</i><span>${na?'Nadando':c?'Al agua':'En pie'}</span></div>`})}${l.length>4?'':'<p class="gfg">Izquierda, derecha, izquierda… para correr. La misma pierna varias veces, para girar.</p>'}`,'<b class="pdn" id="sun0" hidden></b>')}
  const fin=()=>Fiesta.pantalla(ID,Fiesta.final(G.d,i=>G.d.ord[i]>5e3?'En pie':Math.floor(G.d.ord[i])+' s'));
 
  /* ================= MÓVIL ================= */
@@ -81,12 +81,13 @@ const Sumo=(()=>{
  const dice=()=>({t:'fie',id:M.id,k:yoS.k,s:carga,n:yoS.n,u:yoS.u});
  /* por internet, como mucho siete mensajes por segundo, o dos si va el hilo directo; y al parar, el último repetido por si se pierde */
  function envia(){if(tim)return;const f=()=>{tim=0;if(!E||E.k!==yoS.k||!redM)return;if(yoS.ya===yoS.n){if(yoS.rep++>1)return}else yoS.rep=0;yoS.ya=yoS.n;redM.decir(dice());tim=setTimeout(f,Directo.va()?450:140)};f()}
- function pisa(q){if(!Compas.mio(ID)||E.pau)return false;const s=soy();if(!s||s.cae)return false;memoria();if(Compas.movil()<CUENTA-60)return false;yoS.n++;yoS.u=(yoS.u+q).slice(-16);Directo.alTele(dice());envia();vibra(14);return true}
+ function pisa(q){if(!Compas.mio(ID)||E.pau)return false;const s=soy();if(!s||s.cae&&!s.vu)return false;memoria();if(Compas.movil()<CUENTA-60)return false;yoS.n++;yoS.u=(yoS.u+q).slice(-16);Directo.alTele(dice());envia();vibra(14);return true}
  function corre(){cancelAnimationFrame(cuM);const f=()=>{const e=$('suk');if(!e||!Compas.mio(ID))return;const t=Compas.movil(),s=E.pau?'':t<CUENTA-2790?'':t<CUENTA?String(Math.min(3,Math.max(1,Math.ceil((CUENTA-t)/930)))):t<CUENTA+600?'¡Ya!':'';if(e.textContent!==s){e.textContent=s;if(s==='¡Ya!')vibra(60)}cuM=requestAnimationFrame(f)};cuM=requestAnimationFrame(f)}
  const PIE='<svg viewBox="0 0 80 120" aria-hidden="true"><path d="M40 34c17 0 25 15 22 34-2 13-6 18-6 28 0 12-6 19-15 19s-16-7-16-19c0-11-8-19-8-34 0-17 9-28 23-28Z"/><circle cx="27" cy="19" r="9.500"/><circle cx="43" cy="14" r="7"/><circle cx="55" cy="18" r="6"/><circle cx="65" cy="26" r="5"/><circle cx="71" cy="37" r="4.200"/></svg>';
  function movil(){
-  const s=soy();if(!s)return[espera('Mira la tele','Entras en el siguiente combate.',8),'suF'+E.k];if(s.cae)return[espera('¡Al agua!','A ver quién aguanta.',8),'suA'+E.k];memoria();setTimeout(corre,0);const b=(q,t)=>`<button type="button" class="sub1 ${q?'der':'izq'}" data-sup="${q}">${PIE}<b>${t}</b></button>`;
-  return[`<div class="suz"><p class="note">Alterna para correr. Repite una para girar.</p><div class="sup">${b(0,'Izquierda')}${b(1,'Derecha')}</div><b class="pdc" id="suk"></b></div>`,'suJ'+E.k]}
+  const s=soy();if(!s)return[espera('Mira la tele','Entras en el siguiente combate.',8),'suF'+E.k];if(s.cae&&!s.vu)return[espera('¡Al agua!','A ver quién aguanta.',8),'suA'+E.k];memoria();setTimeout(corre,0);const b=(q,t)=>`<button type="button" class="sub1 ${q?'der':'izq'}" data-sup="${q}">${PIE}<b>${t}</b></button>`,na=!!s.cae;
+  /* nadando: los mismos botones, y cuanto más deprisa, antes se vuelve al hielo */
+  return[`<div class="suz${na?' nada':''}"><p class="note">${na?'¡Al agua! Pulsa sin parar para volver antes.':'Alterna para correr. Repite una para girar.'}</p><div class="sup">${b(0,'Izquierda')}${b(1,'Derecha')}</div><b class="pdc" id="suk"></b></div>`,(na?'suN':'suJ')+E.k]}
  /* sin mirar isPrimary: el segundo pulgar nunca lo es */
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-sup]');if(!b||e.button>0)return;e.preventDefault();b.classList.add('da');b.dataset.p=e.pointerId;pisa(+b.dataset.sup)});
  ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>document.querySelectorAll('[data-sup].da').forEach(b=>{if(b.dataset.p===String(e.pointerId))b.classList.remove('da')})));
@@ -96,9 +97,9 @@ const Sumo=(()=>{
  document.addEventListener('keydown',e=>{if(e.repeat||!document.querySelector('.suz'))return;const q={ArrowLeft:0,ArrowRight:1}[e.key];if(q===undefined)return;e.preventDefault();pisa(q)});
  const pie=()=>{const i=(yo()||{}).id,n=(E.d.emf||{})[i];return n?`<p>${E.uno?'Tirasteis':'Tiraste'} al agua a ${n===1?'un rival':n+' rivales'}.</p>`:''};
 
- const PASOS=['Estáis todos en una placa de hielo, cada uno con su flotador. Echad a los demás al agua a empujones.','El móvil son vuestras piernas: pulsad izquierda, derecha, izquierda… para correr. La misma pierna varias veces, para girar. La flecha del suelo dice hacia dónde vais.','El hielo se va rompiendo por la raya roja. Andando no te caes: solo si te empujan o se rompe el hielo. Quien coja el turrón gordo se hace enorme.'];
- JUEGOS.push({id:ID,min:2,seg:45,mas:4,grupo:'movil',moviles:'equipo',rondas:[2,1],isla:'todos',musica:'rapido',que:'Empujones en una placa de hielo que se rompe',tono:['rapido','risa'],name:'El sumo en el hielo',wl:['El sumo','en el hielo'],color:'#1f6f8f',
-  pasos:[...PASOS,'Más turrones cuanto más aguantéis. Cada rival que tires al agua da 1 más, hasta 2.'],eqp:[...PASOS,'Cobra el último equipo en pie: 5 turrones. Cada rival al agua da 1 más, hasta 2.']});
+ const PASOS=['Estáis todos en una placa de hielo, cada uno con su flotador. Echad a los demás al agua a empujones.','El móvil son vuestras piernas: pulsad izquierda, derecha, izquierda… para correr. La misma pierna varias veces, para girar. La flecha del suelo dice hacia dónde vais.','El hielo se va rompiendo por la raya roja. Andando no te caes: solo si te empujan o se rompe el hielo. Quien coja el turrón gordo se hace enorme.','Si caes al agua, nadas y vuelves al hielo. Cuando la tele diga «¡Ya no se vuelve!», quien cae se queda fuera.'];
+ JUEGOS.push({id:ID,min:2,seg:36,mas:4,grupo:'movil',moviles:'equipo',rondas:[2,1],isla:'todos',musica:'rapido',que:'Empujones en una placa de hielo que se rompe',tono:['rapido','risa'],name:'El sumo en el hielo',wl:['El sumo','en el hielo'],color:'#1f6f8f',
+  pasos:[...PASOS,'Más turrones cuanto más aguantéis. Cada rival que dejes fuera de un empujón da 1 más, hasta 2.'],eqp:[...PASOS,'Cobra el último equipo en pie: 5 turrones. Cada rival que dejéis fuera de un empujón da 1 más, hasta 2.']});
  JUEGOS.at(-1).mando={recalcula:'cerrar'};
  DIB.sumo=()=>dibu('<ellipse cx="100" cy="150" rx="88" ry="32" fill="#bfe4f2" stroke-width="6"/><g stroke-width="6"><circle cx="62" cy="66" r="26" fill="#f2c9a0"/><circle cx="138" cy="66" r="26" fill="#f2c9a0"/><ellipse cx="60" cy="118" rx="42" ry="28" fill="#c8281c"/><ellipse cx="140" cy="118" rx="42" ry="28" fill="#1f6f78"/><path d="M44 96q-6 24 0 46M76 94q6 24 0 48M124 94q-6 24 0 48M156 96q6 24 0 46" stroke="#fffaf0" stroke-width="9"/></g><path d="M100 60V36M86 66 72 40M114 66l14-26" stroke="#f0b428" stroke-width="8"/>');
  const J={va,plantea,recibe,oye,late,cierra,tele,fin,movil,pie,tres,plano,pisa,CUENTA};Fiesta.reg(ID,J);return J

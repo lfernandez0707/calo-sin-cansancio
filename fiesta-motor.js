@@ -66,16 +66,19 @@ const FiestaMotor=(()=>{
     recto y deprisa; repitiendo la misma se gira. El hielo se rompe por el borde cada pocos segundos hasta que no caben dos.
     Todo el estado es un objeto {t, e: trozo de hielo, g:[luchadores], tu: turrón}, que vive en G.d.f: así sobrevive a recargar la tele. Rumbo h: 0 es arriba, y crece hacia la derecha.
     Ajustes: GIRO, lo que gira cada paso; PASO, lo que empuja; COJO, lo que empuja repetir pierna; ENTRE, segundos entre pasos para que empujen del todo; ROCE, lo que frena el hielo;
-    CHOQUE, lo que sale despedido el otro; AYUDA, cuánto endereza solo hacia el rival que tiene delante; SUELTO, segundos en los que un empujón te puede tirar */
- const Sumo={GIRO:.34,PASO:1.5,COJO:.4,ENTRE:.18,MIN:.07,ROCE:1.75,CHOQUE:1.9,AYUDA:.22,SUELTO:1.1,DT:1/60,CORTES:[10,16,22,28,34,40],FIN:.55,TOPE:52,TURRON:[9,24],
+    CHOQUE, lo que sale despedido el otro; AYUDA, cuánto endereza solo hacia el rival que tiene delante; SUELTO, segundos en los que un empujón te puede tirar.
+    Quien cae al agua antes de VUELTA nada NADA segundos (pisando, algo menos, hasta NADA_MIN) y vuelve al hielo por el sitio más libre, sin chocar durante INMUNE. Desde VUELTA, caer es quedarse fuera y el hielo se rompe más seguido */
+ const Sumo={GIRO:.34,PASO:1.5,COJO:.4,ENTRE:.18,MIN:.07,ROCE:1.75,CHOQUE:1.9,AYUDA:.22,SUELTO:1.1,DT:1/60,CORTES:[8,14,20,23,26,29],FIN:.55,TOPE:34,TURRON:[9,24],VUELTA:20.5,NADA:3,NADA_MIN:1.5,INMUNE:1.2,
   R0:n=>5.2+n*.27,radio(n,e){return e>=6?this.FIN:this.R0(n)*(1-(1-[1,.87,.75,.62,.48,.33][e])*(1+Math.max(0,n-8)*.03))},
-  corro(ids){const n=ids.length,R=this.R0(n)*.62;return ids.map((id,i)=>{const a=i/n*Math.PI*2+Math.PI;return{id,x:+(Math.sin(a)*R).toFixed(3),y:+(Math.cos(a)*R).toFixed(3),h:+Math.atan2(-Math.sin(a),-Math.cos(a)).toFixed(3),vx:0,vy:0,r:.62,m:1,u:-1,tp:-9,n:0,cae:0,rota:0,de:'',dt:-9}})},
+  corro(ids){const n=ids.length,R=this.R0(n)*.62;return ids.map((id,i)=>{const a=i/n*Math.PI*2+Math.PI;return{id,x:+(Math.sin(a)*R).toFixed(3),y:+(Math.cos(a)*R).toFixed(3),h:+Math.atan2(-Math.sin(a),-Math.cos(a)).toFixed(3),vx:0,vy:0,r:.62,m:1,u:-1,tp:-9,n:0,cae:0,rota:0,de:'',dt:-9,vu:0,in:0}})},
   /* w: los dos sitios donde saldrá el turrón gordo */
   crea(ids,w=[[0,0],[0,0]]){return{t:0,e:0,n:ids.length,w,tu:null,k:0,come:'',g:this.corro(ids)}},
   vivos:s=>s.g.filter(p=>!p.cae),
+  /* en pie o nadando de vuelta */
+  siguen:s=>s.g.filter(p=>!p.cae||p.vu),
   /* una pisada: 0 izquierda, 1 derecha. false si aún no puede */
   pisa(s,id,q){
-   const p=s.g.find(p=>p.id===id);if(!p||p.cae)return true;const d=s.t-p.tp;if(d<this.MIN-1e-6)return false;
+   const p=s.g.find(p=>p.id===id);if(!p)return true;if(p.cae){if(p.vu)p.vu=+Math.max(p.cae+this.NADA_MIN,p.vu-.1).toFixed(4);return true}const d=s.t-p.tp;if(d<this.MIN-1e-6)return false;
    const l=Math.min(1,d/this.ENTRE),f=this.PASO*l*(p.u===q?this.COJO:1),gi=this.GIRO*(.1+.9*l);p.h+=(q?-1:1)*gi;
    /* si tiene un rival delante, el cuerpo se le va un poco hacia él */
    let b=null,bd=.8;for(const o of s.g){if(o===p||o.cae||Math.hypot(o.x-p.x,o.y-p.y)>5)continue;/* se mira desde el rumbo de en medio, no desde el ladeado */const a=Math.atan2(o.x-p.x,o.y-p.y)-(p.h+(q?.5:-.5)*gi),w=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(w)<bd){bd=Math.abs(w);b=w}}
@@ -83,19 +86,25 @@ const FiestaMotor=(()=>{
    p.vx+=Math.sin(me)*f;p.vy+=Math.cos(me)*f;p.h=+Math.atan2(Math.sin(p.h),Math.cos(p.h)).toFixed(3);p.u=q;p.tp=s.t;p.n++;return true},
   /* un paso de reloj. Devuelve lo que ha sonado: {golpe: con qué fuerza, cae:[ids], rompe, come, sale} */
   pasito(s){
-   const D=this.DT,G=s.g,o={golpe:0,cae:[]};s.t=+(s.t+D).toFixed(4);const k=Math.exp(-this.ROCE*D);
+   const D=this.DT,G=s.g,o={golpe:0,cae:[],vuelve:[]};s.t=+(s.t+D).toFixed(4);const k=Math.exp(-this.ROCE*D);
    if(s.k<2&&s.t>=this.TURRON[s.k]){s.tu=s.w[s.k].map(v=>v*(s.k?.45:1));s.k++;o.sale=1}
    if(s.e<this.CORTES.length&&s.t>=this.CORTES[s.e]){s.e++;o.rompe=1}const R=this.radio(s.n,s.e);
+   for(const p of G)if(p.cae&&p.vu&&s.t>=p.vu)this.sube(s,p,R,o);
    for(const p of G){if(p.cae)continue;p.vx*=k;p.vy*=k;p.x+=p.vx*D;p.y+=p.vy*D;if(s.tu&&Math.hypot(p.x-s.tu[0],p.y-s.tu[1])<p.r+.45){s.tu=null;s.come=p.id;p.r=.86;p.m=2;o.come=p.id}}
-   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const p=G[i],q=G[j];if(p.cae||q.cae)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.001,r=p.r+q.r;if(d>=r)continue;const nx=dx/d,ny=dy/d,vp=p.vx*nx+p.vy*ny,vq=-(q.vx*nx+q.vy*ny),v=vp+vq,l=r-d,mt=p.m+q.m;p.x-=nx*l*q.m/mt;p.y-=ny*l*q.m/mt;q.x+=nx*l*p.m/mt;q.y+=ny*l*p.m/mt;if(v<=0)continue;
+   for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const p=G[i],q=G[j];if(p.cae||q.cae||p.in>s.t||q.in>s.t)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.001,r=p.r+q.r;if(d>=r)continue;const nx=dx/d,ny=dy/d,vp=p.vx*nx+p.vy*ny,vq=-(q.vx*nx+q.vy*ny),v=vp+vq,l=r-d,mt=p.m+q.m;p.x-=nx*l*q.m/mt;p.y-=ny*l*q.m/mt;q.x+=nx*l*p.m/mt;q.y+=ny*l*p.m/mt;if(v<=0)continue;
     /* quien va más lanzado empuja más de lo que recibe */const f=v/(1/p.m+1/q.m),fq=f*(vp>=vq?this.CHOQUE:1)*1.35,fp=f*(vq>=vp?this.CHOQUE:1)*1.35;p.vx-=fp/p.m*nx;p.vy-=fp/p.m*ny;q.vx+=fq/q.m*nx;q.vy+=fq/q.m*ny;
     if(v>.5){if(vp>=vq*.8){q.de=p.id;q.dt=s.t}if(vq>=vp*.8){p.de=q.id;p.dt=s.t}o.golpe=Math.max(o.golpe,v)}}
-   for(const p of G){if(p.cae)continue;let l=Math.hypot(p.x,p.y);/* andando no se cae nadie: se frena en el borde. Al agua se va por un empujón de hace nada o porque se rompe el hielo */if(l>R-.08&&!o.rompe&&s.t-p.dt>this.SUELTO){const a=p.x/l,b=p.y/l,v=p.vx*a+p.vy*b;if(v>0){p.vx-=a*v;p.vy-=b*v}p.x=a*(R-.08);p.y=b*(R-.08);l=R-.08}if(l>R){p.cae=s.t;p.rota=o.rompe?1:0;p.lj=+l.toFixed(2);if(s.t-p.dt>2.5)p.de='';o.cae.push(p.id)}['x','y','vx','vy'].forEach(c=>p[c]=+p[c].toFixed(4))}
+   for(const p of G){if(p.cae)continue;let l=Math.hypot(p.x,p.y);/* andando no se cae nadie: se frena en el borde. Al agua se va por un empujón de hace nada o porque se rompe el hielo */if(l>R-.08&&!o.rompe&&s.t-p.dt>this.SUELTO){const a=p.x/l,b=p.y/l,v=p.vx*a+p.vy*b;if(v>0){p.vx-=a*v;p.vy-=b*v}p.x=a*(R-.08);p.y=b*(R-.08);l=R-.08}if(l>R){p.cae=s.t;p.rota=o.rompe?1:0;p.lj=+l.toFixed(2);if(s.t-p.dt>2.5)p.de='';p.vu=s.t<this.VUELTA?+(s.t+this.NADA).toFixed(4):0;o.cae.push(p.id)}['x','y','vx','vy'].forEach(c=>p[c]=+p[c].toFixed(4))}
    return o},
-  acabado(s){return this.vivos(s).length<2||s.t>=this.TOPE},
+  /* vuelve al hielo, quieto y mirando al centro, por el sitio más lejos de los que están en pie */
+  sube(s,p,R,o){const v=this.vivos(s);let mx=-1,a0=0;for(let i=0;i<16;i++){const a=i/16*Math.PI*2+s.t,x=Math.sin(a)*R*.55,y=Math.cos(a)*R*.55,d=v.reduce((m,q)=>Math.min(m,Math.hypot(q.x-x,q.y-y)),99);if(d>mx){mx=d;a0=a}}
+   Object.assign(p,{x:+(Math.sin(a0)*R*.55).toFixed(4),y:+(Math.cos(a0)*R*.55).toFixed(4),vx:0,vy:0,h:+Math.atan2(-Math.sin(a0),-Math.cos(a0)).toFixed(3),cae:0,vu:0,de:'',dt:-9,in:+(s.t+this.INMUNE).toFixed(4)});o.vuelve.push(p.id)},
+  /* si el único que sigue está nadando, se le espera: no puede ganar quien ya está fuera */
+  acabado(s){const v=this.siguen(s);return v.length<2&&!v.some(p=>p.cae)||s.t>=this.TOPE},
   /* de más a menos: quien sigue en pie, por lo cerca que está del centro; los demás, por lo que han aguantado */
   orden(s){return Object.fromEntries(s.g.map(p=>[p.id,+(p.cae?p.cae-(p.lj||0)*.001:1e4-Math.hypot(p.x,p.y)).toFixed(4)]))},
-  empujes(s){const o={};s.g.forEach(p=>{if(p.cae&&p.de&&p.de!==p.id)o[p.de]=(o[p.de]||0)+1});return o}};
+  /* solo cuenta a quien se queda fuera: quien nada de vuelta no */
+  empujes(s){const o={};s.g.forEach(p=>{if(p.cae&&!p.vu&&p.de&&p.de!==p.id)o[p.de]=(o[p.de]||0)+1});return o}};
  /* ---- LOS VASOS ---- v vasos en 1, 2 o 3 filas. s: los pasos; cada uno son una o varias parejas de sitios que se cruzan a la vez.
     am: en cada paso, las parejas que hacen el amago (empiezan a cruzarse y vuelven). mt: lo que dura cada paso. b: en qué vaso empieza cada bola.
     Tiempos en milisegundos: hasta VE se ven las bolas, en BAJA bajan los vasos y en T0 empiezan los cruces. MS y PASOS: lo que dura cada cruce y cuántos hay en cada ronda.

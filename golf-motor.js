@@ -78,6 +78,8 @@ const GolfMotor=(()=>{
  /* un golpe. {est, x,y: dónde queda (si cae al agua, donde estaba), d: lo que le falta, t: segundos, m: las monedas que tiene} */
  function simula(h,a,f,de0,ya){const o=sale(h,a,f,de0,ya),M=muros(h);while(!o.est)pasito(h,o,M);const ag=o.est==='agua',[x,y]=ag?de0||h.ini:[o.x,o.y];
   return{est:o.est,x:+x.toFixed(3),y:+y.toFixed(3),t:+o.t.toFixed(2),m:ag?[...(ya||[])]:o.mon,d:o.est==='dentro'?0:Math.max(.01,Math.round(Math.max(0,lejos(h,x,y)-RH)*100)/100)}}
- return{HOYOS,GOLPES,cruza,cerrada,dentro,lejos,RT,RB,RH,VMAX,DT,TOPE,de,muros,altura,enAgua,enArena,aspa,sale,pasito,simula}
+ /* el último golpe del hoyo: GOLPES, o el siguiente a que entre la primera bola. ul es el que había */
+ const ultimo=(golpe,ul,entra)=>ul||(entra&&golpe<GOLPES?golpe+1:0);
+ return{HOYOS,GOLPES,ultimo,cruza,cerrada,dentro,lejos,RT,RB,RH,VMAX,DT,TOPE,de,muros,altura,enAgua,enArena,aspa,sale,pasito,simula}
 })();
 if(typeof module!=='undefined')module.exports=GolfMotor;

@@ -25,8 +25,9 @@ const Quieto=(()=>{
  /* ---- el guion ---- c: cuándo sale el cuñado; a: [cuándo, qué, hasta cuándo] */
  function guion(ronda){
   const n=AMAGOS[Math.min(AMAGOS.length,Math.max(1,ronda))-1],R=Math.random,a=[],ids=SUELTOS;let t=CUENTA+500+R()*700,era='';
-  for(let i=0;i<n;i++){let q;do q=ids[Math.floor(R()*ids.length)];while(q===era);if(ronda>=3&&i===n-2)q='sombra';era=q;const v=620+R()*380;a.push([Math.round(t),q,Math.round(t+v)]);t+=v+350+R()*(n>3?700:1300)}
-  return{a,c:Math.round(t+R()*1200),dura:DURA}}
+  for(let i=0;i<n;i++){let q;do q=ids[Math.floor(R()*ids.length)];while(q===era);if(ronda>=3&&i===n-2)q='sombra';era=q;const v=620+R()*380;a.push([Math.round(t),q,Math.round(t+v)]);t+=v+(n>3?300+R()*500:350+R()*1300)}
+  /* con muchos amagos van más seguidos: quien pica en el primero no espera más de unos 10 s a que salga el cuñado */
+  return{a,c:Math.round(t+R()*(n>3?900:1200)),dura:DURA}}
  /* qué se ve en cada momento: '' es el regalo cerrado */
  const ve=(d,t)=>t<CUENTA?'cuenta':t>=d.c?'cunado':(d.a.find(x=>t>=x[0]&&t<x[2])||[0,''])[1];
 

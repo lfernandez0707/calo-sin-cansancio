@@ -2,7 +2,8 @@
    Todo el juego está aquí; tele.js y movil.js solo llaman a Golf en unas pocas líneas. Cómo rueda la bola y los mapas, en golf-motor.js; el 3D común, en escena3d.js.
    Una ronda es un hoyo y tiene hasta H.GOLPES golpes, cada uno con su G.k: jugar → suspense (ruedan) → jugar… y al último, reveal. El móvil manda {a: ángulo, f: fuerza};
    la tele calcula al cerrar dónde acaba cada bola, lo guarda en G.d.res y las echa a rodar. G.d.pos es dónde está cada uno, y solo cambia al pasar al golpe siguiente
-   (`sigue`, desde revelar): así, si la tele se recarga con las bolas en marcha, salen otra vez del mismo sitio. Sin 3D se pinta el mismo hoyo plano, como en el móvil. */
+   (`sigue`, desde revelar): así, si la tele se recarga con las bolas en marcha, salen otra vez del mismo sitio. Sin 3D se pinta el mismo hoyo plano, como en el móvil.
+   En cuanto alguien la mete, a los demás les queda un último golpe (G.d.ul), con menos tiempo: quien ya ha entrado no espera más de un golpe. */
 const Golf=(()=>{
  const H=GolfMotor,VISTOS='calo-golf',es=()=>typeof G!=='undefined'&&!!G&&G.juego==='golf';
  const hoyo=d=>H.de(d.h,d.es);
@@ -15,10 +16,12 @@ const Golf=(()=>{
   return{q:h.n,h:h.id,es:Math.random()<.5?1:0,golpe:1,pos:{},res:{}}}
  function recibe(p,v){if((G.d.pos[p.id]||{}).ent||!v||!Number.isFinite(v.a)||!Number.isFinite(v.f)||Math.abs(v.a)>Math.PI+.01)return null;return{a:+v.a.toFixed(4),f:+Math.max(.05,Math.min(1,v.f)).toFixed(3)}}
  /* cómo queda cada uno tras este golpe: {x,y,d,m: monedas, ent: en qué golpe entró} */
+ const ultimo=d=>d.ul||H.GOLPES,ULTIMO=10;/* segundos para apuntar el último golpe tras entrar alguien */
  const queda=(d,i)=>{const r=(d.res||{})[i],p=d.pos[i];return r?{x:r.x,y:r.y,d:r.d,m:r.m,ent:r.e==='dentro'?d.golpe:0}:p||null};
  function cierra(ids){
   const d=G.d,h=hoyo(d);d.res={};ids.forEach(i=>{const v=G.resp[i],p=d.pos[i];if(!v||v.x||p&&p.ent)return;const r=H.simula(h,v.a,v.f,p&&[p.x,p.y],p&&p.m);d.res[i]={a:v.a,f:v.f,e:r.est,d:r.d,t:r.t,x:r.x,y:r.y,m:r.m,n:d.golpe}});
-  if(!d.fin&&d.golpe<H.GOLPES&&!juegan().every(p=>(queda(d,p.id)||{}).ent)){d.mas=1;if(Object.keys(d.res).length)suelta();else sigue();return}
+  d.ul=H.ultimo(d.golpe,d.ul,Object.values(d.res).some(r=>r.e==='dentro'));if(!d.ul)delete d.ul;
+  if(!d.fin&&d.golpe<ultimo(d)&&!juegan().every(p=>(queda(d,p.id)||{}).ent)){d.mas=1;if(Object.keys(d.res).length)suelta();else sigue();return}
   /* el último: gana quien ha entrado en menos golpes, y detrás, quien se queda más cerca. De propina, 2 como mucho: las monedas y entrar en uno o dos golpes */
   d.mas=0;d.fin=1;const l=lista().map(p=>p.id).filter(i=>queda(d,i));d.tab=Object.fromEntries(l.map(i=>{const q=queda(d,i);return[i,{e:q.ent?'dentro':'para',d:q.d,n:q.ent,m:q.m.length}]}));
   const x=i=>d.tab[i].n?100-d.tab[i].n:-d.tab[i].d;d.ord=Object.fromEntries(l.map(i=>[i,x(i)]));/* el puesto de cada uno en la isla */
@@ -28,7 +31,7 @@ const Golf=(()=>{
  /* de un golpe al siguiente. Lo llama revelar(), venga del reloj, de «Enseñar ya» o de una recarga */
  function sigue(){
   const d=G.d;if(!es()||!d.mas)return false;Object.keys(d.res).forEach(i=>{d.pos[i]=queda(d,i)});d.mas=0;d.res={};d.golpe++;G.k=azar(4);G.paso=0;G.resp={};lista().forEach(p=>{if((d.pos[p.id]||{}).ent)G.resp[p.id]={x:1}});
-  G.tot=Math.max(12,Math.round(segDe('golf')*.62));G.hasta=Date.now()+G.tot*1000;music('rapido');fase('jugar');return true}
+  G.tot=d.ul===d.golpe?ULTIMO:Math.max(12,Math.round(segDe('golf')*.62));G.hasta=Date.now()+G.tot*1000;music('rapido');fase('jugar');if(d.ul===d.golpe)sello('¡Último golpe!');return true}
 
  /* ================= EL HOYO DESDE ARRIBA, en un lienzo: el móvil y la tele sin 3D ================= */
  const limites=h=>{const x=h.s.map(p=>p[0]),y=h.s.map(p=>p[1]);return{x0:Math.min(...x),x1:Math.max(...x),y0:Math.min(...y),y1:Math.max(...y)}};
@@ -210,11 +213,12 @@ const Golf=(()=>{
  function pantalla(lado,x){anda();return `<div class="gfz"><div class="gfm" id="gfm"><p class="gft">${esc(G.d.q)}</p></div><div class="gfl">${lado}</div></div>${x||''}`}
  /* la clasificación del hoyo hasta ahora */
  const tabla=()=>{const d=G.d,x=i=>{const p=d.pos[i];return p?p.ent?1e3-p.ent:-p.d:-999};return lista().map(p=>p.id).sort((a,b)=>x(b)-x(a))},moneda=n=>n?`<i class="gfo" title="Monedas">${n}</i>`:'';
- function tele(){const d=G.d,h=hoyo(d),cab=`<h2>${d.golpe>1?`Golpe ${d.golpe} de ${H.GOLPES}`:rondas()>1?`Hoyo ${G.ronda} de ${rondas()}`:'Un hoyo'}</h2>`;
-  if(d.golpe>1){const l=tabla();return pantalla(`${cab}<div class="gfs ${l.length>6?'muchos':''}">${l.map(i=>{const p=d.pos[i];return `<div class="${p&&p.ent?'dentro':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b>${moneda(p?p.m.length:0)}<span>${!p?'En la salida':p.ent?'En '+p.ent:metros(p.d)}</span></div>`}).join('')}</div><p class="gfg">Se golpea desde donde está cada bola.</p>`)}
-  return pantalla(`${cab}<p class="gfg">Tenéis <b>${H.GOLPES} golpes</b> para meterla. Gana quien entre en menos, y detrás, quien se quede más cerca.</p><p class="gfg">Cada moneda da 1 más.</p>${(h.g||[]).length?'<p class="gfg">Quien caiga al agua vuelve a donde estaba y pierde el golpe.</p>':''}`)}
+ const cual=d=>d.ul===d.golpe&&d.golpe<H.GOLPES?'¡Último golpe!':`Golpe ${d.golpe} de ${H.GOLPES}`;
+ function tele(){const d=G.d,h=hoyo(d),cab=`<h2>${d.golpe>1?cual(d):rondas()>1?`Hoyo ${G.ronda} de ${rondas()}`:'Un hoyo'}</h2>`;
+  if(d.golpe>1){const l=tabla();return pantalla(`${cab}<div class="gfs ${l.length>6?'muchos':''}">${l.map(i=>{const p=d.pos[i];return `<div class="${p&&p.ent?'dentro':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b>${moneda(p?p.m.length:0)}<span>${!p?'En la salida':p.ent?'En '+p.ent:metros(p.d)}</span></div>`}).join('')}</div><p class="gfg">${d.ul===d.golpe&&d.golpe<H.GOLPES?'Alguien ya la ha metido: es el último golpe.':'Se golpea desde donde está cada bola.'}</p>`)}
+  return pantalla(`${cab}<p class="gfg">Tenéis <b>${H.GOLPES} golpes</b> para meterla. Gana quien entre en menos, y detrás, quien se quede más cerca.</p><p class="gfg">Cuando alguien la mete, queda un último golpe.</p><p class="gfg">Cada moneda da 1 más.</p>${(h.g||[]).length?'<p class="gfg">Quien caiga al agua vuelve a donde estaba y pierde el golpe.</p>':''}`)}
  function fin(tap){
-  const d=G.d;if(tap){const l=vivas();return pantalla(`<h2>${d.golpe>1?`Golpe ${d.golpe} de ${H.GOLPES}`:'¡Allá van!'}</h2><div class="gfs ${l.length>6?'muchos':''}">${l.map(i=>`<div data-gf="${esc(i)}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b><span>…</span></div>`).join('')}</div>`)}
+  const d=G.d;if(tap){const l=vivas();return pantalla(`<h2>${d.golpe>1?cual(d):'¡Allá van!'}</h2><div class="gfs ${l.length>6?'muchos':''}">${l.map(i=>`<div data-gf="${esc(i)}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b><span>…</span></div>`).join('')}</div>`)}
   const T=d.tab||{},l=Object.keys(T).filter(i=>G.j[i]).sort((a,b)=>d.ord[b]-d.ord[a]);
   return pantalla(`<h2>${esc(d.sol||'')}</h2><div class="filas gff ${l.length>4?'muchos':''}">${l.map((i,k)=>fila(i,T[i].n?T[i].n===1?'¡En uno!':'En '+T[i].n+' golpes':'A '+metros(T[i].d),0,k)).join('')||'<p class="note">Nadie ha golpeado</p>'}</div>`)}
  function suelta(){
@@ -232,8 +236,8 @@ const Golf=(()=>{
  /* sin apuntar, hacia el hoyo */
  const apunta0=()=>{const h=hoyo(E.d),q=desde();mira.a=Math.atan2(h.fin[0]-q[0],h.fin[1]-q[1])};
  const lanza=f=>{if(!f)return false;memoria();if(!mira.f)apunta0();mira.f=f;ACM.golf();return true};
- function movil(p){const d=E.d,m=mio(),va=`Golpe ${d.golpe} de ${H.GOLPES}`;
-  if(m&&m.ent)return[espera(m.ent===1?'¡Hoyo en uno!':'¡Dentro en '+m.ent+'!','Mira la tele: a los demás les quedan golpes.',7),'gfD'+E.k];
+ function movil(p){const d=E.d,m=mio(),va=cual(d);
+  if(m&&m.ent)return[espera(m.ent===1?'¡Hoyo en uno!':'¡Dentro en '+m.ent+'!','Mira la tele: a los demás les queda un último golpe.',7),'gfD'+E.k];
   if(env||p.ok)return[espera('¡Golpe dado!',(env&&env.v&&env.v.f?'Con el '+Math.round(env.v.f*100)+' % de fuerza. ':'')+'Mira la tele: ruedan todas a la vez.'+(pend?'</p><p class="yendo">Enviando…':''),7),'gfZ'+!!pend+E.k];memoria();setTimeout(dibuja,0);
   return[`<div class="gfx"><h2>${esc(E.d.q)}</h2><p class="gfv"><b>${va}</b>${m?` · ${E.uno?'os':'te'} faltan ${metros(m.d)}`:''}</p><div class="gfw"><canvas id="gfc" role="img" aria-label="El hoyo, desde arriba. Arrastra para apuntar"></canvas><button class="gfm1" data-m="golfz">${cerca?'Ver todo':'Acercar'}</button></div><p class="note" id="gfn" role="status"></p><div class="gfb"><i id="gfi"></i></div><div class="gfa"><button class="btn" data-m="golfa" data-v="-1" aria-label="Girar a la izquierda">◀</button>${Meneo.va()?Meneo.agarra('golf','Agarrar el palo'):'<button class="btn big red" id="gfb" data-m="golf">¡Golpear!</button>'}<button class="btn" data-m="golfa" data-v="1" aria-label="Girar a la derecha">▶</button></div></div>`,'gfJ'+E.k+Meneo.n()]}
  /* se tira hacia atrás desde donde se apoye el dedo: la bola sale hacia el lado contrario */
@@ -243,7 +247,7 @@ const Golf=(()=>{
  Object.assign(ACM,{golfz:b=>{cerca=!cerca;b.textContent=cerca?'Ver todo':'Acercar';dibuja()},golfa:b=>{if(!mira.f){mira.f=.5;apunta0()}mira.a+=(+b.dataset.v)*Math.PI/180;mira.a=Math.atan2(Math.sin(mira.a),Math.cos(mira.a));dibuja()},golf:()=>{if(!mira.f||env||yo().ok)return;manda({a:+mira.a.toFixed(4),f:+mira.f.toFixed(3)});vibra([30,20,70])}});
  const pie=()=>{const t=(E.d.tab||{})[(yo()||{}).id];return!t?'':`<p>${t.n?(E.uno?'La metisteis en ':'La metiste en ')+(t.n===1?'uno':t.n+' golpes')+'.':(E.uno?'Os quedasteis a ':'Te quedaste a ')+metros(t.d)+' del hoyo.'}${t.m?` Monedas: ${t.m}.`:''}</p>`};
 
- const PASOS=['En el móvil sale el hoyo desde arriba. Arrastrad hacia atrás para apuntar y dar fuerza, como un tirachinas. O apuntad, mantened pulsado y dad el golpe con el brazo.',`Hay ${H.GOLPES} golpes, y todos a la vez. Cada uno sale desde donde quedó la bola.`];
+ const PASOS=['En el móvil sale el hoyo desde arriba. Arrastrad hacia atrás para apuntar y dar fuerza, como un tirachinas. O apuntad, mantened pulsado y dad el golpe con el brazo.',`Hay ${H.GOLPES} golpes, y todos a la vez. Cada uno sale desde donde quedó la bola. En cuanto alguien la mete, a los demás les queda un último golpe.`];
  JUEGOS.push({id:'golf',min:2,seg:28,mas:9,grupo:'movil',moviles:'equipo',rondas:[2,1],isla:'todos',musica:'rapido',que:'Mapas enormes con saltos, barreras y atajos',tono:['rapido','risa'],name:'El minigolf',wl:['El','minigolf'],color:'#2f7a45',
   pasos:[...PASOS,'Gana quien la meta en menos golpes y, detrás, quien se quede más cerca.','Cada moneda da 1 más, y meterla en uno o dos golpes, 2. El agua hace perder el golpe.'],
   eqp:[...PASOS,'Gana el equipo que la meta en menos golpes o, si nadie entra, el que se quede más cerca: 5 turrones.','Cada moneda da 1 más, y meterla en uno o dos golpes, 2. El agua hace perder el golpe.']});

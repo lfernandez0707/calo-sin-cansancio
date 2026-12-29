@@ -3,7 +3,7 @@
    Salen los personajes de la familia y los dibujos de los juegos; nunca fotos. Lo que es está en G.it, en la tele, y no llega a los
    móviles hasta que se cierra la ronda. Cada móvil manda cuál toca y en qué segundo; la primera respuesta es la que vale. */
 const Asoma=(()=>{
- const DURA=16000,LIMPIO=14500,MODOS=['pixel','rendija','foco'];/* foco: a oscuras, una linterna que se pasea y se abre *//* al final queda un segundo y medio a la vista */
+ /* se aclara en 11,5 s: quien contesta pronto no espera mucho a los demás */const DURA=13000,LIMPIO=11500,MODOS=['pixel','rendija','foco'];/* foco: a oscuras, una linterna que se pasea y se abre *//* al final queda un segundo y medio a la vista */
  const OBJETOS={'amigo-invisible':'Un regalo',bomba:'Una bomba',busca:'Una cesta',c_anuncio:'Un altavoz',c_cancion:'Un micrófono',c_cinco:'Un guante',c_doblaje:'Una claqueta',c_espejo:'Un espejo',c_labios:'Una boca',c_maletines:'Dos maletas',c_mentiroso:'Unos bolos',
   c_quiensoy:'Una pera',c_robar:'Un saco',c_sinreir:'Un globo',c_suena:'Una olla',c_telepatia:'Un cerebro',bicho:'Un lobo',cerca:'Una diana',clave:'Una llave',crono:'Un reloj',cuela:'Una pluma',dibujo:'Un cuadro',isla:'Una isla',maletin:'Un maletín',mision:'Un sobre',pesa:'Una balanza',
   porc:'Una tarta',precio:'Una etiqueta',quien:'Una urna',rosco:'Un roscón',subasta:'Un mazo',time:'Una cámara',todo:'Una hucha'};
@@ -61,7 +61,7 @@ const Asoma=(()=>{
  ACM.asoma=b=>{if(Compas.mio('asoma')&&!env&&!yo().ok&&!E.pau){manda({i:+b.dataset.i,ms:Math.max(0,Math.round(Compas.movil()))});vibra(30);tone(660,.07,'triangle',.12);tone(880,.1,'triangle',.12,.05)}};
  const pie=()=>{const r=(E.d.res||{})[M.id];return!r?'':`<p>${r.i===E.d.a?(E.uno?'Acertasteis a los ':'Acertaste a los ')+marca(r.ms):(E.uno?'Dijisteis: ':'Dijiste: ')+esc(E.d.ops[r.i])}.</p>`};
 
- JUEGOS.push({id:'asoma',min:2,seg:16,grupo:'movil',moviles:'equipo',rondas:3,isla:'todos',musica:'rapido',que:'Un dibujo borroso que se aclara: ¿quién es?',tono:['rapido'],name:'¿Quién asoma?',wl:['¿Quién','asoma?'],color:'#6b2f7a',
+ JUEGOS.push({id:'asoma',min:2,seg:13,grupo:'movil',moviles:'equipo',rondas:3,isla:'todos',musica:'rapido',que:'Un dibujo borroso que se aclara: ¿quién es?',tono:['rapido'],name:'¿Quién asoma?',wl:['¿Quién','asoma?'],color:'#6b2f7a',
   pasos:['En la tele sale alguien de la familia, o una cosa, muy borroso, por una rendija o a oscuras con una linterna. Poco a poco se aclara.','En el móvil hay cuatro nombres. Tocad el bueno cuanto antes.','Solo hay un intento: si falláis, fuera de esa ronda.','Entre los que aciertan, más turrones cuanto antes. Con 4 o más, el 1.º suma 2 extra y el 2.º, 1.'],
   eqp:['En la tele sale alguien de la familia, o una cosa, muy borroso, por una rendija o a oscuras con una linterna. Poco a poco se aclara.','En el móvil hay cuatro nombres. Tocad el bueno cuanto antes.','Solo hay un intento: si falláis, fuera de esa ronda.','Cobra el equipo que acierte primero: 5 turrones.']});
  JUEGOS.at(-1).mando={recalcula:'cerrar'};

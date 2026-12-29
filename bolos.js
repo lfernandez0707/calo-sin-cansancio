@@ -1,6 +1,7 @@
 /* ================= LOS BOLOS: cada uno en su calle, y todos tiran a la vez =================
    Una partida son tres turnos de hasta dos tiros, y cada tiro lleva su G.k (Fiesta.otro). El móvil manda {x: desde dónde, a: ángulo, f: fuerza, e: efecto}; la tele echa a rodar
-   cada bola al llegar y al cerrar calcula cómo quedan los bolos (fiesta-motor.js), lo guarda en G.d.res y espera a las que sigan rodando. G.d.pie son los bolos en pie antes del tiro y G.d.tab los puntos: solo cambian en `sigue`. */
+   cada bola al llegar y al cerrar calcula cómo quedan los bolos (fiesta-motor.js), lo guarda en G.d.res y espera a las que sigan rodando. G.d.pie son los bolos en pie antes del tiro y G.d.tab los puntos: solo cambian en `sigue`.
+   Quien hace pleno no se queda mirando: mientras los demás tiran el segundo, él tira uno de exhibición, con los diez de pie y sin que cuente (G.d.ex). */
 const Bolos=(()=>{
  const B=FiestaMotor.Bolos,ID='bolos',es=()=>Fiesta.es(ID),TURNOS=()=>typeof Isla!=='undefined'&&Isla.va()?2:3,OTRO=.62;
  const caen=p=>10-p.reduce((a,b)=>a+b,0);
@@ -9,7 +10,7 @@ const Bolos=(()=>{
  const plantea=()=>({q:'Tira los diez',n:TURNOS(),tu:1,ti:1,pie:{},tab:{},res:{}});
  const recibe=(p,v)=>(G.d.no||[]).includes(p.id)?null:B.limpia(v);
  /* cómo queda la tabla con este tiro ya contado */
- const conTiro=d=>{const t=JSON.parse(JSON.stringify(d.tab));Object.entries(d.res||{}).forEach(([i,r])=>{const l=t[i]=t[i]||[];while(l.length<d.tu-1)l.push([0,0]);if(d.ti===1)l[d.tu-1]=[r.n];else{const u=l[d.tu-1]||(l[d.tu-1]=[0]);u[1]=r.n}});return t};
+ const conTiro=d=>{const t=JSON.parse(JSON.stringify(d.tab));Object.entries(d.res||{}).forEach(([i,r])=>{if((d.ex||[]).includes(i))return;const l=t[i]=t[i]||[];while(l.length<d.tu-1)l.push([0,0]);if(d.ti===1)l[d.tu-1]=[r.n];else{const u=l[d.tu-1]||(l[d.tu-1]=[0]);u[1]=r.n}});return t};
  function cierra(ids){
   const d=G.d;d.res={};ids.forEach(i=>{const v=G.resp[i];if(!v||v.x===1&&v.f===undefined||(d.no||[]).includes(i))return;const an=d.ti===2&&d.pie[i]||Array(10).fill(1),r=B.tira(v,an);d.res[i]={v,an,pie:r.pie,t:r.t,n:caen(r.pie)-caen(an)}});
   const hay=Object.keys(d.res).length;
@@ -19,9 +20,10 @@ const Bolos=(()=>{
   l.forEach(i=>{if(!x[i])delete x[i]});Fiesta.reparte(d,x,Object.fromEntries(l.map(i=>{const n=d.tabf[i].filter(t=>t[0]===10).length;return[i,[Math.min(2,n),n===1?'Un pleno':n+' plenos']]})))}
  function sigue(){
   const d=G.d;if(!es()||!d.mas)return false;d.tab=conTiro(d);d.mas=0;
-  if(d.ti===1){d.pie=Object.fromEntries(Object.entries(d.res).map(([i,r])=>[i,r.pie]));d.no=Object.keys(d.res).filter(i=>d.res[i].n===10);d.ti=2;if(juegan().every(p=>d.no.includes(p.id))){d.ti=1;d.tu++;d.pie={};d.no=[]}}
-  else{d.ti=1;d.tu++;d.pie={};d.no=[]}
-  d.res={};return Fiesta.otro(ID,d.ti===2?OTRO*.8:OTRO,d.no)}
+  if(d.ti===1){d.pie=Object.fromEntries(Object.entries(d.res).map(([i,r])=>[i,r.pie]));d.no=[];d.ex=Object.keys(d.res).filter(i=>d.res[i].n===10);d.ti=2;if(juegan().every(p=>d.ex.includes(p.id))){d.ti=1;d.tu++;d.pie={};d.ex=[]}else d.ex.forEach(i=>{d.pie[i]=Array(10).fill(1)})}
+  else{d.ti=1;d.tu++;d.pie={};d.no=[];d.ex=[]}
+  /* la exhibición no hace esperar a nadie: cuenta como ya tirada, y si tira de verdad, su tiro la sustituye */
+  d.res={};return Fiesta.otro(ID,d.ti===2?OTRO*.8:OTRO,[...(d.no||[]),...(d.ex||[])])}
  /* si todas las bolas ya rodaban, solo se espera a la última; si no (recarga, o han tirado a la vez), salen las que faltan tras el redoble */
  const suelta=()=>{const now=performance.now()/1000,R=Object.entries(G.d.res);let falta=0,todas=1;R.forEach(([i,r])=>{const s=sim[i];/* el pleno aún por llegar va a cámara lenta: algo más */if(s&&s.t0&&s.k===JSON.stringify(r.v))falta=Math.max(falta,r.t+ARR-(s.vt||0)+(s.vs===undefined&&lento(r.n)?LENTO:0));else todas=0});
   Fiesta.echa(ID,todas?Math.max(.3,falta):Math.max(2,falta,...R.map(([,r])=>r.t)),todas?0:1000)};
@@ -39,7 +41,7 @@ const Bolos=(()=>{
   else if(x.atras&&!(atr[x.id]&&atr[x.id].k===G.k)){atr[x.id]={k:G.k,t:now};{const e=document.querySelector('#fim .gft');if(e)e.textContent='¡Hacia atrás! '+G.j[x.id].n.split(' ')[0]+' repite'}tone(220,.5,'sawtooth',.06);[.3,.62,.86,1.04].forEach((w,i)=>hit(w,.22-i*.04,.08,420-i*40))}}
  const tiroDe=i=>{const d=G.d,v=G.fase==='jugar'?(d.no||[]).includes(i)?null:G.resp[i]:((d.res||{})[i]||{}).v;return v&&v.f!==undefined?v:null};
  /* lo que sale en el cartel de la calle y en la lista al acabar la bola */
- const dice1=(ti,an,n,canal)=>{const t=caen(an)+n;return ti===1?n===10?'¡Pleno!':n===9?'¡Casi!':n?String(n):canal?'¡Al canal!':'Ni uno':t===10?'¡Semipleno!':t===9?'¡Casi!':n?'+'+n:'Nada'},letrero=s=>dice1(G.d.ti,s.an,s.n,s.b.canal);
+ const dice1=(ti,an,n,canal,ex)=>{const t=caen(an)+n;return ex?n===10?'¡Otro pleno!':n?String(n):'Ni uno':ti===1?n===10?'¡Pleno!':n===9?'¡Casi!':n?String(n):canal?'¡Al canal!':'Ni uno':t===10?'¡Semipleno!':t===9?'¡Casi!':n?'+'+n:'Nada'},letrero=s=>dice1(G.d.ti,s.an,s.n,s.b.canal,s.ex);
  const clase=s=>{const t=caen(s.an)+s.n;return t===10?s.n===10&&G.d.ti===1?'pleno':'semi':t===9?'casi':s.n?'':'cero'};
  /* el ruido de los bolos, mayor cuantos más caen */
  const estruendo=n=>{if(!n)return;hit(0,Math.min(.75,.16+n*.055),.22+n*.035,1000);for(let k=0;k<Math.min(7,n);k++)hit(.03+k*.045+Math.random()*.02,.12+Math.random()*.1,.07,1400+Math.random()*1400)};
@@ -49,7 +51,7 @@ const Bolos=(()=>{
   const d=G.d,now=performance.now()/1000,q=quieto(),glo=Fiesta.reloj();if(vk!==G.k){vk=G.k;sim={}}
   /* con la partida parada, las bolas también */if(G.pausa)Object.values(sim).forEach(s=>{if(s.t0)s.t0+=now-ult});ult=now;
   l.forEach(i=>{const v=tiroDe(i);if(!v){delete sim[i];return}const k=JSON.stringify(v);let s=sim[i];
-   if(!s||s.k!==k){const an=d.ti===2&&d.pie[i]||Array(10).fill(1);s=sim[i]=B.sale(v,an);Object.assign(s,{k,an,x0:s.b.x,n:caen(B.tira(v,an).pie)-caen(an),t0:G.fase==='jugar'&&!q?now:0})}
+   if(!s||s.k!==k){const an=d.ti===2&&d.pie[i]||Array(10).fill(1);s=sim[i]=B.sale(v,an);Object.assign(s,{k,an,x0:s.b.x,n:caen(B.tira(v,an).pie)-caen(an),ex:(d.ex||[]).includes(i),t0:G.fase==='jugar'&&!q?now:0})}
    if(s.t0){if(s.ul===undefined){s.ul=now;s.vt=now-s.t0}const dr=G.pausa?0:now-s.ul;s.ul=now;if(s.vs===undefined&&lento(s.n)&&s.b.y>B.Y1-1)s.vs=s.vt;s.vt+=dr*(s.vs!==undefined&&s.vt-s.vs<.4?.3:1)}
    s.tl=s.t0?s.vt-ARR:G.fase==='jugar'?99:glo;let n=0;s.oye=0;while(!s.fin&&s.t<s.tl&&n++<900){B.pasito(s);s.oye=Math.max(s.oye,s.suena)}
    if(s.tl>60){if(s.fin)s.dicho=1;return}/* lo que ya ha pasado no suena */
@@ -125,7 +127,7 @@ const Bolos=(()=>{
  function rotula(){if(G.fase==='reveal')return;Object.entries(sim).forEach(([i,s])=>{if(!s.dicho)return;const e=document.querySelector(`[data-bo="${CSS.escape(i)}"]`);if(!e||e.classList.contains('ya'))return;e.classList.add('ya');e.lastElementChild.textContent=letrero(s)})}
  const casillas=(l,n)=>`<span class="bot">${Array.from({length:n},(_,k)=>{const t=(l||[])[k];return `<i>${!t?'':t[0]===10?'X':t.length<2?t[0]+' ·':t[0]+t[1]===10?t[0]+' /':t[0]+' '+t[1]}</i>`}).join('')}</span>`;
  const cab1=()=>{const d=G.d;return `<h2>Turno ${d.tu} de ${d.n}</h2>`};
- function tele(){const d=G.d,l=Fiesta.quienes().sort((a,b)=>total(d.tab[b])-total(d.tab[a]));return Fiesta.pantalla(ID,`${cab1()}${Fiesta.lista1(l,i=>`<div data-bo="${esc(i)}" class="${(d.no||[]).includes(i)?'dentro':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b>${casillas(d.tab[i],d.n)}<span>${total(d.tab[i])}</span></div>`)}${l.length>6?'':`<p class="gfg">${d.ti===2?'Segundo tiro, a por los que quedan.':'Pleno, 15 puntos. Semipleno, 13.'}</p>`}`,'',d.ti===2?'Segundo tiro':'Primer tiro')}
+ function tele(){const d=G.d,l=Fiesta.quienes().sort((a,b)=>total(d.tab[b])-total(d.tab[a]));return Fiesta.pantalla(ID,`${cab1()}${Fiesta.lista1(l,i=>`<div data-bo="${esc(i)}" class="${(d.ex||[]).includes(i)?'dentro':''}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b>${casillas(d.tab[i],d.n)}<span>${total(d.tab[i])}</span></div>`)}${l.length>6?'':`<p class="gfg">${d.ti===2?(d.ex||[]).length?'Segundo tiro. Quien hizo pleno tira uno de exhibición.':'Segundo tiro, a por los que quedan.':'Pleno, 15 puntos. Semipleno, 13.'}</p>`}`,'',d.ti===2?'Segundo tiro':'Primer tiro')}
  function fin(tap){const d=G.d;if(tap){const l=Fiesta.quienes().filter(i=>d.res[i]);return Fiesta.pantalla(ID,cab1()+Fiesta.lista1(l,i=>`<div data-bo="${esc(i)}" style="--c:${G.j[i].c}"><b>${esc(G.j[i].n)}</b><span>…</span></div>`))}
   return Fiesta.pantalla(ID,Fiesta.final(d,i=>total((d.tabf||{})[i])+' puntos'))}
 
@@ -139,10 +141,10 @@ const Bolos=(()=>{
   const pie=d.ti===2&&d.pie[j.id]||null,bo=B.bolos().map((p,i)=>[...p,i]).filter(p=>!pie||pie[p[2]]).sort((a,b)=>b[1]-a[1]),AM=1.75;/* algo más grandes de lo que son, para verlos */bo.forEach(([X,y])=>{const[a,b]=P(X*1.12,0,y),k=f/(y+DE)*AM;g.beginPath();g.moveTo(a-k*.07,b);g.bezierCurveTo(a-k*.2,b-k*.4,a-k*.02,b-k*.5,a-k*.08,b-k*.74);g.arc(a,b-k*.78,k*.09,Math.PI,0);g.bezierCurveTo(a+k*.02,b-k*.5,a+k*.2,b-k*.4,a+k*.07,b);g.closePath();g.fillStyle='#fffaf0';g.fill();g.lineWidth=1.6;g.strokeStyle=T;g.stroke();g.fillStyle='#c8281c';g.fillRect(a-k*.055,b-k*.62,k*.11,k*.06)});
   const bx=mio.x*(B.AN-B.RB),[a,b]=P(bx,B.RB,0),r=f/DE*B.RB*1.25;if(!dedo||!dedo.sube){g.setLineDash([7,9]);g.beginPath();g.moveTo(a,b-r);g.lineTo(...P(bx,0,7));g.strokeStyle='#fff6dc';g.lineWidth=4;g.stroke();g.setLineDash([])}else if(dedo.l.length>1){g.beginPath();dedo.l.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]-dedo.l[0][0]+a,p[1]-dedo.l[0][1]+b));g.strokeStyle='#ffd94a';g.lineWidth=7;g.stroke()}
   g.beginPath();g.arc(a,b,r,0,7);g.fillStyle=j.c;g.fill();g.lineWidth=4;g.strokeStyle=T;g.stroke();[[-.25,-.35],[.2,-.4],[0,-.05]].forEach(([u,v])=>{g.beginPath();g.arc(a+u*r,b+v*r,r*.12,0,7);g.fillStyle=T;g.fill()});g.beginPath();g.arc(a-r*.45,b-r*.5,r*.14,0,7);g.fillStyle='#ffffffaa';g.fill()}
- function tira(v){const l=B.limpia(v);if(!l||env||yo().ok)return;mio.ts=performance.now();mio.dice='';manda(l);vibra([25,20,60])}
+ function tira(v){const l=B.limpia(v);if(!l||env||yo().ok&&!(E.d.ex||[]).includes(M.id))return;mio.ts=performance.now();mio.dice='';manda(l);vibra([25,20,60])}
  /* el móvil hace la misma cuenta que la tele y, cuando la bola llega a los bolos, dice cómo ha ido y vibra */
  function aviso(){const v=env&&env.v,k=E.k;if(!v||!mio.ts||mio.av===k)return;mio.av=k;const d=E.d,an=d.ti===2&&d.pie[M.id]||Array(10).fill(1),s=B.sale(v,an);while(!s.fin&&s.b.y<B.Y1-.25&&!s.b.canal)B.pasito(s);const n=caen(B.tira(v,an).pie)-caen(an),ti=d.ti;
-  setTimeout(()=>{if(E.k!==k)return;mio.dice=dice1(ti,an,n,s.b.canal);const e=document.querySelector('.espera h2');if(e){e.textContent=mio.dice;e.classList.add('bodi')}vibra(caen(an)+n===10?[90,50,90,50,260]:n?[30+n*9]:[12])},Math.max(0,(.6+s.t)*1000+250-(performance.now()-mio.ts)))}
+  setTimeout(()=>{if(E.k!==k)return;mio.dice=dice1(ti,an,n,s.b.canal,(d.ex||[]).includes(M.id));const e=document.querySelector('.espera h2');if(e){e.textContent=mio.dice;e.classList.add('bodi')}vibra(caen(an)+n===10?[90,50,90,50,260]:n?[30+n*9]:[12])},Math.max(0,(.6+s.t)*1000+250-(performance.now()-mio.ts)))}
  /* con el móvil en la mano. v: {a,f,e}, o nada si apenas se ha movido */
  /* hacia atrás: la tele lo enseña y se repite el tiro una vez; la segunda vez cuenta como un tiro flojo */
  const lanza=v=>{if(!v)return false;memoria();if(v.atras){if(mio.at!==E.k){mio.at=E.k;const o={t:'fie',id:M.id,k:E.k,atras:1};Directo.alTele(o);if(redM)redM.decir(o);vibra([60,40,60,40,60]);toast('¡Hacia atrás! Repite el tiro');return true}tira({x:mio.x,a:v.a,f:.04,e:0});return true}tira({x:mio.x,...v});return true};
@@ -150,8 +152,8 @@ const Bolos=(()=>{
  let pos0=0;function postura(a,r){if(!E||E.juego!==ID||env||!M||!Directo.va()||(E.d.no||[]).includes(M.id))return;const t=performance.now();if(t-pos0<50)return;pos0=t;Directo.alTele({t:'fie',id:M.id,k:E.k,p:[Math.round(a),Math.round(r)]})}
  function movil(p){
   const d=E.d,hechos=(d.tab[p.id]||[]);
-  if((d.no||[]).includes(p.id))return[espera('¡Pleno!','Los demás tiran otra vez.',7),'boP'+E.k];if(env||p.ok){setTimeout(aviso,0);const y=mio.dice&&mio.k===E.k;return[espera(y?mio.dice:'¡Allá va!','Mira tu calle en la tele.'+(pend?'</p><p class="yendo">Enviando…':''),7),'boZ'+!!pend+E.k+y]}memoria();setTimeout(dibuja,0);
-  return[`<div class="gfx"><p class="gfv"><b>Turno ${d.tu} de ${d.n}, ${d.ti===2?'segundo':'primer'} tiro</b> · ${total(hechos)} puntos</p><canvas id="boc" role="img" aria-label="Tu calle. Mueve la bola a los lados y desliza hacia arriba para tirar"></canvas><p class="note">${Meneo.va()?'Coloca la bola. Mantén pulsado el botón, balancea el brazo y suelta. Si giras la muñeca, coge efecto.':'Mueve la bola a los lados y deslízala hacia arriba. En curva coge efecto.'}</p><div class="gfa"><button class="btn" data-m="bolm" data-v="-1" aria-label="Más a la izquierda">◀</button>${Meneo.va()?Meneo.agarra('bolos','Agarrar la bola'):'<button class="btn big red" data-m="bolt">Tirar recto</button>'}<button class="btn" data-m="bolm" data-v="1" aria-label="Más a la derecha">▶</button></div></div>`,'boJ'+E.k+Meneo.n()]}
+  const ex=(d.ex||[]).includes(p.id);if((d.no||[]).includes(p.id))return[espera('¡Pleno!','Los demás tiran otra vez.',7),'boP'+E.k];if(env||p.ok&&!ex){setTimeout(aviso,0);const y=mio.dice&&mio.k===E.k;return[espera(y?mio.dice:'¡Allá va!','Mira tu calle en la tele.'+(pend?'</p><p class="yendo">Enviando…':''),7),'boZ'+!!pend+E.k+y]}memoria();setTimeout(dibuja,0);
+  return[`<div class="gfx"><p class="gfv"><b>${ex?'¡Pleno! Uno de exhibición, no cuenta':`Turno ${d.tu} de ${d.n}, ${d.ti===2?'segundo':'primer'} tiro`}</b> · ${total(hechos)} puntos</p><canvas id="boc" role="img" aria-label="Tu calle. Mueve la bola a los lados y desliza hacia arriba para tirar"></canvas><p class="note">${Meneo.va()?'Coloca la bola. Mantén pulsado el botón, balancea el brazo y suelta. Si giras la muñeca, coge efecto.':'Mueve la bola a los lados y deslízala hacia arriba. En curva coge efecto.'}</p><div class="gfa"><button class="btn" data-m="bolm" data-v="-1" aria-label="Más a la izquierda">◀</button>${Meneo.va()?Meneo.agarra('bolos','Agarrar la bola'):'<button class="btn big red" data-m="bolt">Tirar recto</button>'}<button class="btn" data-m="bolm" data-v="1" aria-label="Más a la derecha">▶</button></div></div>`,'boJ'+E.k+Meneo.n()]}
  /* de lado se coloca la bola; en cuanto el dedo sube, ya es el tiro: hacia dónde va, a qué velocidad y si se curva */
  document.addEventListener('pointerdown',e=>{if(e.target.id!=='boc'||e.isPrimary===false||env)return;e.preventDefault();try{e.target.setPointerCapture(e.pointerId)}catch(x){}dedo={x:e.clientX,y:e.clientY,x0:mio.x,l:[[e.clientX,e.clientY,e.timeStamp]],sube:0}});
  document.addEventListener('pointermove',e=>{if(!dedo||e.target.id!=='boc')return;const w=e.target.clientWidth;if(!dedo.sube){if(dedo.y-e.clientY>22){dedo.sube=1;dedo.l=[[e.clientX,e.clientY,e.timeStamp]]}else{mio.x=Math.max(-1,Math.min(1,dedo.x0+(e.clientX-dedo.x)/(w*.32)));if(e.clientY>dedo.y)dedo.y=e.clientY}}else dedo.l.push([e.clientX,e.clientY,e.timeStamp]);dibuja()});
@@ -163,7 +165,7 @@ const Bolos=(()=>{
  Object.assign(ACM,{bolm:b=>{memoria();mio.x=Math.max(-1,Math.min(1,mio.x+(+b.dataset.v)*.1));dibuja()},bolt:()=>{memoria();tira({x:mio.x,a:0,f:.6,e:0})}});
  const pie=()=>{const t=(E.d.tabf||{})[(yo()||{}).id];if(!t)return '';const p=t.filter(x=>x[0]===10).length;return `<p>${E.uno?'Hicisteis':'Hiciste'} ${total(t)} puntos${p?p===1?', con un pleno':', con '+p+' plenos':''}.</p>`};
 
- const PASOS=['Cada uno tiene su calle en la tele, y la bola sale en cuanto tiráis.','En el móvil, colocad la bola moviendo el dedo a los lados y deslizadlo hacia arriba para tirar. Si lo curváis, coge efecto. O mantened pulsado, balancead el brazo y soltad.','Son tres turnos de dos tiros. Tirar los diez de una vez vale 15 puntos; en dos veces, 13.'];
+ const PASOS=['Cada uno tiene su calle en la tele, y la bola sale en cuanto tiráis.','En el móvil, colocad la bola moviendo el dedo a los lados y deslizadlo hacia arriba para tirar. Si lo curváis, coge efecto. O mantened pulsado, balancead el brazo y soltad.','Son tres turnos de dos tiros. Tirar los diez de una vez vale 15 puntos; en dos veces, 13. Tras un pleno, uno de exhibición: no cuenta.'];
  JUEGOS.push({id:ID,min:2,seg:24,mas:8,grupo:'movil',moviles:'equipo',rondas:1,isla:'todos',musica:'rapido',que:'Una bolera entera, con efecto y plenos',tono:['rapido','risa'],name:'Los bolos',wl:['Los','bolos'],color:'#8a3a4a',
   pasos:[...PASOS,'Más turrones cuantos más puntos. Cada pleno da 1 más, hasta 2.'],eqp:[...PASOS,'Cobra el equipo con más puntos: 5 turrones. Cada pleno da 1 más, hasta 2.']});
  JUEGOS.at(-1).mando={recalcula:'cerrar'};CON_SUSPENSE.push(ID);
