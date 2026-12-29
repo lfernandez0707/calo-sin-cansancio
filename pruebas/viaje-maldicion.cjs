@@ -136,4 +136,20 @@ nota(CA.filter(x=>x[0].includes('quien te ha maldecido')).length===5&&!CA.some(x
  nota(B(30,{2:[w,q('pena',{i:w.i,k:o},16)],3:[fin]}).M[w.i].k===m0.k,'a los diez minutos se queda el primero');nota(B(30,{2:[w,e(o),q('pena',{i:w.i,k:m0.ops[1]},9)],3:[fin]}).M[w.i].k===o,'y no se cambia dos veces');
  const n=new Set;for(let i=0;i<400;i++){const w=q('lanza',{k:4,a:3},1);B(6,{2:[w],3:[q('rinde',w.i,5)]}).M[w.i].ops.forEach(k=>n.add(k))}nota(n.size===42,'salen los 42');
  nota(![{i:'x',k:1},{i:w.i,k:42},{i:w.i,k:'1'},null].some(x=>V.vale(q('pena',x,1))),'lo raro no entra')}
+/* cambiarla por otra y ponerla en pausa (29) */
+{const H=Date.UTC(2026,11,29,12),q=(k,x,m)=>ev('maldito.'+k,x,H+m*M),g=()=>Array.from({length:9},(_,j)=>ev('caja.da',j,H-9e5+j)),w=q('lanza',{k:44,a:3},0),de=(o,t)=>V.cuenta({2:rec(...g(),w,...o[2]||[]),3:rec(...g(),...o[3]||[]),4:rec(...g(),...o[4]||[]),5:rec(...g(),...o[5]||[])},'ABCDEF',H+t*M),N=(o,t)=>de(o,t).est.maldito.N[w.i];
+ const ca=(k,m,z={})=>q('cambia',{i:w.i,k,...z},m),pa=m=>q('pausa',w.i,m),si=m=>q('sigue',w.i,m),rin=m=>q('rinde',w.i,m),pi=m=>q('pilla',w.i,m);
+ let m=N({2:[ca(50,40)],4:[q('visto',w.i,5)]},41);nota(m.k===50&&m.a===3&&m.t===H+40*M&&!m.visto[4]&&m.visto[2],'cambiarla: otra norma, la misma víctima, la hora entera y a mirar otra vez');
+ const antes=de({},41).pts[2];nota(de({2:[ca(50,40)]},41).pts[2]===antes,'y no se paga');nota(de({2:[ca(50,40)]},41).est.maldito.normas[44]===1,'la de antes no vuelve a salir');
+ nota(N({4:[ca(50,40)]},41).k===44&&N({3:[ca(50,40)]},41).k===44&&N({2:[ca(44,40)]},41).cam===undefined&&N({2:[ca(50,61)]},62).k===44,'solo quien la echó, por una sin usar y antes de la hora');
+ nota(N({2:[ca(50,40)],4:[rin(70)]},71).fin===''&&N({2:[ca(50,40)],4:[rin(101)]},102).fin==='perdida','la hora cuenta desde el cambio');
+ m=N({2:[ca(-1,40,{x:'Una norma <b>mía</b>',y:'pista'})]},41);nota(m.k===-1&&!/<b>/.test(J.tarjeta(de({2:[ca(-1,40,{x:'Una norma <b>mía</b>'})]},41).est.maldito,de({},41),4).x)&&N({2:[ca(-1,40,{x:'Una norma mía'}),ca(50,41)]},42).x===undefined,'se puede cambiar por una escrita, y de vuelta');
+ nota(N({4:[pa(20),rin(90)]},91).fin===''&&N({4:[pa(20)],3:[si(80)],5:[rin(110)]},111).fin===''&&N({4:[pa(20)],3:[si(80)],5:[rin(121)]},122).fin==='perdida','en pausa no se acaba la hora, y luego quedan los cuarenta minutos que quedaban');
+ nota(!N({3:[pa(20)]},21).pau&&!N({4:[pa(61)]},62).pau&&N({4:[pa(20)],5:[pa(30)]},31).pau===H+20*M,'la víctima no la para, ni se para pasada la hora, ni dos veces');
+ nota(N({4:[pa(20),pi(200)]},201).fin==='pillada'&&N({4:[pa(20)],3:[rin(30)]},31).fin==='perdida','en pausa también se puede pillar o rendirse');
+ m=N({4:[pa(20)],2:[ca(50,30)],5:[si(90)]},91);nota(m.t===H+90*M&&!m.pau,'cambiarla en pausa deja la hora entera al seguir');
+ const x=(k,a,t)=>q('lanza',{k,a},t);nota(Object.keys(de({4:[pa(20)],5:[x(51,4,100)]},101).est.maldito.N).length===1,'en pausa no se maldice a nadie más');
+ nota(Object.values(de({4:[pa(20)]},21).est.maldito.N)[0].pau>0&&/pausa/.test(J.tarjeta(de({4:[pa(20)]},21).est.maldito,de({4:[pa(20)]},21),5).x),'la tarjeta dice que está en pausa');
+ m=de({4:[pa(20),ev('n.gala',2,H+200*M)]},201);nota(m.est.maldito.N[w.i].fin==='nada','si llega la Gala en pausa, se devuelve');
+ nota(![ca(999,1),ca(-1,1),q('cambia',{k:1},1),q('cambia',null,1),q('pausa',0,1),q('sigue','x',1)].some(V.vale),'lo raro no entra en cambiar ni en pausar')}
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

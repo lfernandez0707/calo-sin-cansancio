@@ -46,7 +46,7 @@
 .ma-rayo{display:grid;place-items:center;background:radial-gradient(circle,#2f4f7fe6,#1a0a28f2);animation:apaga 1.5s both}.ma-rayo b{color:var(--yel);font:400 min(13vw,74px)/1 var(--tit);animation:hechizo .6s .1s cubic-bezier(.3,1.5,.5,1) both}
 @media (prefers-reduced-motion:reduce){.ma-velas i::before{animation:none!important}}
 @media (max-width:350px){.ma-mano{gap:7px}.ma-carta{padding-inline:2px}.ma-carta b{font-size:.84em}}
-.prin .ma-ceja{color:inherit;opacity:.85}.prin .ma-sello{background:#1b2c49}.ma-aviso{padding-bottom:calc(26px + env(safe-area-inset-bottom))}.ma-aviso .bt.rojo,.ma-yo .bt.rojo{border-color:var(--yel);background:var(--yel);color:var(--ink)!important}
+.prin .ma-ceja{color:inherit;opacity:.85}.prin .ma-sello{background:#1b2c49}.ma-aviso{padding-bottom:calc(26px + env(safe-area-inset-bottom))}.ma-aviso .bt.rojo,.ma-yo .bt.rojo,.ma-noche .bt.rojo{border-color:var(--yel);background:var(--yel);color:var(--ink)!important}
 
 /* el reloj de todos */
 .ma-crono{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:20px;background:var(--ink);color:var(--cr)}.ma-crono .cara{width:46px;height:46px;background:var(--cr)}.ma-crono b{display:block;line-height:1.15}.ma-crono small{display:block;margin-top:2px;font-size:.84em;line-height:1.2;opacity:.85}.ma-crono strong{min-width:2.4em;font:400 min(11vw,44px)/1 var(--tit);color:var(--yel);text-align:right;font-variant-numeric:tabular-nums}
@@ -58,3 +58,6 @@
 .ma-form{display:grid;gap:8px}.ma-form label{margin-top:6px;font-weight:700}.ma-form small{font-size:.86em;line-height:1.25;opacity:.75}.ma-form textarea{min-height:50px;padding:10px 14px;font:600 17px/1.25 var(--txt);text-align:left;resize:none}
 /* a quién más se le oculta la norma */
 .ma-aq{margin:18px 0 4px;font-size:1.15em}.ma-ocu{margin:12px 0 18px}.ma-ocu small{font-size:.82em}.ma-ocu [aria-pressed=true]{background:#17120e;color:#f3ead2;box-shadow:0 0 0 3px #e3b45c}.ma-ocu [aria-pressed=true] .cara{filter:grayscale(1) brightness(.6)}
+/* se ven enteras: dibujo y nombre arriba, la norma a todo el ancho */
+.ma-tres .ma-ent{grid-template-columns:36px minmax(0,1fr);gap:8px 10px}.ma-ent .ma-ico{font-size:34px}.ma-ent>b{font:400 1.15em/1.1 var(--tit)}.ma-ent>span{grid-column:1/-1;display:grid;gap:4px}.ma-ent strong{line-height:1.2}.ma-ent small{margin:0!important;opacity:.9}
+.ma-crono.pau{background:#2f4f7f}

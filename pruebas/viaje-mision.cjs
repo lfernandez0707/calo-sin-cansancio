@@ -17,6 +17,10 @@ nota(M.length>=45&&new Set(M).size===M.length&&M.every(x=>x.length<=80),M.length
  pon(o,2,'hecha',pon(o,2,'sobre',[N+1,0],f(28,13)),f(28,13,1));nota(c().pts[2]===10&&c().est.mision.hechas.length===1,'no hay segunda misión el mismo día');nota(J.tarjeta(cu(o,f(29,9)).est.mision,cu(o,f(29,9)),2).toca,'el 29 hay otro sobre');
  pon(o,3,'sobre',[4,0],f(28,10));nota(J.tarjeta(c().est.mision,c(),3).toca,'un sobre antiguo del 28 sin cumplir se cambia por uno nuevo');uno(28,3,0,30);nota(c().est.mision.mi[3].m>=N,'y el nuevo lo sustituye')
  pon(o,4,'hecha',pon(o,4,'sobre',[5,0],f(28,10)),f(28,10,1));nota(c().pts[4]===10&&!J.tarjeta(c().est.mision,c(),4).toca,'si ya lo había cumplido, vale como la del día')}
+/* el 29, con la familia */
+{const F=J.FAMILIA,o=nuevo(),l=[],t=f(29,11);nota(M.length-F===2*G.length&&M.slice(F).every(x=>/familia/.test(x)),'dos de familia por persona');const v=pon(o,2,'sobre',[60,0],t),w=pon(o,3,'sobre',[61,0],t);pon(o,3,'hecha',w,t+1);let c=cu(o,t+9);nota(J.tarjeta(c.est.mision,c,2).toca,'el sobre de desconocidos cogido hoy se cambia por uno de familia');nota(c.pts[3]===10&&!J.tarjeta(c.est.mision,c,3).toca,'si ya la había cumplido, vale');
+ for(const p of G)if(p!==3)for(const ch of[0,1]){c=cu(o,t+99+l.length);const x=J.otra(c.est.mision,c,p);l.push(x);pon(o,p,'sobre',[x,ch],t+100+l.length)}nota(new Set(l).size===12&&l.every(x=>x>=F),'todas de familia y sin repetir, con su repuesto');
+ c=cu(o,t+999);nota(/familia/.test(J.tarjeta(cu(nuevo(),t).est.mision,cu(nuevo(),t),2).x),'y la tarjeta lo dice')}
 nota(!cu(nuevo(),f(30,12)).resumen.some(r=>r.escenas.length),'sin jugar no hay nada que contar');
 const ev=(k,x)=>({i:ID(),k:'mision.'+k,x,t:f(27,12)});nota(![ev('sobre',[999,0]),ev('sobre',['0',0]),ev('sobre',[0,2]),ev('sobre',0),ev('hecha',0),ev('hecha',null)].some(V.vale),'los datos raros no entran');
 console.log(mal?mal+' FALLOS':'Todo bien');process.exit(mal?1:0);

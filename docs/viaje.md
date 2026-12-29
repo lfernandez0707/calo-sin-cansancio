@@ -75,6 +75,10 @@ Solo una persona maldita a la vez (`ocupa`): hasta que la pilla, cumple el casti
 
 Al echarla se elige entre tres (`ofrece`: de juegos distintos, no cambian al cerrar y volver) o se escribe una (`k:-1`, con `x`, la norma, e `y`, la pista). Se ofrecen las de `SALEN`, que dependen de quien contesta, de dónde está cada uno o de lo que pasa alrededor; las de `LUEGO`, cuando se acaben. En los textos de `NORMAS`, `@` es la víctima: se leen siempre con `nor(m)` y `jue(m)`. Desde `CHIVO`, a quien se chiva le cae la maldición con otra norma. Quien la echa puede ocultarle la norma a más gente (`o`, lista de personas en `maldito.lanza`; siempre queda al menos un cómplice): les sale la pista de la víctima y no pueden darla por pillada. No cambia los puntos. Un móvil sin actualizar no hace caso de `o` y enseña la norma. Prueba: `viaje-maldicion-oculta.mjs`. Un móvil sin actualizar rechaza las normas nuevas. `QUITA`: la maldición que le cayó a Elena el 28 hacia las seis y media se anuló, a petición de quien la echó.
 
+Al elegir se ve entera cada una (norma, cómo se hace y pista) y hay «Ver otras tres» (`tanda`). `cambia {i,k,x,y}`: quien la echó pone otra norma sin pagar; la hora empieza de nuevo, `visto` se vacía y sube `cam`, que entra en la clave de los avisos (`clave`) y de lo destapado. `pausa` (todos menos la víctima) y `sigue` (cualquiera): `m.pau` es desde cuándo está parada, y al seguir `m.t` se mueve lo que haya durado. Todo lo que mire la hora tiene que pasar por `pasada` o tener en cuenta `pau`.
+
+Las misiones del 29 son con la familia: de `FAMILIA` en adelante. Un sobre de desconocidos cogido ese día sin cumplir se cambia por uno de familia.
+
 ## Los precios de La maldición
 Desde `SUBE` (28 de diciembre, a las 12) echar una maldición cuesta 30, la lengua atada 15 y el escudo 20. La Maldición lleva `aparte:true`: sale en la barra de abajo y no en la pila ni en la fila de juegos. Su punto avisa cuando `tarjeta` dice `toca`.
 Lo comprado antes sigue a 10, 10 y 4: si no, a quien no le llegaran los puntos se le borraría la compra.
