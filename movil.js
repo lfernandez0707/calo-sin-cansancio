@@ -48,7 +48,7 @@ function mvReloj(){
 function oirM(m){
  if(m.t==='sec'){Impostor.llega(m);return}if(m.t==='lets'){Letras.llega(m);return}
  if(m.t==='crv'){Cara.llega(m);return}
- if(m.t==='pulr'){Pulsador.llega(m);return}if(m.t==='rtcr'){Directo.responde(m);return}
+ if(m.t==='pulr'){Pulsador.llega(m);return}if(m.t==='sue'){Suena.llega(m);return}if(m.t==='rtcr'){Directo.responde(m);return}
  if(m.t!=='e'||m.v<=ultV)return;Varios.llega(m);ultV=m.v;ultT=Date.now();M.cada=12000;E=m;
  if(!M.dentro){marca();return}
  const f=m.seg&&!m.pau?Date.now()+m.seg*1000:0;if(!f||!fin||Math.abs(f-fin)>1300)fin=f;
@@ -156,7 +156,7 @@ function pintarM(){
  if(!arma){
  if(f==='ruleta')h=espera('A la ruleta',E.cap===M.id?'':'Mira la tele: está a punto de girar.',2);
  if(f==='gira')h=espera('Girando…','¿Qué tocará?',7);
- if(f==='cartel'){const m=Meneo.cartel(g);h=`<div class="dm">${m&&Meneo.demo(g)||DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.')+m;if(m)h=`<div class="mnc">${h}</div>`}
+ if(f==='cartel'){const m=Meneo.cartel(g);h=`<div class="dm">${m&&Meneo.demo(g)||DIB[g]()}</div>`+espera(esc(E.nombre),'Las reglas están en la tele.')+m;if(m)h=`<div class="mnc">${h}</div>`;{const x=Fiesta.de(g);if(x&&x.cartel)h=x.cartel()+h}}
  if(f==='elegir')h=mvElegir(p);
  if(f==='jugar'||f==='votar'){
   if(E.des&&p.ok&&!env){h=espera('Desempate','Juegan solo los empatados. Mira la tele.',4);clave='desempate'}

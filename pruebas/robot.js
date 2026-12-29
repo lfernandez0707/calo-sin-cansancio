@@ -85,6 +85,12 @@ class Robot{
    if(s==='enfunda'){ev('pointerdown',.85);return otra(150)}if(s==='ya'||s==='quieto'&&Math.random()<.02){ev('pointermove',.5);ev('pointermove',.2);this.respuestas++;return otra(400)}return otra(60)}
   if(E.fase==='jugar'&&E.juego==='ninja'){/* sin sensores: desliza el dedo cuando toca cortar, de lado o de arriba abajo; a veces corta la bota */
    if(yo.ok)return;const z=this.q('#njz.toca');if(!z)return otra(200);const s=z.dataset.s;if(s==='corta'||s==='gig'||s==='mala'&&Math.random()<.1){const W=this.marco.contentWindow,r=z.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,d=Math.random()<.5,o=(t,a,b)=>z.dispatchEvent(new W.PointerEvent(t,{bubbles:true,cancelable:true,button:0,pointerId:6,isPrimary:true,clientX:a,clientY:b}));o('pointerdown',x,y);o('pointermove',d?x+80:x,d?y:y+80);o('pointerup',d?x+80:x,d?y:y+80);this.respuestas++;return otra(s==='gig'?180:450)}return otra(60)}
+  if(E.fase==='jugar'&&E.juego==='suena'){/* prueba el sonido (si el navegador no lo deja sin un toque de verdad, se finge); cuando suena, a veces coge su móvil tocando la pantalla y dice que es alguien al azar */
+   const st=lee(this.marco,'Suena.estado()'),W=this.marco.contentWindow,b=q=>{const x=this.q(q);if(x){const o={bubbles:true,cancelable:true,button:0,pointerId:9,isPrimary:true};x.dispatchEvent(new W.PointerEvent('pointerdown',o));x.dispatchEvent(new W.PointerEvent('pointerup',o));x.click()}return !!x};
+   if(st==='son'){if(lee(this.marco,"typeof ac!=='undefined'&&ac&&ac.state!=='running'")&&this.q('[data-su=si]'))lee(this.marco,"Object.defineProperty(ac,'state',{get:()=>'running'})");if(!b('[data-su=si]'))b('[data-su=prueba]');return otra(500)}
+   if(st==='suena'&&Math.random()<.2){const z=this.q('#suz');z.dispatchEvent(new W.PointerEvent('pointerdown',{bubbles:true,cancelable:true,button:0,pointerId:9,isPrimary:true}));return otra(700)}
+   if(st==='quien'){const l=[...this.marco.contentDocument.querySelectorAll('[data-suq]:not([disabled])')];if(l.length&&Math.random()<.9){const x=uno(l);b('[data-suq="'+x.dataset.suq+'"]');this.respuestas++}return otra(800)}
+   return otra(300)}
   if(E.juego==='cuela'&&E.fase==='jugar'&&E.d.esc&&!E.d.esc.includes(M.id))return;
   if(E.fase==='jugar'&&E.juego!=='bicho'||E.fase==='votar'){
    if(yo.ok||E.juego==='busca'&&!(E.d.sale||[]).includes(M.id))return;if(E.juego==='vasos'&&lee(this.marco,'Compas.movil()<E.d.fin'))return otra(500);const v=this.contesta(E,M);

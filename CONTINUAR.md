@@ -131,6 +131,7 @@ Se abre http://localhost:8765/ . Para probar con móviles de verdad hace falta l
 - Las hojas de estilo se cargan todas juntas: una clase corta sin acotar (`.ve`, `.trt`) estropea otro juego. Acótala siempre a su pantalla.
 - Letras y rosco llevan su propia escena 3D (`pon3`, `crea3` y `cuadro3` en `letras.js`; `#rz3` en `pulsador.js`); el panel solo lee `G.d.pan`, nunca la frase. Pulsador, subasta y encuesta usan el plató con `PlatoAlta`. En la encuesta, el otro bando escribe su robo durante el panel y se queda en su móvil hasta el robo.
 - Pádel, brazo y globo: el móvil manda su postura solo por `Directo.suelto` (canal vacío, nunca durante un golpe) y la tele la guarda fuera de `G.d`. El globo es dar de abajo arriba (`raquetazo().p` ≥ `PadelMotor.GLOBO`, 25°). En `meneo.js`, cada muestra `s.l` guarda en `[5]` lo que sube la punta (pádel) y en `[6]` la mano hacia delante (bolos). Pruebas: `padel.mjs brazo` y `globo`.
+- `suena.js` y `suena.css`, «¿Quién hace muuu?»: los móviles en la mesa, cada uno con su sonido, y se coge el que hace el de la tele. `SuenaMotor` (reparto y sensor de coger, umbrales en `L`), `SuenaVoz` (18 sonidos de WebAudio), `SuenaDib` (los dibujos) y `Suena`. Manda la tele; el reparto secreto está en `G.sue`, nunca en `G.d`, y va cifrado a cada móvil (`t:'sue'`). Un juego de `Fiesta` puede llevar `cartel()` y `cambiaId(v,n)`. Pruebas: `suena.cjs`, `suena.mjs <carpeta> <modo>` (`sonidos` deja un `sonidos.wav`) y los casos `suena` y `suena-equipos`.
 
 ## Pendiente
 - Decidir si se ponen nombres bajo las caricaturas; la web es pública.

@@ -750,6 +750,12 @@ const CASOS={
  helados:{t:'La torre de helado con cinco móviles y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['helados'];pintar();emitir()",juegos:['helados']}},
  pesca:{t:'La pesca con cinco móviles, por el hilo directo y con mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['pesca'];pintar();emitir()",juegos:['pesca']}},
  'pesca-lento':{t:'La pesca sin el hilo directo, todo por internet, con un móvil por equipo',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['pesca'];pintar();emitir()",juegos:['pesca']}},
+ suena:{t:'¿Quién hace muuu? con cinco móviles que cogen tocando la pantalla, mensajes perdidos y la tele recargada',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['suena'];pintar();emitir()",juegos:['suena']},eventos:async s=>{
+  /* a media ronda corta, la tele se recarga: sigue la misma, con su reparto, y los móviles no pierden lo que ya les han cogido */
+  await enFase(s,'jugar',G=>G.juego==='suena'&&G.d.r&&G.d.r.length>=2&&G.d.r.at(-1).f==='suena');const j=s.G.d.r.length-1,bu=JSON.stringify(s.G.sue.bu[j]);await s.recargaTele();
+  comprueba(await hasta(()=>s.G.fase==='jugar'&&s.G.d.r.length>j&&JSON.stringify(s.G.sue.bu[j])===bu,9000),'al recargar la tele sigue la misma ronda con el mismo reparto');
+  comprueba(await hasta(()=>s.G.d.r.length>j+1||s.G.fase!=='jugar',60000),'y la partida sigue')}},
+ 'suena-equipos':{t:'¿Quién hace muuu? con un móvil por equipo, sin el hilo directo',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,uno:1,antes:"Directo.propone=()=>{};G.cfg.juegos=['suena'];pintar();emitir()",juegos:['suena']}},
  duelo:{t:'El duelo con cinco móviles que juegan con el dedo y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['duelo'];pintar();emitir()",juegos:['duelo']}},
  ninja:{t:'El ninja de la fruta con cuatro móviles que cortan con el dedo y mensajes perdidos',n:4,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['ninja'];pintar();emitir()",juegos:['ninja']}},
  fantasmas:{t:'Los fantasmas con cinco móviles y mensajes perdidos',n:5,red:{duplica:.2,perdida:.1,desorden:.2},op:{irregular:true,antes:"G.cfg.juegos=['fantasmas'];pintar();emitir()",juegos:['fantasmas']}},
